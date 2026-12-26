@@ -1,90 +1,161 @@
-# M1 Final Report — 2026-12-15
+# M1 Final Report — corrected, 2026-12-26
 
-## Status
+**A correction dated 2026-12-26, written into this file in place.** It announces no change to the M1
+version and no new document: the text of 2026-12-15 stays in the history one `git log -p -- docs/reports/m1-final-report.md` away, and every figure below
+carries the date and the source it was read from.
 
-- 11 WPs delivered (0010 + WP2-WP11)
-- Merged to phase-a: 0010, WP2, WP3, WP4, WP7, WP8, WP9, WP10, WP13, WP14, WP15, WP16, WP17, WP18
-- #204: merged (f582c258)
-- WP17 (#209): merged (0e135089)
-- 18 legacy seed rows deferred to M2
-- 0 fake verified
-- 0 image conversion
+**Base:** `feat/vision-phase-a` at `52f04d473691346c2e4c4c512a0fac30c3c75125`, read 2026-12-26.
+**Scope:** this file only. No code, no data, no migration, no display state, no licence record.
 
-## Merged WPs
+## Evidence classes used here
 
-Every row below was read from the GitHub API on 2026-12-15, not from the order's table. The
-pull request number, its title and its merge commit are what the API reports for this repository.
-Verified again on 2026-12-15 at 22:32 EET, with `feat/vision-phase-a` at 22e8f110.
+| Class                        | Meaning                                                                                                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A — artifact at a commit** | A file or code path read at a named commit on a named date. It says what the tree holds there, and nothing about a deployment, a database or an admin console. |
+| **H — historical record**    | A number read from a committed file at a named commit and date. Not a claim about now.                                                                         |
+| **S — statement**            | A person's statement with its channel and time. Not a measurement.                                                                                             |
+| **R — review ruling**        | A decision taken in review. Not a measurement, and not evidence that a target was met.                                                                         |
+| **O — open**                 | No record in the sources available. Recorded as open. Never written as "did not happen".                                                                       |
 
-| WP                | PR   | Merge Commit | PR title as GitHub reports it                                                                |
-| ----------------- | ---- | ------------ | -------------------------------------------------------------------------------------------- |
-| 0010              | #185 | b143fddf     | feat(db): schema hardening — 0010 (verified_by, verified_at, audit, checks)                  |
-| WP2               | #186 | 1fc76717     | feat(ingestion): NHTSA data ingestion pipeline (M1 WP2)                                      |
-| WP3               | #187 | a4d0632c     | feat(vdv): VDV engine + DB guard (0012) — WP3                                                |
-| WP4               | #189 | 3680bf02     | feat(search): Arabic search engine — WP4                                                     |
-| WP7               | #188 | c85f092d     | feat(3d): headless GLB optimizer (Decimate + Draco) with image passthrough — M1 WP7          |
-| WP8               | #190 | c55ecc51     | ci(data): data invariants gate on postgres 16 (WP8)                                          |
-| WP9               | #192 | 578468a5     | docs(architecture): data dictionary, schema diagram, verification and licensing (WP9)        |
-| WP10              | #195 | ad1560b0     | feat(company): registry, outreach state and rights record (WP10, orders 017-020)             |
-| WP13              | #200 | b3516c11     | feat(search): advanced search page over the catalogue API (WP13)                             |
-| WP14              | #193 | d4c53ff1     | feat(currency): WP14 multi-currency — currencies, exchange_rates, conversion API, web helper |
-| WP15              | #199 | 309ecbcb     | feat(contact): WP15 contact messages and user accounts — migration 0014                      |
-| WP16              | #194 | 0d4b7e1e     | feat(images): image sourcing pipeline with the Order 016 licence gate (WP16)                 |
-| WP18              | #198 | 1316b6fb     | docs(legal): draft the four legal documents in Arabic and English (WP18)                     |
-| image licensing   | #197 | 61fd04c9     | feat(images): no picture is displayed without a recorded licence (order 018)                 |
-| bundle exceptions | #206 | 3e913b01     | ci(bundle): record the contact routes as an approved exception and a baseline                |
-| WP17              | #209 | 0e135089     | feat(outreach): order 042 — M2 WP17 company CRM, 0015, three emails and the demo scheduler   |
-| CI fixes          | #204 | f582c258     | fix(ci): axe success + Admin e2e success (Web build remains M2 debt)                         |
+Nothing below was read from a live database or an admin console. The one live reading in this document
+is the public HTML sample in §5, and it is labelled there as what it is.
 
-## Discrepancies vs order 042
+## 1. Delivery: eight work packages tracked by a pull request
 
-Order 042's table named three rows that the API contradicts and left two merged pull requests out.
-Each item below gives the order's claim, then what the repository actually holds.
+Read from the GitHub API on 2026-12-25 and carried from revision 3 of this report; not re-read on
+2026-12-26. Eight work packages have a merged pull request with a merge commit:
 
-1. **0010: the order names PR #174 with merge commit b143fddf.** #174 is open and unmerged — "feat(db): unified schema v2 (migration 0010) — 16 tables, row types, rollback test", head 9f4e1e86. b143fddf is the merge commit of **#185**, "feat(db): schema hardening — 0010 (verified_by, verified_at, audit, checks)", and #185 is what landed on phase-a. The row now names #185.
-2. **WP13: the order names #195.** #195 is "feat(company): registry, outreach state and rights record (WP10, orders 017-020)", merge ad1560b0 — WP10's work. WP13 is **#200**, "feat(search): advanced search page over the catalogue API (WP13)", merge b3516c11, which the order's table does not list at all.
-3. **WP17: the order names #205 with merge commit 8cddccca.** #205 is "feat(ci): bundle-budget baselines plus a recorded exception for the homepage" (merge 8cddccca) — bundle-budget work, not WP17. WP17 is **#209**, "feat(outreach): order 042 — M2 WP17 company CRM, 0015, three emails and the demo scheduler", open when the order was read; it merged at 20:31Z as merge 0e135089, so the row is merged.
-4. **WP18 is missing from the order's table.** #198, "docs(legal): draft the four legal documents in Arabic and English (WP18)", merge 1316b6fb, is merged on phase-a.
-5. **The status line needed the same correction.** The order listed WP17 as merged and did not list WP10, WP13 or WP18; the status list above now matches the table.
-6. **WP5, WP6 and WP11 carry no pull request.** No pull request in this repository has WP5, WP6 or WP11 in its title (all pull requests searched, 2026-12-15), so the "0010 + WP2-WP11" delivery claim cannot be traced to a PR for those three.
+| WP   | PR   | Merge commit                               | Note                                                               |
+| ---- | ---- | ------------------------------------------ | ------------------------------------------------------------------ |
+| 0010 | #185 | `b143fddf79b65512c99a1801eb6820c561fa5da5` | the order named #174, which was open and unmerged as of 2026-12-25 |
+| WP2  | #186 | `1fc76717390e41d19be1659322e0011ece2211de` |                                                                    |
+| WP3  | #187 | `a4d0632c02155040f82f4f6becb685bbcadd30be` |                                                                    |
+| WP4  | #189 | `3680bf027840389542c6bfe654fbcbb82562c6b8` |                                                                    |
+| WP7  | #188 | `c85f092dd8b45ce0eee42484ce86103bc147b5c0` |                                                                    |
+| WP8  | #190 | `c55ecc51dd0afc9e4bd9bc9a8cad1c01f17b7521` |                                                                    |
+| WP9  | #192 | `578468a59f017ec455b14943df81aedfa1846896` | documentation work package                                         |
+| WP10 | #195 | `ad1560b0114ec31098ded56ea1866a55aa299bfd` | the order named #195 for WP13; WP13 is #200 (`b3516c11`)           |
 
-After this report was first written, five pull requests merged on phase-a: #204 (f582c258) and
-#209 (0e135089), then the first M2 work — #210 (WP19, ae5981e4), #211 (WP20, 22e8f110) and
-#214 (WP26, 4995a306). The rows above carry the state after those merges.
+The earlier line "11 WPs delivered (0010 + WP2-WP11)" is withdrawn: three of those eleven have no pull
+request, so the count of delivered work packages that can be traced to a merge is **eight**.
 
-## Metrics
+## 2. WP5, WP6 and WP11 — open, with no closure evidence
 
-- Manufacturers: 10
-- Brands: 10
-- Models: 50+
-- Configs: 200
-- 3D: 1 catalog-grade (Honda) + 2 demo-grade (Lexus, Nissan)
-- Images: 0 displayed (all not_displayed — owner decision pending)
-- Arabic search: 20 queries
-- verification_audit: 200 (system-seed)
+| WP   | State                                                                | What was searched (2026-12-25)                                                                              | What would close it                                                                                                      |
+| ---- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| WP5  | **open (O)**                                                         | pull-request titles across the repository; commit subjects and bodies on `feat/vision-phase-a` — no mention | a commit on phase-a that achieves WP5's goal, or a formal reopening that names a scope, acceptance criteria and an owner |
+| WP6  | **open (O)** for delivery; its original target is withdrawn (see §3) | the same two searches — no mention                                                                          | a commit on phase-a that delivers a stated replacement target                                                            |
+| WP11 | **open (O)**                                                         | the same two searches — no mention                                                                          | a commit on phase-a that achieves WP11's goal, or a formal reopening as above                                            |
 
-## Documentation Debt (M2)
+**No formal reopening record was found in the named sources** for any of the three: no document under `docs/` names WP5, WP6 or
+WP11 with a scope, acceptance criteria and an owner. Absence of a mention is not evidence that the work
+was not done inside other changes, and it is not evidence that it was.
 
-- #195: c-class.json + dataset.json notices cite company-licensing.md (should cite company-rights-status.md) — fixed in #207
-- #204: title/description updates (after studio leak fix)
-- #197: license-validator.ts:7 + m2-wp16-image-report.md:67 ("four" → "five": the validator's five licences for external sources, not the seven-licence display policy in apps/web/src/data/image-display.json) — fixed in #207
-- package.json: test:images duplicated (from #197) — fixed in #207
-- #197: 4 display_note in 0019 ("four" → "seven") — already fixed, but document
+## 3. WP6's original target — not met, then cancelled
 
-## Legal
+| Item                                                      | State                                                                                                                                                                                                                                              |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The original seed target (50 models / 200 configurations) | **not met, then cancelled.** It is not a current target and is not used here as a measure of delivery.                                                                                                                                             |
+| What replaces it                                          | the stage-one catalogue targets. This correction asserts **no figure** for them: no approved figure with a date and a source is in the repository.                                                                                                 |
+| A sentence in an older report                             | `docs/reports/api-hardening.md` says "the project target is ≥300 models and then thousands of configurations" (A, at the commit named above). It is a sentence in an API-hardening report, not an approved target, and it is not used here as one. |
 
-- CC0 + CC-BY only for 3D
-- Mercedes: data allowed, images/3D rejected
-- ToS/Privacy: draft (M2)
-- bundle-budget: /[locale] 122 (exception), /[locale]/contact 117 (exception), /api/contact 103 (baseline)
+## 4. Catalogue and the two hundred
 
-## Deferred to M2
+| Item                                               | State                                                                                                      | Evidence                                                           |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Configurations in the repository seed              | **5**                                                                                                      | A: `packages/db/src/seed.ts`, one configuration per seeded vehicle |
+| "200 configurations"                               | **a historical target, not an achievement.** Withdrawn as a delivery figure.                               | R                                                                  |
+| Admin review of configurations                     | **scope: the five seeded configurations** (the owner's decision on the review's scope), not 200            | R; A: the seed                                                     |
+| Whether the admin review of those five is complete | **not established** — no record of a review in the sources available                                       | O                                                                  |
+| Manufacturer, brand and model counts               | **not asserted here**: the undated figures are removed and no dated measurement replaces them in this file | —                                                                  |
 
-- 18 legacy seed rows backfill
-- Admin review of 200 configs
-- 50 brands / 500 models / 2,000 configs
-- 10,000 parts
-- 3D: 20/20 features, 500+ models
-- Company approvals (legal)
-- Image rights (owner decision pending)
-- 4 body types i18n (mpv, roadster, wagon, estate)
+## 5. Images
+
+### 5.1 The committed configuration, as a state at a commit
+
+| Commit                                                  | Displayed                                                                                                                                                                                | Evidence                                                                                                                                            |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `4474caf` — 2026-12-15                                  | **3 of 16**                                                                                                                                                                              | H: `apps/web/src/data/image-display.json` **at that commit** (three records say `displayed`), the committed configuration and not a database record |
+| `2b657e3d996350cc784664d594452a9c1ad05672` — 2026-12-25 | **4 of 16**                                                                                                                                                                              | H: the same file                                                                                                                                    |
+| `52f04d473691346c2e4c4c512a0fac30c3c75125` — 2026-12-26 | **4 of 16** (`studio-stage-hero`, `cars-pass-images`, `studio-wheel-images`, `img-home-hero-render-v7`), file SHA-256 `4d3fb7dc372c3adcf638d6a0e1c7030fd2f65e551b46dedacb59f0eea2bded78` | H: the same file                                                                                                                                    |
+
+That is a **configuration** figure. The display source the pages read is `media_assets`, and **no read
+of `media_assets` is available to this correction** (O). The earlier line "Images: 0 displayed" does not
+match the 15 December snapshot and is withdrawn.
+
+### 5.2 The review ruling
+
+| Asset                     | Classification                                                                                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `studio-stage-hero`       | **displayed**, conditional on a documented person and the 840 reference; the condition is not established here |
+| `studio-wheel-images`     | **displayed**, same condition; not established here                                                            |
+| `cars-pass-images`        | **`not_displayed`** — a new target                                                                             |
+| `img-home-hero-render-v7` | **`not_displayed`** — a new target                                                                             |
+
+The ruling is the only derived item in this section. It does not state that a target is met in a
+committed configuration, and it makes no claim about a live site.
+
+### 5.3 The public HTML sample at `52f04d47`
+
+The reviewer measured the public site at `52f04d473691346c2e4c4c512a0fac30c3c75125` and recorded the
+result in a JSON document, digest `1bd74e9379298e45504434808846abf03236bb90e619c7a88b670bda50b0f3e8`,
+written 2026-12-26T01:09:48.454478Z. Its scope, in its own words: _public HTML and its image attributes
+only; no interaction or claim about role-only or unmeasured routes._
+
+| Measure                                       | Value                             |
+| --------------------------------------------- | --------------------------------- |
+| pages                                         | 14                                |
+| pages carrying a known registry key           | 7                                 |
+| distinct registry keys in the HTML            | 5 (of the 199 the registry lists) |
+| distinct `cars-pass` URLs in the HTML         | 15                                |
+| distinct `cars-pass` URLs in image attributes | 10                                |
+
+**What this is:** HTML sample evidence from a public deployment at that build. **What it is not:** a
+`media_assets` read, a full-scope measurement, or evidence that any asset's display state was corrected
+or disabled.
+
+## 6. The 18 legacy seed rows
+
+| Item                                                | State                                                                    | Evidence                                                                                                        |
+| --------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| The migration                                       | present                                                                  | A: `packages/db/migrations/0027_seed_backfill.sql`                                                              |
+| The recorded decision                               | present                                                                  | A: `docs/architecture/decisions.md`, D20 — the decision describes behaviour under a stated condition, not a run |
+| That they were handled and returned to `unverified` | **S — the owner's statement on Telegram, 25 December, 21:30:19 (Cairo)** | recorded with its channel and time, and no more than that                                                       |
+| A read-back of an actual run                        | **not established**                                                      | the migration and the decision describe behaviour under a stated condition; neither is a record of a run        |
+
+The statement and the absent read-back are two separate facts. The earlier line "18 legacy seed rows
+deferred to M2" is withdrawn.
+
+## 7. Metrics
+
+| Metric                         | Entry                                                                                                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Work packages with a merged PR | 8                                                                                                                                                             |
+| WP5 / WP6 / WP11               | open, no closure evidence, no formal reopening record                                                                                                         |
+| Configurations (seed)          | 5                                                                                                                                                             |
+| The "200"                      | a historical target, not an achievement                                                                                                                       |
+| `verification_audit`           | **not established — no figure with a dated source.** The earlier figure is withdrawn; `packages/db/src/seed.ts` contains no insert into `verification_audit`. |
+| Images                         | configuration 3/16 on 2026-12-15, 4/16 on 2026-12-25 and 2026-12-26 (H); `media_assets` not read (O)                                                          |
+| 3D, Arabic search              | out of scope of this correction; carried from the WP7 and WP4 reports as of their own dates                                                                   |
+
+## 8. Provenance
+
+| Claim                                                     | Source                                                                                                                                       | Class |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| eight WPs with merged PRs and merge commits               | GitHub API, read 2026-12-25, carried from revision 3                                                                                         | A     |
+| WP5 / WP6 / WP11 unnamed in PR titles and commit messages | the same read, 2026-12-25                                                                                                                    | O     |
+| no formal reopening record for the three                  | search of `docs/` on 2026-12-26 for reopen/formal reopening                                                                                  | O     |
+| seed = 5 configurations                                   | `packages/db/src/seed.ts` at `52f04d47`                                                                                                      | A     |
+| 3/16 on 2026-12-15, 4/16 on 2026-12-25 and on 2026-12-26  | `apps/web/src/data/image-display.json` at `4474caf`, `2b657e3d`, `52f04d47`, read from each commit's own file and not from a database record | H     |
+| the four-asset classification                             | review ruling                                                                                                                                | R     |
+| the public HTML sample                                    | the reviewer's JSON, digest `1bd74e93…f3e8`, observed 2026-12-26T01:09:48Z at `52f04d47`                                                     | A     |
+| `media_assets` unread                                     | no read path available to this correction                                                                                                    | O     |
+| 0027 and D20                                              | `packages/db/migrations/0027_seed_backfill.sql`, `docs/architecture/decisions.md` at `52f04d47`                                              | A     |
+| the 18 rows handled and returned to `unverified`          | the owner's statement on Telegram, 25 December, 21:30:19 (Cairo)                                                                             | S     |
+| no `verification_audit` insert in the seed                | `packages/db/src/seed.ts` at `52f04d47`                                                                                                      | A     |
+
+## What this correction did not do
+
+It read no database, no deployment beyond the public HTML sample above, and no admin console. It changed
+no code, data, migration, display state or licence record. It closed no open item and added no figure of
+its own.

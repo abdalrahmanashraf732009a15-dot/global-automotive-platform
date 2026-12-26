@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { PREVIEW_ROBOTS_HEADER, isPreviewDeployment } from './scripts/preview-mode.mjs';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -92,7 +93,20 @@ export default withNextIntl(
      */
     htmlLimitedBots: /.*/,
     async headers() {
-      return [{ source: '/:path*', headers: [{ key: 'x-gap-build-sha', value: sha }] }];
+      return [
+        {
+          source: '/:path*',
+          headers: [
+            { key: 'x-gap-build-sha', value: sha },
+            /* META-011 item 8: the browser headers every route carries. The preview policy
+               below comes from scripts/preview-mode.mjs, which carries its own tests, so the
+               header a browser gets and the header a test asserts cannot drift apart. */
+            /* META-011: a preview deployment is never indexable. The header is what a crawler
+               honours even when it has already fetched robots.txt somewhere else. */
+            ...(isPreviewDeployment() ? [PREVIEW_ROBOTS_HEADER] : []),
+          ],
+        },
+      ];
     },
   }),
 );

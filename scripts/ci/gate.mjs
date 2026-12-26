@@ -1,0 +1,313 @@
+#!/usr/bin/env node
+// One local command that runs the same gates the CI workflows run, in the same order.
+//
+// Every entry below names the workflow file and the job it stands for. The command is the
+// local equivalent of that job; where no local command exists yet the entry says so instead
+// of running something that looks similar. `--certify=<path>` writes what actually ran, so a
+// claim of equivalence can point at a record instead of a memory of one.
+import { execFileSync } from 'node:child_process';
+
+/**
+ * The CI gates, in the order a change meets them. `ci` is the workflow and job each entry
+ * stands for; `local` is the command that reproduces it here, or null with a note.
+ */
+export const GATE_STEPS = [
+  {
+    id: 'quality',
+    ci: { workflow: 'ci.yml', job: 'Lint, format, types' },
+    local: { command: 'sh', args: ['-c', 'pnpm lint && pnpm format:check && pnpm typecheck'] },
+  },
+  {
+    id: 'dataset',
+    ci: {
+      workflow: 'ci.yml',
+      job: 'Dataset invariants (schema, coverage, row counts, dedupe provenance)',
+    },
+    local: { command: 'pnpm', args: ['validate:all-data:check'] },
+  },
+  {
+    id: 'database',
+    ci: {
+      workflow: 'ci.yml',
+      job: 'Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container',
+    },
+    local: { command: 'sh', args: ['-c', 'pnpm test:db && pnpm db:rollback:test'] },
+    note: 'needs a local postgres 16 with the migrations applied',
+  },
+  {
+    id: 'compose',
+    ci: {
+      workflow: 'ci.yml',
+      job: 'docker compose (postgres 16 + redis healthy, connection test, migrations)',
+    },
+    local: null,
+    note: 'no local equivalent: it starts docker compose, which this machine does not run',
+  },
+  {
+    id: 'api',
+    ci: { workflow: 'ci.yml', job: 'API tests with coverage gate (80%)' },
+    local: { command: 'pnpm', args: ['--filter', '@gap/api', 'test'] },
+  },
+  {
+    id: 'web-build',
+    ci: { workflow: 'ci.yml', job: 'Web build + Storybook build (against the real API)' },
+    local: { command: 'pnpm', args: ['--filter', '@gap/web', 'build'] },
+  },
+  {
+    id: 'a11y-lighthouse',
+    ci: {
+      workflow: 'ci.yml',
+      job: 'axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)',
+    },
+    local: { command: 'pnpm', args: ['--filter', '@gap/web', 'test:a11y'] },
+    note: 'the local run covers axe; the Lighthouse median-of-3 needs a running server and Chrome',
+  },
+  {
+    id: 'admin-e2e',
+    ci: { workflow: 'ci.yml', job: 'Admin console e2e (Playwright) with axe and screenshots' },
+    local: { command: 'pnpm', args: ['--filter', '@gap/web', 'exec', 'playwright', 'test'] },
+    note: 'needs the Playwright browsers and a running API and web server',
+  },
+  {
+    id: 'a11y-pages',
+    ci: { workflow: 'a11y.yml', job: 'axe over every page, ar + en' },
+    local: null,
+    note: 'shares the local axe command with a11y-lighthouse; the every-page sweep needs a running server',
+  },
+  {
+    id: '3d-smoke',
+    ci: { workflow: '3d-ci.yml', job: 'Optimizer smoke (coupe)' },
+    local: null,
+    note: 'no local command yet',
+  },
+  {
+    id: '3d-models',
+    ci: { workflow: '3d-ci.yml', job: 'Optimize the four studio vehicles' },
+    local: null,
+    note: 'no local command yet',
+  },
+  {
+    id: '3d-target',
+    ci: { workflow: '3d-ci.yml', job: 'Achievable-savings target (per model)' },
+    local: null,
+    note: 'no local command yet',
+  },
+];
+
+/** Gates that exist only for wave zero, with no CI job behind them. */
+export const EXTRA_STEPS = [
+  {
+    id: 'phase',
+    ci: null,
+    local: {
+      command: 'sh',
+      args: [
+        '-c',
+        'node --test apps/web/scripts/check-phase.test.mjs && node apps/web/scripts/check-phase.mjs',
+      ],
+    },
+  },
+  {
+    id: 'preview',
+    ci: null,
+    local: { command: 'node', args: ['--test', 'apps/web/scripts/preview-mode.test.mjs'] },
+  },
+  {
+    id: 'web-server-units',
+    ci: null,
+    local: {
+      command: 'node',
+      args: [
+        '--test',
+        '--conditions=react-server',
+        '--experimental-strip-types',
+        'apps/web/tests/image-display-db-url.test.ts',
+        'apps/web/tests/api-trusted-source.test.ts',
+      ],
+    },
+  },
+  {
+    id: 'wave-zero',
+    ci: null,
+    local: {
+      command: 'node',
+      args: ['--test', 'scripts/ci/gate.test.mjs', 'scripts/ci/preview-oidc-guard.test.mjs'],
+    },
+  },
+];
+
+export function allSteps() {
+  return [...GATE_STEPS, ...EXTRA_STEPS];
+}
+
+export function selectSteps(steps, only) {
+  if (!only || only.length === 0) return steps.slice();
+  const known = new Set(steps.map((step) => step.id));
+  const unknown = only.filter((id) => !known.has(id));
+  if (unknown.length > 0) {
+    throw new Error(
+      `unknown gate step(s): ${unknown.join(', ')}. Known steps: ${[...known].join(', ')}`,
+    );
+  }
+  const wanted = new Set(only);
+  return steps.filter((step) => wanted.has(step.id));
+}
+
+export function parseArgs(argv) {
+  const options = { only: [], list: false, dryRun: false, certify: null };
+  for (const arg of argv) {
+    if (arg === '--list') options.list = true;
+    else if (arg === '--dry-run') options.dryRun = true;
+    else if (arg.startsWith('--only=')) {
+      options.only = arg
+        .slice('--only='.length)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    } else if (arg.startsWith('--certify=')) options.certify = arg.slice('--certify='.length);
+    else if (arg.startsWith('--')) throw new Error(`unknown flag: ${arg}`);
+  }
+  return options;
+}
+
+/**
+ * Run the steps in order, stop at the first failure, and record what happened. A step with no
+ * local command is recorded as unmapped: it neither passes nor fails the run, and it keeps the
+ * run from being called complete.
+ */
+export async function runGate({ steps, exec }) {
+  const results = [];
+  for (const step of steps) {
+    if (!step.local) {
+      results.push({
+        id: step.id,
+        ci: step.ci,
+        status: 'unmapped',
+        exitCode: null,
+        ms: 0,
+        note: step.note ?? '',
+      });
+      continue;
+    }
+    const startedAt = Date.now();
+    const code = await exec(step.local.command, step.local.args);
+    const status = code === 0 ? 'pass' : 'fail';
+    results.push({
+      id: step.id,
+      ci: step.ci,
+      status,
+      exitCode: code,
+      ms: Date.now() - startedAt,
+      note: step.note ?? '',
+    });
+    if (code !== 0) break;
+  }
+  const failed = results.find((r) => r.status === 'fail') ?? null;
+  const unmapped = results.filter((r) => r.status === 'unmapped');
+  return { ok: !failed, failed, unmapped, results };
+}
+
+export function formatSummary(results, ok) {
+  const lines = results.map((r) => {
+    const label = `${r.id} <- ${r.ci ? `${r.ci.workflow} / ${r.ci.job}` : 'wave zero'}`;
+    const verdict = r.status === 'pass' ? 'PASS' : r.status === 'fail' ? 'FAIL' : 'NONE';
+    return `${verdict}  ${label}${r.note ? `  (${r.note})` : ''}`;
+  });
+  const passed = results.filter((r) => r.status === 'pass').length;
+  const unmapped = results.filter((r) => r.status === 'unmapped').length;
+  lines.push('');
+  lines.push(
+    ok
+      ? `gate: ${passed}/${results.length} passed, ${unmapped} without a local command`
+      : `gate: stopped at ${results[results.length - 1].id}, ${passed}/${results.length} passed, ${unmapped} without a local command`,
+  );
+  return lines.join('\n');
+}
+
+/** The record of a run: what ran, against which CI job, on which head. */
+export function formatCertificate(results, { headSha, startedAt, ok, unmappedTotal }) {
+  const rows = results.map((r) => {
+    const ci = r.ci ? `${r.ci.workflow} / ${r.ci.job}` : 'wave zero (no CI job)';
+    const verdict =
+      r.status === 'pass' ? 'pass' : r.status === 'fail' ? `fail (exit ${r.exitCode})` : 'not run';
+    return `| ${r.id} | ${ci} | ${verdict} | ${(r.ms / 1000).toFixed(1)}s |${r.note ? ` ${r.note} |` : ' |'}`;
+  });
+  const unmapped = unmappedTotal ?? results.filter((r) => r.status === 'unmapped').length;
+  return [
+    '# Local gate certificate',
+    '',
+    `- head: \`${headSha}\``,
+    `- started: ${startedAt}`,
+    `- result: ${ok ? 'no failing step' : 'a step failed'}`,
+    `- gates without a local command: ${unmapped}`,
+    `- equivalence with CI: **not claimed** while ${unmapped} gate(s) have no local command`,
+    '',
+    '| gate | CI job it stands for | result | time | note |',
+    '|---|---|---|---|---|',
+    ...rows,
+    '',
+  ].join('\n');
+}
+
+function headSha() {
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch {
+    return 'unknown';
+  }
+}
+
+async function main() {
+  const options = parseArgs(process.argv.slice(2));
+  const steps = selectSteps(allSteps(), options.only);
+  if (options.list) {
+    for (const step of steps) {
+      const ci = step.ci ? `${step.ci.workflow} / ${step.ci.job}` : 'wave zero';
+      const local = step.local
+        ? `${step.local.command} ${step.local.args.join(' ')}`
+        : `no local command (${step.note})`;
+      console.log(`${step.id}\t${ci}\t${local}`);
+    }
+    return 0;
+  }
+  if (options.dryRun) {
+    for (const step of steps) {
+      console.log(
+        step.local
+          ? `would run: ${step.id} -> ${step.local.command} ${step.local.args.join(' ')}`
+          : `would skip: ${step.id} (${step.note})`,
+      );
+    }
+    return 0;
+  }
+  const { spawn } = await import('node:child_process');
+  const exec = (command, args) =>
+    new Promise((resolve) => {
+      const child = spawn(command, args, { stdio: 'inherit', shell: false });
+      child.on('error', () => resolve(127));
+      child.on('close', (code) => resolve(code ?? 1));
+    });
+  const startedAt = new Date().toISOString();
+  const { ok, results } = await runGate({ steps, exec });
+  console.log(`\n${formatSummary(results, ok)}`);
+  if (options.certify) {
+    const { writeFileSync } = await import('node:fs');
+    const unmappedTotal = steps.filter((step) => !step.local).length;
+    writeFileSync(
+      options.certify,
+      formatCertificate(results, { headSha: headSha(), startedAt, ok, unmappedTotal }),
+    );
+    console.log(`certificate: ${options.certify}`);
+  }
+  return ok ? 0 : 1;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().then(
+    (code) => process.exit(code),
+    (error) => {
+      console.error(`gate: ${error.message}`);
+      process.exit(2);
+    },
+  );
+}

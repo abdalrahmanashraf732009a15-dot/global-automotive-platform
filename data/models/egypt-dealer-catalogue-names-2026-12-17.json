@@ -1,0 +1,1211 @@
+{
+  "source": "PR #245 feat/m2-wp58-catalog-300 head 6bd563b2 - data/egypt/models/*.json (47 brand files, 301 rows), imported by packages/db/scripts/import-egypt-catalogue.mjs",
+  "read_on": "2026-12-17",
+  "count": 301,
+  "rows": [
+    {
+      "brand": "Alfa Romeo",
+      "name": "TONALE"
+    },
+    {
+      "brand": "Alfa Romeo",
+      "name": "STELVIO"
+    },
+    {
+      "brand": "Alfa Romeo",
+      "name": "GIULIA"
+    },
+    {
+      "brand": "Alfa Romeo",
+      "name": "STELVIO QUADRIFOGLIO"
+    },
+    {
+      "brand": "Alfa Romeo",
+      "name": "GIULIA QUADRIFOGLIO"
+    },
+    {
+      "brand": "Audi",
+      "name": "A6"
+    },
+    {
+      "brand": "Audi",
+      "name": "A3"
+    },
+    {
+      "brand": "Audi",
+      "name": "A5"
+    },
+    {
+      "brand": "Audi",
+      "name": "Q3"
+    },
+    {
+      "brand": "Audi",
+      "name": "Q7"
+    },
+    {
+      "brand": "Audi",
+      "name": "Q8"
+    },
+    {
+      "brand": "BAIC",
+      "name": "BJ30"
+    },
+    {
+      "brand": "BAIC",
+      "name": "BJ60"
+    },
+    {
+      "brand": "BAIC",
+      "name": "BJ80"
+    },
+    {
+      "brand": "BAIC",
+      "name": "BJ40 PLUS"
+    },
+    {
+      "brand": "BAIC",
+      "name": "ALL NEW X7"
+    },
+    {
+      "brand": "BAIC",
+      "name": "X55 II"
+    },
+    {
+      "brand": "BAIC",
+      "name": "X55e"
+    },
+    {
+      "brand": "BAIC",
+      "name": "U5 PLUS"
+    },
+    {
+      "brand": "BAIC",
+      "name": "EU5"
+    },
+    {
+      "brand": "BAIC",
+      "name": "X35"
+    },
+    {
+      "brand": "Bestune",
+      "name": "b70"
+    },
+    {
+      "brand": "Bestune",
+      "name": "t33"
+    },
+    {
+      "brand": "Bestune",
+      "name": "t55"
+    },
+    {
+      "brand": "BMW",
+      "name": "iX3"
+    },
+    {
+      "brand": "BMW",
+      "name": "iX2"
+    },
+    {
+      "brand": "BMW",
+      "name": "iX1"
+    },
+    {
+      "brand": "BMW",
+      "name": "i5"
+    },
+    {
+      "brand": "BMW",
+      "name": "i4"
+    },
+    {
+      "brand": "BMW",
+      "name": "X7"
+    },
+    {
+      "brand": "BMW",
+      "name": "X6"
+    },
+    {
+      "brand": "BMW",
+      "name": "X5"
+    },
+    {
+      "brand": "BMW",
+      "name": "X5 M"
+    },
+    {
+      "brand": "BMW",
+      "name": "X7 M"
+    },
+    {
+      "brand": "BMW",
+      "name": "X3"
+    },
+    {
+      "brand": "BMW",
+      "name": "X2"
+    },
+    {
+      "brand": "BMW",
+      "name": "X1"
+    },
+    {
+      "brand": "BMW",
+      "name": "7 Series"
+    },
+    {
+      "brand": "BMW",
+      "name": "5 Series"
+    },
+    {
+      "brand": "BMW",
+      "name": "4 Series"
+    },
+    {
+      "brand": "BMW",
+      "name": "M4"
+    },
+    {
+      "brand": "BMW",
+      "name": "3 Series"
+    },
+    {
+      "brand": "BMW",
+      "name": "M3"
+    },
+    {
+      "brand": "BMW",
+      "name": "2 Series"
+    },
+    {
+      "brand": "BMW",
+      "name": "1 Series"
+    },
+    {
+      "brand": "BYD",
+      "name": "BYD DOLPHIN SURF"
+    },
+    {
+      "brand": "BYD",
+      "name": "BYD SEALION 6 EV"
+    },
+    {
+      "brand": "BYD",
+      "name": "BYD SEALION 6"
+    },
+    {
+      "brand": "BYD",
+      "name": "BYD ATTO 8"
+    },
+    {
+      "brand": "BYD",
+      "name": "BYD ATTO 2"
+    },
+    {
+      "brand": "BYD",
+      "name": "BYD ATTO 3"
+    },
+    {
+      "brand": "BYD",
+      "name": "BYD DOLPHIN"
+    },
+    {
+      "brand": "Cadillac",
+      "name": "LYRIQ"
+    },
+    {
+      "brand": "Changan",
+      "name": "EADO Plus"
+    },
+    {
+      "brand": "Changan",
+      "name": "CS35 Plus"
+    },
+    {
+      "brand": "Changan",
+      "name": "CS55 Plus"
+    },
+    {
+      "brand": "Changan",
+      "name": "UNI-V"
+    },
+    {
+      "brand": "Changan",
+      "name": "UNI-T"
+    },
+    {
+      "brand": "Changan",
+      "name": "EADO"
+    },
+    {
+      "brand": "Changan",
+      "name": "CS75 PLUS"
+    },
+    {
+      "brand": "Chery",
+      "name": "Arrizo 5"
+    },
+    {
+      "brand": "Chery",
+      "name": "Arrizo 6 GT"
+    },
+    {
+      "brand": "Chery",
+      "name": "Arrizo 8"
+    },
+    {
+      "brand": "Chery",
+      "name": "Tiggo 4 Pro"
+    },
+    {
+      "brand": "Chery",
+      "name": "Tiggo 7 Pro Max"
+    },
+    {
+      "brand": "Chery",
+      "name": "Tiggo 8"
+    },
+    {
+      "brand": "Chevrolet",
+      "name": "CAPTIVA"
+    },
+    {
+      "brand": "Chevrolet",
+      "name": "OPTRA"
+    },
+    {
+      "brand": "Chevrolet",
+      "name": "SPARK EUV"
+    },
+    {
+      "brand": "Chevrolet",
+      "name": "GROOVE"
+    },
+    {
+      "brand": "Chevrolet",
+      "name": "T-Series"
+    },
+    {
+      "brand": "Chevrolet",
+      "name": "N-Series"
+    },
+    {
+      "brand": "Dongfeng",
+      "name": "SHINE"
+    },
+    {
+      "brand": "Dongfeng",
+      "name": "MAGE"
+    },
+    {
+      "brand": "Dongfeng",
+      "name": "MAGE EV"
+    },
+    {
+      "brand": "Dongfeng",
+      "name": "BOX"
+    },
+    {
+      "brand": "Dongfeng",
+      "name": "007"
+    },
+    {
+      "brand": "Dongfeng",
+      "name": "008"
+    },
+    {
+      "brand": "Exeed",
+      "name": "RX"
+    },
+    {
+      "brand": "Exeed",
+      "name": "VX"
+    },
+    {
+      "brand": "Fiat",
+      "name": "Tipo"
+    },
+    {
+      "brand": "Fiat",
+      "name": "500x"
+    },
+    {
+      "brand": "Fiat",
+      "name": "Topolino"
+    },
+    {
+      "brand": "Fiat",
+      "name": "E-Ulysse"
+    },
+    {
+      "brand": "Forthing",
+      "name": "T5 EVO"
+    },
+    {
+      "brand": "Forthing",
+      "name": "U Tour MPV"
+    },
+    {
+      "brand": "Forthing",
+      "name": "T5 EV"
+    },
+    {
+      "brand": "Forthing",
+      "name": "S7 EV"
+    },
+    {
+      "brand": "Forthing",
+      "name": "T5 REEV"
+    },
+    {
+      "brand": "Forthing",
+      "name": "S7 REEV"
+    },
+    {
+      "brand": "Forthing",
+      "name": "V9 PHEV"
+    },
+    {
+      "brand": "Forthing",
+      "name": "Commercial VAN V2 EV"
+    },
+    {
+      "brand": "GAC",
+      "name": "GS4 MAX"
+    },
+    {
+      "brand": "GAC",
+      "name": "EMZOOM"
+    },
+    {
+      "brand": "GAC",
+      "name": "EMPOW"
+    },
+    {
+      "brand": "Geely",
+      "name": "Coolray"
+    },
+    {
+      "brand": "Geely",
+      "name": "Emgrand"
+    },
+    {
+      "brand": "Geely",
+      "name": "Starray"
+    },
+    {
+      "brand": "Geely",
+      "name": "Cityray"
+    },
+    {
+      "brand": "Geely",
+      "name": "GX3 Pro"
+    },
+    {
+      "brand": "Genesis",
+      "name": "GV60"
+    },
+    {
+      "brand": "Genesis",
+      "name": "G80"
+    },
+    {
+      "brand": "Genesis",
+      "name": "GV70"
+    },
+    {
+      "brand": "Genesis",
+      "name": "ELECTRIFIED G80"
+    },
+    {
+      "brand": "Genesis",
+      "name": "G70"
+    },
+    {
+      "brand": "Genesis",
+      "name": "G90"
+    },
+    {
+      "brand": "Genesis",
+      "name": "G70 SHOOTING BRAKE"
+    },
+    {
+      "brand": "Genesis",
+      "name": "GV80"
+    },
+    {
+      "brand": "Genesis",
+      "name": "ELECTRIFIED GV70"
+    },
+    {
+      "brand": "Genesis",
+      "name": "GV80 Coupe"
+    },
+    {
+      "brand": "Haval",
+      "name": "V7"
+    },
+    {
+      "brand": "Haval",
+      "name": "H7 HEV"
+    },
+    {
+      "brand": "Haval",
+      "name": "H6 HEV"
+    },
+    {
+      "brand": "Haval",
+      "name": "Jolion Facelift"
+    },
+    {
+      "brand": "Haval",
+      "name": "New H6"
+    },
+    {
+      "brand": "Honda",
+      "name": "ZR-V"
+    },
+    {
+      "brand": "Honda",
+      "name": "CRV"
+    },
+    {
+      "brand": "Hongqi",
+      "name": "H5"
+    },
+    {
+      "brand": "Hongqi",
+      "name": "New H9"
+    },
+    {
+      "brand": "Hongqi",
+      "name": "OUSADO"
+    },
+    {
+      "brand": "Hongqi",
+      "name": "New HS5 2025"
+    },
+    {
+      "brand": "Hongqi",
+      "name": "HS3"
+    },
+    {
+      "brand": "Hongqi",
+      "name": "HS5"
+    },
+    {
+      "brand": "Hongqi",
+      "name": "E-HS9"
+    },
+    {
+      "brand": "Hongqi",
+      "name": "E-QM5"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "Venue"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "I30 Station Wagon"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "IONIQ 9"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "I30 FB"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "i30 HB"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "IONIQ 5 N"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "Staria"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "IONIQ 6"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "Santa Fe"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "IONIQ 5 FL"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "TUCSON"
+    },
+    {
+      "brand": "Hyundai",
+      "name": "ELANTRA AD"
+    },
+    {
+      "brand": "JAC",
+      "name": "JS8pro"
+    },
+    {
+      "brand": "JAC",
+      "name": "JS6"
+    },
+    {
+      "brand": "JAC",
+      "name": "JS2"
+    },
+    {
+      "brand": "JAC",
+      "name": "JS4"
+    },
+    {
+      "brand": "JAC",
+      "name": "J7"
+    },
+    {
+      "brand": "JAECOO",
+      "name": "J5"
+    },
+    {
+      "brand": "JAECOO",
+      "name": "J7"
+    },
+    {
+      "brand": "JAECOO",
+      "name": "J7 SHS"
+    },
+    {
+      "brand": "JAECOO",
+      "name": "J8"
+    },
+    {
+      "brand": "JAECOO",
+      "name": "J8 SHS"
+    },
+    {
+      "brand": "Jaguar",
+      "name": "E‑PACE"
+    },
+    {
+      "brand": "Jaguar",
+      "name": "F‑PACE"
+    },
+    {
+      "brand": "Jaguar",
+      "name": "I‑PACE"
+    },
+    {
+      "brand": "Jaguar",
+      "name": "F-TYPE"
+    },
+    {
+      "brand": "Jeep",
+      "name": "Grand Cherokee"
+    },
+    {
+      "brand": "Jeep",
+      "name": "Grand Cherokee L"
+    },
+    {
+      "brand": "Jetour",
+      "name": "DASHING"
+    },
+    {
+      "brand": "Jetour",
+      "name": "X70"
+    },
+    {
+      "brand": "Kaiyi",
+      "name": "X3 PRO"
+    },
+    {
+      "brand": "Kaiyi",
+      "name": "X7"
+    },
+    {
+      "brand": "Kaiyi",
+      "name": "X7 phev"
+    },
+    {
+      "brand": "Kaiyi",
+      "name": "E5"
+    },
+    {
+      "brand": "Kaiyi",
+      "name": "E-QUTE 04"
+    },
+    {
+      "brand": "Kaiyi",
+      "name": "E04"
+    },
+    {
+      "brand": "KGM",
+      "name": "Torres"
+    },
+    {
+      "brand": "KGM",
+      "name": "Tivoli"
+    },
+    {
+      "brand": "KGM",
+      "name": "Tivoli XLV"
+    },
+    {
+      "brand": "KGM",
+      "name": "Rexton"
+    },
+    {
+      "brand": "KGM",
+      "name": "Rodius"
+    },
+    {
+      "brand": "KGM",
+      "name": "Actyon Sports"
+    },
+    {
+      "brand": "Kia",
+      "name": "The Sportage"
+    },
+    {
+      "brand": "Kia",
+      "name": "The Carnival"
+    },
+    {
+      "brand": "Kia",
+      "name": "The Sorento"
+    },
+    {
+      "brand": "Kia",
+      "name": "The Seltos"
+    },
+    {
+      "brand": "Kia",
+      "name": "The K4"
+    },
+    {
+      "brand": "Kia",
+      "name": "EV3"
+    },
+    {
+      "brand": "Kia",
+      "name": "EV5"
+    },
+    {
+      "brand": "Kia",
+      "name": "EV6"
+    },
+    {
+      "brand": "Kia",
+      "name": "EV9"
+    },
+    {
+      "brand": "Kia",
+      "name": "PV5 Passenger"
+    },
+    {
+      "brand": "Kia",
+      "name": "PV5 Cargo"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "RANGE ROVER"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "RANGE ROVER SPORT"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "RANGE ROVER VELAR"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "RANGE ROVER EVOQUE"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "DEFENDER 130"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "DEFENDER 110"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "DEFENDER 90"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "DISCOVERY"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "DISCOVERY SPORT"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "RANGE ROVER SPORT SV"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "GLA"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "GLB"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "GLC"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "GLC Coupe"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "GLE"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "GLS"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "G-Class"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "CLA Saloon"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "C-Class Saloon"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "E-Class Saloon"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "S-Class"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "GT Coupe"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "A-Class Saloon"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "EQE Saloon"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "EQS Saloon"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "name": "Mercedes-Maybach S-Class"
+    },
+    {
+      "brand": "MG",
+      "name": "RX5 Plus"
+    },
+    {
+      "brand": "MG",
+      "name": "MG One"
+    },
+    {
+      "brand": "MG",
+      "name": "MG Cyberster"
+    },
+    {
+      "brand": "MG",
+      "name": "MG7"
+    },
+    {
+      "brand": "MG",
+      "name": "New MG5"
+    },
+    {
+      "brand": "MG",
+      "name": "G50 Plus"
+    },
+    {
+      "brand": "MG",
+      "name": "MG RX9"
+    },
+    {
+      "brand": "MG",
+      "name": "All-New MG ZS"
+    },
+    {
+      "brand": "MG",
+      "name": "MG GT"
+    },
+    {
+      "brand": "MG",
+      "name": "HS"
+    },
+    {
+      "brand": "Mitsubishi",
+      "name": "DESTINATOR"
+    },
+    {
+      "brand": "Mitsubishi",
+      "name": "XPANDER"
+    },
+    {
+      "brand": "Mitsubishi",
+      "name": "ECLIPSE CROSS"
+    },
+    {
+      "brand": "Mitsubishi",
+      "name": "OUTLANDER SPORT"
+    },
+    {
+      "brand": "Mitsubishi",
+      "name": "Attrage"
+    },
+    {
+      "brand": "Mitsubishi",
+      "name": "Mirage"
+    },
+    {
+      "brand": "Nissan",
+      "name": "SUNNY"
+    },
+    {
+      "brand": "Nissan",
+      "name": "SENTRA"
+    },
+    {
+      "brand": "Nissan",
+      "name": "X-TRAIL e-POWER"
+    },
+    {
+      "brand": "Nissan",
+      "name": "MAGNITE"
+    },
+    {
+      "brand": "Nissan",
+      "name": "NEW JUKE"
+    },
+    {
+      "brand": "Nissan",
+      "name": "NEW QASHQAI"
+    },
+    {
+      "brand": "Nissan",
+      "name": "ALL-NEW PATROL"
+    },
+    {
+      "brand": "Nissan",
+      "name": "NAVARA SINGLE CAB"
+    },
+    {
+      "brand": "Nissan",
+      "name": "NAVARA DOUBLE CAB"
+    },
+    {
+      "brand": "Peugeot",
+      "name": "2008 SUV"
+    },
+    {
+      "brand": "Peugeot",
+      "name": "408"
+    },
+    {
+      "brand": "Peugeot",
+      "name": "3008"
+    },
+    {
+      "brand": "Peugeot",
+      "name": "5008"
+    },
+    {
+      "brand": "Porsche",
+      "name": "911"
+    },
+    {
+      "brand": "Porsche",
+      "name": "Taycan"
+    },
+    {
+      "brand": "Porsche",
+      "name": "Panamera"
+    },
+    {
+      "brand": "Porsche",
+      "name": "Macan"
+    },
+    {
+      "brand": "Porsche",
+      "name": "Cayenne"
+    },
+    {
+      "brand": "Porsche",
+      "name": "718"
+    },
+    {
+      "brand": "Porsche",
+      "name": "718 Cayman"
+    },
+    {
+      "brand": "Porsche",
+      "name": "718 Boxster"
+    },
+    {
+      "brand": "Renault",
+      "name": "Boreal"
+    },
+    {
+      "brand": "Renault",
+      "name": "Duster"
+    },
+    {
+      "brand": "Renault",
+      "name": "Kardian"
+    },
+    {
+      "brand": "Renault",
+      "name": "Austral"
+    },
+    {
+      "brand": "Renault",
+      "name": "Megane"
+    },
+    {
+      "brand": "Renault",
+      "name": "Taliant"
+    },
+    {
+      "brand": "Seat",
+      "name": "Ibiza"
+    },
+    {
+      "brand": "Seat",
+      "name": "Leon"
+    },
+    {
+      "brand": "Seat",
+      "name": "Ateca"
+    },
+    {
+      "brand": "Seat",
+      "name": "Arona"
+    },
+    {
+      "brand": "Seat",
+      "name": "Tarraco"
+    },
+    {
+      "brand": "Skoda",
+      "name": "OCTAVIA"
+    },
+    {
+      "brand": "Skoda",
+      "name": "Kodiaq"
+    },
+    {
+      "brand": "Skoda",
+      "name": "Superb"
+    },
+    {
+      "brand": "SOUEAST",
+      "name": "S09"
+    },
+    {
+      "brand": "SOUEAST",
+      "name": "S07"
+    },
+    {
+      "brand": "SOUEAST",
+      "name": "S06"
+    },
+    {
+      "brand": "SOUEAST",
+      "name": "S05"
+    },
+    {
+      "brand": "SOUEAST",
+      "name": "S06 DM"
+    },
+    {
+      "brand": "SOUEAST",
+      "name": "S08 DM"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Fronx"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Dzire"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Alto"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Grand Vitara"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "S-Presso"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Jimny"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Ertiga"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Baleno"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Swift"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "New Carry"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Super Carry"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Carry Pick up"
+    },
+    {
+      "brand": "Suzuki",
+      "name": "Carry Microbus"
+    },
+    {
+      "brand": "SWM",
+      "name": "X30 Passenger Van"
+    },
+    {
+      "brand": "SWM",
+      "name": "T-Series Pickup"
+    },
+    {
+      "brand": "Toyota",
+      "name": "Corolla"
+    },
+    {
+      "brand": "Toyota",
+      "name": "Corolla Hybrid"
+    },
+    {
+      "brand": "Toyota",
+      "name": "Camry"
+    },
+    {
+      "brand": "Toyota",
+      "name": "RAV4"
+    },
+    {
+      "brand": "Toyota",
+      "name": "Land Cruiser Prado"
+    },
+    {
+      "brand": "Toyota",
+      "name": "Fortuner"
+    },
+    {
+      "brand": "Toyota",
+      "name": "Hilux"
+    },
+    {
+      "brand": "Toyota",
+      "name": "HiAce"
+    },
+    {
+      "brand": "Toyota",
+      "name": "Coaster"
+    },
+    {
+      "brand": "Volkswagen",
+      "name": "Golf"
+    },
+    {
+      "brand": "Volkswagen",
+      "name": "T-Roc"
+    },
+    {
+      "brand": "Volkswagen",
+      "name": "Tiguan"
+    },
+    {
+      "brand": "Volkswagen",
+      "name": "Touareg"
+    },
+    {
+      "brand": "Volkswagen",
+      "name": "Tayron"
+    },
+    {
+      "brand": "Volvo",
+      "name": "ES90"
+    },
+    {
+      "brand": "Volvo",
+      "name": "EX90"
+    },
+    {
+      "brand": "Volvo",
+      "name": "EX30"
+    },
+    {
+      "brand": "Volvo",
+      "name": "XC90"
+    },
+    {
+      "brand": "XPeng",
+      "name": "P7"
+    },
+    {
+      "brand": "XPeng",
+      "name": "G6"
+    },
+    {
+      "brand": "XPeng",
+      "name": "G9"
+    },
+    {
+      "brand": "XPeng",
+      "name": "X9"
+    },
+    {
+      "brand": "ZEEKR",
+      "name": "ZEEKR 001"
+    },
+    {
+      "brand": "ZEEKR",
+      "name": "ZEEKR X"
+    },
+    {
+      "brand": "ZEEKR",
+      "name": "ZEEKR 7X"
+    }
+  ]
+}

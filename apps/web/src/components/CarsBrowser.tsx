@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
-import type { DisplayState } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
 import type { Facets } from '@/lib/facets';
 import { BODY_CHIP_KEYS, bodyChipLabel, bodyChipText } from '@/lib/body-chip';
@@ -53,8 +52,9 @@ type Props = {
   filters: CatalogueFilters;
   /** True when the URL named a brand this catalogue cannot name. */
   unresolvedMake: boolean;
-  /** The display state the page read from the database (order 027). */
-  display: DisplayState;
+  /** Whether the record allows the catalogue's pictures (order 027). The page
+   *  decides it from the database and hands the grid the decision, never the record. */
+  displayed: boolean;
   completeness?: CompletenessMap;
 };
 
@@ -78,7 +78,7 @@ export function CarsBrowser({
   facets,
   filters,
   unresolvedMake,
-  display,
+  displayed,
 }: Props) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
@@ -154,11 +154,16 @@ export function CarsBrowser({
   return (
     <>
       <div className="cat-top">
-        <form className="cat-search" action={`/${locale}/cars`} method="get" role="search">
+        <form
+          className="cat-search cat-searchbar"
+          action={`/${locale}/cars`}
+          method="get"
+          role="search"
+        >
           {[...searchParams.entries()].map(([name, value], index) => (
             <input key={`${name}-${index}`} type="hidden" name={name} value={value} />
           ))}
-          <label>
+          <label className="cat-searchbar-field">
             <span className="sr-only">{ui('searchLabel')}</span>
             <input
               type="search"
@@ -371,7 +376,7 @@ export function CarsBrowser({
             {t('apply')}
           </button>
 
-          <p className="cat-note">{ui('coverageNote', { models: total })}</p>
+          <p className="cat-note">{ui('coverageNote', { count: total })}</p>
         </aside>
 
         <div className="cat-main">
@@ -415,7 +420,7 @@ export function CarsBrowser({
             <>
               <ul className="vehgrid cat-grid">
                 {items.map((item) => (
-                  <VehicleCard key={item.id} locale={locale} item={item} display={display} />
+                  <VehicleCard key={item.id} locale={locale} item={item} displayed={displayed} />
                 ))}
               </ul>
               {items.some((item) => item.photo) ? (
@@ -431,9 +436,9 @@ export function CarsBrowser({
                   {ui('prevPage')}
                 </Link>
               ) : (
-                <span className="pager-step" aria-hidden="true">
+                <button type="button" className="pager-step" disabled>
                   {ui('prevPage')}
-                </span>
+                </button>
               )}
               {pageWindow(current, pages).map((number, index) =>
                 number === 0 ? (
@@ -456,9 +461,9 @@ export function CarsBrowser({
                   {ui('nextPage')}
                 </Link>
               ) : (
-                <span className="pager-step" aria-hidden="true">
+                <button type="button" className="pager-step" disabled>
                   {ui('nextPage')}
-                </span>
+                </button>
               )}
             </nav>
           ) : null}

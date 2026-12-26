@@ -2694,6 +2694,19 @@ svg {
   color: var(--gap-fg-dim);
   max-width: 68ch;
 }
+/* The services page's one direction to the workshop directory. The global anchor
+   reset strips colour and underline, so this link states both itself: accent ink
+   with an underline that stays on hover while the ink deepens. Focus is the global
+   :focus-visible outline, so its Tab ring matches every other control on the page. */
+.services-workshops-link {
+  color: var(--gap-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.services-workshops-link:hover {
+  color: var(--gap-accent);
+  text-decoration-thickness: 2px;
+}
 .prose section {
   padding-top: var(--gap-space-5);
   border-top: 1px solid var(--gap-line);
@@ -6858,6 +6871,15 @@ body:has(.marketgrid) .sec {
   border-radius: 999px;
   background: var(--gap-accent-soft);
   color: var(--gap-accent-text);
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+}
+
+/* The car page's source badge: one recorded document and a live record. Text only,
+   no pill, no background and no border, so it cannot be read as the body chip
+   beside it or as a status pill. */
+.source-badge {
+  color: var(--gap-fg-dim);
   font-size: var(--gap-text-xs);
   font-weight: 600;
 }

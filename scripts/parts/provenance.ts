@@ -143,6 +143,27 @@ export const SOURCES: readonly SourceDefinition[] = [
     },
   },
   {
+    key: 'ate-drum-brakes-2026',
+    name: 'ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental)',
+    url: 'https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf',
+    notes:
+      'The brake catalogue the ATE feed is read from. Each row cites the printed page. It carries ' +
+      "the part number, the short code, the catalogue's own German name for the component, the " +
+      'make and model series, the platform code, the model years and the engine variant. It carries ' +
+      'no price and no stock.',
+    licence: {
+      licenseType: 'proprietary-source',
+      commercialUseAllowed: false,
+      modificationAllowed: false,
+      attributionRequired: true,
+      redistributionAllowed: false,
+      notes:
+        'Read as evidence that the part and the application exist, and as the source of the part ' +
+        'number, the model series and the model year. Facts are recorded; no page text, image or ' +
+        'logo is copied into the catalogue, and no page of the document is redistributed.',
+    },
+  },
+  {
     key: 'chery-eg-find-us',
     name: 'Chery Egypt (GB Auto) - Find us',
     url: 'https://www.chery-eg.com/en/find_us',

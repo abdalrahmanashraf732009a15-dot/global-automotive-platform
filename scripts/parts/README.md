@@ -3,17 +3,20 @@
 The pipeline that puts parts in the catalogue, the 100 part types it writes first, and the first
 real feed it imports.
 
-| File                              | What it does                                                                                                                                                              |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `categories.ts`                   | The 100 part types and 22 groups. Every type names the English Wikipedia article it was read from and, where the article has one, its Arabic counterpart.                 |
-| `category-seeder.ts`              | Validates that list, then writes it to `product_categories` with its source. `--dry-run` validates with no database.                                                      |
-| `parts-importer.ts`               | Takes a supplier feed and writes `products`. Refuses a row without a source, a category outside the seeded 100, a price with no currency, and the same sku twice.         |
-| `compatibility-builder.ts`        | Turns fitment claims into `compatibility_records`, resolving each claim against the catalogue. A claim whose vehicle is not in the catalogue is reported, not invented.   |
-| `provenance.ts`                   | The closed list of sources a WP21 or WP44 row may name, and the only way these scripts open the database.                                                                 |
-| `catalogue-ngk.ts`                | Reads the NGK 2026-2027 catalogue into the two feeds below: part numbers, and the applications that say what each one fits. Pure functions, so the tests run with no PDF. |
-| `validate-parts.ts`               | The gate on those feeds: every row names a page, every part number is the shape the catalogue prints, no invented category, no duplicate sku or claim. Prints the counts. |
-| `feeds/ngk-2026-spark-plugs.json` | 539 products: one per part number the catalogue's spark plug section prints.                                                                                              |
-| `feeds/ngk-2026-fitments.json`    | 7,260 fitment claims: one per part, make, model series and first model year the catalogue prints.                                                                         |
+| File                                       | What it does                                                                                                                                                              |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `categories.ts`                            | The 100 part types and 22 groups. Every type names the English Wikipedia article it was read from and, where the article has one, its Arabic counterpart.                 |
+| `category-seeder.ts`                       | Validates that list, then writes it to `product_categories` with its source. `--dry-run` validates with no database.                                                      |
+| `parts-importer.ts`                        | Takes a supplier feed and writes `products`. Refuses a row without a source, a category outside the seeded 100, a price with no currency, and the same sku twice.         |
+| `compatibility-builder.ts`                 | Turns fitment claims into `compatibility_records`, resolving each claim against the catalogue. A claim whose vehicle is not in the catalogue is reported, not invented.   |
+| `provenance.ts`                            | The closed list of sources a WP21 or WP44 row may name, and the only way these scripts open the database.                                                                 |
+| `catalogue-ngk.ts`                         | Reads the NGK 2026-2027 catalogue into the two feeds below: part numbers, and the applications that say what each one fits. Pure functions, so the tests run with no PDF. |
+| `validate-parts.ts`                        | The gate on those feeds: every row names a page, every part number is the shape the catalogue prints, no invented category, no duplicate sku or claim. Prints the counts. |
+| `feeds/ngk-2026-spark-plugs.json`          | 539 products: one per part number the catalogue's spark plug section prints.                                                                                              |
+| `feeds/ngk-2026-fitments.json`             | 7,260 fitment claims: one per part, make, model series and first model year the catalogue prints.                                                                         |
+| `catalogue-ate.ts`                         | Reads the ATE brake catalogue the same way: model header, component, one row per engine version. Files only the components the 100 categories cover.                      |
+| `feeds/ate-2026-drum-brakes-products.json` | 440 products: brake shoes and brake drums, the two components the taxonomy covers.                                                                                        |
+| `feeds/ate-2026-drum-brakes-fitments.json` | 1,875 fitment claims across 590 model series and 43 makes.                                                                                                                |
 
 ## The rules the code enforces
 
@@ -49,7 +52,8 @@ pnpm --filter @gap/db exec tsx ../../scripts/parts/catalogue-ngk.ts --text ngk.t
 ```
 
 WP44 is the first real feed: 539 spark plug part numbers and 7,260 sourced applications from the NGK
-2026-2027 catalogue. What the order asked for, what the source prints, and what is blocked are in
+2026-2027 catalogue, and WP44b adds 440 brake parts and 1,875 applications from the ATE drum-brake
+catalogue. What the order asked for, what the source prints, and what is blocked are in
 [../docs/reports/m2-wp44-parts-report.md](../../docs/reports/m2-wp44-parts-report.md). The feed is
 what changes; the rules do not.
 ```

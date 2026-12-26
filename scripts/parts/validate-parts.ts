@@ -22,16 +22,51 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { ATE_DRUM_BRAKES } from './catalogue-ate.js';
 import { CATEGORIES } from './categories.js';
 import { CATALOGUE, type FeedClaim, type FeedPart } from './catalogue-ngk.js';
 import { isIsoDate } from './provenance.js';
 
-export const PRODUCTS_FEED = new URL('./feeds/ngk-2026-spark-plugs.json', import.meta.url);
-export const CLAIMS_FEED = new URL('./feeds/ngk-2026-fitments.json', import.meta.url);
+export interface FeedSource {
+  /** The registered provenance key every row of the feed must carry. */
+  sourceKey: string;
+  /** The document every row must cite a page of. */
+  documentUrl: string;
+  products: URL;
+  claims: URL;
+  /** The shape a part number has in this document; anything else is refused. */
+  partNumber: RegExp;
+}
+
+/**
+ * Every feed the pipeline imports. A feed that is not here is not gated, so this
+ * list is the whole of what `pnpm validate:parts` stands behind.
+ */
+export const FEEDS: readonly FeedSource[] = [
+  {
+    sourceKey: CATALOGUE.key,
+    documentUrl: CATALOGUE.url,
+    products: new URL('./feeds/ngk-2026-spark-plugs.json', import.meta.url),
+    claims: new URL('./feeds/ngk-2026-fitments.json', import.meta.url),
+    // The catalogue's own stock numbers: three to six digits.
+    partNumber: /^\d{3,6}$/,
+  },
+  {
+    sourceKey: ATE_DRUM_BRAKES.key,
+    documentUrl: ATE_DRUM_BRAKES.url,
+    products: new URL('./feeds/ate-2026-drum-brakes-products.json', import.meta.url),
+    claims: new URL('./feeds/ate-2026-drum-brakes-fitments.json', import.meta.url),
+    // ATE prints `03.0137-0150.2`: two digits, a dot, four, a dash, four, a dot, one.
+    partNumber: /^\d{2}\.\d{4}-\d{4}\.\d$/,
+  },
+];
+
+export const PRODUCTS_FEED = FEEDS[0]!.products;
+export const CLAIMS_FEED = FEEDS[0]!.claims;
 
 const CATEGORY_CODES = new Set(CATEGORIES.map((category) => category.code));
-const STOCK_NUMBER = /^\d{3,6}$/;
-const PAGE_URL = new RegExp(`^${CATALOGUE.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}#page=\\d+$`);
+const pageUrlPattern = (documentUrl: string): RegExp =>
+  new RegExp(`^${documentUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}#page=\\d+$`);
 const FIRST_YEAR = 1950;
 const LAST_YEAR = 2027;
 
@@ -47,7 +82,9 @@ export interface PartFeedReport {
 export function validatePartFeeds(
   products: readonly FeedPart[],
   claims: readonly FeedClaim[],
+  feed: Pick<FeedSource, 'sourceKey' | 'documentUrl' | 'partNumber'> = FEEDS[0]!,
 ): PartFeedReport {
+  const PAGE_URL = pageUrlPattern(feed.documentUrl);
   const errors: string[] = [];
   const skus = new Set<string>();
   const numbers = new Set<string>();
@@ -57,14 +94,14 @@ export function validatePartFeeds(
     if (!part.sku?.trim()) errors.push(`${where}: no sku`);
     if (!part.name?.trim()) errors.push(`${where}: no name`);
     if (!part.brand?.trim()) errors.push(`${where}: no brand`);
-    if (!STOCK_NUMBER.test(part.mpn ?? '')) {
-      errors.push(`${where}: "${part.mpn}" is not a stock number the catalogue prints`);
+    if (!feed.partNumber.test(part.mpn ?? '')) {
+      errors.push(`${where}: "${part.mpn}" is not a part number this document prints`);
     }
     if (!CATEGORY_CODES.has(part.category)) {
       errors.push(`${where}: category "${part.category}" is not one of the seeded 100`);
     }
-    if (part.sourceKey !== CATALOGUE.key) {
-      errors.push(`${where}: source key "${part.sourceKey}" is not ${CATALOGUE.key}`);
+    if (part.sourceKey !== feed.sourceKey) {
+      errors.push(`${where}: source key "${part.sourceKey}" is not ${feed.sourceKey}`);
     }
     if (!PAGE_URL.test(part.sourceUrl ?? '')) {
       errors.push(`${where}: source url "${part.sourceUrl}" does not cite a page of the catalogue`);
@@ -117,27 +154,46 @@ export function validatePartFeeds(
   };
 }
 
-/** The committed feeds, parsed. Throws with the file that is not a JSON array. */
-export function readFeeds(): { products: FeedPart[]; claims: FeedClaim[] } {
-  const products = JSON.parse(readFileSync(PRODUCTS_FEED, 'utf8')) as FeedPart[];
-  const claims = JSON.parse(readFileSync(CLAIMS_FEED, 'utf8')) as FeedClaim[];
-  if (!Array.isArray(products)) throw new Error(`${fileURLToPath(PRODUCTS_FEED)} is not an array`);
-  if (!Array.isArray(claims)) throw new Error(`${fileURLToPath(CLAIMS_FEED)} is not an array`);
+/** One committed feed, parsed. Throws with the file that is not a JSON array. */
+export function readFeeds(feed: FeedSource = FEEDS[0]!): {
+  products: FeedPart[];
+  claims: FeedClaim[];
+} {
+  const products = JSON.parse(readFileSync(feed.products, 'utf8')) as FeedPart[];
+  const claims = JSON.parse(readFileSync(feed.claims, 'utf8')) as FeedClaim[];
+  if (!Array.isArray(products)) throw new Error(`${fileURLToPath(feed.products)} is not an array`);
+  if (!Array.isArray(claims)) throw new Error(`${fileURLToPath(feed.claims)} is not an array`);
   return { products, claims };
 }
 
 function main(): void {
-  const { products, claims } = readFeeds();
-  const report = validatePartFeeds(products, claims);
-  for (const error of report.errors) console.error(`FAIL ${error}`);
-  console.log(`source: ${CATALOGUE.title}`);
-  console.log(`read: ${CATALOGUE.url} on ${CATALOGUE.retrievedAt}`);
-  console.log(`products: ${report.products}`);
-  console.log(`fitment claims: ${report.claims}`);
-  console.log(`vehicle makes: ${report.makes}  model series: ${report.vehicles}`);
-  console.log(`catalogue pages cited: ${report.pagesCited}`);
-  if (report.errors.length) {
-    console.error(`${report.errors.length} problem(s) in the feeds`);
+  let errors = 0;
+  let products = 0;
+  let claims = 0;
+  let makes = 0;
+  let vehicles = 0;
+  let pages = 0;
+  for (const feed of FEEDS) {
+    const rows = readFeeds(feed);
+    const report = validatePartFeeds(rows.products, rows.claims, feed);
+    for (const error of report.errors) console.error(`FAIL ${feed.sourceKey}: ${error}`);
+    console.log(`source: ${feed.sourceKey}  ${feed.documentUrl}`);
+    console.log(
+      `  products ${report.products}  claims ${report.claims}  makes ${report.makes}  ` +
+        `model series ${report.vehicles}  pages cited ${report.pagesCited}`,
+    );
+    errors += report.errors.length;
+    products += report.products;
+    claims += report.claims;
+    makes += report.makes;
+    vehicles += report.vehicles;
+    pages += report.pagesCited;
+  }
+  console.log(
+    `total: products ${products}  claims ${claims}  makes ${makes}  model series ${vehicles}  pages ${pages}`,
+  );
+  if (errors) {
+    console.error(`${errors} problem(s) in the feeds`);
     process.exitCode = 1;
     return;
   }

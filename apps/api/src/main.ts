@@ -15,6 +15,12 @@ async function bootstrap(): Promise<void> {
     licensedAssetsConfirmed: process.env.GAP_LICENSED_ASSETS_CONFIRMED,
     webOrigins: cfg.webOrigins,
     nodeEnv: process.env.NODE_ENV,
+    /* META-011: the preview phase is bound to Vercel's own description of this
+       deployment, so a preview value on a production deployment cannot pass. */
+    vercelEnv: process.env.VERCEL_ENV,
+    vercelUrl: process.env.VERCEL_URL,
+    vercelBranchUrl: process.env.VERCEL_BRANCH_URL,
+    publicRegistrationOpen: cfg.publicRegistrationOpen,
   });
   const bootLogger = buildLogger(cfg.logLevel);
   for (const w of proxyStartupWarnings(cfg, process.env.NODE_ENV)) bootLogger.warn(w);

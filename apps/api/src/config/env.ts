@@ -1,5 +1,6 @@
 import { config as loadDotenv } from 'dotenv';
 import { resolve } from 'node:path';
+import { previewLeakedVariables, type Phase } from './phase';
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
@@ -28,6 +29,16 @@ export interface VapidConfig {
 
 export interface AppConfig {
   port: number;
+  /**
+   * The phase this process was configured for, as GAP_PHASE states it. The gate in
+   * assertPhaseAllowed is what refuses a phase; this field is what the process reports.
+   */
+  phase: Phase;
+  /**
+   * Whether public registration is switched on (META-011 preview mode). Closed unless
+   * PUBLIC_REGISTRATION=open, and a preview deployment refuses to boot with it open.
+   */
+  publicRegistrationOpen: boolean;
   databaseUrl: string;
   webOrigins: string[];
   jwtAccessSecret: string;
@@ -50,6 +61,20 @@ export interface AppConfig {
   securityServerRateLimitPerMinute: number;
   /** Auth-route limit per minute (stricter than reads). Sourced from AUTH_RATE_LIMIT_PER_MINUTE, default 10. */
   authRateLimitPerMinute: number;
+  /**
+   * The quota the throttler guard enforces on the eight classified read routes, and the
+   * limit it enforces on login. Sourced from QUOTA_* with the defaults below. A CI run may
+   * raise these through its own entrypoint (apps/api/ci/main.ci.ts); the production
+   * entrypoint reads them from the environment and from nothing else.
+   *
+   */
+  quota: QuotaProfile;
+  /**
+   * The service identities that may claim the service quota, as id -> secret. The client
+   * never names itself: it sends a token, and the identity is whichever configured secret
+   * produced it. Empty by default, so an unconfigured deployment grants no service quota.
+   */
+  quotaServiceTokens: Record<string, string>;
   /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
   mediaDir: string;
   /** Max upload size in bytes. PROPOSED default 10 MB (not owner-approved). */
@@ -89,6 +114,20 @@ export interface AppConfig {
   /** Directory holding this build's migration files, counted when MIGRATIONS_EXPECTED is unset. */
   migrationsDir: string;
   /**
+   * Bearer token a scraper must present to read `/metrics` (META-011 item 8).
+   *
+   * Null is a supported state, not a misconfiguration: it keeps the documented open scrape
+   * path in ops/monitoring/prometheus.yml working. Setting it turns the gate on for the API
+   * and requires the scraper to be configured with the same value.
+   */
+  metricsScrapeToken: string | null;
+  /**
+   * Whether `/api/docs` and `/api/docs-json` are served by a production build (META-011
+   * item 8). Outside production they are always mounted; `public` is the opt-in that keeps
+   * a deployed environment publishing its contract.
+   */
+  openApiDocs: 'off' | 'public';
+  /**
    * Seconds an in-process cache may answer a cacheable public read from memory.
    * 0 turns the in-process layer off and leaves only the Cache-Control header.
    * Never larger than the route's own max-age; the smaller of the two wins.
@@ -97,19 +136,43 @@ export interface AppConfig {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const secret = env.JWT_ACCESS_SECRET ?? '';
+  const phase = ((env.GAP_PHASE ?? '').trim() || 'private') as Phase;
+  const preview = phase === 'preview';
+  /* META-011: a preview deployment reads its own database and its own session secret, and
+     refuses to boot when the production names are present at all. That is structural rather
+     than a promise: the preview cannot fall back to the production values, because it is
+     never given them. The gate in assertPhaseAllowed then checks the rest of the mode. */
+  if (preview) {
+    const leaked = previewLeakedVariables(env);
+    if (leaked.length > 0) {
+      throw new Error(
+        `preview mode: ${leaked.join(' and ')} must not be set in a preview environment. ` +
+          'Set PREVIEW_DATABASE_URL and PREVIEW_JWT_ACCESS_SECRET instead, so a preview can never ' +
+          'read the production database or sign a session with the production secret.',
+      );
+    }
+  }
+  const secret = (preview ? env.PREVIEW_JWT_ACCESS_SECRET : env.JWT_ACCESS_SECRET) ?? '';
   if (secret.length < 32 || secret.startsWith('change-me')) {
-    throw new Error('JWT_ACCESS_SECRET must be set to a random value of at least 32 characters');
+    throw new Error(
+      `${preview ? 'PREVIEW_JWT_ACCESS_SECRET' : 'JWT_ACCESS_SECRET'} must be set to a random value of at least 32 characters`,
+    );
   }
   /* The local fallback below is a development convenience. In production it is a silent
      misconfiguration: the API would start against a database that does not exist, and the
      first request would fail instead of the process refusing to boot. */
-  const databaseUrl = env.DATABASE_URL?.trim();
+  const databaseUrl = (preview ? env.PREVIEW_DATABASE_URL : env.DATABASE_URL)?.trim();
   if (env.NODE_ENV === 'production' && !databaseUrl) {
-    throw new Error('DATABASE_URL must be set explicitly in production');
+    throw new Error(
+      preview
+        ? 'PREVIEW_DATABASE_URL must be set explicitly in a preview deployment'
+        : 'DATABASE_URL must be set explicitly in production',
+    );
   }
   return {
     port: Number(env.API_PORT ?? 4000),
+    phase,
+    publicRegistrationOpen: (env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open',
     databaseUrl: databaseUrl || 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
     webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')
       .split(',')
@@ -138,6 +201,27 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       10,
       1,
     ),
+    quotaServiceTokens: quotaServiceTokens(env.QUOTA_SERVICE_TOKENS),
+    quota: {
+      perIpPerMinute: intAtLeast(
+        'QUOTA_PER_IP_PER_MINUTE',
+        env.QUOTA_PER_IP_PER_MINUTE,
+        QUOTA_DEFAULTS.perIpPerMinute,
+        1,
+      ),
+      perServicePerMinute: intAtLeast(
+        'QUOTA_PER_SERVICE_PER_MINUTE',
+        env.QUOTA_PER_SERVICE_PER_MINUTE,
+        QUOTA_DEFAULTS.perServicePerMinute,
+        1,
+      ),
+      loginPerMinute: intAtLeast(
+        'QUOTA_LOGIN_PER_MINUTE',
+        env.QUOTA_LOGIN_PER_MINUTE,
+        QUOTA_DEFAULTS.loginPerMinute,
+        1,
+      ),
+    },
     mediaDir: env.MEDIA_DIR ?? './.media',
     mediaMaxBytes: intAtLeast(
       'MEDIA_MAX_BYTES',
@@ -157,6 +241,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       : null,
     migrationsDir:
       env.MIGRATIONS_DIR?.trim() || resolve(__dirname, '../../../../packages/db/migrations'),
+    metricsScrapeToken: scrapeToken(env.METRICS_SCRAPE_TOKEN),
+    openApiDocs: openApiDocsMode(env.OPENAPI_DOCS),
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
   };
 }
@@ -226,6 +312,28 @@ function vapidFromEnv(env: NodeJS.ProcessEnv): VapidConfig | null {
   return { publicKey, privateKey, subject };
 }
 
+/**
+ * The metrics scrape token, or null for the documented open path.
+ *
+ * A short value is refused at boot: a one-character token is not a secret, and a deployment
+ * that set one would believe the scrape was protected when it is not.
+ */
+function scrapeToken(raw: string | undefined): string | null {
+  const value = raw?.trim();
+  if (!value) return null;
+  if (value.length < 24) {
+    throw new Error('METRICS_SCRAPE_TOKEN must be at least 24 characters, or unset');
+  }
+  return value;
+}
+
+function openApiDocsMode(raw: string | undefined): 'off' | 'public' {
+  const value = raw?.trim().toLowerCase();
+  if (!value) return 'off';
+  if (value === 'off' || value === 'public') return value;
+  throw new Error(`OPENAPI_DOCS must be "off" or "public" (got "${raw}")`);
+}
+
 function storeErrorMode(raw: string | undefined): 'open' | 'closed' | null {
   if (raw === undefined || raw === '') return null;
   if (raw !== 'open' && raw !== 'closed') {
@@ -247,6 +355,91 @@ export function proxyStartupWarnings(cfg: AppConfig, nodeEnv: string | undefined
     ];
   }
   return [];
+}
+
+/**
+ * The quota profile, and the two pure functions that read it and apply it.
+ *
+ * They are pure on purpose: the CI entrypoint is the only caller of applyQuotaProfile, and
+ * a test can prove what it does to an environment without booting an app, opening a
+ * connection or reading a file.
+ */
+export interface QuotaProfile {
+  perIpPerMinute: number;
+  perServicePerMinute: number;
+  loginPerMinute: number;
+}
+
+export const QUOTA_DEFAULTS: QuotaProfile = {
+  perIpPerMinute: 300,
+  perServicePerMinute: 1000,
+  loginPerMinute: 10,
+};
+
+const QUOTA_KEYS = ['perIpPerMinute', 'perServicePerMinute', 'loginPerMinute'] as const;
+
+/**
+ * Read a quota profile out of parsed JSON. Anything other than an object holding exactly
+ * these three positive integers is refused: a half-read profile would silently change a
+ * limit, and a limit that changed by accident is worse than a run that refused to start.
+ */
+export function readQuotaProfile(raw: unknown): QuotaProfile {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    throw new Error('the quota profile is not an object');
+  }
+  const record = raw as Record<string, unknown>;
+  const extra = Object.keys(record).filter((k) => !(QUOTA_KEYS as readonly string[]).includes(k));
+  if (extra.length) throw new Error(`the quota profile has unknown keys: ${extra.join(',')}`);
+  for (const key of QUOTA_KEYS) {
+    const value = record[key];
+    if (!Number.isInteger(value) || (value as number) < 1) {
+      throw new Error(`the quota profile field ${key} is not a positive integer`);
+    }
+  }
+  return {
+    perIpPerMinute: record.perIpPerMinute as number,
+    perServicePerMinute: record.perServicePerMinute as number,
+    loginPerMinute: record.loginPerMinute as number,
+  };
+}
+
+/** A copy of the environment with the profile written into it. The input is not mutated. */
+export function applyQuotaProfile(
+  env: NodeJS.ProcessEnv,
+  profile: QuotaProfile,
+): NodeJS.ProcessEnv {
+  return {
+    ...env,
+    QUOTA_PER_IP_PER_MINUTE: String(profile.perIpPerMinute),
+    QUOTA_PER_SERVICE_PER_MINUTE: String(profile.perServicePerMinute),
+    QUOTA_LOGIN_PER_MINUTE: String(profile.loginPerMinute),
+  };
+}
+
+/**
+ * The service identities, parsed from a JSON object of id -> secret. A malformed map is
+ * refused at boot: a deployment that meant to grant a service quota and mistyped it would
+ * otherwise run with none and fail in a way nobody could trace back to the typo.
+ */
+function quotaServiceTokens(raw: string | undefined): Record<string, string> {
+  if (raw === undefined || raw.trim() === '') return {};
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error('QUOTA_SERVICE_TOKENS is not JSON');
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    throw new Error('QUOTA_SERVICE_TOKENS must be an object of id -> secret');
+  }
+  const out: Record<string, string> = {};
+  for (const [id, secret] of Object.entries(parsed as Record<string, unknown>)) {
+    if (typeof secret !== 'string' || secret.length < 16) {
+      throw new Error(`QUOTA_SERVICE_TOKENS entry ${id} is not a secret of at least 16 characters`);
+    }
+    out[id] = secret;
+  }
+  return out;
 }
 
 export const APP_CONFIG = Symbol('APP_CONFIG');

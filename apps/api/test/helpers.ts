@@ -7,7 +7,7 @@ import { Writable } from 'node:stream';
 import { Pool } from 'pg';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
-import { AppConfig } from '../src/config/env';
+import { AppConfig, QUOTA_DEFAULTS } from '../src/config/env';
 import { ARGON } from '../src/auth/auth.service';
 import * as webPush from 'web-push';
 import { servedPath } from '../src/config/api-version';
@@ -25,6 +25,8 @@ export const TEST_VAPID = webPush.generateVAPIDKeys();
 export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
   return {
     port: 0,
+    phase: 'private',
+    publicRegistrationOpen: false,
     databaseUrl: process.env.TEST_DATABASE_URL as string,
     webOrigins: ['http://localhost:3000'],
     jwtAccessSecret: TEST_SECRET,
@@ -45,9 +47,15 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     sentryDsn: null,
     expectedMigrations: null,
     migrationsDir: resolve(__dirname, '../../../packages/db/migrations'),
+    /* META-011 item 8: the test config keeps the documented open scrape path and leaves the
+       docs policy at its default; the docs are still mounted because NODE_ENV is 'test'. */
+    metricsScrapeToken: null,
+    openApiDocs: 'off',
     /* Off in tests: a spec that uploads media and then reads the same car back
        must see its own write, not a body cached a moment earlier. The cache
        layer is covered by its own spec, which turns it on deliberately. */
+    quota: QUOTA_DEFAULTS,
+    quotaServiceTokens: {},
     cacheTtlSeconds: 0,
     /* Push is on by default here so the contract suite can exercise the routes that
        need a key pair; a spec that wants the unconfigured deployment passes

@@ -5,6 +5,7 @@ import CarsBrowser from '@/components/CarsBrowser';
 import { ApiTimeoutError, getCatalogueFacets, queryVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { displayState } from '@/lib/image-display-db';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { facetsFromApi, type Facets } from '@/lib/facets';
@@ -127,7 +128,7 @@ export default async function Cars({
           facets={facets}
           filters={filters}
           unresolvedMake={make.asked && !make.resolved}
-          display={display}
+          displayed={isDisplayed(display, ASSET_CARS)}
         />
       )}
     </PageShell>

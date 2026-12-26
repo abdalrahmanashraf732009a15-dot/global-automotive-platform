@@ -15,7 +15,7 @@
  * start, because the web app and the API can be deployed independently.
  */
 
-export const PHASES = ['private', 'public'] as const;
+export const PHASES = ['private', 'preview', 'public'] as const;
 export type Phase = (typeof PHASES)[number];
 
 export interface PhaseInput {
@@ -23,6 +23,14 @@ export interface PhaseInput {
   licensedAssetsConfirmed?: string | undefined;
   webOrigins: string[];
   nodeEnv?: string | undefined;
+  /** Vercel sets VERCEL_ENV to `production`, `preview` or `development`. */
+  vercelEnv?: string | undefined;
+  /** This deployment's own host, without a scheme (Vercel's VERCEL_URL). */
+  vercelUrl?: string | undefined;
+  /** The branch alias host, without a scheme (Vercel's VERCEL_BRANCH_URL). */
+  vercelBranchUrl?: string | undefined;
+  /** Whether public registration is switched on (PUBLIC_REGISTRATION=open). */
+  publicRegistrationOpen?: boolean | undefined;
 }
 
 /** Everything that must be true before a public, commercial deploy is allowed. */
@@ -32,6 +40,60 @@ export const PUBLIC_MODE_REQUIREMENTS = [
   'every web origin must be https and must not be localhost (a real domain, attached on purpose)',
   'zero-spend build phase ended: hosting, domain and any commercial licence is an owner decision',
 ] as const;
+
+/** What `GAP_PHASE=preview` requires, in the order a deployment meets them. */
+export const PREVIEW_MODE_REQUIREMENTS = [
+  'VERCEL_ENV=preview — this mode exists for a Vercel preview deployment and refuses every other environment',
+  "WEB_ORIGIN must be this deployment's own https origin (https://$VERCEL_URL or https://$VERCEL_BRANCH_URL), and nothing else",
+  'public registration stays closed (PUBLIC_REGISTRATION is not "open")',
+  'its own database and session secret (PREVIEW_DATABASE_URL, PREVIEW_JWT_ACCESS_SECRET)',
+] as const;
+
+/**
+ * The production variable names a preview environment must not carry.
+ *
+ * A preview reads PREVIEW_DATABASE_URL and PREVIEW_JWT_ACCESS_SECRET. If the production
+ * names are present at all, the preview could fall back to them, and "separate database and
+ * separate session secret" would be a promise instead of a fact. So the process refuses to
+ * boot with them set, which is checked here and applied in loadConfig.
+ */
+export const PREVIEW_FORBIDDEN_VARIABLES = ['DATABASE_URL', 'JWT_ACCESS_SECRET'] as const;
+
+/** Which of those names a preview environment still carries. Empty means it is clean. */
+export function previewLeakedVariables(env: Record<string, string | undefined>): readonly string[] {
+  return PREVIEW_FORBIDDEN_VARIABLES.filter((name) => (env[name] ?? '').trim().length > 0);
+}
+
+/**
+ * The origins a preview deployment may claim, from Vercel's own variables.
+ *
+ * Two are accepted: the deployment URL, which is unique per deployment, and the branch
+ * alias, which is stable for the branch. Both are this deployment's own host, which is what
+ * "matches the project's preview domain exactly" means here: no wildcard, no list, no
+ * production domain.
+ */
+function previewOrigins(vercelUrl?: string, vercelBranchUrl?: string): string[] {
+  const out: string[] = [];
+  for (const raw of [vercelUrl, vercelBranchUrl]) {
+    const value = (raw ?? '').trim().replace(/\/+$/, '');
+    if (!value) continue;
+    const origin = value.startsWith('http') ? value : `https://${value}`;
+    if (!out.includes(origin)) out.push(origin);
+  }
+  return out;
+}
+
+/** A comparable origin: https, no trailing slash, no path. Null when it is not one. */
+function normaliseOrigin(value: string): string | null {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:') return null;
+    if (url.pathname !== '/' && url.pathname !== '') return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
 
 function isLocal(host: string): boolean {
   return (
@@ -59,7 +121,7 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
   const phase = (rawPhase === '' ? 'private' : rawPhase) as Phase;
   if (!PHASES.includes(phase)) {
     throw new Error(
-      `phase gate: GAP_PHASE must be one of ${PHASES.join(' or ')} (got "${input.phase}"). ` +
+      `phase gate: GAP_PHASE must be one of ${PHASES.slice(0, -1).join(', ')} or ${PHASES[PHASES.length - 1]} (got "${input.phase}"). ` +
         'Refusing to start rather than guess which phase this is.',
     );
   }
@@ -70,7 +132,52 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
     return host === null || !isLocal(host);
   });
 
+  if (phase === 'preview') {
+    const vercelEnv = (input.vercelEnv ?? '').trim();
+    if (vercelEnv !== 'preview') {
+      throw new Error(
+        'phase gate: GAP_PHASE=preview is refused here. This mode exists for a Vercel preview ' +
+          `deployment and requires VERCEL_ENV=preview (got ${vercelEnv === '' ? 'nothing' : `"${vercelEnv}"`}). ` +
+          'A production deployment states GAP_PHASE=public with the licensed-assets flag, or GAP_PHASE=private ' +
+          'for the internal demo.',
+      );
+    }
+    const accepted = previewOrigins(input.vercelUrl, input.vercelBranchUrl);
+    if (accepted.length === 0) {
+      throw new Error(
+        'phase gate: GAP_PHASE=preview needs VERCEL_URL or VERCEL_BRANCH_URL so WEB_ORIGIN can be ' +
+          'checked against this deployment. Refusing to accept an origin it cannot verify.',
+      );
+    }
+    if (origins.length !== 1) {
+      throw new Error(
+        `phase gate: GAP_PHASE=preview requires exactly one WEB_ORIGIN (got ${origins.length}). ` +
+          'A preview serves one origin; a list is a deploy mistake.',
+      );
+    }
+    const given = normaliseOrigin(origins[0] as string);
+    if (given === null || !accepted.includes(given)) {
+      throw new Error(
+        "phase gate: WEB_ORIGIN must be this deployment's own https preview origin. " +
+          `Accepted: ${accepted.join(' or ')} (got "${origins[0]}").`,
+      );
+    }
+    if (input.publicRegistrationOpen) {
+      throw new Error(
+        'phase gate: GAP_PHASE=preview refuses public registration. ' +
+          'PUBLIC_REGISTRATION=open would let a preview create real accounts; set it closed there.',
+      );
+    }
+    return phase;
+  }
+
   if (phase === 'public') {
+    if ((input.vercelEnv ?? '').trim() === 'preview') {
+      throw new Error(
+        'phase gate: GAP_PHASE=public is refused on a Vercel preview deployment (VERCEL_ENV=preview). ' +
+          'A preview is not the public site; use GAP_PHASE=preview there.',
+      );
+    }
     const missing: string[] = [];
     if ((input.licensedAssetsConfirmed ?? '').toLowerCase() !== 'true') {
       missing.push(...PUBLIC_MODE_REQUIREMENTS.slice(0, 3));
@@ -104,7 +211,8 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
     throw new Error(
       'phase gate: GAP_PHASE=private refuses a production origin. ' +
         `These origins are not localhost: ${nonLocal.join(', ')}. ` +
-        'Either serve the private demo on localhost, or set GAP_PHASE=public together with ' +
+        'Either serve the private demo on localhost, set GAP_PHASE=preview on a Vercel preview ' +
+        'deployment, or set GAP_PHASE=public together with ' +
         `GAP_LICENSED_ASSETS_CONFIRMED=true once licensed assets are in place (missing: ${PUBLIC_MODE_REQUIREMENTS[0]}).`,
     );
   }

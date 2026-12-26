@@ -119,12 +119,16 @@ describe('store failure policy (Redis unreachable)', () => {
     expect(res.body.code).toBe('RATE_LIMIT_STORE_UNAVAILABLE');
   });
 
-  it('RATE_LIMIT_ON_STORE_ERROR=open lets /auth/* through as well', async () => {
+  it('RATE_LIMIT_ON_STORE_ERROR=open does not let login through: login never asks that policy', async () => {
     app = await createApp({ redisUrl: 'redis://127.0.0.1:6399', rateLimitOnStoreError: 'open' });
     const res = await request(app.getHttpServer())
       .post(v1('/auth/login'))
       .send({ email: 'x@example.com', password: 'fake-password-not-real-1' });
-    expect(res.status).not.toBe(503);
+    // The route-aware policy is open for the public routes and closed for /auth/*, and an
+    // explicit 'open' overrides both. Login does not consult it at all: a store that does not
+    // answer means no attempt is authenticated, so the refusal is the same either way.
+    expect(res.status).toBe(503);
+    expect(res.body).toMatchObject({ statusCode: 503, code: 'RATE_LIMIT_STORE_UNAVAILABLE' });
   });
 });
 

@@ -89,7 +89,13 @@ with `apps/web/playwright.search-hyphen.config.ts`).
   into the job's own database, after proving the job, the container, the network, the database and
   the role. Run it with `pnpm --filter @gap/db exec tsx src/seed-search-hyphen-fixture.ts`.
 - `packages/db/src/verify-job-database.ts` - the same proof on its own, run before the first
-  migration: `pnpm --filter @gap/db exec tsx src/verify-job-database.ts`.
+  migration: `pnpm --filter @gap/db exec tsx src/verify-job-database.ts`. The order matters: the
+  service container must be proven first; then the connection string is matched as a URL against
+  this job's service, database, role and port before a socket is opened, and none of it is printed;
+  then the address the server reports must be the container's own address on the job's network,
+  exactly. That last check is not loopback: `inet_server_addr()` is the socket inside the container,
+  so it reports the container's address even when the client dialled a published port on this
+  machine.
 - The two CI jobs run the harness by config name:
   `pnpm --filter @gap/web exec playwright test --config=playwright.search-hyphen.config.ts`.
 

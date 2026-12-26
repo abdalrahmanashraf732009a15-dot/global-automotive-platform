@@ -78,13 +78,15 @@ try {
       `the connection is ${identity?.db ?? 'no database'} as ${identity?.role ?? 'no role'}, not ${SERVICE.database} as ${SERVICE.role}`,
     );
   }
-  /* 3. The address the server reports. The container is proven by now, so the only accepted
-     answers are its own address on the job's network, or the loopback this machine's port mapping
-     publishes it on - and nothing else, with no fallback to "probably fine". */
-  if (identity.addr !== container.address && !['127.0.0.1', '::1'].includes(identity.addr ?? '')) {
+  /* 3. The address the server reports, which is the server's own - inet_server_addr() is the
+     socket inside the container, not the host and port this side dialled. So it has to be the
+     container's address on the job's network, exactly. The loopback in DATABASE_URL is the client
+     end of a published port and says nothing about where the server is; accepting it here would
+     accept any server that answered on this machine. */
+  if (identity.addr !== container.address) {
     refuse(
       'target_address_refused',
-      `the connection reports ${identity.addr ?? 'no address'}, which is neither the service container's address nor this machine's loopback`,
+      `the connection reports ${identity.addr ?? 'no address'}, not the service container's address`,
     );
   }
   process.stdout.write(

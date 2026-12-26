@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { ExecutionContext } from '@nestjs/common';
+import { UnauthorizedException, type ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import type { ThrottlerModuleOptions, ThrottlerStorage } from '@nestjs/throttler';
@@ -225,10 +225,22 @@ describe('one request on a covered route costs one quota, and never the flood br
     } as unknown as ExecutionContext;
   }
 
-  function guardFor(config: AppConfig): ClientThrottlerGuard {
+  function guardFor(
+    config: AppConfig,
+    store: Partial<ThrottlerStorage> = {},
+  ): ClientThrottlerGuard {
+    const storage = {
+      increment: async () => ({
+        totalHits: 1,
+        timeToExpire: 60,
+        isBlocked: false,
+        timeToBlockExpire: 0,
+      }),
+      ...store,
+    } as unknown as ThrottlerStorage;
     return new ClientThrottlerGuard(
       {} as ThrottlerModuleOptions,
-      {} as ThrottlerStorage,
+      storage,
       new Reflector(),
       {} as JwtService,
       config,
@@ -274,20 +286,68 @@ describe('one request on a covered route costs one quota, and never the flood br
     ).rejects.toMatchObject({ status: 429 });
   });
 
-  it('login carries two counters: the address and the account', async () => {
+  it('login: an exhausted address is refused 429, with the policy and Retry-After', async () => {
     const g = guardFor(cfg());
-    const one = (email: string, ip: string) =>
-      ({ headers: {}, ip, body: { email } }) as Record<string, unknown>;
+    const one = (email: string, ip: string) => ({ headers: {}, ip, body: { email } });
+    // Two attempts from one address on two different accounts: the address counter is the
+    // one that runs out, so the refusal is the one that is allowed to be visible.
+    await expect(
+      g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.1'), fakeRes())),
+    ).resolves.toBe(true);
+    await expect(
+      g.canActivate(ctx('AuthController', 'login', one('d@e.f', '198.51.100.1'), fakeRes())),
+    ).resolves.toBe(true);
+    const res = fakeRes();
+    await expect(
+      g.canActivate(ctx('AuthController', 'login', one('g@h.i', '198.51.100.1'), res)),
+    ).rejects.toMatchObject({ status: 429 });
+    expect(res.headers['x-rate-limit-policy']).toMatch(/^quota/);
+    expect(res.headers['retry-after']).toBeDefined();
+  });
+
+  it('login: an exhausted account answers like a wrong password, with no policy header', async () => {
+    const g = guardFor(cfg());
+    const one = (email: string, ip: string) => ({ headers: {}, ip, body: { email } });
     await expect(
       g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.1'), fakeRes())),
     ).resolves.toBe(true);
     await expect(
       g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.2'), fakeRes())),
     ).resolves.toBe(true);
-    // A third attempt on the same account is refused even from a new address.
+    const res = fakeRes();
+    const error = await g
+      .canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.3'), res))
+      .catch((e: unknown) => e);
+    expect(error).toMatchObject({ status: 401 });
+    expect((error as UnauthorizedException).getResponse()).toMatchObject({
+      code: 'INVALID_CREDENTIALS',
+      message: 'Email or password is wrong',
+    });
+    expect(res.headers['x-rate-limit-policy']).toBeUndefined();
+    expect(res.headers['retry-after']).toBeUndefined();
+  });
+
+  it('login: an unreachable store still fails closed with 503', async () => {
+    const g = guardFor(cfg(), {
+      increment: async () => {
+        throw new Error('store down');
+      },
+    });
     await expect(
-      g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.3'), fakeRes())),
-    ).rejects.toMatchObject({ status: 429 });
+      g.canActivate(
+        ctx(
+          'AuthController',
+          'login',
+          {
+            headers: {},
+            ip: '198.51.100.9',
+            url: '/api/v1/auth/login',
+            body: { email: 'a@b.c' },
+          },
+          fakeRes(),
+        ),
+      ),
+    ).rejects.toMatchObject({ status: 503 });
   });
 
   it('the edge layer does not count a covered path, so the flood breaker stays at zero', () => {

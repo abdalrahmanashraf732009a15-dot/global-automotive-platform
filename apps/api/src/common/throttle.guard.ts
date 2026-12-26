@@ -5,6 +5,7 @@ import {
   Inject,
   Injectable,
   ServiceUnavailableException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
@@ -115,12 +116,12 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
 
   constructor(
     @Inject(getOptionsToken()) options: ThrottlerModuleOptions,
-    @Inject(getStorageToken()) storageService: ThrottlerStorage,
+    @Inject(getStorageToken()) private readonly store: ThrottlerStorage,
     reflector: Reflector,
     private readonly jwt: JwtService,
     @Inject(APP_CONFIG) private readonly cfg: AppConfig,
   ) {
-    super(options, storageService, reflector);
+    super(options, store, reflector);
     this.quota = cfg.quota ?? QUOTA_DEFAULTS;
     this.ipQuota = new FixedWindowCounter(this.quota.perIpPerMinute);
     this.serviceQuota = new FixedWindowCounter(this.quota.perServicePerMinute);
@@ -140,7 +141,7 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
       const handler = context.getHandler().name;
 
       if (controller === 'AuthController' && handler === 'login') {
-        return this.loginLimit(context);
+        return await this.loginLimit(context);
       }
       const route = quotaRouteFor(controller, handler);
       if (route) return this.quotaLimit(context, route);
@@ -200,24 +201,53 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
    * Login carries two independent counters, and no third: the address it came from and a
    * fingerprint of the account it named. An attacker on one IP cannot spend an account's
    * attempts, and one account cannot be hammered from many addresses unnoticed.
+   *
+   * The two counters answer differently on purpose. An exhausted address is told so - 429,
+   * with the policy and Retry-After every refusal carries. An exhausted account is not:
+   * it gets the same 401 a wrong password gets, with no policy header and no Retry-After,
+   * because a distinct answer would report which account is being held back. Either way the
+   * attempt never reaches the auth service.
+   *
+   * The store is consulted once per attempt before anything else. The counters here are in
+   * memory, so without that probe a store outage would quietly stop being a 503 on the one
+   * route that is closed when the store is down. The probe's own limit is unreachable, so it
+   * refuses nothing by itself; it only makes the outage visible where it already mattered.
    */
-  private loginLimit(context: ExecutionContext): boolean {
+  private async loginLimit(context: ExecutionContext): Promise<boolean> {
     const http = context.switchToHttp();
     const req = http.getRequest<Request>();
     const res = http.getResponse<Response>();
     const limit = this.quota.loginPerMinute;
-    const email = String((req.body as { email?: unknown } | undefined)?.email ?? '');
-    const byIp = this.loginByIp.hit(`auth-ip:${String(req.ip ?? 'unknown')}`);
-    const byAccount = this.loginByAccount.hit(`auth-account:${accountFingerprint(email)}`);
-    const refused = !byIp.allowed ? byIp : !byAccount.allowed ? byAccount : null;
-    if (!refused) return true;
-    return this.refuse(
-      res,
-      'auth',
-      limit,
-      refused.retryAfterSeconds,
-      `Too many login attempts: ${limit} per minute. Retry in ${refused.retryAfterSeconds}s.`,
+    const ip = String(req.ip ?? 'unknown');
+
+    await this.store.increment(
+      `auth-store-probe:${ip}`,
+      60_000,
+      Number.MAX_SAFE_INTEGER,
+      0,
+      'auth-store-probe',
     );
+
+    const byIp = this.loginByIp.hit(`auth-ip:${ip}`);
+    if (!byIp.allowed) {
+      return this.refuse(
+        res,
+        'quota',
+        limit,
+        byIp.retryAfterSeconds,
+        `Too many requests: ${limit} login attempts per minute from one client IP. Retry in ${byIp.retryAfterSeconds}s.`,
+      );
+    }
+
+    const email = String((req.body as { email?: unknown } | undefined)?.email ?? '');
+    const byAccount = this.loginByAccount.hit(`auth-account:${accountFingerprint(email)}`);
+    if (!byAccount.allowed) {
+      throw new UnauthorizedException({
+        code: 'INVALID_CREDENTIALS',
+        message: 'Email or password is wrong',
+      });
+    }
+    return true;
   }
 
   protected async getTracker(req: Record<string, unknown>): Promise<string> {

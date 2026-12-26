@@ -65,7 +65,9 @@ function knownArabicHyphenNames(normalized: string): string {
     .split(' ')
     .map((word) => {
       const spaced = spaceFoldArabicHyphens(word);
-      return spaced !== null && PHRASES.has(spaced) ? spaced : word;
+      /* A compound name the dictionary lists as a phrase, and only one: a single word is never
+         rewritten, so nothing the dictionary knows as one token changes shape here. */
+      return spaced !== null && spaced.includes(' ') && PHRASES.has(spaced) ? spaced : word;
     })
     .join(' ');
 }

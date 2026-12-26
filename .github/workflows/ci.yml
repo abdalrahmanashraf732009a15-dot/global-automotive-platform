@@ -599,3 +599,122 @@ jobs:
           DATABASE_URL: postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev
         run: pnpm db:seed
       - run: docker compose down -v
+
+  # The Arabic search fix is a claim about the pages a shopper opens, so it is checked on the
+  # pages: the app is built and started against a database seeded with the 39 public BMW rows
+  # (apps/web/e2e/fixtures/bmw-39-ids.json, tools/ci/seed-search-hyphen-fixture.mjs) and the
+  # spec reads the card links the pages draw. The same spec runs twice - once on the base
+  # commit, where the hyphenated name must draw nothing, and once on this branch, where both
+  # spellings must draw the same 39 - so the fix is measured against the failure, not asserted.
+  search-hyphen-baseline:
+    name: Arabic search, hyphenated name, on the base commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+      WEB_BASE: http://localhost:3000
+      SEARCH_HYPHEN_EXPECT: baseline
+    steps:
+      - name: The base commit, and the harness from this branch beside it
+        uses: actions/checkout@v4
+        with: { ref: '52f04d473691346c2e4c4c512a0fac30c3c75125' }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.head_ref || github.ref_name }}', path: harness }
+      - run: |
+          cp harness/apps/web/e2e/search-hyphen.spec.ts apps/web/e2e/
+          mkdir -p apps/web/e2e/fixtures
+          cp harness/apps/web/e2e/fixtures/bmw-39-ids.json apps/web/e2e/fixtures/
+          cp harness/tools/ci/seed-search-hyphen-fixture.mjs tools/ci/
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - run: node tools/ci/seed-search-hyphen-fixture.mjs
+      - run: pnpm --filter @gap/api build
+      - name: Start API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4000/health && exit 0
+            sleep 2
+          done
+          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - run: pnpm --filter @gap/web build
+      - name: Start web and wait
+        run: |
+          (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
+            sleep 2
+          done
+          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+      - run: pnpm --filter @gap/web exec playwright install --with-deps chromium
+      - name: The hyphenated Arabic name draws nothing, the spaced one draws the 39
+        run: pnpm --filter @gap/web exec playwright test --project=chromium e2e/search-hyphen.spec.ts
+
+  search-hyphen-candidate:
+    name: Arabic search, hyphenated name, on this branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+      WEB_BASE: http://localhost:3000
+      SEARCH_HYPHEN_EXPECT: candidate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - run: node tools/ci/seed-search-hyphen-fixture.mjs
+      - run: pnpm --filter @gap/api build
+      - name: Start API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4000/health && exit 0
+            sleep 2
+          done
+          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - run: pnpm --filter @gap/web build
+      - name: Start web and wait
+        run: |
+          (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
+            sleep 2
+          done
+          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+      - run: pnpm --filter @gap/web exec playwright install --with-deps chromium
+      - name: Both spellings draw the same 39, and the Latin control keeps its hyphen
+        run: pnpm --filter @gap/web exec playwright test --project=chromium e2e/search-hyphen.spec.ts

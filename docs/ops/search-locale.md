@@ -67,13 +67,23 @@ a separate question from anything about the request.
   to a declared locale; neither is a locale the catalogue stores anything under, and neither
   reaches the API.
 
-## 4. What is proven, and what is not
+## 4. Where it is checked
+
+- `apps/web/e2e/search-hyphen.spec.ts` - the pages themselves, in the Playwright harness CI
+  already runs for the admin console: `/ar/search` and `/en/search`, four pages each, reading the
+  card links the pages draw, with the `lang` attribute asserted. The same file runs twice, on a
+  checkout of the base commit and on this branch, with `SEARCH_HYPHEN_EXPECT` naming which:
+  baseline expects the hyphenated name to draw nothing and the spaced one to draw the 39;
+  candidate expects both to draw the same 39.
+- `apps/api/test/search-hyphen-fixture.spec.ts` - the same fixture through `GET /vehicles`, with
+  the same two modes, page by page.
+- `apps/api/test/search-hyphen.spec.ts` - the boundaries: the Latin hyphen, an unknown Arabic
+  name, a single word the dictionary knows, and the request locale.
+- `tools/ci/seed-search-hyphen-fixture.mjs` - writes the 39 rows and one Mercedes-Benz control
+  into the database the job runs against. It never reads another database.
+
+## 5. What is proven, and what is not
 
 Proven here: the ctype table in section 2, run on two databases created for it.
 
-Not proven here: the two API specs. The API test suite cannot run in the environment this
-branch was written in - the pnpm store has `rxjs` without its `dist` tree, so the Nest app does
-not load, and the `jest` bin is a broken link. Both specs are written to run in the `api` job
-in CI; nothing in this branch claims they passed. The 39 ids in section 1 are the reviewer's
-observation on the baseline, not a measurement of this branch, and no test here asserts a count
-of 39: the assertion is that the two forms agree.
+Not proven here: every test above. They cannot run in the environment this branch was written in - the pnpm store has `rxjs` without its `dist` tree, so the Nest app does not load, and the `jest` bin is a broken link - so they are written for CI and nothing in this branch claims they passed. The 39 ids are the reviewer's observation on the baseline, frozen in `apps/web/e2e/fixtures/bmw-39-ids.json` so the tests assert the exact set; no test asserts a count as the criterion.

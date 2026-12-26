@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { Pool } from 'pg';
 import request from 'supertest';
 import { createApp, pool, v1 } from './helpers';
@@ -25,54 +26,21 @@ import { createApp, pool, v1 } from './helpers';
  * test that runs here asserts the second half only: it cannot check the base commit's
  * behaviour, which is why the comparison is run twice in CI, once per commit.
  */
-const BASELINE_IDS = [
-  '0b26732f-5740-48ec-be5e-83f20d00e15d',
-  '0d7c0ed7-18f5-4a52-b61d-d4bcef582685',
-  '1a1b8a04-4467-4f33-a32e-952197202699',
-  '2838a8ca-2208-4d92-ac83-ccf6ff63f50c',
-  '2e84fcba-b876-48e3-8bba-b7be5a9432e4',
-  '305d9119-f1e5-433a-abe7-0e89b9249a73',
-  '326ca964-1512-4e39-8f03-d30b9b43da88',
-  '3525f0d5-45e3-48f4-b128-3b746c0ddaf8',
-  '4339e96b-2952-42eb-ae8f-73ba10d57a0a',
-  '47117dde-7874-45cb-ba14-0c2bead24294',
-  '528113ba-9735-4724-996b-c74d42926f4d',
-  '54b97fd0-26dd-4514-96df-8abcd0ef141c',
-  '5558bbef-4cb6-425d-b5f0-6fddffa30627',
-  '63d46200-3549-4dd6-b39d-6cb045ec08ac',
-  '65dbb798-39a1-484c-999a-ac8ce5b73e83',
-  '6b428cb3-77cc-4bbf-975d-7663ec71bf14',
-  '758c5d7b-d505-42ef-8965-77ee03a22501',
-  '7a2bd3b5-a6ca-4d7a-b51a-30bfdac3601a',
-  '834156c3-788b-42d7-a894-b7a2509108b9',
-  '8a212397-4eef-4f1c-8f34-c91bdf19ba94',
-  '943bff2e-84a6-4a8d-935f-2ca4caa0f435',
-  '9894c187-aef5-4e2c-9114-1e24df599aaa',
-  'a0dbbb43-3e63-4093-9b2a-cbc7a9938126',
-  'a8ab9ea5-5c4f-47d8-9ad6-9b0757708184',
-  'b4f799d2-47ac-4fad-8394-7eb0fa88eb0f',
-  'b50b0069-0581-4d2c-932a-712820bf6ef0',
-  'bb2bb0cd-5062-4f7b-87a5-b0708d5e2d6b',
-  'c06adbed-d1d0-4e8b-990d-aa26b70d6e1e',
-  'd0310422-5fb9-41c6-9105-f0507423ab0d',
-  'd0c3be3a-40eb-4999-b30a-f1b92431e1e2',
-  'd270fe6b-cc6d-4585-af97-0ea24175b98c',
-  'd552cf61-9089-43ce-9fd9-febfac754cb3',
-  'da53533f-9b97-4eea-aa61-f65b2ef79b95',
-  'e25784d8-27f1-4c30-90ae-11ec2880b912',
-  'e41977db-c72b-4096-96b6-41551cc292fa',
-  'eaf17977-0603-4b11-8286-5fa4d1dd41bd',
-  'ebf15a07-b4ad-46d7-8cfd-920fc812334e',
-  'ec1a5503-4609-4202-b7f2-9b58f57882ee',
-  'fd16434b-49cd-493a-a393-c0b53d201098',
-];
+/* One list, read by the seed script, the web spec and this one: the 39 ids the public baseline
+   answers with, kept in apps/web/e2e/fixtures/bmw-39-ids.json so no test restates them. */
+const FIXTURE = JSON.parse(
+  readFileSync(new URL('../../web/e2e/fixtures/bmw-39-ids.json', import.meta.url), 'utf8'),
+) as { querySpaced: string; queryHyphenated: string; ids: string[] };
+const BASELINE_IDS = FIXTURE.ids;
+/** Which commit this run is looking at: on the base commit the hyphenated name answers nothing. */
+const EXPECT = process.env.SEARCH_HYPHEN_EXPECT === 'baseline' ? 'baseline' : 'candidate';
 
 describe('search hyphen fixture', () => {
   let app: INestApplication;
   let db: Pool;
 
-  const BMW_ARABIC = 'بي ام دبليو';
-  const BMW_ARABIC_HYPHEN = 'بي-ام-دبليو';
+  const BMW_ARABIC = FIXTURE.querySpaced;
+  const BMW_ARABIC_HYPHEN = FIXTURE.queryHyphenated;
 
   const ids = {
     market: randomUUID(),
@@ -194,16 +162,23 @@ describe('search hyphen fixture', () => {
     expect(sorted(spaced.ids)).toEqual(sorted(BASELINE_IDS));
   });
 
-  it('the hyphenated name answers exactly the same 39 ids', async () => {
+  it('the hyphenated name answers the same 39 ids, or nothing on the base commit', async () => {
     const hyphenated = await search(BMW_ARABIC_HYPHEN);
     console.log(
-      `"${BMW_ARABIC_HYPHEN}" -> total ${hyphenated.total}, ${hyphenated.ids.length} on the page`,
+      `"${BMW_ARABIC_HYPHEN}" (${EXPECT}) -> total ${hyphenated.total}, ${hyphenated.ids.length} on the page`,
     );
+    if (EXPECT === 'baseline') {
+      /* The failure this branch fixes, asserted rather than assumed: on the base commit the
+         hyphenated name answers nothing at all. */
+      expect(hyphenated.total).toBe(0);
+      expect(hyphenated.ids).toEqual([]);
+      return;
+    }
     expect(hyphenated.total).toBe(BASELINE_IDS.length);
     expect(sorted(hyphenated.ids)).toEqual(sorted(BASELINE_IDS));
   });
 
-  it('both forms agree page by page, 12+12+12+3, on both web locales', async () => {
+  it('both forms agree page by page, 12+12+12+3, for both request locales', async () => {
     for (const locale of ['ar', 'en']) {
       for (const query of [BMW_ARABIC, BMW_ARABIC_HYPHEN]) {
         const pages = [];
@@ -214,7 +189,11 @@ describe('search hyphen fixture', () => {
           `locale ${locale} "${query}": pages ${counts.join('+')} = ${union.length} ids, total ${pages[0].total}`,
         );
         expect(counts).toEqual([12, 12, 12, 3]);
-        expect(union).toEqual(sorted(BASELINE_IDS));
+        if (query === BMW_ARABIC || EXPECT !== 'baseline') {
+          expect(union).toEqual(sorted(BASELINE_IDS));
+        } else {
+          expect(union).toEqual([]);
+        }
       }
     }
   });

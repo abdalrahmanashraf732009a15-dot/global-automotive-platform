@@ -321,6 +321,16 @@ describe('search hyphen', () => {
     expect(unknown.terms).toEqual(['اكس-تريل']);
   });
 
+  it('a single word the dictionary knows is never rewritten', () => {
+    /* The narrowing: only a compound name the dictionary lists as a phrase is read as itself.
+       A one-word entry keeps its spelling even with a hyphen forced into it, so nothing the
+       dictionary knows as one token changes shape here. */
+    const forced = ArabicNormalizer.expandSynonyms('توي-وتا');
+    console.log(`terms for "توي-وتا": ${JSON.stringify(forced.terms)}`);
+    expect(forced.terms).toEqual(['توي-وتا']);
+    expect(ArabicNormalizer.expandSynonyms('تويوتا').terms).toEqual(['toyota', 'تويوتا']);
+  });
+
   it('the request locale does not change which cars come back', async () => {
     const answers = [];
     for (const locale of ['en', 'ar']) {

@@ -64,6 +64,10 @@ describe('search hyphen', () => {
   const BMW_ARABIC_HYPHEN = 'بي-ام-دبليو';
 
   let marketWasThere = false;
+  /* Set only after the scratch target has been proved, and the only thing that lets this spec
+     write - or delete - anything. A cleanup that runs because a file was loaded is how a suite
+     ends up deleting rows from a database it never proved it owned. */
+  let safeToWrite = false;
 
   async function vehicle(
     idsFor: {
@@ -117,17 +121,24 @@ describe('search hyphen', () => {
   }
 
   beforeAll(async () => {
-    app = await createApp();
+    /* The target is proved before the app is even created, so nothing this suite does can reach
+       a database that was not created for it: test/global-setup.ts makes a scratch database per
+       run and hands it over in TEST_DATABASE_URL, and the name it generates is what is checked
+       here. A wrong name throws before createApp, before any insert, and before any cleanup. */
     db = pool();
-
-    /* This spec inserts catalogue rows, so it says out loud which database it is writing to:
-       the scratch database the api suite creates for itself (test/global-setup.ts), never
-       anything else. */
     const target = await db.query<{ db: string; role: string }>(
       'SELECT current_database() AS db, current_user AS role',
     );
     const targetName = target.rows[0]?.db ?? '';
-    expect(targetName).toMatch(/^gap_api_test_/);
+    const targetRole = target.rows[0]?.role ?? '';
+    if (!/^gap_api_test_[0-9a-f]+$/.test(targetName) || targetRole !== 'gap') {
+      throw new Error(
+        `search-hyphen: ${targetName} as ${targetRole} is not this suite's scratch database: refusing to write`,
+      );
+    }
+    safeToWrite = true;
+
+    app = await createApp();
 
     const existing = await db.query(`SELECT id FROM markets WHERE code = 'AE'`);
     marketWasThere = existing.rowCount !== 0;
@@ -210,6 +221,10 @@ describe('search hyphen', () => {
   });
 
   afterAll(async () => {
+    /* No statement runs unless the target was proved. If beforeAll threw - a wrong database, a
+       failed insert - this is a no-op rather than a delete against a database this spec does not
+       own. */
+    if (!safeToWrite) return;
     await db.query(`DELETE FROM translations WHERE id = $1`, [ids.bmwTranslation]);
     await db.query(`DELETE FROM vehicle_configurations WHERE id = ANY($1::uuid[])`, [
       [
@@ -239,7 +254,11 @@ describe('search hyphen', () => {
     ]);
     await db.query(`DELETE FROM transmissions WHERE id = $1`, [ids.bmwTransmission]);
     await db.query(`DELETE FROM drivetrains WHERE id = $1`, [ids.bmwDrivetrain]);
-    if (!marketWasThere) await db.query(`DELETE FROM markets WHERE id = $1`, [ids.market]);
+    /* Only the market this spec created, and only when it created one: the flag is set in the
+       same run, by the same code that inserted the row. */
+    if (!marketWasThere) {
+      await db.query(`DELETE FROM markets WHERE id = $1 AND code = 'AE'`, [ids.market]);
+    }
   });
 
   /** One page of the list search, as the web app asks for it. */

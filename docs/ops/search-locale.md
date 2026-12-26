@@ -69,18 +69,29 @@ a separate question from anything about the request.
 
 ## 4. Where it is checked
 
-- `apps/web/e2e/search-hyphen.spec.ts` - the pages themselves, in the Playwright harness CI
-  already runs for the admin console: `/ar/search` and `/en/search`, four pages each, reading the
-  card links the pages draw, with the `lang` attribute asserted. The same file runs twice, on a
-  checkout of the base commit and on this branch, with `SEARCH_HYPHEN_EXPECT` naming which:
-  baseline expects the hyphenated name to draw nothing and the spaced one to draw the 39;
-  candidate expects both to draw the same 39.
-- `apps/api/test/search-hyphen-fixture.spec.ts` - the same fixture through `GET /vehicles`, with
-  the same two modes, page by page.
-- `apps/api/test/search-hyphen.spec.ts` - the boundaries: the Latin hyphen, an unknown Arabic
-  name, a single word the dictionary knows, and the request locale.
-- `tools/ci/seed-search-hyphen-fixture.mjs` - writes the 39 rows and one Mercedes-Benz control
-  into the database the job runs against. It never reads another database.
+The harness is its own directory with its own config, so the admin console suite never scans it
+(`apps/web/playwright.config.ts` has `testDir: './e2e'`; the harness is `apps/web/e2e-search-hyphen/`
+with `apps/web/playwright.search-hyphen.config.ts`).
+
+- `apps/web/e2e-search-hyphen/search-hyphen.spec.ts` - the pages and the API in one run:
+  `/ar/search` and `/en/search`, four pages each, reading the card links the pages draw, with the
+  `lang` attribute asserted, plus `GET /api/v1/vehicles` asked directly. The same file runs twice,
+  on a checkout of the base commit and on this branch, with `SEARCH_HYPHEN_EXPECT` naming which
+  (and refusing to run without it): baseline expects the hyphenated name to draw nothing and the
+  spaced one to draw the 39; candidate expects both to draw the same 39. The two commits are named
+  separately - `SEARCH_HYPHEN_CODE_SHA` is the code under test, `SEARCH_HYPHEN_HARNESS_SHA` is where
+  the spec came from.
+- `apps/api/test/search-hyphen.spec.ts` - the boundaries, in the api suite: the Latin hyphen, an
+  unknown Arabic name, a single word the dictionary knows, and the request locale. It writes only
+  after proving the database is the scratch one the suite created (`gap_api_test_…`), and its
+  cleanup runs only when that proof passed.
+- `packages/db/src/seed-search-hyphen-fixture.ts` - writes the 39 rows and one Mercedes-Benz control
+  into the job's own database, after proving the job, the container, the network, the database and
+  the role. Run it with `pnpm --filter @gap/db exec tsx src/seed-search-hyphen-fixture.ts`.
+- `packages/db/src/verify-job-database.ts` - the same proof on its own, run before the first
+  migration: `pnpm --filter @gap/db exec tsx src/verify-job-database.ts`.
+- The two CI jobs run the harness by config name:
+  `pnpm --filter @gap/web exec playwright test --config=playwright.search-hyphen.config.ts`.
 
 ## 5. What is proven, and what is not
 

@@ -43,7 +43,7 @@ const JOBS = ['search-hyphen-baseline', 'search-hyphen-candidate'];
 
 const fixture = JSON.parse(
   readFileSync(
-    fileURLToPath(new URL('../../apps/web/e2e/fixtures/bmw-39-ids.json', import.meta.url)),
+    fileURLToPath(new URL('../../../apps/web/e2e/fixtures/bmw-39-ids.json', import.meta.url)),
     'utf8',
   ),
 ) as { querySpaced: string; queryHyphenated: string; ids: string[] };

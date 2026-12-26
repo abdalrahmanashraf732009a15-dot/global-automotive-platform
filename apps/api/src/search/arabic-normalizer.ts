@@ -27,17 +27,19 @@ const LATIN_MARKS = /[\u0300-\u036f]/g;
 /**
  * A hyphen a shopper types between two Arabic letters, and the same name written with spaces.
  *
- * Arabic names are stored with spaces ("بي ام دبليو", the way the Egyptian pages print BMW),
- * and a shopper typing the same name on a keyboard that has no Arabic hyphen habit writes it
- * with one: "بي-ام-دبليو". The folding below does not touch the hyphen - it must not, because
+ * Arabic names are stored with spaces ("بي ام دبليو", the way the Egyptian pages print BMW), and
+ * a shopper typing the same name on a keyboard that has no Arabic hyphen habit writes it with
+ * one: "بي-ام-دبليو". The folding below does not touch the hyphen - it must not, because
  * "X-Trail" and "CR-V" are Latin names whose hyphen carries meaning - so the hyphenated form
  * arrives at the search as one token that is a substring of nothing and, on a database whose
  * ctype gives pg_trgm no Arabic trigrams, matches nothing at all.
  *
- * The fix is additive and stays in the query: a token whose hyphens sit between Arabic letters
- * is searched both as typed and with those hyphens read as spaces. Nothing is rewritten, so a
- * stored Arabic name that really does carry a hyphen still matches the form the shopper typed,
- * and a Latin hyphen is left alone on both sides.
+ * The fix reads the hyphenated spelling as the name itself, and only for a name the synonym
+ * dictionary already lists as a multi-word phrase: "بي-ام-دبليو" becomes "بي ام دبليو" before the
+ * dictionary walk, so the two spellings produce the same terms and the same concepts. Nothing is
+ * added beside the name, so no row can be reached by the hyphenated query that the spaced one
+ * does not reach. A name the dictionary does not know, an Arabic name that really carries a
+ * hyphen ("أكس-تريل") and every Latin token keep the spelling they arrived with.
  */
 const ARABIC_LETTER = '\u0621-\u064A';
 const ARABIC_HYPHEN_BETWEEN_LETTERS = new RegExp(

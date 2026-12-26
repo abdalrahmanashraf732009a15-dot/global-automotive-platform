@@ -120,6 +120,15 @@ describe('search hyphen', () => {
     app = await createApp();
     db = pool();
 
+    /* This spec inserts catalogue rows, so it says out loud which database it is writing to:
+       the scratch database the api suite creates for itself (test/global-setup.ts), never
+       anything else. */
+    const target = await db.query<{ db: string; role: string }>(
+      'SELECT current_database() AS db, current_user AS role',
+    );
+    const targetName = target.rows[0]?.db ?? '';
+    expect(targetName).toMatch(/^gap_api_test_/);
+
     const existing = await db.query(`SELECT id FROM markets WHERE code = 'AE'`);
     marketWasThere = existing.rowCount !== 0;
     if (marketWasThere) ids.market = existing.rows[0].id;

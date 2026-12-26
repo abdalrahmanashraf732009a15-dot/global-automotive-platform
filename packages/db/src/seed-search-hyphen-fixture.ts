@@ -1,5 +1,5 @@
 /**
- * The 39 BMW rows the public baseline answers with, in an isolated database.
+ * The 39 BMW rows the public baseline answers with, in the job's own database.
  *
  * The baseline was observed on the deployed app: "بي ام دبليو" (spaces) answers 39 vehicles
  * across four pages (12+12+12+3) on the web pages and in the API, and "بي-ام-دبليو" (hyphens)
@@ -7,23 +7,46 @@
  * so the tests assert the exact set rather than a count.
  *
  * Only the minimum the search reads is written: a market, a manufacturer, the brand, one model,
- * a generation, a production year, a trim per row, one transmission, one drivetrain, and the
- * Arabic name of the brand as a translation row. Nothing is copied from a database - no dump, no
- * production connection, no personal data - and the rows exist only in the database DATABASE_URL
- * points at. Re-running is a no-op.
+ * a generation, a production year, a trim per row, one transmission, one drivetrain, the Arabic
+ * name of the brand as a translation row, and one Mercedes-Benz row as the Latin control.
+ * Nothing is copied from a database - no dump, no production connection, no personal data.
  *
- *   node tools/ci/seed-search-hyphen-fixture.mjs
+ * Where it may write. This seeder refuses to run outside the CI job that owns the database it
+ * writes to, and it proves the target before the first write, with the same guard the database
+ * test uses (tools/ci/service-identity.mjs): the runner's own job, the service container it
+ * registered, the network that container is attached to, the database name and the role. A
+ * missing identity, a container that is not the one named, a network the container is not on,
+ * or a connection that reaches anything but this job's own service is a refusal, not a warning.
+ * Run it locally against a development database and it will refuse, on purpose.
+ *
+ *   CI=true GITHUB_ACTIONS=true GITHUB_JOB=search-hyphen-candidate \
+ *     CATALOGUE_SERVICE_CONTAINER_ID=… CATALOGUE_SERVICE_NETWORK=… \
+ *     pnpm --filter @gap/db seed:search-hyphen
+ *
+ * Re-running is a no-op.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { databaseUrl } from './env.js';
+import {
+  addressRefusal,
+  annotate,
+  declaredService,
+  readServiceContainerAddress,
+  serviceMetadataRefusal,
+  SERVICE,
+} from '../../../tools/ci/service-identity.mjs';
+
+/** The only jobs this seeder may write in: the two that run the Arabic search comparison. */
+const JOBS = ['search-hyphen-baseline', 'search-hyphen-candidate'];
 
 const fixture = JSON.parse(
   readFileSync(
     fileURLToPath(new URL('../../apps/web/e2e/fixtures/bmw-39-ids.json', import.meta.url)),
     'utf8',
   ),
-);
+) as { querySpaced: string; queryHyphenated: string; ids: string[] };
 
 const ID = {
   manufacturer: 'b0000000-0000-4000-8000-000000000001',
@@ -43,23 +66,53 @@ const ID = {
   mercedesConfiguration: 'b0000000-0000-4000-8000-000000000017',
 };
 
-/**
- * A Latin hyphen that must keep working: Mercedes-Benz is the control beside the Arabic case.
- * A query for it has to answer this one row before and after the fix, so "everything returns
- * nothing on the wrong fixture" cannot pass for a fix.
- */
-const MERCEDES_ID = ID.mercedesConfiguration;
+function refuse(code: string, detail: string): never {
+  annotate('seed-search-hyphen', code);
+  throw new Error(`seed-search-hyphen: ${detail}: refusing to write`);
+}
 
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+/* The job itself. A seeder that writes catalogue rows may only run in the jobs that ask for it. */
+const job = process.env.GITHUB_JOB ?? '';
+const actions = process.env.GITHUB_ACTIONS ?? '';
+if (process.env.CI !== 'true' || actions !== 'true' || !JOBS.includes(job)) {
+  refuse(
+    'wrong_job',
+    `this seeder writes only in CI, in ${JOBS.join(' or ')}; it was asked to run in "${job}" (CI "${process.env.CI ?? ''}", actions "${actions}")`,
+  );
+}
+
+/* The target, before anything is written: this job's own service, database and role. */
+const meta = declaredService();
+const metaProblem = serviceMetadataRefusal(meta);
+if (metaProblem !== null) refuse('service_metadata_invalid', metaProblem);
+const container = readServiceContainerAddress(meta);
+
+const client = new pg.Client({ connectionString: databaseUrl });
 await client.connect();
-
 try {
+  const identity = (
+    await client.query<{ db: string; role: string; addr: string | null }>(
+      'SELECT current_database() AS db, current_user AS role, host(inet_server_addr()) AS addr',
+    )
+  ).rows[0];
+  if (identity?.db !== SERVICE.database || identity?.role !== SERVICE.role) {
+    refuse(
+      'target_mismatch',
+      `the connection is ${identity?.db ?? 'no database'} as ${identity?.role ?? 'no role'}, not ${SERVICE.database} as ${SERVICE.role}`,
+    );
+  }
+  const addressProblem = addressRefusal(identity.addr, container);
+  if (addressProblem !== null) refuse('target_address_refused', addressProblem);
+  process.stdout.write(
+    `seed-search-hyphen: job ${job}, ${identity.db} as ${identity.role} on ${identity.addr ?? 'unix socket'}\n`,
+  );
+
   await client.query('BEGIN');
 
-  const market = await client.query(`SELECT id FROM markets WHERE code = 'AE'`);
+  const market = await client.query<{ id: string }>(`SELECT id FROM markets WHERE code = 'AE'`);
   let marketId = market.rows[0]?.id;
   if (!marketId) {
-    const created = await client.query(
+    const created = await client.query<{ id: string }>(
       `INSERT INTO markets (code, name) VALUES ('AE','United Arab Emirates') RETURNING id`,
     );
     marketId = created.rows[0].id;
@@ -149,12 +202,12 @@ try {
   await client.query(
     `INSERT INTO vehicle_configurations (id, trim_id, transmission_id, drivetrain_id)
      VALUES ($1,$2,$3,$4) ON CONFLICT (id) DO NOTHING`,
-    [MERCEDES_ID, ID.mercedesTrim, ID.transmission, ID.drivetrain],
+    [ID.mercedesConfiguration, ID.mercedesTrim, ID.transmission, ID.drivetrain],
   );
 
   await client.query('COMMIT');
-  console.log(
-    `search hyphen fixture: ${fixture.ids.length} BMW rows and 1 Mercedes-Benz control in place`,
+  process.stdout.write(
+    `seed-search-hyphen: ${fixture.ids.length} BMW rows and 1 Mercedes-Benz control in place\n`,
   );
 } catch (error) {
   await client.query('ROLLBACK');

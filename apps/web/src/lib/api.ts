@@ -1,5 +1,6 @@
 import { apiBase } from './api-base';
 import { apiRequestPolicy, trustedSourceHeaders } from './api-trusted-source';
+import { quotaTokenHeaders } from './api-quota-token';
 export interface VehicleSummary {
   id: string;
   make: string;
@@ -85,7 +86,7 @@ async function apiGet(path: string, revalidate: number): Promise<Response> {
     const url = `${base()}${path}`;
     return await fetch(url, {
       next: { revalidate },
-      headers: await trustedSourceHeaders(url),
+      headers: { ...quotaTokenHeaders(path), ...(await trustedSourceHeaders(url)) },
       ...apiRequestPolicy(process.env),
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });

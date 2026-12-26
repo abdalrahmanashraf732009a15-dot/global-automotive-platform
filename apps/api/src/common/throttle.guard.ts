@@ -4,6 +4,7 @@ import {
   HttpException,
   Inject,
   Injectable,
+  Optional,
   ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -18,8 +19,10 @@ import {
   getStorageToken,
 } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
+import type Redis from 'ioredis';
 import { APP_CONFIG, AppConfig, QUOTA_DEFAULTS, type QuotaProfile } from '../config/env';
 import { FixedWindowCounter } from './throttle/fixed-window';
+import { RATE_LIMIT_REDIS } from './throttle/redis-token';
 import { recordStoreError, resolveStoreErrorMode } from './throttle/store-error';
 
 /** The header a service presents to prove which service it is. */
@@ -116,12 +119,18 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
 
   constructor(
     @Inject(getOptionsToken()) options: ThrottlerModuleOptions,
-    @Inject(getStorageToken()) private readonly store: ThrottlerStorage,
+    @Inject(getStorageToken()) storageService: ThrottlerStorage,
     reflector: Reflector,
     private readonly jwt: JwtService,
     @Inject(APP_CONFIG) private readonly cfg: AppConfig,
+    /**
+     * The shared rate-limit client, or null when no store is configured. Injected only to be
+     * asked whether it answers: nothing is written and no key is read, so the question costs
+     * one round trip and consumes no quota.
+     */
+    @Optional() @Inject(RATE_LIMIT_REDIS) private readonly redis: Redis | null = null,
   ) {
-    super(options, store, reflector);
+    super(options, storageService, reflector);
     this.quota = cfg.quota ?? QUOTA_DEFAULTS;
     this.ipQuota = new FixedWindowCounter(this.quota.perIpPerMinute);
     this.serviceQuota = new FixedWindowCounter(this.quota.perServicePerMinute);
@@ -208,10 +217,11 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
    * because a distinct answer would report which account is being held back. Either way the
    * attempt never reaches the auth service.
    *
-   * The store is consulted once per attempt before anything else. The counters here are in
-   * memory, so without that probe a store outage would quietly stop being a 503 on the one
-   * route that is closed when the store is down. The probe's own limit is unreachable, so it
-   * refuses nothing by itself; it only makes the outage visible where it already mattered.
+   * The store is asked whether it answers before anything else: a PING, not an increment.
+   * The counters here are in memory, so without that question a store outage would quietly
+   * stop being a 503 on the one route that is closed when the store is down. The question
+   * writes nothing, reads no key and consumes no quota - it only makes the outage visible
+   * where it already mattered. With no store configured there is nothing to ask.
    */
   private async loginLimit(context: ExecutionContext): Promise<boolean> {
     const http = context.switchToHttp();
@@ -220,13 +230,7 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
     const limit = this.quota.loginPerMinute;
     const ip = String(req.ip ?? 'unknown');
 
-    await this.store.increment(
-      `auth-store-probe:${ip}`,
-      60_000,
-      Number.MAX_SAFE_INTEGER,
-      0,
-      'auth-store-probe',
-    );
+    if (this.redis) await this.redis.ping();
 
     const byIp = this.loginByIp.hit(`auth-ip:${ip}`);
     if (!byIp.allowed) {

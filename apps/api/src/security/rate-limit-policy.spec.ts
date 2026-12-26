@@ -225,10 +225,7 @@ describe('one request on a covered route costs one quota, and never the flood br
     } as unknown as ExecutionContext;
   }
 
-  function guardFor(
-    config: AppConfig,
-    store: Partial<ThrottlerStorage> = {},
-  ): ClientThrottlerGuard {
+  function guardFor(config: AppConfig, redis: { ping: () => Promise<string> } | null = null) {
     const storage = {
       increment: async () => ({
         totalHits: 1,
@@ -236,7 +233,6 @@ describe('one request on a covered route costs one quota, and never the flood br
         isBlocked: false,
         timeToBlockExpire: 0,
       }),
-      ...store,
     } as unknown as ThrottlerStorage;
     return new ClientThrottlerGuard(
       {} as ThrottlerModuleOptions,
@@ -244,6 +240,7 @@ describe('one request on a covered route costs one quota, and never the flood br
       new Reflector(),
       {} as JwtService,
       config,
+      redis as never,
     );
   }
 
@@ -329,7 +326,7 @@ describe('one request on a covered route costs one quota, and never the flood br
 
   it('login: an unreachable store still fails closed with 503', async () => {
     const g = guardFor(cfg(), {
-      increment: async () => {
+      ping: async () => {
         throw new Error('store down');
       },
     });

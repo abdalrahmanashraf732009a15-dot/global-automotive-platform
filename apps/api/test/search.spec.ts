@@ -469,6 +469,23 @@ describe('search', () => {
     expect(await norm('\u2015C')).toEqual([0x2015, 0x63]);
   });
 
+  it('passes a private-use character through untouched, and still folds the hyphen beside it', async () => {
+    /* Nothing stands in for U+2015/U+2212, so a private-use character in the input is
+       just another character: the database returns U+E000 and U+E001 as they came. The
+       ordinary hyphen next to them is not an exception to the dash rule; it folds to a
+       space like any other member of the class. */
+    const norm = async (value: string) => {
+      const row = await db.query<{ v: string }>('SELECT search_normalize($1) AS v', [value]);
+      return [...row.rows[0].v].map((c) => c.codePointAt(0));
+    };
+    expect(await norm('\uE000')).toEqual([0xe000]);
+    expect(await norm('\uE001')).toEqual([0xe001]);
+    expect(await norm('\uE000\uE001')).toEqual([0xe000, 0xe001]);
+    expect(await norm('A\uE000\u2015\uE001\u2212-B')).toEqual([
+      0x61, 0xe000, 0x2015, 0xe001, 0x2212, 0x20, 0x62,
+    ]);
+  });
+
   it('answers inside the 200 ms budget the order sets', async () => {
     // One call first, so the pool's first connection is not what is measured.
     await search('toyota').expect(200);

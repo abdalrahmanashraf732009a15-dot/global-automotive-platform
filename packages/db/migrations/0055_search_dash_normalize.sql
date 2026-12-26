@@ -35,10 +35,12 @@
 --
 -- U+2015 and U+2212 stay outside the class and stay themselves in the result. The one
 -- stage that would change them is `unaccent()`, which folds both to U+002D; measured on
--- an isolated PostgreSQL 16.16, that is where they change and nowhere else. They cross
--- that single step as private-use sentinels (U+E000 for U+2015, U+E001 for U+2212) and
--- are restored immediately after it. The class is not widened, no other character's
--- result moves, and the API side already leaves both alone.
+-- an isolated PostgreSQL 16.16, that is where they change and nowhere else. The body
+-- cuts the text at those two characters, unaccents the pieces between them, and puts the
+-- characters back between the pieces exactly as they were. No placeholder character is
+-- used anywhere, so an input that contains one is carried through like any other
+-- character and nothing an input holds can collide with the rule. The class is not
+-- widened, and the API side already leaves both alone.
 --
 -- Dependencies: `unaccent` and `pg_trgm` (0011), `normalize(text, NFKC)` (PostgreSQL
 -- 13+, UTF8 database). If the cluster cannot run `normalize()`, this migration must not
@@ -64,67 +66,67 @@
 CREATE OR REPLACE FUNCTION search_normalize(input text) RETURNS text
   LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT
   AS $$
-    SELECT btrim(
-      regexp_replace(
-        /* U+2015 and U+2212 are outside the class, and the rule keeps them as they are.
-           unaccent() does not: it folds both to U+002D, which would fold a character the
-           class deliberately leaves alone. They cross that one step as private-use
-           sentinels (U+E000, U+E001 - no text in this catalogue contains either) and are
-           put back immediately after it, so the class, the order of the stages and every
-           other character's result stay exactly what they were. */
-        translate(
-          lower(
-            public.unaccent(
-              'public.unaccent'::regdictionary,
-              translate(
-                translate(
-                  /* The owner's stage, in the order's own sequence: NFKC, trim, lowercase,
-                     every dash form in the class to a space, whitespace collapsed. The
-                     folding below then runs on its result. Whitespace is written
-                     [[:space:]]+ rather than \s+: the class is the same in PostgreSQL's
-                     regexp engine, and no literal in this body then carries a backslash. */
-                  regexp_replace(
-                    regexp_replace(
-                      regexp_replace(
-                        lower(btrim(normalize(input, NFKC))),
-                        /* The class, per code point: U+2010, U+2011, U+2012, U+2013, U+2014,
-                           U+005F, U+002D. Built with chr() so no literal in this file carries a
-                           backslash or a U& prefix, and neither is read through
-                           standard_conforming_strings. The hyphen is last, so no pair of members
-                           forms a bracket range. */
-                        '[' || chr(8208) || chr(8209) || chr(8210) || chr(8211) || chr(8212)
-                            || chr(95) || chr(45) || ']+',
-                        ' ',
-                        'g'
-                      ),
-                      '[[:space:]]+',
-                      ' ',
-                      'g'
-                    ),
-                    '[' || chr(1611) || '-' || chr(1618) || chr(1619) || '-' || chr(1621)
-                        || chr(1648) || chr(1600) || ']',
-                    '',
-                    'g'
-                  ),
-                  chr(1571) || chr(1573) || chr(1570) || chr(1649) || chr(1577) || chr(1609),
-                  chr(1575) || chr(1575) || chr(1575) || chr(1575) || chr(1607) || chr(1610)
-                ),
-                /* Protect the two characters unaccent would fold. */
-                chr(8213) || chr(8722),
-                chr(57344) || chr(57345)
-            )
-          )
-        ),
-          /* Put them back, unchanged, before the whitespace collapse and the trim. */
-          chr(57344) || chr(57345),
-          chr(8213) || chr(8722)
-        ),
-        '[[:space:]]+', ' ', 'g'
-      )
+    WITH folded AS (
+      SELECT translate(
+               /* The owner's stage, in the order's own sequence: NFKC, trim, lowercase,
+                  every dash form in the class to a space, whitespace collapsed. The
+                  folding below then runs on its result. Whitespace is written
+                  [[:space:]]+ rather than \s+: the class is the same in PostgreSQL's
+                  regexp engine, and no literal in this body then carries a backslash. */
+               regexp_replace(
+                 regexp_replace(
+                   regexp_replace(
+                     lower(btrim(normalize(input, NFKC))),
+                     /* The class, per code point: U+2010, U+2011, U+2012, U+2013, U+2014,
+                        U+005F, U+002D. Built with chr() so no literal in this file carries a
+                        backslash or a U& prefix, and neither is read through
+                        standard_conforming_strings. The hyphen is last, so no pair of members
+                        forms a bracket range. */
+                     '[' || chr(8208) || chr(8209) || chr(8210) || chr(8211) || chr(8212)
+                         || chr(95) || chr(45) || ']+',
+                     ' ',
+                     'g'
+                   ),
+                   '[[:space:]]+',
+                   ' ',
+                   'g'
+                 ),
+                 '[' || chr(1611) || '-' || chr(1618) || chr(1619) || '-' || chr(1621)
+                     || chr(1648) || chr(1600) || ']',
+                 '',
+                 'g'
+               ),
+               chr(1571) || chr(1573) || chr(1570) || chr(1649) || chr(1577) || chr(1609),
+               chr(1575) || chr(1575) || chr(1575) || chr(1575) || chr(1607) || chr(1610)
+             ) AS t
+    ),
+    /* U+2015 and U+2212 are outside the class and the rule keeps them as they are, but
+       unaccent() folds both to U+002D. The text is cut at those two characters, each piece
+       between them is unaccented on its own, and the characters themselves are put back
+       between the pieces in the order they stood. They are passed through as themselves
+       and nothing stands in for them, so a private-use character in the input - or any
+       other character - is carried through untouched and no input can collide with this
+       rule. unaccent.rules has no rule whose source is longer than one character (1,650
+       rules, none multi-character, measured on 16.16), so unaccenting piece by piece is
+       the same as unaccenting the whole and only the two cut characters differ. */
+    pieces AS (
+      SELECT m[1] AS chunk, coalesce(m[2], '') AS sep, o
+      FROM folded,
+           LATERAL regexp_matches(
+             folded.t,
+             '([^' || chr(8213) || chr(8722) || ']*)([' || chr(8213) || chr(8722) || ']?)',
+             'g'
+           ) WITH ORDINALITY AS r(m, o)
     )
+    SELECT btrim(regexp_replace(lower(
+             (SELECT string_agg(
+                       public.unaccent('public.unaccent'::regdictionary, p.chunk) || p.sep,
+                       '' ORDER BY p.o)
+              FROM pieces p)
+           ), '[[:space:]]+', ' ', 'g'))
   $$;
 COMMENT ON FUNCTION search_normalize(text) IS
-  'Arabic/Latin search folding: the owner rule first (NFKC, trim, lowercase, U+002D/U+2010-U+2012/U+2013/U+2014/U+005F to a space, whitespace collapsed), then tashkeel and tatweel out, alef/ta-marbuta/alef-maqsura folded, unaccent, lowercase, whitespace collapsed and trimmed. U+2015 and U+2212 are outside the class and survive unchanged: they cross unaccent as sentinels U+E000/U+E001 and are restored after it. Mirrored by ArabicNormalizer.normalize in apps/api/src/search/arabic-normalizer.ts.';
+  'Arabic/Latin search folding: the owner rule first (NFKC, trim, lowercase, U+002D/U+2010-U+2012/U+2013/U+2014/U+005F to a space, whitespace collapsed), then tashkeel and tatweel out, alef/ta-marbuta/alef-maqsura folded, unaccent, lowercase, whitespace collapsed and trimmed. U+2015 and U+2212 are outside the class and survive unchanged: the text is cut at them, the pieces are unaccented, and they are put back as they were, with no placeholder character anywhere. Mirrored by ArabicNormalizer.normalize in apps/api/src/search/arabic-normalizer.ts.';
 -- 0054's body, with the terms folded before they are compared.
 CREATE OR REPLACE FUNCTION search_catalog(
   p_terms text[],

@@ -96,6 +96,21 @@ describe('normalizeSearchText', () => {
     expect(cps(normalizeSearchText('\u2015C'))).toEqual([0x2015, 0x63]);
   });
 
+  it('passes a private-use character through untouched, so no input collides with the rule', () => {
+    /* U+2015 and U+2212 are carried through as themselves and nothing stands in for them,
+       so a private-use character in the input is just another character. An earlier shape
+       of the rule used U+E000/U+E001 as placeholders and turned a literal one into
+       U+2015/U+2212; this is the assertion that keeps that from coming back. The hyphen
+       beside them is not an exception: it still folds to a space. */
+    const cps = (value: string) => [...value].map((c) => c.codePointAt(0));
+    expect(cps(normalizeSearchText('\uE000'))).toEqual([0xe000]);
+    expect(cps(normalizeSearchText('\uE001'))).toEqual([0xe001]);
+    expect(cps(normalizeSearchText('\uE000\uE001'))).toEqual([0xe000, 0xe001]);
+    expect(cps(normalizeSearchText('A\uE000\u2015\uE001\u2212-B'))).toEqual([
+      0x61, 0xe000, 0x2015, 0xe001, 0x2212, 0x20, 0x62,
+    ]);
+  });
+
   it('is idempotent', () => {
     for (const input of ['بي-ام-دبليو', 'Mercedes-Benz', '  C_Class ', 'C\u2015Class']) {
       const once = normalizeSearchText(input);

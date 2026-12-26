@@ -413,6 +413,62 @@ describe('search', () => {
     }
   });
 
+  it('folds the class the order names to a space, by code point', async () => {
+    /* The class is the order's, exactly: U+002D, U+2010..U+2012, U+2013, U+2014, U+005F.
+       Asserted on code points rather than on text, so a collation or a client encoding
+       cannot make a wrong answer look right. */
+    const norm = async (value: string) => {
+      const row = await db.query<{ v: string }>('SELECT search_normalize($1) AS v', [value]);
+      return [...row.rows[0].v].map((c) => c.codePointAt(0));
+    };
+    const folded = [0x63, 0x20, 0x63, 0x6c, 0x61, 0x73, 0x73]; // c space c l a s s
+    for (const dash of [0x002d, 0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x005f]) {
+      expect({ dash, cps: await norm(`C${String.fromCodePoint(dash)}Class`) }).toEqual({
+        dash,
+        cps: folded,
+      });
+    }
+  });
+
+  it('leaves U+2015 and U+2212 exactly as they are', async () => {
+    /* They are outside the class and stay themselves. unaccent() would fold both to
+       U+002D, so 0055 carries them across that step as sentinels and puts them back; this
+       is the assertion that fails if that protection is ever dropped. NFKC folds the
+       superscript and subscript minus (U+207B, U+208B) onto U+2212 first, so they arrive
+       at the same result without the class widening to them. */
+    const norm = async (value: string) => {
+      const row = await db.query<{ v: string }>('SELECT search_normalize($1) AS v', [value]);
+      return [...row.rows[0].v].map((c) => c.codePointAt(0));
+    };
+    const kept = (mark: number) => [0x63, mark, 0x63, 0x6c, 0x61, 0x73, 0x73];
+    for (const outside of [0x2015, 0x2212]) {
+      expect(await norm(`C${String.fromCodePoint(outside)}Class`)).toEqual(kept(outside));
+    }
+    for (const compat of [0x207b, 0x208b]) {
+      expect(await norm(`C${String.fromCodePoint(compat)}Class`)).toEqual(kept(0x2212));
+    }
+  });
+
+  it('folds a dash inside words and at either end, and leaves U+2015 where it stood', async () => {
+    /* The database ends with a trim, so the space a dash at either end leaves is gone on
+       this side; the API keeps it in normalizeSearchText and trims in ArabicNormalizer,
+       which is what the parity loop above compares. */
+    const norm = async (value: string) => {
+      const row = await db.query<{ v: string }>('SELECT search_normalize($1) AS v', [value]);
+      return [...row.rows[0].v].map((c) => c.codePointAt(0));
+    };
+    expect(await norm('Mercedes\u2014Benz')).toEqual(
+      [...'mercedes benz'].map((c) => c.codePointAt(0)),
+    );
+    expect(await norm('Mercedes\u2015Benz')).toEqual(
+      [...'mercedes\u2015benz'].map((c) => c.codePointAt(0)),
+    );
+    expect(await norm('C-')).toEqual([0x63]);
+    expect(await norm('-C')).toEqual([0x63]);
+    expect(await norm('C\u2015')).toEqual([0x63, 0x2015]);
+    expect(await norm('\u2015C')).toEqual([0x2015, 0x63]);
+  });
+
   it('answers inside the 200 ms budget the order sets', async () => {
     // One call first, so the pool's first connection is not what is measured.
     await search('toyota').expect(200);

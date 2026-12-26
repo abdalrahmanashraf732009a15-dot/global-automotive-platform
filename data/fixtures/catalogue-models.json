@@ -1,0 +1,542 @@
+{
+  "what": "The models the eligible rows of the committed catalogue snapshot name, one entry per (brand, model).",
+  "why": "The importer refuses a model the catalogue does not hold (#288). This fixture seeds exactly the models the eligible snapshot rows look up, by name, in the isolated CI database the snapshot import runs against; it is not read by the application and it is not a source of catalogue data.",
+  "generated_from": "apps/web/src/data/cars-pass.json",
+  "rows": [
+    {
+      "brand": "Alfa Romeo",
+      "model": "Tonale",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "A1",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "A3 Sedan",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "A4",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "A5 Sedan",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "A6 Sedan",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "Q2",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "Q3",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "Q5",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "Q7",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Audi",
+      "model": "Q8",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "BMW",
+      "model": "1 Series",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "BMW",
+      "model": "3 Series",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "BMW",
+      "model": "5 Series",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Citroen",
+      "model": "Berlingo",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Citroen",
+      "model": "C3",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Citroen",
+      "model": "C4",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Citroen",
+      "model": "C4 X",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Citroen",
+      "model": "C5 Aircross",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Citroen",
+      "model": "C5 X",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Cupra",
+      "model": "Formentor",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Cupra",
+      "model": "Leon",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Dacia",
+      "model": "Duster",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "EXEED",
+      "model": "VX",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Fiat",
+      "model": "600",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Honda",
+      "model": "Civic",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Honda",
+      "model": "CR-V",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Honda",
+      "model": "HR-V",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Honda",
+      "model": "Jazz",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Hyundai",
+      "model": "Bayon",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Hyundai",
+      "model": "i10",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Hyundai",
+      "model": "i20",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Hyundai",
+      "model": "Tucson",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Jeep",
+      "model": "Avenger",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Jeep",
+      "model": "Compass",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Jeep",
+      "model": "Renegade",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Kia",
+      "model": "Ceed",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Kia",
+      "model": "EV5",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Kia",
+      "model": "Niro",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Kia",
+      "model": "Picanto",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Kia",
+      "model": "Sportage",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Kia",
+      "model": "Stonic",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Kia",
+      "model": "XCeed",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Lexus",
+      "model": "LBX",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Lexus",
+      "model": "NX",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mazda",
+      "model": "3",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mazda",
+      "model": "CX-30",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mazda",
+      "model": "CX-5",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mazda",
+      "model": "CX-60",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "model": "A-Class",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "model": "B-Class",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "model": "C-Class",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "MG",
+      "model": "Cyberster",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "MG",
+      "model": "GT",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "MG",
+      "model": "HS",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "MG",
+      "model": "MG7",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "MG",
+      "model": "One",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "MG",
+      "model": "RX5 Plus",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mitsubishi",
+      "model": "Eclipse Cross",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Mitsubishi",
+      "model": "Xpander",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Nissan",
+      "model": "Juke",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Nissan",
+      "model": "Micra",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Nissan",
+      "model": "Qashqai",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Nissan",
+      "model": "Sunny",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Nissan",
+      "model": "X-Trail",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Opel",
+      "model": "Corsa",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Opel",
+      "model": "Grandland",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Opel",
+      "model": "Mokka",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Peugeot",
+      "model": "2008",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Peugeot",
+      "model": "208",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Peugeot",
+      "model": "3008",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Peugeot",
+      "model": "5008",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Peugeot",
+      "model": "Rifter",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Renault",
+      "model": "Arkana",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Renault",
+      "model": "Captur",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Renault",
+      "model": "Clio",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Renault",
+      "model": "Duster",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Renault",
+      "model": "Espace",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Renault",
+      "model": "Megane",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Renault",
+      "model": "Taliant",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Seat",
+      "model": "Arona",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Seat",
+      "model": "Ateca",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Seat",
+      "model": "Ibiza",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Seat",
+      "model": "Leon",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Skoda",
+      "model": "Elroq",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Skoda",
+      "model": "Karoq",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Skoda",
+      "model": "Kodiaq",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Skoda",
+      "model": "Superb",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Toyota",
+      "model": "Aygo X",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Toyota",
+      "model": "Corolla",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Toyota",
+      "model": "Corolla Cross",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Toyota",
+      "model": "RAV4",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Toyota",
+      "model": "Yaris",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Toyota",
+      "model": "Yaris Cross",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "Golf",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "Passat",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "Polo",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "T-Cross",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "T-Roc",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "Taigo",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "Tiguan",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "Touran",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volvo",
+      "model": "S60",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volvo",
+      "model": "V90",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volvo",
+      "model": "XC40",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volvo",
+      "model": "XC60",
+      "source": "apps/web/src/data/cars-pass.json"
+    },
+    {
+      "brand": "Volvo",
+      "model": "XC90",
+      "source": "apps/web/src/data/cars-pass.json"
+    }
+  ]
+}

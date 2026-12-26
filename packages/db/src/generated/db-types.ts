@@ -690,6 +690,16 @@ export interface Orders {
   user_id: string;
 }
 
+export interface PasswordResetTokens {
+  created_at: Generated<Timestamp>;
+  expires_at: Timestamp;
+  id: Generated<string>;
+  requested_ip: string | null;
+  token_hash: string;
+  used_at: Timestamp | null;
+  user_id: string;
+}
+
 export interface Payments {
   amount: Numeric;
   created_at: Generated<Timestamp>;
@@ -1053,6 +1063,7 @@ export interface Users {
   last_login_at: Timestamp | null;
   locale_code: string | null;
   password_hash: string | null;
+  session_epoch: Generated<number>;
   status: Generated<AccountStatus>;
   updated_at: Generated<Timestamp>;
 }
@@ -1475,6 +1486,7 @@ export interface DB {
   oauth_accounts: OauthAccounts;
   order_items: OrderItems;
   orders: Orders;
+  password_reset_tokens: PasswordResetTokens;
   payments: Payments;
   pgmigrations: Pgmigrations;
   product_brands: ProductBrands;

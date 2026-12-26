@@ -181,22 +181,55 @@ describe('auth', () => {
   it('login has its own stricter limit of 10 per minute per client', async () => {
     const strict = await createApp({ rateLimitPerMinute: 10_000 });
     try {
-      let last = 0;
+      let last: request.Response | undefined;
       for (let i = 0; i < 11; i++) {
-        last = (
-          await request(strict.getHttpServer())
-            .post(v1('/auth/login'))
-            .set('X-Forwarded-For', '10.200.0.1')
-            .send({ email: 'nobody@example.test', password: 'whatever-123' })
-        ).status;
+        last = await request(strict.getHttpServer())
+          .post(v1('/auth/login'))
+          .set('X-Forwarded-For', '10.200.0.1')
+          .send({ email: 'nobody@example.test', password: 'whatever-123' });
       }
-      expect(last).toBe(429);
-      // a different client is not affected
+      // The address that spent its ten is told so, with the headers every refusal carries.
+      expect(last?.status).toBe(429);
+      expect(last?.headers['x-rate-limit-policy']).toMatch(/^quota/);
+      expect(last?.headers['retry-after']).toBeDefined();
+
+      // The account is held back as well, but a new address is not told which account it is:
+      // the answer is the same 401 a wrong password gets, with no policy header.
       const other = await request(strict.getHttpServer())
         .post(v1('/auth/login'))
         .set('X-Forwarded-For', '10.200.0.2')
         .send({ email: 'nobody@example.test', password: 'whatever-123' });
       expect(other.status).toBe(401);
+      expect(other.body.code).toBe('INVALID_CREDENTIALS');
+      expect(other.headers['x-rate-limit-policy']).toBeUndefined();
+      expect(other.headers['retry-after']).toBeUndefined();
+    } finally {
+      await strict.close();
+    }
+  });
+
+  it('a held-back account never reaches the auth service, even with the right password', async () => {
+    const strict = await createApp({ rateLimitPerMinute: 10_000 });
+    try {
+      // Ten attempts on one account, each from its own address, so the address counter is
+      // never the one that runs out.
+      for (let i = 1; i <= 10; i++) {
+        const r = await request(strict.getHttpServer())
+          .post(v1('/auth/login'))
+          .set('X-Forwarded-For', `10.201.0.${i}`)
+          .send({ email: 'owner@example.test', password: 'not-the-password-1' });
+        expect(r.status).toBe(401);
+      }
+      const blocked = await request(strict.getHttpServer())
+        .post(v1('/auth/login'))
+        .set('X-Forwarded-For', '10.201.0.11')
+        .send({ email: 'owner@example.test', password: PW });
+      // The right password still gets a wrong-password answer and no session: the guard
+      // refused before the service was called.
+      expect(blocked.status).toBe(401);
+      expect(blocked.body.code).toBe('INVALID_CREDENTIALS');
+      expect(blocked.body.access).toBeUndefined();
+      expect(blocked.headers['set-cookie']).toBeUndefined();
     } finally {
       await strict.close();
     }

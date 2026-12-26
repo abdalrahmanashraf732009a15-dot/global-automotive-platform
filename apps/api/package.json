@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "ts-node src/main.ts",
     "build": "tsc -p tsconfig.build.json",
+    "build:ci": "tsc -p tsconfig.ci.json",
     "start": "node dist/main.js",
+    "start:ci": "node dist-ci/ci/main.ci.js",
     "typecheck": "tsc --noEmit",
     "test": "jest --runInBand --coverage",
     "create-user": "ts-node scripts/create-user.ts",

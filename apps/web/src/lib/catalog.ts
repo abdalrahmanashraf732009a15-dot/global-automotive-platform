@@ -14,10 +14,14 @@
  * this module exists to remove.
  */
 import {
+  API_TIMEOUT_MS,
+  ApiStatusError,
+  ApiTimeoutError,
   getVehicle,
   listAllVehicles,
-  listCatalogueFacets,
+  listCatalogueFacetsAnswer,
   listVehicles,
+  listVehiclesAnswer,
   type CatalogueFacetsResponse,
   type VehicleDetail,
   type VehicleFilters,
@@ -36,6 +40,157 @@ export type {
    different fact from a refusal, and a page that says which one happened is
    reading the same module as the data. */
 export { ApiTimeoutError } from './api';
+
+/* The budget the search page's two requests share. A page that waits five seconds for
+   the controls and then five for the list has waited ten, and the visitor sees a page
+   that has not answered. */
+export const SEARCH_BUDGET_MS = API_TIMEOUT_MS;
+
+/**
+ * One redacted line per request: a fixed name, the duration, the outcome and how many
+ * rows came back. Never the url, the query, a header, a cookie or a token — the line is
+ * written to the server log, and a CI job copies it into an artifact anyone can read.
+ */
+function writeLine(
+  rid: string,
+  name: string,
+  ms: number,
+  outcome: string,
+  items: number | null,
+  status: number | null,
+) {
+  console.log(`[search-trace] ${JSON.stringify({ v: 1, rid, name, ms, outcome, items, status })}`);
+}
+
+/**
+ * The HTTP status each answer came back with, keyed by the body the request returned. A
+ * WeakMap, so two renders answering at the same time never read each other's status, and
+ * so nothing is added to a body a page passes on.
+ */
+const ANSWER_STATUS = new WeakMap<object, number>();
+
+function rememberAnswer<T>(body: T, status: number): T {
+  if (body !== null && typeof body === 'object') ANSWER_STATUS.set(body as object, status);
+  return body;
+}
+
+/** The status behind a value, or null when this value never came with one. */
+function answerStatus(value: unknown): number | null {
+  if (value === null || typeof value !== 'object') return null;
+  return ANSWER_STATUS.get(value as object) ?? null;
+}
+
+/** What one page render knows about the requests it started, and what it has logged. */
+export interface SearchTrace {
+  rid: string;
+  requests: Map<string, { startedAt: number; settled: boolean; logged: boolean }>;
+}
+
+export function newSearchTrace(rid: string): SearchTrace {
+  return { rid, requests: new Map() };
+}
+
+/**
+ * Run one request and write its line when it settles — and only then. `logged` closes the
+ * request on its first line, so neither a second settle nor a late settle can write one.
+ */
+export function traced<T>(
+  trace: SearchTrace,
+  name: 'facets' | 'vehicles',
+  run: () => Promise<T>,
+  count: (value: T) => number,
+): Promise<T> {
+  const state = { startedAt: Date.now(), settled: false, logged: false };
+  trace.requests.set(name, state);
+  return run().then(
+    (value) => {
+      state.settled = true;
+      if (!state.logged) {
+        state.logged = true;
+        writeLine(
+          trace.rid,
+          name,
+          Date.now() - state.startedAt,
+          'ok',
+          count(value),
+          answerStatus(value),
+        );
+      }
+      return value;
+    },
+    (error: unknown) => {
+      state.settled = true;
+      if (!state.logged) {
+        state.logged = true;
+        writeLine(
+          trace.rid,
+          name,
+          Date.now() - state.startedAt,
+          error instanceof ApiTimeoutError ? 'timeout' : 'error',
+          null,
+          error instanceof ApiStatusError ? error.status : null,
+        );
+      }
+      throw error;
+    },
+  );
+}
+
+/**
+ * Every request still unsettled when the page stopped waiting is snapshotted as pending:
+ * the page did not see it answer, so it claims no count and no completion for it.
+ */
+function snapshotPending(trace: SearchTrace): void {
+  for (const [name, state] of trace.requests) {
+    if (state.settled || state.logged) continue;
+    state.logged = true;
+    writeLine(trace.rid, name, Date.now() - state.startedAt, 'pending', null, null);
+  }
+}
+
+/**
+ * The state the page reached, in one line, tied to the same render by its id. Written last,
+ * so it seals the snapshot: `reason` is present only when the state is unavailable.
+ */
+export function writeSearchPageLine(
+  trace: SearchTrace,
+  state: 'ready' | 'empty' | 'unavailable',
+  reason: 'timeout' | 'error' | null,
+  total: number,
+  items: number,
+): void {
+  console.log(
+    `[search-trace] ${JSON.stringify({
+      v: 1,
+      rid: trace.rid,
+      name: 'page',
+      state,
+      reason,
+      total,
+      items,
+    })}`,
+  );
+}
+
+/**
+ * The page's own deadline, enforced with a race rather than on the fetch: Next drops the
+ * signal on its cache-revalidation path, so a signal is not a time guarantee, and a race
+ * stops the page waiting without claiming that the abandoned request failed.
+ */
+export async function withinSearchBudget<T>(work: Promise<T>, trace: SearchTrace): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => {
+      snapshotPending(trace);
+      reject(new ApiTimeoutError('/search'));
+    }, SEARCH_BUDGET_MS);
+  });
+  try {
+    return await Promise.race([work, deadline]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
 
 /**
  * Every vehicle the catalogue holds, in the API's own order.
@@ -75,7 +230,8 @@ export async function searchVehicles(
  * one to one onto them (the advanced search).
  */
 export async function queryVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
-  return listVehicles(filters);
+  const { body, status } = await listVehiclesAnswer(filters);
+  return rememberAnswer(body, status);
 }
 
 /**
@@ -136,5 +292,6 @@ export function filterVehicles(
 
 /** The controls the catalogue page offers, from the catalogue itself. */
 export async function getCatalogueFacets(): Promise<CatalogueFacetsResponse> {
-  return listCatalogueFacets();
+  const { body, status } = await listCatalogueFacetsAnswer();
+  return rememberAnswer(body, status);
 }

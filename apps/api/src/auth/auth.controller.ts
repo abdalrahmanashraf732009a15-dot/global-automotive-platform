@@ -1,8 +1,6 @@
 import { Body, Controller, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
 import { ApiCookieAuth, ApiNoContentResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { ApiErrors } from '../common/error-response';
-import { Throttle } from '@nestjs/throttler';
-import { AUTH_THROTTLE } from '../config/auth-throttle';
 import type { CookieOptions, Request, Response } from 'express';
 import { API_PREFIX } from '../config/api-version';
 import { APP_CONFIG, AppConfig } from '../config/env';
@@ -35,9 +33,14 @@ export class AuthController {
     };
   }
 
+  /**
+   * Login is counted by ClientThrottlerGuard, on two counters - the address it came from and
+   * a fingerprint of the account it named - so @Throttle here would be a third count on the
+   * same attempt, at a different limit, over a store the other two do not use. The guard
+   * refuses with the same 429 shape and the same headers.
+   */
   @Post('login')
   @HttpCode(200)
-  @Throttle({ default: AUTH_THROTTLE })
   @ApiErrors(400, 401, 429)
   @ApiOkResponse({
     type: AccessTokenResponse,

@@ -1,5 +1,6 @@
 import { apiBase } from './api-base';
 import { apiRequestPolicy, trustedSourceHeaders } from './api-trusted-source';
+import { quotaTokenHeaders } from './api-quota-token';
 export interface VehicleSummary {
   id: string;
   make: string;
@@ -85,7 +86,7 @@ async function apiGet(path: string, revalidate: number): Promise<Response> {
     const url = `${base()}${path}`;
     return await fetch(url, {
       next: { revalidate },
-      headers: await trustedSourceHeaders(url),
+      headers: { ...quotaTokenHeaders(path), ...(await trustedSourceHeaders(url)) },
       ...apiRequestPolicy(process.env),
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
@@ -148,7 +149,42 @@ export async function listAllVehicles(): Promise<VehicleListResult> {
   return { items, total };
 }
 
-export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
+/**
+ * A non-2xx answer, or an answer that arrived and then failed to parse. The status is the
+ * one the API actually sent, kept so a page can report it without guessing at it.
+ */
+export class ApiStatusError extends Error {
+  constructor(
+    path: string,
+    readonly status: number,
+  ) {
+    super(`API ${path} ${status}`);
+    this.name = 'ApiStatusError';
+  }
+}
+
+/** One answer: the body the caller wanted, and the status the API sent with it. */
+export interface ApiAnswer<T> {
+  body: T;
+  status: number;
+}
+
+/**
+ * Read one answer. The status is taken before anything is parsed, so a body that does not
+ * parse still reports the status the API sent rather than losing it to the parse error.
+ */
+async function readAnswer<T>(path: string, r: Response): Promise<ApiAnswer<T>> {
+  if (!r.ok) throw new ApiStatusError(path, r.status);
+  try {
+    return { body: (await r.json()) as T, status: r.status };
+  } catch {
+    throw new ApiStatusError(path, r.status);
+  }
+}
+
+export async function listVehiclesAnswer(
+  filters: VehicleFilters = {},
+): Promise<ApiAnswer<VehicleListResult>> {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(filters)) {
     /* An unset filter is left out; a zero is a value the visitor asked for
@@ -167,8 +203,11 @@ export async function listVehicles(filters: VehicleFilters = {}): Promise<Vehicl
   }
   const qs = params.toString();
   const r = await apiGet(`/vehicles${qs ? `?${qs}` : ''}`, 60);
-  if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
-  return r.json();
+  return readAnswer<VehicleListResult>('/vehicles', r);
+}
+
+export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
+  return (await listVehiclesAnswer(filters)).body;
 }
 /** The values the catalogue page's controls offer, as the API publishes them:
  *  every list holds the stored text, unfolded and unmerged. */
@@ -181,10 +220,13 @@ export interface CatalogueFacetsResponse {
   transmissions: string[];
 }
 
-export async function listCatalogueFacets(): Promise<CatalogueFacetsResponse> {
+export async function listCatalogueFacetsAnswer(): Promise<ApiAnswer<CatalogueFacetsResponse>> {
   const r = await apiGet('/catalogue/facets', 60);
-  if (!r.ok) throw new Error(`API /catalogue/facets ${r.status}`);
-  return r.json();
+  return readAnswer<CatalogueFacetsResponse>('/catalogue/facets', r);
+}
+
+export async function listCatalogueFacets(): Promise<CatalogueFacetsResponse> {
+  return (await listCatalogueFacetsAnswer()).body;
 }
 
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {

@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { DestinationStream } from 'pino';
 import { AppConfig } from './config/env';
+import { assertEmailConfig } from './config/email-guard';
 import { ErrorFilter } from './common/error.filter';
 import { buildLogger, httpLogger } from './common/logger';
 import { requestIdMiddleware } from './common/request-id';
@@ -29,6 +30,9 @@ export function configureApp(
 ): void {
   /* WP63: every controller route is served under the version. The health and metrics routes
      are excluded because the deployment polls and scrapes them at their unversioned paths. */
+  /* Account mail has no silent failure mode: a production build without the HTTP
+     transport refuses to start here, before it serves a single request. */
+  assertEmailConfig(cfg);
   app.setGlobalPrefix(API_PREFIX, {
     exclude: UNVERSIONED_ROUTES.map((path) => ({ path, method: RequestMethod.ALL })),
   });

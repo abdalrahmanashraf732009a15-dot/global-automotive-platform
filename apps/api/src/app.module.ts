@@ -15,6 +15,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { AccountsModule } from './accounts/accounts.module';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
+import { EmailModule } from './notifications/email/email.module';
 import { BuildsModule } from './builds/builds.module';
 import { CurrencyModule } from './currency/currency.module';
 import { StudioModule } from './studio/studio.module';
@@ -112,6 +113,7 @@ export class AppModule implements NestModule {
         }),
         DbModule,
         AuthModule,
+        EmailModule,
         AdminModule,
         UsersModule,
         VehiclesModule,

@@ -160,8 +160,16 @@ export class AuthService {
 
   private async accessFor(userId: string): Promise<{ access: string; expiresIn: number }> {
     const roles = await this.users.rolesOf(userId);
+    /* The revocation epoch travels in the token, and the guard compares it with the
+       account's on every authenticated request. That is what lets a password reset end
+       the access tokens already issued instead of waiting out their 15 minutes
+       (auth/session-security.ts raises it; jwt-auth.guard.ts enforces it). */
+    const epoch = await this.db.query<{ session_epoch: number }>(
+      'SELECT session_epoch FROM users WHERE id = $1',
+      [userId],
+    );
     const access = this.jwt.sign(
-      { sub: userId, roles },
+      { sub: userId, roles, ep: epoch[0]?.session_epoch ?? 0 },
       { expiresIn: this.cfg.accessTtlSeconds, algorithm: 'HS256' },
     );
     return { access, expiresIn: this.cfg.accessTtlSeconds };

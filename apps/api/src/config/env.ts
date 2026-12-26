@@ -27,6 +27,30 @@ export interface VapidConfig {
   subject: string;
 }
 
+/** Password reset: link lifetime and the two hourly budgets (owner order, 2026-12-26). */
+export interface PasswordResetConfig {
+  /** Minutes a reset link stays valid. Default 30, the number the order states. */
+  ttlMinutes: number;
+  /** Base URL the link points at. Null = WEB_ORIGIN[0], so the link follows the deployment. */
+  urlBase: string | null;
+  /** Requests allowed per address per hour, counted on a digest of the address. */
+  perEmailPerHour: number;
+  /** Requests allowed per client IP per hour. */
+  perIpPerHour: number;
+}
+
+/** Account mail: the transport seam and its settings, all from the environment. */
+export interface EmailConfig {
+  /** 'outbox' writes a file and opens no socket; 'http' posts to a provider. */
+  transport: 'outbox' | 'http';
+  from: string | null;
+  providerUrl: string | null;
+  providerApiKey: string | null;
+  timeoutMs: number;
+  /** Where the outbox transport writes. Outside the repository by default. */
+  outboxDir: string;
+}
+
 export interface AppConfig {
   port: number;
   /**
@@ -119,6 +143,8 @@ export interface AppConfig {
    * Never larger than the route's own max-age; the smaller of the two wins.
    */
   cacheTtlSeconds: number;
+  passwordReset: PasswordResetConfig;
+  email: EmailConfig;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -209,7 +235,38 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     metricsScrapeToken: scrapeToken(env.METRICS_SCRAPE_TOKEN),
     openApiDocs: openApiDocsMode(env.OPENAPI_DOCS),
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
+    passwordReset: {
+      ttlMinutes: intRange('PASSWORD_RESET_TTL_MINUTES', env.PASSWORD_RESET_TTL_MINUTES, 30, 5, 120),
+      urlBase: env.PASSWORD_RESET_URL_BASE?.trim() || null,
+      perEmailPerHour: intAtLeast(
+        'PASSWORD_RESET_PER_EMAIL_PER_HOUR',
+        env.PASSWORD_RESET_PER_EMAIL_PER_HOUR,
+        3,
+        1,
+      ),
+      perIpPerHour: intAtLeast(
+        'PASSWORD_RESET_PER_IP_PER_HOUR',
+        env.PASSWORD_RESET_PER_IP_PER_HOUR,
+        10,
+        1,
+      ),
+    },
+    email: {
+      transport: emailTransport(env.EMAIL_TRANSPORT),
+      from: env.EMAIL_FROM?.trim() || null,
+      providerUrl: env.EMAIL_PROVIDER_URL?.trim() || null,
+      providerApiKey: env.EMAIL_PROVIDER_API_KEY?.trim() || null,
+      timeoutMs: intAtLeast('EMAIL_SEND_TIMEOUT_MS', env.EMAIL_SEND_TIMEOUT_MS, 10_000, 1000),
+      outboxDir: env.EMAIL_OUTBOX_DIR?.trim() || resolve(process.cwd(), '.email-outbox'),
+    },
   };
+}
+
+function emailTransport(raw: string | undefined): 'outbox' | 'http' {
+  const v = (raw ?? '').trim().toLowerCase();
+  if (v === '' || v === 'outbox') return 'outbox';
+  if (v === 'http') return 'http';
+  throw new Error(`EMAIL_TRANSPORT must be "outbox" or "http" (got "${raw}")`);
 }
 
 function intRange(

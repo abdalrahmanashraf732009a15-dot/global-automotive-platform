@@ -55,6 +55,25 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
        must see its own write, not a body cached a moment earlier. The cache
        layer is covered by its own spec, which turns it on deliberately. */
     cacheTtlSeconds: 0,
+    /* Password reset (owner order, 2026-12-26). The budgets are raised here so a suite
+       that asks for several links for one address is not refused by the hourly counter;
+       the spec that tests the counter sets its own numbers. */
+    passwordReset: {
+      ttlMinutes: 30,
+      urlBase: 'http://localhost:3000',
+      perEmailPerHour: 1000,
+      perIpPerHour: 1000,
+    },
+    /* Account mail in tests: the outbox transport, pointed at a scratch directory, and
+       no provider. The suite that exercises the flow injects a fake over the token. */
+    email: {
+      transport: 'outbox',
+      from: null,
+      providerUrl: null,
+      providerApiKey: null,
+      timeoutMs: 5000,
+      outboxDir: '/tmp/gap-test-outbox',
+    },
     /* Push is on by default here so the contract suite can exercise the routes that
        need a key pair; a spec that wants the unconfigured deployment passes
        `vapid: null` and gets the disabled behaviour. */

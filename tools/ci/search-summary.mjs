@@ -32,8 +32,8 @@ const UNSETTLED = ['error', 'timeout', 'pending'];
 const STATE = ['ready', 'empty', 'unavailable'];
 const REASON = ['timeout', 'error'];
 const KEYS = {
-  facets: ['v', 'rid', 'name', 'ms', 'outcome', 'items'],
-  vehicles: ['v', 'rid', 'name', 'ms', 'outcome', 'items'],
+  facets: ['v', 'rid', 'name', 'ms', 'outcome', 'items', 'status'],
+  vehicles: ['v', 'rid', 'name', 'ms', 'outcome', 'items', 'status'],
   page: ['v', 'rid', 'name', 'state', 'reason', 'total', 'items'],
 };
 const LINK_KEYS = ['rid', 'state', 'reason'];
@@ -76,6 +76,16 @@ function check(record) {
   }
   if (!isInt(record.ms, 0, 60_000)) return 'bad ms';
   if (!OUTCOME.includes(record.outcome)) return 'bad outcome';
+  /* The status is the one the API actually sent, or null when no answer was confirmed.
+     It is never defaulted: an unanswered request carries no number, and an answered one
+     carries the number it answered with, even when the body then failed to parse. */
+  if (!(record.status === null || isInt(record.status, 100, 599))) return 'bad status';
+  if ((record.outcome === 'pending' || record.outcome === 'timeout') && record.status !== null) {
+    return 'an unanswered request carries a status';
+  }
+  if (record.outcome === 'ok' && !isInt(record.status, 200, 299)) {
+    return 'an answered request has no 2xx status';
+  }
   if (UNSETTLED.includes(record.outcome) && record.items !== null) {
     return 'an unsettled request carries a count';
   }
@@ -190,11 +200,12 @@ if (snapshots.length && !(page.state === 'unavailable' && page.reason === 'timeo
 /* 5. No request id in the published file: the link stays on the runner. */
 const summary = {
   v: V,
-  requests: [...facets, ...vehicles].map(({ name, ms, outcome, items }) => ({
+  requests: [...facets, ...vehicles].map(({ name, ms, outcome, items, status }) => ({
     name,
     ms,
     outcome,
     items,
+    status,
   })),
   page: { state: page.state, reason: page.reason, total: page.total, items: page.items },
 };

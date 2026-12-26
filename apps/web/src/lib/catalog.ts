@@ -15,11 +15,13 @@
  */
 import {
   API_TIMEOUT_MS,
+  ApiStatusError,
   ApiTimeoutError,
   getVehicle,
   listAllVehicles,
-  listCatalogueFacets,
+  listCatalogueFacetsAnswer,
   listVehicles,
+  listVehiclesAnswer,
   type CatalogueFacetsResponse,
   type VehicleDetail,
   type VehicleFilters,
@@ -49,8 +51,33 @@ export const SEARCH_BUDGET_MS = API_TIMEOUT_MS;
  * rows came back. Never the url, the query, a header, a cookie or a token — the line is
  * written to the server log, and a CI job copies it into an artifact anyone can read.
  */
-function writeLine(rid: string, name: string, ms: number, outcome: string, items: number | null) {
-  console.log(`[search-trace] ${JSON.stringify({ v: 1, rid, name, ms, outcome, items })}`);
+function writeLine(
+  rid: string,
+  name: string,
+  ms: number,
+  outcome: string,
+  items: number | null,
+  status: number | null,
+) {
+  console.log(`[search-trace] ${JSON.stringify({ v: 1, rid, name, ms, outcome, items, status })}`);
+}
+
+/**
+ * The HTTP status each answer came back with, keyed by the body the request returned. A
+ * WeakMap, so two renders answering at the same time never read each other's status, and
+ * so nothing is added to a body a page passes on.
+ */
+const ANSWER_STATUS = new WeakMap<object, number>();
+
+function rememberAnswer<T>(body: T, status: number): T {
+  if (body !== null && typeof body === 'object') ANSWER_STATUS.set(body as object, status);
+  return body;
+}
+
+/** The status behind a value, or null when this value never came with one. */
+function answerStatus(value: unknown): number | null {
+  if (value === null || typeof value !== 'object') return null;
+  return ANSWER_STATUS.get(value as object) ?? null;
 }
 
 /** What one page render knows about the requests it started, and what it has logged. */
@@ -80,7 +107,14 @@ export function traced<T>(
       state.settled = true;
       if (!state.logged) {
         state.logged = true;
-        writeLine(trace.rid, name, Date.now() - state.startedAt, 'ok', count(value));
+        writeLine(
+          trace.rid,
+          name,
+          Date.now() - state.startedAt,
+          'ok',
+          count(value),
+          answerStatus(value),
+        );
       }
       return value;
     },
@@ -94,6 +128,7 @@ export function traced<T>(
           Date.now() - state.startedAt,
           error instanceof ApiTimeoutError ? 'timeout' : 'error',
           null,
+          error instanceof ApiStatusError ? error.status : null,
         );
       }
       throw error;
@@ -109,7 +144,7 @@ function snapshotPending(trace: SearchTrace): void {
   for (const [name, state] of trace.requests) {
     if (state.settled || state.logged) continue;
     state.logged = true;
-    writeLine(trace.rid, name, Date.now() - state.startedAt, 'pending', null);
+    writeLine(trace.rid, name, Date.now() - state.startedAt, 'pending', null, null);
   }
 }
 
@@ -195,7 +230,8 @@ export async function searchVehicles(
  * one to one onto them (the advanced search).
  */
 export async function queryVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
-  return listVehicles(filters);
+  const { body, status } = await listVehiclesAnswer(filters);
+  return rememberAnswer(body, status);
 }
 
 /**
@@ -256,5 +292,6 @@ export function filterVehicles(
 
 /** The controls the catalogue page offers, from the catalogue itself. */
 export async function getCatalogueFacets(): Promise<CatalogueFacetsResponse> {
-  return listCatalogueFacets();
+  const { body, status } = await listCatalogueFacetsAnswer();
+  return rememberAnswer(body, status);
 }

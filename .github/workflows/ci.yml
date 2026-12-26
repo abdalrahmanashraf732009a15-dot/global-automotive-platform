@@ -645,8 +645,6 @@ jobs:
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
       WEB_BASE: http://localhost:3000
-      CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
-      CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
       SEARCH_HYPHEN_EXPECT: baseline
       # The code under test and the harness are two different commits: the base is what runs,
       # the head is where the spec, the fixture, the seeder and the guard come from.
@@ -679,10 +677,20 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - name: Prove the database before the first migration
+        env:
+          # The runner's own identity for this job's database service, from the job context: the
+          # container it registered and the network it attached it to. `job` is not available in a
+          # job-level `env` (Contexts reference, context availability), so it is set on the steps
+          # that read it.
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: pnpm --filter @gap/db exec tsx src/verify-job-database.ts
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
       - name: Seed the 39 rows and the Latin control
+        env:
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: pnpm --filter @gap/db exec tsx src/seed-search-hyphen-fixture.ts
       - run: pnpm --filter @gap/api build
       - name: Start API, and prove it answers on this machine
@@ -739,8 +747,6 @@ jobs:
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
       WEB_BASE: http://localhost:3000
-      CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
-      CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
       SEARCH_HYPHEN_EXPECT: candidate
       SEARCH_HYPHEN_CODE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       SEARCH_HYPHEN_HARNESS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -762,10 +768,20 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - name: Prove the database before the first migration
+        env:
+          # The runner's own identity for this job's database service, from the job context: the
+          # container it registered and the network it attached it to. `job` is not available in a
+          # job-level `env` (Contexts reference, context availability), so it is set on the steps
+          # that read it.
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: pnpm --filter @gap/db exec tsx src/verify-job-database.ts
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
       - name: Seed the 39 rows and the Latin control
+        env:
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: pnpm --filter @gap/db exec tsx src/seed-search-hyphen-fixture.ts
       - run: pnpm --filter @gap/api build
       - name: Start API, and prove it answers on this machine

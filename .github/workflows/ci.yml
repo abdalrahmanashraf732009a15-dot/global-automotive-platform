@@ -601,16 +601,20 @@ jobs:
       - run: docker compose down -v
 
   # The Arabic search fix is a claim about the pages a shopper opens, so it is checked on the
-  # pages and on the API behind them, with one seed and one command: the app is built and started
-  # against a database seeded with the 39 public BMW rows (apps/web/e2e/fixtures/bmw-39-ids.json,
-  # packages/db/src/seed-search-hyphen-fixture.ts) and one spec reads the card links the pages
-  # draw and the JSON the API answers. The same spec runs twice - once on the base commit, where
-  # the hyphenated name must answer nothing, and once on this branch, where both spellings must
-  # answer the same 39 - so the fix is measured against the failure, not asserted.
+  # pages and on the API behind them, with one seed and one command. The same spec runs twice -
+  # once on the base commit, where the hyphenated name must answer nothing, and once on this
+  # branch, where both spellings must answer the same 39 - so the fix is measured against the
+  # failure instead of asserted.
   #
-  # Both checkouts are by commit, never by branch: the base is 52f04d47 and the harness comes from
-  # the exact head being measured, so the run cannot mix the harness of one commit with the code
-  # of another. SEARCH_HYPHEN_SHA prints which commit the numbers belong to.
+  # Both checkouts are by commit and both are asserted before a build starts. The harness (the
+  # spec, the frozen 39 ids, the seeder and the database guard) comes from the exact head being
+  # measured, and in the baseline run those files are laid over the base checkout: they are test
+  # assets, so the base commit's search code is what runs and nothing else about it changes.
+  #
+  # The database is proved before the first migration: the runner's job, the service container it
+  # registered, the network that container is on, the database name and the role. A failed start
+  # prints an error annotation and nothing else - no log tail, no connection string.
+
   search-hyphen-baseline:
     name: Arabic search, hyphenated name, on the base commit
     runs-on: ubuntu-24.04
@@ -631,10 +635,10 @@ jobs:
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
       WEB_BASE: http://localhost:3000
-      SEARCH_HYPHEN_EXPECT: baseline
-      SEARCH_HYPHEN_SHA: '52f04d473691346c2e4c4c512a0fac30c3c75125'
       CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
       CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
+      SEARCH_HYPHEN_EXPECT: baseline
+      SEARCH_HYPHEN_SHA: '52f04d473691346c2e4c4c512a0fac30c3c75125'
     steps:
       - name: The base commit under test
         uses: actions/checkout@v4
@@ -642,44 +646,50 @@ jobs:
       - name: The harness, from the exact head being measured
         uses: actions/checkout@v4
         with: { ref: '${{ github.event.pull_request.head.sha || github.sha }}', path: harness }
-      - name: Record both commits
+      - name: Assert both commits, then lay the harness over the base checkout
         run: |
-          echo "code under test: $(git rev-parse HEAD)"
-          echo "harness from:    $(git -C harness rev-parse HEAD)"
+          test "$(git rev-parse HEAD)" = "$SEARCH_HYPHEN_SHA_BASE"
+          test "$(git -C harness rev-parse HEAD)" = "$SEARCH_HYPHEN_SHA"
           cp harness/apps/web/e2e/search-hyphen.spec.ts apps/web/e2e/
           mkdir -p apps/web/e2e/fixtures
           cp harness/apps/web/e2e/fixtures/bmw-39-ids.json apps/web/e2e/fixtures/
+          cp harness/packages/db/src/seed-search-hyphen-fixture.ts packages/db/src/
+          cp harness/packages/db/src/verify-job-database.ts packages/db/src/
+        env:
+          SEARCH_HYPHEN_SHA_BASE: '52f04d473691346c2e4c4c512a0fac30c3c75125'
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      - name: Prove the database before the first migration
+        run: pnpm --filter @gap/db exec tsx src/verify-job-database.ts
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
-      # The seeder carries the same guard the database test does: it refuses any job but these
-      # two, and it proves the container, the network, the database and the role before writing.
-      - run: pnpm --filter @gap/db seed:search-hyphen
+      - name: Seed the 39 rows and the Latin control
+        run: pnpm --filter @gap/db exec tsx src/seed-search-hyphen-fixture.ts
       - run: pnpm --filter @gap/api build
-      - name: Start API and wait for health
+      - name: Start API, and prove it answers on this machine
         run: |
           (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
           for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
+            if curl -sf http://localhost:4000/health > /dev/null; then exit 0; fi
             sleep 2
           done
-          echo "::error title=search-hyphen::api_did_not_start"
-          sed -E 's#(postgres(ql)?|redis)://[^ ]+#<redacted-dsn>#g' /tmp/api.log | tail -20
+          echo "::error title=search-hyphen::api_did_not_answer_health"
           exit 1
       - run: pnpm --filter @gap/web build
-      - name: Start web and wait
+      - name: Start web, and prove the page reads this job's API
         run: |
           (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
+          Q='%D8%A8%D9%8A%20%D8%A7%D9%85%20%D8%AF%D8%A8%D9%84%D9%8A%D9%88'
           for i in $(seq 1 30); do
-            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
+            if curl -sf -o /tmp/page.html "http://localhost:3000/ar/search?q=$Q"; then break; fi
             sleep 2
           done
-          echo "::error title=search-hyphen::web_did_not_start"
-          sed -E 's#(postgres(ql)?|redis)://[^ ]+#<redacted-dsn>#g' /tmp/web.log | tail -20
-          exit 1
+          if ! grep -q 'BMW 1 Series' /tmp/page.html; then
+            echo "::error title=search-hyphen::web_did_not_read_this_api"
+            exit 1
+          fi
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium
       - name: The hyphenated Arabic name answers nothing, the spaced one answers the 39
         run: pnpm --filter @gap/web exec playwright test --project=chromium e2e/search-hyphen.spec.ts
@@ -704,43 +714,48 @@ jobs:
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
       WEB_BASE: http://localhost:3000
-      SEARCH_HYPHEN_EXPECT: candidate
-      SEARCH_HYPHEN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
       CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
+      SEARCH_HYPHEN_EXPECT: candidate
+      SEARCH_HYPHEN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Record the commit
-        run: 'echo "code under test: $(git rev-parse HEAD)"'
+      - name: The head under test, by commit
+        uses: actions/checkout@v4
+        with: { ref: '${{ github.event.pull_request.head.sha || github.sha }}' }
+      - name: Assert the checkout is the commit being measured
+        run: test "$(git rev-parse HEAD)" = "$SEARCH_HYPHEN_SHA"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      - name: Prove the database before the first migration
+        run: pnpm --filter @gap/db exec tsx src/verify-job-database.ts
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
-      - run: pnpm --filter @gap/db seed:search-hyphen
+      - name: Seed the 39 rows and the Latin control
+        run: pnpm --filter @gap/db exec tsx src/seed-search-hyphen-fixture.ts
       - run: pnpm --filter @gap/api build
-      - name: Start API and wait for health
+      - name: Start API, and prove it answers on this machine
         run: |
           (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
           for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
+            if curl -sf http://localhost:4000/health > /dev/null; then exit 0; fi
             sleep 2
           done
-          echo "::error title=search-hyphen::api_did_not_start"
-          sed -E 's#(postgres(ql)?|redis)://[^ ]+#<redacted-dsn>#g' /tmp/api.log | tail -20
+          echo "::error title=search-hyphen::api_did_not_answer_health"
           exit 1
       - run: pnpm --filter @gap/web build
-      - name: Start web and wait
+      - name: Start web, and prove the page reads this job's API
         run: |
           (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
           for i in $(seq 1 30); do
-            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
+            if curl -sf -o /tmp/page.html http://localhost:3000/ar/search; then break; fi
             sleep 2
           done
-          echo "::error title=search-hyphen::web_did_not_start"
-          sed -E 's#(postgres(ql)?|redis)://[^ ]+#<redacted-dsn>#g' /tmp/web.log | tail -20
-          exit 1
+          if ! grep -q 'BMW 1 Series' /tmp/page.html; then
+            echo "::error title=search-hyphen::web_did_not_read_this_api"
+            exit 1
+          fi
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium
       - name: Both spellings answer the same 39, and the controls hold
         run: pnpm --filter @gap/web exec playwright test --project=chromium e2e/search-hyphen.spec.ts

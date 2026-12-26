@@ -1,4 +1,11 @@
-import { ExecutionContext, Inject, Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import {
+  ExecutionContext,
+  HttpException,
+  Inject,
+  Injectable,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import {
@@ -9,16 +16,103 @@ import {
   getOptionsToken,
   getStorageToken,
 } from '@nestjs/throttler';
-import { APP_CONFIG, AppConfig } from '../config/env';
+import type { Request, Response } from 'express';
+import { APP_CONFIG, AppConfig, QUOTA_DEFAULTS, type QuotaProfile } from '../config/env';
+import { FixedWindowCounter } from './throttle/fixed-window';
 import { recordStoreError, resolveStoreErrorMode } from './throttle/store-error';
+
+/** The header a service presents to prove which service it is. */
+export const QUOTA_TOKEN_HEADER = 'x-gap-quota-token';
+
+/** What a service signs. A constant, so the token is a stable proof and not a request digest. */
+const QUOTA_TOKEN_PAYLOAD = 'gap-quota-v1';
+
+/**
+ * The eight read routes the quota owns, matched on the handler that answered rather than on
+ * a path prefix: a prefix list drifts the moment a static route is added under a variable
+ * one, and a route that fell out of the list would quietly fall back to a different limit.
+ */
+const QUOTA_ROUTES: ReadonlyArray<readonly [controller: string, handler: string, label: string]> = [
+  ['VehiclesController', 'list', 'GET /api/v1/vehicles'],
+  ['VehiclesController', 'one', 'GET /api/v1/vehicles/:id'],
+  ['CatalogueController', 'facets', 'GET /api/v1/catalogue/facets'],
+  ['SearchController', 'run', 'GET /api/v1/search'],
+  ['PartsController', 'list', 'GET /api/v1/parts'],
+  ['PartsController', 'one', 'GET /api/v1/parts/:slug'],
+  ['PartBrandsController', 'list', 'GET /api/v1/part-brands'],
+  ['PartCategoriesController', 'list', 'GET /api/v1/part-categories'],
+];
+
+/** How many routes the quota owns. The spec asserts this is eight. */
+export const QUOTA_ROUTE_COUNT = QUOTA_ROUTES.length;
+
+/** The label of the quota route this handler answers, or null when it is not one of the eight. */
+export function quotaRouteFor(controller: string, handler: string): string | null {
+  const hit = QUOTA_ROUTES.find(([c, h]) => c === controller && h === handler);
+  return hit ? hit[2] : null;
+}
+
+/**
+ * Which service a token proves, or null.
+ *
+ * The client does not name itself. It sends the token its secret produces, and the identity
+ * is whichever configured secret produced the same token - so a caller cannot choose a
+ * bucket, and one service's secret cannot speak for another. The comparison is made on two
+ * buffers of the same length, so a refusal cannot be timed. No configured secret, no header
+ * and any mismatch all return null: a caller that cannot prove an identity gets the
+ * anonymous quota, never a service one.
+ */
+export function readQuotaServiceId(
+  header: string | undefined,
+  tokens: Record<string, string>,
+): string | null {
+  if (!header) return null;
+  const given = Buffer.from(header, 'utf8');
+  let matched: string | null = null;
+  for (const [id, secret] of Object.entries(tokens)) {
+    const expected = Buffer.from(
+      createHmac('sha256', secret).update(QUOTA_TOKEN_PAYLOAD).digest('hex'),
+      'utf8',
+    );
+    if (given.length !== expected.length) continue;
+    if (timingSafeEqual(given, expected) && matched === null) matched = id;
+  }
+  return matched;
+}
+
+/** The token a service with this secret presents. Exported so the web tier and tests share it. */
+export function quotaTokenFor(secret: string): string {
+  return createHmac('sha256', secret).update(QUOTA_TOKEN_PAYLOAD).digest('hex');
+}
+
+/** The account fingerprint a login attempt is counted under. The address itself is never a key. */
+export function accountFingerprint(email: string): string {
+  return createHmac('sha256', 'gap-account')
+    .update(email.trim().toLowerCase())
+    .digest('hex')
+    .slice(0, 32);
+}
 
 /**
  * Rate limit key: the signed-in user when the bearer token verifies, otherwise the client IP.
  * A signed-in client has its own bucket and is not drained by others on the same IP,
  * and one anonymous client cannot drain the API for everyone.
+ *
+ * The quota on the eight read routes and the two login counters are owned here. They are
+ * counted in memory, per process - the same shape as the two edge layers, and the same
+ * consequence, which is stated rather than hidden: 1000/minute per service identity is a
+ * ceiling inside one instance across the covered routes, not a global ceiling shared by
+ * every instance. A deployment with N instances admits up to N x that number. The store the
+ * throttler uses is not involved, so a store outage cannot change these numbers.
  */
 @Injectable()
 export class ClientThrottlerGuard extends ThrottlerGuard {
+  private readonly ipQuota: FixedWindowCounter;
+  private readonly serviceQuota: FixedWindowCounter;
+  private readonly loginByIp: FixedWindowCounter;
+  private readonly loginByAccount: FixedWindowCounter;
+  private readonly quota: QuotaProfile;
+
   constructor(
     @Inject(getOptionsToken()) options: ThrottlerModuleOptions,
     @Inject(getStorageToken()) storageService: ThrottlerStorage,
@@ -27,6 +121,11 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
     @Inject(APP_CONFIG) private readonly cfg: AppConfig,
   ) {
     super(options, storageService, reflector);
+    this.quota = cfg.quota ?? QUOTA_DEFAULTS;
+    this.ipQuota = new FixedWindowCounter(this.quota.perIpPerMinute);
+    this.serviceQuota = new FixedWindowCounter(this.quota.perServicePerMinute);
+    this.loginByIp = new FixedWindowCounter(this.quota.loginPerMinute);
+    this.loginByAccount = new FixedWindowCounter(this.quota.loginPerMinute);
   }
 
   /**
@@ -37,9 +136,18 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
    */
   async canActivate(context: ExecutionContext): Promise<boolean> {
     try {
+      const controller = context.getClass().name;
+      const handler = context.getHandler().name;
+
+      if (controller === 'AuthController' && handler === 'login') {
+        return this.loginLimit(context);
+      }
+      const route = quotaRouteFor(controller, handler);
+      if (route) return this.quotaLimit(context, route);
+
       return await super.canActivate(context);
     } catch (err) {
-      if (err instanceof ThrottlerException) throw err;
+      if (err instanceof ThrottlerException || err instanceof HttpException) throw err;
       const req = context.switchToHttp().getRequest<{ url?: string }>();
       const path = String(req.url ?? '');
       const mode = resolveStoreErrorMode(this.cfg.rateLimitOnStoreError, path);
@@ -50,6 +158,66 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
         message: 'Rate limit store unavailable',
       });
     }
+  }
+
+  /** A refusal in the platform's error shape, with the headers set by the layer that refused. */
+  private refuse(
+    res: Response,
+    policy: string,
+    limit: number,
+    retryAfter: number,
+    message: string,
+  ): never {
+    res.setHeader('x-rate-limit-policy', `${policy};limit=${limit};w=60`);
+    res.setHeader('Retry-After', String(retryAfter));
+    throw new HttpException({ statusCode: 429, code: 'RATE_LIMIT_EXCEEDED', message }, 429);
+  }
+
+  /** The quota the eight read routes share: one counter per service identity, one per IP. */
+  private quotaLimit(context: ExecutionContext, route: string): boolean {
+    const http = context.switchToHttp();
+    const req = http.getRequest<Request>();
+    const res = http.getResponse<Response>();
+    const headers = req.headers as Record<string, string | undefined>;
+    const serviceId = readQuotaServiceId(headers[QUOTA_TOKEN_HEADER], this.cfg.quotaServiceTokens);
+    const counter = serviceId ? this.serviceQuota : this.ipQuota;
+    const limit = serviceId ? this.quota.perServicePerMinute : this.quota.perIpPerMinute;
+    const key = serviceId
+      ? `quota:service:${serviceId}`
+      : `quota:ip:${String(req.ip ?? 'unknown')}`;
+    const decision = counter.hit(key);
+    if (decision.allowed) return true;
+    return this.refuse(
+      res,
+      'quota',
+      limit,
+      decision.retryAfterSeconds,
+      `Too many requests: ${limit} per minute ${serviceId ? 'per service' : 'per client IP'} on ${route}. Retry in ${decision.retryAfterSeconds}s.`,
+    );
+  }
+
+  /**
+   * Login carries two independent counters, and no third: the address it came from and a
+   * fingerprint of the account it named. An attacker on one IP cannot spend an account's
+   * attempts, and one account cannot be hammered from many addresses unnoticed.
+   */
+  private loginLimit(context: ExecutionContext): boolean {
+    const http = context.switchToHttp();
+    const req = http.getRequest<Request>();
+    const res = http.getResponse<Response>();
+    const limit = this.quota.loginPerMinute;
+    const email = String((req.body as { email?: unknown } | undefined)?.email ?? '');
+    const byIp = this.loginByIp.hit(`auth-ip:${String(req.ip ?? 'unknown')}`);
+    const byAccount = this.loginByAccount.hit(`auth-account:${accountFingerprint(email)}`);
+    const refused = !byIp.allowed ? byIp : !byAccount.allowed ? byAccount : null;
+    if (!refused) return true;
+    return this.refuse(
+      res,
+      'auth',
+      limit,
+      refused.retryAfterSeconds,
+      `Too many login attempts: ${limit} per minute. Retry in ${refused.retryAfterSeconds}s.`,
+    );
   }
 
   protected async getTracker(req: Record<string, unknown>): Promise<string> {

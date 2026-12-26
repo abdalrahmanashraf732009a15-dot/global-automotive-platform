@@ -7,7 +7,7 @@ import { Writable } from 'node:stream';
 import { Pool } from 'pg';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
-import { AppConfig } from '../src/config/env';
+import { AppConfig, QUOTA_DEFAULTS } from '../src/config/env';
 import { ARGON } from '../src/auth/auth.service';
 import * as webPush from 'web-push';
 import { servedPath } from '../src/config/api-version';
@@ -54,6 +54,8 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     /* Off in tests: a spec that uploads media and then reads the same car back
        must see its own write, not a body cached a moment earlier. The cache
        layer is covered by its own spec, which turns it on deliberately. */
+    quota: QUOTA_DEFAULTS,
+    quotaServiceTokens: {},
     cacheTtlSeconds: 0,
     /* Push is on by default here so the contract suite can exercise the routes that
        need a key pair; a spec that wants the unconfigured deployment passes

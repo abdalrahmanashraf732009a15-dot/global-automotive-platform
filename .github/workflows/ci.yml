@@ -459,6 +459,7 @@ jobs:
       TRUST_PROXY_HOPS: '0'
       WEB_BASE: http://localhost:3000
       SEED_TEST_PASSWORD: ci_only_synthetic_password_not_real
+      DIAG_SEARCH_DIR: /tmp/diag-search
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -524,6 +525,26 @@ jobs:
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
       - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
         run: pnpm --filter @gap/web exec playwright test --project=chromium
+      # DIAGNOSTIC (temporary, removed before acceptance): the annex's capture and
+      # the line the API client wrote for the same navigation only exist on the
+      # runner, and the WebKit run below clears apps/web/test-results, so both are
+      # uploaded here, before WebKit starts, and uploaded whatever the Chromium
+      # step's result was. Only the diagnostic path is uploaded, never the admin
+      # screenshots or any other suite's output.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-toyota
+          path: apps/web/test-results/diag-toyota
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-search-requests
+          path: /tmp/diag-search
+          if-no-files-found: warn
+          retention-days: 14
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
       - name: e2e WebKit (the same specs, Safari engine)

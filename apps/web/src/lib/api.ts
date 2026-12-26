@@ -1,4 +1,5 @@
 import { apiBase } from './api-base';
+import type { DiagEvent, DiagSink } from './diag-types';
 import { apiRequestPolicy, trustedSourceHeaders } from './api-trusted-source';
 export interface VehicleSummary {
   id: string;
@@ -148,7 +149,10 @@ export async function listAllVehicles(): Promise<VehicleListResult> {
   return { items, total };
 }
 
-export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
+export async function listVehicles(
+  filters: VehicleFilters = {},
+  diagSink?: DiagSink,
+): Promise<VehicleListResult> {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(filters)) {
     /* An unset filter is left out; a zero is a value the visitor asked for
@@ -166,9 +170,71 @@ export async function listVehicles(filters: VehicleFilters = {}): Promise<Vehicl
     params.set(key, String(value));
   }
   const qs = params.toString();
-  const r = await apiGet(`/vehicles${qs ? `?${qs}` : ''}`, 60);
-  if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
-  return r.json();
+  /* DIAGNOSTIC (temporary, removed before acceptance): the caller may hand in a
+     sink, and the Search page only does so for one navigation a test names. The
+     sink receives metadata; it never receives a URL, a header or a body, and the
+     request below is byte-for-byte the one this function always sent. */
+  const started = Date.now();
+  /* The write is awaited, and bounded. The bound means the wait can end before the
+     line is on disk, so an absent line is missing evidence, never proof that the
+     request was not observed; the file that exists, and the inventory at the end of
+     the job, are what the reading rests on. A slow or broken diagnostic must not
+     hold the page or change what the request does, and a sink that throws is
+     swallowed. */
+  const report = async (event: Omit<DiagEvent, 'ms' | 'filters'>): Promise<void> => {
+    if (!diagSink) return;
+    const wait = new Promise<void>((resolve) => {
+      setTimeout(resolve, 250);
+    });
+    try {
+      await Promise.race([
+        diagSink({
+          ...event,
+          ms: Date.now() - started,
+          filters: filters as Record<string, unknown>,
+        }),
+        wait,
+      ]);
+    } catch {
+      /* A diagnostic that cannot write must not change what the page does. */
+    }
+  };
+  let r: Response;
+  try {
+    r = await apiGet(`/vehicles${qs ? `?${qs}` : ''}`, 60);
+  } catch (error) {
+    const name = (error as { name?: string } | null)?.name;
+    await report({
+      outcome:
+        error instanceof ApiTimeoutError
+          ? 'timeout'
+          : name === 'AbortError'
+            ? 'abort'
+            : 'transport',
+      status: null,
+      count: null,
+    });
+    throw error;
+  }
+  if (!r.ok) {
+    await report({ outcome: 'http_error', status: r.status, count: null });
+    throw new Error(`API /vehicles ${r.status}`);
+  }
+  let body: VehicleListResult;
+  try {
+    body = (await r.json()) as VehicleListResult;
+  } catch (error) {
+    /* A body that is not JSON is a different failure from a refused request, and
+       it is recorded as such rather than as a count of zero. */
+    await report({ outcome: 'unreadable', status: r.status, count: null });
+    throw error;
+  }
+  await report({
+    outcome: 'ok',
+    status: r.status,
+    count: typeof body.total === 'number' ? body.total : null,
+  });
+  return body;
 }
 /** The values the catalogue page's controls offer, as the API publishes them:
  *  every list holds the stored text, unfolded and unmerged. */

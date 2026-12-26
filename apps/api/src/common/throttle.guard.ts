@@ -25,6 +25,12 @@ import { FixedWindowCounter } from './throttle/fixed-window';
 import { RATE_LIMIT_REDIS } from './throttle/redis-token';
 import { recordStoreError, resolveStoreErrorMode } from './throttle/store-error';
 
+/**
+ * What the store-error log line says about a login refusal. A constant, not the request url:
+ * the line names the route, and a query string has no business in a log.
+ */
+const LOGIN_ROUTE = 'auth/login';
+
 /** The header a service presents to prove which service it is. */
 export const QUOTA_TOKEN_HEADER = 'x-gap-quota-token';
 
@@ -124,11 +130,21 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
     private readonly jwt: JwtService,
     @Inject(APP_CONFIG) private readonly cfg: AppConfig,
     /**
-     * The shared rate-limit client, or null when no store is configured. Injected only to be
-     * asked whether it answers: nothing is written and no key is read, so the question costs
-     * one round trip and consumes no quota.
+     * The shared rate-limit client. Three states, and they are not the same thing:
+     *
+     *  - a client: the store is configured, and it is asked whether it answers;
+     *  - `null`: no store is configured on purpose, so login counts in memory and nothing is
+     *    asked;
+     *  - `undefined`: the provider is missing, which is a wiring fault rather than a
+     *    deployment choice, and login refuses rather than run without a store.
+     *
+     * It is declared optional so a caller that builds the guard by hand still compiles, and
+     * it has no default on purpose: a `= null` would turn the third state into the second
+     * and hide a broken wiring.
      */
-    @Optional() @Inject(RATE_LIMIT_REDIS) private readonly redis: Redis | null = null,
+    @Optional()
+    @Inject(RATE_LIMIT_REDIS)
+    private readonly redis?: Redis | null,
   ) {
     super(options, storageService, reflector);
     this.quota = cfg.quota ?? QUOTA_DEFAULTS;
@@ -220,8 +236,9 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
    * The store is asked whether it answers before anything else: a PING, not an increment.
    * The counters here are in memory, so without that question a store outage would quietly
    * stop being a 503 on the one route that is closed when the store is down. The question
-   * writes nothing, reads no key and consumes no quota - it only makes the outage visible
-   * where it already mattered. With no store configured there is nothing to ask.
+   * writes nothing, reads no key and consumes no quota. An unanswered question refuses the
+   * attempt outright - the route-aware store policy is not consulted here, because an
+   * explicit 'open' would otherwise admit a login with no counter at all.
    */
   private async loginLimit(context: ExecutionContext): Promise<boolean> {
     const http = context.switchToHttp();
@@ -230,7 +247,32 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
     const limit = this.quota.loginPerMinute;
     const ip = String(req.ip ?? 'unknown');
 
-    if (this.redis) await this.redis.ping();
+    if (this.redis === undefined) {
+      // The provider is missing rather than deliberately null. A login that cannot ask the
+      // store is refused instead of counted in memory, so a broken wiring fails loudly.
+      recordStoreError('closed', LOGIN_ROUTE, new Error('rate limit provider missing'));
+      throw new ServiceUnavailableException({
+        code: 'RATE_LIMIT_STORE_UNAVAILABLE',
+        message: 'Rate limit store unavailable',
+      });
+    }
+
+    if (this.redis) {
+      try {
+        await this.redis.ping();
+      } catch (error) {
+        // Login does not consult the store-error policy. That policy is route-aware and an
+        // explicit RATE_LIMIT_ON_STORE_ERROR can override it, so asking it would let a
+        // configured 'open' admit a login attempt with no counter at all. Here a store that
+        // does not answer means no attempt is authenticated, and it is refused before either
+        // counter is touched.
+        recordStoreError('closed', LOGIN_ROUTE, error);
+        throw new ServiceUnavailableException({
+          code: 'RATE_LIMIT_STORE_UNAVAILABLE',
+          message: 'Rate limit store unavailable',
+        });
+      }
+    }
 
     const byIp = this.loginByIp.hit(`auth-ip:${ip}`);
     if (!byIp.allowed) {

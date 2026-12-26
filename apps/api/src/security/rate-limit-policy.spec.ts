@@ -225,7 +225,11 @@ describe('one request on a covered route costs one quota, and never the flood br
     } as unknown as ExecutionContext;
   }
 
-  function guardFor(config: AppConfig, redis: { ping: () => Promise<string> } | null = null) {
+  function guardFor(
+    config: AppConfig,
+    redis: { ping: () => Promise<string> } | null = null,
+    providerMissing = false,
+  ) {
     const storage = {
       increment: async () => ({
         totalHits: 1,
@@ -240,7 +244,7 @@ describe('one request on a covered route costs one quota, and never the flood br
       new Reflector(),
       {} as JwtService,
       config,
-      redis as never,
+      (providerMissing ? undefined : redis) as never,
     );
   }
 
@@ -322,6 +326,62 @@ describe('one request on a covered route costs one quota, and never the flood br
     });
     expect(res.headers['x-rate-limit-policy']).toBeUndefined();
     expect(res.headers['retry-after']).toBeUndefined();
+  });
+
+  it('login: with no store configured it counts both limits and passes under them', async () => {
+    const g = guardFor(cfg());
+    const one = (email: string, ip: string) => ({ headers: {}, ip, body: { email } });
+    await expect(
+      g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.1'), fakeRes())),
+    ).resolves.toBe(true);
+    await expect(
+      g.canActivate(ctx('AuthController', 'login', one('d@e.f', '198.51.100.2'), fakeRes())),
+    ).resolves.toBe(true);
+  });
+
+  it('login: a missing provider refuses with 503 instead of counting in memory', async () => {
+    const g = guardFor(cfg(), null, true);
+    await expect(
+      g.canActivate(
+        ctx(
+          'AuthController',
+          'login',
+          {
+            headers: {},
+            ip: '198.51.100.9',
+            url: '/api/v1/auth/login',
+            body: { email: 'a@b.c' },
+          },
+          fakeRes(),
+        ),
+      ),
+    ).rejects.toMatchObject({ status: 503 });
+  });
+
+  it('login: an unreachable store is 503 even when the store policy says open', async () => {
+    const g = guardFor(cfg({ RATE_LIMIT_ON_STORE_ERROR: 'open' }), {
+      ping: async () => {
+        throw new Error('store down');
+      },
+    });
+    const res = fakeRes();
+    await expect(
+      g.canActivate(
+        ctx(
+          'AuthController',
+          'login',
+          {
+            headers: {},
+            ip: '198.51.100.9',
+            url: '/api/v1/auth/login',
+            body: { email: 'a@b.c' },
+          },
+          res,
+        ),
+      ),
+    ).rejects.toMatchObject({ status: 503 });
+    // and nothing was counted: the refusal came before either counter
+    expect(res.headers['x-rate-limit-policy']).toBeUndefined();
   });
 
   it('login: an unreachable store still fails closed with 503', async () => {

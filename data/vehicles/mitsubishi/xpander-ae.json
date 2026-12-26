@@ -1,0 +1,235 @@
+{
+  "id": "xpander-ae",
+  "make": "mitsubishi",
+  "model": "Xpander",
+  "market": "United Arab Emirates",
+  "body_style_note": "متعددة الاستخدامات",
+  "sources": [
+    {
+      "url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "تختلف نتيجة التسارع حسب مستوى التجهيز؛ الكتيّب يذكر أبعادًا مشتركة للطول والعرض 4,595 × 1,750 مم ويعرض أكثر من ارتفاع.",
+  "variants": [
+    {
+      "name": "5MT",
+      "fields": {
+        "engine_description": {
+          "value": "1,499 سم³",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Soft pad trim with stitch ‫وسادة ناعمة عىل الحواف مع درزات‬ Total displacement\b cc 1,499 ³‫سم‬ ‫اإلزاحة الكلية‬"
+        },
+        "power_ps": {
+          "value": 77,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front and rear door inner door handle Material black ‫أسود‬ ‫مقابض األبواب الداخلية األمامية والخلفية‬ Max. output\b kW/rpm 77 / 6,000 ‫د‬.‫د‬/‫كيلوواط‬ ‫قوة المحرك القصوى‬",
+          "unit": "kW"
+        },
+        "torque_nm": {
+          "value": 141,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Chrome ‫كروم‬ Max. torque\b N•m/rpm 141 / 4,000 ‫د‬.‫د‬/‫نيوتن مرت‬ ‫العزم األقىص‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Chrome ‫كروم‬ Max. torque\b N•m/rpm 141 / 4,000 ‫د‬.‫د‬/‫نيوتن مرت‬ ‫العزم األقىص‬"
+        },
+        "drivetrain": {
+          "value": "ثنائي",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power window (Front door, rear door) with driver auto up/down and anti-trapping function ‫خفض أوتوماتيكي للسائق وخاصية مانعة لالنحصار‬/‫نوافذ كهربائية (األبواب األمامية والخلفية) مع رفع‬ 1750 4595"
+        },
+        "wheelbase_mm": {
+          "value": 2775,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Manual adjustable driver seat (Sliding, reclining) ‫ إمالة مسند الظهر‬،‫(مقعد السائق قابل للتعديل يدويًاً (انزالق‬ Wheelbase\bmm 2,775 ‫مم‬ ‫قاعدة العجالت‬",
+          "unit": "mm"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 12.6,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "USB port for charging for 2nd row seat (Type A and C) )C‫ و‬A ‫ للشحن لمقاعد الصف الثاني (نوعا‬USB ‫منافذ‬ Acceleration*² 0-100km/h\b sec. 12.6 15.4 ‫ثا نية‬ 100 0- ‫التسارع‬",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 170,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front console open tray ‫ح زّيز تخزين مفتوح في الكونسول األمامي‬ Max. speed*¹\b km/h 170 ‫الساعة‬/‫كم‬ ‫الرسعة القصوى‬",
+          "unit": "km/h"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seat material Fabric ‫قماش‬ ‫مادة المقاعد‬ Overall width\b mm 1,750 ‫مم‬ ‫العرض اإلجمايل‬"
+        },
+        "ground_clearance_mm": {
+          "value": 225,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Minimum ground clearance: 225mm ‫ مم‬225 :‫الحد األدنى للخلوص األريض‬",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "fuel_tank_l",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "4AT",
+      "fields": {
+        "engine_description": {
+          "value": "1,499 سم³",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Soft pad trim with stitch ‫وسادة ناعمة عىل الحواف مع درزات‬ Total displacement\b cc 1,499 ³‫سم‬ ‫اإلزاحة الكلية‬"
+        },
+        "power_ps": {
+          "value": 77,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front and rear door inner door handle Material black ‫أسود‬ ‫مقابض األبواب الداخلية األمامية والخلفية‬ Max. output\b kW/rpm 77 / 6,000 ‫د‬.‫د‬/‫كيلوواط‬ ‫قوة المحرك القصوى‬",
+          "unit": "kW"
+        },
+        "torque_nm": {
+          "value": 141,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Chrome ‫كروم‬ Max. torque\b N•m/rpm 141 / 4,000 ‫د‬.‫د‬/‫نيوتن مرت‬ ‫العزم األقىص‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Chrome ‫كروم‬ Max. torque\b N•m/rpm 141 / 4,000 ‫د‬.‫د‬/‫نيوتن مرت‬ ‫العزم األقىص‬"
+        },
+        "drivetrain": {
+          "value": "ثنائي",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power window (Front door, rear door) with driver auto up/down and anti-trapping function ‫خفض أوتوماتيكي للسائق وخاصية مانعة لالنحصار‬/‫نوافذ كهربائية (األبواب األمامية والخلفية) مع رفع‬ 1750 4595"
+        },
+        "wheelbase_mm": {
+          "value": 2775,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Manual adjustable driver seat (Sliding, reclining) ‫ إمالة مسند الظهر‬،‫(مقعد السائق قابل للتعديل يدويًاً (انزالق‬ Wheelbase\bmm 2,775 ‫مم‬ ‫قاعدة العجالت‬",
+          "unit": "mm"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 15.4,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "USB port for charging for 2nd row seat (Type A and C) )C‫ و‬A ‫ للشحن لمقاعد الصف الثاني (نوعا‬USB ‫منافذ‬ Acceleration*² 0-100km/h\b sec. 12.6 15.4 ‫ثا نية‬ 100 0- ‫التسارع‬",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 170,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front console open tray ‫ح زّيز تخزين مفتوح في الكونسول األمامي‬ Max. speed*¹\b km/h 170 ‫الساعة‬/‫كم‬ ‫الرسعة القصوى‬",
+          "unit": "km/h"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seat material Fabric ‫قماش‬ ‫مادة المقاعد‬ Overall width\b mm 1,750 ‫مم‬ ‫العرض اإلجمايل‬"
+        },
+        "ground_clearance_mm": {
+          "value": 225,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Minimum ground clearance: 225mm ‫ مم‬225 :‫الحد األدنى للخلوص األريض‬",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "fuel_tank_l",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/xpander-ae.json",
+      "superseded_sources": [
+        "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

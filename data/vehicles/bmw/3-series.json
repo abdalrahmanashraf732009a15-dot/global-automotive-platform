@@ -144,7 +144,13 @@
         "hand_entered": true,
         "reader": "agent",
         "method": "pdftotext -bbox word positions, page 22, column x 235-275"
-      }
+      },
+      "not_recorded": [
+        "battery_kwh",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ]
     }
   ],
   "needs_second_source": [],

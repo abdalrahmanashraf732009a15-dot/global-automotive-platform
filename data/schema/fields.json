@@ -33,6 +33,10 @@
     "model_year",
     "price_min",
     "price_max",
-    "price_currency"
+    "price_currency",
+    "tyre_size",
+    "wheel_size_in",
+    "ground_clearance_mm",
+    "battery_kwh"
   ]
 }

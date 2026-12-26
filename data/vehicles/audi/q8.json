@@ -1,0 +1,135 @@
+{
+  "id": "q8",
+  "make": "audi",
+  "model": "Q8",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الكتيّب يعرض جدولًا فنيًا واحدًا لسيارة Q8: محرك V6 سعة 2,995 سم³، 340 حصانًا، 500 نيوتن متر، tiptronic 8 سرعات، دفع quattro، 250 كم/س، 0–100 في 5.6 ث، إطارات 285/40 R22. لم يطبع اسم الفئة التجاري ولا الأبعاد الخارجية ولا الوزن ولا السعر.",
+  "variants": [
+    {
+      "name": "3.0 V6 TFSI quattro",
+      "fields": {
+        "engine_description": {
+          "value": "3.0 لتر V6 تيربو",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine type V6 engine / Displacement 2995 cc"
+        },
+        "displacement_cc": {
+          "value": 2995,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Displacement 2995 cc",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine type V6 engine"
+        },
+        "power_hp": {
+          "value": 340,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. power output 340 hp at 5200 - 6400 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. power output 340 hp at 5200 - 6400 rpm"
+        },
+        "torque_nm": {
+          "value": 500,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. torque 500 Nm at 1370 - 4500",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. torque 500 Nm at 1370 - 4500"
+        },
+        "transmission": {
+          "value": "tiptronic، 8 سرعات",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission type 8-speed tiptronic"
+        },
+        "drivetrain": {
+          "value": "quattro",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drive type quattro permanent all-wheel drive"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Top speed 250 km/h",
+          "unit": "km/h"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 5.6,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration, 0-100 km/h 5.6 s",
+          "unit": "s"
+        },
+        "tyre_size": {
+          "value": "285/40 R22",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "285/40 R22 tires"
+        },
+        "wheel_size_in": {
+          "value": 22,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "10.0J x 22, 285/40 R22 tires",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_tank_l",
+        "fuel_type",
+        "ground_clearance_mm",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm"
+      ]
+    }
+  ]
+}

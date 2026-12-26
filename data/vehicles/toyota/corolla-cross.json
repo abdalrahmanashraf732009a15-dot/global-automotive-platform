@@ -94,7 +94,14 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification", "drivetrain_code"],
+      "not_recorded": [
+        "battery_kwh",
+        "drivetrain_code",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body"
@@ -106,7 +113,11 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": ["Limited HEV", "Limited Plus HEV", "XLE HEV"]
+      "trim_list": [
+        "Limited HEV",
+        "Limited Plus HEV",
+        "XLE HEV"
+      ]
     }
   ],
   "field_status": {

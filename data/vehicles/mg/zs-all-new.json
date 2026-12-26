@@ -1,0 +1,339 @@
+{
+  "id": "zs-all-new",
+  "make": "mg",
+  "model": "ZS (All-New)",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الجيل الجديد من MG ZS: ثلاث فئات (Standard، Comfort، Luxury Turbo). الأولى والثانية 1.5 لتر 110 حصان و140 نيوتن متر، والثالثة تيربو 170 حصانًا و275 نيوتن متر، وكلها CVT. صفحة الوكيل تسمّي الأعمدة COMFORT وLUXURY وLUXURY TURBO بينما الكتيّب يسمّيها Standard وComfort وLuxury Turbo، فاعتمدت أسماء الكتيّب. لا يذكر الكتيّب وزنًا ولا خزانًا ولا استهلاكًا ولا سعرًا.",
+  "variants": [
+    {
+      "name": "Standard",
+      "fields": {
+        "engine_description": {
+          "value": "1.5 لتر، 4 أسطوانات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 1.5 لتر، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 110,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power (hp) 110",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power (hp) 110"
+        },
+        "torque_nm": {
+          "value": 140,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (N.m) 140",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (N.m) 140"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission CVT"
+        },
+        "length_mm": {
+          "value": 4430,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1818,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1635,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2610,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) 2610",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "215/60R16",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tire Size 215/60R16"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_tank_l",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "wheel_size_in",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "Comfort",
+      "fields": {
+        "engine_description": {
+          "value": "1.5 لتر، 4 أسطوانات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 1.5 لتر، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 110,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power (hp) 110",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power (hp) 110"
+        },
+        "torque_nm": {
+          "value": 140,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (N.m) 140",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (N.m) 140"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission CVT"
+        },
+        "length_mm": {
+          "value": 4430,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1818,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1635,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2610,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) 2610",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "215/55R17",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tire Size 215/55R17"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_tank_l",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "wheel_size_in",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "Luxury Turbo",
+      "fields": {
+        "engine_description": {
+          "value": "1.5 لتر تيربو، 4 أسطوانات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 1.5 لتر تيربو، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power (hp) 170",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power (hp) 170"
+        },
+        "torque_nm": {
+          "value": 275,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (N.m) 275",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (N.m) 275"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission CVT"
+        },
+        "length_mm": {
+          "value": 4430,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1818,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1635,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,430 x 1,818 x 1,635",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2610,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) 2610",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "215/50R18",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tire Size 215/50R18"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_tank_l",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "wheel_size_in",
+        "width_with_mirrors_mm"
+      ]
+    }
+  ]
+}

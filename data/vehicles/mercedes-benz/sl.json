@@ -1,0 +1,150 @@
+{
+  "id": "sl",
+  "make": "mercedes-benz",
+  "model": "SL",
+  "market": "Egypt",
+  "body_style_note": "كوبيه مكشوفة",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة Mercedes-AMG SL 43 موديل 2026. العرض 1,915 مم بدون المرايا (2,015 مطوية و2,100 بالمرايا لم تُستخدم). نصف قطر الدوران 13.05 م، الحمولة 375 كجم، الوزن الإجمالي 2,185 كجم، بابان، 4 مقاعد. الصفحة لا تذكر الإطارات ولا الخلوص الأرضي ولا الاستهلاك.",
+  "variants": [
+    {
+      "name": "Mercedes-AMG SL 43",
+      "fields": {
+        "engine_description": {
+          "value": "1,991 سم³، 4 أسطوانات، بنزين",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,991 cc"
+        },
+        "displacement_cc": {
+          "value": 1991,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size: 1,991 cc",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 421,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "310 kW + 10 kW (421 hp + 14 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "310 kW + 10 kW (421 hp + 14 HP)"
+        },
+        "torque_nm": {
+          "value": 500,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "500 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "500 Nm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي AMG SPEEDSHIFT MCT، 9 سرعات",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "AMG SPEEDSHIFT MCT 9G"
+        },
+        "length_mm": {
+          "value": 4700,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,700 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1915,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,915 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1359,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,359 mm",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1810,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,810 kg",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 70,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tank capacity (series): 70 L",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 213,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity: 213 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.7,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph): 4.7 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 278,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "278 km/h",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

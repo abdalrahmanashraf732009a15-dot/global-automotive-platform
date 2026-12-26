@@ -1,0 +1,140 @@
+{
+  "id": "arrizo-6-gt",
+  "make": "chery",
+  "model": "Arrizo 6 GT",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://chery-eg.com/en/car/arrizo-6-gt",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "1.5 Turbo",
+      "fields": {
+        "power_hp": {
+          "value": 145,
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.5L T Power (HP/ RPM) 145/5500 Torque (NM/ RPM) 210/ 1750 - 4,000 Transmission 6 Speed Wet (DCT)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.5L T Power (HP/ RPM) 145/5500 Torque (NM/ RPM) 210/ 1750 - 4,000 Transmission 6 Speed Wet (DCT)"
+        },
+        "torque_nm": {
+          "value": 210,
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.5L T Power (HP/ RPM) 145/5500 Torque (NM/ RPM) 210/ 1750 - 4,000 Transmission 6 Speed Wet (DCT)",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.5L T Power (HP/ RPM) 145/5500 Torque (NM/ RPM) 210/ 1750 - 4,000 Transmission 6 Speed Wet (DCT)"
+        },
+        "transmission": {
+          "value": "مزدوج القابض الرطب، 6 سرعات",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.5L T Power (HP/ RPM) 145/5500 Torque (NM/ RPM) 210/ 1750 - 4,000 Transmission 6 Speed Wet (DCT)"
+        },
+        "length_mm": {
+          "value": 4691,
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4691 Width (mm) 1814 Height (Roof Rack) (mm) 1493 Wheelbase (mm) 2650 Fuel Tank Capacity (L) 48 Cargo Volume (L) 482",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1814,
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4691 Width (mm) 1814 Height (Roof Rack) (mm) 1493 Wheelbase (mm) 2650 Fuel Tank Capacity (L) 48 Cargo Volume (L) 482",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1493,
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4691 Width (mm) 1814 Height (Roof Rack) (mm) 1493 Wheelbase (mm) 2650 Fuel Tank Capacity (L) 48 Cargo Volume (L) 482",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2650,
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4691 Width (mm) 1814 Height (Roof Rack) (mm) 1493 Wheelbase (mm) 2650 Fuel Tank Capacity (L) 48 Cargo Volume (L) 482",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 48,
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4691 Width (mm) 1814 Height (Roof Rack) (mm) 1493 Wheelbase (mm) 2650 Fuel Tank Capacity (L) 48 Cargo Volume (L) 482",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 482,
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4691 Width (mm) 1814 Height (Roof Rack) (mm) 1493 Wheelbase (mm) 2650 Fuel Tank Capacity (L) 48 Cargo Volume (L) 482",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chery/arrizo-6-gt.json",
+      "superseded_sources": [
+        "https://chery-eg.com/en/car/arrizo-6-gt"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

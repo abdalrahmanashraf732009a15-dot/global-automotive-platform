@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import fixture from './fixtures/bmw-39-ids.json';
+import fixture from '../e2e/fixtures/bmw-39-ids.json';
 
 /**
  * The Arabic BMW name, on the pages a shopper opens and on the API behind them.
@@ -20,8 +20,24 @@ import fixture from './fixtures/bmw-39-ids.json';
  * page that answers nothing at all cannot pass for a fixed one.
  */
 
-const EXPECT = process.env.SEARCH_HYPHEN_EXPECT === 'baseline' ? 'baseline' : 'candidate';
-const SHA = process.env.SEARCH_HYPHEN_SHA ?? 'unknown';
+/* This file is not part of the admin console suite: it lives in its own directory with its own
+   config, because it needs a database that holds the frozen 39 rows and the admin run does not
+   have one. It therefore refuses to guess what it is looking at - no mode, no run. */
+const EXPECT = process.env.SEARCH_HYPHEN_EXPECT ?? '';
+if (EXPECT !== 'baseline' && EXPECT !== 'candidate') {
+  throw new Error(
+    `search hyphen: SEARCH_HYPHEN_EXPECT must be "baseline" or "candidate", got "${EXPECT}"`,
+  );
+}
+/* Two commits, printed apart: the code under test and the harness it came from. In the baseline
+   run they are different commits, and a log that mixed them would not say what was measured. */
+const CODE_SHA = process.env.SEARCH_HYPHEN_CODE_SHA ?? '';
+const HARNESS_SHA = process.env.SEARCH_HYPHEN_HARNESS_SHA ?? '';
+if (!/^[0-9a-f]{40}$/.test(CODE_SHA) || !/^[0-9a-f]{40}$/.test(HARNESS_SHA)) {
+  throw new Error(
+    `search hyphen: both commits must be named, got code "${CODE_SHA}" and harness "${HARNESS_SHA}"`,
+  );
+}
 const API = process.env.API_URL ?? 'http://localhost:4000';
 const MERCEDES_ID = 'b0000000-0000-4000-8000-000000000017';
 const PAGES = [1, 2, 3, 4];
@@ -30,7 +46,7 @@ const FROZEN = [...fixture.ids].sort();
 
 test.beforeAll(() => {
   /* Which commit the numbers below belong to, so a log is evidence without a second lookup. */
-  console.log(`search hyphen: ${EXPECT} run on ${SHA}, api ${API}`);
+  console.log(`search hyphen: ${EXPECT} run, code ${CODE_SHA}, harness ${HARNESS_SHA}, api ${API}`);
 });
 
 /** The card ids a search page draws, in the order it draws them. */
@@ -73,7 +89,7 @@ for (const locale of ['ar', 'en']) {
         `/${locale}/search?q=${encodeURIComponent(fixture.querySpaced)}&page=${pageNumber}`,
       );
       perPage.push(ids);
-      console.log(`${EXPECT} ${SHA} ${locale} spaced page ${pageNumber}: ${ids.length} cards`);
+      console.log(`${EXPECT} ${CODE_SHA} ${locale} spaced page ${pageNumber}: ${ids.length} cards`);
     }
 
     expect(perPage.map((ids) => ids.length)).toEqual(PER_PAGE);
@@ -93,7 +109,9 @@ for (const locale of ['ar', 'en']) {
         `/${locale}/search?q=${encodeURIComponent(fixture.queryHyphenated)}&page=${pageNumber}`,
       );
       perPage.push(ids);
-      console.log(`${EXPECT} ${SHA} ${locale} hyphenated page ${pageNumber}: ${ids.length} cards`);
+      console.log(
+        `${EXPECT} ${CODE_SHA} ${locale} hyphenated page ${pageNumber}: ${ids.length} cards`,
+      );
     }
 
     if (EXPECT === 'baseline') {
@@ -108,12 +126,12 @@ for (const locale of ['ar', 'en']) {
 
 test('search hyphen: the API answers the same way the pages do', async ({ request }) => {
   const spaced = await apiIds(request, fixture.querySpaced);
-  console.log(`${EXPECT} ${SHA} api spaced: total ${spaced.total}`);
+  console.log(`${EXPECT} ${CODE_SHA} api spaced: total ${spaced.total}`);
   expect(spaced.total).toBe(fixture.ids.length);
   expect(spaced.ids).toEqual(FROZEN);
 
   const hyphenated = await apiIds(request, fixture.queryHyphenated);
-  console.log(`${EXPECT} ${SHA} api hyphenated: total ${hyphenated.total}`);
+  console.log(`${EXPECT} ${CODE_SHA} api hyphenated: total ${hyphenated.total}`);
   if (EXPECT === 'baseline') {
     expect(hyphenated.total).toBe(0);
     expect(hyphenated.ids).toEqual([]);
@@ -126,7 +144,7 @@ test('search hyphen: the API answers the same way the pages do', async ({ reques
 test('search hyphen: the controls hold in both runs', async ({ request, page }) => {
   /* The Latin hyphen keeps working, and its spaced spelling still finds nothing. */
   const mercedes = await apiIds(request, 'Mercedes-Benz');
-  console.log(`${EXPECT} ${SHA} api Mercedes-Benz: total ${mercedes.total}`);
+  console.log(`${EXPECT} ${CODE_SHA} api Mercedes-Benz: total ${mercedes.total}`);
   expect(mercedes.ids).toEqual([MERCEDES_ID]);
   const spacedMercedes = await apiIds(request, 'Mercedes Benz');
   expect(spacedMercedes.ids).toEqual([]);
@@ -134,7 +152,9 @@ test('search hyphen: the controls hold in both runs', async ({ request, page }) 
   /* Queries that must never answer: no widening, no match-everything. */
   for (const query of ['x trail', 'زززززز', `${fixture.queryHyphenated}-دبليو`]) {
     const answer = await apiIds(request, query);
-    console.log(`${EXPECT} ${SHA} api negative ${JSON.stringify(query)}: total ${answer.total}`);
+    console.log(
+      `${EXPECT} ${CODE_SHA} api negative ${JSON.stringify(query)}: total ${answer.total}`,
+    );
     expect(answer.ids).toEqual([]);
   }
 

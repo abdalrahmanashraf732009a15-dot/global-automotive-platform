@@ -249,16 +249,26 @@ describe('one request on a covered route costs one quota, and never the flood br
   });
 
   it('a proven service spends its own counter, not the visitor IP quota', async () => {
-    const g = guardFor(cfg({ QUOTA_SERVICE_TOKENS: JSON.stringify({ web: 'web-tier-secret-0123456789' }) }));
+    const g = guardFor(
+      cfg({ QUOTA_SERVICE_TOKENS: JSON.stringify({ web: 'web-tier-secret-0123456789' }) }),
+    );
     const token = quotaTokenFor('web-tier-secret-0123456789');
     const proven = { headers: { [QUOTA_TOKEN_HEADER]: token }, ip: '203.0.113.9' };
     const anon = { headers: {}, ip: '203.0.113.9' };
     // Two proven reads use the service counter only.
-    await expect(g.canActivate(ctx('VehiclesController', 'list', proven, fakeRes()))).resolves.toBe(true);
-    await expect(g.canActivate(ctx('VehiclesController', 'one', proven, fakeRes()))).resolves.toBe(true);
+    await expect(g.canActivate(ctx('VehiclesController', 'list', proven, fakeRes()))).resolves.toBe(
+      true,
+    );
+    await expect(g.canActivate(ctx('VehiclesController', 'one', proven, fakeRes()))).resolves.toBe(
+      true,
+    );
     // The anonymous visitor still has its own two.
-    await expect(g.canActivate(ctx('VehiclesController', 'list', anon, fakeRes()))).resolves.toBe(true);
-    await expect(g.canActivate(ctx('VehiclesController', 'list', anon, fakeRes()))).resolves.toBe(true);
+    await expect(g.canActivate(ctx('VehiclesController', 'list', anon, fakeRes()))).resolves.toBe(
+      true,
+    );
+    await expect(g.canActivate(ctx('VehiclesController', 'list', anon, fakeRes()))).resolves.toBe(
+      true,
+    );
     await expect(
       g.canActivate(ctx('VehiclesController', 'list', anon, fakeRes())),
     ).rejects.toMatchObject({ status: 429 });
@@ -268,8 +278,12 @@ describe('one request on a covered route costs one quota, and never the flood br
     const g = guardFor(cfg());
     const one = (email: string, ip: string) =>
       ({ headers: {}, ip, body: { email } }) as Record<string, unknown>;
-    await expect(g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.1'), fakeRes()))).resolves.toBe(true);
-    await expect(g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.2'), fakeRes()))).resolves.toBe(true);
+    await expect(
+      g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.1'), fakeRes())),
+    ).resolves.toBe(true);
+    await expect(
+      g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.2'), fakeRes())),
+    ).resolves.toBe(true);
     // A third attempt on the same account is refused even from a new address.
     await expect(
       g.canActivate(ctx('AuthController', 'login', one('a@b.c', '198.51.100.3'), fakeRes())),
@@ -306,7 +320,11 @@ describe('one request on a covered route costs one quota, and never the flood br
         SECURITY_RATE_LIMIT_PER_MINUTE: '1',
       }),
     );
-    const req = { path: '/api/v1/health', headers: { origin: 'https://example.com' }, ip: '203.0.113.9' };
+    const req = {
+      path: '/api/v1/health',
+      headers: { origin: 'https://example.com' },
+      ip: '203.0.113.9',
+    };
     const first = fakeRes();
     const firstNext = jest.fn();
     mw.use(req as unknown as Request, first as unknown as Response, firstNext);

@@ -13,6 +13,7 @@
  * would hide a broken API behind a page that still looks right, which is the bug
  * this module exists to remove.
  */
+import type { DiagSink } from './diag-types';
 import {
   getVehicle,
   listAllVehicles,
@@ -74,8 +75,11 @@ export async function searchVehicles(
  * The list endpoint with the filters it accepts, for a page whose controls map
  * one to one onto them (the advanced search).
  */
-export async function queryVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
-  return listVehicles(filters);
+export async function queryVehicles(
+  filters: VehicleFilters = {},
+  diagSink?: DiagSink,
+): Promise<VehicleListResult> {
+  return listVehicles(filters, diagSink);
 }
 
 /**

@@ -502,6 +502,7 @@ jobs:
       TRUST_PROXY_HOPS: '0'
       WEB_BASE: http://localhost:3000
       SEED_TEST_PASSWORD: ci_only_synthetic_password_not_real
+      DIAG_SEARCH_DIR: /tmp/diag-search
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -509,7 +510,29 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
+      # DIAGNOSTIC (temporary, removed before acceptance): the Search e2e fixture.
+      # Read-only counts. No rows dumped, no connection string printed.
+      - name: DIAG fixture - counts before the seed
+        run: |
+          q() { psql "$DATABASE_URL" -tAc "$1"; }
+          echo "before_seed configurations=$(q 'SELECT count(*) FROM vehicle_configurations')"
+          echo "before_seed models=$(q 'SELECT count(*) FROM vehicle_models')"
+          echo "before_seed brands=$(q 'SELECT count(*) FROM brands')"
+          echo "before_seed production_years=$(q 'SELECT count(*) FROM production_years')"
       - run: pnpm db:seed
+      - name: DIAG fixture - counts after the seed, and the Toyota/Honda shape
+        run: |
+          q() { psql "$DATABASE_URL" -tAc "$1"; }
+          echo "after_seed configurations=$(q 'SELECT count(*) FROM vehicle_configurations')"
+          echo "after_seed models=$(q 'SELECT count(*) FROM vehicle_models')"
+          for b in toyota honda; do
+            brands=$(q "SELECT count(*) FROM brands WHERE slug = '$b'")
+            models=$(q "SELECT count(*) FROM vehicle_models vm JOIN brands b ON b.id = vm.brand_id WHERE b.slug = '$b'")
+            configs=$(q "SELECT count(*) FROM vehicle_configurations vc JOIN trims t ON t.id = vc.trim_id JOIN production_years py ON py.id = t.production_year_id JOIN generations g ON g.id = py.generation_id JOIN vehicle_models vm ON vm.id = g.model_id JOIN brands b ON b.id = vm.brand_id WHERE b.slug = '$b'")
+            echo "make=$b brands=$brands models=$models reachable_configs=$configs"
+          done
+          echo "toyota_shape (slug, generations, years, configs):"
+          psql "$DATABASE_URL" -tAc "SELECT vm.slug, count(DISTINCT g.id), count(DISTINCT py.id), count(DISTINCT vc.id) FROM brands b JOIN vehicle_models vm ON vm.brand_id = b.id LEFT JOIN generations g ON g.model_id = vm.id LEFT JOIN production_years py ON py.generation_id = g.id LEFT JOIN trims t ON t.production_year_id = py.id LEFT JOIN vehicle_configurations vc ON vc.trim_id = t.id WHERE b.slug = 'toyota' GROUP BY 1 ORDER BY 1"
       - run: node apps/api/scripts/seed-test-users.mjs
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
@@ -520,6 +543,19 @@ jobs:
             sleep 2
           done
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      # DIAGNOSTIC (temporary): 0 rows, a refusal and a timeout must not look alike.
+      - name: DIAG search - what the API answers for the two makes
+        run: |
+          for m in toyota honda; do
+            code=$(curl -s -o "/tmp/v-$m.json" -w '%{http_code}' "http://localhost:4000/api/v1/vehicles?make=$m&take=100" || echo curl-failed)
+            total=$(jq -r '.total // "n/a"' "/tmp/v-$m.json" 2>/dev/null || echo no-json)
+            items=$(jq -r '(.items // []) | length' "/tmp/v-$m.json" 2>/dev/null || echo no-json)
+            echo "make=$m http=$code total=$total items=$items"
+          done
+          code=$(curl -s -o /tmp/facets.json -w '%{http_code}' "http://localhost:4000/api/v1/catalogue/facets" || echo curl-failed)
+          makes=$(jq -r '(.makes // []) | length' /tmp/facets.json 2>/dev/null || echo no-json)
+          models=$(jq -r '(.models // []) | length' /tmp/facets.json 2>/dev/null || echo no-json)
+          echo "facets http=$code makes=$makes models=$models"
       - run: pnpm --filter @gap/web build
       - name: Start web and wait
         run: |
@@ -532,6 +568,26 @@ jobs:
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
       - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
         run: pnpm --filter @gap/web exec playwright test --project=chromium
+      # DIAGNOSTIC (temporary, removed before acceptance): the annex's capture and
+      # the line the API client wrote for the same navigation only exist on the
+      # runner, and the WebKit run below clears apps/web/test-results, so both are
+      # uploaded here, before WebKit starts, and uploaded whatever the Chromium
+      # step's result was. Only the diagnostic path is uploaded, never the admin
+      # screenshots or any other suite's output.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-toyota
+          path: apps/web/test-results/diag-toyota
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-search-requests
+          path: /tmp/diag-search
+          if-no-files-found: warn
+          retention-days: 14
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
       - name: e2e WebKit (the same specs, Safari engine)

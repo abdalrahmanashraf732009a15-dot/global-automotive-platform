@@ -5,6 +5,7 @@ import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
 import { ApiTimeoutError, getCatalogueFacets, queryVehicles } from '@/lib/catalog';
+import { diagIdFrom, diagSinkFor } from '@/lib/diag-search';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { bodyFacetValue, facetsFromApi, modelKey, type Facets } from '@/lib/facets';
 import { displayState } from '@/lib/image-display-db';
@@ -71,7 +72,12 @@ export default async function Search({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
-  const filters: SearchFilters = parseSearchFilters(await searchParams);
+  /* DIAGNOSTIC (temporary, removed before acceptance): the id a test put in its
+     own URL names this navigation. It is read here, it never becomes a filter, and
+     the sink it produces writes nothing unless the job asked for it. */
+  const rawParams = await searchParams;
+  const diagSink = process.env.DIAG_SEARCH_DIR ? diagSinkFor(diagIdFrom(rawParams)) : undefined;
+  const filters: SearchFilters = parseSearchFilters(rawParams);
   setRequestLocale(locale);
   const t = await getTranslations('search');
   const ui = await getTranslations('ui');
@@ -103,7 +109,7 @@ export default async function Search({
       bodies: catalogue.bodies.filter((body) => bodyFacetValue(body) !== null),
     };
     if (active) {
-      const answer = await queryVehicles(apiQuery(filters));
+      const answer = await queryVehicles(apiQuery(filters), diagSink);
       items = answer.items.map((v) => toCatalogueItem(v, display));
       total = answer.total;
     }

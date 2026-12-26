@@ -18,11 +18,15 @@ Observed on the baseline (`52f04d47`) by the reviewer against the deployed app:
 - `بي ام دبليو` - the same 39 ids in the API and on the web pages, across four pages
   (12+12+12+3), every response 200.
 
-The fix is in the query folding and needs no migration: a token whose hyphens sit between
-Arabic letters is searched twice, once as typed and once with those hyphens read as spaces.
-Nothing is rewritten, so an Arabic name stored with a hyphen still matches the form that
-carries one, and a Latin hyphen is left alone on both sides - `Mercedes-Benz`, `X-Trail` and
-`CR-V` keep theirs, and `x trail` still does not find `X-Trail`.
+The fix is in the query folding and needs no migration, and it is deliberately narrow: a word
+whose hyphens sit between Arabic letters is rewritten to the spaced form **only when that spaced
+form is a name the synonym dictionary already knows**. `بي-ام-دبليو` becomes `بي ام دبليو` before
+the dictionary walk, so it produces exactly the terms the spaced query produces - `bmw` and the
+Arabic name - and nothing beside them. No extra term is searched, so no row can be added.
+
+Everything else keeps the spelling it arrived with: a name the dictionary does not know, an
+Arabic name that really carries a hyphen (`أكس-تريل`), and every Latin token. `Mercedes-Benz`,
+`X-Trail` and `CR-V` are untouched on both sides, and `x trail` still does not find `X-Trail`.
 
 `apps/api/test/search-hyphen.spec.ts` asserts this through `GET /vehicles`, the endpoint both
 the list and the search page call: the hyphenated and spaced forms must return the same

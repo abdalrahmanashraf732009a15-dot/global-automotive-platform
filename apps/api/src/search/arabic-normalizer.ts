@@ -51,6 +51,25 @@ export function spaceFoldArabicHyphens(term: string): string | null {
   return spaced === term ? null : spaced.replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * Reads the hyphenated spelling of a name the dictionary knows as the name itself.
+ *
+ * Each word is considered on its own: when the word has hyphens between Arabic letters and
+ * the spaced form is a dictionary phrase, the spaced form replaces the word. Every other word
+ * is returned untouched, so a name the dictionary does not know - and every Latin token - keeps
+ * the spelling it arrived with.
+ */
+function knownArabicHyphenNames(normalized: string): string {
+  if (!normalized) return normalized;
+  return normalized
+    .split(' ')
+    .map((word) => {
+      const spaced = spaceFoldArabicHyphens(word);
+      return spaced !== null && PHRASES.has(spaced) ? spaced : word;
+    })
+    .join(' ');
+}
+
 /** A category word that names no entity of its own: "any car", "any part". */
 export type SearchConcept = 'vehicle' | 'part';
 
@@ -166,6 +185,7 @@ const MAX_PHRASE_WORDS = 4;
  * folded with the same rules the query gets, so "بي إم دبليو" and "بي ام دبليو"
  * reach the same entry without being written twice by hand.
  */
+/** The dictionary. Declared before the class uses it; filled from DICTIONARY below. */
 const PHRASES = new Map<string, SynonymEntry>();
 
 export class ArabicNormalizer {
@@ -194,32 +214,22 @@ export class ArabicNormalizer {
    */
   static expandSynonyms(input: string): SynonymExpansion {
     const normalized = ArabicNormalizer.normalize(input);
+    /* A name the dictionary knows, typed with hyphens between its Arabic words, is read as
+       the name itself: "بي-ام-دبليو" becomes "بي ام دبليو" before the walk, so the two forms
+       produce the same terms and the same concepts rather than one more term than the other.
+       Only a name already in the dictionary is rewritten - an unproven name, a stored Arabic
+       name that really carries a hyphen ("أكس-تريل") and anything Latin are left exactly as
+       typed, and nothing is added to the search beside them. */
+    const folded = knownArabicHyphenNames(normalized);
     const terms: string[] = [];
     const concepts: SearchConcept[] = [];
     const pushTerm = (term: string): void => {
       const folded = ArabicNormalizer.normalize(term);
       if (!folded) return;
       if (!terms.includes(folded)) terms.push(folded);
-      /* "بي-ام-دبليو" also searches "بي ام دبليو": the same name, the hyphens read as
-         spaces. Both are kept, so a name stored either way is still found - and the spaced
-         form goes through the dictionary like any other phrase, because that is where the
-         Latin spelling ("bmw") comes from: without it the hyphenated query would match only
-         the rows that carry the Arabic name, not the rows the spaced query reaches. */
-      const spaced = spaceFoldArabicHyphens(folded);
-      if (spaced !== null) {
-        if (!terms.includes(spaced)) terms.push(spaced);
-        const entry = PHRASES.get(spaced);
-        if (entry) {
-          for (const term of entry.terms) {
-            const dictionaryTerm = ArabicNormalizer.normalize(term);
-            if (dictionaryTerm && !terms.includes(dictionaryTerm)) terms.push(dictionaryTerm);
-          }
-          if (entry.concept && !concepts.includes(entry.concept)) concepts.push(entry.concept);
-        }
-      }
     };
 
-    const words = normalized ? normalized.split(' ') : [];
+    const words = folded ? folded.split(' ') : [];
     let at = 0;
     while (at < words.length) {
       let matched = 0;

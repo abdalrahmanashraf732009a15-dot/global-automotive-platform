@@ -295,7 +295,7 @@ describe('search hyphen', () => {
     expect(widened.ids).toEqual([]);
   });
 
-  it('the Arabic fold still reads a hyphenated Arabic token as spaces', () => {
+  it('a hyphenated name the dictionary knows is read as the name itself', () => {
     expect(spaceFoldArabicHyphens(BMW_ARABIC_HYPHEN)).toBe(BMW_ARABIC);
     expect(spaceFoldArabicHyphens(BMW_ARABIC)).toBeNull();
     /* And the expansion carries both forms, in the order it always carried terms. */
@@ -305,11 +305,20 @@ describe('search hyphen', () => {
       `terms for ${JSON.stringify(BMW_ARABIC_HYPHEN)}: ${JSON.stringify(expansion.terms)} | ` +
         `for ${JSON.stringify(BMW_ARABIC)}: ${JSON.stringify(spaced.terms)}`,
     );
-    expect(expansion.terms).toContain(BMW_ARABIC_HYPHEN);
-    /* Every term the spaced form searches, the hyphenated form searches too - the Latin
-       spelling the dictionary supplies ("bmw") included, which is what reaches the rows that
-       carry no Arabic name at all. */
-    expect(expansion.terms).toEqual(expect.arrayContaining(spaced.terms));
+    /* The same terms, not a superset: the hyphenated spelling of a name the dictionary knows
+       is read as the name, so nothing is searched beside it and no row can be added. */
+    expect(expansion.terms).toEqual(spaced.terms);
+    expect(expansion.concepts).toEqual(spaced.concepts);
+    expect(expansion.terms).not.toContain(BMW_ARABIC_HYPHEN);
+  });
+
+  it('a name the dictionary does not know keeps the spelling it arrived with', () => {
+    /* Only a dictionary name is rewritten. An Arabic name that is not in it - a stored name
+       that really carries a hyphen included - is left exactly as typed, so the search beside
+       it is unchanged. */
+    const unknown = ArabicNormalizer.expandSynonyms('اكس-تريل');
+    console.log(`terms for "اكس-تريل": ${JSON.stringify(unknown.terms)}`);
+    expect(unknown.terms).toEqual(['اكس-تريل']);
   });
 
   it('the request locale does not change which cars come back', async () => {

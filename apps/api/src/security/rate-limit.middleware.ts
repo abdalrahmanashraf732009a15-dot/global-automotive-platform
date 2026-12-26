@@ -8,10 +8,40 @@ import {
   clientIp,
   isServerToServer,
 } from '../common/throttle/fixed-window';
+import { API_PREFIX } from '../config/api-version';
 import { rejectJson } from './reject';
 
 /** Which bucket answered, in the `RateLimit-Bucket` header. */
 export const CLIENT_LIMIT_BUCKET = 'client';
+
+/** The policy name this layer writes on a refusal, in `x-rate-limit-policy`. */
+export const FLOOD_POLICY = 'flood';
+
+/**
+ * The path prefixes that hold the eight read routes the throttler guard's quota owns:
+ * vehicles (list and detail), catalogue facets, search, parts (list and detail), part-brands
+ * and part-categories.
+ *
+ * A request on one of them is counted once, by the guard, and never by this layer. Two
+ * ceilings on one request would refuse at whichever is lower, which would make the quota
+ * profile - the one thing a deployment sets deliberately - the number that never applies.
+ * The exclusion is by prefix because a middleware runs before routing and cannot see which
+ * handler will answer; the guard matches on the handler itself, so the eight stay exact.
+ */
+export const QUOTA_OWNED_PATHS: readonly string[] = [
+  `/${API_PREFIX}/vehicles`,
+  `/${API_PREFIX}/catalogue/facets`,
+  `/${API_PREFIX}/search`,
+  `/${API_PREFIX}/parts`,
+  `/${API_PREFIX}/part-brands`,
+  `/${API_PREFIX}/part-categories`,
+];
+
+/** Whether this path is one the guard's quota owns, and so must not be counted here. */
+export function isQuotaOwnedPath(path: string): boolean {
+  const p = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  return QUOTA_OWNED_PATHS.some((prefix) => p === prefix || p.startsWith(`${prefix}/`));
+}
 
 /**
  * The visitor's edge ceiling: SECURITY_RATE_LIMIT_PER_MINUTE (default 100) requests per
@@ -39,6 +69,12 @@ export class SecurityRateLimitMiddleware implements NestMiddleware {
   }
 
   use(req: Request, res: Response, next: NextFunction): void {
+    // The quota's own routes are counted by the guard, once, and not here.
+    if (isQuotaOwnedPath(req.path)) {
+      next();
+      return;
+    }
+
     // Server-to-server requests are counted in their own bucket, by their own middleware.
     if (isServerToServer(req)) {
       next();
@@ -63,16 +99,23 @@ export class SecurityRateLimitMiddleware implements NestMiddleware {
     }
 
     res.setHeader('Retry-After', String(decision.retryAfterSeconds));
+    // The refusal names the policy that refused, so a client can tell the flood breaker
+    // from the quota without reading the body.
+    res.setHeader('x-rate-limit-policy', FLOOD_POLICY);
     // One line per client per window, not one per refused request: a flood must not
-    // become a log flood.
+    // become a log flood. The line carries no address: the key type and the request id are
+    // enough to follow one refusal through the trace, and an address in a log is a record of
+    // who visited what.
     if (decision.count === decision.limit + 1) {
       this.log.warn(
         {
           event: 'security_rate_limit_exceeded',
-          ip,
-          bucket: CLIENT_LIMIT_BUCKET,
-          path: req.path,
+          policy: FLOOD_POLICY,
           limit: decision.limit,
+          route: req.path,
+          keyType: 'ip',
+          retryAfterSeconds: decision.retryAfterSeconds,
+          requestId: (req as Request & { id?: string }).id ?? 'unknown',
         },
         'client IP over the edge rate limit',
       );

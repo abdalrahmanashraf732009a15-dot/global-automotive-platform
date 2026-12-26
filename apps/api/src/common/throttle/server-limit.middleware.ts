@@ -3,6 +3,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { buildLogger } from '../logger';
 import { APP_CONFIG, AppConfig } from '../../config/env';
 import { rejectJson } from '../../security/reject';
+import { FLOOD_POLICY, isQuotaOwnedPath } from '../../security/rate-limit.middleware';
 import {
   FixedWindowCounter,
   RATE_LIMIT_WINDOW_MS,
@@ -49,6 +50,14 @@ export class ServerToServerRateLimitMiddleware implements NestMiddleware {
   }
 
   use(req: Request, res: Response, next: NextFunction): void {
+    // The quota's own routes are counted by the guard, once, and not here: this bucket is
+    // the site's aggregate ceiling, and applying it to the covered reads would refuse them
+    // before the quota ever saw them.
+    if (isQuotaOwnedPath(req.path)) {
+      next();
+      return;
+    }
+
     // A browser-marked request is the client bucket's business, and it must not be
     // counted here as well: two counters on one request would refuse at half the limit.
     if (!isServerToServer(req)) {
@@ -71,16 +80,19 @@ export class ServerToServerRateLimitMiddleware implements NestMiddleware {
     }
 
     res.setHeader('Retry-After', String(decision.retryAfterSeconds));
+    res.setHeader('x-rate-limit-policy', FLOOD_POLICY);
     // One line per source per window, not one per refused request: a flood must not
-    // become a log flood.
+    // become a log flood. No address in the line, for the same reason as the client bucket.
     if (decision.count === decision.limit + 1) {
       this.log.warn(
         {
           event: 'server_rate_limit_exceeded',
-          ip,
-          bucket: SERVER_LIMIT_BUCKET,
-          path: req.path,
+          policy: FLOOD_POLICY,
           limit: decision.limit,
+          route: req.path,
+          keyType: 'server',
+          retryAfterSeconds: decision.retryAfterSeconds,
+          requestId: (req as Request & { id?: string }).id ?? 'unknown',
         },
         'server-to-server caller over its own rate limit',
       );

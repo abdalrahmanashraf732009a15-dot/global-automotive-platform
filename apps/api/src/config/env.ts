@@ -61,6 +61,20 @@ export interface AppConfig {
   securityServerRateLimitPerMinute: number;
   /** Auth-route limit per minute (stricter than reads). Sourced from AUTH_RATE_LIMIT_PER_MINUTE, default 10. */
   authRateLimitPerMinute: number;
+  /**
+   * The quota the throttler guard enforces on the eight classified read routes, and the
+   * limit it enforces on login. Sourced from QUOTA_* with the defaults below. A CI run may
+   * raise these through its own entrypoint (apps/api/ci/main.ci.ts); the production
+   * entrypoint reads them from the environment and from nothing else.
+   *
+   */
+  quota: QuotaProfile;
+  /**
+   * The service identities that may claim the service quota, as id -> secret. The client
+   * never names itself: it sends a token, and the identity is whichever configured secret
+   * produced it. Empty by default, so an unconfigured deployment grants no service quota.
+   */
+  quotaServiceTokens: Record<string, string>;
   /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
   mediaDir: string;
   /** Max upload size in bytes. PROPOSED default 10 MB (not owner-approved). */
@@ -187,6 +201,27 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       10,
       1,
     ),
+    quotaServiceTokens: quotaServiceTokens(env.QUOTA_SERVICE_TOKENS),
+    quota: {
+      perIpPerMinute: intAtLeast(
+        'QUOTA_PER_IP_PER_MINUTE',
+        env.QUOTA_PER_IP_PER_MINUTE,
+        QUOTA_DEFAULTS.perIpPerMinute,
+        1,
+      ),
+      perServicePerMinute: intAtLeast(
+        'QUOTA_PER_SERVICE_PER_MINUTE',
+        env.QUOTA_PER_SERVICE_PER_MINUTE,
+        QUOTA_DEFAULTS.perServicePerMinute,
+        1,
+      ),
+      loginPerMinute: intAtLeast(
+        'QUOTA_LOGIN_PER_MINUTE',
+        env.QUOTA_LOGIN_PER_MINUTE,
+        QUOTA_DEFAULTS.loginPerMinute,
+        1,
+      ),
+    },
     mediaDir: env.MEDIA_DIR ?? './.media',
     mediaMaxBytes: intAtLeast(
       'MEDIA_MAX_BYTES',
@@ -320,6 +355,91 @@ export function proxyStartupWarnings(cfg: AppConfig, nodeEnv: string | undefined
     ];
   }
   return [];
+}
+
+/**
+ * The quota profile, and the two pure functions that read it and apply it.
+ *
+ * They are pure on purpose: the CI entrypoint is the only caller of applyQuotaProfile, and
+ * a test can prove what it does to an environment without booting an app, opening a
+ * connection or reading a file.
+ */
+export interface QuotaProfile {
+  perIpPerMinute: number;
+  perServicePerMinute: number;
+  loginPerMinute: number;
+}
+
+export const QUOTA_DEFAULTS: QuotaProfile = {
+  perIpPerMinute: 300,
+  perServicePerMinute: 1000,
+  loginPerMinute: 10,
+};
+
+const QUOTA_KEYS = ['perIpPerMinute', 'perServicePerMinute', 'loginPerMinute'] as const;
+
+/**
+ * Read a quota profile out of parsed JSON. Anything other than an object holding exactly
+ * these three positive integers is refused: a half-read profile would silently change a
+ * limit, and a limit that changed by accident is worse than a run that refused to start.
+ */
+export function readQuotaProfile(raw: unknown): QuotaProfile {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    throw new Error('the quota profile is not an object');
+  }
+  const record = raw as Record<string, unknown>;
+  const extra = Object.keys(record).filter((k) => !(QUOTA_KEYS as readonly string[]).includes(k));
+  if (extra.length) throw new Error(`the quota profile has unknown keys: ${extra.join(',')}`);
+  for (const key of QUOTA_KEYS) {
+    const value = record[key];
+    if (!Number.isInteger(value) || (value as number) < 1) {
+      throw new Error(`the quota profile field ${key} is not a positive integer`);
+    }
+  }
+  return {
+    perIpPerMinute: record.perIpPerMinute as number,
+    perServicePerMinute: record.perServicePerMinute as number,
+    loginPerMinute: record.loginPerMinute as number,
+  };
+}
+
+/** A copy of the environment with the profile written into it. The input is not mutated. */
+export function applyQuotaProfile(
+  env: NodeJS.ProcessEnv,
+  profile: QuotaProfile,
+): NodeJS.ProcessEnv {
+  return {
+    ...env,
+    QUOTA_PER_IP_PER_MINUTE: String(profile.perIpPerMinute),
+    QUOTA_PER_SERVICE_PER_MINUTE: String(profile.perServicePerMinute),
+    QUOTA_LOGIN_PER_MINUTE: String(profile.loginPerMinute),
+  };
+}
+
+/**
+ * The service identities, parsed from a JSON object of id -> secret. A malformed map is
+ * refused at boot: a deployment that meant to grant a service quota and mistyped it would
+ * otherwise run with none and fail in a way nobody could trace back to the typo.
+ */
+function quotaServiceTokens(raw: string | undefined): Record<string, string> {
+  if (raw === undefined || raw.trim() === '') return {};
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error('QUOTA_SERVICE_TOKENS is not JSON');
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    throw new Error('QUOTA_SERVICE_TOKENS must be an object of id -> secret');
+  }
+  const out: Record<string, string> = {};
+  for (const [id, secret] of Object.entries(parsed as Record<string, unknown>)) {
+    if (typeof secret !== 'string' || secret.length < 16) {
+      throw new Error(`QUOTA_SERVICE_TOKENS entry ${id} is not a secret of at least 16 characters`);
+    }
+    out[id] = secret;
+  }
+  return out;
 }
 
 export const APP_CONFIG = Symbol('APP_CONFIG');

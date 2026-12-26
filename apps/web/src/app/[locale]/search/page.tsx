@@ -1,10 +1,19 @@
+import { randomBytes } from 'node:crypto';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
-import { ApiTimeoutError, getCatalogueFacets, queryVehicles } from '@/lib/catalog';
+import {
+  ApiTimeoutError,
+  getCatalogueFacets,
+  newSearchTrace,
+  queryVehicles,
+  traced,
+  withinSearchBudget,
+  writeSearchPageLine,
+} from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { bodyFacetValue, facetsFromApi, modelKey, type Facets } from '@/lib/facets';
 import { displayState } from '@/lib/image-display-db';
@@ -78,6 +87,9 @@ export default async function Search({
   const states = await getTranslations('states');
 
   const active = hasActiveFilters(filters);
+  /* One id per render that actually searches, and no id when the page is idle: an idle
+     page makes no request, so it has nothing to tie together and nothing to log. */
+  const trace = active ? newSearchTrace(randomBytes(4).toString('hex')) : null;
   let facets: Facets | null = null;
   /* The display state comes from the database, once per request (order 027). */
   const display = await displayState();
@@ -94,7 +106,34 @@ export default async function Search({
        only appears after row 1000 was missing from the controls. The order and the
        limits are the ones the controls always had: brands by their label, years
        newest first, models by name, and only body values the API can answer. */
-    const catalogue = facetsFromApi(await getCatalogueFacets());
+    /* The controls and the filtered list are two independent requests, so they run
+       together: awaiting one and then the other spends their sum, and on a slow API that
+       sum is what the visitor waits. The 5000 ms ceiling is enforced here with a race
+       rather than on the fetch, because Next drops the signal on its cache-revalidation
+       path, so a signal is not a time guarantee. A failure or a timeout in either request
+       still means "unavailable": controls over no rows are not a catalogue. */
+    const [catalogueResponse, answer] = await withinSearchBudget(
+      Promise.all([
+        trace
+          ? traced(
+              trace,
+              'facets',
+              () => getCatalogueFacets(),
+              (v) => v.makes.length + v.models.length,
+            )
+          : getCatalogueFacets(),
+        trace
+          ? traced(
+              trace,
+              'vehicles',
+              () => queryVehicles(apiQuery(filters)),
+              (v) => v.items.length,
+            )
+          : Promise.resolve(null),
+      ]),
+      trace ?? newSearchTrace('00000000'),
+    );
+    const catalogue = facetsFromApi(catalogueResponse);
     facets = {
       ...catalogue,
       makes: [...catalogue.makes].sort((a, b) => a.name.localeCompare(b.name)),
@@ -102,14 +141,29 @@ export default async function Search({
       years: [...catalogue.years].sort((a, b) => b - a),
       bodies: catalogue.bodies.filter((body) => bodyFacetValue(body) !== null),
     };
-    if (active) {
-      const answer = await queryVehicles(apiQuery(filters));
+    if (answer) {
       items = answer.items.map((v) => toCatalogueItem(v, display));
       total = answer.total;
     }
   } catch (error) {
     unavailable = true;
     timedOut = error instanceof ApiTimeoutError;
+  }
+  /* The page's own line, written last so it seals the snapshot: whatever was logged for
+     this render came before it. Idle renders write nothing at all. */
+  const resultsState: 'ready' | 'empty' | 'unavailable' = unavailable
+    ? 'unavailable'
+    : items.length === 0
+      ? 'empty'
+      : 'ready';
+  if (trace) {
+    writeSearchPageLine(
+      trace,
+      resultsState,
+      unavailable ? (timedOut ? 'timeout' : 'error') : null,
+      total,
+      items.length,
+    );
   }
 
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -130,6 +184,93 @@ export default async function Search({
     'year-asc': ui('sortYearOld'),
     'power-desc': ui('sortPower'),
   };
+
+  const resultsRegion = unavailable ? (
+    <StateBlock
+      kind="unavailable"
+      title={timedOut ? states('timeoutTitle') : states('unavailableTitle')}
+      body={timedOut ? states('timeoutBody') : states('unavailableBody')}
+      hint={states('unavailableHint')}
+      actions={
+        <Link className="btn primary" href={searchHref(locale, filters)}>
+          {states('retry')}
+        </Link>
+      }
+    />
+  ) : !active ? (
+    <StateBlock
+      kind="empty"
+      title={t('idleTitle')}
+      body={t('idleBody')}
+      actions={
+        <Link className="btn primary" href={`/${locale}/cars`}>
+          {ui('ctaExplore')}
+        </Link>
+      }
+    />
+  ) : items.length === 0 ? (
+    <StateBlock
+      kind="search"
+      title={states('noResultsTitle')}
+      body={states('noResultsBody')}
+      actions={
+        <Link className="btn ghost" href={`/${locale}/search`}>
+          {states('clearFilters')}
+        </Link>
+      }
+    />
+  ) : (
+    <>
+      <ul className="vehgrid cat-grid">
+        {items.map((item) => (
+          <VehicleCard
+            key={item.id}
+            locale={locale}
+            item={item}
+            displayed={isDisplayed(display, ASSET_CARS)}
+          />
+        ))}
+      </ul>
+      {pages > 1 ? (
+        <nav className="pager" aria-label={ui('pageLabel')}>
+          {current > 1 ? (
+            <Link className="pager-step" rel="prev" href={pageHref(locale, filters, current - 1)}>
+              {ui('prevPage')}
+            </Link>
+          ) : (
+            <span className="pager-step" aria-hidden="true">
+              {ui('prevPage')}
+            </span>
+          )}
+          {pageWindow(current, pages).map((n, i) =>
+            n === 0 ? (
+              <span key={`gap-${i}`} className="pager-gap" aria-hidden="true">
+                …
+              </span>
+            ) : (
+              <Link
+                key={n}
+                className="pager-num"
+                href={pageHref(locale, filters, n)}
+                aria-current={n === current ? 'page' : undefined}
+              >
+                {n}
+              </Link>
+            ),
+          )}
+          {current < pages ? (
+            <Link className="pager-step" rel="next" href={pageHref(locale, filters, current + 1)}>
+              {ui('nextPage')}
+            </Link>
+          ) : (
+            <span className="pager-step" aria-hidden="true">
+              {ui('nextPage')}
+            </span>
+          )}
+        </nav>
+      ) : null}
+    </>
+  );
 
   return (
     <PageShell>
@@ -282,99 +423,20 @@ export default async function Search({
             : t('idleCount')}
       </p>
 
-      {unavailable ? (
-        <StateBlock
-          kind="unavailable"
-          title={timedOut ? states('timeoutTitle') : states('unavailableTitle')}
-          body={timedOut ? states('timeoutBody') : states('unavailableBody')}
-          hint={states('unavailableHint')}
-          actions={
-            <Link className="btn primary" href={searchHref(locale, filters)}>
-              {states('retry')}
-            </Link>
-          }
-        />
-      ) : !active ? (
-        <StateBlock
-          kind="empty"
-          title={t('idleTitle')}
-          body={t('idleBody')}
-          actions={
-            <Link className="btn primary" href={`/${locale}/cars`}>
-              {ui('ctaExplore')}
-            </Link>
-          }
-        />
-      ) : items.length === 0 ? (
-        <StateBlock
-          kind="search"
-          title={states('noResultsTitle')}
-          body={states('noResultsBody')}
-          actions={
-            <Link className="btn ghost" href={`/${locale}/search`}>
-              {states('clearFilters')}
-            </Link>
-          }
-        />
+      {/* One element carries the request id and the state, and only when a search
+          actually ran: an idle page makes no request, so it has neither. display:contents
+          keeps it out of the layout, and it carries no role — the state block inside is
+          already the announced region. */}
+      {active && trace ? (
+        <div
+          data-search-request={trace.rid}
+          data-search-state={resultsState}
+          style={{ display: 'contents' }}
+        >
+          {resultsRegion}
+        </div>
       ) : (
-        <>
-          <ul className="vehgrid cat-grid">
-            {items.map((item) => (
-              <VehicleCard
-                key={item.id}
-                locale={locale}
-                item={item}
-                displayed={isDisplayed(display, ASSET_CARS)}
-              />
-            ))}
-          </ul>
-          {pages > 1 ? (
-            <nav className="pager" aria-label={ui('pageLabel')}>
-              {current > 1 ? (
-                <Link
-                  className="pager-step"
-                  rel="prev"
-                  href={pageHref(locale, filters, current - 1)}
-                >
-                  {ui('prevPage')}
-                </Link>
-              ) : (
-                <span className="pager-step" aria-hidden="true">
-                  {ui('prevPage')}
-                </span>
-              )}
-              {pageWindow(current, pages).map((n, i) =>
-                n === 0 ? (
-                  <span key={`gap-${i}`} className="pager-gap" aria-hidden="true">
-                    …
-                  </span>
-                ) : (
-                  <Link
-                    key={n}
-                    className="pager-num"
-                    href={pageHref(locale, filters, n)}
-                    aria-current={n === current ? 'page' : undefined}
-                  >
-                    {n}
-                  </Link>
-                ),
-              )}
-              {current < pages ? (
-                <Link
-                  className="pager-step"
-                  rel="next"
-                  href={pageHref(locale, filters, current + 1)}
-                >
-                  {ui('nextPage')}
-                </Link>
-              ) : (
-                <span className="pager-step" aria-hidden="true">
-                  {ui('nextPage')}
-                </span>
-              )}
-            </nav>
-          ) : null}
-        </>
+        resultsRegion
       )}
     </PageShell>
   );

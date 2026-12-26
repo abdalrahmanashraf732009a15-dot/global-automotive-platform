@@ -107,7 +107,7 @@ describe('password reset', () => {
     expect(Math.round(rows.rows[0].minutes)).toBe(30);
     const token = fake.tokenOf();
     expect(rows.rows[0].token_hash).not.toBe(token);
-    expect(fake.sent.at(-1)!.to).toBe('reset-a@example.test');
+    expect(fake.sent[fake.sent.length - 1].to).toBe('reset-a@example.test');
   });
 
   it('a second request retires the first link: one open row, and the old token is refused', async () => {

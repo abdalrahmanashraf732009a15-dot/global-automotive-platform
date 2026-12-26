@@ -617,12 +617,16 @@ jobs:
 
   search-hyphen-baseline:
     name: Arabic search, hyphenated name, on the base commit
-    # Only this repository and only the branch the permission names: the fixture is a frozen
-    # copy of one catalogue and has no business running on any other branch or pull request.
+    # Only the alternate pull request this permission names: a pull request event, from this
+    # repository (not a fork reusing the branch name), on the named head branch, into the named
+    # base branch, and still a draft. Nothing else runs the fixture.
     if: >-
+      github.event_name == 'pull_request' &&
       github.repository == 'abdalrahmanashraf732009a15-dot/global-automotive-platform' &&
-      (github.head_ref == 'fix/arabic-search-locale-guard-phase-a' ||
-       github.ref_name == 'fix/arabic-search-locale-guard-phase-a')
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'fix/arabic-search-locale-guard-phase-a' &&
+      github.event.pull_request.base.ref == 'feat/vision-phase-a' &&
+      github.event.pull_request.draft == true
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     services:
@@ -655,8 +659,11 @@ jobs:
       - name: The harness, from the exact head being measured
         uses: actions/checkout@v4
         with: { ref: '${{ github.event.pull_request.head.sha || github.sha }}', path: harness }
-      - name: Assert this is the branch the permission names
-        run: test "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" = 'fix/arabic-search-locale-guard-phase-a'
+      - name: Assert this is the pull request the permission names
+        run: |
+          test "${GITHUB_EVENT_NAME}" = 'pull_request'
+          test "${GITHUB_HEAD_REF}" = 'fix/arabic-search-locale-guard-phase-a'
+          test "${GITHUB_BASE_REF}" = 'feat/vision-phase-a'
       - name: Assert both commits, then lay the harness over the base checkout
         run: |
           test "$(git rev-parse HEAD)" = "$SEARCH_HYPHEN_CODE_SHA"
@@ -688,31 +695,32 @@ jobs:
           echo "::error title=search-hyphen::api_did_not_answer_health"
           exit 1
       - run: pnpm --filter @gap/web build
-      - name: Start web, and prove the page reads this job's API
+      - name: Start web, and wait for the search page
         run: |
-          (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
           Q='%D8%A8%D9%8A%20%D8%A7%D9%85%20%D8%AF%D8%A8%D9%84%D9%8A%D9%88'
+          (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
           for i in $(seq 1 30); do
-            if curl -sf -o /tmp/page.html "http://localhost:3000/ar/search?q=$Q"; then break; fi
+            if curl -sf -o /dev/null "http://localhost:3000/ar/search?q=$Q"; then exit 0; fi
             sleep 2
           done
-          # A card link carries the fixture's own id: a row only this job's database holds, so
-          # the page can only draw it if it read this job's API. A model name could come from
-          # somewhere else; a uuid from the frozen fixture cannot.
-          if ! grep -q '305d9119-f1e5-433a-abe7-0e89b9249a73' /tmp/page.html; then
-            echo "::error title=search-hyphen::web_did_not_read_this_api"
-            exit 1
-          fi
+          echo "::error title=search-hyphen::web_did_not_answer_the_search_page"
+          exit 1
+      # Which rows the page draws is the harness's job, not a readiness check: one id assumed to
+      # be on the first page would fail on an ordering it did not choose.
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium
       - name: The hyphenated Arabic name answers nothing, the spaced one answers the 39
         run: pnpm --filter @gap/web exec playwright test --config=playwright.search-hyphen.config.ts
 
   search-hyphen-candidate:
     name: Arabic search, hyphenated name, on this branch
+    # The same pull request, and only it: see the note on the baseline job.
     if: >-
+      github.event_name == 'pull_request' &&
       github.repository == 'abdalrahmanashraf732009a15-dot/global-automotive-platform' &&
-      (github.head_ref == 'fix/arabic-search-locale-guard-phase-a' ||
-       github.ref_name == 'fix/arabic-search-locale-guard-phase-a')
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'fix/arabic-search-locale-guard-phase-a' &&
+      github.event.pull_request.base.ref == 'feat/vision-phase-a' &&
+      github.event.pull_request.draft == true
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     services:
@@ -740,8 +748,11 @@ jobs:
       - name: The head under test, by commit
         uses: actions/checkout@v4
         with: { ref: '${{ github.event.pull_request.head.sha || github.sha }}' }
-      - name: Assert this is the branch the permission names
-        run: test "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" = 'fix/arabic-search-locale-guard-phase-a'
+      - name: Assert this is the pull request the permission names
+        run: |
+          test "${GITHUB_EVENT_NAME}" = 'pull_request'
+          test "${GITHUB_HEAD_REF}" = 'fix/arabic-search-locale-guard-phase-a'
+          test "${GITHUB_BASE_REF}" = 'feat/vision-phase-a'
       - name: Assert the checkout is the commit being measured
         run: |
           test "$(git rev-parse HEAD)" = "$SEARCH_HYPHEN_CODE_SHA"
@@ -767,20 +778,18 @@ jobs:
           echo "::error title=search-hyphen::api_did_not_answer_health"
           exit 1
       - run: pnpm --filter @gap/web build
-      - name: Start web, and prove the page reads this job's API
+      - name: Start web, and wait for the search page
         run: |
+          Q='%D8%A8%D9%8A%20%D8%A7%D9%85%20%D8%AF%D8%A8%D9%84%D9%8A%D9%88'
           (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
           for i in $(seq 1 30); do
-            if curl -sf -o /tmp/page.html http://localhost:3000/ar/search; then break; fi
+            if curl -sf -o /dev/null "http://localhost:3000/ar/search?q=$Q"; then exit 0; fi
             sleep 2
           done
-          # A card link carries the fixture's own id: a row only this job's database holds, so
-          # the page can only draw it if it read this job's API. A model name could come from
-          # somewhere else; a uuid from the frozen fixture cannot.
-          if ! grep -q '305d9119-f1e5-433a-abe7-0e89b9249a73' /tmp/page.html; then
-            echo "::error title=search-hyphen::web_did_not_read_this_api"
-            exit 1
-          fi
+          echo "::error title=search-hyphen::web_did_not_answer_the_search_page"
+          exit 1
+      # Which rows the page draws is the harness's job, not a readiness check: one id assumed to
+      # be on the first page would fail on an ordering it did not choose.
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium
       - name: Both spellings answer the same 39, and the controls hold
         run: pnpm --filter @gap/web exec playwright test --config=playwright.search-hyphen.config.ts

@@ -147,18 +147,37 @@ test('search hyphen: the controls hold in both runs', async ({ request, page }) 
   console.log(`${EXPECT} ${CODE_SHA} api Mercedes-Benz: total ${mercedes.total}`);
   expect(mercedes.ids).toEqual([MERCEDES_ID]);
   const spacedMercedes = await apiIds(request, 'Mercedes Benz');
+  expect(spacedMercedes.total).toBe(0);
   expect(spacedMercedes.ids).toEqual([]);
 
-  /* Queries that must never answer: no widening, no match-everything. */
+  /* Queries that must never answer: no widening, no match-everything. The total is checked as
+     well as the ids, so a page that reports matches and draws none cannot pass either. */
   for (const query of ['x trail', 'زززززز', `${fixture.queryHyphenated}-دبليو`]) {
     const answer = await apiIds(request, query);
     console.log(
       `${EXPECT} ${CODE_SHA} api negative ${JSON.stringify(query)}: total ${answer.total}`,
     );
+    expect(answer.total).toBe(0);
     expect(answer.ids).toEqual([]);
   }
 
-  /* The English name still finds the same rows on the page as in the API. */
-  const ids = await cardIds(page, `/en/search?q=${encodeURIComponent('BMW')}`);
-  expect(ids.sort()).toEqual(FROZEN);
+  /* The English name, asked of the API and of the pages: the same 39, page by page, and no
+     fifth page - so a page that quietly repeats rows or hides the rest cannot pass. */
+  const apiBmw = await apiIds(request, 'BMW');
+  console.log(`${EXPECT} ${CODE_SHA} api BMW: total ${apiBmw.total}`);
+  expect(apiBmw.total).toBe(fixture.ids.length);
+  expect(apiBmw.ids).toEqual(FROZEN);
+
+  const perPage: string[][] = [];
+  for (const pageNumber of PAGES) {
+    const ids = await cardIds(page, `/en/search?q=${encodeURIComponent('BMW')}&page=${pageNumber}`);
+    perPage.push(ids);
+    console.log(`${EXPECT} ${CODE_SHA} en BMW page ${pageNumber}: ${ids.length} cards`);
+  }
+  expect(perPage.map((ids) => ids.length)).toEqual(PER_PAGE);
+  expect([...new Set(perPage.flat())].sort()).toEqual(FROZEN);
+
+  const fifth = await cardIds(page, `/en/search?q=${encodeURIComponent('BMW')}&page=5`);
+  console.log(`${EXPECT} ${CODE_SHA} en BMW page 5: ${fifth.length} cards`);
+  expect(fifth).toEqual([]);
 });

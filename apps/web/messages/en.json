@@ -886,7 +886,7 @@
         },
         {
           "h": "Data policy",
-          "p": "Some values carry a source and a fetch date; where we have not recorded one, the record says so. A value whose source is recorded but cannot be published under our source policy is shown as not available for display, which is a different fact from having no source at all. Nothing is guessed."
+          "p": "Some values carry a source and a fetch date; where we have not recorded one, the record says so instead of leaving the space blank. In the parts catalogue a source that cannot be shown is also kept apart from one that was never recorded. Nothing is guessed."
         }
       ]
     },

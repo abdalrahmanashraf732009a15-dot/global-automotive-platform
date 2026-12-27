@@ -247,6 +247,116 @@ describe('search', () => {
     }
   });
 
+  /* 0047 made the three powertrain references nullable, because a record that states
+     no transmission or no drivetrain is a lawful record. 0048 then made `search_catalog`
+     read both with a LEFT JOIN so such a car is still found by its name, and 0054 lost
+     that again when it rewrote the function: the two joins went back to inner joins, so
+     the same catalogue gave two answers, the list showing a car the search could not
+     find. 0056 restores the LEFT JOINs and coalesces the powertrain text.
+     This row set exists only inside this test: it is created and removed here, so the
+     counts the other specs assert do not move. */
+  it('finds a car whose configuration states no transmission, no drivetrain, or neither', async () => {
+    const ids3 = {
+      manufacturer: randomUUID(),
+      brand: randomUUID(),
+      model: randomUUID(),
+      generation: randomUUID(),
+      year: randomUUID(),
+      engine: randomUUID(),
+      engineConfig: randomUUID(),
+      transmission: randomUUID(),
+      drivetrain: randomUUID(),
+    };
+    await db.query(
+      `INSERT INTO manufacturers (id, name, slug) VALUES ($1,'Zynthex Works','wp4-zynthex-works')`,
+      [ids3.manufacturer],
+    );
+    await db.query(
+      `INSERT INTO brands (id, manufacturer_id, name, slug) VALUES ($1,$2,'Zynthex','wp4-zynthex')`,
+      [ids3.brand, ids3.manufacturer],
+    );
+    await db.query(
+      `INSERT INTO vehicle_models (id, brand_id, name, slug, status)
+       VALUES ($1,$2,'Ghostbox','wp4-ghostbox','published')`,
+      [ids3.model, ids3.brand],
+    );
+    await db.query(
+      `INSERT INTO generations (id, model_id, code, start_year) VALUES ($1,$2,'WP4GX1',2025)`,
+      [ids3.generation, ids3.model],
+    );
+    await db.query(
+      `INSERT INTO production_years (id, generation_id, model_id, market_id, model_year)
+       SELECT $1, $2, $3, id, 2025 FROM markets LIMIT 1`,
+      [ids3.year, ids3.generation, ids3.model],
+    );
+    await db.query(`INSERT INTO engines (id, engine_code) VALUES ($1,'WP4ZX')`, [ids3.engine]);
+    await db.query(`INSERT INTO engine_configurations (id, engine_id) VALUES ($1,$2)`, [
+      ids3.engineConfig,
+      ids3.engine,
+    ]);
+    await db.query(`INSERT INTO transmissions (id, code, type) VALUES ($1,'WP4-AT6','automatic')`, [
+      ids3.transmission,
+    ]);
+    await db.query(`INSERT INTO drivetrains (id, code, name) VALUES ($1,'WP4AWD','all wheels')`, [
+      ids3.drivetrain,
+    ]);
+    /* One configuration per trim (uq_vehicle_config_per_trim), one of each shape: both
+       rows present, no transmission, no drivetrain, neither. */
+    const shapes: { transmission: boolean; drivetrain: boolean }[] = [
+      { transmission: true, drivetrain: true },
+      { transmission: false, drivetrain: true },
+      { transmission: true, drivetrain: false },
+      { transmission: false, drivetrain: false },
+    ];
+    try {
+      for (const [index, shape] of shapes.entries()) {
+        const trim = await db.query<{ id: string }>(
+          `INSERT INTO trims (production_year_id, name) VALUES ($1,$2) RETURNING id`,
+          [ids3.year, `Trim ${index + 1}`],
+        );
+        await db.query(
+          `INSERT INTO vehicle_configurations
+             (trim_id, engine_configuration_id, transmission_id, drivetrain_id, content_level,
+              verification_status)
+           VALUES ($1,$2,$3,$4,1,'unverified')`,
+          [
+            trim.rows[0].id,
+            ids3.engineConfig,
+            shape.transmission ? ids3.transmission : null,
+            shape.drivetrain ? ids3.drivetrain : null,
+          ],
+        );
+      }
+      const res = await search('zynthex').expect(200);
+      const vehicles = res.body.items.filter((i: { kind: string }) => i.kind === 'vehicle');
+      expect(vehicles).toHaveLength(4);
+      const found = new Set(vehicles.map((i: { id: string }) => i.id));
+      const { rows } = await db.query<{ id: string }>(
+        `SELECT vc.id FROM vehicle_configurations vc
+           JOIN trims t ON t.id = vc.trim_id
+          WHERE t.production_year_id = $1`,
+        [ids3.year],
+      );
+      expect(rows).toHaveLength(4);
+      for (const row of rows) expect(found.has(row.id)).toBe(true);
+    } finally {
+      const del = (sql: string, params: unknown[]) => db.query(sql, params);
+      await del(`DELETE FROM vehicle_configurations WHERE engine_configuration_id = $1`, [
+        ids3.engineConfig,
+      ]);
+      await del(`DELETE FROM trims WHERE production_year_id = $1`, [ids3.year]);
+      await del(`DELETE FROM production_years WHERE id = $1`, [ids3.year]);
+      await del(`DELETE FROM generations WHERE id = $1`, [ids3.generation]);
+      await del(`DELETE FROM vehicle_models WHERE id = $1`, [ids3.model]);
+      await del(`DELETE FROM brands WHERE id = $1`, [ids3.brand]);
+      await del(`DELETE FROM manufacturers WHERE id = $1`, [ids3.manufacturer]);
+      await del(`DELETE FROM engine_configurations WHERE id = $1`, [ids3.engineConfig]);
+      await del(`DELETE FROM engines WHERE id = $1`, [ids3.engine]);
+      await del(`DELETE FROM transmissions WHERE id = $1`, [ids3.transmission]);
+      await del(`DELETE FROM drivetrains WHERE id = $1`, [ids3.drivetrain]);
+    }
+  });
+
   it('answers the Arabic spelling with the same rows as the Latin one', async () => {
     const latin = await search('toyota').expect(200);
     const arabic = await search('تويوتا').expect(200);

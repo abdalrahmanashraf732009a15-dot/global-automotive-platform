@@ -1,4 +1,4 @@
-import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
@@ -33,6 +33,43 @@ export class AuthService {
     private readonly jwt: JwtService,
     @Inject(APP_CONFIG) private readonly cfg: AppConfig,
   ) {}
+
+  /**
+   * Create an account for a visitor who signed up (META-016 section 5, template 19).
+   *
+   * The caller decides whether registration is open - AuthController.register is the
+   * only caller and it refuses when the flag is closed - so this method does the
+   * writing and nothing else.
+   *
+   * The row is written `active`, because this build has no way to send a verification
+   * mail: the outbox exists but nothing delivers it, so an account left `pending`
+   * could never become `active` and sign-up would be a form that always fails. That
+   * is a real gap, not a shortcut: email verification is a prerequisite for opening
+   * public registration, and it is recorded as one rather than assumed.
+   */
+  async register(
+    email: string,
+    password: string,
+  ): Promise<{ id: string; email: string; status: string }> {
+    const passwordHash = await argon2.hash(password, ARGON);
+    try {
+      const rows = await this.db.query<{ id: string; email: string; status: string }>(
+        `INSERT INTO users (email, password_hash, status)
+         VALUES (lower($1), $2, 'active')
+         RETURNING id, email, status`,
+        [email, passwordHash],
+      );
+      return rows[0]!;
+    } catch (error) {
+      if ((error as { code?: string }).code === '23505') {
+        throw new ConflictException({
+          code: 'ACCOUNT_EXISTS',
+          message: 'An account with that email address already exists',
+        });
+      }
+      throw error;
+    }
+  }
 
   async login(email: string, password: string, userAgent?: string): Promise<IssuedTokens> {
     const user = await this.users.findByEmail(email);

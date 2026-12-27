@@ -53,7 +53,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0051   | engine code   | an engine's factory code may be unknown; identity is internal   | in use (`0051_engine_identity_nullable_code.sql`, owner order 22 Dec 2026)                                                  |
 | 0052   | —             | a generation records where its production years came from       | in use (`0052_generation_provenance.sql`, reviewer order 22 Dec 2026)                                                       |
 | 0055   | #119          | the search folds a dash on both operands                        | approved by owner, 2026-12-26, explicit rule 2 exception; production application pending (`0055_search_dash_normalize.sql`) |
-| 0056   | search fix    | `search_catalog` keeps a configuration with no powertrain       | in use (`0056_search_keeps_null_powertrain.sql`)                                                                            |
+| 0056   | search fix    | `search_catalog` keeps a configuration with no powertrain       | reserved by this change; PR #325 open, not merged; no database has applied it                                               |
 
 In one line, as the orders state it:
 

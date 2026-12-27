@@ -10,7 +10,7 @@ import { useTranslations } from 'next-intl';
  * The form is only drawn when the page has read that flag as open, so the closed
  * state is not a disabled field pretending to be a control.
  */
-export function SignUpForm({ locale }: { locale: string }) {
+export function SignUpForm({ locale: _locale }: { locale: string }) {
   const t = useTranslations('pages.signIn');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

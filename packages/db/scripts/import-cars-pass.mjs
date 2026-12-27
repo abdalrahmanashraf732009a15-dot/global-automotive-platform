@@ -3,7 +3,7 @@
  * The data file is the importer's input. This script is the only thing that
  * writes it into PostgreSQL; the site never reads the file at runtime.
  *
- *   DATABASE_URL=postgresql://... node packages/db/scripts/import-cars-pass.mjs [file]
+ *   DATABASE_URL=postgresql://... node --import tsx packages/db/scripts/import-cars-pass.mjs [file]
  *
  * Two rules it follows and reports on:
  *   - only rows the file marks `catalogue_eligible` are imported; drafts are not
@@ -28,10 +28,12 @@ import {
 import { readGeneration } from './lib/generation.mjs';
 import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
 import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
-/* The eight governed transmission types. The importer is plain Node (the header's
-   `node packages/db/scripts/import-cars-pass.mjs` is the documented command), and Node
-   strips the module's types on import, so the same function the tests cover is the one
-   the import runs. No second copy of the mapping lives here. */
+/* The eight governed transmission types. The normaliser is TypeScript and this file is
+   not, so the importer runs through tsx (`node --import tsx`, the header's documented
+   command), the same runner the ingestion tests use: tsx resolves the `.ts` import, so
+   the function the tests cover is the one the import runs. No second copy of the mapping
+   lives here. `--experimental-strip-types` would do the same job only from Node 22.6
+   onward, and `engines` promises 22.0, so the flag is not used. */
 import { normalizeTransmission } from '../../../scripts/ingestion/normalize-transmission.ts';
 
 const args = process.argv.slice(2);

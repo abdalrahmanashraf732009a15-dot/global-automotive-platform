@@ -1,5 +1,6 @@
 {
   "perIpPerMinute": 100000,
   "perServicePerMinute": 100000,
-  "loginPerMinute": 1000
+  "loginPerMinute": 1000,
+  "writesPerMinute": 100000
 }

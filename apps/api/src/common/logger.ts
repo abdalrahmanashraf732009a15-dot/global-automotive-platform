@@ -33,9 +33,20 @@ export function traceMixin(): Record<string, string> {
   return { requestId: trace.requestId, traceId: trace.traceId, spanId: trace.spanId };
 }
 
+/**
+ * A logger for one level. A missing level is `info`, not an error: pino refuses `undefined`
+ * with "default level:undefined must be included in custom levels", and a config that lost
+ * its level would then stop the process - or, worse, stop whatever built a logger - instead
+ * of logging at the level the platform logs at by default. A caller that wants silence asks
+ * for 'silent' explicitly.
+ */
 export function buildLogger(level: string, stream?: DestinationStream): Logger {
   return pino(
-    { level, redact: { paths: REDACT_PATHS, censor: '[redacted]' }, mixin: traceMixin },
+    {
+      level: level || 'info',
+      redact: { paths: REDACT_PATHS, censor: '[redacted]' },
+      mixin: traceMixin,
+    },
     stream,
   );
 }

@@ -134,7 +134,13 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
   private readonly loginByAccount: FixedWindowCounter;
   private readonly writeQuota: FixedWindowCounter;
   private readonly quota: QuotaProfile;
-  private readonly log: ReturnType<typeof buildLogger>;
+  /**
+   * Built on the first refusal, not in the constructor: the guard is also built by hand in
+   * tests and by callers that pass a partial config, and a logger that cannot be built must
+   * never be the reason a request is refused - or, worse, admitted. A log line is written
+   * only when a refusal actually happens, so the work is paid for then.
+   */
+  private refusalLog?: ReturnType<typeof buildLogger>;
 
   constructor(
     @Inject(getOptionsToken()) options: ThrottlerModuleOptions,
@@ -166,7 +172,18 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
     this.loginByIp = new FixedWindowCounter(this.quota.loginPerMinute);
     this.loginByAccount = new FixedWindowCounter(this.quota.loginPerMinute);
     this.writeQuota = new FixedWindowCounter(this.quota.writesPerMinute);
-    this.log = buildLogger(cfg.logLevel);
+  }
+
+  /** The logger a refusal writes through, built once. Never throws. */
+  private log(): ReturnType<typeof buildLogger> | null {
+    if (this.refusalLog === undefined) {
+      try {
+        this.refusalLog = buildLogger(this.cfg.logLevel ?? 'info');
+      } catch {
+        this.refusalLog = null;
+      }
+    }
+    return this.refusalLog ?? null;
   }
 
   /**
@@ -227,18 +244,22 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
     res.setHeader('x-rate-limit-policy', `${policy};limit=${limit};w=60`);
     res.setHeader('Retry-After', String(retryAfter));
     if (trace && trace.count === limit + 1) {
-      this.log.warn(
-        {
-          event: 'rate_limit_exceeded',
-          policy,
-          limit,
-          route: trace.route,
-          keyType: trace.keyType,
-          retryAfterSeconds: retryAfter,
-          requestId: trace.requestId,
-        },
-        'request over its rate limit',
-      );
+      try {
+        this.log()?.warn(
+          {
+            event: 'rate_limit_exceeded',
+            policy,
+            limit,
+            route: trace.route,
+            keyType: trace.keyType,
+            retryAfterSeconds: retryAfter,
+            requestId: trace.requestId,
+          },
+          'request over its rate limit',
+        );
+      } catch {
+        /* A log line must never decide a request: the refusal stands either way. */
+      }
     }
     throw new HttpException({ statusCode: 429, code: 'RATE_LIMIT_EXCEEDED', message }, 429);
   }

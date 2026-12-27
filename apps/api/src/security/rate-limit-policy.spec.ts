@@ -423,21 +423,24 @@ describe('one request on a covered route costs one quota, and never the flood br
   const accountJwt = (subject: string) =>
     ({
       verify: (token: string) => {
-        if (token !== `token-for-${subject}`) throw new Error('invalid token');
+        if (token !== tokenFor(subject)) throw new Error('invalid token');
         return { sub: subject };
       },
     }) as unknown as JwtService;
 
-  /* One request shape per test, built by a function so the test reads as the request it
-     sends rather than as a literal. */
-  const writeRequest = (token: string) => ({
-    headers: { authorization: `Bearer ${token}` },
+  /* One request shape per test, built by a function so a test names the account and not the
+     wire format. The token is the one that account signs in with, so a test that means "a
+     signed-in write" cannot accidentally send a token no account proves and end up proving
+     the anonymous path instead. */
+  const tokenFor = (subject: string) => `token-for-${subject}`;
+  const writeRequest = (subject: string) => ({
+    headers: { authorization: `Bearer ${tokenFor(subject)}` },
     ip: '203.0.113.9',
     method: 'POST',
     path: '/api/v1/builds',
   });
-  const readRequest = (token: string) => ({
-    headers: { authorization: `Bearer ${token}` },
+  const readRequest = (subject: string) => ({
+    headers: { authorization: `Bearer ${tokenFor(subject)}` },
     ip: '203.0.113.9',
     method: 'GET',
     path: '/api/v1/builds',
@@ -465,13 +468,22 @@ describe('one request on a covered route costs one quota, and never the flood br
     }
   });
 
-  it('a write with no valid token is not counted against any account', async () => {
+  it('a write whose token no account proves is not counted against any account', async () => {
     const g = guardFor(cfg({ QUOTA_WRITES_PER_MINUTE: '1' }), null, false, accountJwt('user-a'));
+    /* A token for an account this guard does not know: the auth guard answers it, and it
+       must not spend anyone's allowance. */
     for (let i = 0; i < 3; i += 1) {
       const res = fakeRes();
-      const req = writeRequest('not-a-token');
+      const req = writeRequest('stranger');
       await expect(g.canActivate(ctx('BuildsController', 'create', req, res))).resolves.toBe(true);
     }
+    // user-a's own allowance is untouched: its first write passes, its second is refused.
+    await expect(
+      g.canActivate(ctx('BuildsController', 'create', writeRequest('user-a'), fakeRes())),
+    ).resolves.toBe(true);
+    await expect(
+      g.canActivate(ctx('BuildsController', 'create', writeRequest('user-a'), fakeRes())),
+    ).rejects.toMatchObject({ status: 429 });
   });
 
   it('the edge layer does not count a covered path, so the flood breaker stays at zero', () => {

@@ -1,0 +1,43 @@
+candidates: 31 from sketchfab ("car" × cc0/by)
+rejected       FREE 1975 Porsche 911 (930) Turbo        score  64 21.0MB score,visual-review
+rejected       (FREE) 1995 Fiat Punto GT                score  64 11.6MB realism,score,visual-review
+rejected       Porsche 911 (930) Turbo 1975             score  58 4.4MB score,visual-review
+rejected       Honda NSX 1990                           score  58 6.3MB score,visual-review
+rejected       Mercedes Benz Sprinter 2006              score  58 6.3MB score,visual-review
+rejected       2000 Jaguar XJ Sport (X308 XJ8)          score  56 2.8MB score,visual-review
+accepted       Iveco Daily Van 2014                     score  78 17.7MB 
+rejected       1989 Chevrolet Suburban                  score  58 9.8MB score,visual-review
+pending-review Mercedes 190E EVO 1982 3D Model Free     score  78 7.9MB visual-review
+accepted       2020 Ferrari Roma                        score  78 15.5MB 
+rejected       1996 Toyota MR2 W20                      score  56 1.6MB realism,score,visual-review
+rejected       1982 Mercedes W201                       score  56 18.4MB stock,score,visual-review
+pending-review 2013 | Mercedes-Benz AMG Vision Gran Tur score  86 8.9MB visual-review
+rejected       2018 | Audi E-tron Vision Gran Turismo   score  66 10.7MB score,visual-review
+rejected       2020 | Mercedes AVTR Concept | Thanks 10 score  66 9.0MB watermark,score,visual-review
+rejected       Cadillac XT6 Luxury 2023 (free)          score  54 15.8MB score,visual-review
+rejected       2013 Suzuki WagonR                       score  74 8.0MB realism,visual-review
+rejected       2022 | Koenigsegg CC850                  score  52 2.4MB score,visual-review
+rejected       2023 Ares Panther ProgettoUno            score  52 6.6MB stock,watermark,score,visual-review
+rejected       [FREE] 2010 Lincoln Town Car             score  52 1.4MB realism,score,visual-review
+rejected       Aston Martin DBS Superleggera 2019       score  52 11.0MB score,visual-review
+rejected       2023 Bentley Mulliner Batur              score  67 13.6MB score,visual-review
+rejected       2023 BMW i7                              score  50 20.3MB score,visual-review
+rejected       [FREE] 2001 Chevrolet Impala             score  50 2.6MB score,visual-review
+rejected       2023 Toyota Corolla Hybrid               score  50 18.5MB score,visual-review
+rejected       2020 Audi E-Tron                         score  70 1.8MB watermark,visual-review
+rejected       2023 Lexus RC F Performance Package      score  50 2.5MB score,visual-review
+rejected       2025 Honda Civic RS e:HEV                score  52 6.4MB watermark,score,visual-review
+rejected       Ford Mustang Shelby GT500 2025 (detail i score  70 13.6MB stock,visual-review
+accepted       2023 peugeot inception concept           score  80 6.0MB 
+rejected       2020-mercedes-benz-g-class-amg-g-63      score  66 10.2MB score,visual-review
+
+--- batch summary ---
+provider:          sketchfab
+candidates:        31
+downloaded:        31 (292.4 MB)
+accepted:          3
+pending review:    2
+rejected:          26
+accepted bytes:    56.0 MB
+rejected bytes:    236.4 MB
+rejection reasons: score 23, visual-review 26, realism 4, stock 3, watermark 4

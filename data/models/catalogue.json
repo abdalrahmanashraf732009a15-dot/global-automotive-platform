@@ -1,8 +1,407 @@
 {
-  "note": "Rows produced by scripts/models/run-batch.mjs. Every row carries license_type and license_url. accepted means every check passed, including a visual review recorded against the file hash; pending-review means the automated checks passed and the eyes are still owed. No row is attached to a vehicle_model yet: the generation window stays open until there is a catalogue row to match.",
+  "note": "Rows produced by scripts/models/run-batch.mjs. Every row carries license_type and license_url. accepted means every check passed, including a visual review recorded against the file hash; pending-review means the automated checks passed and the eyes are still owed. A row is linked to a catalogue vehicle only when a model of that car exists; until then catalogue_vehicle stays null and the generation window stays open.",
   "threshold": 70,
-  "generated_at": "2026-12-16T21:23:55.648Z",
-  "queries": ["car", "sedan", "suv", "sports car", "coupe"],
-  "licences": ["cc0", "by"],
-  "models": []
+  "grade": "catalogue",
+  "required_models": 3,
+  "generated_at": "2026-12-19T08:50:52.587Z",
+  "provider": "sketchfab",
+  "queries": [
+    "car"
+  ],
+  "licences": [
+    "cc0",
+    "by"
+  ],
+  "models": [
+    {
+      "id": "sketchfab:30003fba5b074d6eb7bc74fd5e1e7d19",
+      "provider": "sketchfab",
+      "uid": "30003fba5b074d6eb7bc74fd5e1e7d19",
+      "title": "Iveco Daily Van 2014",
+      "author": "Max",
+      "author_url": "https://sketchfab.com/Max-7215",
+      "source_url": "https://sketchfab.com/3d-models/iveco-daily-van-2014-30003fba5b074d6eb7bc74fd5e1e7d19",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Iveco Daily Van 2014\" (https://sketchfab.com/3d-models/iveco-daily-van-2014-30003fba5b074d6eb7bc74fd5e1e7d19) by Max, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": 2014,
+      "body_style": null,
+      "catalogue_vehicle": null,
+      "tags": [
+        "voiture",
+        "truck",
+        "van",
+        "camion",
+        "transport",
+        "iveco",
+        "camioneta",
+        "vehicle",
+        "car",
+        "ivecodaily",
+        "camionette"
+      ],
+      "score": 78,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 20,
+        "metadata": 15,
+        "sourceTrust": 9,
+        "brandRisk": 0
+      },
+      "status": "accepted",
+      "reasons": [],
+      "file": {
+        "path": "apps/web/public/models/catalogue/30003fba5b074d6eb7bc74fd5e1e7d19.high.glb",
+        "url": "/models/catalogue/30003fba5b074d6eb7bc74fd5e1e7d19.high.glb",
+        "bytes": 1216556,
+        "sha256": "6aea1e8dbe3c3c8a2385ea3a1729058fdd1924623adf22726c022ad753c6186c",
+        "triangles": 53877,
+        "meshes": 22,
+        "materials": 12,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": [
+          "Body_interior",
+          "Body_interior_Body Interior_0",
+          "Interior",
+          "Interior_Interior_0",
+          "Interior2",
+          "Interior2_Interior 2_0",
+          "Dashboard",
+          "Dashboard_Dashboard_0"
+        ],
+        "watermark_hints": [],
+        "original_path": null,
+        "original_url": "/models/catalogue/30003fba5b074d6eb7bc74fd5e1e7d19.glb",
+        "original_bytes": 18586308,
+        "original_sha256": "280b90686e7f416aa3f90d63b26167a5664c80b4a1353a424f078357788ec08c",
+        "original_triangles": 89822,
+        "lods": {
+          "high": {
+            "path": "apps/web/public/models/catalogue/30003fba5b074d6eb7bc74fd5e1e7d19.high.glb",
+            "url": "/models/catalogue/30003fba5b074d6eb7bc74fd5e1e7d19.high.glb",
+            "bytes": 1216556,
+            "triangles": 53877,
+            "sha256": "6aea1e8dbe3c3c8a2385ea3a1729058fdd1924623adf22726c022ad753c6186c"
+          },
+          "medium": null,
+          "low": null
+        },
+        "original_note": "the inspected original is not committed; re-fetch it from source_url by uid and check it against original_sha256"
+      },
+      "generation": {
+        "ok": false,
+        "status": "unlinked",
+        "reason": "model year 2014; no catalogue row to match it against yet"
+      },
+      "grade": "catalogue",
+      "interior": "present",
+      "reviewed": true,
+      "inspected_at": "2026-12-19T08:50:45.223Z"
+    },
+    {
+      "id": "sketchfab:15e5576f4b724f2db357165caed3492b",
+      "provider": "sketchfab",
+      "uid": "15e5576f4b724f2db357165caed3492b",
+      "title": "Mercedes 190E EVO 1982 3D Model Free",
+      "author": "Betier Models",
+      "author_url": "https://sketchfab.com/betier",
+      "source_url": "https://sketchfab.com/3d-models/mercedes-190e-evo-1982-3d-model-free-15e5576f4b724f2db357165caed3492b",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Mercedes 190E EVO 1982 3D Model Free\" (https://sketchfab.com/3d-models/mercedes-190e-evo-1982-3d-model-free-15e5576f4b724f2db357165caed3492b) by Betier Models, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": 1982,
+      "body_style": null,
+      "catalogue_vehicle": null,
+      "tags": [
+        "MERCEDES",
+        "MERCEDES-BENZ",
+        "mercedes_benz",
+        "mercedes-amg",
+        "mercedesamg",
+        "mercedes-benz-car-models",
+        "car",
+        "oldcars"
+      ],
+      "score": 78,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 20,
+        "metadata": 15,
+        "sourceTrust": 9,
+        "brandRisk": 0
+      },
+      "status": "pending-review",
+      "reasons": [
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "path": null,
+        "url": null,
+        "bytes": 8266884,
+        "sha256": "917f2cc15afcfa96cfff655f63a744a6b762166da1f5654b1ac38bc266872d9c",
+        "triangles": 178477,
+        "meshes": 176,
+        "materials": 46,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": [
+          "mer_190e_90_cockpit_steering_wheel_reflector___37_vertices_63_f",
+          "mer_190e_90_cockpit_steering_wheel_reflector___37_vertices_63_f_reflector_0",
+          "mer_190e_90_cockpit_steering_wheel_plastic___400_vertices_524_f",
+          "mer_190e_90_cockpit_steering_wheel_plastic___400_vertices_524_f_plastic_0",
+          "mer_190e_90_cockpit_steering_wheel_glass___73_vertices_136_face",
+          "mer_190e_90_cockpit_steering_wheel_glass___73_vertices_136_face_Car_frame_0",
+          "mer_190e_90_cockpit_steering_wheel_chrome___271_vertices_426_fa",
+          "mer_190e_90_cockpit_steering_wheel_chrome___271_vertices_426_fa_chrome_0"
+        ],
+        "watermark_hints": [],
+        "note": "inspected, file kept out of the repository: re-fetch by uid"
+      },
+      "generation": {
+        "ok": false,
+        "status": "unlinked",
+        "reason": "model year 1982; no catalogue row to match it against yet"
+      },
+      "grade": "catalogue",
+      "interior": "present",
+      "reviewed": false,
+      "inspected_at": "2026-12-19T08:50:45.629Z"
+    },
+    {
+      "id": "sketchfab:cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+      "provider": "sketchfab",
+      "uid": "cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+      "title": "2020 Ferrari Roma",
+      "author": "Ddiaz Design",
+      "author_url": "https://sketchfab.com/ddiaz-design",
+      "source_url": "https://sketchfab.com/3d-models/2020-ferrari-roma-cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"2020 Ferrari Roma\" (https://sketchfab.com/3d-models/2020-ferrari-roma-cbc0c13c0fb54fc8bbfa79a9ff99e3aa) by Ddiaz Design, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": 2020,
+      "body_style": null,
+      "catalogue_vehicle": null,
+      "tags": [
+        "ferrari",
+        "roma",
+        "csr2",
+        "ferraridesign",
+        "ferrari-roma"
+      ],
+      "score": 78,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 20,
+        "metadata": 15,
+        "sourceTrust": 9,
+        "brandRisk": 0
+      },
+      "status": "accepted",
+      "reasons": [],
+      "file": {
+        "path": "apps/web/public/models/catalogue/cbc0c13c0fb54fc8bbfa79a9ff99e3aa.high.glb",
+        "url": "/models/catalogue/cbc0c13c0fb54fc8bbfa79a9ff99e3aa.high.glb",
+        "bytes": 1686988,
+        "sha256": "8d3d04756853030035045d64d29f854a18d28c882dd377e3a303387bf715e23c",
+        "triangles": 144600,
+        "meshes": 23,
+        "materials": 23,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": [
+          "InteriorTillingColourZone_Geo_lodA",
+          "InteriorTillingColourZone_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingColourZoneA_Material_0",
+          "InteriorTilling_Geo_lodA",
+          "InteriorTilling_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingA_Material_0",
+          "Interior_Geo_lodA",
+          "Interior_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorA_Material_0",
+          "SeatBelt_Geo_lodA",
+          "SeatBelt_Geo_lodA_Ferrari_RomaRewardRecycled_2020SeatBelt_Material_0"
+        ],
+        "watermark_hints": [],
+        "original_path": null,
+        "original_url": "/models/catalogue/cbc0c13c0fb54fc8bbfa79a9ff99e3aa.glb",
+        "original_bytes": 16257384,
+        "original_sha256": "4e95d02702e130f32f19a02b8251d219e3e42695673a5a8a39400a15811ef5c6",
+        "original_triangles": 241354,
+        "lods": {
+          "high": {
+            "path": "apps/web/public/models/catalogue/cbc0c13c0fb54fc8bbfa79a9ff99e3aa.high.glb",
+            "url": "/models/catalogue/cbc0c13c0fb54fc8bbfa79a9ff99e3aa.high.glb",
+            "bytes": 1686988,
+            "triangles": 144600,
+            "sha256": "8d3d04756853030035045d64d29f854a18d28c882dd377e3a303387bf715e23c"
+          },
+          "medium": null,
+          "low": null
+        },
+        "original_note": "the inspected original is not committed; re-fetch it from source_url by uid and check it against original_sha256"
+      },
+      "generation": {
+        "ok": false,
+        "status": "unlinked",
+        "reason": "model year 2020; no catalogue row to match it against yet"
+      },
+      "grade": "catalogue",
+      "interior": "present",
+      "reviewed": true,
+      "inspected_at": "2026-12-19T08:50:45.881Z"
+    },
+    {
+      "id": "sketchfab:cbb3990a0e644376b8fbd1fb48017839",
+      "provider": "sketchfab",
+      "uid": "cbb3990a0e644376b8fbd1fb48017839",
+      "title": "2013 | Mercedes-Benz AMG Vision Gran Turismo",
+      "author": "kevin (ケビン)",
+      "author_url": "https://sketchfab.com/sohyalebret",
+      "source_url": "https://sketchfab.com/3d-models/2013-mercedes-benz-amg-vision-gran-turismo-cbb3990a0e644376b8fbd1fb48017839",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"2013 | Mercedes-Benz AMG Vision Gran Turismo\" (https://sketchfab.com/3d-models/2013-mercedes-benz-amg-vision-gran-turismo-cbb3990a0e644376b8fbd1fb48017839) by kevin (ケビン), licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": 2013,
+      "body_style": null,
+      "catalogue_vehicle": null,
+      "tags": [
+        "2013",
+        "Vision",
+        "MERCEDES-BENZ",
+        "gran-turismo",
+        "design",
+        "concept"
+      ],
+      "score": 86,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 20,
+        "metadata": 15,
+        "sourceTrust": 7,
+        "brandRisk": 10
+      },
+      "status": "pending-review",
+      "reasons": [
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "path": null,
+        "url": null,
+        "bytes": 9315748,
+        "sha256": "9a3634f8fa67ddf8d5b06da7156d3aaa61fe9a89e11b4b72cf5a957a438a83dd",
+        "triangles": 78126,
+        "meshes": 33,
+        "materials": 32,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": [
+          "visiongt.005_carbon_cockpit_0",
+          "visiongt.021_visiongt_interior_0",
+          "visiongt.022_carbon_interior_0"
+        ],
+        "watermark_hints": [],
+        "note": "inspected, file kept out of the repository: re-fetch by uid"
+      },
+      "generation": {
+        "ok": false,
+        "status": "unlinked",
+        "reason": "model year 2013; no catalogue row to match it against yet"
+      },
+      "grade": "catalogue",
+      "interior": "present",
+      "reviewed": false,
+      "inspected_at": "2026-12-19T08:50:46.490Z"
+    },
+    {
+      "id": "sketchfab:4d15f79d88ad4cde879ba18f8f146a1c",
+      "provider": "sketchfab",
+      "uid": "4d15f79d88ad4cde879ba18f8f146a1c",
+      "title": "2023 peugeot inception concept",
+      "author": "amogusstrikesback2",
+      "author_url": "https://sketchfab.com/amogusstrikesback2",
+      "source_url": "https://sketchfab.com/3d-models/2023-peugeot-inception-concept-4d15f79d88ad4cde879ba18f8f146a1c",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"2023 peugeot inception concept\" (https://sketchfab.com/3d-models/2023-peugeot-inception-concept-4d15f79d88ad4cde879ba18f8f146a1c) by amogusstrikesback2, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": 2023,
+      "body_style": null,
+      "catalogue_vehicle": null,
+      "tags": [
+        "track",
+        "asphalt",
+        "racing",
+        "car",
+        "asphalt-9",
+        "asphalt-9-legends",
+        "asphaltlegends"
+      ],
+      "score": 80,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 20,
+        "metadata": 15,
+        "sourceTrust": 1,
+        "brandRisk": 10
+      },
+      "status": "accepted",
+      "reasons": [],
+      "file": {
+        "path": "apps/web/public/models/inception.high.glb",
+        "url": "/models/inception.high.glb",
+        "bytes": 1248156,
+        "sha256": "41c09d61b849ed37309b42d4b3a9b85cb1a9a317b947c66c98a67c2070f651e3",
+        "triangles": 75968,
+        "meshes": 106,
+        "materials": 18,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": [
+          "chassis_tiled_carbon_interior",
+          "chassis_tiled_carbon_interior_tiled_carbon_interior_0",
+          "detach_door_BL_90_tiled_carbon_interior",
+          "detach_door_BL_90_tiled_carbon_interior_tiled_carbon_interior_0",
+          "detach_door_BR_90_tiled_carbon_interior",
+          "detach_door_BR_90_tiled_carbon_interior_tiled_carbon_interior_0",
+          "detach_door_L_90_tiled_carbon_interior",
+          "detach_door_L_90_tiled_carbon_interior_tiled_carbon_interior_0"
+        ],
+        "watermark_hints": [],
+        "original_path": null,
+        "original_url": "/models/catalogue/4d15f79d88ad4cde879ba18f8f146a1c.glb",
+        "original_bytes": 6290668,
+        "original_sha256": "2b9c0ae1f0cc86756f98db735f3062afcb3b99132cf8da4d3dee9c52501f63df",
+        "original_triangles": 85090,
+        "lods": {
+          "high": {
+            "path": "apps/web/public/models/inception.high.glb",
+            "url": "/models/inception.high.glb",
+            "bytes": 1248156,
+            "triangles": 75968,
+            "sha256": "41c09d61b849ed37309b42d4b3a9b85cb1a9a317b947c66c98a67c2070f651e3"
+          },
+          "medium": null,
+          "low": null
+        },
+        "original_note": "the inspected original is not committed; re-fetch it from source_url by uid and check it against original_sha256"
+      },
+      "generation": {
+        "ok": false,
+        "status": "unlinked",
+        "reason": "model year 2023; no catalogue row to match it against yet"
+      },
+      "grade": "catalogue",
+      "interior": "present",
+      "reviewed": true,
+      "inspected_at": "2026-12-19T08:50:52.380Z"
+    }
+  ]
 }

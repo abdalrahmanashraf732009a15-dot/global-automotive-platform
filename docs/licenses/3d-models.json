@@ -68,7 +68,9 @@
       "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "self-made",
       "type": "wheel",
-      "files": ["apps/web/public/models/wheel-aero.glb"]
+      "files": [
+        "apps/web/public/models/wheel-aero.glb"
+      ]
     },
     {
       "id": "wheel-spoke",
@@ -87,7 +89,9 @@
       "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "self-made",
       "type": "wheel",
-      "files": ["apps/web/public/models/wheel-spoke.glb"]
+      "files": [
+        "apps/web/public/models/wheel-spoke.glb"
+      ]
     },
     {
       "id": "hdri-studio",
@@ -144,7 +148,10 @@
       "license": "OFL-1.1",
       "licenseType": "OFL-1.1",
       "licenseUrl": "https://openfontlicense.org",
-      "files": ["apps/web/public/fonts/Inter.woff2", "apps/web/public/fonts/Inter.OFL.txt"],
+      "files": [
+        "apps/web/public/fonts/Inter.woff2",
+        "apps/web/public/fonts/Inter.OFL.txt"
+      ],
       "retrievedAt": "2026-12-03",
       "attributionRequired": false,
       "attributionText": "Inter font by Rasmus Andersson, SIL Open Font License 1.1.",
@@ -325,6 +332,21 @@
       "sha256": "7422d25be3456006ae7b9f172a8e17abf4ba20e5a127364f944a2c3786ef0128",
       "files": [],
       "notes": "Sourced and gated by scripts/models/run-batch.mjs (WP60). The generation window stays open until the model is attached to a catalogue row. REMOVED 2026-12-17: owner rejected as not realistic; GLB deleted from the repo, record retained."
+    },
+    {
+      "id": "inception",
+      "title": "2023 peugeot inception concept",
+      "author": "amogusstrikesb",
+      "authorUrl": "https://sketchfab.com/amogusstrikesb",
+      "sourceUrl": "https://sketchfab.com/3d-models/2023-peugeot-inception-concept-4d15f79d88ad4cde879ba18f8f146a1c",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "This work is based on \"2023 peugeot inception concept\" (https://sketchfab.com/3d-models/2023-peugeot-inception-concept-4d15f79d88ad4cde879ba18f8f146a1c) by amogusstrikesb (https://sketchfab.com/amogusstrikesb) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, meshopt compression, LOD1/LOD2 simplified, textures resized to 2048/1024/512.",
+      "approvalStatus": "accepted by the phase-01 catalogue gate on 2026-12-19; visual review recorded in data/models/reviews.json against the file hash",
+      "role": "catalogue model, linked to no vehicle_model yet"
     }
   ],
   "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL).",

@@ -81,7 +81,7 @@ export function interiorColourAt(key: string | null): InteriorColour | null {
   return INTERIOR_COLOURS.find((c) => c.key === key) ?? null;
 }
 
-export type StudioModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
+export type StudioModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001' | 'inception';
 export type WheelDesign = 'original' | 'aero' | 'spoke';
 export type LightingEnv = 'studio' | 'outdoor';
 
@@ -90,6 +90,7 @@ export const STUDIO_MODELS: readonly StudioModelId[] = [
   'suv',
   'test_sport_001',
   'test_suv_001',
+  'inception',
 ] as const;
 
 export const EXPOSURE_MIN = 0.6;

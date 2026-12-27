@@ -276,6 +276,294 @@
       ]
     },
     {
+      "id": "inception",
+      "kind": "vehicle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "inception.high.glb",
+          "bytes": 2233304,
+          "triangles": 85090,
+          "primitives": 19,
+          "nodes": [
+            {
+              "name": "chassis_carpaint_carpaint_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_carpaint_custom02_carpaint_custom02_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_details_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_normal_details_normal_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_tiled_lights_details_tiled_lights_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_tiled_lights_rear_details_tiled_lights_rear_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_emissive_ID_rear_emissive_ID_rear_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_glass_glass_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_grids_details_grids_details_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_licenseplate_licenseplate_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_tiled_carbon_tiled_carbon_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_tiled_grids_tiled_grids_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_underside_underside_0",
+              "role": "other"
+            },
+            {
+              "name": "detach_hood_10_carpaint_custom01_carpaint_custom01_0",
+              "role": "other"
+            },
+            {
+              "name": "detach_wing_5_carpaint_custom03_carpaint_custom03_0",
+              "role": "other"
+            },
+            {
+              "name": "wheelBL_rims_rims_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_rims_carbon_rims_carbon_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_caliper_calipers_garage_calipers_garage_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_tire_tires_tires_0",
+              "role": "wheel"
+            }
+          ],
+          "bounds": {
+            "min": [-1.041, 0, -2.52],
+            "max": [1.041, 1.352, 2.52],
+            "size": [2.081, 1.352, 5.04]
+          },
+          "anchors": {
+            "wheel_wheelbl": [0, 0.38, -0.082],
+            "focus": [0, 0.676, 0]
+          }
+        },
+        {
+          "level": 1,
+          "file": "inception.medium.glb",
+          "bytes": 1278648,
+          "triangles": 30268,
+          "primitives": 19,
+          "nodes": [
+            {
+              "name": "chassis_carpaint_carpaint_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_carpaint_custom02_carpaint_custom02_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_details_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_normal_details_normal_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_tiled_lights_details_tiled_lights_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_tiled_lights_rear_details_tiled_lights_rear_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_emissive_ID_rear_emissive_ID_rear_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_glass_glass_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_grids_details_grids_details_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_licenseplate_licenseplate_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_tiled_carbon_tiled_carbon_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_tiled_grids_tiled_grids_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_underside_underside_0",
+              "role": "other"
+            },
+            {
+              "name": "detach_hood_10_carpaint_custom01_carpaint_custom01_0",
+              "role": "other"
+            },
+            {
+              "name": "detach_wing_5_carpaint_custom03_carpaint_custom03_0",
+              "role": "other"
+            },
+            {
+              "name": "wheelBL_rims_rims_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_rims_carbon_rims_carbon_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_caliper_calipers_garage_calipers_garage_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_tire_tires_tires_0",
+              "role": "wheel"
+            }
+          ],
+          "bounds": {
+            "min": [-1.041, 0.003, -2.52],
+            "max": [1.041, 1.352, 2.519],
+            "size": [2.081, 1.35, 5.039]
+          },
+          "anchors": {
+            "wheel_wheelbl": [0, 0.38, -0.077],
+            "focus": [0, 0.677, 0]
+          }
+        },
+        {
+          "level": 2,
+          "file": "inception.low.glb",
+          "bytes": 803876,
+          "triangles": 13673,
+          "primitives": 19,
+          "nodes": [
+            {
+              "name": "chassis_carpaint_carpaint_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_carpaint_custom02_carpaint_custom02_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_details_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_normal_details_normal_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_tiled_lights_details_tiled_lights_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_details_tiled_lights_rear_details_tiled_lights_rear_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_emissive_ID_rear_emissive_ID_rear_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_glass_glass_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_grids_details_grids_details_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_licenseplate_licenseplate_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_tiled_carbon_tiled_carbon_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_tiled_grids_tiled_grids_0",
+              "role": "other"
+            },
+            {
+              "name": "chassis_underside_underside_0",
+              "role": "other"
+            },
+            {
+              "name": "detach_hood_10_carpaint_custom01_carpaint_custom01_0",
+              "role": "other"
+            },
+            {
+              "name": "detach_wing_5_carpaint_custom03_carpaint_custom03_0",
+              "role": "other"
+            },
+            {
+              "name": "wheelBL_rims_rims_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_rims_carbon_rims_carbon_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_caliper_calipers_garage_calipers_garage_0",
+              "role": "wheel"
+            },
+            {
+              "name": "wheelBL_tire_tires_tires_0",
+              "role": "wheel"
+            }
+          ],
+          "bounds": {
+            "min": [-1.041, 0.009, -2.519],
+            "max": [1.041, 1.35, 2.519],
+            "size": [2.081, 1.341, 5.039]
+          },
+          "anchors": {
+            "wheel_wheelbl": [0, 0.38, -0.082],
+            "focus": [0, 0.679, 0]
+          }
+        }
+      ]
+    },
+    {
       "id": "suv",
       "kind": "vehicle",
       "lods": [

@@ -354,6 +354,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     suv: t('suv'),
                     testSport: t('testSport'),
                     testSuv: t('testSuv'),
+                    inception: t('inception'),
                     loading: t('loading'),
                     loadFailed: t('loadFailed'),
                     envFailed: t('envFailed'),

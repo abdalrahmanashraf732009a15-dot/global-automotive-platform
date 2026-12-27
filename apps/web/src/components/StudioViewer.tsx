@@ -33,7 +33,7 @@ declare global {
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
 /** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
-type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
+type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001' | 'inception';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
@@ -94,6 +94,8 @@ type Props = {
     suv: string;
     testSport: string;
     testSuv: string;
+    /** A catalogue model that passed the gate; absent on pages that do not list it. */
+    inception?: string;
     loading: string;
     stats: string;
     paint: string;
@@ -550,7 +552,14 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const v = q.get('v');
-    if (v === 'coupe' || v === 'suv' || v === 'test_sport_001' || v === 'test_suv_001') setModel(v);
+    if (
+      v === 'coupe' ||
+      v === 'suv' ||
+      v === 'test_sport_001' ||
+      v === 'test_suv_001' ||
+      v === 'inception'
+    )
+      setModel(v);
     const p = Number(q.get('p'));
     if (Number.isInteger(p) && p >= 0 && p < PAINTS.length) setPaint(p);
     const w = q.get('w');
@@ -1313,6 +1322,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
                 <option value="suv">{labels.suv}</option>
                 <option value="test_sport_001">{labels.testSport}</option>
                 <option value="test_suv_001">{labels.testSuv}</option>
+                <option value="inception">{labels.inception ?? 'Peugeot Inception'}</option>
               </select>
             </label>
             <label>

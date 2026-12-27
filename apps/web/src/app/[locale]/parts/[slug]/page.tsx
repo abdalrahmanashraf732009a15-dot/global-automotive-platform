@@ -114,8 +114,11 @@ export default async function PartPage({
             read from (docs/reports/m2-wp44-parts-report.md, licence reading
             `proprietary-source`: no page text, image or logo is reused). It is not a
             quotation and is not framed as one; attribution stays on the Source row
-            above, where the allowlist governs it. */}
-        {part.description ? (
+            above, where the allowlist governs it - and for the same reason the section
+            is drawn only when that row may name its source: the sentence names the
+            catalogue, so hiding the row and printing the sentence would disclose the
+            same thing with one gate in front of it. */}
+        {part.description && part.sourceName ? (
           <section className="parts-about" aria-labelledby="parts-about-title">
             <h2 id="parts-about-title">{t('aboutPart')}</h2>
             <p className="parts-description" dir="auto">

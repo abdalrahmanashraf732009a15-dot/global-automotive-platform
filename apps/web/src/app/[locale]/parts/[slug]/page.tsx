@@ -6,6 +6,7 @@ import PageShell from '@/components/PageShell';
 import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadPart } from '@/lib/parts-catalogue';
+import { genericNameKey } from '@/lib/part-labels';
 
 export const revalidate = 60;
 
@@ -77,11 +78,15 @@ export default async function PartPage({
   }
 
   const { part } = loaded;
+  /* A generic description is translated; a trade designation is printed exactly as the
+     maker wrote it. See lib/part-labels.ts. */
+  const nameKey = genericNameKey(part.name);
+  const name = nameKey && t.has(nameKey as never) ? t(nameKey as never) : part.name;
 
   return (
     <PageShell>
       <article>
-        <h1>{part.name}</h1>
+        <h1>{name}</h1>
         {part.verificationStatus === 'unverified' ? (
           <PartStatusBadge label={t('notVerified')} />
         ) : null}
@@ -104,16 +109,22 @@ export default async function PartPage({
           </dd>
         </dl>
 
-        {/* The description is the source's own English text, so it is shown as a
-            quotation with the source named above it rather than as this page's own
-            words. Nothing is translated here and nothing is stored twice. */}
-        {part.description ? (
-          <figure className="parts-quote">
-            <figcaption>{t('descriptionFromSource')}</figcaption>
-            <blockquote dir="auto">
-              <p className="parts-description">{part.description}</p>
-            </blockquote>
-          </figure>
+        {/* This text is the project's own copy, written from recorded values when the
+            catalogue was built: the part type, the part number and the catalogue it was
+            read from (docs/reports/m2-wp44-parts-report.md, licence reading
+            `proprietary-source`: no page text, image or logo is reused). It is not a
+            quotation and is not framed as one; attribution stays on the Source row
+            above, where the allowlist governs it - and for the same reason the section
+            is drawn only when that row may name its source: the sentence names the
+            catalogue, so hiding the row and printing the sentence would disclose the
+            same thing with one gate in front of it. */}
+        {part.description && part.sourceName ? (
+          <section className="parts-about" aria-labelledby="parts-about-title">
+            <h2 id="parts-about-title">{t('aboutPart')}</h2>
+            <p className="parts-description" dir="auto">
+              {part.description}
+            </p>
+          </section>
         ) : null}
       </article>
     </PageShell>

@@ -131,7 +131,16 @@ export class PartsService {
     );
     const row = rows[0];
     if (!row) throw new NotFoundException('part not found');
-    return { ...toSummary(row), description: row.description ?? null };
+    const summary = toSummary(row);
+    /* The description names the catalogue it was read from ("Read from the NGK ...
+       printed page 182"), so it is the source's attribution in prose, not a neutral
+       note about the part. A row whose source may not be named may not carry that
+       sentence either: the source line going quiet while the description still names
+       the catalogue is the same disclosure with one gate in front of it. */
+    return {
+      ...summary,
+      description: summary.sourceName ? (row.description ?? null) : null,
+    };
   }
 
   /** The brands a filter may offer: only those a published part carries. */

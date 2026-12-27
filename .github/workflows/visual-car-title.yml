@@ -1,0 +1,781 @@
+# Visual check for the car title — MANUAL ONLY.
+#
+# What this is: one manual place that renders the site from this repository's own
+# seed on a throwaway local database and keeps four screenshots of a real car page,
+# so a change to the car title can be looked at instead of argued about.
+#
+# What this is not: it does not run on its own, it is not a required check, and it
+# touches no branch protection. `permissions` is `contents: read` and nothing else,
+# and no `secrets` context is read anywhere in this file.
+#
+# Two SHAs are kept apart: the workflow SHA (the commit this file was dispatched
+# from) and the commit SHA (inputs.head_sha, checked out and rendered).
+#
+# What the SHA check does and does not say: the object is fetched from this
+# repository's own origin and the checked-out HEAD must equal the input exactly, so
+# the tree that is rendered is the commit that was asked for. That is not proof that
+# a forked copy of the same commit is excluded, and it is not a statement that any
+# particular commit is approved. A dispatch is not permission for an arbitrary head: the
+# person dispatching names the head they mean.
+#
+# Network: the database's published port is on the runner's own loopback only. Each
+# process connects to the others over loopback; the servers' own bind addresses are not
+# constrained here, and no claim is made that their egress is otherwise isolated. Only
+# the browser is bound, by route interception with service workers blocked.
+name: Visual check (car title)
+
+# One run per head. A second run for the same head on the same event replaces the
+# first instead of producing two sets of numbers for one commit.
+concurrency:
+  group: visual-${{ github.event_name }}-${{ github.event.pull_request.head.sha || inputs.head_sha }}
+  cancel-in-progress: true
+
+on:
+  # The manual path, unchanged: the person dispatching names the head they mean.
+  workflow_dispatch:
+    inputs:
+      head_sha:
+        description: 'Full 40-character commit SHA of the reviewed head to render'
+        required: true
+        type: string
+  # The catalogue path: a pull request into main, guarded at the job below to this
+  # branch and to this repository. Not `pull_request_target`, and not a push.
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    name: Car page screenshots (ar + en)
+    # The manual path runs as it always did. The pull-request path runs only for a
+    # pull request into main whose head is this branch and whose head repository is
+    # this repository: a fork's pull request never reaches these steps.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.ref == 'feat/catalogue-server-search' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    # No `services:` block: the database is started inside the step that uses it, so that
+    # the password never has to exist before that step. See that step for the container.
+    env:
+      # Localhost only. No production URL, no preview URL, no inherited environment.
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      WEB_ORIGIN: http://localhost:3000
+      WEB_BASE: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+      # Recorded in the catalogue manifest, so the receipt names the head that was
+      # checked out and the base it will merge into.
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+    steps:
+      # The input never reaches a shell through ${{ }} interpolation: it arrives as an
+      # environment variable and is read quoted, so no part of it can become code.
+      - name: Validate the inputs
+        id: validate
+        env:
+          # The pull request's own head commit, not the synthetic merge commit the
+          # event carries in GITHUB_SHA. The manual path keeps its input.
+          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.head_sha }}
+        run: |
+          mkdir -p "/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          blocked="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/blocked.txt"
+          if ! printf '%s' "$HEAD_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "inputs.head_sha is not a full 40-character lowercase SHA" > "$blocked"
+            echo "::error::inputs.head_sha is not a full 40-character lowercase SHA"
+            exit 1
+          fi
+          echo "sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+        timeout-minutes: 1
+
+      # persist-credentials: false keeps the checkout token out of .git/config, so the
+      # head's own code cannot read it.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.validate.outputs.sha }}
+          persist-credentials: false
+        timeout-minutes: 5
+
+      - name: The checkout is the reviewed head
+        env:
+          WANT: ${{ steps.validate.outputs.sha }}
+        run: |
+          blocked="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/blocked.txt"
+          got="$(git rev-parse HEAD)"
+          echo "reviewed head: $WANT"
+          echo "checked out:   $got"
+          if [ "$got" != "$WANT" ]; then
+            echo "checked out ${got}, but the reviewed head was ${WANT}" > "$blocked"
+            echo "::error::checked out $got, but the reviewed head was $WANT"
+            exit 1
+          fi
+        timeout-minutes: 1
+
+      - name: No credential is left in the checkout
+        run: |
+          blocked="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/blocked.txt"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
+            echo "the checkout still carries an authorization header" > "$blocked"
+            echo "::error::the checkout still carries an authorization header"
+            exit 1
+          fi
+          if grep -rIl 'x-access-token' .git/config >/dev/null 2>&1; then
+            echo "the checkout still carries a token in .git/config" > "$blocked"
+            echo "::error::the checkout still carries a token in .git/config"
+            exit 1
+          fi
+        timeout-minutes: 1
+
+      - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
+      - name: Install dependencies
+        run: |
+          blocked="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/blocked.txt"
+          if ! pnpm install --frozen-lockfile; then
+            echo "pnpm install failed" > "$blocked"
+            exit 1
+          fi
+        timeout-minutes: 10
+
+      # Installed before the app runs, so the app's own run needs no package downloads.
+      - name: Install Chromium
+        run: |
+          blocked="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/blocked.txt"
+          if ! pnpm --filter @gap/web exec playwright install --with-deps chromium; then
+            echo "the Chromium install failed" > "$blocked"
+            exit 1
+          fi
+        timeout-minutes: 10
+
+      - name: Write the capture script
+        run: |
+          cat > apps/web/.visual-capture.mjs <<'CAPTURE'
+          import { chromium } from 'playwright';
+          import { mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
+          import { execSync } from 'node:child_process';
+
+          const BASE = 'http://localhost:3000';
+          const ORIGIN = new URL(BASE).origin;
+          const VIEWPORT = { width: 1440, height: 900 };
+          const AR_UNAVAILABLE = 'البيانات غير متاحة الآن';
+          const EN_UNAVAILABLE = 'Data unavailable right now';
+          const ID_SHAPE = /^[A-Za-z0-9._-]{1,64}$/;
+
+          const runId = process.env.GITHUB_RUN_ID ?? 'unknown';
+          const attempt = process.env.GITHUB_RUN_ATTEMPT ?? 'unknown';
+          const workflowSha = process.env.GITHUB_SHA ?? 'unknown';
+          const commitSha = execSync('git rev-parse HEAD').toString().trim();
+          const OUT = `/tmp/visual/${runId}-${attempt}`;
+
+          mkdirSync(OUT, { recursive: true });
+
+          const reasons = [];
+          const note = (text) => { reasons.push(text); console.error('BLOCKED: ' + text); };
+          let externalRequestsBlocked = 0;
+
+          const browser = await chromium.launch();
+          /* A service worker would answer requests from its own cache, where a page-level
+             route cannot see them. Blocking it is what makes the route below exhaustive. */
+          const context = await browser.newContext({ viewport: VIEWPORT, serviceWorkers: 'block' });
+          const page = await context.newPage();
+
+          /* Nothing outside this origin may be fetched by the browser. This binds the browser
+             only; it does not bind the API or web server processes. */
+          await context.route('**', (route) => {
+            let url;
+            try { url = new URL(route.request().url()); } catch { return route.continue(); }
+            if (url.protocol !== 'http:' && url.protocol !== 'https:') return route.continue();
+            if (url.origin !== ORIGIN) { externalRequestsBlocked += 1; return route.abort(); }
+            return route.continue();
+          });
+
+          async function open(pathname, selector) {
+            const url = new URL(pathname, BASE).toString();
+            const wantPath = new URL(url).pathname;
+            const res = await page.goto(url, { waitUntil: 'domcontentloaded' });
+            if (!res) { note(`${url} gave no response`); return null; }
+            if (res.status() !== 200) { note(`${url} answered ${res.status()}`); return null; }
+            const landed = new URL(page.url());
+            if (landed.origin !== ORIGIN) { note(`${url} landed on ${landed.origin}`); return null; }
+            if (landed.pathname !== wantPath) { note(`${url} redirected to ${landed.pathname}`); return null; }
+            if (selector) {
+              try { await page.locator(selector).first().waitFor({ timeout: 30000 }); }
+              catch { note(`${url} never showed ${selector}`); return null; }
+            }
+            return { url, status: res.status(), origin: landed.origin, path: landed.pathname };
+          }
+
+          const gridCount = async () => page.locator('ul.vehgrid > li.vehcard').count();
+          const unavailableCount = async () => page.locator('[data-state="unavailable"]').count();
+          const norm = (s) => s.replace(/\s+/g, ' ').trim();
+          const cardHrefs = async () =>
+            page.locator('ul.vehgrid > li.vehcard h2 a').evaluateAll((els) => els.map((e) => e.getAttribute('href') ?? ''));
+
+          async function listState(locale, marker) {
+            const cards = await gridCount();
+            const unavailable = await unavailableCount();
+            const saysUnavailable = (await page.locator('body').innerText()).includes(marker);
+            return { cards, unavailable, saysUnavailable };
+          }
+
+          // ---- pass 1: the catalogue, and one car that exists in both ----
+          let arIds = [];
+          let enIds = [];
+          let id = null;
+          let arCards = 0;
+          let enCards = 0;
+
+          if (await open('/ar/cars', 'ul.vehgrid')) {
+            const st = await listState('ar', AR_UNAVAILABLE);
+            arCards = st.cards;
+            if (st.unavailable !== 0) note(`ar cars shows ${st.unavailable} unavailable block(s)`);
+            if (st.cards === 0) note('ar cars shows no cards');
+            if (st.saysUnavailable) note('ar cars says the data is unavailable');
+            arIds = (await cardHrefs()).filter((h) => h.startsWith('/ar/cars/')).map((h) => h.slice('/ar/cars/'.length));
+          }
+
+          if (await open('/en/cars', 'ul.vehgrid')) {
+            const st = await listState('en', EN_UNAVAILABLE);
+            enCards = st.cards;
+            if (st.unavailable !== 0) note(`en cars shows ${st.unavailable} unavailable block(s)`);
+            if (st.cards === 0) note('en cars shows no cards');
+            if (st.saysUnavailable) note('en cars says the data is unavailable');
+            enIds = (await cardHrefs()).filter((h) => h.startsWith('/en/cars/')).map((h) => h.slice('/en/cars/'.length));
+          }
+
+          const shared = arIds.filter((x) => enIds.includes(x));
+          if (shared.length === 0) note('no car id appears in both the Arabic and the English catalogue');
+          else if (!ID_SHAPE.test(shared[0])) note(`the shared car id has an unexpected shape: ${JSON.stringify(shared[0])}`);
+          else id = shared[0];
+
+          // The card's own name, in each locale, for that same id.
+          const cardName = {};
+          if (id) {
+            for (const locale of ['ar', 'en']) {
+              if (await open(`/${locale}/cars`, 'ul.vehgrid')) {
+                const card = page.locator(`ul.vehgrid > li.vehcard h2 a[href="/${locale}/cars/${id}"] bdi`);
+                if ((await card.count()) === 0) note(`no card in the ${locale} list links to ${id}`);
+                else cardName[locale] = norm(await card.first().innerText());
+                if (!cardName[locale]) note(`the ${locale} card for ${id} carries no name`);
+              }
+            }
+          }
+
+          // ---- pass 2: capture, with each page's gates re-run on the captured page ----
+          const images = [];
+          const shoot = async (name, pathname, gate) => {
+            const info = await open(pathname, gate.selector);
+            if (!info) return;
+            const counts = await gate.run();
+            if (!counts) return;
+            await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
+            images.push({
+              name: `${name}.png`,
+              locale: name.slice(0, 2),
+              url: info.url,
+              status: info.status,
+              origin: info.origin,
+              path: info.path,
+              viewport: VIEWPORT,
+              counts,
+            });
+          };
+
+          const listGate = (locale, marker) => ({
+            selector: 'ul.vehgrid',
+            run: async () => {
+              const before = reasons.length;
+              const st = await listState(locale, marker);
+              if (st.unavailable !== 0) note(`${locale} cars shows ${st.unavailable} unavailable block(s) at capture time`);
+              if (st.cards === 0) note(`${locale} cars shows no cards at capture time`);
+              if (st.saysUnavailable) note(`${locale} cars says the data is unavailable at capture time`);
+              if (reasons.length !== before) return null;
+              return { cards: st.cards, unavailable_blocks: st.unavailable };
+            },
+          });
+
+          const detailGate = (locale) => ({
+            selector: 'h1',
+            run: async () => {
+              const before = reasons.length;
+              const unavailable = await unavailableCount();
+              const name = norm(await page.locator('h1 bdi').first().innerText());
+              const h1Text = norm(await page.locator('h1').innerText());
+              const yearCount = await page.locator('h1 .car-year').count();
+              const year = yearCount ? norm(await page.locator('h1 .car-year').first().innerText()) : '';
+              const expected = cardName[locale] ?? '';
+              if (unavailable !== 0) note(`${locale} detail shows ${unavailable} unavailable block(s)`);
+              if (!name) note(`${locale} detail h1 carries no name`);
+              if (!expected) note(`no ${locale} card name to compare against`);
+              if (name !== expected) note(`${locale} detail h1 name ${JSON.stringify(name)} is not the card name ${JSON.stringify(expected)}`);
+              /* This change is about the name/year separator, so a year is required. */
+              if (yearCount !== 1) note(`${locale} detail has ${yearCount} year elements, expected exactly 1`);
+              if (!/^\d{4}$/.test(year)) note(`${locale} detail year is not four digits: ${JSON.stringify(year)}`);
+              /* The separator is a text character, not a margin, and this records whether the h1
+                 reads "name year". It is a reading, not a gate: a missing space is written to the
+                 manifest as false and does not stop the capture. */
+              const h1TextSpace = Boolean(year) && h1Text.startsWith(`${expected} `);
+              if (reasons.length !== before) return null;
+              return {
+                unavailable_blocks: unavailable,
+                year,
+                name,
+                h1: h1Text,
+                h1_text_space: h1TextSpace,
+              };
+            },
+          });
+
+          if (id) {
+            await shoot('ar-cars', '/ar/cars', listGate('ar', AR_UNAVAILABLE));
+            await shoot('en-cars', '/en/cars', listGate('en', EN_UNAVAILABLE));
+            await shoot('ar-detail', `/ar/cars/${id}`, detailGate('ar'));
+            await shoot('en-detail', `/en/cars/${id}`, detailGate('en'));
+          }
+
+          if (reasons.length || images.length !== 4) {
+            if (reasons.length === 0) note(`captured ${images.length} of 4 images`);
+            for (const file of readdirSync(OUT)) if (file.endsWith('.png')) rmSync(`${OUT}/${file}`);
+            writeFileSync(`${OUT}/blocked.txt`, reasons.map((r) => `- ${r}`).join('\n') + '\n');
+            await browser.close();
+            process.exit(1);
+          }
+
+          writeFileSync(
+            `${OUT}/manifest.json`,
+            JSON.stringify(
+              {
+                run_id: runId,
+                run_attempt: attempt,
+                workflow_sha: workflowSha,
+                commit_sha: commitSha,
+                captured_at: new Date().toISOString(),
+                viewport: VIEWPORT,
+                car_id: id,
+                card_name: cardName,
+                images,
+                counts: { ar_cards: arCards, en_cards: enCards },
+                external_requests_blocked: externalRequestsBlocked,
+                requested_retention_days: 30,
+              },
+              null,
+              2,
+            ) + '\n',
+          );
+
+          console.log('captured', images.map((i) => i.name).join(', '));
+          await browser.close();
+          CAPTURE
+        timeout-minutes: 2
+
+      # One step, and this is why: the database password is generated here and lives in this
+      # step only. It is never an output, never in $GITHUB_ENV, never in a log, the manifest
+      # or an artifact. Anything that needs the database has to run here too, because a later
+      # step cannot be handed the password without one of those channels.
+      - name: Database, both servers, and the four screenshots
+        run: |
+          set -u
+          dir="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          blocked="$dir/blocked.txt"
+          mkdir -p "$dir"
+          container="gap-visual-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          # Best effort, and it cannot change the job's result: a container left behind on a
+          # runner that is about to be destroyed is not worth failing the run over.
+          cleanup() { docker rm -f "$container" >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+
+          # A throwaway password for a throwaway database, generated on the runner, masked in
+          # the log, and exported for this step's own child processes only.
+          pgpass="$(openssl rand -hex 16)"
+          echo "::add-mask::$pgpass"
+          export DATABASE_URL="postgresql://gap:${pgpass}@127.0.0.1:5432/gap_local"
+          # Docker copies POSTGRES_PASSWORD from this process's environment when `-e` names
+          # it without a value, so the password never appears in docker's argument list. It
+          # is unset right after the container starts, so no later child inherits it.
+          export POSTGRES_PASSWORD="$pgpass"
+
+          # The same image and the same database settings as the Admin console e2e job. It is
+          # started here rather than as a service so that the password does not have to exist
+          # before the job begins. The published port is on the runner's loopback only.
+          docker run -d --name "$container" \
+            -e POSTGRES_USER=gap \
+            -e POSTGRES_PASSWORD \
+            -e POSTGRES_DB=gap_local \
+            -p 127.0.0.1:5432:5432 \
+            postgres:16 > /dev/null
+          unset POSTGRES_PASSWORD
+
+          # A hard 90-second ceiling around the whole wait: 80 seconds of polling plus 10
+          # seconds of grace, wrapped in `timeout` so that a hung attempt cannot outlive it.
+          # Each attempt is bounded on its own, and the check is TCP on 127.0.0.1:5432 rather
+          # than the container's unix socket, so a server still initialising is not read as
+          # ready.
+          ready=0
+          if timeout 90 bash -c '
+            end=$(( $(date +%s) + 80 ))
+            while [ "$(date +%s)" -lt "$end" ]; do
+              if timeout 5 docker exec "$1" pg_isready -h 127.0.0.1 -p 5432 -U gap -d gap_local > /dev/null 2>&1; then
+                exit 0
+              fi
+              sleep 2
+            done
+            exit 1
+          ' _ "$container"; then
+            ready=1
+          fi
+          if [ "$ready" -ne 1 ]; then
+            printf '%s\n' "the database container did not answer pg_isready on 127.0.0.1:5432 within 90 seconds" > "$blocked"
+            printf '%s\n' "the database container did not answer pg_isready on 127.0.0.1:5432 within 90 seconds"
+            exit 1
+          fi
+
+          # The catalogue comes from the repository's own seed file, packages/db/seed/vehicles.json.
+          if ! pnpm db:migrate:deploy; then
+            echo "pnpm db:migrate:deploy failed" > "$blocked"
+            exit 1
+          fi
+          if ! pnpm db:seed; then
+            echo "pnpm db:seed failed" > "$blocked"
+            exit 1
+          fi
+
+          # The isolated run's own fixture: one BMW, so the exact-id tests have a row
+          # the seed does not carry. It is applied to this throwaway database only,
+          # and the repository's seed is not touched.
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            if ! docker exec -i "$container" psql -U gap -d gap_local -v ON_ERROR_STOP=1 -f - \
+              < .github/visual/catalogue-fixture.sql; then
+              printf '%s\n' "the catalogue fixture did not apply" > "$blocked"
+              printf '%s\n' "the catalogue fixture did not apply"
+              exit 1
+            fi
+
+            # The isolated run's synthetic catalogue rows: twenty configurations the
+            # seed does not carry, with no picture, so the list has more than one page
+            # and a page boundary can be compared with the API's own page. Nothing here
+            # is seeded, imported or copied from a dataset: the rows are written here,
+            # for this throwaway database only, and they claim no picture for a car that
+            # does not exist. The block fails loudly rather than passing on a short set,
+            # and it checks its own isolation: the visible catalogue has to grow by
+            # exactly the rows it added, while the bmw and the partial-body cases keep
+            # the counts they had before it ran.
+            if ! docker exec -i "$container" psql -U gap -d gap_local -v ON_ERROR_STOP=1 -f - <<'ROWS'
+          -- Counted through the catalogue's own joins (BASE_FROM in
+          -- apps/api/src/vehicles/vehicles.service.ts), so "visible" here means the
+          -- rows the list endpoint answers with, not just rows in a table.
+          CREATE TEMP VIEW catalogue_rows AS
+          SELECT vc.id, b.slug AS brand_slug, vm.body_style
+            FROM vehicle_configurations vc
+            JOIN trims t ON t.id = vc.trim_id
+            JOIN production_years py ON py.id = t.production_year_id
+            LEFT JOIN generations g ON g.id = py.generation_id
+            JOIN vehicle_models vm ON vm.id = COALESCE(g.model_id, py.model_id)
+            JOIN brands b ON b.id = vm.brand_id
+            JOIN markets mk ON mk.id = py.market_id;
+
+          CREATE TEMP TABLE catalogue_before AS
+          SELECT count(*) AS visible,
+                 count(*) FILTER (WHERE brand_slug = 'bmw') AS bmw,
+                 count(*) FILTER (WHERE lower(body_style) LIKE '%suv%') AS suv
+            FROM catalogue_rows;
+
+          SELECT 'before' AS phase, visible, bmw, suv FROM catalogue_before;
+
+          DO $$
+          DECLARE
+            rows_wanted constant int := 20;
+            manufacturer uuid;
+            market uuid;
+            engine_configuration uuid;
+            transmission uuid;
+            drivetrain uuid;
+            brand uuid;
+            model uuid;
+            generation uuid;
+            production_year uuid;
+            trim uuid;
+            i int;
+          BEGIN
+            IF current_database() <> 'gap_local' THEN
+              RAISE EXCEPTION 'the synthetic rows apply to the throwaway gap_local database only, not %', current_database();
+            END IF;
+            IF EXISTS (SELECT 1 FROM brands WHERE slug LIKE 'fixture-motors-%') THEN
+              RAISE EXCEPTION 'the synthetic rows are already present: this block must apply once';
+            END IF;
+            SELECT id INTO manufacturer FROM manufacturers ORDER BY id LIMIT 1;
+            IF manufacturer IS NULL THEN
+              RAISE EXCEPTION 'no manufacturer row to hang the synthetic brands on';
+            END IF;
+            SELECT id INTO market FROM markets ORDER BY code LIMIT 1;
+            IF market IS NULL THEN
+              RAISE EXCEPTION 'no market row to hang the synthetic production years on';
+            END IF;
+            SELECT id INTO engine_configuration FROM engine_configurations ORDER BY id LIMIT 1;
+            SELECT id INTO transmission FROM transmissions ORDER BY id LIMIT 1;
+            SELECT id INTO drivetrain FROM drivetrains ORDER BY id LIMIT 1;
+            FOR i IN 1..rows_wanted LOOP
+              INSERT INTO brands (manufacturer_id, name, slug)
+                VALUES (manufacturer, 'Fixture Motors ' || i, 'fixture-motors-' || i)
+                RETURNING id INTO brand;
+              INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment, status)
+                VALUES (brand, 'Fixture Model ' || i, 'fixture-model-' || i, 'sedan', 'family', 'published')
+                RETURNING id INTO model;
+              INSERT INTO generations (model_id, code, name, start_year, end_year)
+                VALUES (model, 'FX' || i, 'Fixture Generation ' || i, 2024, 2025)
+                RETURNING id INTO generation;
+              INSERT INTO production_years (generation_id, model_id, market_id, model_year)
+                VALUES (generation, model, market, 2024)
+                RETURNING id INTO production_year;
+              INSERT INTO trims (production_year_id, name, code, status)
+                VALUES (production_year, 'Fixture Trim ' || i, 'FX-T' || i, 'published')
+                RETURNING id INTO trim;
+              INSERT INTO vehicle_configurations
+                  (trim_id, engine_configuration_id, transmission_id, drivetrain_id, content_level)
+                VALUES (trim, engine_configuration, transmission, drivetrain, 1);
+            END LOOP;
+          END $$;
+
+          SELECT 'after' AS phase, count(*) AS visible,
+                 count(*) FILTER (WHERE brand_slug = 'bmw') AS bmw,
+                 count(*) FILTER (WHERE lower(body_style) LIKE '%suv%') AS suv
+            FROM catalogue_rows;
+
+          DO $$
+          DECLARE
+            rows_wanted constant int := 20;
+            before_visible int;
+            before_bmw int;
+            before_suv int;
+            now_visible int;
+            now_bmw int;
+            now_suv int;
+            synthetic int;
+          BEGIN
+            SELECT visible, bmw, suv INTO before_visible, before_bmw, before_suv FROM catalogue_before;
+            SELECT count(*), count(*) FILTER (WHERE brand_slug = 'bmw'),
+                   count(*) FILTER (WHERE lower(body_style) LIKE '%suv%')
+              INTO now_visible, now_bmw, now_suv FROM catalogue_rows;
+            SELECT count(*) INTO synthetic FROM catalogue_rows WHERE brand_slug LIKE 'fixture-motors-%';
+            IF synthetic <> rows_wanted THEN
+              RAISE EXCEPTION 'expected % synthetic catalogue rows, found %', rows_wanted, synthetic;
+            END IF;
+            IF now_visible - before_visible <> rows_wanted THEN
+              RAISE EXCEPTION 'the visible catalogue grew by %, not %', now_visible - before_visible, rows_wanted;
+            END IF;
+            IF now_bmw <> before_bmw THEN
+              RAISE EXCEPTION 'the synthetic rows moved the bmw case: % -> %', before_bmw, now_bmw;
+            END IF;
+            IF now_suv <> before_suv THEN
+              RAISE EXCEPTION 'the synthetic rows moved the partial-body case: % -> %', before_suv, now_suv;
+            END IF;
+            RAISE NOTICE 'synthetic rows: % | visible % -> % | bmw % -> % | suv % -> %',
+              synthetic, before_visible, now_visible, before_bmw, now_bmw, before_suv, now_suv;
+          END $$;
+          ROWS
+            then
+              printf '%s\n' "the synthetic catalogue rows did not apply" > "$blocked"
+              printf '%s\n' "the synthetic catalogue rows did not apply"
+              exit 1
+            fi
+          fi
+
+          if ! pnpm --filter @gap/api build; then
+            echo "the API build failed" > "$blocked"
+            exit 1
+          fi
+
+          # apps/api/src/config/env.ts refuses to start with a JWT_ACCESS_SECRET shorter than
+          # 32 characters. Generated here, masked, and passed to this one process. If some
+          # other step ever needs it, it will fail plainly and the key can be widened then,
+          # deliberately, rather than by being put in the job environment in advance.
+          jwt="$(openssl rand -hex 24)"
+          echo "::add-mask::$jwt"
+          ( JWT_ACCESS_SECRET="$jwt" pnpm --filter @gap/api start > /tmp/api.log 2>&1 & )
+          unset jwt
+
+          api_ok=0
+          for _ in $(seq 1 30); do
+            if curl -sf http://localhost:4000/health > /dev/null; then api_ok=1; break; fi
+            sleep 2
+          done
+          if [ "$api_ok" -ne 1 ]; then
+            printf '%s\n' "the API did not become healthy" > "$blocked"
+            printf '%s\n' "the API did not become healthy"
+            exit 1
+          fi
+
+          if ! pnpm --filter @gap/web build; then
+            echo "the web build failed" > "$blocked"
+            exit 1
+          fi
+
+          ( pnpm --filter @gap/web start > /tmp/web.log 2>&1 & )
+          web_ok=0
+          for _ in $(seq 1 30); do
+            if curl -sf -o /dev/null http://localhost:3000/ar; then web_ok=1; break; fi
+            sleep 2
+          done
+          if [ "$web_ok" -ne 1 ]; then
+            printf '%s\n' "the web app did not start" > "$blocked"
+            printf '%s\n' "the web app did not start"
+            exit 1
+          fi
+
+          # The browser is bound to this origin; the server processes are not. This proves
+          # what a browser was shown, not what the servers could reach.
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            # The catalogue's evidence: requests per render, render time per locale,
+            # the size of the facets answer, the rendered ids against the API's, and
+            # the four states the specification names.
+            if ! ( cd apps/web && node scripts/catalogue-capture.mjs ); then
+              [ -f "$dir/catalogue-blocked.txt" ] || echo "the catalogue capture stopped without writing a reason" > "$blocked"
+              exit 1
+            fi
+          else
+            if ! ( cd apps/web && node .visual-capture.mjs ); then
+              [ -f "$blocked" ] || echo "the capture script stopped without writing a reason" > "$blocked"
+              exit 1
+            fi
+          fi
+        timeout-minutes: 30
+      - name: Summarise the manifest
+        if: always()
+        run: |
+          dir="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if [ -f "$dir/manifest.json" ]; then
+            node -e "const m=require('$dir/manifest.json'); console.log(JSON.stringify({commit_sha:m.commit_sha, run_id:m.run_id, attempt:m.run_attempt, car_id:m.car_id, card_name:m.card_name, images:m.images.map(i=>i.name), blocked_external:m.external_requests_blocked}, null, 2))"
+          fi
+          if [ -f "$dir/blocked.txt" ]; then cat "$dir/blocked.txt"; fi
+          if [ -f "$dir/catalogue-manifest.json" ]; then
+            node -e "const m=require('$dir/catalogue-manifest.json'); console.log(JSON.stringify({commit_sha:m.commit_sha, event:m.event, pr_head:m.pr_head_sha, pr_base:m.pr_base_sha, chosen_base:m.chosen_base, measurements:m.measurements, server_html_ms:m.server_html_ms, plural_samples:m.plural_samples, fuel_legacy_link:m.fuel_legacy_link, facets_bytes:m.facets_bytes, page_cases:m.exact_id_tests.map(t=>({case:t.case, page_url:t.page_url, api_url:t.api_url, expected_page:t.expected_page, expected_skip:t.expected_skip, expected_pages:t.expected_pages, api_count:t.api_count, page_count:t.page_count, api_first5:t.api_first5, page_first5:t.page_first5, total:t.total, identical:t.identical})), recovery:m.recovery, privacy_checks:m.privacy_checks, images:m.images}, null, 2))"
+          fi
+          if [ -f "$dir/catalogue-blocked.txt" ]; then cat "$dir/catalogue-blocked.txt"; fi
+        timeout-minutes: 2
+
+      # One artifact per image, and only when the run captured all four.
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'workflow_dispatch'
+        with:
+          name: car-title-ar-cars
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-cars.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'workflow_dispatch'
+        with:
+          name: car-title-en-cars
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-cars.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'workflow_dispatch'
+        with:
+          name: car-title-ar-detail
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-detail.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'workflow_dispatch'
+        with:
+          name: car-title-en-detail
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-detail.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      # The manifest is the receipt: uploaded last, and only after all four images.
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'workflow_dispatch'
+        with:
+          name: car-title-manifest
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/manifest.json
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-page2
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-page2.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-ar-page2
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-page2.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-noresults
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-noresults.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-ar-noresults
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-noresults.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-reset
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-reset.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-manifest
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/catalogue-manifest.json
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+
+      # A failing step writes one short reason for this artifact. A step that fails before
+      # writing anything would leave nothing to upload, so this writes a single line when the
+      # run failed and no reason file exists. It carries no log and no credential.
+      #
+      # The limit: if the run is cancelled, or the job dies before any step starts (the
+      # runner itself, for example), no step writes anything and no artifact is produced at
+      # all. A green job and this artifact never appear together.
+      - name: Record a reason if the run stopped without writing one
+        if: failure()
+        run: |
+          dir="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$dir"
+          if [ ! -f "$dir/blocked.txt" ]; then
+            printf '%s\n' "the run stopped in a step that wrote no reason; the failing step and its log are in this run" > "$dir/blocked.txt"
+          fi
+        timeout-minutes: 1
+      # On any failure: one short reason, written by the step that stopped the run.
+      # No screenshot, no server log, no credential.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: car-title-blocked
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/blocked.txt
+          retention-days: 30
+          if-no-files-found: warn
+        timeout-minutes: 5

@@ -5,7 +5,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
-import { FEATURES } from '@/lib/features';
+import { isOn } from '@/lib/features';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
@@ -139,7 +139,7 @@ export default async function LocaleLayout({
     { href: `/${locale}`, label: w.nav.home, exact: true },
     { href: `/${locale}/cars`, label: w.nav.explore },
     { href: `/${locale}/workshops`, label: w.nav.workshops },
-    ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
+    ...(isOn('DEALERS') ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
     { href: `/${locale}/community`, label: w.nav.community },
   ];
   return (

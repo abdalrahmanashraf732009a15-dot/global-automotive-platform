@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { ASSET_VEHICLE_RENDERS } from '@/lib/image-display';
+import { compareIdsQuery } from '@/lib/compare-selection';
 
 export type CompareKey =
   | 'year'
@@ -82,11 +83,15 @@ export function CompareBoard({
   locale,
   items,
   labels,
+  initialIds = null,
   rendersDisplayed = false,
 }: {
   locale: string;
   items: CatalogueItem[];
   labels: Labels;
+  /** The selection the URL asked for, or null when it asked for nothing: null keeps
+   *  the opening cars, an empty list is the design's empty board. */
+  initialIds?: string[] | null;
   /** Whether the record allows the studio renders (order 027). The page decides it
    *  from the database and hands the board the decision, never the record. */
   rendersDisplayed?: boolean;
@@ -95,7 +100,9 @@ export function CompareBoard({
      that carried a published amount, so three "unavailable" columns did not greet
      the visitor; nothing is priced any more (order 060 WP56), and the catalogue
      order is the order the rest of the site prints. */
-  const [picked, setPicked] = useState<string[]>(() => items.slice(0, 3).map((i) => i.id));
+  const [picked, setPicked] = useState<string[]>(() =>
+    initialIds ?? items.slice(0, 3).map((i) => i.id),
+  );
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -113,7 +120,11 @@ export function CompareBoard({
 
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      /* The link carries the selection, so whoever opens it sees the same board -
+         and an empty board shares as an empty board. */
+      const url = new URL(window.location.href);
+      url.search = compareIdsQuery(picked);
+      await navigator.clipboard.writeText(url.toString());
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {

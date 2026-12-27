@@ -6,7 +6,7 @@ import PageShell from '@/components/PageShell';
 import { DealersBrowser } from '@/components/DealersBrowser';
 import { DealerFlow } from '@/components/DealerFlow';
 import { DEALERS } from '@/lib/dealers';
-import { FEATURES } from '@/lib/features';
+import { isOn } from '@/lib/features';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -42,7 +42,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   /* Hidden, not deleted (order 060 WP57): with FEATURES.DEALERS off the address
      answers 404, the dealer records and both components stay in the build for the
      phase that turns it back on, and no link points here. */
-  if (!FEATURES.DEALERS) notFound();
+  /* The dealer directory is off in the product, so the address answers 404. A
+     review deployment may name DEALERS in GAP_REVIEW_SURFACES to reach the
+     template; production never does, and cannot (see lib/features.ts). */
+  if (!isOn('DEALERS')) notFound();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.dealers');

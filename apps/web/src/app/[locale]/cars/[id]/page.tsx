@@ -6,7 +6,7 @@ import { preload } from 'react-dom';
 import { getAllVehicles, getVehicleById, queryVehicles, type VehicleDetail } from '@/lib/catalog';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
-import { FEATURES } from '@/lib/features';
+import { isOn } from '@/lib/features';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
@@ -434,7 +434,7 @@ export default async function Car({ params }: P) {
           </div>
 
           <p className="car-rail-line">
-            {FEATURES.DEALERS ? <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link> : null}
+            {isOn('DEALERS') ? <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link> : null}
           </p>
         </aside>
       </div>

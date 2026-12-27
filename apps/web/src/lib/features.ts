@@ -28,7 +28,41 @@ export const FEATURES = {
 
 export type FeatureName = keyof typeof FEATURES;
 
-/** True when a surface is switched on. */
-export function isOn(feature: FeatureName): boolean {
-  return FEATURES[feature];
+/**
+ * Review-only surfaces (META-016 section 5).
+ *
+ * A surface the order lists as a template but the product has switched off - the
+ * dealer directory is the one today - has to be reachable for a design review
+ * without changing what production serves. So a deployment may name surfaces in
+ * `GAP_REVIEW_SURFACES` (comma-separated, e.g. `DEALERS`), and that turns them on
+ * for that deployment only.
+ *
+ * It cannot turn anything on in production: a `GAP_PHASE=public` build and a
+ * Vercel production deployment both ignore the list. Production behaviour is
+ * therefore unchanged by construction - the variable is not set there, and it
+ * would do nothing if it were.
+ */
+export const REVIEW_SURFACES_ENV = 'GAP_REVIEW_SURFACES';
+
+/** The surfaces a review deployment asked for, read from its own environment. */
+export function reviewSurfaces(env: Record<string, string | undefined> = process.env): Set<string> {
+  const raw = (env[REVIEW_SURFACES_ENV] ?? '').trim();
+  if (!raw) return new Set();
+  if ((env.GAP_PHASE ?? '').trim().toLowerCase() === 'public') return new Set();
+  if ((env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production') return new Set();
+  return new Set(
+    raw
+      .split(',')
+      .map((s) => s.trim().toUpperCase())
+      .filter(Boolean),
+  );
+}
+
+/** True when a surface is switched on: by the product, or by this deployment's
+ *  review list. */
+export function isOn(
+  feature: FeatureName,
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return FEATURES[feature] || reviewSurfaces(env).has(feature);
 }

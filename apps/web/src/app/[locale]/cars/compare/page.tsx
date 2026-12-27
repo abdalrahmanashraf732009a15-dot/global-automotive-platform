@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getAllVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { CompareBoard } from '@/components/CompareBoard';
+import { parseCompareIds } from '@/lib/compare-selection';
 import { displayState } from '@/lib/image-display-db';
 import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
@@ -30,8 +31,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function Compare({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Compare({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ ids?: string | string[] }>;
+}) {
   const { locale } = await params;
+  const { ids } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('compare');
   const t2 = await getTranslations('car');
@@ -49,6 +57,11 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
     return { ...item, photo: item.photo ?? vehiclePhoto(item, display) };
   });
 
+  /* `?ids=` carries the selection, so the board's empty state is a link anyone can
+     open and the review can point at it. No parameter at all keeps the page's own
+     opening cars. */
+  const initialIds = parseCompareIds(ids, (id) => items.some((item) => item.id === id));
+
   return (
     <PageShell>
       <nav className="crumb" aria-label={t('title')}>
@@ -61,6 +74,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
       <CompareBoard
         locale={locale}
         items={items}
+        initialIds={initialIds}
         rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
         labels={{
           selected: t.raw('selectedTemplate') as string,

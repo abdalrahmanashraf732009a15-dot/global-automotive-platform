@@ -28,6 +28,21 @@ failed boot, not a wrong site.
 - **The API documentation stays off** unless the deployment sets `OPENAPI_DOCS=public`
   (META-011 item 8).
 
+## Opening one surface for a design review
+
+A template the order lists but the product keeps switched off - the dealer directory
+today - can be reached on a review deployment by naming it:
+
+```
+GAP_REVIEW_SURFACES=DEALERS
+```
+
+The list is read in `apps/web/src/lib/features.ts`. It opens the named surfaces for that
+deployment only, and it cannot open one in production: a `GAP_PHASE=public` build and a
+`VERCEL_ENV=production` deployment both ignore it. Production is unchanged by
+construction - the variable is not set there, and it would do nothing if it were. The
+surface keeps its own `noindex` metadata either way.
+
 ## Where the rules live
 
 | Side                         | File                                                         | Test                                     |

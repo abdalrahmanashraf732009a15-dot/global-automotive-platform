@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { listVehicles } from '@/lib/api';
+import { listCatalogueFacets, listVehicles } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import { LoginForm } from './LoginForm';
 
@@ -42,7 +42,17 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   try {
     const { items, total } = await listVehicles();
     models = total ?? items.length;
-    makes = new Set(items.map((v) => v.make)).size;
+    /* The makes count comes from the catalogue's own brand facets, which are
+       computed over every vehicle in the catalogue. It used to be counted from
+       the rows of one list page, and a page is twenty rows in catalogue order:
+       when that page held one marque the panel printed "1 makes" beside a
+       catalogue of fourteen. A count of a whole thing is asked of the source that
+       holds the whole thing, not of a page of it. */
+    try {
+      makes = (await listCatalogueFacets()).makes.length;
+    } catch {
+      makes = 0;
+    }
   } catch {
     models = 0;
     makes = 0;

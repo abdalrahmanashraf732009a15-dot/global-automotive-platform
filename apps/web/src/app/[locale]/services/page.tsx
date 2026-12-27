@@ -27,7 +27,6 @@ export default async function Services({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pages.services' as never });
-  const home = await getTranslations({ locale, namespace: 'werks' as never });
   /* The labels live in the workshops namespace, which is where the directory reads
      them from: this page used the `werks` namespace, found nothing, and printed the
      stored keys - the fallback working on a lookup that was simply pointed at the

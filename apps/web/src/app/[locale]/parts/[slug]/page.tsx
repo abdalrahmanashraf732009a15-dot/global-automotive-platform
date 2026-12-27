@@ -6,7 +6,7 @@ import PageShell from '@/components/PageShell';
 import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadPart } from '@/lib/parts-catalogue';
-import { genericNameKey } from '@/lib/part-names';
+import { genericNameKey } from '@/lib/part-labels';
 
 export const revalidate = 60;
 
@@ -79,7 +79,7 @@ export default async function PartPage({
 
   const { part } = loaded;
   /* A generic description is translated; a trade designation is printed exactly as
-     the maker wrote it. See lib/part-names.ts. */
+     the maker wrote it. See lib/part-labels.ts. */
   const nameKey = genericNameKey(part.name);
   const name = nameKey && t.has(nameKey as never) ? t(nameKey as never) : part.name;
 

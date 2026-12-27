@@ -1731,6 +1731,8 @@
     "sourceMissing": "لا يوجد مصدر مسجّل لهذا البند.",
     "filterUnavailable": "التصفية لهذه الفئة غير متاحة مؤقتًا.",
     "generic": {
+      "brakeDisc": "قرص فرامل",
+      "lambdaSensor": "حساس أكسجين (لامبدا)",
       "airFilterElement": "فلتر هواء",
       "biofunctionalCabinFilter": "فلتر مكيّف حيوي",
       "crankcaseVentilationFilter": "فلتر تهوية علبة المرفق",

@@ -1738,6 +1738,8 @@
     "sourceMissing": "No source is recorded for this row.",
     "filterUnavailable": "Filtering this category is temporarily unavailable.",
     "generic": {
+      "brakeDisc": "Brake disc",
+      "lambdaSensor": "Lambda (O2) sensor",
       "airFilterElement": "Air filter element",
       "biofunctionalCabinFilter": "Biofunctional cabin air filter",
       "crankcaseVentilationFilter": "Crankcase ventilation filter element",

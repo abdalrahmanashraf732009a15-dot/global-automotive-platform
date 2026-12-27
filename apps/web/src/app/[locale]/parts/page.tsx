@@ -5,7 +5,7 @@ import PageShell from '@/components/PageShell';
 import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadParts } from '@/lib/parts-catalogue';
-import { filterableCategoryCode, genericNameKey } from '@/lib/part-names';
+import { categoryNameKey, genericNameKey, normaliseCategoryCode } from '@/lib/part-labels';
 
 export const revalidate = 60;
 
@@ -35,7 +35,7 @@ const PAGE_SIZE = 24;
  *  `LIGHT_BULB` - so the label is looked up by the normalised code and the stored
  *  name is the fallback. Brand and part names are trade names and are printed as
  *  stored in both languages. */
-const categoryKey = (code: string) => code.trim().toLowerCase().replace(/_/g, '-');
+const categoryKey = normaliseCategoryCode;
 
 /** A mark per category, drawn from the code. It is a placeholder for a photograph
  *  the catalogue does not have: every published part answers `hasImage: false`
@@ -129,7 +129,7 @@ export default async function PartsPage({
   const { parts, brands, categories } = loaded;
 
   /* A generic description is translated; a trade designation is printed exactly as
-     the maker wrote it. See lib/part-names.ts. */
+     the maker wrote it. See lib/part-labels.ts. */
   const partName = (name: string) => {
     const key = genericNameKey(name);
     return key && t.has(key as never) ? t(key as never) : name;
@@ -182,10 +182,13 @@ export default async function PartsPage({
             </Link>
           </li>
           {categories.map((option) => {
-            const label = t.has(`categoryNames.${categoryKey(option.code)}` as never)
-              ? t(`categoryNames.${categoryKey(option.code)}` as never)
-              : option.name;
-            const addressable = filterableCategoryCode(option.code);
+            const key = categoryNameKey(option.code);
+            const label = key && t.has(key as never) ? t(key as never) : option.name;
+            /* The API accepts a lowercase code only. The catalogue normalises its
+               stored codes now, so this is the guard for a stale or odd row, not a
+               workaround: a code the filter cannot address is drawn without a link. */
+            const addressable =
+              option.code.trim() === option.code.trim().toLowerCase() ? option.code : null;
             /* The API accepts a lowercase code only, and half the catalogue stores
                its codes uppercase (SHOCK_ABSORBER, LIGHT_BULB, ...). A chip for one of
                those would either fail validation or return nothing, so it is drawn
@@ -238,8 +241,9 @@ export default async function PartsPage({
                 </Link>
                 <p>
                   {part.brandName} ·{' '}
-                  {t.has(`categoryNames.${categoryKey(part.categoryCode)}` as never)
-                    ? t(`categoryNames.${categoryKey(part.categoryCode)}` as never)
+                  {categoryNameKey(part.categoryCode) &&
+                  t.has(categoryNameKey(part.categoryCode) as never)
+                    ? t(categoryNameKey(part.categoryCode) as never)
                     : part.categoryName}{' '}
                   · {part.sku}
                 </p>

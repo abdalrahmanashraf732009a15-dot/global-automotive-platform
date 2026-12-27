@@ -70,7 +70,7 @@ test.describe('cars list and detail', () => {
       await expect(page.locator('h1')).toBeVisible();
       const body = await page.locator('main').innerText();
       expect(body).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
-      if (body.includes('Not published by the manufacturer')) pagesWithUnknown += 1;
+      if (body.includes('Not recorded')) pagesWithUnknown += 1;
       if (i === 0) await shot(page, 'car-detail-en-1280');
     }
     // the seed leaves at least one specification unpublished

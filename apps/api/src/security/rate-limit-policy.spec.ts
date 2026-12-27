@@ -36,7 +36,12 @@ import {
  * and the separation is asserted against the files that decide what gets compiled.
  */
 describe('the quota profile', () => {
-  const valid = { perIpPerMinute: 300, perServicePerMinute: 1000, loginPerMinute: 10 };
+  const valid = {
+    perIpPerMinute: 300,
+    perServicePerMinute: 1000,
+    loginPerMinute: 10,
+    writesPerMinute: 60,
+  };
 
   it('reads the three fields', () => {
     expect(readQuotaProfile(valid)).toEqual(valid);
@@ -56,6 +61,9 @@ describe('the quota profile', () => {
     expect(() => readQuotaProfile({ perIpPerMinute: 300, loginPerMinute: 10 })).toThrow(
       'perServicePerMinute',
     );
+    expect(() =>
+      readQuotaProfile({ perIpPerMinute: 300, perServicePerMinute: 1000, loginPerMinute: 10 }),
+    ).toThrow('writesPerMinute');
     expect(() => readQuotaProfile({ ...valid, perIpPerMinute: '300' })).toThrow('positive integer');
     expect(() => readQuotaProfile({ ...valid, loginPerMinute: 0 })).toThrow('positive integer');
   });
@@ -66,12 +74,14 @@ describe('the quota profile', () => {
       perIpPerMinute: 7,
       perServicePerMinute: 8,
       loginPerMinute: 9,
+      writesPerMinute: 10,
     });
     expect(out).toEqual({
       NODE_ENV: 'test',
       QUOTA_PER_IP_PER_MINUTE: '7',
       QUOTA_PER_SERVICE_PER_MINUTE: '8',
       QUOTA_LOGIN_PER_MINUTE: '9',
+      QUOTA_WRITES_PER_MINUTE: '10',
     });
     expect(env).toEqual({ NODE_ENV: 'test' });
   });
@@ -83,11 +93,13 @@ describe('the quota profile', () => {
       QUOTA_PER_IP_PER_MINUTE: '11',
       QUOTA_PER_SERVICE_PER_MINUTE: '22',
       QUOTA_LOGIN_PER_MINUTE: '33',
+      QUOTA_WRITES_PER_MINUTE: '44',
     });
     expect(raised.quota).toEqual({
       perIpPerMinute: 11,
       perServicePerMinute: 22,
       loginPerMinute: 33,
+      writesPerMinute: 44,
     });
 
     const plain = loadConfig({ NODE_ENV: 'test', JWT_ACCESS_SECRET: 'x'.repeat(48) });
@@ -229,6 +241,7 @@ describe('one request on a covered route costs one quota, and never the flood br
     config: AppConfig,
     redis: { ping: () => Promise<string> } | null = null,
     providerMissing = false,
+    jwt: JwtService = {} as JwtService,
   ) {
     const storage = {
       increment: async () => ({
@@ -242,7 +255,7 @@ describe('one request on a covered route costs one quota, and never the flood br
       {} as ThrottlerModuleOptions,
       storage,
       new Reflector(),
-      {} as JwtService,
+      jwt,
       config,
       (providerMissing ? undefined : redis) as never,
     );
@@ -405,6 +418,60 @@ describe('one request on a covered route costs one quota, and never the flood br
         ),
       ),
     ).rejects.toMatchObject({ status: 503 });
+  });
+
+  const accountJwt = (subject: string) =>
+    ({
+      verify: (token: string) => {
+        if (token !== `token-for-${subject}`) throw new Error('invalid token');
+        return { sub: subject };
+      },
+    }) as unknown as JwtService;
+
+  /* One request shape per test, built by a function so the test reads as the request it
+     sends rather than as a literal. */
+  const writeRequest = (token: string) => ({
+    headers: { authorization: `Bearer ${token}` },
+    ip: '203.0.113.9',
+    method: 'POST',
+    path: '/api/v1/builds',
+  });
+  const readRequest = (token: string) => ({
+    headers: { authorization: `Bearer ${token}` },
+    ip: '203.0.113.9',
+    method: 'GET',
+    path: '/api/v1/builds',
+  });
+
+  it('an authenticated write is counted per account, and refused at its own limit', async () => {
+    const g = guardFor(cfg({ QUOTA_WRITES_PER_MINUTE: '2' }), null, false, accountJwt('user-a'));
+    const hit = (req: unknown) => g.canActivate(ctx('BuildsController', 'create', req, fakeRes()));
+    await expect(hit(writeRequest('user-a'))).resolves.toBe(true);
+    await expect(hit(writeRequest('user-a'))).resolves.toBe(true);
+    const res = fakeRes();
+    await expect(
+      g.canActivate(ctx('BuildsController', 'create', writeRequest('user-a'), res)),
+    ).rejects.toMatchObject({ status: 429 });
+    expect(res.headers['x-rate-limit-policy']).toMatch(/^write;limit=2/);
+    expect(res.headers['retry-after']).toBeDefined();
+  });
+
+  it('a read is never spent against the write ceiling', async () => {
+    const g = guardFor(cfg({ QUOTA_WRITES_PER_MINUTE: '1' }), null, false, accountJwt('user-a'));
+    for (let i = 0; i < 3; i += 1) {
+      const res = fakeRes();
+      const req = readRequest('user-a');
+      await expect(g.canActivate(ctx('BuildsController', 'mine', req, res))).resolves.toBe(true);
+    }
+  });
+
+  it('a write with no valid token is not counted against any account', async () => {
+    const g = guardFor(cfg({ QUOTA_WRITES_PER_MINUTE: '1' }), null, false, accountJwt('user-a'));
+    for (let i = 0; i < 3; i += 1) {
+      const res = fakeRes();
+      const req = writeRequest('not-a-token');
+      await expect(g.canActivate(ctx('BuildsController', 'create', req, res))).resolves.toBe(true);
+    }
   });
 
   it('the edge layer does not count a covered path, so the flood breaker stays at zero', () => {

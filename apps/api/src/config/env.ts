@@ -62,10 +62,11 @@ export interface AppConfig {
   /** Auth-route limit per minute (stricter than reads). Sourced from AUTH_RATE_LIMIT_PER_MINUTE, default 10. */
   authRateLimitPerMinute: number;
   /**
-   * The quota the throttler guard enforces on the eight classified read routes, and the
-   * limit it enforces on login. Sourced from QUOTA_* with the defaults below. A CI run may
-   * raise these through its own entrypoint (apps/api/ci/main.ci.ts); the production
-   * entrypoint reads them from the environment and from nothing else.
+   * The quota the throttler guard enforces on the eight classified read routes, the limit it
+   * enforces on login, and the ceiling it enforces on an authenticated write per account.
+   * Sourced from QUOTA_* with the defaults below. A CI run may raise these through its own
+   * entrypoint (apps/api/ci/main.ci.ts); the production entrypoint reads them from the
+   * environment and from nothing else.
    *
    */
   quota: QuotaProfile;
@@ -221,6 +222,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
         QUOTA_DEFAULTS.loginPerMinute,
         1,
       ),
+      writesPerMinute: intAtLeast(
+        'QUOTA_WRITES_PER_MINUTE',
+        env.QUOTA_WRITES_PER_MINUTE,
+        QUOTA_DEFAULTS.writesPerMinute,
+        1,
+      ),
     },
     mediaDir: env.MEDIA_DIR ?? './.media',
     mediaMaxBytes: intAtLeast(
@@ -368,15 +375,23 @@ export interface QuotaProfile {
   perIpPerMinute: number;
   perServicePerMinute: number;
   loginPerMinute: number;
+  /** Writes by one signed-in account, whatever address it comes from. */
+  writesPerMinute: number;
 }
 
 export const QUOTA_DEFAULTS: QuotaProfile = {
   perIpPerMinute: 300,
   perServicePerMinute: 1000,
   loginPerMinute: 10,
+  writesPerMinute: 60,
 };
 
-const QUOTA_KEYS = ['perIpPerMinute', 'perServicePerMinute', 'loginPerMinute'] as const;
+const QUOTA_KEYS = [
+  'perIpPerMinute',
+  'perServicePerMinute',
+  'loginPerMinute',
+  'writesPerMinute',
+] as const;
 
 /**
  * Read a quota profile out of parsed JSON. Anything other than an object holding exactly
@@ -400,6 +415,7 @@ export function readQuotaProfile(raw: unknown): QuotaProfile {
     perIpPerMinute: record.perIpPerMinute as number,
     perServicePerMinute: record.perServicePerMinute as number,
     loginPerMinute: record.loginPerMinute as number,
+    writesPerMinute: record.writesPerMinute as number,
   };
 }
 
@@ -413,6 +429,7 @@ export function applyQuotaProfile(
     QUOTA_PER_IP_PER_MINUTE: String(profile.perIpPerMinute),
     QUOTA_PER_SERVICE_PER_MINUTE: String(profile.perServicePerMinute),
     QUOTA_LOGIN_PER_MINUTE: String(profile.loginPerMinute),
+    QUOTA_WRITES_PER_MINUTE: String(profile.writesPerMinute),
   };
 }
 

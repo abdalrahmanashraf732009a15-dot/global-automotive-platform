@@ -21,6 +21,7 @@ import {
 import type { Request, Response } from 'express';
 import type Redis from 'ioredis';
 import { APP_CONFIG, AppConfig, QUOTA_DEFAULTS, type QuotaProfile } from '../config/env';
+import { buildLogger } from './logger';
 import { FixedWindowCounter } from './throttle/fixed-window';
 import { RATE_LIMIT_REDIS } from './throttle/redis-token';
 import { recordStoreError, resolveStoreErrorMode } from './throttle/store-error';
@@ -33,6 +34,16 @@ const LOGIN_ROUTE = 'auth/login';
 
 /** The header a service presents to prove which service it is. */
 export const QUOTA_TOKEN_HEADER = 'x-gap-quota-token';
+
+/**
+ * The policy name a refused authenticated write carries. The write ceiling is its own layer:
+ * a client that reads and writes at the same rate must be able to tell which of the two
+ * numbers it ran into, and the edge buckets never see an authenticated write at all.
+ */
+export const WRITE_POLICY = 'write';
+
+/** The methods that change something. Everything else is a read. */
+const WRITE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
 /** What a service signs. A constant, so the token is a stable proof and not a request digest. */
 const QUOTA_TOKEN_PAYLOAD = 'gap-quota-v1';
@@ -121,7 +132,9 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
   private readonly serviceQuota: FixedWindowCounter;
   private readonly loginByIp: FixedWindowCounter;
   private readonly loginByAccount: FixedWindowCounter;
+  private readonly writeQuota: FixedWindowCounter;
   private readonly quota: QuotaProfile;
+  private readonly log: ReturnType<typeof buildLogger>;
 
   constructor(
     @Inject(getOptionsToken()) options: ThrottlerModuleOptions,
@@ -152,6 +165,8 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
     this.serviceQuota = new FixedWindowCounter(this.quota.perServicePerMinute);
     this.loginByIp = new FixedWindowCounter(this.quota.loginPerMinute);
     this.loginByAccount = new FixedWindowCounter(this.quota.loginPerMinute);
+    this.writeQuota = new FixedWindowCounter(this.quota.writesPerMinute);
+    this.log = buildLogger(cfg.logLevel);
   }
 
   /**
@@ -171,6 +186,14 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
       const route = quotaRouteFor(controller, handler);
       if (route) return this.quotaLimit(context, route);
 
+      /* An authenticated write is counted against its account, not against the address it
+         came from: the account is what the order's 60/minute belongs to, and a signed-in
+         client behind a shared address must not be refused for its neighbours' writes. An
+         anonymous write keeps the shared per-client bucket below - and is answered by the
+         auth guard, which is the refusal that matters for it. */
+      const subject = this.authenticatedWriteSubject(context);
+      if (subject) return this.writeLimit(context, subject);
+
       return await super.canActivate(context);
     } catch (err) {
       if (err instanceof ThrottlerException || err instanceof HttpException) throw err;
@@ -186,17 +209,78 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
     }
   }
 
-  /** A refusal in the platform's error shape, with the headers set by the layer that refused. */
+  /**
+   * A refusal in the platform's error shape, with the headers set by the layer that refused.
+   *
+   * The line is written once per window, not once per refused request, so a flood cannot
+   * become a log flood; it carries the request id, the policy, the limit, the route and the
+   * kind of key, and never the address or the account itself.
+   */
   private refuse(
     res: Response,
     policy: string,
     limit: number,
     retryAfter: number,
     message: string,
+    trace?: { route: string; requestId: string; keyType: string; count: number },
   ): never {
     res.setHeader('x-rate-limit-policy', `${policy};limit=${limit};w=60`);
     res.setHeader('Retry-After', String(retryAfter));
+    if (trace && trace.count === limit + 1) {
+      this.log.warn(
+        {
+          event: 'rate_limit_exceeded',
+          policy,
+          limit,
+          route: trace.route,
+          keyType: trace.keyType,
+          retryAfterSeconds: retryAfter,
+          requestId: trace.requestId,
+        },
+        'request over its rate limit',
+      );
+    }
     throw new HttpException({ statusCode: 429, code: 'RATE_LIMIT_EXCEEDED', message }, 429);
+  }
+
+  /** The account a write is signed in as, or null when the request is not an authenticated write. */
+  private authenticatedWriteSubject(context: ExecutionContext): string | null {
+    const req = context.switchToHttp().getRequest<Request>();
+    if (!WRITE_METHODS.has(String(req.method ?? 'GET').toUpperCase())) return null;
+    const header = String((req.headers as Record<string, string | undefined>).authorization ?? '');
+    const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+    if (!token) return null;
+    try {
+      const claims = this.jwt.verify<{ sub: string }>(token, { algorithms: ['HS256'] });
+      return claims.sub ? String(claims.sub) : null;
+    } catch {
+      /* An invalid token is an anonymous write: the auth guard answers it, and it must not
+         be counted against an account it does not prove. */
+      return null;
+    }
+  }
+
+  /** The 60/minute an account may write, whatever address it writes from. */
+  private writeLimit(context: ExecutionContext, subject: string): boolean {
+    const http = context.switchToHttp();
+    const req = http.getRequest<Request>();
+    const res = http.getResponse<Response>();
+    const limit = this.quota.writesPerMinute;
+    const decision = this.writeQuota.hit(`write:user:${subject}`);
+    if (decision.allowed) return true;
+    return this.refuse(
+      res,
+      WRITE_POLICY,
+      limit,
+      decision.retryAfterSeconds,
+      `Too many writes: ${limit} per minute per account. Retry in ${decision.retryAfterSeconds}s.`,
+      {
+        route: req.path,
+        requestId: (req as Request & { id?: string }).id ?? 'unknown',
+        keyType: 'account',
+        count: decision.count,
+      },
+    );
   }
 
   /** The quota the eight read routes share: one counter per service identity, one per IP. */
@@ -219,6 +303,12 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
       limit,
       decision.retryAfterSeconds,
       `Too many requests: ${limit} per minute ${serviceId ? 'per service' : 'per client IP'} on ${route}. Retry in ${decision.retryAfterSeconds}s.`,
+      {
+        route: req.path,
+        requestId: (req as Request & { id?: string }).id ?? 'unknown',
+        keyType: serviceId ? 'service' : 'ip',
+        count: decision.count,
+      },
     );
   }
 
@@ -282,6 +372,12 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
         limit,
         byIp.retryAfterSeconds,
         `Too many requests: ${limit} login attempts per minute from one client IP. Retry in ${byIp.retryAfterSeconds}s.`,
+        {
+          route: LOGIN_ROUTE,
+          requestId: (req as Request & { id?: string }).id ?? 'unknown',
+          keyType: 'ip',
+          count: byIp.count,
+        },
       );
     }
 

@@ -205,14 +205,16 @@ export default async function PartsPage({
           {pages > 1 ? (
             <nav aria-label={t('pagination')}>
               {page > 1 ? (
-                <Link href={href({ brand, category, page: page - 1 })}>{t('previous')}</Link>
+                <>
+                  <Link href={href({ brand, category, page: page - 1 })}>{t('previous')}</Link>{' '}
+                </>
               ) : null}
               <span>
                 {t('pageOf', {
                   page: page.toLocaleString('en-US'),
                   pages: pages.toLocaleString('en-US'),
                 })}
-              </span>
+              </span>{' '}
               {page < pages ? (
                 <Link href={href({ brand, category, page: page + 1 })}>{t('next')}</Link>
               ) : null}

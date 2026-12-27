@@ -26,6 +26,44 @@ export async function generateMetadata({
   };
 }
 
+/** One page of the list. The API's own ceiling is 24 for this route, and the page
+ *  asks for exactly that so the pager's arithmetic matches what came back. */
+const PAGE_SIZE = 24;
+
+/** The catalogue stores two conventions for a category code - `air-filter` and
+ *  `LIGHT_BULB` - so the label is looked up by the normalised code and the stored
+ *  name is the fallback. Brand and part names are trade names and are printed as
+ *  stored in both languages. */
+const categoryKey = (code: string) => code.trim().toLowerCase().replace(/_/g, '-');
+
+/** A mark per category, drawn from the code. It is a placeholder for a photograph
+ *  the catalogue does not have: every published part answers `hasImage: false`
+ *  today, and a row with no picture at all reads as a broken row. */
+function CategoryMark({ code }: { code: string }) {
+  const key = categoryKey(code);
+  const shape =
+    key === 'battery'
+      ? 'M4 8h13v8H4zM17 11h2v2h-2M7 6v2M12 6v2'
+      : key === 'light-bulb' || key === 'lambda-sensor'
+        ? 'M12 3a5 5 0 0 1 3 9v2H9v-2a5 5 0 0 1 3-9zM9 17h6M10 20h4'
+        : key === 'spark-plug'
+          ? 'M9 3h6v4H9zM10 7h4v6h-4zM11 13v3h2v-3M8 19h8'
+          : key === 'brake-pad'
+            ? 'M4 7h12a4 4 0 0 1 0 10H4zM16 9v6'
+            : key === 'shock-absorber'
+              ? 'M12 3v4M8 7h8v10H8zM12 17v4M9 9h6M9 15h6'
+              : key === 'mounting-kit' || key === 'protection-kit'
+                ? 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z'
+                : 'M5 5h14v14H5zM5 11h14M10 5v6';
+  return (
+    <span className="part-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width={28} height={28} fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round">
+        <path d={shape} />
+      </svg>
+    </span>
+  );
+}
+
 /**
  * The parts list. Only published parts reach this page, because the API only
  * returns published parts: there is no filtering here, and no row is hidden in
@@ -33,9 +71,13 @@ export async function generateMetadata({
  * carries, so a value in the list cannot point at something the list would not
  * show.
  *
+ * The whole filtered list is reachable: the page asks the API for 24 rows at a
+ * time and draws a pager, so the 6,085 published parts are all one click apart
+ * rather than the first 24 and nothing else.
+ *
  * The read goes to the API from the server (`@/lib/parts-catalogue`), with no web
- * route in between. When the API cannot answer — a route it does not serve yet, an
- * outage, a request that ran out of time — the page says which of those happened
+ * route in between. When the API cannot answer - a route it does not serve yet, an
+ * outage, a request that ran out of time - the page says which of those happened
  * instead of answering 500 or pretending the catalogue is empty.
  */
 export default async function PartsPage({
@@ -43,18 +85,22 @@ export default async function PartsPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ brand?: string; category?: string }>;
+  searchParams: Promise<{ brand?: string; category?: string; page?: string }>;
 }) {
   const { locale } = await params;
-  const { brand, category } = await searchParams;
+  const { brand, category, page: pageParam } = await searchParams;
   const t = await getTranslations({ locale, namespace: 'parts' });
   const states = await getTranslations({ locale, namespace: 'states' });
-  const loaded = await loadParts({ brand, category });
 
-  const href = (next: { brand?: string; category?: string }) => {
+  const page = Math.max(1, Number.parseInt(pageParam ?? '1', 10) || 1);
+  const skip = (page - 1) * PAGE_SIZE;
+  const loaded = await loadParts({ brand, category, take: PAGE_SIZE, skip });
+
+  const href = (next: { brand?: string; category?: string; page?: number }) => {
     const qs = new URLSearchParams();
     if (next.brand) qs.set('brand', next.brand);
     if (next.category) qs.set('category', next.category);
+    if (next.page && next.page > 1) qs.set('page', String(next.page));
     const s = qs.toString();
     return `/${locale}/parts${s ? `?${s}` : ''}`;
   };
@@ -70,7 +116,7 @@ export default async function PartsPage({
           body={loaded.timedOut ? states('timeoutBody') : states('unavailableBody')}
           hint={states('unavailableHint')}
           actions={
-            <Link className="btn primary" href={href({ brand, category })}>
+            <Link className="btn primary" href={href({ brand, category, page })}>
               {states('retry')}
             </Link>
           }
@@ -80,45 +126,64 @@ export default async function PartsPage({
   }
 
   const { parts, brands, categories } = loaded;
+  const total = parts.total;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const from = total === 0 ? 0 : parts.skip + 1;
+  const to = parts.skip + parts.items.length;
 
   return (
     <PageShell>
       <h1>{t('title')}</h1>
       <p>{t('lead')}</p>
 
-      <nav aria-label={t('filters')}>
-        <p>{t('brand')}</p>
-        <ul>
+      <nav aria-label={t('filters')} className="part-filters">
+        <p className="part-filter-label">{t('brand')}</p>
+        <ul className="part-chips">
           <li>
-            <Link href={href({ category })} aria-current={brand ? undefined : 'page'}>
+            <Link
+              className={brand ? 'part-chip' : 'part-chip is-on'}
+              href={href({ category })}
+              aria-current={brand ? undefined : 'page'}
+            >
               {t('allBrands')}
             </Link>
           </li>
           {brands.map((option) => (
             <li key={option.slug}>
               <Link
+                className={brand === option.slug ? 'part-chip is-on' : 'part-chip'}
                 href={href({ brand: option.slug, category })}
                 aria-current={brand === option.slug ? 'page' : undefined}
               >
-                {option.name} ({option.parts})
+                {option.name}
+                <span className="part-chip-count">{option.parts.toLocaleString('en-US')}</span>
               </Link>
             </li>
           ))}
         </ul>
-        <p>{t('category')}</p>
-        <ul>
+
+        <p className="part-filter-label">{t('category')}</p>
+        <ul className="part-chips">
           <li>
-            <Link href={href({ brand })} aria-current={category ? undefined : 'page'}>
+            <Link
+              className={category ? 'part-chip' : 'part-chip is-on'}
+              href={href({ brand })}
+              aria-current={category ? undefined : 'page'}
+            >
               {t('allCategories')}
             </Link>
           </li>
           {categories.map((option) => (
             <li key={option.code}>
               <Link
+                className={category === option.code ? 'part-chip is-on' : 'part-chip'}
                 href={href({ brand, category: option.code })}
                 aria-current={category === option.code ? 'page' : undefined}
               >
-                {option.name} ({option.parts})
+                {t.has(`categoryNames.${categoryKey(option.code)}` as never)
+                  ? t(`categoryNames.${categoryKey(option.code)}` as never)
+                  : option.name}
+                <span className="part-chip-count">{option.parts.toLocaleString('en-US')}</span>
               </Link>
             </li>
           ))}
@@ -132,19 +197,53 @@ export default async function PartsPage({
           body={brand || category ? t('emptyFiltered') : t('emptyCatalogue')}
         />
       ) : (
-        <ul>
-          {parts.items.map((part) => (
-            <li key={part.id}>
-              <Link href={`/${locale}/parts/${part.slug}`}>{part.name}</Link>
-              <p>
-                {part.brandName} · {part.categoryName} · {part.sku}
-              </p>
-              {part.verificationStatus === 'unverified' ? (
-                <PartStatusBadge label={t('notVerified')} />
+        <>
+          <p className="part-count">
+            {t('showing', {
+              from: from.toLocaleString('en-US'),
+              to: to.toLocaleString('en-US'),
+              total: total.toLocaleString('en-US'),
+            })}
+          </p>
+          <ul className="part-list">
+            {parts.items.map((part) => (
+              <li key={part.id}>
+                <Link href={`/${locale}/parts/${part.slug}`}>
+                  <CategoryMark code={part.categoryCode} />
+                  <b>{part.name}</b>
+                </Link>
+                <p>
+                  {part.brandName} ·{' '}
+                  {t.has(`categoryNames.${categoryKey(part.categoryCode)}` as never)
+                    ? t(`categoryNames.${categoryKey(part.categoryCode)}` as never)
+                    : part.categoryName}{' '}
+                  · {part.sku}
+                </p>
+                {part.verificationStatus === 'unverified' ? (
+                  <PartStatusBadge label={t('notVerified')} />
+                ) : null}
+              </li>
+            ))}
+          </ul>
+
+          {pages > 1 ? (
+            <nav className="part-pager" aria-label={t('pagination')}>
+              {page > 1 ? (
+                <Link className="btn ghost" href={href({ brand, category, page: page - 1 })}>
+                  {t('previous')}
+                </Link>
               ) : null}
-            </li>
-          ))}
-        </ul>
+              <span>
+                {t('pageOf', { page: page.toLocaleString('en-US'), pages: pages.toLocaleString('en-US') })}
+              </span>
+              {page < pages ? (
+                <Link className="btn ghost" href={href({ brand, category, page: page + 1 })}>
+                  {t('next')}
+                </Link>
+              ) : null}
+            </nav>
+          ) : null}
+        </>
       )}
     </PageShell>
   );

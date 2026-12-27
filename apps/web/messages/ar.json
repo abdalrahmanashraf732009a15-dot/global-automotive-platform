@@ -1723,6 +1723,27 @@
     "sku": "رقم القطعة",
     "source": "المصدر",
     "descriptionFromSource": "نص من المصدر (إنجليزي)",
-    "sourceWithheld": "المصدر مش معروض."
+    "sourceWithheld": "المصدر مش معروض.",
+    "pagination": "الصفحات",
+    "showing": "عرض {from}–{to} من {total}",
+    "pageOf": "صفحة {page} من {pages}",
+    "previous": "السابق",
+    "next": "التالي",
+    "categoryNames": {
+      "air-filter": "فلتر هواء",
+      "light-bulb": "لمبة",
+      "battery": "بطارية",
+      "brake-pad": "تيل فرامل",
+      "cabin-filter": "فلتر مكيّف",
+      "crankcase-vent-filter": "فلتر تهوية المحرك",
+      "fuel-filter": "فلتر وقود",
+      "lambda-sensor": "حساس أكسجين",
+      "oil-filter": "فلتر زيت",
+      "other-filter": "فلتر آخر",
+      "shock-absorber": "مساعد",
+      "protection-kit": "طقم حماية",
+      "spark-plug": "بوجيهة",
+      "mounting-kit": "طقم تثبيت"
+    }
   }
 }

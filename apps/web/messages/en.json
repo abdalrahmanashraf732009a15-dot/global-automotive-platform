@@ -1730,6 +1730,27 @@
     "sku": "Part number",
     "source": "Source",
     "descriptionFromSource": "Text from the source (English)",
-    "sourceWithheld": "The source is not shown."
+    "sourceWithheld": "The source is not shown.",
+    "pagination": "Pages",
+    "showing": "Showing {from}–{to} of {total}",
+    "pageOf": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next",
+    "categoryNames": {
+      "air-filter": "Air filter",
+      "light-bulb": "Light bulb",
+      "battery": "Battery",
+      "brake-pad": "Brake pad",
+      "cabin-filter": "Cabin filter",
+      "crankcase-vent-filter": "Crankcase vent filter",
+      "fuel-filter": "Fuel filter",
+      "lambda-sensor": "Lambda sensor",
+      "oil-filter": "Oil filter",
+      "other-filter": "Other filter",
+      "shock-absorber": "Shock absorber",
+      "protection-kit": "Protection kit",
+      "spark-plug": "Spark plug",
+      "mounting-kit": "Mounting kit"
+    }
   }
 }

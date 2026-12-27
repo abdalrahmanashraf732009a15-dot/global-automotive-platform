@@ -83,6 +83,7 @@ export default async function Compare({
           empty: t('empty'),
           add: t('addVehicle'),
           addHint: t('addHint'),
+          addHintEmpty: t('addHintEmpty'),
           remove: t('remove'),
           upTo: t('upTo'),
           share: t('share'),

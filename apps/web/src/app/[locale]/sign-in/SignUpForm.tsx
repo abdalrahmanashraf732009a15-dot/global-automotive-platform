@@ -100,7 +100,10 @@ export function SignUpForm({ locale: _locale }: { locale: string }) {
       <button type="submit" className="btn primary" disabled={busy}>
         {busy ? t('signupForm.creating') : t('signupForm.create')}
       </button>
-      <p className="auth-note">{t('signupForm.note')}</p>
+      {/* What is true of an open review build: the accounts are real in this
+          database and nowhere else. The closed-build sentence would contradict the
+          form it sits under. */}
+      <p className="auth-note">{t('signupForm.noteOpen')}</p>
     </form>
   );
 }

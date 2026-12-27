@@ -87,9 +87,14 @@ export function SignInCard({
             <p>{t('signupBody')}</p>
           </div>
         )}
-        <p className="auth-note" id="signin-note">
-          {t('note')}
-        </p>
+        {/* True of the login tab, whose fields are inert: nothing typed there is sent
+            anywhere. On the sign-up tab of an open build it would be false, because
+            that form does send. */}
+        {tab === 'login' || !registrationOpen ? (
+          <p className="auth-note" id="signin-note">
+            {t('note')}
+          </p>
+        ) : null}
         <p className="auth-foot">
           <Link href={`/${locale}/cars`}>{t('back')}</Link>
         </p>

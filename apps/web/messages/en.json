@@ -1274,6 +1274,7 @@
       "signupTitle": "Sign-up opens with accounts",
       "signupBody": "There is no sign-up form yet, because there is nothing to sign up to: no profile, no garage and no bookings are stored. It will open with the account system, not before.",
       "signupForm": {
+        "noteOpen": "This is a review environment: an account created here exists in this database only.",
         "passwordHint": "At least 12 characters",
         "confirm": "Confirm password",
         "create": "Create account",
@@ -1429,6 +1430,7 @@
     "lede": "Compare specifications, performance and equipment side by side.",
     "addVehicle": "Add Vehicle",
     "addHint": "Search and add a fourth vehicle to compare",
+    "addHintEmpty": "Search and add a vehicle to compare",
     "remove": "Remove",
     "upTo": "Compare up to 4 vehicles",
     "share": "Share Comparison",
@@ -1738,6 +1740,9 @@
     "sourceMissing": "No source is recorded for this row.",
     "filterUnavailable": "Filtering this category is temporarily unavailable.",
     "generic": {
+      "brakeDrum": "Brake drum",
+      "brakeShoes": "Brake shoes",
+      "brakeShoeSet": "Brake shoe set",
       "brakeDisc": "Brake disc",
       "lambdaSensor": "Lambda (O2) sensor",
       "airFilterElement": "Air filter element",

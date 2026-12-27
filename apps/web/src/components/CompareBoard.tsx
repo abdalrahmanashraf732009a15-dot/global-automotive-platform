@@ -51,6 +51,8 @@ type Labels = {
   empty: string;
   add: string;
   addHint: string;
+  /** The same hint when nothing is selected yet: "add a fourth" is not true at zero. */
+  addHintEmpty: string;
   remove: string;
   upTo: string;
   share: string;
@@ -264,7 +266,7 @@ export function CompareBoard({
               +
             </span>
             <b>{labels.add}</b>
-            <small>{labels.addHint}</small>
+            <small>{cars.length === 0 ? labels.addHintEmpty : labels.addHint}</small>
             {rest.length ? (
               <select
                 aria-label={labels.add}

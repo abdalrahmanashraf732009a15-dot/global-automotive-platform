@@ -1,9 +1,14 @@
 -- constraint_tests.sql | run AFTER DATABASE_SCHEMA_postgres.sql on an EMPTY database.
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
--- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus the rows two
--- tests insert directly (the partial-index test and the 0026 status-trail test). This file has 160
--- such calls, so 162 rows: grepping for the three helpers finds 156 calls and not 158 rows.
+-- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus the two rows
+-- the partial-index test and the 0026 status-trail test insert directly. This file has 162 such
+-- calls, so 164 rows. A grep for the three helper names finds fewer than 162: some calls sit inside
+-- DO blocks and some are wrapped across lines, so the number is counted by running the file, not by
+-- grepping it, and CONSTRAINT_TESTS_EXPECTED is that measured number.
+-- 0057 replaced 0008's one refusal with three assertions on a single tuple (a category takes a
+-- second configuration; the same powertrain with a stated body is a second configuration; the same
+-- tuple twice is refused). That is where the last two rows came from.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -42,7 +47,11 @@ BEGIN
     RAISE EXCEPTION 'rollback test row' USING ERRCODE = 'P0001';
   EXCEPTION WHEN OTHERS THEN
     IF SQLERRM = 'rollback test row' THEN
-      NULL;
+      /* The marker row above was written inside the subtransaction the RAISE rolls back, so it
+         is gone by the time this branch runs. expect_reject re-writes it here; this helper did
+         not, and an accepted statement therefore left no row at all and vanished from the count
+         instead of failing. Re-write it, for the same reason. */
+      INSERT INTO test_results VALUES (test_name, 'rejected by ' || needle, false, 'statement was accepted');
     ELSIF position(needle in SQLERRM) > 0 THEN
       INSERT INTO test_results VALUES (test_name, 'rejected by ' || needle, true, left(SQLERRM, 110));
     ELSE
@@ -296,9 +305,22 @@ SELECT expect_accept('a configuration with no dimensions row is accepted (0008)'
 -- The same car row twice: a second configuration on the trim seeded above, with a different
 -- engine configuration so that only the 0008 index on trim_id can refuse it (uq_vehicle_config
 -- from 0001 would answer for the identical tuple, which is not what 0008 added).
-SELECT expect_reject_msg('the same car row twice is refused (0008)',
+-- 0057 replaced 0008's rule. A named category now holds as many configurations as its
+-- document states, and what the schema refuses is the same configuration twice: the key
+-- is (trim, engine configuration, transmission, drivetrain, body), NULLS NOT DISTINCT.
+-- The three assertions below share one tuple on purpose, so the refusal is the refusal
+-- of a row this section has just written and not of a row some earlier section wrote:
+--   (trim 007, engine configuration f4, transmission 00a, drivetrain 00b)
+-- first with no body, then with a stated body, then the stated-body row again.
+SELECT expect_accept('a second configuration under one named category is accepted (0057)',
  $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
-   VALUES ('30000000-0000-0000-0000-0000000000e7','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b')$$, 'uq_vehicle_config_per_trim');
+   VALUES ('30000000-0000-0000-0000-0000000000e8','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b')$$);
+SELECT expect_accept('the same powertrain with a stated body is a second configuration (0057)',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,body_style)
+   VALUES ('30000000-0000-0000-0000-0000000000e9','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','four-door')$$);
+SELECT expect_reject_msg('the same configuration twice is refused (0057)',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,body_style)
+   VALUES ('30000000-0000-0000-0000-0000000000ea','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','four-door')$$, 'uq_vehicle_config');
 
 -- ---------- 6. Stage 04 enforcement layer: migration 0004 ----------
 -- Standard 1: a published asset needs a licence, a poly count and a compression.

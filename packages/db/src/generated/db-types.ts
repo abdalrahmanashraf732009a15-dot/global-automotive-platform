@@ -13,10 +13,15 @@ export type ArticleType = 'article' | 'guide' | 'news' | 'technical';
 
 export type AssetKind = 'body' | 'environment' | 'interior' | 'part' | 'texture_pack' | 'wheel';
 
+export type ConfigLifecycle = 'active' | 'superseded' | 'withdrawn';
+
 export type Generated<T> =
   T extends ColumnType<infer S, infer I, infer U>
     ? ColumnType<S, I | undefined, U>
     : ColumnType<T, T | undefined, T>;
+
+export type GenerationDerivation =
+  'derived_parts_catalog' | 'derived_tertiary' | 'fabricated' | 'manufacturer' | 'unknown';
 
 export type HeadlightType = 'halogen' | 'laser' | 'led' | 'matrix_led' | 'xenon';
 
@@ -45,6 +50,8 @@ export type OrderStatus = 'cancelled' | 'delivered' | 'paid' | 'pending' | 'refu
 export type PublishStatus = 'archived' | 'draft' | 'in_review' | 'published';
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
+
+export type TrimLifecycle = 'active' | 'superseded' | 'withdrawn';
 
 export type VerificationStatus =
   'deprecated' | 'in_review' | 'rejected' | 'unverified' | 'verified';
@@ -188,6 +195,20 @@ export interface Carts {
   status: Generated<string>;
   updated_at: Generated<Timestamp>;
   user_id: string;
+}
+
+export interface CatalogAliases {
+  created_at: Generated<Timestamp>;
+  /**
+   * Who recorded the move. Required, because a redirect with no author cannot be questioned later.
+   */
+  created_by: string;
+  id: Generated<string>;
+  new_id: string | null;
+  new_kind: string | null;
+  old_id: string;
+  old_kind: string;
+  reason: string;
 }
 
 export interface Comments {
@@ -505,10 +526,19 @@ export interface Follows {
 export interface Generations {
   code: string;
   created_at: Generated<Timestamp>;
+  /**
+   * How this generation came to exist. unknown is the honest default: no row is asserted as manufacturer until a manufacturer document is recorded.
+   */
+  derivation: Generated<GenerationDerivation>;
+  derivation_source: string | null;
   end_year: number | null;
   id: Generated<string>;
   model_id: string;
   name: string | null;
+  /**
+   * queued: waiting for a manufacturer document. replaced: a manufacturer document now backs it.
+   */
+  replacement_status: Generated<string>;
   /**
    * The day the page in source_url was read. NULL means no source was recorded for this generation.
    */
@@ -1001,11 +1031,23 @@ export interface Trims {
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   /**
+   * active: the category the catalogue serves. superseded: replaced by another row, kept for its references. withdrawn: decided off the page.
+   */
+  lifecycle: Generated<TrimLifecycle>;
+  /**
    * The trim name the record publishes. NULL means the record names none; the car is still catalogue-eligible.
    */
   name: string | null;
   production_year_id: string;
+  retrieved_at: Timestamp | null;
   sort_order: Generated<number | null>;
+  source_id: string | null;
+  source_record_id: string | null;
+  source_system: string | null;
+  /**
+   * The page or document the category name was read from. NULL means no source was recorded.
+   */
+  source_url: string | null;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
 }
@@ -1140,6 +1182,10 @@ export interface VehicleConfigurations {
    */
   blind_spot_monitoring: boolean | null;
   /**
+   * The body the source states for this configuration (four-door, Sedan, Sportback). NULL when the source states none; never inferred from the model.
+   */
+  body_style: string | null;
+  /**
    * Surround-view camera. true only when the source states a 360 or surround view. A source that mentions only a reversing camera has said nothing about 360: that is NULL, not false. false only when the source explicitly states there is no 360 view (0050).
    */
   camera_360: boolean | null;
@@ -1223,6 +1269,7 @@ export interface VehicleConfigurations {
    * Lane departure warning, same true/false/NULL rule as abs. A lane-keep assist that the source describes only as assist is not this field (0050).
    */
   lane_departure_warning: boolean | null;
+  lifecycle: Generated<ConfigLifecycle>;
   /**
    * Octane rating in RON: 91, 92, 95, 98 or 100, as the source states it. There is no assumed equivalence between scales: a RON figure is quoted, and an AKI figure is not treated as RON. One approximate table is defined, for exactly these three explicit AKI inputs and no others: 87 AKI -> 91 RON, 91 AKI -> 95 RON, 93 AKI -> 98 RON. It is a mapping chosen for this purpose, not a physical equivalence and not something the source said, and it is not extended: any other known AKI input may be converted only with an individually documented conversion. Everything else is NULL with the reason recorded, including any input whose conversion would fall outside the check; nothing is rounded to fit. The column holds the RON figure only; the raw number the source printed, its scale (RON or AKI) and whether the value was converted are per-value provenance and have nowhere to go yet (F1). Populated only for a documented petrol octane, which includes hybrid and plug-in hybrid when their petrol requirement is stated explicitly, and never for diesel or electric. NULL never means "assume 95" (0050).
    */
@@ -1442,6 +1489,7 @@ export interface DB {
   camera_presets: CameraPresets;
   cart_items: CartItems;
   carts: Carts;
+  catalog_aliases: CatalogAliases;
   comments: Comments;
   community_posts: CommunityPosts;
   companies: Companies;

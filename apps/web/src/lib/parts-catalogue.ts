@@ -43,7 +43,7 @@ export type PartLoad =
   | { state: 'unavailable'; timedOut: boolean };
 
 export async function loadParts(
-  filters: { brand?: string; category?: string } = {},
+  filters: { brand?: string; category?: string; take?: number; skip?: number } = {},
 ): Promise<PartsListLoad> {
   try {
     const [parts, brands, categories] = await Promise.all([

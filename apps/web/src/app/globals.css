@@ -8646,3 +8646,19 @@ body:has(.car-provenance) .site-foot {
 .parts-quote blockquote {
   margin: 0;
 }
+
+/* The parts pager: the two controls are the site's own button shape, the status is a
+   quiet label between them, and a control that cannot go anywhere keeps its place at
+   0.55 opacity (the shared .btn[aria-disabled] rule) rather than disappearing. */
+.part-pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.part-pager-status {
+  font-size: 0.9375rem;
+  color: var(--gap-fg-dim);
+}

@@ -64,6 +64,20 @@
  *    are `medium` confidence, because an Arabic value is a translation of a source that
  *    this module cannot see.
  *
+ * 8. **Two known limits, stated so they are not discovered as surprises.** Neither is a
+ *    guess and neither is silent: both are pinned by a test that records the current
+ *    behaviour, and changing either is a deliberate change to this header first.
+ *
+ *    - *An Arabic count is not read.* The module knows the Arabic words for the types and
+ *      not the Arabic word for "speeds", so `اوتوماتيك 6 سرعات` returns `automatic` with
+ *      `gears: null`. The count is left unread rather than guessed from a number that
+ *      happens to sit in the string.
+ *    - *A bare `at` token reads as `automatic` at `medium`,* even where `at` is an ordinary
+ *      English word. The module matches a token, not a sentence, so a value such as
+ *      `available at the dealer` reads as automatic. That is the price of accepting the
+ *      abbreviation, and it is why the reading is `medium` rather than `high`: a caller
+ *      that needs certainty treats `medium` as "check the source".
+ *
  * Confidence is about the reading, not about the car:
  *
  *   - `high`   an explicit word that names the type (`automatic`, `manual`, `dual-clutch`,

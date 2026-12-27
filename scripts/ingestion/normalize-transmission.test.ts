@@ -296,3 +296,19 @@ test('confidence says how the reading was made, not how good the car is', () => 
   assert.equal(normalizeTransmission('semi-automatic').confidence, 'low');
   assert.equal(normalizeTransmission('nonsense words').confidence, 'none');
 });
+
+/* The two limits the module header states. These tests pin the current behaviour rather
+   than endorse it: if either reading changes, this file and the header change together. */
+test('known limit: an Arabic value that states a count keeps no gear count', () => {
+  const result = normalizeTransmission('اوتوماتيك 6 سرعات');
+  assert.equal(result.type, 'automatic');
+  assert.equal(result.gears, null, 'the Arabic word for "speeds" is not read, so the count is not');
+  assert.equal(result.confidence, 'medium');
+});
+
+test('known limit: a bare at token reads as automatic even in prose', () => {
+  const result = normalizeTransmission('available at the dealer');
+  assert.equal(result.type, 'automatic');
+  assert.equal(result.confidence, 'medium', 'medium is what tells a caller to check the source');
+  assert.match(result.basis, /AT/);
+});

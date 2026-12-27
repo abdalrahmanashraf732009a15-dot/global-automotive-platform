@@ -3,7 +3,7 @@
  * The data file is the importer's input. This script is the only thing that
  * writes it into PostgreSQL; the site never reads the file at runtime.
  *
- *   DATABASE_URL=postgresql://... node packages/db/scripts/import-cars-pass.mjs [file]
+ *   DATABASE_URL=postgresql://... node --import tsx packages/db/scripts/import-cars-pass.mjs [file]
  *
  * Two rules it follows and reports on:
  *   - only rows the file marks `catalogue_eligible` are imported; drafts are not
@@ -28,6 +28,13 @@ import {
 import { readGeneration } from './lib/generation.mjs';
 import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
 import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
+/* The eight governed transmission types. The normaliser is TypeScript and this file is
+   not, so the importer runs through tsx (`node --import tsx`, the header's documented
+   command), the same runner the ingestion tests use: tsx resolves the `.ts` import, so
+   the function the tests cover is the one the import runs. No second copy of the mapping
+   lives here. `--experimental-strip-types` would do the same job only from Node 22.6
+   onward, and `engines` promises 22.0, so the flag is not used. */
+import { normalizeTransmission } from '../../../scripts/ingestion/normalize-transmission.ts';
 
 const args = process.argv.slice(2);
 const FILE = args.find((arg) => !arg.startsWith('--')) ?? 'apps/web/src/data/cars-pass.json';
@@ -310,7 +317,13 @@ async function engineConfig(engineId, r) {
 /* No row when the record states none (0047). The old version wrote a transmission
    with code `unknown-50d8b4` and type `unknown`, and a drivetrain with code
    `unk-50d8b4` and name `Unknown`, which then appeared in the filter as if they
-   were kinds of gearbox. NULL says the same thing without pretending. */
+   were kinds of gearbox. NULL says the same thing without pretending.
+
+   `type` is the governed value `normalizeTransmission` reads out of the stated text,
+   never the text itself: the column is NOT NULL, so a value the normaliser cannot
+   recognise writes its documented `unknown`, and the raw text stays in `name` exactly
+   as the record states it. Truncating free text into `type` is what put 147 spellings
+   of eight gearboxes into a column a filter reads. */
 async function transmission(r) {
   const stated = typeof r.transmission === 'string' ? r.transmission.trim() : '';
   if (!stated) return null;
@@ -321,7 +334,7 @@ async function transmission(r) {
   if (existing.rows[0]) return existing.rows[0].id;
   return id('INSERT INTO transmissions (code, type, name) VALUES ($1, $2, $3) RETURNING id', [
     code,
-    trunc(stated, 30),
+    normalizeTransmission(stated).type,
     stated,
   ]);
 }

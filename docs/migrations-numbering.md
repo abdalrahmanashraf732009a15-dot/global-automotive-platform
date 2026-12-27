@@ -53,8 +53,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0051   | engine code   | an engine's factory code may be unknown; identity is internal   | in use (`0051_engine_identity_nullable_code.sql`, owner order 22 Dec 2026)                                                  |
 | 0052   | —             | a generation records where its production years came from       | in use (`0052_generation_provenance.sql`, reviewer order 22 Dec 2026)                                                       |
 | 0055   | #119          | the search folds a dash on both operands                        | approved by owner, 2026-12-26, explicit rule 2 exception; production application pending (`0055_search_dash_normalize.sql`) |
-
-| 0056 | search fix | `search_catalog` keeps a configuration with no powertrain | in use (`0056_search_keeps_null_powertrain.sql`) |
+| 0056   | search fix    | `search_catalog` keeps a configuration with no powertrain       | in use (`0056_search_keeps_null_powertrain.sql`)                                                                            |
 
 In one line, as the orders state it:
 
@@ -124,8 +123,9 @@ for `generations` and put the two powertrain joins back to inner joins while its
 changed only the generation join. 0055 copied that body. The correction is a new migration rather
 than an edit to `0054` or `0055`, because an applied migration is not edited (MATRIX-CHECK-0054).
 It changes no column, writes no row and leaves the signature alone, so `db-types.ts` does not move.
-Rule 2 applies to it: `0056` is outside the approved range, so nothing applies it until the owner
-approves the number.
+Rule 2 applies to it: `0056` is outside the approved range. The number is authorised through the
+project's review authority under the 2026-12-27 delegation, not by a fresh owner exception. No
+database has applied it, and production application is pending.
 
 ## The rules that go with the register
 

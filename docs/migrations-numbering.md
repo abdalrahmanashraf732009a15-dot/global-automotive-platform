@@ -54,6 +54,8 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0052   | —             | a generation records where its production years came from       | in use (`0052_generation_provenance.sql`, reviewer order 22 Dec 2026)                                                       |
 | 0055   | #119          | the search folds a dash on both operands                        | approved by owner, 2026-12-26, explicit rule 2 exception; production application pending (`0055_search_dash_normalize.sql`) |
 
+| 0056 | search fix | `search_catalog` keeps a configuration with no powertrain | in use (`0056_search_keeps_null_powertrain.sql`) |
+
 In one line, as the orders state it:
 
 ```
@@ -115,6 +117,15 @@ query and to the stored text, and the stored side is folded by `search_normalize
 goes into that function and its five trigram indexes are rebuilt. `0053` and `0054` reached the
 branch without a row here and are not renumbered by this change; `0055` is the next free number
 above them. It is reserved here in the same change that creates the file, as rule 1 asks. It is **approved by the owner on 26 December 2026** as an explicit exception to rule 2 for a number outside the approved range; no database has applied it yet, and production application is pending.
+
+`0056` is this change's: 0047 made `transmission_id` and `drivetrain_id` nullable, 0048 made
+`search_catalog` read both with a LEFT JOIN for exactly that reason, and 0054 rewrote the function
+for `generations` and put the two powertrain joins back to inner joins while its own header said it
+changed only the generation join. 0055 copied that body. The correction is a new migration rather
+than an edit to `0054` or `0055`, because an applied migration is not edited (MATRIX-CHECK-0054).
+It changes no column, writes no row and leaves the signature alone, so `db-types.ts` does not move.
+Rule 2 applies to it: `0056` is outside the approved range, so nothing applies it until the owner
+approves the number.
 
 ## The rules that go with the register
 

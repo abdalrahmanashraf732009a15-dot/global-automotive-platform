@@ -1,3 +1,4 @@
+/* global process, fetch */
 /**
  * The rendered part page, checked as HTML rather than as source.
  *

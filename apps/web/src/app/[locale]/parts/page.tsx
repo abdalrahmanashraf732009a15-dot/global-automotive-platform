@@ -47,6 +47,51 @@ export async function generateMetadata({
  * outage, a request that ran out of time — the page says which of those happened
  * instead of answering 500 or pretending the catalogue is empty.
  */
+/** The pager, drawn in the site's own button language: two controls a visitor can
+ *  see are controls, and a status between them. A control that cannot go anywhere is
+ *  drawn disabled rather than removed, so the row keeps its shape and the edge of the
+ *  list is visible instead of being a missing element. It is drawn above and below the
+ *  list, because 24 rows is a long way to scroll back from. */
+function Pager({
+  page,
+  pages,
+  hrefFor,
+  t,
+}: {
+  page: number;
+  pages: number;
+  hrefFor: (next: { page?: number }) => string;
+  t: Awaited<ReturnType<typeof getTranslations>>;
+}) {
+  const status = t('pageOf', {
+    page: page.toLocaleString('en-US'),
+    pages: pages.toLocaleString('en-US'),
+  });
+  return (
+    <nav className="part-pager" aria-label={t('pagination')}>
+      {page > 1 ? (
+        <Link className="btn ghost" href={hrefFor({ page: page - 1 })} rel="prev">
+          {t('previous')}
+        </Link>
+      ) : (
+        <span className="btn ghost" aria-disabled="true">
+          {t('previous')}
+        </span>
+      )}
+      <span className="part-pager-status">{status}</span>
+      {page < pages ? (
+        <Link className="btn ghost" href={hrefFor({ page: page + 1 })} rel="next">
+          {t('next')}
+        </Link>
+      ) : (
+        <span className="btn ghost" aria-disabled="true">
+          {t('next')}
+        </span>
+      )}
+    </nav>
+  );
+}
+
 export default async function PartsPage({
   params,
   searchParams,
@@ -184,6 +229,7 @@ export default async function PartsPage({
               total: total.toLocaleString('en-US'),
             })}
           </p>
+          {pages > 1 ? <Pager page={page} pages={pages} hrefFor={href} t={t} /> : null}
           <ul>
             {parts.items.map((part) => {
               const catKey = categoryNameKey(part.categoryCode);
@@ -202,24 +248,7 @@ export default async function PartsPage({
               );
             })}
           </ul>
-          {pages > 1 ? (
-            <nav aria-label={t('pagination')}>
-              {page > 1 ? (
-                <>
-                  <Link href={href({ brand, category, page: page - 1 })}>{t('previous')}</Link>{' '}
-                </>
-              ) : null}
-              <span>
-                {t('pageOf', {
-                  page: page.toLocaleString('en-US'),
-                  pages: pages.toLocaleString('en-US'),
-                })}
-              </span>{' '}
-              {page < pages ? (
-                <Link href={href({ brand, category, page: page + 1 })}>{t('next')}</Link>
-              ) : null}
-            </nav>
-          ) : null}
+          {pages > 1 ? <Pager page={page} pages={pages} hrefFor={href} t={t} /> : null}
         </>
       )}
     </PageShell>

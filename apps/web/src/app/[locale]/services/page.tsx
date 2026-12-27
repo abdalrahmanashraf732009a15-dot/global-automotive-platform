@@ -2,14 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import workshops from '@/data/workshops.json';
 
 /**
  * Automotive Services.
  *
- * The page shows the approved service categories and one neutral direction to the
- * workshop directory. It states nothing about whether that directory holds rows:
- * this page reads no data, so it cannot know, and a sentence about availability
- * would be a claim it has no way to check. The two buttons keep the paths the
+ * The page lists the service categories the workshop records actually carry, with
+ * the number of workshops behind each, read from the same file the directory reads.
+ * A category with no workshop behind it is not listed: the page shows what the data
+ * supports rather than an approved-looking list. The two buttons keep the paths the
  * page has always offered.
  */
 export async function generateMetadata({
@@ -27,7 +28,20 @@ export default async function Services({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pages.services' as never });
   const home = await getTranslations({ locale, namespace: 'werks' as never });
-  const categories = home.raw('sections.items' as never) as { t: string }[];
+  /* The categories this page lists are the ones the workshop records actually carry,
+     counted from the same file the directory reads. The page used to print an
+     approved-looking list that no data stood behind: a category with no workshop is
+     a service the site cannot offer, and saying otherwise is a promise nobody keeps. */
+  const supported = new Map<string, number>();
+  for (const workshop of workshops as { services?: Record<string, boolean> }[]) {
+    for (const [key, on] of Object.entries(workshop.services ?? {})) {
+      if (on) supported.set(key, (supported.get(key) ?? 0) + 1);
+    }
+  }
+  const services = home.raw('service' as never) as Record<string, string>;
+  const categories = [...supported.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([key, count]) => ({ key, label: services[key] ?? key, count }));
   /* Only the body is rendered: the title belonged to the state block this page no
      longer draws. The key stays in both message files, unused, so a later reader
      sees what the page used to say rather than a silently missing string. */
@@ -41,8 +55,9 @@ export default async function Services({ params }: { params: Promise<{ locale: s
       <h2>{t('categoriesTitle' as never)}</h2>
       <ul className="partrow">
         {categories.map((c) => (
-          <li key={c.t}>
-            <span>{c.t}</span>
+          <li key={c.key}>
+            <span>{c.label}</span>
+            <span className="part-chip-count">{c.count.toLocaleString('en-US')}</span>
           </li>
         ))}
       </ul>

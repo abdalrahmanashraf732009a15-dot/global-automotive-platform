@@ -893,7 +893,7 @@
     "services": {
       "title": "Automotive Services",
       "lead": "Maintenance and setup workshops.",
-      "categoriesTitle": "Approved categories",
+      "categoriesTitle": "Services the workshops offer",
       "state": {
         "title": "No workshop data yet",
         "body": "Go to the workshops directory."

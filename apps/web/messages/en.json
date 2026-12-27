@@ -1273,6 +1273,17 @@
       "submit": "Log In to Your Account",
       "signupTitle": "Sign-up opens with accounts",
       "signupBody": "There is no sign-up form yet, because there is nothing to sign up to: no profile, no garage and no bookings are stored. It will open with the account system, not before.",
+      "signupForm": {
+        "passwordHint": "At least 12 characters",
+        "confirm": "Confirm password",
+        "create": "Create account",
+        "creating": "Creating…",
+        "created": "Account created. You can sign in now.",
+        "failed": "The account could not be created. Try again.",
+        "exists": "An account with that email already exists.",
+        "closed": "Registration is not open.",
+        "note": "Public registration is closed. This form works only in an isolated review environment."
+      },
       "note": "Sign-in is not active. No account can be created or used on this site today, and nothing you type here is sent anywhere.",
       "back": "Back to the catalogue"
     }

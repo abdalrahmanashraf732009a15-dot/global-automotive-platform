@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { SignUpForm } from './SignUpForm';
 
 /** The card half of the public sign-in screen.
  *
@@ -11,7 +12,15 @@ import { useTranslations } from 'next-intl';
  *  would promise something that does not exist. The note under the fields says
  *  so in plain words, and the Sign Up tab answers with the same honesty instead
  *  of a form. */
-export function SignInCard({ locale }: { locale: string }) {
+export function SignInCard({
+  locale,
+  registrationOpen = false,
+}: {
+  locale: string;
+  /** Whether the API has registration open (PUBLIC_REGISTRATION=open). The page reads
+   *  it on the server; the card never guesses it. */
+  registrationOpen?: boolean;
+}) {
   const t = useTranslations('pages.signIn');
   const [tab, setTab] = useState<'login' | 'signup'>('login');
 
@@ -70,6 +79,8 @@ export function SignInCard({ locale }: { locale: string }) {
               {t('submit')}
             </button>
           </form>
+        ) : registrationOpen ? (
+          <SignUpForm locale={locale} />
         ) : (
           <div className="auth-closed">
             <h3>{t('signupTitle')}</h3>

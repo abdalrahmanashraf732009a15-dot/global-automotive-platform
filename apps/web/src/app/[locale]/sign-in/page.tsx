@@ -33,6 +33,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations('pages.signIn');
   const f = await getTranslations('footer');
 
+  /* The same variable the API reads, read here for one purpose: drawing a form that
+     the API will refuse is a lie in the other direction. The API still decides, and
+     a closed API refuses whatever this page drew. */
+  const registrationOpen =
+    (process.env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open';
+
   const workshopCount = Array.isArray(workshops) ? workshops.length : 0;
   const dealerCount = Array.isArray(dealers) ? dealers.length : 0;
 
@@ -64,8 +70,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
       <section className="auth-card" aria-labelledby="signin-title">
         <h2 id="signin-title">{t('cardTitle')}</h2>
-        <p className="auth-sub">{t('cardSub')}</p>
-        <SignInCard locale={locale} />
+        {registrationOpen ? null : <p className="auth-sub">{t('cardSub')}</p>}
+        <SignInCard locale={locale} registrationOpen={registrationOpen} />
         <p className="auth-legal">
           <Link href={`/${locale}/terms`}>{f('terms')}</Link>
           <span aria-hidden="true">·</span>

@@ -15,22 +15,28 @@ import 'server-only';
  *
  *  - it is only attached on the server: `server-only` makes a client import a build error,
  *    and the runtime check below keeps a bundler that ignored the marker from shipping it;
- *  - it is only attached to the seven read paths the quota covers, by path and nothing else,
- *    so a token cannot follow a redirect or a new call site;
+ *  - it is only attached to the read paths the quota covers, by path and nothing else, so a
+ *    token cannot follow a redirect or a new call site;
  *  - it is never logged, and an absent token is not an error: the call goes out unproven and
  *    the API answers it against the visitor's own quota.
  */
 export const QUOTA_TOKEN_HEADER = 'x-gap-quota-token';
 
 /**
- * The seven read calls the web tier proves itself on, as path patterns. The eighth covered
- * route, `/studio/models/:id/camera-presets`, is deliberately absent: it is a studio call the
- * editor makes, not the page render, and it stays on the visitor's own quota.
+ * The eight read routes the API's quota owns, as path patterns - all eight, so a page render
+ * never spends a visitor's budget on any of them. `/search` is here because the search page
+ * renders server-side like the rest: leaving it out made the site's own search count against
+ * the address it happened to leave from, which is the shared-IP refusal #119's order names.
+ *
+ * Nothing else is proven: a route the quota does not own (the studio's camera presets, an
+ * admin write) is answered against the caller's own quota, and a new call site cannot inherit
+ * the token by being added under one of these prefixes.
  */
 const QUOTA_PATHS: readonly RegExp[] = [
   /^\/vehicles$/,
   /^\/vehicles\/[^/]+$/,
   /^\/catalogue\/facets$/,
+  /^\/search$/,
   /^\/parts$/,
   /^\/parts\/[^/]+$/,
   /^\/part-brands$/,

@@ -126,19 +126,20 @@ export default async function PartPage({
           </dd>
         </dl>
 
-        {/* The description is the source's own English text, so it is shown as a
-            quotation with the source named above it rather than as this page's own
-            words. Nothing is translated here and nothing is stored twice. */}
-        {/* Only for a source the allowlist publishes: a description is the source's
-            own words, so quoting it for a withheld source would name the source the
-            policy just withheld. */}
+        {/* This text is the project's own copy, written from recorded values when the
+            feed was built: the type, the part code, the catalogue it was read from and
+            the printed page (docs/reports/m2-wp44-parts-report.md, licence reading
+            `proprietary-source`: no page text, image or logo is reused). It is not a
+            quotation and is not framed as one; attribution stays on the Source row
+            above, where the allowlist governs it. Drawn only for a source the allowlist
+            publishes, because the copy names the catalogue it came from. */}
         {part.description && part.sourceState === 'shown' ? (
-          <figure className="parts-quote">
-            <figcaption>{t('descriptionFromSource')}</figcaption>
-            <blockquote dir="auto">
-              <p className="parts-description">{part.description}</p>
-            </blockquote>
-          </figure>
+          <section className="parts-about" aria-labelledby="parts-about-title">
+            <h2 id="parts-about-title">{t('aboutPart')}</h2>
+            <p className="parts-description" dir="auto">
+              {part.description}
+            </p>
+          </section>
         ) : null}
       </article>
     </PageShell>

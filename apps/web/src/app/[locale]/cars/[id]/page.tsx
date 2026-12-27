@@ -535,7 +535,13 @@ export default async function Car({ params }: P) {
             ))}
           </ul>
         </details>
-      ) : null}
+      ) : (
+        /* No recorded source is a fact about the record, so the page states it instead
+           of drawing nothing: an absent section reads as "this car has no provenance to
+           show", which is the wrong impression. It does not say the maker published
+           nothing - we have no evidence about that. */
+        <p className="car-none car-provenance-none">{t('noSource')}</p>
+      )}
     </PageShell>
   );
 }

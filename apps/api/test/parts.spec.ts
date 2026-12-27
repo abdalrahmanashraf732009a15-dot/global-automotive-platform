@@ -71,7 +71,7 @@ describe('parts', () => {
         ($1,$3,'FIX-2','Fixture verified draft','${verifiedDraft}','A shoe set.','draft',$4,'https://example.test/parts-fixture#page=2','2026-12-16','unverified'),
         ($1,$3,'FIX-3','Fixture published verified','${publishedVerified}','A shoe set.','published',$4,'https://example.test/parts-fixture#page=3','2026-12-16','unverified'),
         ($2,$3,'FIX-4','Fixture draft only brand','${draftOnlyBrandPart}','A shoe set.','draft',$4,'https://example.test/parts-fixture#page=4','2026-12-16','unverified'),
-        ($1,$3,'FIX-5','Fixture shoe set with a fixture source','parts-fixture-fixture-source','A shoe set.','published',$5,'https://fixture.test/preview-catalogue#page=5','2026-12-16','unverified')`,
+        ($1,$3,'FIX-5','Fixture shoe set with a fixture source','parts-fixture-fixture-source','Read from the Fixture preview catalogue, printed page 5.','published',$5,'https://fixture.test/preview-catalogue#page=5','2026-12-16','unverified')`,
       [ids.brand, ids.draftBrand, ids.category, ids.source, ids.fixtureSource],
     );
     /* A plain insert cannot write `verified`: vdv_require_approval refuses it and says
@@ -148,6 +148,25 @@ describe('parts', () => {
     const detail = await get('/parts/parts-fixture-fixture-source').expect(200);
     expect(detail.body.sourceName).toBeNull();
     expect(JSON.stringify(detail.body)).not.toContain(FIXTURE_SOURCE_NAME);
+  });
+
+  /* The description is the source's attribution in prose: "Read from the <catalogue>,
+     printed page N". Hiding the Source row while answering that sentence is the same
+     disclosure with one gate in front of it, so a blocked source answers no
+     description either - and a source the allowlist publishes keeps its own. */
+  it('answers no description for a row whose source may not be named, and keeps the one whose source may', async () => {
+    const blocked = await get('/parts/parts-fixture-fixture-source').expect(200);
+    expect(blocked.body.sourceName).toBeNull();
+    expect(blocked.body.description).toBeNull();
+    const blockedPayload = JSON.stringify(blocked.body);
+    expect(blockedPayload).not.toContain(FIXTURE_SOURCE_NAME);
+    expect(blockedPayload).not.toContain('fixture.test');
+    expect(blockedPayload).not.toContain('page 5');
+    expect(blockedPayload).not.toContain('Read from the Fixture preview catalogue');
+
+    const allowed = await get(`/parts/${publishedUnverified}`).expect(200);
+    expect(allowed.body.sourceName).toBe(ATE_SOURCE_NAME);
+    expect(allowed.body.description).toBe('A shoe set.');
   });
 
   /* What the part route actually answers, measured over HTTP through the Nest app -

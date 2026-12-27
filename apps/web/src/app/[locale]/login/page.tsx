@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { listCatalogueFacets, listVehicles } from '@/lib/api';
+import { listCatalogueFacets } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import { LoginForm } from './LoginForm';
 
@@ -39,20 +39,16 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
 
   let models = 0;
   let makes = 0;
+  /* Both numbers come from the catalogue's own facets, computed over every vehicle,
+     and both are distinct values of the thing the label names. The model count used
+     to be the vehicle list's `total`, which counts configurations - a different unit
+     from the label - and the make count was counted from one page of that list,
+     which is twenty rows in catalogue order: a page that held one marque printed
+     "1 makes" beside a whole catalogue. One source, one unit, both locales. */
   try {
-    const { items, total } = await listVehicles();
-    models = total ?? items.length;
-    /* The makes count comes from the catalogue's own brand facets, which are
-       computed over every vehicle in the catalogue. It used to be counted from
-       the rows of one list page, and a page is twenty rows in catalogue order:
-       when that page held one marque the panel printed "1 makes" beside a
-       catalogue of fourteen. A count of a whole thing is asked of the source that
-       holds the whole thing, not of a page of it. */
-    try {
-      makes = (await listCatalogueFacets()).makes.length;
-    } catch {
-      makes = 0;
-    }
+    const facets = await listCatalogueFacets();
+    models = facets.models.length;
+    makes = facets.makes.length;
   } catch {
     models = 0;
     makes = 0;

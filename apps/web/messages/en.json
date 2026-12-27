@@ -31,7 +31,7 @@
     "all": "All",
     "specsComplete": "specs complete",
     "crumbHome": "Home",
-    "lead": "Browse, filter, and compare the cars in the catalogue, on the figures their makers publish.",
+    "lead": "Browse, filter, and compare the cars in the catalogue, with each figure's source recorded.",
     "byMaker": "By {make}",
     "cats": {
       "all": "All",
@@ -78,7 +78,7 @@
     "sources": "Sources",
     "retrieved": "Retrieved",
     "noMedia": "No licensed photo or 3D model yet.",
-    "unknown": "Not published by the manufacturer",
+    "unknown": "Not recorded",
     "notSpecified": "Not specified",
     "power": "Power (hp)",
     "torque": "Torque (Nm)",
@@ -119,11 +119,12 @@
     "compareNote": "Adding to the compare board opens in a later phase.",
     "dealersCta": "Find dealers and workshops",
     "dataSources": "Data sources",
+    "noSource": "No source is recorded for this vehicle.",
     "oneSource": "One source",
     "noFacts": "This record holds no figures for this tab."
   },
   "footer": {
-    "note": "VISION is a car platform: a catalogue and a visual modification studio, with our data sources shown.",
+    "note": "VISION is a car platform: a catalogue and a visual modification studio, with sources shown where we have them.",
     "explore": "Explore",
     "exploreCars": "Cars",
     "studio": "Studio",
@@ -136,7 +137,7 @@
     "terms": "Terms",
     "language": "Language",
     "rights": "© 2026 VISION. All rights reserved.",
-    "demo": "Figures shown in this preview are presentation copy, and every car picture is an illustrative render, not a photograph."
+    "demo": "Figures shown in this preview are presentation copy. A car picture is shown where the catalogue has one; many rows have none yet."
   },
   "studio": {
     "title": "Studio (3D spike)",
@@ -301,7 +302,7 @@
       "failed": "Sign-in failed. Check the email and password.",
       "heroLine1": "THE WORLD OF AUTOMOTIVE,",
       "heroLine2": "REIMAGINED.",
-      "heroLede": "Explore markets, compare models, customise your car in the studio, and reach dealers and workshops.",
+      "heroLede": "Compare models and customise your car in the studio.",
       "statModels": "models in the catalogue",
       "statMakes": "makes",
       "lede": "Enter your credentials to open the admin dashboard.",
@@ -885,7 +886,7 @@
         },
         {
           "h": "Data policy",
-          "p": "Every value on the site carries a source and a fetch date. Anything not measured or not published is shown as unavailable instead of a guess that looks certain."
+          "p": "Some values carry a source and a fetch date; where we have not recorded one, the record says so. A value whose source is recorded but cannot be published under our source policy is shown as not available for display, which is a different fact from having no source at all. Nothing is guessed."
         }
       ]
     },
@@ -1407,7 +1408,7 @@
     "heroLine2": "automotive,",
     "heroLine3": "reimagined.",
     "statVehiclesValue": "12K+",
-    "statVehicles": "Cars",
+    "statVehicles": "Models",
     "statBrandsValue": "45+",
     "statWorkshopsValue": "250+",
     "statWorkshops": "Workshops",
@@ -1717,7 +1718,7 @@
   },
   "parts": {
     "title": "Parts",
-    "lead": "Published parts in the catalogue, with the brand, the category and the source each row was read from.",
+    "lead": "Published parts in the catalogue, with the brand, the category, and the source where the licence allows it to be shown.",
     "filters": "Filters",
     "brand": "Brand",
     "category": "Category",

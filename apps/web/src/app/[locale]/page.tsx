@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
+import { listCatalogueFacets } from '@/lib/api';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
@@ -143,8 +144,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
      same list, so none of them can disagree with the catalogue a visitor opens
      next. A row the API does not return is not on this page. */
   const vehicles = await getAllVehicles();
-  const heroCars = vehicles.length;
-  const heroBrands = new Set(vehicles.map((v) => v.make)).size;
+  /* The band's two counts are catalogue-wide, from the facets the API computes over
+     every vehicle. Counting this page's list would print the fetch's own ceiling
+     once the catalogue passed it, and the band would stop moving while the
+     catalogue grew. Models and brands are distinct values, and the label says
+     models: 3,063 configurations are not 3,063 cars. */
+  let heroCars = 0;
+  let heroBrands = 0;
+  try {
+    const facets = await listCatalogueFacets();
+    heroCars = facets.models.length;
+    heroBrands = facets.makes.length;
+  } catch {
+    heroCars = 0;
+    heroBrands = 0;
+  }
 
   const brands = topMarques(vehicles, 8);
   const bodies = [...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))] as string[];

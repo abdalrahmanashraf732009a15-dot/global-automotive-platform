@@ -8630,8 +8630,9 @@ body:has(.car-provenance) .site-foot {
   text-align: left;
 }
 
-/* The source's own English sentence, shown as a quotation with its heading above
-   it, so a reader can tell the catalogue's words from this page's words. */
+/* The block under a part is our own copy, not a quotation: the heading says what it
+   is and the text is ordinary prose. `.parts-quote` is kept for the stylesheet's
+   shape but no page draws it any more. */
 .parts-quote {
   margin: 24px 0 0;
   padding-inline-start: 16px;
@@ -8645,4 +8646,112 @@ body:has(.car-provenance) .site-foot {
 
 .parts-quote blockquote {
   margin: 0;
+}
+
+/* ---- Parts catalogue: filters, rows and the pager ----
+   The filter controls are chips: one pill per value, wrapping, with the count as
+   its own element instead of a number glued to the label. Without these rules the
+   chips render as an unstyled list, which is what a review saw: bullets with the
+   count pressed against the name. */
+.part-filters {
+  margin: 24px 0 8px;
+}
+.part-filter-label {
+  margin: 16px 0 8px;
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+}
+.part-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.part-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface);
+  color: inherit;
+  font-size: var(--gap-text-sm);
+  text-decoration: none;
+}
+.part-chip:hover {
+  border-color: var(--gap-accent);
+}
+.part-chip.is-on {
+  border-color: var(--gap-accent);
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+}
+.part-chip.is-off {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.part-chip-count {
+  color: var(--gap-fg-dim);
+  font-variant-numeric: tabular-nums;
+}
+.part-chip.is-on .part-chip-count {
+  color: inherit;
+}
+.part-count {
+  margin: 16px 0;
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-sm);
+}
+.part-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.part-list > li {
+  padding: 14px 16px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: 12px;
+  background: var(--gap-surface);
+}
+.part-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.part-list a:hover b {
+  text-decoration: underline;
+}
+.part-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: 10px;
+  color: var(--gap-fg-dim);
+  background: var(--gap-bg, transparent);
+}
+.part-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 0;
+}
+.parts-about {
+  margin-top: 24px;
+}
+.parts-about h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
 }

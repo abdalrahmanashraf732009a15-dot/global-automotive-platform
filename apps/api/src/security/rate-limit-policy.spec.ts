@@ -420,6 +420,10 @@ describe('one request on a covered route costs one quota, and never the flood br
     ).rejects.toMatchObject({ status: 503 });
   });
 
+  /* The token one account signs in with. A test names the account; the wire format lives
+     here, so a test that means "a signed-in write" cannot accidentally send a token no
+     account proves and end up proving the anonymous path instead. */
+  const tokenFor = (subject: string) => `token-for-${subject}`;
   const accountJwt = (subject: string) =>
     ({
       verify: (token: string) => {
@@ -428,11 +432,8 @@ describe('one request on a covered route costs one quota, and never the flood br
       },
     }) as unknown as JwtService;
 
-  /* One request shape per test, built by a function so a test names the account and not the
-     wire format. The token is the one that account signs in with, so a test that means "a
-     signed-in write" cannot accidentally send a token no account proves and end up proving
-     the anonymous path instead. */
-  const tokenFor = (subject: string) => `token-for-${subject}`;
+  /* One request shape per test, built by a function so the test reads as the request it
+     sends rather than as a literal. */
   const writeRequest = (subject: string) => ({
     headers: { authorization: `Bearer ${tokenFor(subject)}` },
     ip: '203.0.113.9',

@@ -140,7 +140,7 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
    * never be the reason a request is refused - or, worse, admitted. A log line is written
    * only when a refusal actually happens, so the work is paid for then.
    */
-  private refusalLog?: ReturnType<typeof buildLogger>;
+  private refusalLog?: ReturnType<typeof buildLogger> | null;
 
   constructor(
     @Inject(getOptionsToken()) options: ThrottlerModuleOptions,

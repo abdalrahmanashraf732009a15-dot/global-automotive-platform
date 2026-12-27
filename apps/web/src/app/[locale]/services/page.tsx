@@ -28,6 +28,14 @@ export default async function Services({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pages.services' as never });
   const home = await getTranslations({ locale, namespace: 'werks' as never });
+  /* The labels live in the workshops namespace, which is where the directory reads
+     them from: this page used the `werks` namespace, found nothing, and printed the
+     stored keys - the fallback working on a lookup that was simply pointed at the
+     wrong place. */
+  const workshopLabels = await getTranslations({
+    locale,
+    namespace: 'pages.workshops' as never,
+  });
   /* The categories this page lists are the ones the workshop records actually carry,
      counted from the same file the directory reads. The page used to print an
      approved-looking list that no data stood behind: a category with no workshop is
@@ -38,7 +46,7 @@ export default async function Services({ params }: { params: Promise<{ locale: s
       if (on) supported.set(key, (supported.get(key) ?? 0) + 1);
     }
   }
-  const services = home.raw('service' as never) as Record<string, string>;
+  const services = workshopLabels.raw('service' as never) as Record<string, string>;
   const categories = [...supported.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([key, count]) => ({ key, label: services[key] ?? key, count }));

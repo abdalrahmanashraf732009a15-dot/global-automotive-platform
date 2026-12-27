@@ -28,6 +28,11 @@ import {
 import { readGeneration } from './lib/generation.mjs';
 import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
 import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
+/* The eight governed transmission types. The importer is plain Node (the header's
+   `node packages/db/scripts/import-cars-pass.mjs` is the documented command), and Node
+   strips the module's types on import, so the same function the tests cover is the one
+   the import runs. No second copy of the mapping lives here. */
+import { normalizeTransmission } from '../../../scripts/ingestion/normalize-transmission.ts';
 
 const args = process.argv.slice(2);
 const FILE = args.find((arg) => !arg.startsWith('--')) ?? 'apps/web/src/data/cars-pass.json';
@@ -310,7 +315,13 @@ async function engineConfig(engineId, r) {
 /* No row when the record states none (0047). The old version wrote a transmission
    with code `unknown-50d8b4` and type `unknown`, and a drivetrain with code
    `unk-50d8b4` and name `Unknown`, which then appeared in the filter as if they
-   were kinds of gearbox. NULL says the same thing without pretending. */
+   were kinds of gearbox. NULL says the same thing without pretending.
+
+   `type` is the governed value `normalizeTransmission` reads out of the stated text,
+   never the text itself: the column is NOT NULL, so a value the normaliser cannot
+   recognise writes its documented `unknown`, and the raw text stays in `name` exactly
+   as the record states it. Truncating free text into `type` is what put 147 spellings
+   of eight gearboxes into a column a filter reads. */
 async function transmission(r) {
   const stated = typeof r.transmission === 'string' ? r.transmission.trim() : '';
   if (!stated) return null;
@@ -321,7 +332,7 @@ async function transmission(r) {
   if (existing.rows[0]) return existing.rows[0].id;
   return id('INSERT INTO transmissions (code, type, name) VALUES ($1, $2, $3) RETURNING id', [
     code,
-    trunc(stated, 30),
+    normalizeTransmission(stated).type,
     stated,
   ]);
 }

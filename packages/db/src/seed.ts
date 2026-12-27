@@ -554,7 +554,7 @@ export async function seed(
       void conv;
       const tr = v.transmission ?? {
         code: 'UNSPECIFIED',
-        type: 'unspecified',
+        type: 'unknown',
         gears: null,
         name: 'Not stated in the cited source',
       };

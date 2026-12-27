@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { normalizeTransmission } from '../../../scripts/ingestion/normalize-transmission.ts';
 
 /**
  * Contract checks for the candidate that carries 0047 and 0048, without a database.
@@ -164,6 +165,7 @@ const importerSandbox = () => {
     id: s.id,
     shortCode: s.shortCode,
     trunc: s.trunc,
+    normalizeTransmission,
   });
   return { api, calls: s.calls };
 };
@@ -176,17 +178,26 @@ test('the importer writes no transmission row when the record states none', asyn
   assert.equal(calls.length, 0, 'no SQL was issued for an unstated transmission');
 });
 
-test('the importer stores what the record states, and never the word unknown', async () => {
+test('the importer writes the governed type and keeps the raw value as the name', async () => {
   const { api, calls } = importerSandbox();
   await api.transmission({ transmission: '6-speed automatic' });
   const insert = calls.filter((c) => c.sql.startsWith('INSERT INTO transmissions'));
   assert.equal(insert.length, 1, 'one insert for a stated transmission');
-  assert.equal(insert[0].params.includes('unknown'), false);
-  assert.equal(insert[0].params[1], '6-speed automatic');
+  assert.equal(insert[0].params[1], 'automatic', 'type is the governed value, not the text');
+  assert.equal(insert[0].params[2], '6-speed automatic', 'name keeps the value as stated');
+});
+
+test('an unrecognised value writes the documented unknown, and still keeps its text', async () => {
+  const { api, calls } = importerSandbox();
+  await api.transmission({ transmission: 'made up words' });
+  const insert = calls.filter((c) => c.sql.startsWith('INSERT INTO transmissions'));
+  assert.equal(insert.length, 1);
   assert.equal(
-    calls.some((c) => JSON.stringify(c.params ?? []).includes('unknown')),
-    false,
+    insert[0].params[1],
+    'unknown',
+    'the column is NOT NULL, so the fallback is the documented value, never null or empty',
   );
+  assert.equal(insert[0].params[2], 'made up words');
 });
 
 test('the importer writes no drivetrain row when the record states none', async () => {

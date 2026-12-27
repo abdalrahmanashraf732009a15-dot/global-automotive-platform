@@ -295,11 +295,25 @@ export interface PartSummary {
   categoryCode: string;
   verificationStatus: string;
   sourceName: string | null;
+  /** 'shown' when the allowlist publishes the source, 'blocked' when it is recorded
+   *  but withheld, 'missing' when the row records none. The two failures are not the
+   *  same fact and the page draws them differently. */
+  sourceState: 'shown' | 'blocked' | 'missing';
+  /** The link and the day travel with the name and never without it. */
+  sourceUrl: string | null;
+  sourceFetchedAt: string | null;
   hasImage: boolean;
 }
 
 export interface PartDetail extends PartSummary {
   description: string | null;
+}
+
+export interface PartSourceView {
+  sourceName: string | null;
+  sourceState: 'shown' | 'blocked' | 'missing';
+  sourceUrl: string | null;
+  sourceFetchedAt: string | null;
 }
 
 export interface PartListResult {

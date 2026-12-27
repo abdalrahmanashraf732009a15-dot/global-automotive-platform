@@ -5,6 +5,7 @@ import PageShell from '@/components/PageShell';
 import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadParts } from '@/lib/parts-catalogue';
+import { filterableCategoryCode, genericNameKey } from '@/lib/part-names';
 
 export const revalidate = 60;
 
@@ -126,6 +127,13 @@ export default async function PartsPage({
   }
 
   const { parts, brands, categories } = loaded;
+
+  /* A generic description is translated; a trade designation is printed exactly as
+     the maker wrote it. See lib/part-names.ts. */
+  const partName = (name: string) => {
+    const key = genericNameKey(name);
+    return key && t.has(key as never) ? t(key as never) : name;
+  };
   const total = parts.total;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const from = total === 0 ? 0 : parts.skip + 1;
@@ -173,20 +181,36 @@ export default async function PartsPage({
               {t('allCategories')}
             </Link>
           </li>
-          {categories.map((option) => (
-            <li key={option.code}>
-              <Link
-                className={category === option.code ? 'part-chip is-on' : 'part-chip'}
-                href={href({ brand, category: option.code })}
-                aria-current={category === option.code ? 'page' : undefined}
-              >
-                {t.has(`categoryNames.${categoryKey(option.code)}` as never)
-                  ? t(`categoryNames.${categoryKey(option.code)}` as never)
-                  : option.name}
-                <span className="part-chip-count">{option.parts.toLocaleString('en-US')}</span>
-              </Link>
-            </li>
-          ))}
+          {categories.map((option) => {
+            const label = t.has(`categoryNames.${categoryKey(option.code)}` as never)
+              ? t(`categoryNames.${categoryKey(option.code)}` as never)
+              : option.name;
+            const addressable = filterableCategoryCode(option.code);
+            /* The API accepts a lowercase code only, and half the catalogue stores
+               its codes uppercase (SHOCK_ABSORBER, LIGHT_BULB, ...). A chip for one of
+               those would either fail validation or return nothing, so it is drawn
+               as a count without a link and says why, rather than as a link that
+               cannot keep its promise. */
+            return (
+              <li key={option.code}>
+                {addressable ? (
+                  <Link
+                    className={category === option.code ? 'part-chip is-on' : 'part-chip'}
+                    href={href({ brand, category: option.code })}
+                    aria-current={category === option.code ? 'page' : undefined}
+                  >
+                    {label}
+                    <span className="part-chip-count">{option.parts.toLocaleString('en-US')}</span>
+                  </Link>
+                ) : (
+                  <span className="part-chip is-off" title={t('filterUnavailable')}>
+                    {label}
+                    <span className="part-chip-count">{option.parts.toLocaleString('en-US')}</span>
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </nav>
 
@@ -210,7 +234,7 @@ export default async function PartsPage({
               <li key={part.id}>
                 <Link href={`/${locale}/parts/${part.slug}`}>
                   <CategoryMark code={part.categoryCode} />
-                  <b>{part.name}</b>
+                  <b>{partName(part.name)}</b>
                 </Link>
                 <p>
                   {part.brandName} ·{' '}

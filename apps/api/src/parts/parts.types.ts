@@ -31,6 +31,25 @@ export class PartSummary {
   })
   sourceName!: string | null;
   @ApiProperty({
+    enum: ['shown', 'blocked', 'missing'],
+    description:
+      'Whether the source may be shown, is recorded but withheld by the allowlist, or is not recorded at all. Blocked and missing are different facts and the page says which.',
+  })
+  sourceState!: 'shown' | 'blocked' | 'missing';
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description:
+      'The URL the row was read from. Null unless sourceState is "shown": a link identifies a source as surely as its name.',
+  })
+  sourceUrl!: string | null;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'The day the row was read, ISO 8601. Null unless sourceState is "shown".',
+  })
+  sourceFetchedAt!: string | null;
+  @ApiProperty({
     description: 'Whether a published image exists. False means the page draws a placeholder.',
   })
   hasImage!: boolean;

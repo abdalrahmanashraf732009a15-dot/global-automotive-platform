@@ -6,6 +6,7 @@ import PageShell from '@/components/PageShell';
 import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadPart } from '@/lib/parts-catalogue';
+import { genericNameKey } from '@/lib/part-names';
 
 export const revalidate = 60;
 
@@ -77,11 +78,15 @@ export default async function PartPage({
   }
 
   const { part } = loaded;
+  /* A generic description is translated; a trade designation is printed exactly as
+     the maker wrote it. See lib/part-names.ts. */
+  const nameKey = genericNameKey(part.name);
+  const name = nameKey && t.has(nameKey as never) ? t(nameKey as never) : part.name;
 
   return (
     <PageShell>
       <article>
-        <h1>{part.name}</h1>
+        <h1>{name}</h1>
         {part.verificationStatus === 'unverified' ? (
           <PartStatusBadge label={t('notVerified')} />
         ) : null}
@@ -95,19 +100,39 @@ export default async function PartPage({
           <dd>{part.brandName}</dd>
           <dt>{t('category')}</dt>
           <dd>{part.categoryName}</dd>
-          {/* The source is always answered, never left blank: a row whose source is
-              not on the allowlist says so, because an empty space where a source
-              belongs reads as a defect in the page rather than as a decision. */}
+          {/* Three states, drawn differently, because they mean different things: a
+              source the allowlist publishes, a source the policy withholds (no name,
+              no link, no date - each of those would name it), and a row that records
+              no source at all. */}
           <dt>{t('source')}</dt>
           <dd className="parts-source" dir="auto">
-            {part.sourceName ?? t('sourceWithheld')}
+            {part.sourceState === 'shown' && part.sourceName ? (
+              <>
+                <span>{part.sourceName}</span>{' '}
+                {part.sourceUrl ? (
+                  <a href={part.sourceUrl} rel="noopener noreferrer nofollow" target="_blank">
+                    {t('sourceLink')}
+                  </a>
+                ) : null}{' '}
+                {part.sourceFetchedAt ? (
+                  <small>{t('sourceDate', { date: part.sourceFetchedAt.slice(0, 10) })}</small>
+                ) : null}
+              </>
+            ) : part.sourceState === 'blocked' ? (
+              <span>{t('sourceBlocked')}</span>
+            ) : (
+              <span>{t('sourceMissing')}</span>
+            )}
           </dd>
         </dl>
 
         {/* The description is the source's own English text, so it is shown as a
             quotation with the source named above it rather than as this page's own
             words. Nothing is translated here and nothing is stored twice. */}
-        {part.description ? (
+        {/* Only for a source the allowlist publishes: a description is the source's
+            own words, so quoting it for a withheld source would name the source the
+            policy just withheld. */}
+        {part.description && part.sourceState === 'shown' ? (
           <figure className="parts-quote">
             <figcaption>{t('descriptionFromSource')}</figcaption>
             <blockquote dir="auto">

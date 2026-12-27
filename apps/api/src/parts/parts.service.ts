@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { ListPartsDto } from './list-parts.dto';
 import { publicSourceName } from './source-allowlist';
+import { sourceView } from './source-view';
 import {
   PartBrandOption,
   PartCategoryOption,
@@ -37,6 +38,8 @@ const SUMMARY_COLUMNS = `
   p.name,
   p.slug,
   p.verification_status,
+  p.source_url,
+  p.source_fetched_at,
   b.name AS brand_name,
   b.slug AS brand_slug,
   c.name AS category_name,
@@ -64,24 +67,39 @@ interface Row {
   category_name: string;
   category_code: string;
   source_name: string | null;
+  source_url: string | null;
+  source_fetched_at: Date | null;
   has_image: boolean;
   description?: string | null;
   total_count?: string;
 }
 
-const toSummary = (row: Row): PartSummary => ({
-  id: row.id,
-  sku: row.sku,
-  name: row.name,
-  slug: row.slug,
-  brandName: row.brand_name,
-  brandSlug: row.brand_slug,
-  categoryName: row.category_name,
-  categoryCode: row.category_code,
-  verificationStatus: row.verification_status,
-  sourceName: publicSourceName(row.source_name),
-  hasImage: row.has_image,
-});
+const toSummary = (row: Row): PartSummary => {
+  /* The allowlist decides the name; the name decides whether the link and the date
+     may travel with it (see source-view.ts). Nothing here widens the allowlist. */
+  const source = sourceView(
+    publicSourceName(row.source_name),
+    row.source_name,
+    row.source_url,
+    row.source_fetched_at,
+  );
+  return {
+    id: row.id,
+    sku: row.sku,
+    name: row.name,
+    slug: row.slug,
+    brandName: row.brand_name,
+    brandSlug: row.brand_slug,
+    categoryName: row.category_name,
+    categoryCode: row.category_code,
+    verificationStatus: row.verification_status,
+    sourceName: source.name,
+    sourceState: source.state,
+    sourceUrl: source.url,
+    sourceFetchedAt: source.fetchedAt,
+    hasImage: row.has_image,
+  };
+};
 
 @Injectable()
 export class PartsService {

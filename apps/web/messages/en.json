@@ -1421,6 +1421,8 @@
     "addHint": "Search and add a fourth vehicle to compare",
     "remove": "Remove",
     "upTo": "Compare up to 4 vehicles",
+    "needTwo": "Pick at least two cars to start comparing",
+    "popular": "Popular comparisons",
     "share": "Share Comparison",
     "print": "Export Comparison (PDF)",
     "copied": "Link copied",

@@ -52,6 +52,8 @@ type Labels = {
   addHint: string;
   remove: string;
   upTo: string;
+  needTwo: string;
+  popular: string;
   share: string;
   print: string;
   copied: string;
@@ -82,20 +84,24 @@ export function CompareBoard({
   locale,
   items,
   labels,
+  popular = [],
   rendersDisplayed = false,
 }: {
   locale: string;
   items: CatalogueItem[];
   labels: Labels;
+  /** Pairs the catalogue really carries, drawn by the page. An empty list draws no
+   *  "popular comparisons" strip rather than an invented pair. */
+  popular?: { a: CatalogueItem; b: CatalogueItem }[];
   /** Whether the record allows the studio renders (order 027). The page decides it
    *  from the database and hands the board the decision, never the record. */
   rendersDisplayed?: boolean;
 }) {
-  /* Open on the first cars in the catalogue order. It used to open on the cars
-     that carried a published amount, so three "unavailable" columns did not greet
-     the visitor; nothing is priced any more (order 060 WP56), and the catalogue
-     order is the order the rest of the site prints. */
-  const [picked, setPicked] = useState<string[]>(() => items.slice(0, 3).map((i) => i.id));
+  /* Open on nothing. The page used to open on the first three cars in the catalogue
+     order, which made the empty state unreachable: a visitor who had chosen nothing
+     was shown three columns they never picked (META-015 v4, T09). The board now
+     starts empty and the visitor adds what they want to compare. */
+  const [picked, setPicked] = useState<string[]>([]);
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -108,6 +114,19 @@ export function CompareBoard({
   const add = (id: string) => {
     if (!id) return;
     setPicked((p) => (p.includes(id) || p.length >= MAX_CARS ? p : [...p, id]));
+  };
+
+  /* A popular pair fills as many of its two slots as there is room for, and never
+     replaces a car the visitor already chose. */
+  const addPair = (ids: string[]) => {
+    setPicked((p) => {
+      const next = [...p];
+      for (const id of ids) {
+        if (next.length >= MAX_CARS) break;
+        if (id && !next.includes(id) && items.some((i) => i.id === id)) next.push(id);
+      }
+      return next;
+    });
   };
   const remove = (id: string) => setPicked((p) => p.filter((x) => x !== id));
 
@@ -169,9 +188,11 @@ export function CompareBoard({
             <circle cx="8" cy="11.3" r="0.7" fill="currentColor" />
           </svg>
         </label>
-        <p className="cmp-count">{labels.selected.replace('{count}', String(cars.length))}</p>
+        {cars.length > 0 ? (
+          <p className="cmp-count">{labels.selected.replace('{count}', String(cars.length))}</p>
+        ) : null}
         <div className="cmp-actions">
-          <span className="cmp-hint">{labels.upTo}</span>
+          {cars.length > 0 ? <span className="cmp-hint">{labels.upTo}</span> : null}
           <button type="button" className="btn ghost" onClick={share}>
             {copied ? labels.copied : labels.share}
           </button>
@@ -180,6 +201,8 @@ export function CompareBoard({
           </button>
         </div>
       </div>
+
+      {cars.length === 0 ? <p className="cmp-start">{labels.upTo}</p> : null}
 
       <ul className="cmp-cards">
         {cars.map((c) => (
@@ -247,16 +270,16 @@ export function CompareBoard({
           </li>
         ))}
 
-        {cars.length < MAX_CARS ? (
-          <li className="cmp-add">
+        {Array.from({ length: Math.min(3, Math.max(0, MAX_CARS - cars.length)) }).map((_, slot) => (
+          <li className="cmp-add" key={`slot-${slot}`}>
             <span className="cmp-add-mark" aria-hidden="true">
               +
             </span>
             <b>{labels.add}</b>
-            <small>{labels.addHint}</small>
+            {cars.length > 0 ? <small>{labels.addHint}</small> : null}
             {rest.length ? (
               <select
-                aria-label={labels.add}
+                aria-label={`${labels.add} ${slot + 1}`}
                 value=""
                 onChange={(e) => {
                   add(e.target.value);
@@ -276,12 +299,39 @@ export function CompareBoard({
               </Link>
             )}
           </li>
-        ) : null}
+        ))}
       </ul>
 
-      {cars.length === 0 ? (
+      {cars.length < 2 ? <p className="cmp-needtwo">{labels.needTwo}</p> : null}
+
+      {cars.length === 0 && popular.length ? (
+        <div className="cmp-popular">
+          <p className="cmp-popular-title">{labels.popular}</p>
+          <ul className="cmp-popular-list">
+            {popular.map((p) => (
+              <li key={`${p.a.id}-${p.b.id}`}>
+                <button
+                  type="button"
+                  className="cmp-chip"
+                  onClick={() => addPair([p.a.id, p.b.id])}
+                >
+                  <bdi>
+                    {p.a.make} {p.a.model}
+                  </bdi>{' '}
+                  <span aria-hidden="true">+</span>{' '}
+                  <bdi>
+                    {p.b.make} {p.b.model}
+                  </bdi>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {cars.length === 0 && rest.length === 0 ? (
         <p className="cmp-empty">{labels.empty}</p>
-      ) : (
+      ) : cars.length === 0 ? null : (
         <div className="cmp-tablewrap">
           <table className="cmp-table">
             <colgroup>

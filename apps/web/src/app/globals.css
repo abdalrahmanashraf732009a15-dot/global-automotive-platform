@@ -1761,6 +1761,55 @@ svg {
   color: var(--gap-fg-dim);
   text-align: center;
 }
+/* T09: the board opens empty, so the first thing on the page is what to do next. */
+.cmp-start {
+  margin: 0 0 10px;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-base);
+  color: var(--gap-navy-800);
+}
+.cmp-needtwo {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--gap-line-strong);
+  border-inline-start: 3px solid var(--gap-accent);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface-2);
+  color: var(--gap-fg);
+  font-size: var(--gap-text-sm);
+}
+.cmp-popular {
+  margin-top: 18px;
+}
+.cmp-popular-title {
+  margin: 0 0 8px;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.cmp-popular-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp-chip {
+  padding: 8px 14px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface);
+  color: var(--gap-navy-800);
+  font: inherit;
+  font-size: var(--gap-text-sm);
+  cursor: pointer;
+}
+.cmp-chip:hover,
+.cmp-chip:focus-visible {
+  border-color: var(--gap-accent);
+  color: var(--gap-accent);
+}
+
 .cmp-tablewrap {
   overflow-x: auto;
   border: 1px solid var(--gap-line);
@@ -7651,6 +7700,14 @@ body:has(.car-provenance) .site-foot {
 }
 .auth-legal a {
   color: var(--gap-fg-dim);
+}
+/* The note's link is the only control on the sign-up screen, and the note's own
+   colour is the dim one: without an underline and a darker colour it reads as
+   more of the sentence. */
+.auth-note a {
+  color: var(--gap-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 @media (max-width: 860px) {
   .auth {

@@ -872,6 +872,28 @@
     "unavailableHint": "Nothing saved has been lost. This page only reads from the server."
   },
   "pages": {
+    "signUp": {
+      "title": "Create an account",
+      "lead": "Registration is closed today: this site has no account system yet.",
+      "crumbHome": "Home",
+      "cardTitle": "Create a VISION account",
+      "cardSub": "The screen below is the design, and every field in it is inert until an account system exists behind it.",
+      "closedTitle": "Registration is closed",
+      "closedBody": "No account can be created on this site today. The fields shown are disabled, and nothing you type is sent anywhere.",
+      "fullName": "Full name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "agree": "I agree to the terms and the privacy policy",
+      "createAccount": "Create account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "panelLine1": "Your account,",
+      "panelLine2": "with the garage and the studio",
+      "panelLede": "Accounts open with the account system, not before it: there is no profile and no saved garage today."
+    },
+
     "about": {
       "title": "About VISION",
       "lead": "VISION is an automotive platform bringing together a catalogue and a visual modification studio, built to become the reference for car modification.",
@@ -1421,6 +1443,8 @@
     "addHint": "Search and add a fourth vehicle to compare",
     "remove": "Remove",
     "upTo": "Compare up to 4 vehicles",
+    "needTwo": "Pick at least two cars to start comparing",
+    "popular": "Popular comparisons",
     "share": "Share Comparison",
     "print": "Export Comparison (PDF)",
     "copied": "Link copied",

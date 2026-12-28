@@ -259,28 +259,39 @@ const carAssets = JSON.parse(
 );
 
 test('every catalogue picture file is mapped to the record that lists it', () => {
+  /* The count is the folder's, not a number in this file: a delivery adds files, and a
+     literal here would fail on the delivery instead of on the disagreement it is meant
+     to catch. What the test holds is the agreement — every file on disk has a record,
+     the map has no stray entry, and the licence tables list exactly the same files. */
   const onDisk = readdirSync(path.join(webRoot, 'public/cars')).filter((f) =>
     /\.(jpe?g|png|webp|avif)$/i.test(f),
   );
-  assert.equal(onDisk.length, 253, 'pictures in apps/web/public/cars');
+  assert.ok(onDisk.length > 0, 'pictures in apps/web/public/cars');
   for (const file of onDisk) assert.ok(carAssets.files[file], `${file}: no record lists it`);
   assert.equal(Object.keys(carAssets.files).length, onDisk.length, 'the map has stray entries');
 
-  /* And the map says what the licence tables say, entry for entry. */
-  const images = JSON.parse(readFileSync(path.join(repoRoot, 'docs/licenses/images.json'), 'utf8'));
+  /* And the map says what the licence tables say, entry for entry. Every table in
+     docs/licenses is read, because the folder's pictures do not all sit in one: the
+     owner's 199 are in images.json and a later delivery may carry its own file. The
+     generator, tools/images/build-car-image-assets.mjs, reads the same set. */
+  const licenceDir = path.join(repoRoot, 'docs/licenses');
   const listed = new Map();
-  for (const a of images.assets) {
-    for (const p of a.files ?? []) {
-      /* Only the files that sit directly in the folder: the derivatives record lists
-         cars/840/... and cars/1680/... copies, which are served by the same record as
-         their source and are not a card's own key. */
-      if (!p.startsWith('apps/web/public/cars/')) continue;
-      const rest = p.slice('apps/web/public/cars/'.length);
-      if (rest.includes('/')) continue;
-      listed.set(rest, a.id);
+  for (const table of readdirSync(licenceDir).filter((f) => f.endsWith('.json'))) {
+    const parsed = JSON.parse(readFileSync(path.join(licenceDir, table), 'utf8'));
+    for (const a of parsed.assets ?? []) {
+      for (const p of a.files ?? []) {
+        /* Only the files that sit directly in the folder: the derivatives record lists
+           cars/840/... and cars/1680/... copies, which are served by the same record as
+           their source and are not a card's own key. */
+        if (!p.startsWith('apps/web/public/cars/')) continue;
+        const rest = p.slice('apps/web/public/cars/'.length);
+        if (rest.includes('/')) continue;
+        listed.set(rest, a.id);
+      }
     }
   }
   assert.equal(listed.size, onDisk.length, 'the tables list a different number of files');
+  for (const file of onDisk) assert.ok(listed.has(file), `${file}: the tables do not list it`);
   for (const [file, id] of listed) assert.equal(carAssets.files[file], id, `${file}: record`);
 });
 

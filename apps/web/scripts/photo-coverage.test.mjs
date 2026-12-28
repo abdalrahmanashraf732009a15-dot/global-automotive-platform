@@ -15,6 +15,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'node:module';
@@ -41,6 +42,13 @@ export async function resolve(specifier, context, next) {
 const { vehiclePhoto, allVehiclePhotos } = await import('../src/lib/vehicle-photos.ts');
 const { carPhoto, assetIdForFile } = await import('../src/lib/car-photos.ts');
 const { isDisplayed, licenceFamily } = await import('../src/lib/image-display.ts');
+/* The digest the licence tables record, checked against the bytes on disk. Node's own
+   hash, so nothing has to be installed and nothing is trusted to a helper that could
+   normalise the file. */
+function sha256(file) {
+  return createHash('sha256').update(readFileSync(file)).digest('hex');
+}
+
 const registry = JSON.parse(
   readFileSync(
     path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/data/image-display.json'),
@@ -145,7 +153,7 @@ test('every car in the seed data draws the placeholder, not a photograph', () =>
   assert.equal(
     isDisplayed(state, 'cars-pass-images'),
     true,
-    "the owner's 199 catalogue pictures are displayed",
+    "the owner's catalogue pictures are displayed",
   );
 });
 
@@ -258,6 +266,27 @@ const carAssets = JSON.parse(
   readFileSync(path.join(webRoot, 'src/data/car-image-assets.json'), 'utf8'),
 );
 
+/* The licence side, read once. Every table in docs/licenses is read, because the
+   folder's pictures do not all sit in one. Coverage here is by the file names that sit
+   directly in apps/web/public/cars: the 840 and 1680 derivatives are served by their
+   source's record and are not separate licence entries under this link. */
+function licenceDirectFiles() {
+  const licenceDir = path.join(repoRoot, 'docs/licenses');
+  const listed = new Map();
+  for (const table of readdirSync(licenceDir).filter((f) => f.endsWith('.json'))) {
+    const parsed = JSON.parse(readFileSync(path.join(licenceDir, table), 'utf8'));
+    for (const a of parsed.assets ?? []) {
+      for (const p of a.files ?? []) {
+        if (!p.startsWith('apps/web/public/cars/')) continue;
+        const rest = p.slice('apps/web/public/cars/'.length);
+        if (rest.includes('/')) continue;
+        listed.set(rest, a.id);
+      }
+    }
+  }
+  return listed;
+}
+
 test('every catalogue picture file is mapped to the record that lists it', () => {
   /* The count is the folder's, not a number in this file: a delivery adds files, and a
      literal here would fail on the delivery instead of on the disagreement it is meant
@@ -295,6 +324,89 @@ test('every catalogue picture file is mapped to the record that lists it', () =>
   for (const [file, id] of listed) assert.equal(carAssets.files[file], id, `${file}: record`);
 });
 
+/* The BMW M4 (2026) picture this delivery adds. Named explicitly because the delivery
+   is the reason the folder moved, and because the record it must land on is the owner's
+   own: the file is his photograph, listed in his table. The assertions above already
+   hold for every file; this one says which file the delivery was about, and which record
+   it has to answer to — a merge that drops it, or files it under another record, fails
+   here by name instead of only moving a count. */
+test('the delivered BMW M4 (2026) picture answers to the owner record', () => {
+  const delivered = 'image-525a8fe4.jpg';
+  const onDisk = readdirSync(path.join(webRoot, 'public/cars')).filter((f) =>
+    /\.(jpe?g|png|webp|avif)$/i.test(f),
+  );
+  assert.ok(onDisk.includes(delivered), `${delivered}: the delivered picture is not on disk`);
+
+  /* The delivery is three files, not one: the source and the two derivatives the page
+     chooses between. Each is checked where the app would look for it, so a merge that
+     takes the source and leaves a derivative behind fails here. */
+  for (const step of ['', '840/', '1680/']) {
+    const file = path.join(webRoot, 'public/cars', step, delivered);
+    assert.ok(statSync(file, { throwIfNoEntry: false }), `${delivered}: missing ${step} copy`);
+    assert.ok(jpegSize(file), `${delivered}: the ${step} copy is not a readable JPEG`);
+  }
+  assert.equal(
+    carAssets.files[delivered],
+    'cars-pass-images',
+    `${delivered}: the map does not file it under the owner record`,
+  );
+  assert.equal(
+    licenceDirectFiles().get(delivered),
+    'cars-pass-images',
+    `${delivered}: the licence tables do not file it under the owner record`,
+  );
+});
+
+/* A stable anchor, not a count. The owner's delivery came with its own map — one row
+   per picture, each with the file name, the storage key, the byte size and the SHA-256 of
+   the bytes he sent. That file is not touched by a delivery, so it still names what must
+   be on disk after one: if a whole batch disappeared from the folder and from the indexes
+   together, this fails on the manifest rather than on a number that moved with it. */
+test('every picture in the owner delivery map is on disk, byte for byte', () => {
+  const map = JSON.parse(
+    readFileSync(path.join(repoRoot, 'docs/licenses/owner-images-2026-12-22.json'), 'utf8'),
+  );
+  assert.ok(Array.isArray(map.pictures) && map.pictures.length > 0, 'the map lists pictures');
+  assert.equal(
+    map.pictures.length,
+    map.checks.rows,
+    'the map and its own checks disagree about how many rows it holds',
+  );
+  for (const picture of map.pictures) {
+    const file = path.join(webRoot, 'public', picture.storage_key.replace(/^\//, ''));
+    assert.ok(statSync(file, { throwIfNoEntry: false }), `${picture.image_file}: missing file`);
+    assert.equal(statSync(file).size, picture.bytes, `${picture.image_file}: byte size moved`);
+    assert.equal(sha256(file), picture.sha256, `${picture.image_file}: the bytes changed`);
+  }
+});
+
+/* What the delivery contract actually promises about derivatives, read off the folder
+   instead of assumed: every picture has an 840 copy, and a 1680 copy exists only where
+   one was produced — the second catalogue delivery carries none (1,242 files), and
+   car-photos.ts already declines to offer a step that is not wider than the one before
+   it. So the rule the test holds is the one the app relies on, not "all three exist". */
+test('every picture has the 840 copy a card is served, and no orphan derivative', () => {
+  const folder = path.join(webRoot, 'public/cars');
+  const direct = readdirSync(folder).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f));
+  const eightForty = new Set(
+    readdirSync(path.join(folder, '840')).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)),
+  );
+  const wider = new Set(
+    readdirSync(path.join(folder, '1680')).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)),
+  );
+  for (const file of direct) assert.ok(eightForty.has(file), `${file}: no 840 copy to serve`);
+  for (const file of eightForty)
+    assert.ok(direct.includes(file), `${file}: 840 copy with no source`);
+  for (const file of wider) {
+    assert.ok(direct.includes(file), `${file}: 1680 copy with no source`);
+    const small = jpegSize(path.join(folder, '840', file));
+    const large = jpegSize(path.join(folder, '1680', file));
+    if (small && large) {
+      assert.ok(large.width > small.width, `${file}: the 1680 step is not wider than the 840`);
+    }
+  }
+});
+
 test('the 54 illustrations of the earlier pass are refused under their own record', () => {
   const generated = Object.entries(carAssets.files).filter(
     ([, id]) => id === 'cars-pass-images-project-renders',
@@ -306,9 +418,19 @@ test('the 54 illustrations of the earlier pass are refused under their own recor
   }
 });
 
-test("the owner's 199 pictures answer to the owner's record, and show under it", () => {
+test("the owner's pictures answer to the owner's record, and show under it", () => {
   const owner = Object.entries(carAssets.files).filter(([, id]) => id === 'cars-pass-images');
-  assert.equal(owner.length, 199);
+  /* The count is the owner record's, not a number in this file: the record grew when the
+     M4 (2026) picture was added to it, and a literal here would fail on the delivery
+     instead of on the disagreement it is meant to catch. */
+  const listedForOwner = [...licenceDirectFiles().values()].filter(
+    (id) => id === 'cars-pass-images',
+  ).length;
+  assert.equal(
+    owner.length,
+    listedForOwner,
+    'the map and the owner record list different numbers of files',
+  );
   for (const [file] of owner) assert.equal(assetIdForFile(file), 'cars-pass-images');
 
   const shown = carPhoto('/cars/image-00dc7a49.jpg', state);

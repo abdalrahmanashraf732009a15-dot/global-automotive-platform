@@ -45,6 +45,12 @@
 #      (trim, engine configuration, transmission, drivetrain, body) with NULLS NOT
 #      DISTINCT, and two rows that already share that key would fail the index build.
 #      The check runs before the transaction is opened, so a collision costs a read.
+#      It counts groups on the four columns that exist before 0057, because body_style
+#      and lifecycle are 0057's own (0057:114-116): body_style nullable, lifecycle NOT
+#      NULL DEFAULT 'active'. Every row present now therefore takes body_style NULL and
+#      lifecycle 'active', and NULLS NOT DISTINCT makes two such rows equal on the
+#      five-column key, so the four-column grouping is the same test. A query naming
+#      body_style here would fail on the schema it is meant to check.
 #   8. A rollback refuses unless the newest applied migration is 0057, and 0057's own
 #      down migration refuses while any row it would strand holds data.
 #
@@ -290,19 +296,33 @@ jobs:
           echo "== sizes"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'trims=' || count(*) from trims;"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'vehicle_configurations=' || count(*) from vehicle_configurations;"
-          echo "== pre-flight: does the five-column key 0057 builds already collide?"
-          dupes="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
-            select count(*) from (
-              select 1 from vehicle_configurations
-              group by trim_id, engine_configuration_id, transmission_id, drivetrain_id, body_style
-              having count(*) > 1
-            ) d;")"
-          echo "colliding configuration groups: ${dupes}"
-          if [ "${dupes}" != "0" ]; then
-            echo "::error::0057 would fail to build uq_vehicle_config: ${dupes} group(s) of configurations already share the five-column key. Nothing was run; decide those rows first."
-            exit 1
+          echo "== pre-flight: would the key 0057 builds collide on the rows that exist now?"
+          # body_style and lifecycle are 0057's own columns: 0057:114-116 adds body_style
+          # nullable and lifecycle NOT NULL DEFAULT 'active'. So before 0057 the table has
+          # neither, and a query that names them would fail on the schema it is meant to
+          # check. Every row that exists now takes body_style NULL and lifecycle 'active',
+          # and NULLS NOT DISTINCT makes two such rows equal on the five-column key, so
+          # grouping by the four columns that do exist is the same test.
+          has_body="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+            select count(*) from information_schema.columns
+            where table_schema = 'public' and table_name = 'vehicle_configurations'
+              and column_name = 'body_style';")"
+          if [ "$has_body" = "1" ]; then
+            echo "vehicle_configurations.body_style exists, so 0057 is already applied: the pre-flight is for a database that has not run it, and it is skipped."
+          else
+            dupes="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+              select count(*) from (
+                select 1 from vehicle_configurations
+                group by trim_id, engine_configuration_id, transmission_id, drivetrain_id
+                having count(*) > 1
+              ) d;")"
+            echo "colliding configuration groups: ${dupes}"
+            if [ "${dupes}" != "0" ]; then
+              echo "::error::0057 would fail to build uq_vehicle_config: ${dupes} group(s) of configurations already share the four columns the new key extends. With body_style NULL and lifecycle active on every existing row, each group collides on the five-column key. Nothing was run; decide those rows first."
+              exit 1
+            fi
+            echo "pre-flight ok: no two configurations share the four columns the new key extends"
           fi
-          echo "pre-flight ok: no two configurations share the key 0057 enforces"
 
       - name: run-0057 - one migration, and only the expected one
         if: inputs.step == 'run-0057'
@@ -320,14 +340,24 @@ jobs:
             echo "::error::refusing to run: the next pending migration is '${next}', not ${NAME_0057}."
             exit 1
           fi
+          # The same pre-flight as the measure stage, for the same reason: body_style is
+          # 0057's own column (0057:116), so it cannot be named before the migration runs.
+          has_body="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+            select count(*) from information_schema.columns
+            where table_schema = 'public' and table_name = 'vehicle_configurations'
+              and column_name = 'body_style';")"
+          if [ "$has_body" = "1" ]; then
+            echo "::error::vehicle_configurations.body_style exists, so 0057 is already applied while the ledger does not say so. Nothing was run."
+            exit 1
+          fi
           dupes="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
             select count(*) from (
               select 1 from vehicle_configurations
-              group by trim_id, engine_configuration_id, transmission_id, drivetrain_id, body_style
+              group by trim_id, engine_configuration_id, transmission_id, drivetrain_id
               having count(*) > 1
             ) d;")"
           if [ "${dupes}" != "0" ]; then
-            echo "::error::0057 would fail to build uq_vehicle_config: ${dupes} group(s) already share the five-column key. Nothing was run."
+            echo "::error::0057 would fail to build uq_vehicle_config: ${dupes} group(s) already share the four columns the new key extends, and with body_style NULL and lifecycle active on every existing row each group collides on the five-column key. Nothing was run."
             exit 1
           fi
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'configs_before=' || count(*) from vehicle_configurations;"

@@ -267,48 +267,49 @@ describe('search', () => {
       transmission: randomUUID(),
       drivetrain: randomUUID(),
     };
-    await db.query(
-      `INSERT INTO manufacturers (id, name, slug) VALUES ($1,'Zynthex Works','wp4-zynthex-works')`,
-      [ids3.manufacturer],
-    );
-    await db.query(
-      `INSERT INTO brands (id, manufacturer_id, name, slug) VALUES ($1,$2,'Zynthex','wp4-zynthex')`,
-      [ids3.brand, ids3.manufacturer],
-    );
-    await db.query(
-      `INSERT INTO vehicle_models (id, brand_id, name, slug, status)
-       VALUES ($1,$2,'Ghostbox','wp4-ghostbox','published')`,
-      [ids3.model, ids3.brand],
-    );
-    await db.query(
-      `INSERT INTO generations (id, model_id, code, start_year) VALUES ($1,$2,'WP4GX1',2025)`,
-      [ids3.generation, ids3.model],
-    );
-    await db.query(
-      `INSERT INTO production_years (id, generation_id, model_id, market_id, model_year)
-       SELECT $1, $2, $3, id, 2025 FROM markets LIMIT 1`,
-      [ids3.year, ids3.generation, ids3.model],
-    );
-    await db.query(`INSERT INTO engines (id, engine_code) VALUES ($1,'WP4ZX')`, [ids3.engine]);
-    await db.query(`INSERT INTO engine_configurations (id, engine_id) VALUES ($1,$2)`, [
-      ids3.engineConfig,
-      ids3.engine,
-    ]);
-    await db.query(`INSERT INTO transmissions (id, code, type) VALUES ($1,'WP4-AT6','automatic')`, [
-      ids3.transmission,
-    ]);
-    await db.query(`INSERT INTO drivetrains (id, code, name) VALUES ($1,'WP4AWD','all wheels')`, [
-      ids3.drivetrain,
-    ]);
-    /* One configuration per trim (uq_vehicle_config_per_trim), one of each shape: both
-       rows present, no transmission, no drivetrain, neither. */
-    const shapes: { transmission: boolean; drivetrain: boolean }[] = [
-      { transmission: true, drivetrain: true },
-      { transmission: false, drivetrain: true },
-      { transmission: true, drivetrain: false },
-      { transmission: false, drivetrain: false },
-    ];
     try {
+      await db.query(
+        `INSERT INTO manufacturers (id, name, slug) VALUES ($1,'Zynthex Works','wp4-zynthex-works')`,
+        [ids3.manufacturer],
+      );
+      await db.query(
+        `INSERT INTO brands (id, manufacturer_id, name, slug) VALUES ($1,$2,'Zynthex','wp4-zynthex')`,
+        [ids3.brand, ids3.manufacturer],
+      );
+      await db.query(
+        `INSERT INTO vehicle_models (id, brand_id, name, slug, status)
+       VALUES ($1,$2,'Ghostbox','wp4-ghostbox','published')`,
+        [ids3.model, ids3.brand],
+      );
+      await db.query(
+        `INSERT INTO generations (id, model_id, code, start_year) VALUES ($1,$2,'WP4GX1',2025)`,
+        [ids3.generation, ids3.model],
+      );
+      await db.query(
+        `INSERT INTO production_years (id, generation_id, model_id, market_id, model_year)
+       SELECT $1, $2, $3, id, 2025 FROM markets LIMIT 1`,
+        [ids3.year, ids3.generation, ids3.model],
+      );
+      await db.query(`INSERT INTO engines (id, engine_code) VALUES ($1,'WP4ZX')`, [ids3.engine]);
+      await db.query(`INSERT INTO engine_configurations (id, engine_id) VALUES ($1,$2)`, [
+        ids3.engineConfig,
+        ids3.engine,
+      ]);
+      await db.query(
+        `INSERT INTO transmissions (id, code, type) VALUES ($1,'WP4-AT6','automatic')`,
+        [ids3.transmission],
+      );
+      await db.query(`INSERT INTO drivetrains (id, code, name) VALUES ($1,'WP4AWD','all wheels')`, [
+        ids3.drivetrain,
+      ]);
+      /* One configuration per trim (uq_vehicle_config_per_trim), one of each shape: both
+       rows present, no transmission, no drivetrain, neither. */
+      const shapes: { transmission: boolean; drivetrain: boolean }[] = [
+        { transmission: true, drivetrain: true },
+        { transmission: false, drivetrain: true },
+        { transmission: true, drivetrain: false },
+        { transmission: false, drivetrain: false },
+      ];
       for (const [index, shape] of shapes.entries()) {
         const trim = await db.query<{ id: string }>(
           `INSERT INTO trims (production_year_id, name) VALUES ($1,$2) RETURNING id`,

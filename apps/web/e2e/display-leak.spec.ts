@@ -42,6 +42,9 @@ type Route = {
   path: string;
   /** The card this route draws a car with, as its own markup names it. */
   card: string;
+  /** The board opens with nothing chosen (T09), so this route draws its card only
+   *  after a car is picked from an empty slot. */
+  pickFirst?: boolean;
 };
 
 const ROUTES: Route[] = [
@@ -52,7 +55,12 @@ const ROUTES: Route[] = [
     path: '/en/search?make=honda',
     card: 'ul.cat-grid > li.vehcard .vehcard-media',
   },
-  { name: 'compare', path: '/en/cars/compare', card: 'ul.cmp-cards > li.cmp-card .cmp-card-media' },
+  {
+    name: 'compare',
+    path: '/en/cars/compare',
+    card: 'ul.cmp-cards > li.cmp-card .cmp-card-media',
+    pickFirst: true,
+  },
   { name: 'cars-ar', path: '/ar/cars', card: 'ul.cat-grid > li.vehcard .vehcard-media' },
 ];
 
@@ -80,6 +88,9 @@ test.describe('the display record does not reach the browser', () => {
       const raw = await response.text();
 
       await page.goto(route.path);
+      if (route.pickFirst) {
+        await page.locator('ul.cmp-cards li.cmp-add select').first().selectOption({ index: 1 });
+      }
       await expect(
         page.locator(route.card).first(),
         `${route.name}: a car card of its own kind is drawn`,

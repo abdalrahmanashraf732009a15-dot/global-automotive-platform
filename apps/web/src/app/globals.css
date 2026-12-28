@@ -7652,6 +7652,14 @@ body:has(.car-provenance) .site-foot {
 .auth-legal a {
   color: var(--gap-fg-dim);
 }
+/* The note's link is the only control on the sign-up screen, and the note's own
+   colour is the dim one: without an underline and a darker colour it reads as
+   more of the sentence. */
+.auth-note a {
+  color: var(--gap-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 @media (max-width: 860px) {
   .auth {
     padding: 0 16px;

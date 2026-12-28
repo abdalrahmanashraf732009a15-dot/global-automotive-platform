@@ -49,6 +49,21 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
     return { ...item, photo: item.photo ?? vehiclePhoto(item, display) };
   });
 
+  /* "Popular comparisons": pairs the catalogue really carries, taken in catalogue
+     order from makes that have more than one model. No pair is invented, and a
+     make with a single model contributes nothing. */
+  const popular: { a: (typeof items)[number]; b: (typeof items)[number] }[] = [];
+  const seenMake = new Set<string>();
+  for (const a of items) {
+    if (popular.length >= 4) break;
+    const key = a.make;
+    if (seenMake.has(key)) continue;
+    const b = items.find((i) => i.make === key && i.model !== a.model && i.id !== a.id);
+    if (!b) continue;
+    seenMake.add(key);
+    popular.push({ a, b });
+  }
+
   return (
     <PageShell>
       <nav className="crumb" aria-label={t('title')}>
@@ -61,6 +76,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
       <CompareBoard
         locale={locale}
         items={items}
+        popular={popular}
         rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
         labels={{
           selected: t.raw('selectedTemplate') as string,
@@ -71,6 +87,8 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
           addHint: t('addHint'),
           remove: t('remove'),
           upTo: t('upTo'),
+          needTwo: t('needTwo'),
+          popular: t('popular'),
           share: t('share'),
           print: t('print'),
           copied: t('copied'),

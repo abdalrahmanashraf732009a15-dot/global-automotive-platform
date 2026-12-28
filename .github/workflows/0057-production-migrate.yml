@@ -31,17 +31,21 @@
 #      a human declaration, not a check of the database host: the job validates only
 #      the shape, refuses anything else, and writes the declaration to the job
 #      summary so the required reviewer records it at approval time.
-#   3. DATABASE_URL must be present for the database steps. It is never printed.
-#   4. The file at the checked-out commit must match the sha256 recorded below. A
+#   3. Evidence that the copy was not merely taken but RESTORED AND READ. The run
+#      refuses unless the operator types RESTORE-TESTED and names where the copy is
+#      together with an ISO-8601 timestamp of the restore test that is not in the
+#      future. A copy nobody has ever restored is a hope, not a restore point.
+#   4. DATABASE_URL must be present for the database steps. It is never printed.
+#   5. The file at the checked-out commit must match the sha256 recorded below. A
 #      mismatch stops the run before any connection to the database is opened.
-#   5. Before an `up`, the next pending migration must be 0057 by name; if production
+#   6. Before an `up`, the next pending migration must be 0057 by name; if production
 #      is behind, the run prints every pending migration and stops without writing.
-#   6. Before an `up`, the pre-flight in the measure step must be re-run and must
+#   7. Before an `up`, the pre-flight in the measure step must be re-run and must
 #      return zero: 0057 makes uq_vehicle_config a five-column key over
 #      (trim, engine configuration, transmission, drivetrain, body) with NULLS NOT
 #      DISTINCT, and two rows that already share that key would fail the index build.
 #      The check runs before the transaction is opened, so a collision costs a read.
-#   7. A rollback refuses unless the newest applied migration is 0057, and 0057's own
+#   8. A rollback refuses unless the newest applied migration is 0057, and 0057's own
 #      down migration refuses while any row it would strand holds data.
 #
 # OWNER SETUP BEFORE THE FIRST RUN (all of it in GitHub Settings)
@@ -67,6 +71,14 @@ on:
         type: string
       restore_point:
         description: 'The restorable copy taken immediately before this run, as "<name> <ISO-8601 timestamp>", for example "neon-branch-2812 2026-12-28T09:00:00Z". A declaration, recorded in the job summary.'
+        required: true
+        type: string
+      restore_verified:
+        description: 'Type RESTORE-TESTED only after that copy was actually restored and read. Anything else stops the run.'
+        required: true
+        type: string
+      restore_evidence:
+        description: 'Where the copy is and when it was restored and read, as "<ref> <ISO-8601 timestamp>", for example "neon-branch-2812 2026-12-28T08:40:00Z". Recorded in the job summary.'
         required: true
         type: string
       step:
@@ -166,7 +178,57 @@ jobs:
             echo "This is a declaration by the person who dispatched the run. The workflow checks the shape of the value, not that the copy exists."
           } >> "$summary"
 
-      - name: 3. Refuse a missing database credential (PRODUCTION_DB_URL)
+      - name: 3. Refuse a run with no evidence that the copy was restored and read
+        env:
+          RESTORE_VERIFIED: ${{ inputs.restore_verified }}
+          RESTORE_EVIDENCE: ${{ inputs.restore_evidence }}
+        run: |
+          set -euo pipefail
+          if [ "$RESTORE_VERIFIED" != "RESTORE-TESTED" ]; then
+            echo "::error::restore_verified must be RESTORE-TESTED. A copy that has not been restored and read is not a restore point. Nothing was run."
+            exit 1
+          fi
+          ts="${RESTORE_EVIDENCE##* }"
+          ref="${RESTORE_EVIDENCE% *}"
+          if [ "$ts" = "$RESTORE_EVIDENCE" ] || [ -z "$ref" ]; then
+            echo '::error::restore_evidence must read "<where the copy is> <ISO-8601 timestamp of the restore test>". Nothing was run.'
+            exit 1
+          fi
+          if ! printf '%s' "$ts" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$'; then
+            echo '::error::the restore-test timestamp in restore_evidence is not ISO-8601. Nothing was run.'
+            exit 1
+          fi
+          if ! date -u -d "$ts" +%s >/dev/null 2>&1; then
+            echo '::error::the restore-test timestamp in restore_evidence does not parse. Nothing was run.'
+            exit 1
+          fi
+          tested_at="$(date -u -d "$ts" +%s)"
+          if [ "$tested_at" -gt "$(date -u +%s)" ]; then
+            echo '::error::the restore test is dated in the future. Nothing was run.'
+            exit 1
+          fi
+          echo "restore evidence accepted: the copy is declared restored and read, and the test is not dated in the future"
+          sanitise() {
+            local v="${1//\`/\'}"
+            v="${v//|//}"
+            v="${v//$'\n'/ }"
+            v="${v//$'\r'/ }"
+            printf '%s' "$v"
+          }
+          summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
+          {
+            echo ""
+            echo "**Restore test**"
+            echo ""
+            echo '```text'
+            echo "copy: $(sanitise "$ref")"
+            echo "restored and read at: $(sanitise "$ts")"
+            echo '```'
+            echo ""
+            echo "Declared by \`${GITHUB_ACTOR:-unknown}\`. The workflow checks the shape and the date, not that the restore happened."
+          } >> "$summary"
+
+      - name: 4. Refuse a missing database credential (PRODUCTION_DB_URL)
         env:
           DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
@@ -177,13 +239,13 @@ jobs:
           fi
           echo "PRODUCTION_DB_URL is present for this step, read here as DATABASE_URL; its value is never printed by this workflow"
 
-      - name: 4. Check out the commit the run was dispatched at
+      - name: 5. Check out the commit the run was dispatched at
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: 5. Verify the bytes of 0057 before any connection is opened
+      - name: 6. Verify the bytes of 0057 before any connection is opened
         run: |
           set -euo pipefail
           if [ ! -f "$F_0057" ]; then
@@ -203,10 +265,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
 
-      - name: 6. Install the locked dependencies the migration runner comes from
+      - name: 7. Install the locked dependencies the migration runner comes from
         run: pnpm install --frozen-lockfile
 
-      - name: 7. A psql client for the assertions
+      - name: 8. A psql client for the assertions
         run: |
           set -euo pipefail
           sudo apt-get update -qq

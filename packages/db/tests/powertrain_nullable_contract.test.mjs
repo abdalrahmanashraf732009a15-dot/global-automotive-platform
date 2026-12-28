@@ -18,6 +18,8 @@ const read = (rel) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)),
 const sql0011 = read('../migrations/0011_search_functions.sql');
 const sql0047 = read('../migrations/0047_nullable_powertrain_refs.sql');
 const sql0048 = read('../migrations/0048_search_catalog_nullable_powertrain.sql');
+const sql0055 = read('../migrations/0055_search_dash_normalize.sql');
+const sql0056 = read('../migrations/0056_search_keeps_null_powertrain.sql');
 const importer = read('../scripts/import-cars-pass.mjs');
 const apiService = read('../../../apps/api/src/vehicles/vehicles.service.ts');
 
@@ -95,6 +97,58 @@ test('0048 down: the reversal is the original 0011 body, byte for byte', () => {
   const base = searchCatalogBodies(sql0011)[0];
   const down = searchCatalogBodies(sql0048)[1];
   assert.deepEqual(down.body, base.body);
+});
+
+// ---------------------------------------------------------------- 0056
+
+test('0056 up: the powertrain joins are LEFT and every powertrain column is coalesced', () => {
+  const candidate = searchCatalogBodies(sql0056);
+  assert.equal(candidate.length, 2, '0056 defines it in both directions');
+  const up = candidate[0].body;
+  assert.equal(
+    up.filter((l) => l.startsWith('    LEFT JOIN transmissions tx')).length,
+    1,
+    'transmissions is read with a LEFT JOIN',
+  );
+  assert.equal(
+    up.filter((l) => l.startsWith('    LEFT JOIN drivetrains dv')).length,
+    1,
+    'drivetrains is read with a LEFT JOIN',
+  );
+
+  /* The join alone is not the fix, and this is the assertion that says so. With the
+     joins made LEFT, `tx.type` is NULL for a record that states no transmission, and a
+     concatenation with a NULL operand is NULL: the powertrain text then matches nothing,
+     which is the 0054 defect wearing a LEFT JOIN. 0056 has to coalesce every operand, in
+     all three places the string is built: the score in `vehicle_matches` and the two
+     predicates under it. 0055 coalesced `tx.name` only, so counting the columns is what
+     separates the two shapes. */
+  const text = up.join('\n');
+  for (const operand of ['coalesce(tx.name', 'coalesce(tx.type', 'coalesce(dv.name']) {
+    assert.equal(text.split(operand).length - 1, 3, `${operand} appears in all three places`);
+  }
+  assert.equal(
+    text.split("coalesce(tx.name, '') || ' ' || coalesce(tx.type, '') || ' ' || coalesce(dv.name)")
+      .length - 1,
+    3,
+    'the powertrain match string is built three times, coalesced every time',
+  );
+  assert.equal(
+    text.includes('|| tx.type'),
+    false,
+    'a powertrain column is concatenated uncoalesced',
+  );
+  assert.equal(
+    text.includes('|| dv.name'),
+    false,
+    'a powertrain column is concatenated uncoalesced',
+  );
+});
+
+test("0056 down: the reversal is 0055's body, byte for byte", () => {
+  const up = searchCatalogBodies(sql0055)[0];
+  const down = searchCatalogBodies(sql0056)[1];
+  assert.deepEqual(down.body, up.body);
 });
 
 // ---------------------------------------------------------------- 0047

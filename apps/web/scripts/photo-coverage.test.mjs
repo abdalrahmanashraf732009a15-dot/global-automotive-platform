@@ -262,7 +262,7 @@ test('every catalogue picture file is mapped to the record that lists it', () =>
   const onDisk = readdirSync(path.join(webRoot, 'public/cars')).filter((f) =>
     /\.(jpe?g|png|webp|avif)$/i.test(f),
   );
-  assert.equal(onDisk.length, 253, 'pictures in apps/web/public/cars');
+  assert.equal(onDisk.length, 254, 'pictures in apps/web/public/cars');
   for (const file of onDisk) assert.ok(carAssets.files[file], `${file}: no record lists it`);
   assert.equal(Object.keys(carAssets.files).length, onDisk.length, 'the map has stray entries');
 
@@ -295,9 +295,13 @@ test('the 54 illustrations of the earlier pass are refused under their own recor
   }
 });
 
-test("the owner's 199 pictures answer to the owner's record, and show under it", () => {
+test("the owner's pictures answer to the owner's record, and show under it", () => {
+  /* 200, not 199: the record lists the 199 catalogue pictures the owner delivered,
+     plus the BMW M4 (2026) picture he supplied and states he made himself. Both are
+     his own files under the same record and the same licence family, so the record
+     lists 200, and the delivered-199 map stays the record of that delivery. */
   const owner = Object.entries(carAssets.files).filter(([, id]) => id === 'cars-pass-images');
-  assert.equal(owner.length, 199);
+  assert.equal(owner.length, 200);
   for (const [file] of owner) assert.equal(assetIdForFile(file), 'cars-pass-images');
 
   const shown = carPhoto('/cars/image-00dc7a49.jpg', state);

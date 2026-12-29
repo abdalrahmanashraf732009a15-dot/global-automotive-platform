@@ -8,7 +8,6 @@ import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
-import { HomeV4 } from '@/components/home-v4/HomeV4';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -184,6 +183,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
      condition, one branch. The English page below is untouched by it, byte for
      byte, because nothing else in this file reads the branch. */
   if (locale === 'ar') {
+    /* Imported here, not at the top of the file: the module's stylesheet is then
+       part of the Arabic branch alone and the English route never loads it. */
+    const { HomeV4 } = await import('@/components/home-v4/HomeV4');
     return (
       <HomeV4
         locale={locale}

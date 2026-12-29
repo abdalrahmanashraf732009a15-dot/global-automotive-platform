@@ -1,27 +1,38 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import type { FeaturedItem } from '@/components/FeaturedVehicles';
+import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
 import s from './home-v4.module.css';
 
 /**
  * The four cards under the brand row.
  *
- * A card carries the picture, the car's own name, one row of three spec chips and
- * the details button, which is what the design draws. Every chip prints a field
- * the record holds; a field the record does not hold prints a dash in the same
- * chip, so the row never reflows and nothing is invented to fill it. There is no
- * price anywhere (order 060 WP56) and no save control: the design's heart would
- * be a new action, and this page adds none.
+ * A card carries the picture, the car's own name, a row of spec chips and the
+ * details button, which is what the design draws. Every chip prints a field the
+ * record holds: a field the record does not hold is left out of the row rather
+ * than drawn as a tile saying it is missing, so a card with one figure shows one
+ * chip. There is no price anywhere (order 060 WP56) and no save control: the
+ * design's heart would be a new action, and this page adds none.
+ *
+ * The record's own enum values are printed through the site's approved labels
+ * (`spec-labels.ts`), never as the stored string: an Arabic card says «بنزين» and
+ * «دفع خلفي», not "petrol" and "RWD". A Latin token that has no approved label
+ * still prints, isolated left-to-right, so an Arabic line keeps its direction.
  */
+
+/** A chip is a figure with its unit, and never a sentence: the car page's spec
+ *  table is where a full engine description belongs. */
 const CHIP_MAX = 16;
 
-function fits(value: string | null | undefined, shown: string[]): string | null {
+function short(value: string | null | undefined): string | null {
   if (!value) return null;
   const trimmed = value.trim();
-  if (!trimmed || shown.includes(trimmed) || trimmed.length > CHIP_MAX) return null;
+  if (!trimmed || trimmed.length > CHIP_MAX) return null;
   return trimmed;
 }
 
-export function FeaturedGrid({
+export async function FeaturedGrid({
   locale,
   items,
   labels,
@@ -36,12 +47,10 @@ export function FeaturedGrid({
     viewAll: string;
     details: string;
     noImage: string;
-    unitHp: string;
-    unitSeconds: string;
-    zeroToHundred: string;
-    dash: string;
   };
 }) {
+  const ui = await getTranslations('ui');
+
   return (
     <section className={s.featured} id="featured" aria-labelledby="v4-featured-title">
       <div className="wrap">
@@ -55,21 +64,38 @@ export function FeaturedGrid({
         </div>
         <ul className={s.cards}>
           {items.map((item) => {
-            const shown: string[] = [];
-            const power = item.powerHp !== null ? `${item.powerHp} ${labels.unitHp}` : null;
-            if (power) shown.push(power);
-            const second =
-              item.zeroToHundred !== null
-                ? `${item.zeroToHundred} ${labels.unitSeconds} ${labels.zeroToHundred}`
-                : (fits(item.drive, shown) ?? fits(item.engine, shown) ?? fits(item.fuel, shown));
-            if (second) shown.push(second);
-            const third =
-              [item.engine, item.fuel, item.drive]
-                .map((v) => fits(v, shown))
-                .filter((v): v is string => Boolean(v))
-                .sort((a, b) => a.length - b.length)[0] ?? null;
-            if (third) shown.push(third);
-            const chips = [power, second, third];
+            /* The chips, in the design's order, and only the ones the record can
+               answer. The second slot prefers the drive the record states, then the
+               engine, then the fuel, so the row is never padded with a blank. */
+            /* The chips the design draws, in its order: the fuel, the engine's
+               capacity, the power. Only fields the record answers are drawn: a
+               value the record does not hold is left out of the row rather than
+               drawn as a tile saying so. The 0-100 time and the drivetrain are not
+               in the design, so they are not drawn at all. */
+            const chips: ReactNode[] = [];
+            const fuel = resolveSpecLabel(specLabel('fuel', item.fuel, 'ar'), ui);
+            if (fuel) {
+              chips.push(
+                <span className={s.chipText}>
+                  {fuel.ltr ? <bdi dir="ltr">{fuel.text}</bdi> : fuel.text}
+                </span>,
+              );
+            }
+            const engine = short(item.engine);
+            if (engine) {
+              chips.push(
+                <span className={s.chipText}>
+                  {/[A-Za-z]/.test(engine) ? <bdi dir="ltr">{engine}</bdi> : engine}
+                </span>,
+              );
+            }
+            if (item.powerHp !== null) {
+              chips.push(
+                <span className={s.chipText}>
+                  {item.powerHp} {ui('unitHp')}
+                </span>,
+              );
+            }
             const href = `/${locale}/cars/${item.id}`;
             return (
               <li key={item.id} className={s.card}>
@@ -98,13 +124,15 @@ export function FeaturedGrid({
                 </Link>
                 <div className={s.cardBody}>
                   <h3 className={s.cardName}>{item.name}</h3>
-                  <ul className={s.specs}>
-                    {chips.map((chip, i) => (
-                      <li key={i} className={s.spec}>
-                        {chip ?? labels.dash}
-                      </li>
-                    ))}
-                  </ul>
+                  {chips.length > 0 ? (
+                    <ul className={s.specs}>
+                      {chips.map((chip, i) => (
+                        <li key={i} className={s.spec}>
+                          {chip}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   <Link className={s.cardCta} prefetch={false} href={href}>
                     {labels.details}
                   </Link>

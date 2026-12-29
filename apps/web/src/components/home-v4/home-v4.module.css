@@ -378,6 +378,10 @@
   list-style: none;
 }
 
+.chipText {
+  display: inline-block;
+}
+
 .spec {
   padding: 4px 9px;
   border: 1px solid var(--gap-line-2);
@@ -597,6 +601,12 @@
   .quickGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  /* Five tiles in two columns leave one alone on the last row; it takes the
+     full width so the block reads as a deliberate 2 + 2 + 1, not a broken grid. */
+  .quickGrid > li:last-child {
+    grid-column: 1 / -1;
   }
 
   .quickCard {

@@ -341,10 +341,6 @@ export async function HomeV4({
           viewAll: ui('featuredAll'),
           details: ui('viewDetails'),
           noImage: ui('noImage'),
-          unitHp: ui('unitHp'),
-          unitSeconds: ui('unitSeconds'),
-          zeroToHundred: ui('specZeroToHundred'),
-          dash: ui('notAvailable'),
         }}
       />
 

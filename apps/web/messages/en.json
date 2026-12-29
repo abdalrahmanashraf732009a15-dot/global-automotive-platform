@@ -893,6 +893,7 @@
       "panelLine2": "with the garage and the studio",
       "panelLede": "Accounts open with the account system, not before it: there is no profile and no saved garage today."
     },
+
     "about": {
       "title": "About VISION",
       "lead": "VISION is an automotive platform bringing together a catalogue and a visual modification studio, built to become the reference for car modification.",
@@ -1803,7 +1804,7 @@
     "quick": {
       "title": "Quick access",
       "compare": "Compare cars",
-      "specs": "Detailed specifications",
+      "specs": "Advanced search",
       "featured": "Featured cars",
       "studio": "360° studio",
       "byBrand": "Search by make"
@@ -1823,7 +1824,7 @@
     "community": {
       "title": "Be part of the VISION community",
       "lede": "A place for visitors to share their experience and questions about cars.",
-      "cta": "Join now"
+      "cta": "Visit the community page"
     },
     "closing": {
       "title": "Explore more of what the platform offers",

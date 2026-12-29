@@ -893,7 +893,6 @@
       "panelLine2": "with the garage and the studio",
       "panelLede": "Accounts open with the account system, not before it: there is no profile and no saved garage today."
     },
-
     "about": {
       "title": "About VISION",
       "lead": "VISION is an automotive platform bringing together a catalogue and a visual modification studio, built to become the reference for car modification.",
@@ -1788,6 +1787,48 @@
       "protection-kit": "Protection kit",
       "spark-plug": "Spark plug",
       "mounting-kit": "Mounting kit"
+    }
+  },
+  "homeV4": {
+    "hero": {
+      "title": "Discover the world of cars",
+      "lede": "One platform for all car data",
+      "searchLabel": "Search the catalogue",
+      "searchPlaceholder": "Search by make, model or specification...",
+      "searchSubmit": "Search",
+      "noteSpecs": "Accurate specifications",
+      "noteTrusted": "Trusted data",
+      "noteCoverage": "Global coverage"
+    },
+    "quick": {
+      "title": "Quick access",
+      "compare": "Compare cars",
+      "specs": "Detailed specifications",
+      "featured": "Featured cars",
+      "studio": "360° studio",
+      "byBrand": "Search by make"
+    },
+    "brands": {
+      "title": "Explore by make"
+    },
+    "featured": {
+      "title": "Selected cars"
+    },
+    "stats": {
+      "title": "Platform figures",
+      "brands": "makes",
+      "models": "models",
+      "workshops": "workshops"
+    },
+    "community": {
+      "title": "Be part of the VISION community",
+      "lede": "A place for visitors to share their experience and questions about cars.",
+      "cta": "Join now"
+    },
+    "closing": {
+      "title": "Explore more of what the platform offers",
+      "lede": "With VISION, your journey into the world of cars starts here.",
+      "cta": "Start now"
     }
   }
 }

@@ -35,44 +35,76 @@ export const SITE_DEFAULT_LOCALE = 'en';
 const LOCAL_ORIGIN = 'http://localhost:3000';
 
 function isLocalHost(host: string): boolean {
-  const h = host.toLowerCase();
+  // `URL.hostname` keeps the brackets on an IPv6 literal, so `[::1]` is normalised
+  // before it is compared: a loopback written either way is the same address.
+  const h = host.toLowerCase().replace(/^\[|\]$/g, '');
   return h === 'localhost' || h === '127.0.0.1' || h === '::1' || h.endsWith('.localhost');
 }
 
-/** An absolute http(s) origin with no path, query or fragment. Null for anything else. */
+/**
+ * An absolute origin with no path, query or fragment, and no credentials.
+ *
+ * Structural only: it answers whether the value is an origin, not whether it is an
+ * allowed one. Which scheme and which host a deployment may publish is decided in
+ * `resolveSiteOrigin`, because that answer depends on the environment - a loopback
+ * address on a local build is honest, and the same address on a deployment is not.
+ * A trailing slash at the root is accepted and normalised away; a path, query,
+ * fragment or credentials are not part of an origin, so a value carrying one is
+ * refused rather than trimmed.
+ */
 export function normaliseOrigin(value: string | undefined): string | null {
   const raw = (value ?? '').trim();
   if (raw === '') return null;
+  let url: URL;
   try {
-    const url = new URL(raw);
-    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-    if (url.pathname !== '/' && url.pathname !== '') return null;
-    if (url.search !== '' || url.hash !== '') return null;
-    return url.origin;
+    url = new URL(raw);
   } catch {
     return null;
   }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+  if (url.username !== '' || url.password !== '') return null;
+  if (url.pathname !== '/' && url.pathname !== '') return null;
+  if (url.search !== '' || url.hash !== '') return null;
+  return url.origin;
 }
 
-/** Vercel hands these as a bare host (`name.vercel.app`), so they are read as https. */
+/**
+ * A host Vercel named for this deployment.
+ *
+ * Vercel hands these as a bare host (`name.vercel.app`), so a value with no scheme
+ * is read as https - the platform's own values are always https. Anything it does
+ * hand over is still checked: an http scheme, a loopback address, credentials, a
+ * path, a query or a fragment is not a deployment's public address, and a platform
+ * value carrying one is refused rather than published. `null` means "this name is
+ * not usable", which lets the caller try the next one instead of failing on it.
+ */
 function vercelOrigin(value: string | undefined): string | null {
   const raw = (value ?? '').trim().replace(/\/+$/, '');
   if (raw === '') return null;
-  return normaliseOrigin(raw.startsWith('http') ? raw : `https://${raw}`);
+  const origin = normaliseOrigin(raw.startsWith('http') ? raw : `https://${raw}`);
+  if (origin === null) return null;
+  const url = new URL(origin);
+  if (url.protocol !== 'https:') return null;
+  if (isLocalHost(url.hostname)) return null;
+  return origin;
 }
 
 /**
  * The address the site calls itself.
  *
- * The order puts the deployment's own identity first, so what a page publishes is
- * what the visitor is actually reading:
+ * `SITE_URL` is asked first, in every environment, because it is the one statement a
+ * person made about this deployment; everything after it is inferred from the host.
+ * The order:
  *
- *  1. a preview deployment answers with its own preview URL (a preview that
- *     published the production address would be claiming to be a page it is not);
- *  2. `SITE_URL`, the public address of the site, set once on the deployment;
+ *  1. `SITE_URL`, the public address of the site, in preview and in production. A
+ *     value that is not an origin fails the build rather than being replaced: an
+ *     address that was written down and is wrong must be reported, not overruled;
+ *  2. a preview deployment answers with its own preview URL, `VERCEL_BRANCH_URL`
+ *     then `VERCEL_URL` (a preview that published the production address would be
+ *     claiming to be a page it is not);
  *  3. `VERCEL_PROJECT_PRODUCTION_URL`, Vercel's own name for the project's
- *     production domain, so a Vercel deployment that never set SITE_URL still
- *     publishes a real address instead of localhost;
+ *     production domain, as a safety net for a production deployment that stated
+ *     nothing - never for a preview;
  *  4. localhost, outside production only: `next dev` runs there, and nothing else
  *     is true of it;
  *  5. a refusal. A production build with no address stops here, whatever the host:
@@ -90,30 +122,54 @@ export function resolveSiteOrigin(env: NodeJS.ProcessEnv = process.env): string 
   const vercelEnv = (env.VERCEL_ENV ?? '').trim();
   const onVercel = (env.VERCEL ?? '').trim() === '1' || vercelEnv !== '';
 
-  if (vercelEnv === 'preview') {
-    const own = vercelOrigin(env.VERCEL_BRANCH_URL) ?? vercelOrigin(env.VERCEL_URL);
-    if (own !== null) return own;
-  }
-
+  // 1. What the deployment says about itself, in every environment. A stated address
+  //    that is not an origin is a mistake to report, never a value to replace: the
+  //    checks below would answer something else and hide it.
   const explicitRaw = (env.SITE_URL ?? '').trim();
   if (explicitRaw !== '') {
     const explicit = normaliseOrigin(explicitRaw);
     if (explicit === null) {
+      // The value is not echoed: a rejected address can carry credentials or a
+      // query, and a build log is not the place for either.
       throw new Error(
-        `site-identity: SITE_URL must be an absolute http(s) origin with no path, query or fragment (got "${explicitRaw}")`,
+        'site-identity: SITE_URL must be an absolute https origin with no path, query, fragment or credentials',
       );
     }
-    if (onVercel && isLocalHost(new URL(explicit).hostname)) {
+    const stated = new URL(explicit);
+    const local = isLocalHost(stated.hostname);
+    if (onVercel && local) {
       throw new Error(
-        `site-identity: SITE_URL is "${explicit}" on a Vercel deployment. A deployment must not publish localhost as its own address.`,
+        'site-identity: SITE_URL names a local address on a Vercel deployment. A deployment must not publish localhost as its own address.',
+      );
+    }
+    // http is honest for a loopback address on a build served locally (a local
+    // `next start`, or CI), and for nothing else: a public site states https.
+    if (stated.protocol === 'http:' && !(local && !onVercel)) {
+      throw new Error(
+        'site-identity: SITE_URL is http. Only a loopback address on a build outside Vercel may state http.',
       );
     }
     return explicit;
   }
 
-  const project = vercelOrigin(env.VERCEL_PROJECT_PRODUCTION_URL);
-  if (project !== null) return project;
+  // 2. A preview publishes the address of the preview. It never borrows the project's
+  //    production domain: a page that names a different host than the one serving it
+  //    tells a crawler it is somewhere else.
+  if (vercelEnv === 'preview') {
+    const own = vercelOrigin(env.VERCEL_BRANCH_URL) ?? vercelOrigin(env.VERCEL_URL);
+    if (own !== null) return own;
+  }
 
+  // 3. A production deployment that stated nothing falls back on Vercel's own name for
+  //    the project's production domain - a safety net, not a preference. Guarded by the
+  //    environment being production, literally: a preview, a development deployment and
+  //    a host that is not Vercel all skip it.
+  if (vercelEnv === 'production') {
+    const project = vercelOrigin(env.VERCEL_PROJECT_PRODUCTION_URL);
+    if (project !== null) return project;
+  }
+
+  // 4. `next dev`, and nothing else, answers localhost.
   if (!production) return LOCAL_ORIGIN;
 
   throw new Error(

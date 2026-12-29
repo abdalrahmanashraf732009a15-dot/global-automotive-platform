@@ -103,7 +103,6 @@ test('a preview deployment answers with its own address, not the production one'
     VERCEL_URL: 'global-automotive-platform-git-fix-seo-abc123.vercel.app',
     VERCEL_BRANCH_URL: 'global-automotive-platform-git-fix-seo.vercel.app',
     VERCEL_PROJECT_PRODUCTION_URL: 'global-automotive-platform-3a95.vercel.app',
-    SITE_URL: 'https://vision.example',
   } as NodeJS.ProcessEnv;
   assert.equal(
     resolveSiteOrigin(env),
@@ -115,18 +114,208 @@ test('a preview deployment answers with its own address, not the production one'
     'https://global-automotive-platform-git-fix-seo-abc123.vercel.app',
     'without a branch alias the deployment URL is the honest answer',
   );
+
+  // A preview that has neither of its own names refuses. It does not borrow the
+  // project's production domain: that would make the page name a host that is not
+  // the one serving it, which is the defect this module exists for.
+  assert.throws(
+    () => resolveSiteOrigin({ ...env, VERCEL_BRANCH_URL: '', VERCEL_URL: '' }),
+    /no public site address/,
+  );
 });
 
-test('SITE_URL has to be an origin, not a URL with a path', () => {
-  assert.equal(normaliseOrigin('https://vision.example'), 'https://vision.example');
-  assert.equal(normaliseOrigin('https://vision.example/'), 'https://vision.example');
-  assert.equal(normaliseOrigin('https://vision.example/ar'), null);
-  assert.equal(normaliseOrigin('vision.example'), null);
-  assert.equal(normaliseOrigin('ftp://vision.example'), null);
-  assert.equal(normaliseOrigin(''), null);
+test('SITE_URL is asked first, in preview as well as production', () => {
+  const preview = {
+    NODE_ENV: 'production',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: 'global-automotive-platform-git-fix-seo-abc123.vercel.app',
+    VERCEL_BRANCH_URL: 'global-automotive-platform-git-fix-seo.vercel.app',
+    VERCEL_PROJECT_PRODUCTION_URL: 'global-automotive-platform-3a95.vercel.app',
+  } as NodeJS.ProcessEnv;
+  assert.equal(
+    resolveSiteOrigin({ ...preview, SITE_URL: 'https://preview.vision.example' }),
+    'https://preview.vision.example',
+    'a stated address beats the host the platform names',
+  );
+  assert.equal(
+    resolveSiteOrigin({ ...preview, SITE_URL: 'https://preview.vision.example/' }),
+    'https://preview.vision.example',
+    'a trailing slash at the root is the same origin',
+  );
+  assert.equal(
+    resolveSiteOrigin({
+      NODE_ENV: 'production',
+      VERCEL_ENV: 'production',
+      SITE_URL: 'https://vision.example',
+      VERCEL_PROJECT_PRODUCTION_URL: 'vision.vercel.app',
+    }),
+    'https://vision.example',
+    'and in production it beats the platform name too',
+  );
+});
+
+test('a stated address that is not an origin fails instead of being replaced', () => {
+  const bad = [
+    'https://vision.example/ar',
+    'https://vision.example/?x=1',
+    'https://vision.example/#top',
+    'https://user:pass@vision.example',
+    'vision.example',
+    'ftp://vision.example',
+  ];
+  for (const value of bad) {
+    assert.equal(normaliseOrigin(value), null, `${value} is not an origin`);
+    assert.throws(
+      () => resolveSiteOrigin({ ...PRODUCTION, SITE_URL: value }),
+      /must be an absolute https origin/,
+      `${value} is reported, not overruled`,
+    );
+  }
+
+  // The refusal names the rule and not the value: a rejected address can carry
+  // credentials, a query or a host, and a build log is not the place for any of them.
   assert.throws(
-    () => resolveSiteOrigin({ ...PRODUCTION, SITE_URL: 'https://vision.example/ar' }),
-    /must be an absolute http\(s\) origin/,
+    () =>
+      resolveSiteOrigin({
+        ...PRODUCTION,
+        SITE_URL: 'https://someone:hunter2@internal.example/ar?token=abc#x',
+      }),
+    (error: unknown) => {
+      const message = (error as Error).message;
+      for (const secret of ['someone', 'hunter2', 'internal.example', 'token', 'abc'])
+        assert.ok(!message.includes(secret), `the refusal does not echo "${secret}"`);
+      return true;
+    },
+  );
+});
+
+test('http is honest only for a loopback address on a build outside Vercel', () => {
+  // A build served on localhost says so with http - a local `next start`, or CI -
+  // and that is true whether or not it calls itself production.
+  assert.equal(
+    resolveSiteOrigin({ ...PRODUCTION, SITE_URL: 'http://localhost:3000' }),
+    'http://localhost:3000',
+  );
+  assert.equal(
+    resolveSiteOrigin({ ...PRODUCTION, SITE_URL: 'http://127.0.0.1:4000' }),
+    'http://127.0.0.1:4000',
+  );
+
+  // A public address over http is refused wherever it is written.
+  assert.throws(
+    () => resolveSiteOrigin({ ...PRODUCTION, SITE_URL: 'http://vision.example' }),
+    /Only a loopback address/,
+  );
+  assert.throws(
+    () => resolveSiteOrigin({ NODE_ENV: 'development', SITE_URL: 'http://vision.example' }),
+    /Only a loopback address/,
+  );
+
+  // And a loopback address on Vercel is refused whatever its scheme.
+  assert.throws(
+    () =>
+      resolveSiteOrigin({
+        ...PRODUCTION,
+        VERCEL_ENV: 'production',
+        SITE_URL: 'http://localhost:3000',
+      }),
+    /must not publish localhost/,
+  );
+});
+
+test('an IPv6 loopback is refused on a Vercel deployment, on http and on https', () => {
+  for (const siteUrl of ['http://[::1]:3000', 'https://[::1]']) {
+    for (const vercelEnv of ['preview', 'production']) {
+      assert.throws(
+        () => resolveSiteOrigin({ ...PRODUCTION, VERCEL_ENV: vercelEnv, SITE_URL: siteUrl }),
+        /must not publish localhost/,
+        `${siteUrl} on ${vercelEnv} is a deployment naming itself`,
+      );
+    }
+  }
+  // Off Vercel the same address is what a local build states for itself.
+  assert.equal(
+    resolveSiteOrigin({ ...PRODUCTION, SITE_URL: 'http://[::1]:3000' }),
+    'http://[::1]:3000',
+  );
+});
+
+test('the project domain is a safety net for production only', () => {
+  const base = {
+    NODE_ENV: 'production',
+    VERCEL_PROJECT_PRODUCTION_URL: 'vision.vercel.app',
+  } as NodeJS.ProcessEnv;
+  assert.equal(
+    resolveSiteOrigin({ ...base, VERCEL_ENV: 'production' }),
+    'https://vision.vercel.app',
+  );
+  assert.throws(
+    () => resolveSiteOrigin({ ...base, VERCEL_ENV: 'preview' }),
+    /no public site address/,
+    'a preview never borrows the production domain',
+  );
+  assert.throws(
+    () => resolveSiteOrigin({ ...base, VERCEL: '1' }),
+    /no public site address/,
+    'the guard is the environment being production, not being on Vercel',
+  );
+});
+
+test('a platform name that is not a usable address is skipped, not published', () => {
+  const preview = {
+    NODE_ENV: 'production',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: 'global-automotive-platform-git-fix-abc123.vercel.app',
+  } as NodeJS.ProcessEnv;
+
+  // A branch name Vercel handed over as http is not publishable, so the deployment
+  // URL answers instead of the preview naming a plain-http host.
+  assert.equal(
+    resolveSiteOrigin({ ...preview, VERCEL_BRANCH_URL: 'http://branch.vercel.app' }),
+    'https://global-automotive-platform-git-fix-abc123.vercel.app',
+  );
+  // A loopback name is not a deployment address either.
+  assert.equal(
+    resolveSiteOrigin({ ...preview, VERCEL_BRANCH_URL: 'localhost:3000' }),
+    'https://global-automotive-platform-git-fix-abc123.vercel.app',
+  );
+  // Both unusable: a preview has nothing honest to publish, so it refuses.
+  assert.throws(
+    () =>
+      resolveSiteOrigin({
+        ...preview,
+        VERCEL_BRANCH_URL: 'http://branch.vercel.app',
+        VERCEL_URL: 'http://deploy.vercel.app',
+      }),
+    /no public site address/,
+  );
+
+  const production = { NODE_ENV: 'production', VERCEL_ENV: 'production' } as NodeJS.ProcessEnv;
+  // The production safety net is held to the same rule.
+  for (const unusable of [
+    'http://vision.vercel.app',
+    'localhost:3000',
+    'https://user:pass@vision.vercel.app',
+    'vision.vercel.app/ar',
+    'vision.vercel.app?x=1',
+    'vision.vercel.app#top',
+  ]) {
+    assert.throws(
+      () => resolveSiteOrigin({ ...production, VERCEL_PROJECT_PRODUCTION_URL: unusable }),
+      /no public site address/,
+      `${unusable} is not published`,
+    );
+  }
+
+  // And the two usable shapes are kept as they are: a bare host read as https, and
+  // an https origin unchanged.
+  assert.equal(
+    resolveSiteOrigin({ ...production, VERCEL_PROJECT_PRODUCTION_URL: 'vision.vercel.app' }),
+    'https://vision.vercel.app',
+  );
+  assert.equal(
+    resolveSiteOrigin({ ...production, VERCEL_PROJECT_PRODUCTION_URL: 'https://vision.example' }),
+    'https://vision.example',
   );
 });
 

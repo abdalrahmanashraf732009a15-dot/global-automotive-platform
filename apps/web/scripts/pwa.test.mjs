@@ -113,12 +113,15 @@ test('cache-first is only for the hashed build files, the rest revalidates (orde
     '/images/',
     '/models/',
     '/hdri/',
-    '/cars/',
     '/studio/',
   ]) {
     assert.ok(revalidate.includes(`'${prefix}'`), `missing ${prefix}`);
   }
   assert.ok(!revalidate.includes('/_next/static/'));
+  /* `/cars/` used to be on this list. The catalogue pictures are answered by the
+     access gate now, and a stored copy answers before the gate is asked, so the
+     path must stay off the list: this assertion is what keeps it off. */
+  assert.ok(!revalidate.includes("'/cars/'"), '/cars/ must not be cached by the worker');
   assert.match(worker, /staleWhileRevalidate\(request, event\)/);
   assert.match(worker, /immutableFromCache\(request, event\)/);
 });

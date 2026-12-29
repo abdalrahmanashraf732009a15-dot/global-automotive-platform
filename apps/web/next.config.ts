@@ -92,6 +92,25 @@ export default withNextIntl(
      * here is one statically imported JSON object per locale, not a request.
      */
     htmlLimitedBots: /.*/,
+    /**
+     * Every catalogue picture goes through the access gate (order 2026-12-29).
+     *
+     * `/cars/*` is a folder in `public`, and a public file is served by the filesystem
+     * before any route can refuse it, so a picture withheld in the database stayed
+     * downloadable at its own URL. `beforeFiles` is the one rewrite position the
+     * framework applies before public files (routing order: headers, redirects, proxy,
+     * beforeFiles, then public files), so the request is answered by
+     * `app/api/media/cars/[...path]/route.ts`, which reads the record and returns 404
+     * when it does not allow the file. The picture is not moved and not deleted: the
+     * same URL serves it again the moment its record allows it.
+     */
+    async rewrites() {
+      return {
+        beforeFiles: [{ source: '/cars/:path*', destination: '/api/media/cars/:path*' }],
+        afterFiles: [],
+        fallback: [],
+      };
+    },
     async headers() {
       return [
         {

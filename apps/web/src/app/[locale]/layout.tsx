@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
 import { FEATURES } from '@/lib/features';
-import { siteOrigin } from '@/lib/site-identity';
+import { resolveSiteOrigin } from '@/lib/site-identity';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
@@ -40,7 +40,7 @@ export async function generateMetadata({
        deployment's own public address, never a fallback to localhost. It is read
        from the environment (lib/site-identity.ts), and a production deployment
        with no address configured refuses to build rather than publish one. */
-    metadataBase: new URL(siteOrigin()),
+    metadataBase: new URL(resolveSiteOrigin()),
     title: { default: m.brand, template: `%s | ${m.brand}` },
     description: m.meta.description,
     applicationName: m.brand,

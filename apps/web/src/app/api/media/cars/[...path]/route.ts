@@ -24,7 +24,10 @@ type Ctx = { params: Promise<{ path: string[] }> };
 export async function GET(request: Request, ctx: Ctx) {
   const { path } = await ctx.params;
   const result = await serveCarsPicture(request, path, { readFacts: readCarsGateFacts });
-  return new NextResponse(result.body, { status: result.status, headers: result.headers });
+  // `serveCarsPicture` hands back a `Uint8Array<ArrayBufferLike>`; `BodyInit` in the
+  // DOM types takes `Uint8Array<ArrayBuffer>`. The bytes are the same buffer either
+  // way - this is the type, not the response, and nothing here rewrites it.
+  return new NextResponse(result.body as BodyInit, { status: result.status, headers: result.headers });
 }
 
 export async function HEAD(request: Request, ctx: Ctx) {

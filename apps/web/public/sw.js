@@ -17,10 +17,13 @@
  *    so the bytes behind a URL never change and a revalidation is a wasted
  *    round trip.
  *  - Everything else the site serves as an asset (`/_next/image`, icons, fonts,
- *    images, cars, models, HDRIs, studio files): stale-while-revalidate. The
+ *    images, models, HDRIs, studio files): stale-while-revalidate. The
  *    cached copy answers at once and a fresh one replaces it in the background,
  *    so a picture or a model that changed upstream is picked up on the next
  *    visit without ever blocking this one.
+ *  - `/cars/`: not intercepted at all (order 2026-12-29). Those pictures are
+ *    answered by the access gate, and a stored copy would answer after the gate
+ *    had withheld one. The request goes to the network and the gate decides.
  *
  * What it refuses to store, on purpose:
  *
@@ -47,8 +50,17 @@
  * lib, so the worker has its own tsconfig.sw.json). The committed public/sw.js
  * is the served bytes; scripts/pwa.test.mjs fails if the two drift apart.
  */
-/** Bump this when the caching rules change; it is what invalidates old caches. */
-const CACHE_VERSION = 'v2';
+/**
+ * Bump this when the caching rules change; it is what invalidates old caches.
+ *
+ * v3 (2026-12-29): `/cars/` left the runtime cache, because those pictures are now
+ * answered by the access gate and a stored copy would outlive a decision to withhold
+ * one. The bump is what clears the copies already on a device: on activate the worker
+ * deletes every cache whose name it does not recognise, so `vision-runtime-v2` and its
+ * pictures go. A device that never opens the site again keeps its copy — see the note
+ * on `/cars/` below.
+ */
+const CACHE_VERSION = 'v3';
 const PRECACHE = `vision-precache-${CACHE_VERSION}`;
 const RUNTIME = `vision-runtime-${CACHE_VERSION}`;
 const CURRENT_CACHES = new Set([PRECACHE, RUNTIME]);
@@ -66,7 +78,22 @@ const PRECACHE_URLS = [
 ];
 /** Hashed by the build: the bytes behind one of these URLs never change. */
 const IMMUTABLE_PREFIXES = ['/_next/static/'];
-/** Everything else the site serves as an asset: serve, then refresh in the background. */
+/**
+ * Everything else the site serves as an asset: serve, then refresh in the background.
+ *
+ * `/cars/` is deliberately absent (order 2026-12-29). A catalogue picture is served
+ * only while its record allows it — `next.config.ts` sends `/cars/*` through the gate
+ * in `app/api/media/cars/[...path]`, which answers 404 the moment the picture's record
+ * withholds it — and a copy this worker stored would answer from the device first and
+ * refresh in the background, so a withheld picture would still be drawn on the next
+ * visit. Not intercepting the path is the rule: the request goes to the network, where
+ * the gate is the only thing that answers.
+ *
+ * What this does not fix, and must not be read as fixing: a device that loaded a
+ * picture before the withholding and never comes back keeps it in its HTTP cache. The
+ * gate sends `max-age=0, must-revalidate`, so any later request revalidates and the
+ * copy is replaced by the 404; but nothing can reach a device that never asks again.
+ */
 const REVALIDATE_PREFIXES = [
     '/_next/image',
     '/icons/',
@@ -74,7 +101,6 @@ const REVALIDATE_PREFIXES = [
     '/images/',
     '/models/',
     '/hdri/',
-    '/cars/',
     '/studio/',
 ];
 /**

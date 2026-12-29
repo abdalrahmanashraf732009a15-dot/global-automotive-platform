@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ContentPage } from '@/components/ContentPage';
 import { ContactForm } from './ContactForm';
+import { pageMetadata } from '@/lib/site-identity';
 
 /* The one real, public contact route the project has today. The tracker address is
  * read from the environment so a future support channel can replace it without
@@ -17,7 +18,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.contact' as never });
-  return { title: t('title' as never), description: t('lead' as never) };
+  return pageMetadata({
+    locale,
+    path: '/contact',
+    title: t('title' as never),
+    description: t('lead' as never),
+  });
 }
 
 export default async function Contact({ params }: { params: Promise<{ locale: string }> }) {

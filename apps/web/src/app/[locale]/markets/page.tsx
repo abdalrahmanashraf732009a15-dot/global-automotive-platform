@@ -11,6 +11,7 @@ import { FEATURES } from '@/lib/features';
 import { MARKET } from '@/lib/market';
 import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
+import { pageMetadata } from '@/lib/site-identity';
 
 /* The rows this page prints, built from the API's own records: the same cars the
    grid and the car pages read, so a market here holds the same cars a visitor sees
@@ -55,7 +56,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.markets' });
-  return { title: t('title'), description: t('lead') };
+  return pageMetadata({
+    locale,
+    path: '/markets',
+    title: t('title'),
+    description: t('lead'),
+  });
 }
 
 /**

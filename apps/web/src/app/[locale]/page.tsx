@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
@@ -8,6 +9,7 @@ import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
+import { pageMetadata } from '@/lib/site-identity';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -26,6 +28,19 @@ import { BrandLogo } from '@/components/BrandLogo';
 type CarRow = VehicleSummary;
 
 const HERO_WORKSHOPS = (workshops as unknown as unknown[]).length;
+
+/* The home page is a route like any other: it names itself as its canonical and
+ * its og:url. It used to inherit the layout's `/<locale>` pair, which was right by
+ * accident while the layout declared one for every page and would be no canonical
+ * at all now that it does not (see lib/site-identity.ts). */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMetadata({ locale });
+}
 
 /* The catalogue is the API's, so this page is rendered per request instead of
    being baked at build time. A build used to succeed without an API only because

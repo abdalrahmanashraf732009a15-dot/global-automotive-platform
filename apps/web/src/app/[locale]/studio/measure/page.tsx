@@ -1,8 +1,23 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import MeasureRunner from '@/components/MeasureRunner';
 import PageShell from '@/components/PageShell';
+import { pageMetadata } from '@/lib/site-identity';
 
 // Deliberately not linked in the nav: this is the owner's measurement tool.
+/* A page like any other as far as a crawler is concerned, so it names itself:
+   before this it inherited the layout's canonical and declared itself a duplicate
+   of the home page (see lib/site-identity.ts). Whether it should be indexable at
+   all is the owner's decision, and this change does not take it. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMetadata({ locale, path: '/studio/measure' });
+}
+
 export default async function StudioMeasure({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);

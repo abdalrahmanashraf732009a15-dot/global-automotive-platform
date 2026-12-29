@@ -7,6 +7,7 @@ import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadPart } from '@/lib/parts-catalogue';
 import { genericNameKey } from '@/lib/part-labels';
+import { pageMetadata } from '@/lib/site-identity';
 
 export const revalidate = 60;
 
@@ -35,12 +36,12 @@ export async function generateMetadata({
   const { part } = loaded;
   const t = await getTranslations({ locale, namespace: 'parts' });
   return {
-    title: part.name,
-    description: `${part.brandName} · ${part.categoryName} · ${part.sku}`,
-    alternates: {
-      canonical: `/${locale}/parts/${slug}`,
-      languages: { ar: `/ar/parts/${slug}`, en: `/en/parts/${slug}` },
-    },
+    ...(await pageMetadata({
+      locale,
+      path: `/parts/${slug}`,
+      title: part.name,
+      description: `${part.brandName} · ${part.categoryName} · ${part.sku}`,
+    })),
     other: {
       'parts-not-verified': part.verificationStatus === 'unverified' ? t('notVerified') : '',
     },

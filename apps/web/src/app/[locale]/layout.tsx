@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
 import { FEATURES } from '@/lib/features';
+import { siteOrigin } from '@/lib/site-identity';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
@@ -34,9 +35,12 @@ export async function generateMetadata({
     home: { lead: string };
     meta: { description: string };
   };
-  const site = process.env.SITE_URL ?? 'http://localhost:3000';
   return {
-    metadataBase: new URL(site),
+    /* The address every relative URL in this metadata resolves against: the
+       deployment's own public address, never a fallback to localhost. It is read
+       from the environment (lib/site-identity.ts), and a production deployment
+       with no address configured refuses to build rather than publish one. */
+    metadataBase: new URL(siteOrigin()),
     title: { default: m.brand, template: `%s | ${m.brand}` },
     description: m.meta.description,
     applicationName: m.brand,
@@ -50,10 +54,6 @@ export async function generateMetadata({
       shortcut: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
       apple: [{ url: '/icons/apple-touch-icon-180.png', sizes: '180x180', type: 'image/png' }],
     },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { ar: '/ar', en: '/en' },
-    },
     openGraph: {
       type: 'website',
       siteName: m.brand,
@@ -61,7 +61,6 @@ export async function generateMetadata({
       description: m.meta.description,
       locale: locale === 'ar' ? 'ar_EG' : 'en_US',
       alternateLocale: locale === 'ar' ? 'en_US' : 'ar_EG',
-      url: `/${locale}`,
     },
     twitter: {
       card: 'summary_large_image',

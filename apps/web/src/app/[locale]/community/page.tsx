@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
+import { pageMetadata } from '@/lib/site-identity';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -15,7 +16,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.community' });
-  return { title: t('title'), description: t('lead') };
+  return pageMetadata({
+    locale,
+    path: '/community',
+    title: t('title'),
+    description: t('lead'),
+  });
 }
 
 /**

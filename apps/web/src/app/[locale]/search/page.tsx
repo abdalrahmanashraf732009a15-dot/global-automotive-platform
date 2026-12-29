@@ -29,6 +29,7 @@ import {
   searchHref,
   type SearchFilters,
 } from '@/lib/search-filters';
+import { pageMetadata } from '@/lib/site-identity';
 
 /**
  * Advanced search (WP13 of order 012).
@@ -62,14 +63,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'search' });
-  return {
+  return pageMetadata({
+    locale,
+    path: '/search',
     title: t('title'),
     description: t('lead'),
-    alternates: {
-      canonical: `/${locale}/search`,
-      languages: { ar: '/ar/search', en: '/en/search' },
-    },
-  };
+  });
 }
 
 export default async function Search({

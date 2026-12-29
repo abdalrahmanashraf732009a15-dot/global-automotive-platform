@@ -6,6 +6,7 @@ import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadParts } from '@/lib/parts-catalogue';
 import { categoryNameKey, genericNameKey } from '@/lib/part-labels';
+import { pageMetadata } from '@/lib/site-identity';
 
 /** One page of the list. The API's own ceiling is 24 for this route, and the page asks
  *  for exactly that so the pager's arithmetic matches what came back. */
@@ -24,11 +25,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'parts' });
-  return {
+  return pageMetadata({
+    locale,
+    path: '/parts',
     title: t('title'),
     description: t('lead'),
-    alternates: { canonical: `/${locale}/parts`, languages: { ar: '/ar/parts', en: '/en/parts' } },
-  };
+  });
 }
 
 /**

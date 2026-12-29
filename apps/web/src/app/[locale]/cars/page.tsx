@@ -17,6 +17,7 @@ import {
   type CatalogueFilters,
   type MakeResolution,
 } from '@/lib/catalogue-filters';
+import { pageMetadata } from '@/lib/site-identity';
 
 /* The page answers one page of a server-filtered list, so it reads the query
    string on the server. That is what makes it a dynamic route: the URL is the
@@ -33,11 +34,12 @@ export async function generateMetadata({
   const home = (await import(`../../../../messages/${locale}.json`)).default as {
     home: { lead: string };
   };
-  return {
+  return pageMetadata({
+    locale,
+    path: '/cars',
     title: t('title'),
     description: home.home.lead,
-    alternates: { canonical: `/${locale}/cars`, languages: { ar: '/ar/cars', en: '/en/cars' } },
-  };
+  });
 }
 
 const NO_FACETS: Facets = {

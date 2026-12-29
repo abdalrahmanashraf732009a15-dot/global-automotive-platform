@@ -16,6 +16,7 @@ import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 import { displayState } from '@/lib/image-display-db';
 import { carTitle } from '@/lib/car-title';
 import { sourceBadgeKey } from '@/lib/source-badge';
+import { pageMetadata } from '@/lib/site-identity';
 
 /* One car page, one source: the API's record for this id. The page used to draw
  * the static snapshot's row when that file held the id and the API's record
@@ -98,16 +99,14 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
   const v = await getVehicleById(id);
   if (!v) return {};
-  return {
+  // No page-level description: this generateMetadata awaits the API, so Next
+  // streams it and the meta tag lands in <body>, where Lighthouse (and some
+  // crawlers) do not count it. The layout's description stays in <head>.
+  return pageMetadata({
+    locale,
+    path: `/cars/${id}`,
     title: carTitle({ year: v.year, make: v.make, model: v.model }),
-    // No page-level description: this generateMetadata awaits the API, so Next
-    // streams it and the meta tag lands in <body>, where Lighthouse (and some
-    // crawlers) do not count it. The layout's description stays in <head>.
-    alternates: {
-      canonical: `/${locale}/cars/${id}`,
-      languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },
-    },
-  };
+  });
 }
 
 /* The one shape this page draws, built from the API's record for the id. Every

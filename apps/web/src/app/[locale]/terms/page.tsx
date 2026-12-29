@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ContentPage } from '@/components/ContentPage';
+import { pageMetadata } from '@/lib/site-identity';
 
 export async function generateMetadata({
   params,
@@ -9,7 +10,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.terms' as never });
-  return { title: t('title' as never), description: t('lead' as never) };
+  return pageMetadata({
+    locale,
+    path: '/terms',
+    title: t('title' as never),
+    description: t('lead' as never),
+  });
 }
 
 export default async function Terms({ params }: { params: Promise<{ locale: string }> }) {

@@ -40,6 +40,7 @@
     "/api/auth/logout": 103,
     "/api/builds/[...path]": 103,
     "/api/contact": 103,
+    "/api/media/cars/[...path]": 103,
     "/api/studio/[...path]": 103,
     "/icon.svg": 0,
     "/robots.txt": 103

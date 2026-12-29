@@ -1,10 +1,16 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import {
   AI_IMAGE_BADGE,
+  DELIVERED_PICTURE_KEYS,
   ImageDisplayRecord,
   isGeneratedLicenseType,
   reasonNamesGeneratedPicture,
+  pictureOrderSql,
   resolveServableImage,
   servableImageSql,
+  servablePictureSql,
 } from './image-display';
 
 /** A displayed photograph: the shape that serves its url with no badge. */
@@ -150,6 +156,97 @@ describe('reasonNamesGeneratedPicture', () => {
   });
 });
 
+describe('servablePictureSql', () => {
+  it('serves no generated picture while the delivered list is empty', () => {
+    const sql = servablePictureSql('i', 'l', []);
+    expect(sql).toContain("coalesce(l.license_type, '') NOT IN ('project_generated', 'generated-image')");
+    expect(sql).not.toContain('storage_key');
+    expect(sql).not.toContain("display_status = 'displayed'");
+  });
+
+  it('asks a generated picture for batch membership, the display decision and a reason', () => {
+    const sql = servablePictureSql('i', 'l', ['/cars/1001.jpg']);
+    expect(sql).toContain("i.storage_key IN ('/cars/1001.jpg')");
+    expect(sql).toContain("i.display_status = 'displayed'");
+    expect(sql).toContain("coalesce(i.display_status_reason, '') ~* '\\m(ai|generated)'");
+  });
+
+  it('keeps a real licensed photograph outside every new condition', () => {
+    const sql = servablePictureSql('i', 'l', ['/cars/1001.jpg']);
+    expect(sql.startsWith("(coalesce(l.license_type, '') NOT IN (")).toBe(true);
+    expect(sql).toContain(' OR (i.storage_key IN (');
+  });
+
+  it('treats a key as data: a quote in it is doubled, never closed', () => {
+    const sql = servablePictureSql('i', 'l', ["/cars/o'brien.jpg"]);
+    expect(sql).toContain("'/cars/o''brien.jpg'");
+    expect(sql).not.toContain("'/cars/o'brien.jpg'");
+  });
+
+  it('takes the aliases the caller uses', () => {
+    const sql = servablePictureSql('vi', 'lic', ['/cars/1001.jpg']);
+    expect(sql).toContain('vi.storage_key IN (');
+    expect(sql).toContain('coalesce(vi.display_status_reason');
+    expect(sql).toContain('coalesce(lic.license_type');
+  });
+});
+
+describe('servablePictureSql: the states that must never serve', () => {
+  const sql = servablePictureSql('i', 'l', ['/cars/1001.jpg']);
+
+  it('cannot serve a withheld or undecided picture: the displayed gate is in the predicate', () => {
+    expect(sql).toContain("i.display_status = 'displayed'");
+    expect(sql).not.toContain("display_status <> 'withheld'");
+  });
+
+  it('matches the key exactly, so a prefix or a pattern cannot widen the list', () => {
+    expect(sql).toContain('i.storage_key IN (');
+    expect(sql).not.toContain('storage_key LIKE');
+    expect(sql).not.toContain('storage_key ~');
+  });
+
+  it('asks for the reason even when the row is displayed', () => {
+    expect(sql).toContain("coalesce(i.display_status_reason, '') ~* '\\m(ai|generated)'");
+  });
+});
+
+describe('servablePictureSql: membership is coupled with the runtime predicate', () => {
+  it('asks the asset row for the key and the image row for the display decision', () => {
+    const sql = servablePictureSql('i', 'l', ['/cars/1001.jpg'], 'm');
+    expect(sql).toContain('m.storage_key IN (');
+    expect(sql).toContain("i.display_status = 'displayed'");
+    expect(sql).not.toContain('i.storage_key IN (');
+  });
+
+  it('a key on its own serves nothing: the display decision and the reason are still required', () => {
+    const sql = servablePictureSql('i', 'l', ['/cars/1001.jpg'], 'm');
+    expect(sql).toContain("i.display_status = 'displayed'");
+    expect(sql).toContain("coalesce(i.display_status_reason, '') ~* '\\m(ai|generated)'");
+  });
+
+  it('carries the delivered list, not a pattern', () => {
+    expect(DELIVERED_PICTURE_KEYS.length).toBe(1441);
+    expect(DELIVERED_PICTURE_KEYS.every((key) => key.startsWith('/cars/'))).toBe(true);
+    expect(DELIVERED_PICTURE_KEYS).toContain('/cars/1001.jpg');
+    expect(DELIVERED_PICTURE_KEYS).toContain('/cars/2242.jpg');
+    expect(DELIVERED_PICTURE_KEYS).not.toContain('/cars/image-525a8fe4.jpg');
+  });
+});
+
+describe('pictureOrderSql', () => {
+  it('puts a real licensed photograph before a generated one', () => {
+    const sql = pictureOrderSql();
+    expect(sql.startsWith("(coalesce(l.license_type, '') IN ('project_generated', 'generated-image')) ASC")).toBe(true);
+    expect(sql).toContain('i.is_primary DESC');
+    expect(sql).toContain('i.sort_order');
+    expect(sql).toContain('i.created_at');
+  });
+
+  it('takes the aliases the caller uses', () => {
+    expect(pictureOrderSql('vi', 'lic')).toContain('(coalesce(lic.license_type');
+  });
+});
+
 describe('servableImageSql', () => {
   const sql = servableImageSql();
 
@@ -171,5 +268,105 @@ describe('servableImageSql', () => {
     expect(custom).toContain("vi.display_status = 'displayed'");
     expect(custom).toContain('lic.license_type IS NULL');
     expect(custom).toContain("coalesce(vi.display_status_reason, '')");
+  });
+});
+
+describe('DELIVERED_PICTURE_KEYS: the generated list and the delivery records', () => {
+  const repo = join(__dirname, '..', '..', '..', '..');
+  const batch1 = JSON.parse(
+    readFileSync(join(repo, 'docs/licenses/owner-images-2026-12-22.json'), 'utf8'),
+  ) as { pictures: { storage_key: string }[] };
+  const batch2 = JSON.parse(
+    readFileSync(join(repo, 'docs/licenses/images.json'), 'utf8'),
+  ) as { assets: { id: string; files: string[] }[] };
+
+  const batch1Keys = batch1.pictures.map((picture) => picture.storage_key);
+  const batch2Keys = batch2.assets
+    .filter((asset) => String(asset.id).startsWith('cars-catalogue-'))
+    .map((asset) => asset.files[0].replace('apps/web/public', ''));
+  const fromRecords = [...new Set([...batch1Keys, ...batch2Keys])].sort();
+
+  it('is exactly the two delivery records, so the list cannot drift from them', () => {
+    expect([...DELIVERED_PICTURE_KEYS].sort()).toEqual(fromRecords);
+  });
+
+  it('holds 1441 keys: 199 from batch 1 and 1242 from batch 2', () => {
+    expect(batch1Keys).toHaveLength(199);
+    expect(batch2Keys).toHaveLength(1242);
+    expect(DELIVERED_PICTURE_KEYS).toHaveLength(1441);
+  });
+
+  it('holds catalogue keys only', () => {
+    expect(DELIVERED_PICTURE_KEYS.filter((key) => !key.startsWith('/cars/'))).toEqual([]);
+  });
+
+  it('leaves out the file that is in neither record', () => {
+    expect(DELIVERED_PICTURE_KEYS).not.toContain('/cars/image-525a8fe4.jpg');
+  });
+
+  it('matches a key whole, so a longer key that starts with a listed one does not count', () => {
+    const listed = DELIVERED_PICTURE_KEYS[0];
+    expect(DELIVERED_PICTURE_KEYS).not.toContain(`${listed}.extra.jpg`);
+    expect(servablePictureSql('i', 'l')).toContain(`'${listed}'`);
+  });
+
+  it('is what the predicate carries when the caller names no list', () => {
+    const sql = servablePictureSql('i', 'l');
+    for (const key of DELIVERED_PICTURE_KEYS) expect(sql).toContain(`'${key}'`);
+  });
+});
+
+describe('pictureOrderSql: the order every real photograph already had', () => {
+  const beforeThisChange = 'i.is_primary DESC, i.sort_order, i.created_at';
+
+  it('keeps the old order untouched after its one new leading term', () => {
+    const sql = pictureOrderSql('i', 'l');
+    expect(sql.endsWith(beforeThisChange)).toBe(true);
+  });
+
+  it('leads with a term that is constant for every licence that is not generated', () => {
+    expect(
+      pictureOrderSql('i', 'l').startsWith(
+        "(coalesce(l.license_type, '') IN ('project_generated', 'generated-image')) ASC, ",
+      ),
+    ).toBe(true);
+  });
+});
+
+describe('servablePictureSql: both display axes, or nothing', () => {
+  const sql = servablePictureSql('i', 'l', ['/cars/1001.jpg'], 'm');
+
+  it('asks the asset row for its own display decision, not only the image row', () => {
+    expect(sql).toContain("i.display_status = 'displayed'");
+    expect(sql).toContain("m.display_status = 'displayed'");
+  });
+
+  it('keeps both display gates inside the generated branch, after the key', () => {
+    const key = sql.indexOf('m.storage_key IN (');
+    const image = sql.indexOf("i.display_status = 'displayed'");
+    const asset = sql.indexOf("m.display_status = 'displayed'");
+    const reason = sql.indexOf('display_status_reason');
+    expect(key).toBeGreaterThan(-1);
+    expect(image).toBeGreaterThan(key);
+    expect(asset).toBeGreaterThan(image);
+    expect(reason).toBeGreaterThan(asset);
+  });
+
+  it('leaves the photograph branch exactly as it was: no display gate on a real licence', () => {
+    const photograph = sql.slice(0, sql.indexOf(' OR ('));
+    expect(photograph).toBe(
+      "(coalesce(l.license_type, '') NOT IN ('project_generated', 'generated-image')",
+    );
+    expect(photograph).not.toContain('display_status');
+  });
+});
+
+describe('pictureOrderSql: the caller names its own aliases', () => {
+  it('takes both aliases through to every term it owns', () => {
+    const sql = pictureOrderSql('vi', 'al');
+    expect(sql.startsWith(
+      "(coalesce(al.license_type, '') IN ('project_generated', 'generated-image')) ASC, ",
+    )).toBe(true);
+    expect(sql.endsWith('vi.is_primary DESC, vi.sort_order, vi.created_at')).toBe(true);
   });
 });

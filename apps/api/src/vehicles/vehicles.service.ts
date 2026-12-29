@@ -2,6 +2,12 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { MediaService } from '../media/media.service';
 import { ArabicNormalizer } from '../search/arabic-normalizer';
+import {
+  DELIVERED_PICTURE_KEYS,
+  isGeneratedLicenseType,
+  pictureOrderSql,
+  servablePictureSql as cataloguePictureSql,
+} from './image-display';
 import { ListVehiclesDto } from './list-vehicles.dto';
 import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 
@@ -189,8 +195,13 @@ LEFT JOIN LATERAL (
   LEFT JOIN asset_licenses l ON l.id = i.license_id
   WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
     AND i.status = 'published' AND i.license_id IS NOT NULL AND license_is_approved(i.license_id)
-    AND ${servablePictureSql('l')}
-  ORDER BY i.is_primary DESC, i.sort_order, i.created_at
+    /* The picture predicate. It asks two rows: the image row for the display
+       decision, and the asset row the foreign key points at for the delivered key.
+       A row that is not proven to be in the delivered list serves nothing, which is
+       the behaviour that was in force before the list existed. The content-level
+       expression above is deliberately left on its own rule. */
+    AND ${cataloguePictureSql('i', 'l', DELIVERED_PICTURE_KEYS, 'm')}
+  ORDER BY ${pictureOrderSql('i', 'l')}
   LIMIT 1
 ) img ON true`;
 
@@ -237,12 +248,14 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   /* The one licensed picture, as the storage key the media table holds, or null. */
   image_key: MediaAssets['storage_key'] | null;
   image_alt: MediaAssets['alt_text'] | null;
-  /* 'project_generated' means an illustration made for this project, which the
-     card has to say out loud; a photograph carries its own licence type. */
+  /* A licence type that means "generated for this project" makes the picture an
+     illustration, which the card has to say out loud; a photograph carries its own
+     licence type. Both spellings count: the database writes 'project_generated'
+     and the manifest writes 'generated-image'. */
   image_license_type: string | null;
 };
 
-function toSummary(r: SummaryRow): VehicleSummary {
+export function toSummary(r: SummaryRow): VehicleSummary {
   return {
     id: r.id,
     make: r.make,
@@ -272,7 +285,7 @@ function toSummary(r: SummaryRow): VehicleSummary {
     topSpeedKmh: r.top_speed_kmh,
     imageKey: r.image_key,
     imageAlt: r.image_alt,
-    imageIllustrative: r.image_license_type === 'project_generated',
+    imageIllustrative: isGeneratedLicenseType(r.image_license_type),
   };
 }
 

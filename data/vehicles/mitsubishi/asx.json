@@ -1,0 +1,405 @@
+{
+ "id": "asx",
+ "make": "mitsubishi",
+ "model": "ASX",
+ "market": "Saudi Arabia",
+ "sources": [
+  {
+   "url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+   "retrieved_at": "2026-12-11",
+   "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa, Al-Esayi Motors)",
+   "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+  }
+ ],
+ "field_status": {
+  "price": {
+   "state": "inconsistent",
+   "checked_at": "2026-12-11",
+   "note": "The page shows the same price (86,836 SAR) for the FWD ML and 4WD ML grades, so price is not recorded."
+  }
+ },
+ "catalog_note": "Three grades re-read on 2026-12-11. No dimensions are published in the grade tables.",
+ "variants": [
+  {
+   "name": "ASX FWD ML 2026MY",
+   "fields": {
+    "engine_description": {
+     "value": "4-Cylinder 2.0-Liter",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX FWD ML 2026MY)"
+    },
+    "displacement_l": {
+     "value": 2.0,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX FWD ML 2026MY)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 4,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX FWD ML 2026MY)"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (petrol engine) (grade ASX FWD ML 2026MY)"
+    },
+    "power_hp": {
+     "value": 148,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Power: 148 HP / 6000 RPM (grade ASX FWD ML 2026MY)",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Power is the engine output (grade ASX FWD ML 2026MY)"
+    },
+    "torque_nm": {
+     "value": 197,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Torque: 197 Nm / 4200 RPM (grade ASX FWD ML 2026MY)",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Torque is the engine output (grade ASX FWD ML 2026MY)"
+    },
+    "transmission": {
+     "value": "INVECS-III CVT",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Transmission: INVECS-III CVT (grade ASX FWD ML 2026MY)"
+    },
+    "transmission_code": {
+     "value": "cvt",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Transmission: INVECS-III CVT (grade ASX FWD ML 2026MY)"
+    },
+    "drivetrain": {
+     "value": "FWD",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Drive Mode: FWD (grade ASX FWD ML 2026MY)"
+    },
+    "drivetrain_code": {
+     "value": "fwd",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Drive Mode: FWD (grade ASX FWD ML 2026MY)"
+    },
+    "fuel_tank_l": {
+     "value": 63,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Fuel tank capacity: 63L (grade ASX FWD ML 2026MY)",
+     "unit": "L"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 13.7,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Fuel Economy : 13.7 Km/L (grade ASX FWD ML 2026MY)",
+     "unit": "km/L"
+    },
+    "model_year": {
+     "value": 2026,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: model title ends with 2026MY (grade ASX FWD ML 2026MY)"
+    }
+   },
+   "equipment": [],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "ground_clearance_mm",
+    "height_mm",
+    "kerb_weight_kg",
+    "length_mm",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "seats",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "tyre_size",
+    "wheel_size_in",
+    "wheelbase_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "ASX 4WD ML 2026MY",
+   "fields": {
+    "engine_description": {
+     "value": "4-Cylinder 2.0-Liter",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX 4WD ML 2026MY)"
+    },
+    "displacement_l": {
+     "value": 2.0,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX 4WD ML 2026MY)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 4,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX 4WD ML 2026MY)"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (petrol engine) (grade ASX 4WD ML 2026MY)"
+    },
+    "power_hp": {
+     "value": 148,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Power: 148 HP / 6000 RPM (grade ASX 4WD ML 2026MY)",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Power is the engine output (grade ASX 4WD ML 2026MY)"
+    },
+    "torque_nm": {
+     "value": 197,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Torque: 197 Nm / 4200 RPM (grade ASX 4WD ML 2026MY)",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Torque is the engine output (grade ASX 4WD ML 2026MY)"
+    },
+    "transmission": {
+     "value": "INVECS-III CVT",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Transmission: INVECS-III CVT (grade ASX 4WD ML 2026MY)"
+    },
+    "transmission_code": {
+     "value": "cvt",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Transmission: INVECS-III CVT (grade ASX 4WD ML 2026MY)"
+    },
+    "drivetrain": {
+     "value": "4WD",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Drive Mode: 4WD (grade ASX 4WD ML 2026MY)"
+    },
+    "drivetrain_code": {
+     "value": "4wd",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Drive Mode: 4WD (grade ASX 4WD ML 2026MY)"
+    },
+    "fuel_tank_l": {
+     "value": 60,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Fuel tank capacity: 60L (grade ASX 4WD ML 2026MY)",
+     "unit": "L"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 13.3,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Fuel Economy : 13.3 Km/L (grade ASX 4WD ML 2026MY)",
+     "unit": "km/L"
+    },
+    "model_year": {
+     "value": 2026,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: model title ends with 2026MY (grade ASX 4WD ML 2026MY)"
+    }
+   },
+   "equipment": [],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "ground_clearance_mm",
+    "height_mm",
+    "kerb_weight_kg",
+    "length_mm",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "seats",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "tyre_size",
+    "wheel_size_in",
+    "wheelbase_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "ASX 4WD HL 2026MY",
+   "fields": {
+    "engine_description": {
+     "value": "4-Cylinder 2.0-Liter",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX 4WD HL 2026MY)"
+    },
+    "displacement_l": {
+     "value": 2.0,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX 4WD HL 2026MY)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 4,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (grade ASX 4WD HL 2026MY)"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Engine Capacity: 4-Cylinder 2.0-Liter (petrol engine) (grade ASX 4WD HL 2026MY)"
+    },
+    "power_hp": {
+     "value": 148,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Power: 148 HP / 6000 RPM (grade ASX 4WD HL 2026MY)",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Power is the engine output (grade ASX 4WD HL 2026MY)"
+    },
+    "torque_nm": {
+     "value": 197,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Torque: 197 Nm / 4200 RPM (grade ASX 4WD HL 2026MY)",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Max Torque is the engine output (grade ASX 4WD HL 2026MY)"
+    },
+    "transmission": {
+     "value": "INVECS-III CVT",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Transmission: INVECS-III CVT (grade ASX 4WD HL 2026MY)"
+    },
+    "transmission_code": {
+     "value": "cvt",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Transmission: INVECS-III CVT (grade ASX 4WD HL 2026MY)"
+    },
+    "drivetrain": {
+     "value": "4WD",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Drive Mode: 4WD (grade ASX 4WD HL 2026MY)"
+    },
+    "drivetrain_code": {
+     "value": "4wd",
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Drive Mode: 4WD (grade ASX 4WD HL 2026MY)"
+    },
+    "fuel_tank_l": {
+     "value": 60,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Fuel tank capacity: 60L (grade ASX 4WD HL 2026MY)",
+     "unit": "L"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 13.3,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: Fuel Economy : 13.3 Km/L (grade ASX 4WD HL 2026MY)",
+     "unit": "km/L"
+    },
+    "model_year": {
+     "value": 2026,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "specs_item: model title ends with 2026MY (grade ASX 4WD HL 2026MY)"
+    }
+   },
+   "equipment": [],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "ground_clearance_mm",
+    "height_mm",
+    "kerb_weight_kg",
+    "length_mm",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "seats",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "tyre_size",
+    "wheel_size_in",
+    "wheelbase_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm"
+   ]
+  }
+ ]
+}

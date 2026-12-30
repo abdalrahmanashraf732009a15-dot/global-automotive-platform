@@ -1,0 +1,309 @@
+{
+  "id": "7",
+  "make": "mg",
+  "model": "7",
+  "market": "Saudi Arabia",
+  "body_style_note": "سيدان فاست باك",
+  "sources": [
+    {
+      "url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "مرجع السوق للمحركات: https://www.mg-sa.com/models/mg-7/",
+  "variants": [
+    {
+      "name": "1.5 Turbo",
+      "fields": {
+        "power_hp": {
+          "value": 185,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power Output (HP) 185 Hp 261 Hp Brake Disc Wiping (BDW) ● ● ● ● Power Tailgate - - - ●",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power Output (HP) 185 Hp 261 Hp Brake Disc Wiping (BDW) ● ● ● ● Power Tailgate - - - ●"
+        },
+        "torque_nm": {
+          "value": 300,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (Nm) 300 Nm 405 Nm Emergency Braking Hazard Warning Lights Control (HAZ) ● ● ● ● Outside rear mirrors with indicators ● ● ● ●",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (Nm) 300 Nm 405 Nm Emergency Braking Hazard Warning Lights Control (HAZ) ● ● ● ● Outside rear mirrors with indicators ● ● ● ●"
+        },
+        "transmission": {
+          "value": "مزدوج القابض، 7 سرعات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission 7DCT 9AT Active Rollover Protection (ARP) ● ● ● ● Electric Tail Wing - - - ●"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powertrain FWD Tyre Pressure Monitoring System (TPMS) ● ● ● ● Rear Defogger ● ● ● ●"
+        },
+        "length_mm": {
+          "value": 4884,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1889,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1447,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2778,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2778 Front Seats (Heated) - - - ●",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1570,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb weight (kg) 1570 Kg 1650 Kg All Windows with Anti-punch (One shot Up & Down) ● ● ● ●",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity (L) 65 L Auto-dimming Inner Rear View Mirror - - - ● Rime Grey ● ● ● ●",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "225/50R18",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires 225/50 R18 245/40 R19 Child Lock & ISOFIX ● ● ● ●"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires 225/50 R18 245/40 R19 Child Lock & ISOFIX ● ● ● ●",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "شاشة 12.3 بوصة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LARGE, HIGH-DEFINITION 12.3-INCH TOUCH SCREEN INFOTAINMENT"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powertrain FWD Tyre Pressure Monitoring System (TPMS) ● ● ● ● Rear Defogger ● ● ● ●"
+        }
+      ]
+    },
+    {
+      "name": "2.0 Turbo",
+      "fields": {
+        "power_hp": {
+          "value": 261,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power Output (HP) 185 Hp 261 Hp Brake Disc Wiping (BDW) ● ● ● ● Power Tailgate - - - ●",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power Output (HP) 185 Hp 261 Hp Brake Disc Wiping (BDW) ● ● ● ● Power Tailgate - - - ●"
+        },
+        "torque_nm": {
+          "value": 405,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (Nm) 300 Nm 405 Nm Emergency Braking Hazard Warning Lights Control (HAZ) ● ● ● ● Outside rear mirrors with indicators ● ● ● ●",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (Nm) 300 Nm 405 Nm Emergency Braking Hazard Warning Lights Control (HAZ) ● ● ● ● Outside rear mirrors with indicators ● ● ● ●"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission 7DCT 9AT Active Rollover Protection (ARP) ● ● ● ● Electric Tail Wing - - - ●"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powertrain FWD Tyre Pressure Monitoring System (TPMS) ● ● ● ● Rear Defogger ● ● ● ●"
+        },
+        "length_mm": {
+          "value": 4884,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1889,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1447,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2778,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2778 Front Seats (Heated) - - - ●",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1650,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb weight (kg) 1570 Kg 1650 Kg All Windows with Anti-punch (One shot Up & Down) ● ● ● ●",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity (L) 65 L Auto-dimming Inner Rear View Mirror - - - ● Rime Grey ● ● ● ●",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "245/40R19",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires 225/50 R18 245/40 R19 Child Lock & ISOFIX ● ● ● ●"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires 225/50 R18 245/40 R19 Child Lock & ISOFIX ● ● ● ●",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "شاشة 12.3 بوصة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LARGE, HIGH-DEFINITION 12.3-INCH TOUCH SCREEN INFOTAINMENT"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powertrain FWD Tyre Pressure Monitoring System (TPMS) ● ● ● ● Rear Defogger ● ● ● ●"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mg/7.json",
+      "superseded_sources": [
+        "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

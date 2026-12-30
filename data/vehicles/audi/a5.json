@@ -1,0 +1,197 @@
+{
+  "id": "a5",
+  "make": "audi",
+  "model": "A5",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    },
+    {
+      "url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "S-Line",
+      "fields": {
+        "power_hp": {
+          "value": 196,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. power output 196 hp at 6000 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 340,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. torque 340 Nm at 2000 - 4000",
+          "unit": "Nm"
+        },
+        "displacement_cc": {
+          "value": 2000,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity (CC) | 2000 cc"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 5"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.8,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration (0 - 100 km/h) | 7٫8",
+          "unit": "s"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Wheel Size | 18",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "Sedan",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Body Style | Sedan"
+        },
+        "boot_capacity_l": {
+          "value": 445,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Rear Trunk Capacity (Liter) | 445",
+          "unit": "L"
+        },
+        "length_mm": {
+          "value": 4829,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 4829",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1860,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1860",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1444,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Height (mm) | 1444",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2892,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2892",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 121,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (mm) | 121",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1820,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Curb Weight (KG) | 1820",
+          "unit": "kg"
+        },
+        "fuel_type": {
+          "value": "ICE (Petrol)",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Powertrain Type | ICE (Petrol)"
+        },
+        "top_speed_kph": {
+          "value": 246,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Speed (Km/h) | 246",
+          "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 58,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity (Litre) | 58",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cylinders | 4"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drive type Front Wheel Drive"
+        },
+        "transmission": {
+          "value": "S tronic، 7 سرعات",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission type 7- speed S tronic"
+        },
+        "tyre_size": {
+          "value": "245/40 R19",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Tire Size | 245/40 R19"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. power output 196 hp at 6000 rpm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. torque 340 Nm at 2000 - 4000"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "electrification",
+        "displacement_l",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "catalog_note": "القوة والعزم وناقل الحركة من كتيّب أودي مصر الرسمي؛ كتيّب أودي مصر يعطي 196 حصانًا عند 6,000 د/د بينما ذكر Contactcars نطاق 4,200–6,000 د/د، فاعتمدت الكتيّب. الأبعاد والوزن والصندوق والاستهلاك من Contactcars. 0–100 في 7.8 ثانية والقصوى 246 كم/س متوافقة بين المصدرين."
+}

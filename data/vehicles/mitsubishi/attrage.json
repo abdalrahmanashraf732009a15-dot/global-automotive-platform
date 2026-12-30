@@ -1,0 +1,145 @@
+{
+  "id": "attrage",
+  "make": "mitsubishi",
+  "model": "Attrage",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "حسب الكتيّب",
+      "fields": {
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪The highly responsive 1.2-liter 3-cylinder MIVEC* engine delivers‬‬ ‫‪INVECS-III CVT‬‬"
+        },
+        "power_ps": {
+          "value": 57,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪an ample maximum output of 57 KW at 6,000 rpm and practical‬‬ ‫‪The INVECS-III* CVT wide-ratio transmission maintains optimal rpm for‬‬",
+          "unit": "kW"
+        },
+        "torque_nm": {
+          "value": 100,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫عملي يبلغ ‪ 100‬نيوتن‪ /‬متر (‪ 10.2‬كجم‪ -‬م) عند ‪ 4,000‬دورة في الدقيقة‪.‬‬ ‫عالية وتوفير ًا في الوقود‪ .‬ستنعم بتسارع وتباطؤ سلس‪ ،‬إضافة إلى نسب‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫عملي يبلغ ‪ 100‬نيوتن‪ /‬متر (‪ 10.2‬كجم‪ -‬م) عند ‪ 4,000‬دورة في الدقيقة‪.‬‬ ‫عالية وتوفير ًا في الوقود‪ .‬ستنعم بتسارع وتباطؤ سلس‪ ،‬إضافة إلى نسب‬"
+        },
+        "transmission": {
+          "value": "INVECS-III CVT",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫المحرك‬ ‫ناقل الحركة ذو التعشيق المستمر ‪INVECS-III CVT‬‬"
+        },
+        "length_mm": {
+          "value": 4305,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length 4305 mm ‫الطول‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1670,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width 1670 mm ‫العرض‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1515,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height 1515 mm ‫اإلرتفاع‬",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 42,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity 42 L )‫سعة خران الوقود (لتر‬",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "185/55R15",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Outer door handles (body colored) • ‫مقابض السيارة الخارجية بنفس لون السيارة‬ 185/55R15 tyres + 15-inch alloy wheels Front grille with red accents"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Outer door handles (body colored) • ‫مقابض السيارة الخارجية بنفس لون السيارة‬ 185/55R15 tyres + 15-inch alloy wheels Front grille with red accents",
+          "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 170,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 170 mm ‫أقصى ارتفاع للسيارة عن األرض‬",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/attrage.json",
+      "superseded_sources": [
+        "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

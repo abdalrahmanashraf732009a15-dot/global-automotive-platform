@@ -1,0 +1,145 @@
+{
+  "id": "cyberster",
+  "make": "mg",
+  "model": "Cyberster",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Trophy RWD",
+      "fields": {
+        "power_hp": {
+          "value": 340,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 340",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 475,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 475",
+          "unit": "Nm"
+        },
+        "seats": {
+          "value": 2,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 2"
+        },
+        "body_style": {
+          "value": "Convertible",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Body Style | Convertible"
+        },
+        "length_mm": {
+          "value": 4535,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 4535",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1913,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1913",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1329,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Height (mm) | 1329",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2690,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2690",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1885,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Curb Weight (KG) | 1885",
+          "unit": "kg"
+        },
+        "fuel_type": {
+          "value": "Electric",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Powertrain Type | Electric"
+        },
+        "drivetrain": {
+          "value": "RWD (Rear-Wheel Drive)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain Type | RWD (Rear-Wheel Drive)"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Wheel Size | 19",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "245/45 R19",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Tire Size | 245/45 R19"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 340"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 475"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

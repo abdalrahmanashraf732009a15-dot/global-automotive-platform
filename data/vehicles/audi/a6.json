@@ -171,7 +171,13 @@
         "page_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
         "accessed_at": "2026-12-04",
         "terms_of_use": "reproduction_prohibited_without_written_approval"
-      }
+      },
+      "not_recorded": [
+        "battery_kwh",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ]
     }
   ],
   "needs_second_source": [],

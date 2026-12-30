@@ -1,0 +1,134 @@
+{
+  "id": "ix2",
+  "make": "bmw",
+  "model": "iX2",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الاستهلاك 16.9 كيلوواط ساعة لكل 100 كم وفق الصفحة. الصفحة الرئيسية للطراز تعرض iX2 eDrive20 والجدول الفني للنسخة xDrive30.",
+  "variants": [
+    {
+      "name": "iX2 xDrive30",
+      "fields": {
+        "power_hp": {
+          "value": 313,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) 1: 230 (313) 1",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) 1: 230 (313) 1"
+        },
+        "torque_nm": {
+          "value": 494,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 494",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 494"
+        },
+        "length_mm": {
+          "value": 4554,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,554 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1845,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,845 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1560,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,560 mm",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2692,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm: 2,692",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2095,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 5: 2,095",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 525,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l: 525–1,400",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 5.6,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s: 5.6",
+          "unit": "s"
+        },
+        "battery_kwh": {
+          "value": 64.8,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh: 64.8",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ]
+}

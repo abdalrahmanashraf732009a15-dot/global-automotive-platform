@@ -1,0 +1,111 @@
+{
+  "id": "x3",
+  "make": "bmw",
+  "model": "X3 (G45)",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "لم أدمج مواصفات فئات أخرى من صفحة المواصفات العامة.",
+  "variants": [
+    {
+      "name": "20 xDrive",
+      "fields": {
+        "power_hp": {
+          "value": 208,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Power 1 | 153 kW (208 hp)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Power 1 | 153 kW (208 hp)"
+        },
+        "torque_nm": {
+          "value": 330,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque 1 | 330 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque 1 | 330 Nm"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.8,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "0-100 km/h | 7.8 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 215,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Vmax | 215 km/h",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/x3.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

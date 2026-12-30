@@ -18,6 +18,11 @@ for f in sorted(root.glob("*/*.json")):
             if k not in FIELDS or not (x.get("source_url", "").startswith("https://") and x.get("retrieved_at") and x.get("evidence")):
                 print("MISSING PROVENANCE", f, v["name"], k)
                 bad += 1
+        for item in v.get("equipment", []):
+            n += 1
+            if not (item.get("source_url", "").startswith("https://") and item.get("retrieved_at") and item.get("evidence") and item.get("value")):
+                print("MISSING PROVENANCE", f, v["name"], "equipment", item.get("value"))
+                bad += 1
         absent = set(FIELDS) - set(v["fields"])
         declared = set(v["unavailable"])
         pending = set(v.get("not_recorded", []))

@@ -1,0 +1,146 @@
+{
+  "id": "arrizo-8",
+  "make": "chery",
+  "model": "Arrizo 8",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.chery-eg.com/en/car/arrizo-8",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "1.6 Turbo",
+      "fields": {
+        "power_hp": {
+          "value": 197,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet"
+        },
+        "torque_nm": {
+          "value": 290,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet"
+        },
+        "transmission": {
+          "value": "مزدوج القابض الرطب، 7 سرعات",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet"
+        },
+        "length_mm": {
+          "value": 4757,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm) 4757",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1832,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm) 1832",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1467,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (Roof Rack) (mm) 1467",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2770,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2770",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1414,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb Weight (kg.) 1414",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 55",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 445,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Volume (L) 445",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chery/arrizo-8.json",
+      "superseded_sources": [
+        "https://www.chery-eg.com/en/car/arrizo-8"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

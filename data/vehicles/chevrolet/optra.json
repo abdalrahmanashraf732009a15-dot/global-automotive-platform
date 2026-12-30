@@ -1,0 +1,291 @@
+{
+  "id": "optra",
+  "make": "chevrolet",
+  "model": "Optra",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "LS",
+      "fields": {
+        "engine_description": {
+          "value": "1,485 سم³",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1485 ١٤٨٥ (cc) ‫ﺳﻌﺔ اﻟﻤﺤﺮك‬"
+        },
+        "displacement_cc": {
+          "value": 1485,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1485 ١٤٨٥ (cc) ‫ﺳﻌﺔ اﻟﻤﺤﺮك‬",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 98,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power (hp) 98 @ 5800 rpm ٩٨ @ ٥٨٠٠ (‫اﻟﻘﺪرة اﻟﻘﺼﻮى )ﺣﺼﺎن \\ دورة ﻓﻲ اﻟﺪﻗﻴﻘﺔ‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power (hp) 98 @ 5800 rpm ٩٨ @ ٥٨٠٠ (‫اﻟﻘﺪرة اﻟﻘﺼﻮى )ﺣﺼﺎن \\ دورة ﻓﻲ اﻟﺪﻗﻴﻘﺔ‬"
+        },
+        "torque_nm": {
+          "value": 140,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (N.m/RPM) 140 @ 3400~4400 ١٤٠ @ ٣٤٠٠~٤٤٠٠ (‫اﻟﻌﺰم )ﻧﻴﻮﺗﻦ ﻣﺘﺮ \\ دوران ﻓﻲ اﻟﺪﻗﻴﻘﺔ‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (N.m/RPM) 140 @ 3400~4400 ١٤٠ @ ٣٤٠٠~٤٤٠٠ (‫اﻟﻌﺰم )ﻧﻴﻮﺗﻦ ﻣﺘﺮ \\ دوران ﻓﻲ اﻟﺪﻗﻴﻘﺔ‬"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission CVT CVT ‫ﻧﺎﻗﻞ اﻟﺤﺮﻛﺔ‬"
+        },
+        "length_mm": {
+          "value": 4490,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm) 4490 ٤٤٩٠ (‫اﻟﻄﻮل )ﻣﻢ‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1695,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm) 1695 ١٦٩٥ (‫اﻟﻌﺮض )ﻣﻢ‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1490,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm) 1490 ١٤٩٠ (‫اﻹرﺗﻔﺎع )ﻣﻢ‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2550,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2550 ٢٥٥٠ (‫ﻗﺎﻋﺪة اﻟﻌﺠﻼت )ﻣﻢ‬",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 45 ٤٥ (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 475,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Spacious Trunk with 475L Capacity ‫ ﻟﺘﺮ‬٤٧٥ ‫ﺻﻨﺪوق اﻷﻣﺘﻌﺔ ﻳﺘﺴﻊ ﻟـ‬",
+          "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheels R15 Steel R15 Alloy (2-Tone) (‫ )ﻟﻮﻧﻴﻦ‬١٥R ‫ﭼﻨﻮط رﻳﺎﺿﻴﺔ‬ ١٥R ‫ﭼﻨﻮط ﺣﺪﻳﺪﻳﺔ‬ ‫ﻋﺠﻼت‬",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "LT",
+      "fields": {
+        "engine_description": {
+          "value": "1,485 سم³",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1485 ١٤٨٥ (cc) ‫ﺳﻌﺔ اﻟﻤﺤﺮك‬"
+        },
+        "displacement_cc": {
+          "value": 1485,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1485 ١٤٨٥ (cc) ‫ﺳﻌﺔ اﻟﻤﺤﺮك‬",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 98,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power (hp) 98 @ 5800 rpm ٩٨ @ ٥٨٠٠ (‫اﻟﻘﺪرة اﻟﻘﺼﻮى )ﺣﺼﺎن \\ دورة ﻓﻲ اﻟﺪﻗﻴﻘﺔ‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power (hp) 98 @ 5800 rpm ٩٨ @ ٥٨٠٠ (‫اﻟﻘﺪرة اﻟﻘﺼﻮى )ﺣﺼﺎن \\ دورة ﻓﻲ اﻟﺪﻗﻴﻘﺔ‬"
+        },
+        "torque_nm": {
+          "value": 140,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (N.m/RPM) 140 @ 3400~4400 ١٤٠ @ ٣٤٠٠~٤٤٠٠ (‫اﻟﻌﺰم )ﻧﻴﻮﺗﻦ ﻣﺘﺮ \\ دوران ﻓﻲ اﻟﺪﻗﻴﻘﺔ‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (N.m/RPM) 140 @ 3400~4400 ١٤٠ @ ٣٤٠٠~٤٤٠٠ (‫اﻟﻌﺰم )ﻧﻴﻮﺗﻦ ﻣﺘﺮ \\ دوران ﻓﻲ اﻟﺪﻗﻴﻘﺔ‬"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission CVT CVT ‫ﻧﺎﻗﻞ اﻟﺤﺮﻛﺔ‬"
+        },
+        "length_mm": {
+          "value": 4490,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm) 4490 ٤٤٩٠ (‫اﻟﻄﻮل )ﻣﻢ‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1695,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm) 1695 ١٦٩٥ (‫اﻟﻌﺮض )ﻣﻢ‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1490,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm) 1490 ١٤٩٠ (‫اﻹرﺗﻔﺎع )ﻣﻢ‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2550,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2550 ٢٥٥٠ (‫ﻗﺎﻋﺪة اﻟﻌﺠﻼت )ﻣﻢ‬",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 45 ٤٥ (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 475,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Spacious Trunk with 475L Capacity ‫ ﻟﺘﺮ‬٤٧٥ ‫ﺻﻨﺪوق اﻷﻣﺘﻌﺔ ﻳﺘﺴﻊ ﻟـ‬",
+          "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheels R15 Steel R15 Alloy (2-Tone) (‫ )ﻟﻮﻧﻴﻦ‬١٥R ‫ﭼﻨﻮط رﻳﺎﺿﻴﺔ‬ ١٥R ‫ﭼﻨﻮط ﺣﺪﻳﺪﻳﺔ‬ ‫ﻋﺠﻼت‬",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Daytime Running Light LED ‫ﻛﺸﺎﻓﺎت اﻹﺿﺎءة اﻟﻨﻬﺎرﻳﺔ ﺑﺘﻘﻨﻴﺔ اﻟـ‬"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chevrolet/optra.json",
+      "superseded_sources": [
+        "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

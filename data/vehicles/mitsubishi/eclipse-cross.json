@@ -1,0 +1,506 @@
+{
+  "id": "eclipse-cross",
+  "make": "mitsubishi",
+  "model": "Eclipse Cross",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "Insport",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Type 16 valve inline 4 cylinder DOHC MIVEC Dual (Direct & Indirect) Injection turbocharged ‫نوع المحرك‬"
+        },
+        "power_hp": {
+          "value": 150,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬"
+        },
+        "transmission": {
+          "value": "CVT بوضع رياضي يحاكي 8 سرعات",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "CVT-Sport mode 8 speed ( with Oil Cooler) )USB 2 ( ‫كار بالي أو أندرويد أوتو‬"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪S-AWC is Mitsubishi Motors' full-time, 4WD-based integrated vehicle‬‬ ‫●عند القيادة على طرق مغطاة بالثلوج‪ ،‬يرجى التأكد من استخدام إطارات خاصة بموسم الشتاء‪.‬‬"
+        },
+        "fuel_tank_l": {
+          "value": 63,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity and Gasoline Rate 63L- Gasoline RON 92 and Above Rear View Camera ■ ■ ‫كاميرا خلفية‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "Insport Plus",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Type 16 valve inline 4 cylinder DOHC MIVEC Dual (Direct & Indirect) Injection turbocharged ‫نوع المحرك‬"
+        },
+        "power_hp": {
+          "value": 150,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬"
+        },
+        "transmission": {
+          "value": "CVT بوضع رياضي يحاكي 8 سرعات",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "CVT-Sport mode 8 speed ( with Oil Cooler) )USB 2 ( ‫كار بالي أو أندرويد أوتو‬"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪S-AWC is Mitsubishi Motors' full-time, 4WD-based integrated vehicle‬‬ ‫●عند القيادة على طرق مغطاة بالثلوج‪ ،‬يرجى التأكد من استخدام إطارات خاصة بموسم الشتاء‪.‬‬"
+        },
+        "fuel_tank_l": {
+          "value": 63,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity and Gasoline Rate 63L- Gasoline RON 92 and Above Rear View Camera ■ ■ ‫كاميرا خلفية‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "Inspire",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Type 16 valve inline 4 cylinder DOHC MIVEC Dual (Direct & Indirect) Injection turbocharged ‫نوع المحرك‬"
+        },
+        "power_hp": {
+          "value": 150,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬"
+        },
+        "transmission": {
+          "value": "CVT بوضع رياضي يحاكي 8 سرعات",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "CVT-Sport mode 8 speed ( with Oil Cooler) )USB 2 ( ‫كار بالي أو أندرويد أوتو‬"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪S-AWC is Mitsubishi Motors' full-time, 4WD-based integrated vehicle‬‬ ‫●عند القيادة على طرق مغطاة بالثلوج‪ ،‬يرجى التأكد من استخدام إطارات خاصة بموسم الشتاء‪.‬‬"
+        },
+        "fuel_tank_l": {
+          "value": 63,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity and Gasoline Rate 63L- Gasoline RON 92 and Above Rear View Camera ■ ■ ‫كاميرا خلفية‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "Instyle",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Type 16 valve inline 4 cylinder DOHC MIVEC Dual (Direct & Indirect) Injection turbocharged ‫نوع المحرك‬"
+        },
+        "power_hp": {
+          "value": 150,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬"
+        },
+        "transmission": {
+          "value": "CVT بوضع رياضي يحاكي 8 سرعات",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "CVT-Sport mode 8 speed ( with Oil Cooler) )USB 2 ( ‫كار بالي أو أندرويد أوتو‬"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪S-AWC is Mitsubishi Motors' full-time, 4WD-based integrated vehicle‬‬ ‫●عند القيادة على طرق مغطاة بالثلوج‪ ،‬يرجى التأكد من استخدام إطارات خاصة بموسم الشتاء‪.‬‬"
+        },
+        "fuel_tank_l": {
+          "value": 63,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity and Gasoline Rate 63L- Gasoline RON 92 and Above Rear View Camera ■ ■ ‫كاميرا خلفية‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "Infinity (New Pack)",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Type 16 valve inline 4 cylinder DOHC MIVEC Dual (Direct & Indirect) Injection turbocharged ‫نوع المحرك‬"
+        },
+        "power_hp": {
+          "value": 150,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max.Power kw (HP)/rpm 110(150)/5500 ‫الطاقة القصوى‬ USB"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m / rpm ) 250/2000-3500 ‫أقصى عزم‬ ‫ إنش تعمل باللمس مع نظام أبل‬8 ‫شاشة سمارت‬"
+        },
+        "transmission": {
+          "value": "CVT بوضع رياضي يحاكي 8 سرعات",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "CVT-Sport mode 8 speed ( with Oil Cooler) )USB 2 ( ‫كار بالي أو أندرويد أوتو‬"
+        },
+        "drivetrain": {
+          "value": "كلي S-AWC",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪S-AWC is Mitsubishi Motors' full-time, 4WD-based integrated vehicle‬‬ ‫●عند القيادة على طرق مغطاة بالثلوج‪ ،‬يرجى التأكد من استخدام إطارات خاصة بموسم الشتاء‪.‬‬"
+        },
+        "fuel_tank_l": {
+          "value": 60,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "60L- Gasoline RON 92 ‫سعة خزان الوقود‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/eclipse-cross.json",
+      "superseded_sources": [
+        "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 5,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

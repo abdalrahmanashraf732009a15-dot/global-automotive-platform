@@ -118,7 +118,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "length_mm": "overall length",
         "wheelbase_mm": "wheelbase",
@@ -126,7 +132,9 @@
         "power_hp": "engine output",
         "torque_nm": "engine torque"
       },
-      "notes": ["the page does not name this trim; no grade was invented"],
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       }

@@ -1,0 +1,616 @@
+{
+  "id": "ls",
+  "make": "lexus",
+  "model": "LS",
+  "market": "Saudi Arabia",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "LS 350 AA",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Hybrid"
+        },
+        "power_hp": {
+          "value": 311,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp"
+        },
+        "torque_nm": {
+          "value": 380,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/5100 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/5100 rpm"
+        },
+        "transmission": {
+          "value": "10-Speed Direct-Shift Automatic",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10-Speed Direct-Shift Automatic"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "length_mm": {
+          "value": 5235,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5235",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1900,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1900",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1460,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1460",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3125,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 3125",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 480,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 480",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "245/45R20",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 12.6,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "12.6 KM/L",
+          "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 250 KM",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 20 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20"
+        }
+      ]
+    },
+    {
+      "name": "LS 500h AH",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Hybrid"
+        },
+        "power_hp": {
+          "value": 354,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "354 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "354 hp"
+        },
+        "torque_nm": {
+          "value": 350,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "350 Nm/5100 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "350 Nm/5100 rpm"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "length_mm": {
+          "value": 5235,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5235",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1900,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1900",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1450,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1450",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3125,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 3125",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 430,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 430",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "245/45R20",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 16.4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16.4 KM/L",
+          "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 250 KM",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 20 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20"
+        }
+      ]
+    },
+    {
+      "name": "LS 500h HH",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Hybrid"
+        },
+        "power_hp": {
+          "value": 354,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "354 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "354 hp"
+        },
+        "torque_nm": {
+          "value": 350,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "350 Nm/5100 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "350 Nm/5100 rpm"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "length_mm": {
+          "value": 5235,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5235",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1900,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1900",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1450,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1450",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3125,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 3125",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 430,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 430",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "245/45R20",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 16.4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16.4 KM/L",
+          "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 250 KM",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 20 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20"
+        }
+      ]
+    },
+    {
+      "name": "LS 500 CC",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Hybrid"
+        },
+        "power_hp": {
+          "value": 415,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "415 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "415 hp"
+        },
+        "torque_nm": {
+          "value": 600,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "600 Nm/1600-4800 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "600 Nm/1600-4800 rpm"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "length_mm": {
+          "value": 5235,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5235",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1900,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1900",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1450,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1450",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3125,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 3125",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 440,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 440",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "245/45R20",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 12.2,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "12.2 KM/L",
+          "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 250 KM",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 20 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 245/45R20"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/lexus/ls.json",
+      "superseded_sources": [
+        "https://www.lexus.com.sa/en/vehicles/ls/full-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 4,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

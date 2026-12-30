@@ -1,0 +1,142 @@
+{
+  "id": "patrol-eg",
+  "make": "nissan",
+  "model": "Patrol",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة 3.8L V6 XE موديل 2026. الطول 5,350 مم مع خطاف القطر، والعرض 2,030 مم بدون المرايا (2,350 بالمرايا لم تُستخدم). الفئات الأعلى SE T2 وSE Titanium وSE PLT City بأوزان وارتفاعات مختلفة قليلًا (2,690 إلى 2,761 كجم)، وهناك نسخة 3.5 لتر توين توربو 425 حصانًا و700 نيوتن متر. الكتالوج لا يذكر تسارعًا ولا استهلاكًا ولا نوع الدفع.",
+  "variants": [
+    {
+      "name": "3.8L V6 XE",
+      "fields": {
+        "engine_description": {
+          "value": "3,799 سم³، 6 أسطوانات، بنزين",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "DIS PLACEM EN T CC 3,799 DISPLA CEM ENT CC 3,492"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "A force to be reckoned with, the V6 Twin-Turbo engine"
+        },
+        "power_hp": {
+          "value": 316,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "316 HP",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "316 HP"
+        },
+        "torque_nm": {
+          "value": 386,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "MAX TO RQ UE ( NET ) 386 N M @ 4,400 RPM MA X TORQUE ( NET ) 700 NM @ 3,600 R PM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "MAX TO RQ UE ( NET ) 386 N M @ 4,400 RPM MA X TORQUE ( NET ) 700 NM @ 3,600 R PM"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "variants and 9-speed automatic transmission are the"
+        },
+        "length_mm": {
+          "value": 5350,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "OV ERA LL LE NGT H W ITH P IN T L E HO OK (MM ) 5,350 BR A KES/ E L EC T RIC PA RKING B RA KE",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 2030,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "OVER ALL W IDTH W IT HOU T MIR ROR S ( MM ) 2,030",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1945,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "OVER ALL HEI GH T ( UN LAD EN ) ( M M) 1945 1955 OVERALL LENGTH W IT H PI NT LE HOOK ( MM) 5,350",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2680,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "CU RB W EI G HT, U NLA DE N KG 2,680 2,690 2,729 2,761 LEG ROOM [ 1ST/2N D/3R D ROW ] ( MM) 1,112 / 995 / 836 ~ 900",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 97,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "20\" MA CHINE CUT F UEL TANK ( LITR E) 97",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "265/70R18",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 275 /60 R 20 275 /50 R 22"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "18\" and 20\" wheels or commanding the urban roads with 22\" wheels,",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

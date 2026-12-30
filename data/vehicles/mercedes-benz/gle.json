@@ -3,251 +3,158 @@
   "make": "mercedes-benz",
   "model": "GLE",
   "market": "Egypt",
+  "body_style_note": "SUV",
   "sources": [
     {
       "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-      "retrieved_at": "2026-12-05",
-      "publisher": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
-      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
-      "terms_of_use": {
-        "position": "unverified",
-        "source_url": null,
-        "retrieved_at": "2026-12-05",
-        "note": "Not read, so nothing is claimed. The legal-notice URL returns no page through the fetch tool, and direct requests to the site's robots.txt and legal paths return HTTP 403 'Access Denied' from its edge, so the terms were not read."
-      }
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
+  "catalog_note": "العرض 2,157 مم بالمرايا. القدرة معروضة كما في جدول المصنّع: 280 كيلوواط للمحرك + 15 كيلوواط من الهجين الخفيف.",
   "variants": [
     {
-      "name": "GLE 450 4MATIC - MY26",
+      "name": "GLE 450 4MATIC",
       "fields": {
-        "body_style": {
-          "value": "SUV",
+        "engine_description": {
+          "value": "2,998 سم³، 6 أسطوانات، بنزين مع هجين خفيف",
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "the model is published under /passengercars/models/suv/gle/ on the same site",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "model_year": {
-          "value": 2026,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "column header 'GLE 450 4MATIC - MY26'",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "fuel_type": {
-          "value": "Super",
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Fuel type | Super",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "electrification": {
-          "value": "Mild Hybrid",
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Hybrid type | Mild Hybrid",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Cylinder | 6",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size | 2,998 cc"
         },
         "displacement_cc": {
           "value": 2998,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
+          "retrieved_at": "2026-12-10",
           "evidence": "Engine size | 2,998 cc",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinder | 6"
         },
         "power_hp": {
           "value": 381,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
+          "retrieved_at": "2026-12-10",
           "evidence": "Power | 280 kW + 15 kW (381 hp + 20 HP)",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "unit": "hp"
         },
         "power_basis": {
-          "value": "engine",
+          "value": "combined",
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "the 381 hp figure is the engine output; the +20 hp in the same cell is the mild-hybrid boost",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power | 280 kW + 15 kW (381 hp + 20 HP)"
         },
         "torque_nm": {
           "value": 500,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
+          "retrieved_at": "2026-12-10",
           "evidence": "Torque | 500 Nm",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "the torque row sits with the engine data, not the electric boost",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque | 500 Nm"
         },
         "transmission": {
-          "value": "9G-TRONIC",
+          "value": "9G-TRONIC أوتوماتيكي",
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Transmission | 9G-TRONIC",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 9G-TRONIC"
         },
         "drivetrain": {
-          "value": "All-wheel drive",
+          "value": "كلي 4MATIC",
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Drive type | All-wheel drive",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "acceleration_0_100_kph_s": {
-          "value": 5.6,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Acceleration (0-62 mph) | 5.6 s",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "top_speed_kph": {
-          "value": 250,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Top speed | 250 km/h",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "length_mm": {
-          "value": 4924,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Length | 4,924 mm",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "width_body_mm": {
-          "value": 2010,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Width (without mirrors) | 2,010 mm",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "width_with_mirrors_mm": {
-          "value": 2157,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Width (with mirrors) | 2,157 mm",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "height_mm": {
-          "value": 1797,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Height | 1,797 mm",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "boot_capacity_l": {
-          "value": 630,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Boot capacity | 630 l",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "retrieved_at": "2026-12-10",
+          "evidence": "The sporty SUV features a fully variable all-wheel drive with off-road driving mode, off-road cockpit and a transparent bonnet."
         },
         "kerb_weight_kg": {
           "value": 2330,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
+          "retrieved_at": "2026-12-10",
           "evidence": "Kerb weight (EU) | 2,330 kg",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
-          "evidence": "Seats | 5",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "unit": "kg"
         },
         "fuel_tank_l": {
           "value": 85,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-          "retrieved_at": "2026-12-05",
+          "retrieved_at": "2026-12-10",
           "evidence": "Tank capacity (series) | 85 L",
-          "hand_entered": true,
-          "page": null,
-          "page_label": "The technical data of the GLE / All technical data (Super)"
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 630,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity | 630 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 5.6,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph) | 5.6 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top speed | 250 km/h",
+          "unit": "km/h"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seats | 5"
         }
       },
-      "unavailable": {
-        "wheelbase_mm": "Not listed in this table.",
-        "transmission_code": "The table prints the marketing name 9G-TRONIC only, no separate code.",
-        "drivetrain_code": "Not listed.",
-        "power_ps": "Only kW and hp are printed.",
-        "displacement_l": "Only cc is printed.",
-        "torque_front_nm": "Not listed.",
-        "torque_rear_nm": "Not listed.",
-        "fuel_consumption_km_per_l": "Not listed in this table.",
-        "price_min": "No price is shown in the fetched page text.",
-        "price_max": "No price is shown in the fetched page text.",
-        "price_currency": "No price is shown in the fetched page text.",
-        "engine_description": "No engine type or engine code row is printed on the page; only engine size and cylinder count are given."
-      },
-      "measurement_definition": "Values as printed in the manufacturer's own technical data table on the Egyptian official site. 0-62 mph is recorded as the 0-100 km/h figure because the manufacturer prints the mph label for that measurement; no conversion was applied to the number.",
-      "notes": "Every value comes from the single table on the page, so no column mapping was needed this time: one variant, one column. Width is recorded twice because the table prints both, with and without mirrors.",
-      "provenance": {
-        "hand_entered": true,
-        "reader": "agent",
-        "method": "official page fetched and read; values copied from the printed table rows"
-      }
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
     }
   ],
-  "needs_second_source": [],
-  "generation": {
-    "code": null,
-    "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
-    "retrieved_at": "2026-12-05",
-    "note": "Not published: the page names the variant and the model year (MY26) but prints no generation code (W167 or otherwise), so none is recorded."
-  }
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mercedes-benz/gle.json",
+      "superseded_sources": [
+        "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
 }

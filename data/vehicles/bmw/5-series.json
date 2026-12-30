@@ -1,0 +1,284 @@
+{
+  "id": "5-series",
+  "make": "bmw",
+  "model": "5 Series",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "أرقام القدرة والعزم كما وردت في جدول المصنّع: لـ520i القيمة الاسمية للمحرك 140 كيلوواط (190 حصانًا) مع هجين خفيف 48 فولت.",
+  "variants": [
+    {
+      "name": "520i",
+      "fields": {
+        "engine_description": {
+          "value": "1,998 سم³، 4 أسطوانات، بنزين مع هجين خفيف 48 فولت",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3 | 1,998"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinders | 4"
+        },
+        "power_hp": {
+          "value": 190,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 190 7",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 190 7"
+        },
+        "torque_nm": {
+          "value": 310,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 310 7",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 310 7"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 5060,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length in mm | 5,060",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1900,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width in mm | 1,900",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1515,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height in mm | 1,515",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2995,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm | 2,995",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1725,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 4 | 1,725",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 60,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel capacity in l | 60",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 520,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l | 520",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.9,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s | 7.9",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 230,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h | 230",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "i5 eDrive40",
+      "fields": {
+        "power_hp": {
+          "value": 340,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 250 (340)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 250 (340)"
+        },
+        "torque_nm": {
+          "value": 400,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 400",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 400"
+        },
+        "length_mm": {
+          "value": 5060,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length in mm | 5,060",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1900,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width in mm | 1,900",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1515,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height in mm | 1,515",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2995,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm | 2,995",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2195,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 4 | 2,195",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l | 490",
+          "unit": "L"
+        },
+        "top_speed_kph": {
+          "value": 193,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electric top speed in km/h | 193",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 81.2,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh | 81.2",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/5-series.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

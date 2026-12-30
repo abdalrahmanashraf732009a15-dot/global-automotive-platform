@@ -1,0 +1,150 @@
+{
+  "id": "s-class",
+  "make": "mercedes-benz",
+  "model": "S-Class",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة S450 4M موديل 2027 (Premium). العرض 1,921 مم بدون المرايا (1,986 مطوية و2,123 بالمرايا لم تُستخدم). نصف قطر الدوران 11.9 م، الحمولة 660 كجم، الوزن الإجمالي 2,845 كجم. الصفحة لا تذكر الإطارات ولا الخلوص الأرضي ولا الاستهلاك.",
+  "variants": [
+    {
+      "name": "S450 4M",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³، 6 أسطوانات، بنزين",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2,998 cc"
+        },
+        "displacement_cc": {
+          "value": 2998,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size: 2,998 cc",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 381,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "280 kW + 17 kW (381 hp + 23 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "280 kW + 17 kW (381 hp + 23 HP)"
+        },
+        "torque_nm": {
+          "value": 560,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "560 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "560 Nm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي 9G-TRONIC، 9 سرعات",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission: 9G-TRONIC"
+        },
+        "length_mm": {
+          "value": 5304,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "5,304 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1921,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,921 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1503,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,503 mm",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2185,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2,185 kg",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 76,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tank capacity (series): 76 L",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 535,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The S-Class Saloon Long offers 535 litres of luggage compartment capacity, while plug-in hybrid models provide 350 litres.",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.9,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph): 4.9 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "250 km/h",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

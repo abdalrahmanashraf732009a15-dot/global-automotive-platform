@@ -1,0 +1,157 @@
+{
+  "id": "x1",
+  "make": "bmw",
+  "model": "X1 (U11)",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "القدرة المعروضة للمحرك الحراري فقط كما وردت في جدول القدرات الاسمية؛ أرقام القدرة الإجمالية والتسارع متباينة بين صفحات BMW مصر.",
+  "variants": [
+    {
+      "name": "sDrive18i",
+      "fields": {
+        "engine_description": {
+          "value": "1,499 سم³، 3 أسطوانات تيربو",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3 | 1,499"
+        },
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinders | 3"
+        },
+        "power_ps": {
+          "value": 100,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 100 (156)",
+          "unit": "kW"
+        },
+        "torque_nm": {
+          "value": 230,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 230",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 230"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 7 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electric top speed in km/h | 170"
+        },
+        "length_mm": {
+          "value": 4500,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length in mm | 4,500",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1845,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width in mm | 1,845",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1642,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height in mm | 1,642",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2692,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm | 2,692",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1500,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 5 | 1,500",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 54,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel capacity in l | 54",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 540,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l | 540–1,600",
+          "unit": "L"
+        },
+        "top_speed_kph": {
+          "value": 215,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h | 215",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/x1.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

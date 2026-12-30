@@ -1,0 +1,134 @@
+{
+  "id": "g-class-electric",
+  "make": "mercedes-benz",
+  "model": "G-Class Electric",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة G 580 with EQ Technology موديل 2027. العرض 1,931 مم بدون المرايا (2,013 مطوية و2,187 بالمرايا لم تُستخدم). الشحن السريع 210 كيلوواط: 10% إلى 80% في 29 دقيقة؛ الشحن المتردد 11 كيلوواط. نصف قطر الدوران 13.6 م، الحمولة 415 كجم، الوزن الإجمالي 3,500 كجم، 5 أبواب. الصفحة لا تذكر الإطارات ولا الخلوص الأرضي ولا المدى.",
+  "variants": [
+    {
+      "name": "G 580 with EQ Technology",
+      "fields": {
+        "power_hp": {
+          "value": 587,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "432 kW (587 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "432 kW (587 HP)"
+        },
+        "torque_nm": {
+          "value": 1164,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,164 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,164 Nm"
+        },
+        "length_mm": {
+          "value": 4624,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,624 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1931,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,931 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1986,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,986 mm",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 3085,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3,085 kg",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 555,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity: 555 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.7,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph): 4.7 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 180,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "180 km/h",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 117.0,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "117 kWh",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ]
+}

@@ -3,242 +3,277 @@
   "make": "toyota",
   "model": "Raize",
   "market": "Saudi Arabia",
+  "body_style_note": "SUV",
   "sources": [
     {
-      "url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-      "retrieved_at": "2026-12-04",
-      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
-      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      "url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
+  "catalog_note": null,
   "variants": [
     {
-      "name": "MODEL-LEVEL",
+      "name": "XLE",
       "fields": {
-        "displacement_l": {
-          "value": 1.2,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.2L, 3-Cylinders",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 3,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.2L, 3-Cylinders"
-        },
-        "engine_description": {
-          "value": "1.2L, 3-Cylinders",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
           "evidence": "Engine: 1.2L, 3-Cylinders"
         },
         "power_hp": {
           "value": 87,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 87 HP",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 87 HP",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 87 HP"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 87 HP"
         },
         "torque_nm": {
           "value": 113,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 113 N.m / 4500 RPM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 113 N.m / 4500 RPM",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 113 N.m / 4500 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 113 N.m / 4500 RPM"
         },
         "transmission": {
           "value": "CVT",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: CVT"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT)"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Wheel Drive (FWD)"
+        },
+        "length_mm": {
+          "value": 4030,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4030 - 1710 - 1635",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1710,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4030 - 1710 - 1635",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1635,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4030 - 1710 - 1635",
+          "unit": "mm"
         },
         "fuel_tank_l": {
           "value": 36,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (Liter): 36 L",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 36L",
           "unit": "L"
         },
-        "model_year": {
-          "value": 2024,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
+        "tyre_size": {
+          "value": "205/65R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16 inch Alloy Wheel: Tires Size: 205/65R16"
         },
-        "transmission_code": {
-          "value": "cvt",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: CVT",
-          "derived_from": "transmission"
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16 inch Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 21.1,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Consumption: 21.1 Km/L",
+          "unit": "km/L"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
+        "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "drivetrain",
-        "length_mm",
-        "width_body_mm",
+        "transmission_code",
+        "drivetrain_code",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
         "seats",
-        "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
-        "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output (engine output)",
-        "torque_nm": "engine torque (engine torque)",
-        "fuel_tank_l": "published tank capacity for that body"
-      },
-      "notes": ["the page does not name this trim; no grade was invented"]
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
     },
     {
-      "name": "Limited",
+      "name": "LIMITED",
       "fields": {
-        "displacement_l": {
-          "value": 1.0,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.0L Turbo, 3-Cylinders",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 3,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.0L Turbo, 3-Cylinders"
-        },
-        "engine_description": {
-          "value": "1.0L Turbo, 3-Cylinders",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.0L Turbo, 3-Cylinders"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.2L, 3-Cylinders"
         },
         "power_hp": {
           "value": 97,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 97 HP",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 97 HP",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 97 HP"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 97 HP"
         },
         "torque_nm": {
           "value": 140,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 140 N.m / 2400-4000 RPM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 140 N.m / 2400-4000 RPM",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 140 N.m / 2400-4000 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 140 N.m / 2400-4000 RPM"
         },
         "transmission": {
           "value": "CVT",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: CVT"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT)"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Wheel Drive (FWD)"
+        },
+        "length_mm": {
+          "value": 4030,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4030 - 1710 - 1635",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1710,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4030 - 1710 - 1635",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1635,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4030 - 1710 - 1635",
+          "unit": "mm"
         },
         "fuel_tank_l": {
           "value": 36,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (Liter): 36 L",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 36L",
           "unit": "L"
         },
-        "model_year": {
-          "value": 2024,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
+        "tyre_size": {
+          "value": "205/60R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "17 inch Alloy Wheel: Tires Size: 205/60R17"
         },
-        "transmission_code": {
-          "value": "cvt",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: CVT",
-          "derived_from": "transmission"
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "17 inch Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 20.6,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Consumption: 20.6 Km/L",
+          "unit": "km/L"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
+        "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "drivetrain",
-        "length_mm",
-        "width_body_mm",
+        "transmission_code",
+        "drivetrain_code",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
         "seats",
-        "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
-        "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output (engine output)",
-        "torque_nm": "engine torque (engine torque)",
-        "fuel_tank_l": "published tank capacity for that body"
-      },
-      "notes": [],
-      "trim_list": ["Limited"]
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
     }
   ],
-  "needs_second_source": [],
-  "field_status": {
-    "price": {
-      "price_source_type": "distributor",
-      "distributor": "Abdul Latif Jameel (ALJ)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/raize.json",
+      "superseded_sources": [
+        "https://www.toyota.com.sa/en/vehicles/raize/raize-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  }
+  ]
 }

@@ -72,7 +72,14 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification", "drivetrain_code"],
+      "not_recorded": [
+        "battery_kwh",
+        "drivetrain_code",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "torque_nm": "engine torque"
       },
@@ -80,7 +87,9 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": ["model-level (page lists no per-trim spec table)"]
+      "trim_list": [
+        "model-level (page lists no per-trim spec table)"
+      ]
     }
   ],
   "field_status": {

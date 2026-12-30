@@ -1,0 +1,140 @@
+{
+  "id": "ix1",
+  "make": "bmw",
+  "model": "iX1",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الاستهلاك 16 إلى 17.2 كيلوواط ساعة لكل 100 كم والمدى 460 إلى 516 كم وفق WLTP بحسب الصفحة. لا تُذكر الإطارات ولا الخلوص الأرضي ولا عدد المقاعد.",
+  "variants": [
+    {
+      "name": "iX1 eDrive20",
+      "fields": {
+        "power_hp": {
+          "value": 204,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 150 (204)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 150 (204)"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 250",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 250"
+        },
+        "length_mm": {
+          "value": 4500,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,500 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1845,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,845 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1616,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,616 mm",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2692,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm: 2,692",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1940,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 4: 1,940",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l: 490 –1,495",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 8.6,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s: 8.6",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 170,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h: 170",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 64.8,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh: 64.8",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ]
+}

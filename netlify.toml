@@ -1,0 +1,23 @@
+# Preview configuration for Netlify. Configuration only: this file creates no site,
+# links no account and connects no domain. A deploy happens only after the owner links
+# this repository to a Netlify project, and a production deploy only on the owner's word.
+#
+# publish is the Next.js build output, so the deploy needs Netlify's Next.js runtime.
+# It is not a static directory; a static route would need `output: 'export'` in
+# apps/web/next.config.ts, which is a product decision and is not taken here.
+[build]
+  command = "pnpm build"
+  publish = "apps/web/.next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "10.9"
+
+# The same four headers vercel.json sets, so a preview reads the same on either host.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

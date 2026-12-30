@@ -48,6 +48,10 @@ function fakeDb(applied = 2): FakeDb {
 
 function service(options: { redis?: Redis | null; mediaDir?: string; applied?: number } = {}) {
   const mediaDir = options.mediaDir ?? mkdtempSync(join(tmpdir(), 'gap-health-'));
+  /* The media check reads MEDIA_DIR, not a default path: a deployment that does not set it has
+     no uploads, and the check says so instead of reporting a missing directory as a failure.
+     Tests that want it up point it at a directory that exists. */
+  process.env.MEDIA_DIR = mediaDir;
   const fake = fakeDb(options.applied ?? 2);
   const metrics = new MetricsRegistry();
   return {
@@ -86,6 +90,30 @@ describe('HealthService', () => {
     // alert on it cannot fire.
     expect(scrape).not.toContain('health_check_status{check="redis"}');
     expect(scrape).toContain('health_checks_total{check="redis",status="skipped"} 1');
+  });
+
+  it('reports a deployment with no media directory as core up and degraded, not as a failure', async () => {
+    const { health, metrics } = service();
+    delete process.env.MEDIA_DIR;
+    const report = await health.run();
+    const media = report.checks.find((c) => c.name === 'media_storage');
+    expect(media).toMatchObject({ status: 'skipped' });
+    expect(media?.detail).toContain('MEDIA_DIR is not set');
+    /* Uploads are not part of what the catalogue needs, so the service is up on its core and
+       the optional dependency is reported rather than hidden. */
+    expect(report.core).toBe('up');
+    expect(report.database).toBe('up');
+    expect(report.status).toBe('ok');
+    expect(metrics.render()).not.toContain('health_check_status{check="media_storage"}');
+  });
+
+  it('still fails the media check when MEDIA_DIR is set to something unusable', async () => {
+    const { health } = service({ mediaDir: join(tmpdir(), 'gap-health-missing-directory') });
+    process.env.MEDIA_DIR = join(tmpdir(), 'gap-health-missing-directory');
+    const report = await health.run();
+    expect(report.checks.find((c) => c.name === 'media_storage')).toMatchObject({ status: 'down' });
+    expect(report.core).toBe('up');
+    expect(report.status).toBe('degraded');
   });
 
   it('fails the migrations check when the database has fewer than this build ships', async () => {

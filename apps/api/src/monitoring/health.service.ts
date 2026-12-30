@@ -38,6 +38,8 @@ export interface HealthCheck {
 
 export interface HealthReport {
   status: 'ok' | 'degraded';
+  /** The dependencies the catalogue cannot be served without: database and migrations. */
+  core: 'up' | 'down';
   database: 'up' | 'down';
   build: string;
   uptimeSeconds: number;
@@ -84,8 +86,15 @@ export class HealthService {
       await this.check('media_storage', () => this.mediaDetail()),
     ];
     const databaseDown = checks.some((c) => c.name === 'database' && c.status === 'down');
+    /* Core is what nothing can be answered without. The rest are reported, exported to metrics
+       and left out of this line, so a deployment with uploads off is core up and degraded, not
+       an unexplained failure. */
+    const coreDown = checks.some(
+      (c) => (c.name === 'database' || c.name === 'migrations') && c.status === 'down',
+    );
     return {
       status: checks.some((c) => c.status === 'down') ? 'degraded' : 'ok',
+      core: coreDown ? 'down' : 'up',
       database: databaseDown ? 'down' : 'up',
       build: this.cfg.buildSha,
       uptimeSeconds: Math.round(process.uptime()),
@@ -168,8 +177,17 @@ export class HealthService {
     return `redis ${this.redis.status}`;
   }
 
-  /** Uploads fail loudly when this is wrong, so it is worth answering. */
+  /**
+   * Uploads fail loudly when this is wrong, so it is worth answering - but the catalogue is
+   * served without it. A deployment that never sets MEDIA_DIR has no media directory and no
+   * uploads, and calling that "down" reported a degraded service for a dependency it does not
+   * have. The distinction is the one the rate-limit store already makes: not configured is
+   * `skipped`, configured and unusable is `down`, so a typo in a real MEDIA_DIR still shows.
+   */
   private async mediaDetail(): Promise<string> {
+    if (!process.env.MEDIA_DIR) {
+      throw new SkippedCheck('MEDIA_DIR is not set: uploads disabled');
+    }
     await access(this.cfg.mediaDir, constants.W_OK);
     return `writable: ${this.cfg.mediaDir}`;
   }

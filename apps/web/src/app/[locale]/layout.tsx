@@ -140,7 +140,7 @@ export default async function LocaleLayout({
     { href: `/${locale}/cars`, label: w.nav.explore },
     { href: `/${locale}/workshops`, label: w.nav.workshops },
     ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
-    { href: `/${locale}/community`, label: w.nav.community },
+    ...(FEATURES.COMMUNITY ? [{ href: `/${locale}/community`, label: w.nav.community }] : []),
   ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
@@ -270,13 +270,6 @@ export default async function LocaleLayout({
                     {w.langShort} — {w.langLabel}
                   </span>
                 </Link>
-                <span
-                  className="btn primary top-btn"
-                  aria-disabled="true"
-                  title={m.ui.accountsClosed}
-                >
-                  {w.nav.signup}
-                </span>
                 <MobileMenu label={w.nav.menu} navLabel={w.nav.label} links={navItems} />
               </div>
             </div>

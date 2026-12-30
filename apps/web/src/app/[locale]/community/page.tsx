@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
+import { FEATURES } from '@/lib/features';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -31,6 +33,10 @@ export async function generateMetadata({
 export default async function Community({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  /* Community is deferred: with FEATURES.COMMUNITY off the address answers 404
+     and no link points here. The page, its messages and its styles stay in the
+     build until the scope opens. */
+  if (!FEATURES.COMMUNITY) notFound();
   const t = await getTranslations({ locale, namespace: 'pages.community' });
   const nav = await getTranslations({ locale, namespace: 'werks.nav' });
   const tabs = t.raw('tabs') as string[];

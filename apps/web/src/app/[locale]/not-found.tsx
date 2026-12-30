@@ -3,6 +3,14 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 
+/* The one route that must not describe itself as a page.
+ *
+ * No canonical and no hreflang: the URL does not exist, so a canonical would send a
+ * crawler to a page that is not there, and an alternate would advertise that non-page
+ * in two languages. Both used to arrive from the locale layout, which declared them
+ * for every route (see lib/site-identity.ts). The status is a real 404, and Next marks
+ * the response noindex by itself; this file adds neither of the two tags back.
+ */
 /**
  * The site's 404. It renders inside the locale layout, so it keeps the header,
  * the footer and the text direction, and it uses the same page container as

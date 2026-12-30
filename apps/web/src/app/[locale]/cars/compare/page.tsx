@@ -8,6 +8,7 @@ import { displayState } from '@/lib/image-display-db';
 import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import PageShell from '@/components/PageShell';
+import { pageMetadata } from '@/lib/site-identity';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -24,8 +25,15 @@ export async function generateMetadata({
   /* Deferred from Phase 1: the page stays as a reference and is reachable by
      URL, but it is not indexed and nothing links to it. */
   return {
-    title: t('title'),
-    alternates: { canonical: `/${locale}/cars/compare` },
+    /* Its own address on both canonical and og:url, and no hreflang: a page kept
+       out of the index does not declare language alternates a crawler may index.
+       Whether the page is indexed at all is a separate decision, not this change. */
+    ...(await pageMetadata({
+      locale,
+      path: '/cars/compare',
+      title: t('title'),
+      indexable: false,
+    })),
     robots: { index: false, follow: false },
   };
 }

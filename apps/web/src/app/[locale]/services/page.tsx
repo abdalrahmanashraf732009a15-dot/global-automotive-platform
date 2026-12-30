@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import workshops from '@/data/workshops.json';
+import { pageMetadata } from '@/lib/site-identity';
 
 /**
  * Automotive Services.
@@ -20,7 +21,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.services' as never });
-  return { title: t('title' as never), description: t('lead' as never) };
+  return pageMetadata({
+    locale,
+    path: '/services',
+    title: t('title' as never),
+    description: t('lead' as never),
+  });
 }
 
 export default async function Services({ params }: { params: Promise<{ locale: string }> }) {

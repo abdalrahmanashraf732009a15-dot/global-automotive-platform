@@ -28,7 +28,7 @@ import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 
 const MIGRATIONS = join(process.cwd(), 'packages/db/migrations');
-const NEW = '0006_vehicle_price_and_acceleration.sql';
+const NEW = '2026121101_vehicle_price_and_acceleration.sql';
 
 const split = (sql) => {
   const i = sql.indexOf('-- Down Migration');
@@ -64,7 +64,10 @@ const fail = (msg) => {
 };
 
 let before = null;
-for (const f of files) {
+// Only the chain up to and including this migration: the files after it are
+// other migrations' work, and the diff below must be this file's alone.
+const chain = files.filter((f) => f <= NEW);
+for (const f of chain) {
   const { up } = split(readFileSync(join(MIGRATIONS, f), 'utf8'));
   try {
     await db.exec(up);

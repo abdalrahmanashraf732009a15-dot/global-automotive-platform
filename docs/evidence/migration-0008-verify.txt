@@ -1,5 +1,5 @@
-applied 7 migrations (0001..0007)
-applied 0008_car_row_uniqueness.sql
+applied 7 migrations, last 2026121102_model_year_nullable.sql
+applied 2026121103_car_row_uniqueness.sql
 two different trims sharing a spec block: allowed (two trims share one spec block)
 the same car row twice: refused (duplicate key value violates unique constraint "uq_vehicle_config")
 down migration applied

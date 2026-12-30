@@ -270,7 +270,15 @@ export default async function LocaleLayout({
                     {w.langShort} — {w.langLabel}
                   </span>
                 </Link>
-                <MobileMenu label={w.nav.menu} navLabel={w.nav.label} links={navItems} />
+                {/* The bar's Log in sits in the tools row, which the below-760px
+                    layout drops: the drawer carried the sections and no way in. The
+                    drawer therefore gets the sign-in link as its own last item, and
+                    the desktop bar keeps the list it had. */}
+                <MobileMenu
+                  label={w.nav.menu}
+                  navLabel={w.nav.label}
+                  links={[...navItems, { href: `/${locale}/sign-in`, label: w.nav.login }]}
+                />
               </div>
             </div>
           </header>

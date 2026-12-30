@@ -179,6 +179,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     fuel: car.fuelType ?? null,
   }));
 
+  /* The Arabic home is the v4 design (the owner's order of 2026-12-29): one
+     condition, one branch. The English page below is untouched by it, byte for
+     byte, because nothing else in this file reads the branch. */
+  if (locale === 'ar') {
+    /* Imported here, not at the top of the file: the module's stylesheet is then
+       part of the Arabic branch alone and the English route never loads it. */
+    const { HomeV4 } = await import('@/components/home-v4/HomeV4');
+    return (
+      <HomeV4
+        locale={locale}
+        hero={hero}
+        heroShown={heroShown}
+        heroAlt={t('hero.artAlt')}
+        brands={brands}
+        featured={featured}
+        displayed={isDisplayed(display, ASSET_CARS)}
+        counts={{ models: heroCars, brands: heroBrands, workshops: HERO_WORKSHOPS }}
+      />
+    );
+  }
+
   return (
     <>
       {/* 01 — hero: the dark stage from the frame, with the car on the far side */}

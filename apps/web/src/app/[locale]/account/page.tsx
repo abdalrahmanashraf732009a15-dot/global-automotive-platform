@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { FEATURES } from '@/lib/features';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -27,6 +29,10 @@ export async function generateMetadata({
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  /* Account is deferred: with FEATURES.ACCOUNT off the address answers 404 until
+     the scope opens. Nothing redirects to sign-in, because the sign-in that exists
+     is not proven either. */
+  if (!FEATURES.ACCOUNT) notFound();
   const t = await getTranslations('pages.account');
   const groups = t.raw('groups') as { title: string; items: string[] }[];
   const state = t.raw('state') as { title: string; body: string };

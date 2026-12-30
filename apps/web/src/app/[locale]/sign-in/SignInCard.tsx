@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { FEATURES } from '@/lib/features';
 
 /** The card half of the public sign-in screen.
  *
@@ -13,7 +14,14 @@ import { useTranslations } from 'next-intl';
  *  of a form. */
 export function SignInCard({ locale }: { locale: string }) {
   const t = useTranslations('pages.signIn');
-  const [tab, setTab] = useState<'login' | 'signup'>('login');
+  const [requested, setRequested] = useState<'login' | 'signup'>('login');
+  /* The sign-up tab is deferred: with FEATURES.SIGNUP off the tab is not rendered
+     at all, and anything that still asks for it - a stale link carrying
+     ?tab=signup, a click left over in the browser's history - lands on the sign-in
+     tab instead of an error. The tab, its panel and its strings stay in the build
+     behind the flag. */
+  const tab = FEATURES.SIGNUP ? requested : 'login';
+  const setTab = (next: 'login' | 'signup') => setRequested(FEATURES.SIGNUP ? next : 'login');
 
   return (
     <>
@@ -29,17 +37,19 @@ export function SignInCard({ locale }: { locale: string }) {
         >
           {t('tabLogin')}
         </button>
-        <button
-          type="button"
-          role="tab"
-          id="signin-tab-signup"
-          aria-selected={tab === 'signup'}
-          aria-controls="signin-panel"
-          className={tab === 'signup' ? 'auth-tab is-on' : 'auth-tab'}
-          onClick={() => setTab('signup')}
-        >
-          {t('tabSignup')}
-        </button>
+        {FEATURES.SIGNUP ? (
+          <button
+            type="button"
+            role="tab"
+            id="signin-tab-signup"
+            aria-selected={tab === 'signup'}
+            aria-controls="signin-panel"
+            className={tab === 'signup' ? 'auth-tab is-on' : 'auth-tab'}
+            onClick={() => setTab('signup')}
+          >
+            {t('tabSignup')}
+          </button>
+        ) : null}
       </div>
 
       <div

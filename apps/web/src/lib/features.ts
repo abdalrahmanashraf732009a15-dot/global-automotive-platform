@@ -24,6 +24,19 @@ export const FEATURES = {
    * phase that adds a second market.
    */
   MARKETS: false,
+  /**
+   * The community feed (design page 10). Off: there are no member accounts, so
+   * the feed has no posts to carry. The page, its messages and its styles stay in
+   * the build behind this flag and the address answers 404.
+   */
+  COMMUNITY: false,
+  /** The account settings page (design page 11). Off until accounts are open. */
+  ACCOUNT: false,
+  /**
+   * The sign-up route (design page 21). Off until registration, verification,
+   * password recovery, terms/privacy and account deletion are proven end to end.
+   */
+  SIGNUP: false,
 } as const;
 
 export type FeatureName = keyof typeof FEATURES;

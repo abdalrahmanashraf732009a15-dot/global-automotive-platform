@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BrandMark } from '@/components/BrandMark';
+import { FEATURES } from '@/lib/features';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -29,6 +31,10 @@ export async function generateMetadata({
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  /* Sign-up is deferred: with FEATURES.SIGNUP off the address answers 404.
+     Registration is not proven end to end, so the page does not stay reachable by
+     URL. */
+  if (!FEATURES.SIGNUP) notFound();
   const t = await getTranslations('pages.signUp');
   const f = await getTranslations('footer');
 

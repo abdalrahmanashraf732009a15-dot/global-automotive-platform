@@ -27,6 +27,14 @@ failed boot, not a wrong site.
   intent explicit and a preview refuses to boot with it open.
 - **The API documentation stays off** unless the deployment sets `OPENAPI_DOCS=public`
   (META-011 item 8).
+- **Branch-review surfaces open only here.** The account profile, garage and community
+  viewer (`VISION_ACCOUNT`, `VISION_GARAGE`, `VISION_COMMUNITY_VIEWER`) are closed by
+  default and hard-closed in production whatever they say; a branch preview is where the
+  reviewer opens them by setting a variable to exactly `open` on both the web and API
+  deployments. Both sides evaluate the flags at runtime and flagged pages are never
+  cached as static HTML. Finance has no switch and stays closed everywhere until a
+  verified source and a separate decision. The rules live in
+  `apps/web/src/lib/surface-flags.ts` and `apps/api/src/config/surface-flags.ts`.
 
 ## Where the rules live
 
@@ -43,7 +51,9 @@ exists on one side only is a rule a deploy can walk around.
 
 1. In the preview environment only: `GAP_PHASE=preview`, `VERCEL_ENV` is set by Vercel,
    `WEB_ORIGIN=https://$VERCEL_URL` (or the branch alias), `PUBLIC_REGISTRATION=closed`,
-   `PREVIEW_DATABASE_URL`, `PREVIEW_JWT_ACCESS_SECRET`.
+   `PREVIEW_DATABASE_URL`, `PREVIEW_JWT_ACCESS_SECRET`. To review a branch surface, also
+   set its `VISION_*` variable to `open` in the preview environment of both deployments;
+   leave them `closed` (or unset) otherwise.
 2. Do not copy `DATABASE_URL` or `JWT_ACCESS_SECRET` into the preview environment. The
    process refuses to boot if they are there.
 3. Nothing in production changes: a production deployment keeps its own phase and its own

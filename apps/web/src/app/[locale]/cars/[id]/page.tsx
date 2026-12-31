@@ -98,7 +98,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
   const v = await getVehicleById(id);
-  if (!v) return {};
+  /* Null here is only a 404/400 from the API (a 500 throws), so it is a real
+     unknown car: answer the not-found page, never an empty metadata shell
+     around it. The status is a real 404 because no loading.tsx wraps this
+     segment (the catalogue skeleton is scoped to cars/(list)). */
+  if (!v) notFound();
   return {
     title: carTitle({ year: v.year, make: v.make, model: v.model }),
     // No page-level description: this generateMetadata awaits the API, so Next

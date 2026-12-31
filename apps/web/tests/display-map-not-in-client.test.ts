@@ -82,7 +82,7 @@ function clientFiles(dir: string): string[] {
 /* The four routes that draw a picture, each with the prop it now sends. */
 const ROUTES = [
   { path: 'src/app/[locale]/page.tsx', prop: 'displayed', asset: 'ASSET_CARS' },
-  { path: 'src/app/[locale]/cars/page.tsx', prop: 'displayed', asset: 'ASSET_CARS' },
+  { path: 'src/app/[locale]/cars/(list)/page.tsx', prop: 'displayed', asset: 'ASSET_CARS' },
   { path: 'src/app/[locale]/search/page.tsx', prop: 'displayed', asset: 'ASSET_CARS' },
   {
     path: 'src/app/[locale]/cars/compare/page.tsx',

@@ -8,8 +8,9 @@ import { expect, test } from '@playwright/test';
  * and this file guarded the promise that a visitor was never made to download a
  * model they did not ask for: the control had to be pressed before the viewer
  * mounted. Commit 4a719ec7 removed the launch control on purpose, to match design
- * page 07 - the stage is a still of the car, with a camera bar and a 360 note. So
- * the promise is now kept by there being no viewer at all on that route, which is
+ * page 07 - the stage is a still of the car, with a camera bar and a 360 note. The
+ * approved design then made the entry car selection first (the chooser), so the
+ * promise is now kept by there being no viewer at all on that entry route, which is
  * what the first test asserts; it is a stronger claim than the one it replaces.
  *
  * The measure page is exempt from the studio's rule: it is a measurement surface
@@ -20,9 +21,12 @@ import { expect, test } from '@playwright/test';
 test.describe('launch control', () => {
   test('the studio mounts no viewer at all', async ({ page }) => {
     await page.goto('/en/studio');
-    // the stage: a still of the car in the room the reference draws
-    await expect(page.locator('.studio-hero img')).toBeVisible({ timeout: 30_000 });
-    await expect(page.locator('.studio-stage-note')).toBeVisible();
+    // The approved entry is car selection first: the chooser, with both
+    // studio-ready bodies, is what a visitor who asked for no 3D work gets.
+    await expect(
+      page.getByRole('heading', { name: 'Choose your car for the 3D Studio', level: 1 }),
+    ).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('.studio-chooser-card')).toHaveCount(2);
     // give a viewer that mounts itself time to arrive, then assert it did not
     await page.waitForTimeout(1_500);
     await expect(page.locator('canvas')).toHaveCount(0);

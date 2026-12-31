@@ -28,6 +28,7 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     phase: 'private',
     publicRegistrationOpen: false,
     databaseUrl: process.env.TEST_DATABASE_URL as string,
+    databasePoolMax: 10,
     webOrigins: ['http://localhost:3000'],
     jwtAccessSecret: TEST_SECRET,
     cookieSecure: true,

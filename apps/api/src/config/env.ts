@@ -40,6 +40,13 @@ export interface AppConfig {
    */
   publicRegistrationOpen: boolean;
   databaseUrl: string;
+  /**
+   * Postgres pool ceiling. Sourced from DATABASE_POOL_MAX, default 10.
+   * The local PGlite verification database (scripts/dev-db.mjs) serves one
+   * connection at a time and drops the rest, so a local e2e run against it
+   * sets this to 1; a real Postgres keeps the default.
+   */
+  databasePoolMax: number;
   webOrigins: string[];
   jwtAccessSecret: string;
   cookieSecure: boolean;
@@ -174,6 +181,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     phase,
     publicRegistrationOpen: (env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open',
     databaseUrl: databaseUrl || 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
+    databasePoolMax: intRange('DATABASE_POOL_MAX', env.DATABASE_POOL_MAX, 10, 1, 100),
     webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')
       .split(',')
       .map((s) => s.trim())

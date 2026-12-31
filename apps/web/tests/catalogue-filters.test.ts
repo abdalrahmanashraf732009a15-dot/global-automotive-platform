@@ -253,7 +253,7 @@ test('a multi-value longer than the API accepts is dropped, not sent to a 400', 
 
 test('the catalogue has a loading state and its count is announced', () => {
   const loading = readFileSync(
-    new URL('../src/app/[locale]/cars/loading.tsx', import.meta.url),
+    new URL('../src/app/[locale]/cars/(list)/loading.tsx', import.meta.url),
     'utf8',
   );
   assert.ok(loading.includes('aria-busy="true"'));
@@ -322,7 +322,10 @@ test('the unavailable retry carries the asked query back whole', () => {
     '/en/cars?q=corolla&fuelAny=petrol&fuelAny=hybrid&page=3',
   );
   assert.equal(catalogueRetryHref('ar', { make: undefined, q: 'x' }), '/ar/cars?q=x');
-  const page = readFileSync(new URL('../src/app/[locale]/cars/page.tsx', import.meta.url), 'utf8');
+  const page = readFileSync(
+    new URL('../src/app/[locale]/cars/(list)/page.tsx', import.meta.url),
+    'utf8',
+  );
   assert.ok(page.includes('catalogueRetryHref(locale, rawParams)'), 'retry keeps the filters');
   const browser = readFileSync(
     new URL('../src/components/CarsBrowser.tsx', import.meta.url),

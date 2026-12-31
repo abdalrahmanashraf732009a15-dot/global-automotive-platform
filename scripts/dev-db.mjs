@@ -13,6 +13,9 @@
  *
  * Defaults: /tmp/vision-db and 55432. Point the API at it with
  *   DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:55432/postgres
+ * and DATABASE_POOL_MAX=1: the socket server serves one connection at a
+ * time, so the API's default pool of 10 gets the extra connections dropped
+ * ("Connection terminated unexpectedly") under any concurrent page load.
  */
 import { PGlite } from '@electric-sql/pglite';
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';

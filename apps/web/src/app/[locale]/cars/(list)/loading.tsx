@@ -9,6 +9,11 @@ import { getTranslations } from 'next-intl/server';
  * while the route's server work is in flight; it is a server component, so
  * the skeleton is in the first HTML, and it carries the same live region the
  * search loading state does so the reader is told the page is loading.
+ *
+ * It lives in the (list) route group on purpose: a loading.tsx in cars/
+ * itself also wraps cars/[id], so its Suspense shell flushed as 200 before
+ * an unknown id could throw notFound() — a soft 404. Scoped to the list,
+ * the skeleton stays and the detail route answers a real 404.
  */
 export default async function Loading() {
   const t = await getTranslations('states');

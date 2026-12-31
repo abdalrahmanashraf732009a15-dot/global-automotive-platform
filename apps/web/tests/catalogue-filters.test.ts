@@ -10,17 +10,21 @@ import {
   apiQueryFor,
   catalogueHref,
   cataloguePageHref,
+  catalogueRetryHref,
   CATALOGUE_SORTS,
   hasActiveFilters,
   LABEL_FOR_SORT,
+  MAKES_VISIBLE,
   MAX_CATALOGUE_PAGE,
   GEARBOX_VISIBLE,
   parseCatalogueFilters,
   resolveMake,
   SORT_FOR_LABEL,
   visibleGearboxes,
+  visibleMakes,
   toCatalogueParams,
   withFilter,
+  withSelectedValues,
 } from '../src/lib/catalogue-filters.ts';
 
 const brands = [
@@ -265,4 +269,67 @@ test('the catalogue has a loading state and its count is announced', () => {
   assert.ok(browser.includes("key: 'category'"));
   const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
   assert.ok(css.includes('@media (min-width: 901px)'), 'apply is hidden where it cannot act');
+});
+
+test('a year, make or model is read whole or not at all, never as a sliced prefix', () => {
+  /* yearFrom=20255 used to slice to 2025; a 65-character model truncated into
+     a valid 64-character slug; a 65-character make truncated onto a brand
+     whose slug is its first 64 characters. All three filtered to something
+     the visitor did not write. */
+  assert.equal(parse({ yearFrom: '20255' }).filters.yearFrom, '');
+  assert.equal(parse({ yearTo: '2025x' }).filters.yearTo, '');
+  assert.equal(parse({ yearFrom: ' 2025 ' }).filters.yearFrom, '2025');
+  assert.equal(parse({ model: 'm'.repeat(65) }).filters.model, '');
+  assert.equal(parse({ model: 'm'.repeat(64) }).filters.model.length, 64);
+  const longSlug = 'a'.repeat(64);
+  const longBrands = [{ slug: longSlug, name: 'Long' }];
+  const asked = parseCatalogueFilters({ make: `${longSlug}x` }, longBrands);
+  assert.deepEqual(asked.make, { slug: '', asked: true, resolved: false });
+  assert.equal(asked.filters.make, '');
+});
+
+test('the brand rail keeps the chosen brand visible while collapsed', () => {
+  const all = Array.from({ length: 9 }, (_, index) => ({
+    slug: `brand-${index}`,
+    name: `Brand ${index}`,
+  }));
+  assert.deepEqual(visibleMakes(all, '', false), all.slice(0, MAKES_VISIBLE));
+  /* A choice past the first six stays on screen, in the facets' own order. */
+  assert.deepEqual(visibleMakes(all, 'brand-8', false), [...all.slice(0, MAKES_VISIBLE), all[8]]);
+  /* A choice inside the first six is not repeated. */
+  assert.deepEqual(visibleMakes(all, 'brand-2', false), all.slice(0, MAKES_VISIBLE));
+  assert.deepEqual(visibleMakes(all, 'brand-8', true), all);
+  assert.deepEqual(visibleMakes(all.slice(0, 3), 'brand-2', false), all.slice(0, 3));
+});
+
+test('a chosen value the facet no longer lists stays offered, once', () => {
+  const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+  assert.deepEqual(withSelectedValues(['petrol'], ['diesel'], same), ['petrol', 'diesel']);
+  /* The facet's own spelling wins; the URL's is not repeated beside it. */
+  assert.deepEqual(withSelectedValues(['petrol'], ['Petrol'], same), ['petrol']);
+  /* An empty facet still offers the active filter, so it can be unchosen. */
+  assert.deepEqual(withSelectedValues([], ['awd'], same), ['awd']);
+  assert.deepEqual(withSelectedValues([2, 4], [7]), [2, 4, 7]);
+  assert.deepEqual(withSelectedValues([2, 4], [4]), [2, 4]);
+  assert.deepEqual(withSelectedValues(['petrol'], [], same), ['petrol']);
+});
+
+test('the unavailable retry carries the asked query back whole', () => {
+  assert.equal(catalogueRetryHref('ar', {}), '/ar/cars');
+  assert.equal(
+    catalogueRetryHref('en', { q: 'corolla', fuelAny: ['petrol', 'hybrid'], page: '3' }),
+    '/en/cars?q=corolla&fuelAny=petrol&fuelAny=hybrid&page=3',
+  );
+  assert.equal(catalogueRetryHref('ar', { make: undefined, q: 'x' }), '/ar/cars?q=x');
+  const page = readFileSync(new URL('../src/app/[locale]/cars/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('catalogueRetryHref(locale, rawParams)'), 'retry keeps the filters');
+  const browser = readFileSync(
+    new URL('../src/components/CarsBrowser.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(browser.includes('visibleMakes(makes, filters.make, makesOpen)'));
+  assert.ok(browser.includes("t('brandNoMatch')"), 'a brand search with no match says so');
+  assert.ok(browser.includes('maxLength={64}'), 'the query field states the API limit');
+  assert.ok(browser.includes('fuelOptions.length > 0'), 'no empty fuel heading');
+  assert.ok(browser.includes('modelOptions.length > 0'), 'a stale model keeps its control');
 });

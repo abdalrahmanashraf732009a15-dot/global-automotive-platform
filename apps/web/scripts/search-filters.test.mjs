@@ -286,3 +286,19 @@ test('the search page keeps an asked-for value visible and recovers a page past 
   assert.ok(page.includes('!modelsByMake.some'), 'model fallback covers a mismatched make');
   assert.ok(page.includes('filters.page > lastPage'), 'a page past the end recovers');
 });
+
+test('a year and a model pair are read whole or not at all', () => {
+  /* year=20255 used to slice to 2025, and model=bmw:x5:extra read as the
+     pair bmw:x5 with the last segment silently dropped. */
+  assert.equal(parseSearchFilters({ year: '20255' }).year, '');
+  assert.equal(parseSearchFilters({ year: '2025x' }).year, '');
+  assert.equal(parseSearchFilters({ year: ' 2025 ' }).year, '2025');
+  const extra = parseSearchFilters({ model: 'bmw:x5:extra' });
+  assert.equal(extra.model, '');
+  assert.equal(extra.make, '');
+  /* The lawful shapes still read exactly as before. */
+  const pair = parseSearchFilters({ model: 'bmw:x5' });
+  assert.equal(pair.make, 'bmw');
+  assert.equal(pair.model, 'x5');
+  assert.equal(parseSearchFilters({ model: 'x5' }).model, 'x5');
+});

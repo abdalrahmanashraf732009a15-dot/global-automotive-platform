@@ -1,0 +1,244 @@
+{
+  "batch": "dealer-catalogue-next-25-h",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Scope: the next 25 uncovered names in egypt-dealer-catalogue-names-2026-12-17.json file order after batch G ended at BMW X7 (dealer row 30), per the plan in docs/data/models-filters-glb-db-2026-12-31.md section 1 (dealer names after the Egypt-demand list, which batch G exhausted)",
+    "Rank meaning: every rank here is the 1-based row number in the dealer catalogue file (BMW X2 row 36 through Chevrolet T-Series row 71), not an Egypt-demand rank",
+    "Dealer skips before Chevrolet T-Series: BMW X6 exists in data/vehicles and X5/X3/X1 were counted in earlier batches; BMW X5 M and X7 M are performance trims of X5/X7 counted in earlier batches, skipped like the Quadrifoglio trims in batch G; BMW 5 Series and 1 Series are already in cars-pass.json and 3 Series exists in data/vehicles; Changan Eado was counted in batch B; Chery Arrizo 5, Tiggo 4 Pro and Tiggo 8 were counted in the first batch and Tiggo 7 Pro Max is already in cars-pass.json; Chevrolet Captiva and Optra were counted in the first batch",
+    "BYD dealer names carry a redundant BYD prefix (BYD DOLPHIN SURF, BYD SEALION 6 EV, BYD SEALION 6, BYD ATTO 8/2/3, BYD DOLPHIN); the model is written without the prefix as the manufacturer writes it, and Sealion 6 EV and Sealion 6 (DM-i) are kept as separate dealer names, neither counted ready",
+    "Changan EADO Plus is written Eado Plus and Cadillac LYRIQ keeps the manufacturer casing; Chevrolet SPARK EUV and GROOVE are written Spark EUV and Groove"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Changan",
+      "model": "Eado Plus",
+      "note": "no Eado Plus document stating power and engine identity found on a Changan manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 54
+    },
+    {
+      "make": "Changan",
+      "model": "CS35 Plus",
+      "note": "no CS35 Plus document stating power and engine identity found on a Changan manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 55
+    },
+    {
+      "make": "Changan",
+      "model": "CS55 Plus",
+      "note": "no CS55 Plus document stating power and engine identity found on a Changan manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 56
+    },
+    {
+      "make": "Changan",
+      "model": "UNI-V",
+      "note": "no UNI-V document stating power and engine identity found on a Changan manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 57
+    },
+    {
+      "make": "Changan",
+      "model": "UNI-T",
+      "note": "no UNI-T document stating power and engine identity found on a Changan manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 58
+    },
+    {
+      "make": "Changan",
+      "model": "CS75 Plus",
+      "note": "no CS75 Plus document stating power and engine identity found on a Changan manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 60
+    },
+    {
+      "make": "Chery",
+      "model": "Arrizo 6 GT",
+      "note": "no Arrizo 6 GT document stating power and engine identity found on a Chery manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 62
+    },
+    {
+      "make": "Chery",
+      "model": "Arrizo 8",
+      "note": "no Arrizo 8 document stating power and engine identity found on a Chery manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 63
+    }
+  ],
+  "partial": [
+    {
+      "documented": "The three-litre six-cylinder engine produces an output of 381 hp and a maximum torque of 520 Nm at 1,850 – 5,000 rpm (BMW 740i M Sport)",
+      "make": "BMW",
+      "missing": ["year"],
+      "model": "7 Series",
+      "note": "manufacturer press document states engine and power; deliveries commencing from March 2023 is the delivery date, not written as model year",
+      "rank": 38,
+      "source_url": "https://newsroom.bmwgroup.com/apac/en-in/this-is-forwardism-the-all-new-bmw-7-and-the-first-ever-bmw-i7",
+      "year": null
+    },
+    {
+      "documented": "The DOLPHIN SURF is available with a choice of power outputs from its front-mounted motor; Active pairs its 30kWh battery with a 65kW motor",
+      "make": "BYD",
+      "missing": ["year"],
+      "model": "Dolphin Surf",
+      "note": "manufacturer launch document states motor and power but writes no model year",
+      "rank": 46,
+      "source_url": "https://www.byd.com/eu/news-list/BYD_brings_fun_future_ready_DOLPHIN_SURF_to_European_customers",
+      "year": null
+    },
+    {
+      "documented": "The BYD SEALION 6 EV, a fully electric SUV, delivering a driving range of 420 km",
+      "make": "BYD",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Sealion 6 EV",
+      "note": "manufacturer launch document names the car but states no motor identity, power figure or model year; February 4, 2026 is the document date, not written as model year",
+      "rank": 47,
+      "source_url": "https://www.byd.com/mea/new-list/byd-officially-enters-egypt",
+      "year": null
+    },
+    {
+      "documented": "BYD SEALION 6 DM-i; the all-wheel-drive (AWD) version producing a maximum power output of 238 kW and 550 Nm of torque",
+      "make": "BYD",
+      "missing": ["year", "engine identity"],
+      "model": "Sealion 6",
+      "note": "manufacturer launch document states power but names no specific engine identity and writes no model year; dealer name SEALION 6 is the DM-i car in this document",
+      "rank": 48,
+      "source_url": "https://www.byd.com/za/byd-launches-shark6-sealion6-sealion7-in-sounth-africa",
+      "year": null
+    },
+    {
+      "documented": "The Design RWD edition has a single rear motor producing 462PS (340kW) and 365Nm of torque",
+      "make": "BYD",
+      "missing": ["year"],
+      "model": "Atto 8",
+      "note": "manufacturer launch document states motor and power; arrival in markets in Q1 2027 is not written as model year",
+      "rank": 49,
+      "source_url": "https://media.byd.com/byd-launches-atto-8-flagship-suv-with-flash-charging-at-paris-motor-show/?lang=eng",
+      "year": null
+    },
+    {
+      "documented": "The electric motor drives the front wheels and delivers 150 kW (204 hp) and 290 Nm of torque",
+      "make": "BYD",
+      "missing": ["year"],
+      "model": "Dolphin",
+      "note": "manufacturer document states motor and power; market launch scheduled for the fourth quarter of 2023 is not written as model year",
+      "rank": 52,
+      "source_url": "https://www.byd.com/eu/blog/New-BYD-DOLPHIN-makes-electric-driving-more-attractive-and-affordable.html",
+      "year": null
+    },
+    {
+      "documented": "Chevrolet T-Series pickup truck – known among Egyptians as 'The Dababbah'",
+      "make": "Chevrolet",
+      "missing": ["year", "power", "engine identity"],
+      "model": "T-Series",
+      "note": "manufacturer document names the T-Series but states no engine identity, power figure or model year for it; figures found only on third-party sites",
+      "rank": 71,
+      "source_url": "https://pressroom.gmc.com/content/Pages/news/eg/en/2024/sept/09-25-GM-Egypt-1-million-vehicles/_jcr_content/iconrow/wordfile/file.res/GM_Egypt_1million_EN.docx",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "2.0-liter TwinPower Turbo 4-cylinder engine",
+      "evidence": "The All-New 2024 BMW X2; New 2.0-liter TwinPower Turbo 4-cylinder for the X2 xDrive28i; The engine now makes 241 hp between 4,500-6,500 rpm",
+      "make": "BMW",
+      "model": "X2",
+      "power": "241 hp",
+      "rank": 36,
+      "source_url": "https://newsroom.bmwgroup.com/americas/the-all-new-2024-bmw-x2",
+      "trim": "xDrive28i",
+      "year": 2024
+    },
+    {
+      "engine": "B48B20O2 2-liter inline 4-cylinder engine",
+      "evidence": "The new 2025 BMW 4 Series Coupe and Convertible; The B48B20O2 2-liter inline 4-cylinder engine in the 2025 430i; The TwinPower Turbo 4-cylinder engine produces 255 hp @ 4,700-6,500 rpm",
+      "make": "BMW",
+      "model": "4 Series",
+      "power": "255 hp",
+      "rank": 40,
+      "source_url": "https://newsroom.bmwgroup.com/americas/the-new-2025-bmw-4-series-coupe-and-convertible",
+      "trim": "430i Coupe",
+      "year": 2025
+    },
+    {
+      "engine": "S58B30T0 6-cylinder engine",
+      "evidence": "The new 2025 BMW M4 Coupe and M4 Cabriolet; The S58B30T0 6-cylinder engine; the M4 Competition Coupe and Cabriolet with M xDrive now produce 523 hp",
+      "make": "BMW",
+      "model": "M4",
+      "power": "523 hp",
+      "rank": 41,
+      "source_url": "https://newsroom.bmwgroup.com/americas/en-ca/the-new-2025-bmw-m4-coupe-and-m4-cabriolet",
+      "trim": "Competition Coupe with M xDrive",
+      "year": 2025
+    },
+    {
+      "engine": "S58B30T0 engine",
+      "evidence": "The new 2025 BMW M3; The S58B30T0 engine now produces three levels of output; the engine under the hood of the new BMW M3 Competition Sedan with M xDrive; The straight six now generates 523 hp at 6,250 rpm",
+      "make": "BMW",
+      "model": "M3",
+      "power": "523 hp",
+      "rank": 43,
+      "source_url": "https://newsroom.bmwgroup.com/americas/the-new-2025-bmw-m3",
+      "trim": "Competition with M xDrive",
+      "year": 2025
+    },
+    {
+      "engine": "Inline 4-cylinder BMW TwinPower Turbo",
+      "evidence": "The new 2025 BMW 2 Series Coupe; 2025 BMW 230i; Engine Config. / no. cylinders / valves Inline / 4 / 16; Capacity (CC) 1,998; Max output (hp @ RPM) 255 @ 5,000-6,500",
+      "make": "BMW",
+      "model": "2 Series",
+      "power": "255 hp",
+      "rank": 44,
+      "source_url": "https://newsroom.bmwgroup.com/americas/the-new-2025-bmw-2-series-coupe",
+      "trim": "230i Coupe",
+      "year": 2025
+    },
+    {
+      "engine": "Permanent magnet synchronous motor",
+      "evidence": "2025 BYD ATTO 2 - SPEC; Motor type Permanent magnet synchronous motor; Maximum power (kW) 100",
+      "make": "BYD",
+      "model": "Atto 2",
+      "power": "100 kW",
+      "rank": 50,
+      "source_url": "https://www.byd.com/material/byd-site/sg/2025-atto-2/BYD_ATTO_2_SPEC_SHEET.pdf",
+      "year": 2025
+    },
+    {
+      "engine": "Permanent Magnet Synchronous motor",
+      "evidence": "2025 ATTO 3 SPECIFICATIONS; Max Power 134hp, 100kW; Motor Type Permanent Magnet Synchronous",
+      "make": "BYD",
+      "model": "Atto 3",
+      "power": "134 hp",
+      "rank": 51,
+      "source_url": "https://www.byd.com/material/byd-site/sg/2025-atto-3/BYD-ATTO-3-2025-SPEC-SHEET.pdf",
+      "year": 2025
+    },
+    {
+      "engine": "Permanent magnet, bar wound motor",
+      "evidence": "2024 CADILLAC LYRIQ SPECIFICATIONS; LYRIQ RWD; System: 1 drive unit with 1 motor; Motor: Permanent magnet, bar wound; Power1: 340 hp (255 kW)",
+      "make": "Cadillac",
+      "model": "LYRIQ",
+      "power": "340 hp",
+      "rank": 53,
+      "source_url": "https://pressroom.cadillac.com/gmbx/us/en/cadillac/pressroom/vehicles/2024.detail.html/content/Pages/vehicle/us/en/cadillac/lyriq/2024.html",
+      "trim": "RWD",
+      "year": 2024
+    },
+    {
+      "engine": "single motor",
+      "evidence": "The 2026 Chevrolet Spark EUV is powered by a single 75Kw (101HP) motor driving the front wheels",
+      "make": "Chevrolet",
+      "model": "Spark EUV",
+      "power": "75 kW",
+      "rank": 69,
+      "source_url": "https://pressroom.chevrolet.com.eg/gmbx/eg/en/chevrolet/pressroom.detail.html/Pages/news/eg/en/2025/02-13-chevrolet-spark.html",
+      "year": 2026
+    },
+    {
+      "engine": "1.5L turbocharged engine",
+      "evidence": "Start of Sale: The All-New 2026 Chevrolet Groove Now Available Across the Region; Powered by 1.5L turbocharged engine delivering 145 hp and 255 Nm of torque",
+      "make": "Chevrolet",
+      "model": "Groove",
+      "power": "145 hp",
+      "rank": 70,
+      "source_url": "https://pressroom.gmc.com/content/Pages/news/me/en/2025/chevrolet/Start-of-Sale-The-All-New-2026-Chevrolet-Groove/_jcr_content/iconrow/wordfile/file.res/Start-of-Sale-The-All-New-2026-Chevrolet-Groove-Now-Available-Across-the-Region_EN.docx",
+      "year": 2026
+    }
+  ],
+  "status": "10 ready, 7 partial, 8 without a sufficient manufacturer document; the 10 ready converted to manufacturer-batch-2026-12-31-h.cars-pass.json and import-verified twice (idempotent: 10 models created then 0, 10 configurations both runs) on a local loopback PGlite only (47 migrations), market and image declared missing; not imported into any shared or production database"
+}

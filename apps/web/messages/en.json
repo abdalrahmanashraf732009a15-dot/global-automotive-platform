@@ -47,6 +47,7 @@
     "powerTitle": "Horsepower (HP)",
     "apply": "Apply Filters",
     "brandSearch": "Search brand",
+    "brandNoMatch": "No brand matches that search.",
     "yearFrom": "From",
     "yearTo": "to",
     "yearTitle": "Year",

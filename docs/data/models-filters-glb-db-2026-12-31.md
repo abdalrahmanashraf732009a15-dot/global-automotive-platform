@@ -392,3 +392,47 @@ eligible`؛ استيراد تاني على نفس القاعدة: `0 model(s) cr
   نشر ولا commit ولا push.
 - اختبار المحوِّل: `node --test
 packages/db/scripts/lib/manufacturer-batch.test.mjs` ناجح 7/7.
+
+## ١١) دفعة H (dealer-catalogue-next-25-h) — 2026-12-31
+
+- النطاق: الـ25 اسمًا التالية غير المغطاة في
+  `egypt-dealer-catalogue-names-2026-12-17.json` بترتيب الملف بعد ما
+  دفعة G وقفت عند BMW X7 (صف التجار 30)، بعد تخطي الموجود/الموحَّد
+  (X6 في `data/vehicles`، وX5/X3/X1 في دفعات سابقة، وX5 M/X7 M فئات
+  أداء من X5/X7 زي Quadrifoglio في G، و5 Series و1 Series في
+  cars-pass و3 Series في `data/vehicles`، وEado في دفعة B، وArrizo 5
+  وTiggo 4 Pro وTiggo 8 في الدفعة الأولى وTiggo 7 Pro Max في
+  cars-pass، وCaptiva وOptra في الدفعة الأولى) = صفوف التجار 36–71.
+  رتبة كل موديل هي رقم صفه (1-based) في ملف التجار، وده موثق في
+  `name_unification` بالملف نفسه. أسماء BYD عند التجار شايلة بادئة BYD
+  مكررة، فالموديل مكتوب من غيرها زي ما المصنع بيكتبه، وSealion 6 EV
+  وSealion 6 (DM-i) اسمين منفصلين.
+- النتيجة: **10 ready** بمستند مصنع رسمي فيه سنة موديل مكتوبة وقوة
+  بوحدتها ومحرك حرفي (BMW X2 xDrive28i 2024 بقوة 241 hp، و4 Series
+  430i Coupe 2025 بقوة 255 hp، وM4 Competition Coupe with M xDrive
+  2025 بقوة 523 hp، وM3 Competition with M xDrive 2025 بقوة 523 hp،
+  و2 Series 230i Coupe 2025 بقوة 255 hp، والخمسة من
+  newsroom.bmwgroup.com؛ وBYD Atto 2 2025 بقوة 100 kW وAtto 3 2025
+  بقوة 134 hp من spec sheets على byd.com؛ وCadillac LYRIQ RWD 2024
+  بقوة 340 hp من pressroom.cadillac.com؛ وChevrolet Spark EUV 2026
+  بقوة 75 kW من pressroom.chevrolet.com.eg وGroove 2026 بقوة 145 hp
+  من pressroom.gmc.com)، و**7 partial** بقيم `missing` مسماة
+  (7 Series وDolphin Surf وAtto 8 وDolphin ناقصهم سنة الموديل
+  المكتوبة بس، وSealion 6 ناقصها السنة وهوية المحرك، وSealion 6 EV
+  وT-Series ناقصهم السنة والقوة وهوية المحرك)، و**8 بلا مستند مصنع
+  كافٍ** (Changan Eado Plus وCS35 Plus وCS55 Plus وUNI-V وUNI-T
+  وCS75 Plus، وChery Arrizo 6 GT وArrizo 8 — أرقامهم عند موزعين
+  ومواقع طرف تالت بس). الملفان:
+  `data/models/manufacturer-batch-2026-12-31-h.json` و
+  `.cars-pass.json` المحوَّل منه بالمستورِد نفسه (`--convert-only`).
+- تحقق PGlite idempotent: قاعدة dev-db محلية loopback في `/tmp`
+  (47 هجرة)، استيراد أول: 10 موديلات اتخلقت و`imported 10 of 10
+eligible`؛ استيراد تاني على نفس القاعدة: `0 model(s) created`
+  ونفس `configs: 10`. السوق والصورة `missing` معلنة، والصفوف
+  draft/unverified، ومفيش استيراد لقاعدة مشتركة/إنتاج ولا دمج ولا
+  نشر ولا push.
+- ملحوظة: أول محاولة استيراد وقعت لأن هوية محرك 2 Series الحرفية
+  الطويلة عدّت حد `varchar(120)`، فاتكتبت بصيغة حرفية أقصر من نفس
+  المستند (Inline 4-cylinder BMW TwinPower Turbo) وعدّت.
+- اختبار المحوِّل: `node --test
+packages/db/scripts/lib/manufacturer-batch.test.mjs` ناجح 7/7.

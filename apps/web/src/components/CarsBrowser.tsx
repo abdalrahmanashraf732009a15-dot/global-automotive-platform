@@ -19,7 +19,9 @@ import {
   SORT_FOR_LABEL,
   toCatalogueParams,
   visibleGearboxes,
+  visibleMakes,
   withFilter,
+  withSelectedValues,
   type CatalogueFilters,
   type CatalogueSortLabel,
 } from '@/lib/catalogue-filters';
@@ -122,13 +124,14 @@ export function CarsBrowser({
     [facets.makes],
   );
   const years = useMemo(() => [...facets.years].sort((a, b) => b - a), [facets.years]);
-  const gearboxes = visibleGearboxes(facets.transmissions, filters.transmissionAny, gearsOpen);
   /* Search first, then collapse: slicing before filtering hid every brand
-     past the first six from the brand search box. */
+     past the first six from the brand search box. Collapsed, the chosen
+     brand stays on screen past the first six, by the gearbox rule: a
+     selection from a shared link must show as chosen somewhere in the rail. */
   const matchingMakes = makes.filter((make) =>
     make.name.toLowerCase().includes(brandQ.trim().toLowerCase()),
   );
-  const shownMakes = makesOpen || brandQ.trim() ? matchingMakes : matchingMakes.slice(0, 6);
+  const shownMakes = brandQ.trim() ? matchingMakes : visibleMakes(makes, filters.make, makesOpen);
   /* Design 2.8: the model filter follows the chosen make. A model slug is
      unique only inside its brand, so models of other brands are never
      offered here, and changing the make clears the model below. */
@@ -169,6 +172,43 @@ export function CarsBrowser({
   const toggle = (values: string[], value: string): string[] =>
     chosen(values, value) ? values.filter((item) => !same(item, value)) : [...values, value];
   const asked = hasActiveFilters(filters) || unresolvedMake;
+  /* Every group offers its facet's values plus any chosen value the facet no
+     longer lists, and renders while either exists: an active filter keeps
+     its control on screen to unchoose it from, and a group with nothing to
+     offer and nothing chosen renders no empty heading. The search page
+     already keeps an asked-for value visible the same way. */
+  const fuelOptions = withSelectedValues(facets.fuels, filters.fuelAny, same);
+  const transmissionOptions = withSelectedValues(
+    facets.transmissions,
+    filters.transmissionAny,
+    same,
+  );
+  const gearboxes = visibleGearboxes(transmissionOptions, filters.transmissionAny, gearsOpen);
+  const drivetrainOptions = withSelectedValues(facets.drivetrains, filters.drivetrainAny, same);
+  const seatOptions = withSelectedValues(
+    facets.seats,
+    filters.minSeats > 0 ? [filters.minSeats] : [],
+  ).sort((a, b) => a - b);
+  const doorOptions = withSelectedValues(
+    facets.doors,
+    filters.doors > 0 ? [filters.doors] : [],
+  ).sort((a, b) => a - b);
+  /* A model the chosen make's list does not carry — a stale link, or a model
+     asked for without a make — still shows as the chosen entry, named from
+     the facets when they know it and by its slug when they do not. */
+  const modelOptions =
+    filters.model && !makeModels.some((model) => model.slug === filters.model)
+      ? [
+          ...makeModels,
+          {
+            slug: filters.model,
+            name:
+              facets.models.find((model) => model.slug === filters.model)?.name ?? filters.model,
+            makeSlug: filters.make,
+            makeName: '',
+          },
+        ]
+      : makeModels;
 
   return (
     <>
@@ -189,6 +229,9 @@ export function CarsBrowser({
               name="q"
               defaultValue={filters.q}
               placeholder={ui('searchPlaceholder')}
+              /* The API's own limit for `q`, as the search page's field already
+                 states it: typed past it, the query used to be cut silently. */
+              maxLength={64}
               dir="auto"
             />
           </label>
@@ -272,6 +315,11 @@ export function CarsBrowser({
                 </li>
               ))}
             </ul>
+            {brandQ.trim() && matchingMakes.length === 0 ? (
+              <p className="cat-note" role="status">
+                {t('brandNoMatch')}
+              </p>
+            ) : null}
             {makes.length > 6 && !brandQ.trim() ? (
               <button type="button" className="cat-more" onClick={() => setMakesOpen((v) => !v)}>
                 {makesOpen ? ui('showLess') : ui('showMore')}
@@ -279,11 +327,11 @@ export function CarsBrowser({
             ) : null}
           </nav>
 
-          {makeModels.length > 0 ? (
+          {modelOptions.length > 0 ? (
             <nav className="cat-group" aria-label={search('modelLabel')}>
               <h3>{search('modelLabel')}</h3>
               <ul className="cat-check2">
-                {makeModels.map((model) => (
+                {modelOptions.map((model) => (
                   <li key={`${model.makeSlug}:${model.slug}`}>
                     <Link
                       className={filters.model === model.slug ? 'on' : ''}
@@ -364,58 +412,62 @@ export function CarsBrowser({
             </div>
           </div>
 
-          <div className="cat-group">
-            <h3>{t('fuelTitle')}</h3>
-            <ul className="cat-check2">
-              {facets.fuels.map((fuel) => (
-                <li key={fuel}>
-                  <Link
-                    className={chosen(filters.fuelAny, fuel) ? 'on' : ''}
-                    href={catalogueHref(
-                      locale,
-                      withFilter(filters, { fuelAny: toggle(filters.fuelAny, fuel) }),
-                    )}
-                  >
-                    <span className="cat-box" aria-hidden="true" />
-                    <span>{fuel}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {fuelOptions.length > 0 ? (
+            <div className="cat-group">
+              <h3>{t('fuelTitle')}</h3>
+              <ul className="cat-check2">
+                {fuelOptions.map((fuel) => (
+                  <li key={fuel}>
+                    <Link
+                      className={chosen(filters.fuelAny, fuel) ? 'on' : ''}
+                      href={catalogueHref(
+                        locale,
+                        withFilter(filters, { fuelAny: toggle(filters.fuelAny, fuel) }),
+                      )}
+                    >
+                      <span className="cat-box" aria-hidden="true" />
+                      <span>{fuel}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
-          <div className="cat-group">
-            <h3>{t('transTitle')}</h3>
-            <ul className="cat-check2">
-              {gearboxes.map((gear) => (
-                <li key={gear}>
-                  <Link
-                    className={chosen(filters.transmissionAny, gear) ? 'on' : ''}
-                    href={catalogueHref(
-                      locale,
-                      withFilter(filters, {
-                        transmissionAny: toggle(filters.transmissionAny, gear),
-                      }),
-                    )}
-                  >
-                    <span className="cat-box" aria-hidden="true" />
-                    <span dir="ltr">{gear}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {facets.transmissions.length > GEARBOX_VISIBLE ? (
-              <button type="button" className="cat-more" onClick={() => setGearsOpen((v) => !v)}>
-                {gearsOpen ? ui('showLess') : ui('showMore')}
-              </button>
-            ) : null}
-          </div>
+          {transmissionOptions.length > 0 ? (
+            <div className="cat-group">
+              <h3>{t('transTitle')}</h3>
+              <ul className="cat-check2">
+                {gearboxes.map((gear) => (
+                  <li key={gear}>
+                    <Link
+                      className={chosen(filters.transmissionAny, gear) ? 'on' : ''}
+                      href={catalogueHref(
+                        locale,
+                        withFilter(filters, {
+                          transmissionAny: toggle(filters.transmissionAny, gear),
+                        }),
+                      )}
+                    >
+                      <span className="cat-box" aria-hidden="true" />
+                      <span dir="ltr">{gear}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {transmissionOptions.length > GEARBOX_VISIBLE ? (
+                <button type="button" className="cat-more" onClick={() => setGearsOpen((v) => !v)}>
+                  {gearsOpen ? ui('showLess') : ui('showMore')}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
 
-          {facets.drivetrains.length > 0 ? (
+          {drivetrainOptions.length > 0 ? (
             <div className="cat-group">
               <h3>{search('drivetrainLabel')}</h3>
               <ul className="cat-check2">
-                {facets.drivetrains.map((drive) => (
+                {drivetrainOptions.map((drive) => (
                   <li key={drive}>
                     <Link
                       className={chosen(filters.drivetrainAny, drive) ? 'on' : ''}
@@ -435,11 +487,11 @@ export function CarsBrowser({
             </div>
           ) : null}
 
-          {facets.seats.length > 0 ? (
+          {seatOptions.length > 0 ? (
             <div className="cat-group">
               <h3>{search('seatsLabel')}</h3>
               <ul className="cat-check2">
-                {facets.seats.map((n) => (
+                {seatOptions.map((n) => (
                   <li key={n}>
                     <Link
                       className={filters.minSeats === n ? 'on' : ''}
@@ -457,11 +509,11 @@ export function CarsBrowser({
             </div>
           ) : null}
 
-          {facets.doors.length > 0 ? (
+          {doorOptions.length > 0 ? (
             <div className="cat-group">
               <h3>{search('doorsLabel')}</h3>
               <ul className="cat-check2">
-                {facets.doors.map((n) => (
+                {doorOptions.map((n) => (
                   <li key={n}>
                     <Link
                       className={filters.doors === n ? 'on' : ''}

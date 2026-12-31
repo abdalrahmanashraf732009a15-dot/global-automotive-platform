@@ -47,6 +47,7 @@
     "powerTitle": "القوة (حصان)",
     "apply": "تطبيق الفلاتر",
     "brandSearch": "ابحث عن ماركة",
+    "brandNoMatch": "لا توجد ماركة تطابق هذا البحث.",
     "yearFrom": "من",
     "yearTo": "إلى",
     "yearTitle": "السنة",

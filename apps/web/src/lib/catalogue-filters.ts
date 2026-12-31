@@ -130,7 +130,10 @@ const text = (value: string | string[] | undefined, max: number): string =>
   first(value).trim().slice(0, max);
 
 const year = (value: string | string[] | undefined): string => {
-  const candidate = text(value, 4);
+  /* The whole value, not its first four characters: `yearFrom=20255` used to
+     slice to 2025 and filter to a year the visitor did not write, the same
+     sliced-prefix reading the integer fields below already refuse. */
+  const candidate = first(value).trim();
   return YEAR.test(candidate) ? candidate : '';
 };
 
@@ -201,7 +204,12 @@ export interface ParsedCatalogue {
 
 /** Every unusable value is dropped, never guessed at. */
 export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCatalogue {
-  const makeValue = text(raw.make, 64);
+  /* Whole values, never sliced prefixes: a 65-character make used to truncate
+     to a 64-character slug and resolve to that brand, and a 65-character model
+     truncated into a valid slug the visitor did not write. An over-long make
+     now simply names no brand (or, as an old display name, exactly the brand
+     it spells), and an over-long model fails the slug shape and is dropped. */
+  const makeValue = first(raw.make).trim();
   const make = resolveMake(makeValue, brands);
 
   /* The hero's `body` is one value and partial, exactly as it always was; the
@@ -209,7 +217,7 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
      so an old link cannot widen by accident. */
   const bodies = valuesOf([first(raw.body), ...all(raw.bodyLike)]);
 
-  const modelValue = text(raw.model, 64).toLowerCase();
+  const modelValue = first(raw.model).trim().toLowerCase();
   const categoryValue = text(raw.category, 16);
   const sortValue = text(raw.sort, 16);
   const power = integer(raw.minPower);
@@ -269,6 +277,38 @@ export function visibleGearboxes(all: string[], selected: string[], open: boolea
   return [...head, ...chosen];
 }
 
+/** How many brands the rail shows before it is expanded. */
+export const MAKES_VISIBLE = 6;
+
+/** The brands the rail shows, by the gearbox rule above: the first six, plus
+ *  the chosen brand when it sits past them, so a selection made from a shared
+ *  link is never hidden behind the collapsed list with nothing on screen
+ *  showing it as chosen. Expanding shows every brand; the order never moves. */
+export function visibleMakes(all: BrandOption[], selected: string, open: boolean): BrandOption[] {
+  if (open || all.length <= MAKES_VISIBLE) return all;
+  const head = all.slice(0, MAKES_VISIBLE);
+  const chosen = all.filter((brand) => brand.slug === selected && !head.includes(brand));
+  return [...head, ...chosen];
+}
+
+/** A facet's options plus any chosen value the facet no longer lists, appended
+ *  in the order the URL wrote them. The search page keeps an asked-for value
+ *  visible as a fallback option; the catalogue rail does the same, so an
+ *  active filter always has its control on screen to unchoose it from, even
+ *  when the facet behind it comes back empty. A value the facet does list is
+ *  never repeated, under whatever spelling the comparison folds. */
+export function withSelectedValues<T>(
+  options: readonly T[],
+  selected: readonly T[],
+  same: (a: T, b: T) => boolean = (a, b) => a === b,
+): T[] {
+  const answer = [...options];
+  for (const value of selected) {
+    if (!answer.some((option) => same(option, value))) answer.push(value);
+  }
+  return answer;
+}
+
 /** The query string for these filters. Defaults are left out, so two links to the
  *  same answer read the same, and `page` appears only after the first. */
 export function toCatalogueParams(filters: CatalogueFilters): URLSearchParams {
@@ -300,6 +340,21 @@ export function catalogueHref(locale: string, filters: CatalogueFilters): string
 /** The same state on another page. */
 export function cataloguePageHref(locale: string, filters: CatalogueFilters, page: number): string {
   return catalogueHref(locale, { ...filters, page });
+}
+
+/** The catalogue address exactly as it was asked for, for the unavailable
+ *  state's retry: the filters could not be parsed against facets that never
+ *  arrived, so the raw query is carried over whole — repeated keys included —
+ *  instead of retrying into the unfiltered catalogue and losing the visitor's
+ *  search, the way the search page's retry already keeps its filters. */
+export function catalogueRetryHref(locale: string, raw: Raw): string {
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries(raw)) {
+    if (value === undefined) continue;
+    for (const entry of Array.isArray(value) ? value : [value]) params.append(name, entry);
+  }
+  const qs = params.toString();
+  return `/${locale}/cars${qs ? `?${qs}` : ''}`;
 }
 
 /** A change to one filter always returns to the first page: the previous page

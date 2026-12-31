@@ -131,8 +131,12 @@ function exact(value: string | string[] | undefined): string {
   return v.length <= 32 ? v : '';
 }
 
-function matching(value: string | string[] | undefined, pattern: RegExp, max: number): string {
-  const v = text(value, max);
+function matching(value: string | string[] | undefined, pattern: RegExp): string {
+  /* The whole value, not a sliced prefix: `year=20255` used to slice to 2025
+     and filter to a year the visitor did not write, matching the catalogue
+     page's reading of its year bounds. */
+  const first = Array.isArray(value) ? value[0] : value;
+  const v = typeof first === 'string' ? first.trim() : '';
   return pattern.test(v) ? v : '';
 }
 
@@ -150,7 +154,12 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
   /* `model=dacia:duster` is a model inside a brand; `model=duster` on its own stays
      what it always was, every brand's model with that slug. */
   const rawModel = text(raw.model, 140).toLowerCase();
-  const pair = rawModel.includes(':') ? rawModel.split(':') : null;
+  const parts = rawModel.includes(':') ? rawModel.split(':') : null;
+  /* A pair is exactly two segments. `bmw:x5:extra` used to read as the pair
+     `bmw:x5` and silently drop the rest; a value with a segment nobody can
+     account for is unreadable, like the shapes below. */
+  const pair = parts && parts.length === 2 ? parts : null;
+  const unreadablePair = parts !== null && pair === null;
   /* `duster:` and `duster:Bad!` carry no model, so the whole value is dropped rather than
      read as a brand named "duster": the page answers with no model filter at all. That is
      the accepted behaviour — an unreadable value narrows nothing, and the visitor sees the
@@ -165,8 +174,8 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
   return {
     q: text(raw.q, MAX_QUERY),
     make: slug(raw.make) || pairMake,
-    model: pair ? pairModel : slug(rawModel),
-    year: matching(raw.year, YEAR, 4),
+    model: unreadablePair ? '' : pair ? pairModel : slug(rawModel),
+    year: matching(raw.year, YEAR),
     /* `body` is exact on the API and capped at 32 characters there, unlike the
        64 a make or model slug may carry. */
     body: slug(raw.body, 32),

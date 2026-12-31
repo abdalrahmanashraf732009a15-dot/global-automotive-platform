@@ -11,6 +11,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { facetsFromApi, type Facets } from '@/lib/facets';
 import {
   apiQueryFor,
+  catalogueRetryHref,
   CATALOGUE_PAGE_SIZE,
   EMPTY_CATALOGUE_FILTERS,
   parseCatalogueFilters,
@@ -77,9 +78,12 @@ export default async function Cars({
   /* A request that ran out of time is not the same as a catalogue with nothing in
      it, and not the same as an API that refused. */
   let timedOut = false;
+  /* Read before the requests: if they fail, the retry below carries this exact
+     query back instead of dropping the visitor into the unfiltered catalogue. */
+  const rawParams = await searchParams;
   try {
     facets = facetsFromApi(await getCatalogueFacets());
-    const parsed = parseCatalogueFilters(await searchParams, facets.makes);
+    const parsed = parseCatalogueFilters(rawParams, facets.makes);
     filters = parsed.filters;
     make = parsed.make;
     /* A brand this catalogue cannot name is answered with no results. No request
@@ -120,7 +124,7 @@ export default async function Cars({
           body={timedOut ? states('timeoutBody') : states('unavailableBody')}
           hint={states('unavailableHint')}
           actions={
-            <Link className="btn primary" href={`/${locale}/cars`}>
+            <Link className="btn primary" href={catalogueRetryHref(locale, rawParams)}>
               {states('retry')}
             </Link>
           }

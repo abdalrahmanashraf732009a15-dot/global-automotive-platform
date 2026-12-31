@@ -8,6 +8,7 @@ import type { PoolClient } from 'pg';
 import { surfaceOpen } from '../config/surface-flags';
 import { Db } from '../db/db.module';
 import { uploadedPhotoRef } from '../media/uploaded-photo';
+import { assertPublicExternalPhotoUrl } from '../media/external-photo-url';
 import { ModerationService } from '../moderation/moderation.service';
 import { OnModuleInit } from '@nestjs/common';
 import {
@@ -313,6 +314,9 @@ export class PartsMarketplaceService implements OnModuleInit {
         code: 'PHOTO_NOT_OWNED',
         message: 'an uploaded part photo can only be attached by its owner',
       });
+    }
+    for (const photo of dto.photos) {
+      if (!uploadedPhotoRef(photo.url)) assertPublicExternalPhotoUrl(photo.url);
     }
     // Suspend/ban refuse offer creation; warn holds it to stricter review.
     const gate = await this.moderation.gate(userId, 'offer');

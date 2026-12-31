@@ -14,6 +14,7 @@ test('branch-review surfaces are closed by default', () => {
   assert.equal(surfaceOpen('communityViewer', {}), false);
   assert.equal(surfaceOpen('communityPhotoUpload', {}), false);
   assert.equal(surfaceOpen('partPhotoUpload', {}), false);
+  assert.equal(surfaceOpen('adminMediaUpload', {}), false);
   assert.equal(
     surfaceOpen('communityPhotoUpload', { VISION_COMMUNITY_PHOTO_UPLOAD: 'true' }),
     false,
@@ -48,6 +49,7 @@ test('production is hard-closed whatever the variables say', () => {
     VISION_COMMUNITY_VIEWER: 'open',
     VISION_COMMUNITY_PHOTO_UPLOAD: 'open',
     VISION_PART_PHOTO_UPLOAD: 'open',
+    VISION_ADMIN_MEDIA_UPLOAD: 'open',
   };
   assert.equal(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' }), false);
   assert.equal(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' }), false);
@@ -59,6 +61,8 @@ test('production is hard-closed whatever the variables say', () => {
   assert.equal(surfaceOpen('partPhotoUpload', { ...open, VERCEL_ENV: 'production' }), false);
   assert.equal(surfaceOpen('partPhotoUpload', { ...open, GAP_PHASE: 'public' }), false);
   assert.equal(surfaceOpen('partPhotoUpload', { ...open, NODE_ENV: 'production' }), false);
+  assert.equal(surfaceOpen('adminMediaUpload', { ...open, VERCEL_ENV: 'production' }), false);
+  assert.equal(surfaceOpen('adminMediaUpload', { ...open, NODE_ENV: 'production' }), false);
   /* An undeclared production runtime is production too; a declared
      preview/private review deployment stays reviewable. */
   assert.equal(surfaceOpen('garage', { ...open, NODE_ENV: 'production' }), false);

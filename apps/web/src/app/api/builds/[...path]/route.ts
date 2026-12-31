@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { safeProxyPath } from '@/lib/proxy-path';
 import { apiWithAuth } from '@/lib/server-auth';
 
 /**
@@ -9,8 +10,10 @@ import { apiWithAuth } from '@/lib/server-auth';
  * CSRF surface; the API decides who may read both builds.
  */
 async function proxy(req: Request, path: string[]) {
+  const safe = safeProxyPath(path);
+  if (safe === null) return NextResponse.json({ code: 'BAD_PROXY_PATH' }, { status: 400 });
   const url = new URL(req.url);
-  const res = await apiWithAuth(`/builds/${path.join('/')}${url.search}`);
+  const res = await apiWithAuth(`/builds/${safe}${url.search}`);
   const text = await res.text();
   return new NextResponse(text, {
     status: res.status,

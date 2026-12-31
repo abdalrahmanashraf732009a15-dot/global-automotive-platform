@@ -22,11 +22,13 @@ const exceptions = loadBundleBudgetExceptions(
 const allowance = budget.allowanceKb ?? 0;
 const log = readFileSync(logPath, 'utf8');
 
-/** "1.53 kB" -> 1.53, "993 B" -> 0.97 (kB, one decimal). */
+/** "1.53 kB" -> 1.53, "993 B" -> 0.97, "1.2 MB" -> 1228.8 (kB). A route
+ *  that grows into MB must be measured, never silently dropped. */
 function toKb(text) {
-  const match = /^([\d.]+)\s*(kB|B)$/.exec(text.trim());
+  const match = /^([\d.]+)\s*(MB|kB|B)$/.exec(text.trim());
   if (!match) return null;
   const value = Number(match[1]);
+  if (match[2] === 'MB') return Math.round(value * 1024 * 10) / 10;
   return match[2] === 'kB' ? value : Math.round((value / 1024) * 10) / 10;
 }
 
@@ -35,13 +37,15 @@ let shared = null;
 
 for (const raw of log.split('\n')) {
   const line = raw.replace(/\x1b\[[0-9;]*m/g, '').replace(/^\S+Z\s/, '');
-  const sharedMatch = /First Load JS shared by all\s+([\d.]+ (?:kB|B))/.exec(line);
+  const sharedMatch = /First Load JS shared by all\s+([\d.]+ (?:MB|kB|B))/.exec(line);
   if (sharedMatch) {
     shared = toKb(sharedMatch[1]);
     continue;
   }
   // ├ ● /[locale]/cars    1.53 kB    120 kB    1m    1y
-  const routeMatch = /[├└┌│ ]*[●ƒ○]\s+(\/\S*)\s+([\d.]+ (?:kB|B))\s+([\d.]+ (?:kB|B))/.exec(line);
+  const routeMatch = /[├└┌│ ]*[●ƒ○]\s+(\/\S*)\s+([\d.]+ (?:MB|kB|B))\s+([\d.]+ (?:MB|kB|B))/.exec(
+    line,
+  );
   if (routeMatch) {
     const [, route, , firstLoad] = routeMatch;
     const kb = toKb(firstLoad);
@@ -71,6 +75,22 @@ for (const [route, kb] of [...routes].sort(([a], [b]) => a.localeCompare(b))) {
   const verdict = judgeRoute({ route, kb, baseline: known[route], allowance, exceptions });
   if (!verdict.pass) failures.push(verdict.message);
   rows.push([route, kb, verdict.limit ?? 'none', verdict.pass]);
+}
+
+/* A baseline or approved exception for a route the build no longer emits
+   is stale policy: it would silently re-approve a future route of the same
+   name at an old size. Fail until it is removed deliberately. */
+for (const route of Object.keys(known)) {
+  if (!routes.has(route))
+    failures.push(
+      `${route} has a baseline but no route in the build log; remove the stale baseline`,
+    );
+}
+for (const route of exceptions.keys()) {
+  if (!routes.has(route))
+    failures.push(
+      `${route} has a bundle exception but no route in the build log; remove the stale exception`,
+    );
 }
 
 const width = Math.max(...rows.map((r) => r[0].length));

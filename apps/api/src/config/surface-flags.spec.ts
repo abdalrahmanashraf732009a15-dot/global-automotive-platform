@@ -7,6 +7,7 @@ describe('surface flags (branch review, production closed)', () => {
     expect(surfaceOpen('communityViewer', { VISION_COMMUNITY_VIEWER: 'true' })).toBe(false);
     expect(surfaceOpen('communityPhotoUpload', {})).toBe(false);
     expect(surfaceOpen('partPhotoUpload', {})).toBe(false);
+    expect(surfaceOpen('adminMediaUpload', {})).toBe(false);
     expect(surfaceOpen('communityPhotoUpload', { VISION_COMMUNITY_PHOTO_UPLOAD: 'true' })).toBe(
       false,
     );
@@ -35,6 +36,7 @@ describe('surface flags (branch review, production closed)', () => {
       VISION_COMMUNITY_VIEWER: 'open',
       VISION_COMMUNITY_PHOTO_UPLOAD: 'open',
       VISION_PART_PHOTO_UPLOAD: 'open',
+      VISION_ADMIN_MEDIA_UPLOAD: 'open',
     };
     expect(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' })).toBe(false);
     expect(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' })).toBe(false);
@@ -47,6 +49,9 @@ describe('surface flags (branch review, production closed)', () => {
     expect(surfaceOpen('partPhotoUpload', { ...open, VERCEL_ENV: 'production' })).toBe(false);
     expect(surfaceOpen('partPhotoUpload', { ...open, GAP_PHASE: 'public' })).toBe(false);
     expect(surfaceOpen('partPhotoUpload', { ...open, NODE_ENV: 'production' })).toBe(false);
+    expect(surfaceOpen('adminMediaUpload', { ...open, VERCEL_ENV: 'production' })).toBe(false);
+    expect(surfaceOpen('adminMediaUpload', { ...open, GAP_PHASE: 'public' })).toBe(false);
+    expect(surfaceOpen('adminMediaUpload', { ...open, NODE_ENV: 'production' })).toBe(false);
     /* An undeclared production runtime is production too: a copied variable
        must not open a surface there. A declared preview/private review
        deployment stays reviewable. */

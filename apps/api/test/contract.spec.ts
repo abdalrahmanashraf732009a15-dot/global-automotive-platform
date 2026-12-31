@@ -391,6 +391,22 @@ describe('API contract vs apps/api/openapi.json', () => {
     check('PATCH', '/admin/moderation/items/{type}/{id}', 200, patched.body);
 
     const vcfg = await db.query<{ id: string }>('SELECT id FROM vehicle_configurations LIMIT 1');
+    // Admin media upload is branch-review only (temporary local disk);
+    // open it explicitly for this non-production contract run.
+    delete process.env.VISION_ADMIN_MEDIA_UPLOAD;
+    const closedUpload = await request(http)
+      .post(v1('/media'))
+      .set(bearer(adminTok))
+      .attach('file', await png(), 'c.png')
+      .attach('evidence', PDF(), 'e.pdf')
+      .field('vehicleConfigurationId', vcfg.rows[0].id)
+      .field('viewType', 'exterior')
+      .field('licenseType', 'CC-BY-4.0')
+      .field('sourceUrl', 'https://example.test/contract-synthetic')
+      .field('sourceName', 'Contract synthetic')
+      .field('commercialUseAllowed', 'true');
+    check('POST', '/media', 403, closedUpload.body);
+    process.env.VISION_ADMIN_MEDIA_UPLOAD = 'open';
     const upload = await request(http)
       .post(v1('/media'))
       .set(bearer(adminTok))
@@ -1608,7 +1624,8 @@ describe('API contract vs apps/api/openapi.json', () => {
         .send(offerReportBody),
     );
 
-    // media
+    // media (admin upload surface opened explicitly, as in the success suite)
+    process.env.VISION_ADMIN_MEDIA_UPLOAD = 'open';
     fail(
       'POST',
       '/media',

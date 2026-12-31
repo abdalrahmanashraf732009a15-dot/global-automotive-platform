@@ -28,11 +28,11 @@ failed boot, not a wrong site.
 - **The API documentation stays off** unless the deployment sets `OPENAPI_DOCS=public`
   (META-011 item 8).
 - **Branch-review surfaces open only here.** The account profile, garage, community
-  viewer, community photo upload and part photo upload (`VISION_ACCOUNT`, `VISION_GARAGE`,
-  `VISION_COMMUNITY_VIEWER`, `VISION_COMMUNITY_PHOTO_UPLOAD`, `VISION_PART_PHOTO_UPLOAD`) are closed by
+  viewer, community photo upload, part photo upload and admin vehicle-media upload (`VISION_ACCOUNT`, `VISION_GARAGE`,
+  `VISION_COMMUNITY_VIEWER`, `VISION_COMMUNITY_PHOTO_UPLOAD`, `VISION_PART_PHOTO_UPLOAD`, `VISION_ADMIN_MEDIA_UPLOAD`) are closed by
   default and hard-closed in production whatever they say; a branch preview is where the
   reviewer opens them by setting a variable to exactly `open` on both the web and API
-  deployments. Community and part photo uploads are in this class by the reviewer's storage
+  deployments. Community, part and admin vehicle-media uploads are in this class by the reviewer's storage
   decision: local disk is temporary, not durable production storage, and upload stays
   closed in production until a free durable store is proven with supervision, deletion
   and backup. Reading/deleting an existing photo stays available; external part-photo URLs stay allowed and are verified by the reviewer before offer approval. Both sides

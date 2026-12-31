@@ -1,6 +1,7 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { uploadedPhotoRef } from '../media/uploaded-photo';
+import { assertPublicExternalPhotoUrl } from '../media/external-photo-url';
 import { ModerationService } from '../moderation/moderation.service';
 import { requireSurfaceOpen, surfaceOpen } from '../config/surface-flags';
 
@@ -80,6 +81,8 @@ export class CommunityService {
           message: 'an uploaded community photo can only be attached by its owner',
         });
       }
+    } else if (imageUrl) {
+      assertPublicExternalPhotoUrl(imageUrl);
     }
     // Suspend/ban refuse; warn or a spam verdict holds the post for
     // pre-moderation (`held` is invisible to the feed until released).

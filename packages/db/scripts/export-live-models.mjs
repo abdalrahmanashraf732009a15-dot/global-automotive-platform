@@ -19,6 +19,25 @@ import pg from 'pg';
 import { readLiveModelsExport, validateLiveModelsExport } from './lib/live-models-export.mjs';
 
 const args = process.argv.slice(2);
+const KNOWN = new Set([
+  '--out',
+  '--force',
+  '--expect-models',
+  '--expect-brands',
+  '--expect-configurations',
+]);
+for (let i = 0; i < args.length; i++) {
+  const arg = args[i];
+  if (arg.startsWith('--')) {
+    if (!KNOWN.has(arg)) {
+      console.error(
+        `unknown option ${arg}; refusing to guess (a typo would silently drop a hard check)`,
+      );
+      process.exit(2);
+    }
+    if (arg !== '--force') i++; // skip its value
+  }
+}
 const outIndex = args.indexOf('--out');
 const out = outIndex === -1 ? null : args[outIndex + 1];
 const force = args.includes('--force');

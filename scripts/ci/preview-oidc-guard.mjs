@@ -14,7 +14,11 @@ export const OIDC_JWKS_URL = 'https://token.actions.githubusercontent.com/.well-
 /** Only a hand-started run may migrate. */
 export const ALLOWED_EVENTS = ['workflow_dispatch'];
 /** Refs a preview migration may run on. */
-export const ALLOWED_REF_PREFIXES = ['refs/heads/feat/vision-phase-a', 'refs/heads/wave-zero/'];
+export const ALLOWED_REF_PREFIXES = [
+  'refs/heads/feat/vision-phase-a',
+  'refs/heads/feat/vision-approved-design-parts',
+  'refs/heads/wave-zero/',
+];
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '0.0.0.0', 'host.docker.internal']);
 
 function b64urlToBuffer(value) {
@@ -109,7 +113,11 @@ export function verifyOidcClaims(claims, expected) {
     reasons.push(`event_name is not one of ${ALLOWED_EVENTS.join(', ')}`);
   }
   const ref = String(claims.ref ?? '');
-  if (!ALLOWED_REF_PREFIXES.some((prefix) => ref === prefix || ref.startsWith(prefix))) {
+  if (
+    !ALLOWED_REF_PREFIXES.some(
+      (prefix) => ref === prefix || (prefix.endsWith('/') && ref.startsWith(prefix)),
+    )
+  ) {
     reasons.push('ref is not on the allowed list');
   }
   if (expected.sha && claims.sha !== expected.sha)

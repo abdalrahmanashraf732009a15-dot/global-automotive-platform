@@ -105,6 +105,27 @@ already see. The staged order below closes them in the fastest safe order.
   flag logic; a deliberately declared preview/private phase is reviewable by
   design, so preview origins and variables must be controlled accordingly.
 
+- **Gate-hardening batch (after `272f46ab`):** three read-only audits found
+  gates that existed on paper but were not wired or not enforced, now fixed
+  on this branch: `OPENAPI_DOCS=off` actually unmounts Swagger in production
+  and a configured `METRICS_SCRAPE_TOKEN` is actually required (constant-time
+  bearer check); admin vehicle-media upload joins the production storage
+  lock (`VISION_ADMIN_MEDIA_UPLOAD`, branch-review only; licence read/revoke
+  stay open); external photo links must be public http(s) hosts (no
+  private/loopback/credentialed URLs) in community and parts; the
+  admin/studio/builds web proxies refuse traversal segments instead of
+  joining them verbatim; `test:wave-zero` runs in CI; the bundle gate
+  measures MB routes and fails stale baselines/exceptions; invalid
+  generation rows fail `validate:generations`; the 3D catalogue gate refuses
+  a threshold below the policy floor; the 595 export
+  refuses unknown options instead of silently dropping a hard check;
+  `verify:backup --latest DIR` works as documented and no longer compares
+  against an ambient `DATABASE_URL`; and the preview-migration OIDC guard
+  accepts this branch exactly (no suffix lookalikes). Still open by
+  decision, not by oversight: unapproved GLBs under `public/models/` are
+  directly addressable and need the reviewer's remove/exclude/accept
+  decision (gate 9), and exact-head CI remains gate 1.
+
 ## Fastest safe staged order
 
 1. **CI verdict on the exact head** (gate 1). Fix reds on the branch only.

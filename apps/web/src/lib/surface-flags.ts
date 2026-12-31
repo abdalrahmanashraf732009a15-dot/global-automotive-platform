@@ -34,7 +34,13 @@
  * submit; the API remains the authority that refuses.
  */
 export type SurfaceName =
-  'account' | 'garage' | 'communityViewer' | 'communityPhotoUpload' | 'partPhotoUpload' | 'finance';
+  | 'account'
+  | 'garage'
+  | 'communityViewer'
+  | 'communityPhotoUpload'
+  | 'partPhotoUpload'
+  | 'adminMediaUpload'
+  | 'finance';
 
 const ENV_OF: Record<SurfaceName, string> = {
   account: 'VISION_ACCOUNT',
@@ -42,6 +48,7 @@ const ENV_OF: Record<SurfaceName, string> = {
   communityViewer: 'VISION_COMMUNITY_VIEWER',
   communityPhotoUpload: 'VISION_COMMUNITY_PHOTO_UPLOAD',
   partPhotoUpload: 'VISION_PART_PHOTO_UPLOAD',
+  adminMediaUpload: 'VISION_ADMIN_MEDIA_UPLOAD',
   finance: 'VISION_FINANCE',
 };
 

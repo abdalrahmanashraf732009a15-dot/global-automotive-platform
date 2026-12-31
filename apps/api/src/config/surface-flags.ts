@@ -17,7 +17,7 @@ import { ForbiddenException } from '@nestjs/common';
  * one of these flags refuses here too, so production cannot be reached by
  * calling the API directly.
  *
- * Community and part photo uploads are in the same branch-review class by the
+ * Community, part and admin vehicle-media uploads are in the same branch-review class by the
  * reviewer's storage decision: the only driver today is temporary local
  * disk, which is not durable production storage. Upload therefore stays
  * hard-closed in production — whatever its variable says — until a free
@@ -26,7 +26,12 @@ import { ForbiddenException } from '@nestjs/common';
  * stored photo are not gated: supervision and removal must keep working.
  */
 export type SurfaceName =
-  'account' | 'garage' | 'communityViewer' | 'communityPhotoUpload' | 'partPhotoUpload';
+  | 'account'
+  | 'garage'
+  | 'communityViewer'
+  | 'communityPhotoUpload'
+  | 'partPhotoUpload'
+  | 'adminMediaUpload';
 
 const ENV_OF: Record<SurfaceName, string> = {
   account: 'VISION_ACCOUNT',
@@ -34,6 +39,7 @@ const ENV_OF: Record<SurfaceName, string> = {
   communityViewer: 'VISION_COMMUNITY_VIEWER',
   communityPhotoUpload: 'VISION_COMMUNITY_PHOTO_UPLOAD',
   partPhotoUpload: 'VISION_PART_PHOTO_UPLOAD',
+  adminMediaUpload: 'VISION_ADMIN_MEDIA_UPLOAD',
 };
 
 export type FlagEnv = Record<string, string | undefined>;

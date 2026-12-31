@@ -5,6 +5,7 @@ Reads data/vehicles/**/*.json; writes data/export/ and data/COVERAGE.md.
 """
 import csv
 import json
+import os
 import re
 import subprocess
 import sys
@@ -232,6 +233,12 @@ for _m in models:
 print(len(models), nv, total_fields, no_source)
 
 # 5. one workbook for sending to the owner (needs openpyxl; skipped if missing)
+# Force ElementTree serialization: lxml is an optional openpyxl dependency that
+# may exist locally but not in CI, and the two serializers emit different XML
+# bytes for identical content, which made the committed workbook irreproducible
+# in CI (dataset drift gate). Forced, not setdefault, so no environment can
+# reintroduce the difference.
+os.environ["OPENPYXL_LXML"] = "False"
 try:
     from openpyxl import Workbook
     from openpyxl.styles import Font

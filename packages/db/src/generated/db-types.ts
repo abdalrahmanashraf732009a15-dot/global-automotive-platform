@@ -179,6 +179,55 @@ export interface CameraPresets {
   vehicle_3d_model_id: string;
 }
 
+export interface CarSpecDimensionsResolution {
+  derived_fields: number | null;
+  dimension_fields: number | null;
+  not_applicable_fields: number | null;
+  not_published_fields: number | null;
+  officially_complete: boolean | null;
+  resolution_complete: boolean | null;
+  unresolved_fields: number | null;
+  value_fields: number | null;
+  vehicle_configuration_id: string | null;
+}
+
+export interface CarSpecProvenanceCoverage {
+  field_code: string | null;
+  records: number | null;
+  resolution_status: string | null;
+}
+
+export interface CarSpecUnqualifiedConfigurations {
+  android_auto_connection_unqualified: boolean | null;
+  apple_carplay_connection_unqualified: boolean | null;
+  charge_ac_unqualified: boolean | null;
+  charge_dc_unqualified: boolean | null;
+  consumption_unqualified: boolean | null;
+  electric_range_unqualified: boolean | null;
+  hydrogen_incomplete: boolean | null;
+  legacy_battery_undefined: boolean | null;
+  legacy_width_undefined: boolean | null;
+  octane_conversion_outside_table: boolean | null;
+  octane_unqualified: boolean | null;
+  parking_sensors_position_unqualified: boolean | null;
+  pickup_incomplete: boolean | null;
+  power_seats_scope_unqualified: boolean | null;
+  unresolved_canonical_values: number | null;
+  vehicle_configuration_id: string | null;
+}
+
+export interface CarSpecValueQuarantine {
+  action: string;
+  canonical_value: string | null;
+  created_at: Generated<Timestamp>;
+  entity_id: string;
+  entity_type: string;
+  field_code: string;
+  id: Generated<string>;
+  raw_value: string;
+  reason: string;
+}
+
 export interface CartItems {
   cart_id: string;
   created_at: Generated<Timestamp>;
@@ -457,9 +506,16 @@ export interface DataSources {
 }
 
 export interface Dimensions {
+  approach_angle_deg: Numeric | null;
+  /**
+   * Boot capacity in litres with seat position/method in field_provenance. A pickup bed is not boot capacity unless the source defines it so (0064).
+   */
+  boot_capacity_l: number | null;
+  breakover_angle_deg: Numeric | null;
   cargo_volume_l: number | null;
   created_at: Generated<Timestamp>;
   curb_weight_kg: number | null;
+  departure_angle_deg: Numeric | null;
   front_track_mm: number | null;
   fuel_tank_l: Numeric | null;
   gross_weight_kg: number | null;
@@ -467,37 +523,48 @@ export interface Dimensions {
   height_mm: number | null;
   id: Generated<string>;
   length_mm: number | null;
+  /**
+   * Maximum payload in kg as published, with its definition in field_provenance. Never derived from gross minus kerb weight (0064 decision 9).
+   */
+  payload_kg: number | null;
+  pickup_bed_height_mm: number | null;
+  pickup_bed_length_mm: number | null;
+  pickup_bed_width_mm: number | null;
   rear_track_mm: number | null;
   source_id: string | null;
+  towing_braked_kg: number | null;
+  towing_unbraked_kg: number | null;
   updated_at: Generated<Timestamp>;
   vehicle_configuration_id: string;
   verification_status: Generated<VerificationStatus>;
   verified_at: Timestamp | null;
   verified_by: string | null;
   wheelbase_mm: number | null;
-  width_mm: number | null;
-  approach_angle_deg: Numeric | null;
-  boot_capacity_l: number | null;
-  breakover_angle_deg: Numeric | null;
-  departure_angle_deg: Numeric | null;
-  payload_kg: number | null;
-  pickup_bed_height_mm: number | null;
-  pickup_bed_length_mm: number | null;
-  pickup_bed_width_mm: number | null;
-  towing_braked_kg: number | null;
-  towing_unbraked_kg: number | null;
+  /**
+   * Body width in mm excluding mirrors, or exactly as the source defines it, with that definition in field_provenance (0064).
+   */
   width_body_mm: number | null;
   width_mirrors_state: string | null;
+  /**
+   * DEPRECATED legacy width with no recorded definition (body or mirrors unknown). Read-only history: never written by new imports, never displayed as body/mirror width, never counted complete. A value moves to width_body_mm or width_with_mirrors_mm only when its source definition is proven in field_provenance (0064 decision 2).
+   */
+  width_mm: number | null;
+  /**
+   * Overall width in mm including mirrors; width_mirrors_state (open/folded/not_stated) is mandatory beside it. Never derived from body width (0064).
+   */
   width_with_mirrors_mm: number | null;
 }
 
 export interface Drivetrains {
   code: string;
   created_at: Generated<Timestamp>;
+  /**
+   * Canonical drivetrain code fwd/rwd/awd/4wd; awd and 4wd are never merged (0064).
+   */
+  drivetrain_code: string | null;
   id: Generated<string>;
   name: string;
   updated_at: Generated<Timestamp>;
-  drivetrain_code: string | null;
 }
 
 export interface EngineConfigurations {
@@ -508,19 +575,19 @@ export interface EngineConfigurations {
   id: Generated<string>;
   max_rpm: number | null;
   name: string | null;
+  power_basis: string | null;
   power_hp: Numeric | null;
   power_kw: Numeric | null;
+  power_ps: Numeric | null;
   source_id: string | null;
+  torque_basis: string | null;
+  torque_front_nm: Numeric | null;
   torque_nm: Numeric | null;
+  torque_rear_nm: Numeric | null;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
   verified_at: Timestamp | null;
   verified_by: string | null;
-  power_basis: string | null;
-  power_ps: Numeric | null;
-  torque_basis: string | null;
-  torque_front_nm: Numeric | null;
-  torque_rear_nm: Numeric | null;
 }
 
 export interface Engines {
@@ -567,6 +634,47 @@ export interface Favorites {
   saved_build_id: string | null;
   updated_at: Generated<Timestamp>;
   user_id: string;
+}
+
+export interface FieldProvenance {
+  approved_by: string | null;
+  canonical_value: string | null;
+  created_at: Generated<Timestamp>;
+  derivation_rule: string | null;
+  derivation_source_provenance_id: string | null;
+  entity_id: string;
+  entity_type: string;
+  evidence_text: string | null;
+  field_code: string;
+  generation_id: string | null;
+  id: Generated<string>;
+  is_active: Generated<boolean>;
+  market_id: string | null;
+  measurement_definition: string | null;
+  model_year: number | null;
+  not_applicable_reason: string | null;
+  /**
+   * Kind of official document actually checked for a not_published_by_source resolution (0067): manufacturer spec sheet/brochure/website, owner manual, type approval, official price list, or other_official_document named in official_check_scope. NULL on a value record, which carries its source instead.
+   */
+  official_check_kind: string | null;
+  /**
+   * Scope of the specific official check behind a not_published_by_source resolution (0067): the document/section read, the market/model-year/trim it covers, and that the field is absent from it. Required with official_check_kind; retrieved_at is the check date. A generic page look is not a specific official check.
+   */
+  official_check_scope: string | null;
+  origin_code: string | null;
+  other_documented_reason: string | null;
+  raw_unit: string | null;
+  raw_value_text: string | null;
+  resolution_status: string;
+  retrieved_at: Timestamp | null;
+  source_id: string | null;
+  source_url: string | null;
+  supersedes_id: string | null;
+  trim_name: string | null;
+  updated_at: Generated<Timestamp>;
+  verification_status: Generated<string>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface Follows {
@@ -702,6 +810,34 @@ export interface MediaAssets {
   updated_at: Generated<Timestamp>;
   uploaded_by: string | null;
   width: number | null;
+}
+
+export interface ModelAliases {
+  alias_name: string;
+  alias_name_ar: string | null;
+  alias_type: string;
+  brand_id: string;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  market: string | null;
+  model_id: string;
+  normalized_alias: string;
+  provenance_id: string;
+  status: Generated<string>;
+  updated_at: Generated<Timestamp>;
+}
+
+export interface ModelIdentityRelations {
+  created_at: Generated<Timestamp>;
+  decided_at: Generated<Timestamp>;
+  decided_by: string;
+  from_model_id: string;
+  id: Generated<string>;
+  provenance_id: string;
+  reason: string;
+  relation_type: string;
+  status: Generated<string>;
+  to_model_id: string;
 }
 
 export interface NewsletterSubscriptions {
@@ -1227,11 +1363,14 @@ export interface Transmissions {
   gears: number | null;
   id: Generated<string>;
   name: string | null;
-  type: string;
-  updated_at: Generated<Timestamp>;
   other_documented_approved_by: string | null;
   other_documented_reason: string | null;
+  /**
+   * Canonical transmission code; the literal source wording stays in transmissions.name (0064 decision 6.5).
+   */
   transmission_code: string | null;
+  type: string;
+  updated_at: Generated<Timestamp>;
 }
 
 export interface Trims {
@@ -1389,17 +1528,31 @@ export interface VehicleConfigurations {
    */
   airbag_positions: string[] | null;
   /**
-   * Android Auto, same true/false/NULL rule as abs. Wired versus wireless is not recorded here (0050).
+   * Android Auto, same true/false/NULL rule as abs. Wired versus wireless is android_auto_connection (0065).
    */
   android_auto: boolean | null;
   /**
-   * Apple CarPlay, same true/false/NULL rule as abs. Wired versus wireless is not recorded here (0050).
+   * Android Auto connection: wired, wireless, wired_and_wireless, or not_stated. Only beside android_auto = true (0065).
+   */
+  android_auto_connection: string | null;
+  /**
+   * Apple CarPlay, same true/false/NULL rule as abs. Wired versus wireless is apple_carplay_connection (0065).
    */
   apple_carplay: boolean | null;
   /**
-   * Battery capacity in kWh as the source states it. The source must say whether it is gross or usable before a value is written; the column does not distinguish them (0050).
+   * Apple CarPlay connection: wired, wireless, wired_and_wireless, or not_stated. Only beside apple_carplay = true (0065).
+   */
+  apple_carplay_connection: string | null;
+  /**
+   * Audio system brand as the source words it, free text. Independent of speaker_count: a source may state either without the other, and neither is invented from the other (0065).
+   */
+  audio_system_brand: string | null;
+  battery_capacity_gross_kwh: Numeric | null;
+  /**
+   * DEPRECATED legacy battery capacity with no gross/usable basis. Never written by new imports, never displayed as a resolved capacity, never counted complete; a value moves to gross or usable only when its source states the basis (0064 decision 4).
    */
   battery_capacity_kwh: Numeric | null;
+  battery_capacity_usable_kwh: Numeric | null;
   /**
    * Blind spot monitoring, same true/false/NULL rule as abs (0050).
    */
@@ -1412,6 +1565,12 @@ export interface VehicleConfigurations {
    * Surround-view camera. true only when the source states a 360 or surround view. A source that mentions only a reversing camera has said nothing about 360: that is NULL, not false. false only when the source explicitly states there is no 360 view (0050).
    */
   camera_360: boolean | null;
+  charge_ac_power_kw: Numeric | null;
+  charge_ac_soc_from_pct: number | null;
+  charge_ac_soc_to_pct: number | null;
+  charge_dc_power_kw: Numeric | null;
+  charge_dc_soc_from_pct: number | null;
+  charge_dc_soc_to_pct: number | null;
   /**
    * AC charge time in hours as the source states it, with the power and the state of charge it was measured from recorded in the source. NULL when the source states none (0050).
    */
@@ -1420,6 +1579,7 @@ export interface VehicleConfigurations {
    * DC charge time in minutes as the source states it, 10-80 percent or whatever the source names, recorded with it. NULL when the source states none (0050).
    */
   charge_time_dc_minutes: number | null;
+  charging_conditions_note: string | null;
   /**
    * Litres per 100 km, city cycle, as the source states it. NULL when the source states none or states a different cycle; never converted from another cycle (0050).
    */
@@ -1428,6 +1588,10 @@ export interface VehicleConfigurations {
    * Litres per 100 km, combined cycle, as the source states it. NULL when the source states none; a published range is not averaged into this column without a recorded rule (0050).
    */
   consumption_combined_l_per_100km: Numeric | null;
+  /**
+   * Measurement cycle for every consumption figure on this row. not_stated means stored but unqualified: not comparable, not complete. Cycles are never converted into each other (0064 decision 3).
+   */
+  consumption_cycle: string | null;
   /**
    * Litres per 100 km, highway or extra-urban cycle, as the source states it. NULL when the source states none (0050).
    */
@@ -1451,6 +1615,10 @@ export interface VehicleConfigurations {
    */
   ebd: boolean | null;
   /**
+   * Measurement cycle for electric_range_km; not_stated is unqualified (0064 decision 3).
+   */
+  electric_range_cycle: string | null;
+  /**
    * Electric range in km as the source states it. The test cycle (WLTP, CLTC, EPA) belongs in the source record, not in this number (0050).
    */
   electric_range_km: number | null;
@@ -1470,10 +1638,24 @@ export interface VehicleConfigurations {
    * Front suspension as the source words it. Free text: the vocabulary is not fixed and no enum is invented (0050).
    */
   front_suspension_type: string | null;
+  fuel_cell_power_kw: Numeric | null;
+  fuel_consumption_km_per_l: Numeric | null;
   /**
    * Headlight type from the reviewer's set, in this order: halogen, xenon, led, matrix_led, laser. The value comes from the source and the actual configuration; it is never inferred from the trim family (0050).
    */
   headlight_type: HeadlightType | null;
+  hydrogen_consumption_cycle: string | null;
+  hydrogen_consumption_kg_per_100km: Numeric | null;
+  hydrogen_range_cycle: string | null;
+  hydrogen_range_km: number | null;
+  hydrogen_refuel_conditions: string | null;
+  hydrogen_refuel_time_minutes: Numeric | null;
+  hydrogen_storage_pressure_bar: number | null;
+  /**
+   * Total hydrogen tank capacity in kg as published. Kilograms, never litres (0064 decision 5).
+   */
+  hydrogen_tank_capacity_kg: Numeric | null;
+  hydrogen_tank_count: number | null;
   id: Generated<string>;
   /**
    * Infotainment screen diagonal in inches. A single screen only; several screens or a range leave it NULL (0050).
@@ -1494,17 +1676,39 @@ export interface VehicleConfigurations {
   lane_departure_warning: boolean | null;
   lifecycle: Generated<ConfigLifecycle>;
   /**
-   * Octane rating in RON: 91, 92, 95, 98 or 100, as the source states it. There is no assumed equivalence between scales: a RON figure is quoted, and an AKI figure is not treated as RON. One approximate table is defined, for exactly these three explicit AKI inputs and no others: 87 AKI -> 91 RON, 91 AKI -> 95 RON, 93 AKI -> 98 RON. It is a mapping chosen for this purpose, not a physical equivalence and not something the source said, and it is not extended: any other known AKI input may be converted only with an individually documented conversion. Everything else is NULL with the reason recorded, including any input whose conversion would fall outside the check; nothing is rounded to fit. The column holds the RON figure only; the raw number the source printed, its scale (RON or AKI) and whether the value was converted are per-value provenance and have nowhere to go yet (F1). Populated only for a documented petrol octane, which includes hybrid and plug-in hybrid when their petrol requirement is stated explicitly, and never for diesel or electric. NULL never means "assume 95" (0050).
+   * True only when octane_rating was converted from an AKI source figure. The defined table is 87 AKI -> 91 RON, 91 AKI -> 95 RON, 93 AKI -> 98 RON; any other AKI pair needs its individually documented conversion in field_provenance and is flagged in car_spec_unqualified_configurations (0065).
+   */
+  octane_converted: boolean | null;
+  /**
+   * Octane rating in RON: 91, 92, 95, 98 or 100, as the source states it. There is no assumed equivalence between scales: a RON figure is quoted, and an AKI figure is not treated as RON. One approximate table is defined, for exactly these three explicit AKI inputs and no others: 87 AKI -> 91 RON, 91 AKI -> 95 RON, 93 AKI -> 98 RON. It is a mapping chosen for this purpose, not a physical equivalence and not something the source said, and it is not extended: any other known AKI input may be converted only with an individually documented conversion. Everything else is NULL with the reason recorded, including any input whose conversion would fall outside the check; nothing is rounded to fit. The raw number the source printed, its scale and whether the value was converted live in octane_source_value, octane_source_scale and octane_converted, with the evidence in field_provenance (0065). Populated only for a documented petrol octane, which includes hybrid and plug-in hybrid when their petrol requirement is stated explicitly, and never for diesel or electric; a deferred trigger enforces that across engines.fuel_type (0065). NULL never means "assume 95" (0050).
    */
   octane_rating: number | null;
   /**
-   * Parking sensors fitted, same true/false/NULL rule as abs. Which end they are on is not recorded here (0050).
+   * Scale of octane_source_value: ron or aki. A RON figure is quoted unconverted and equals octane_rating; an AKI figure is converted (0065).
+   */
+  octane_source_scale: string | null;
+  /**
+   * The octane number exactly as the source printed it, before any conversion. NULL beside a rating means a legacy unqualified rating (flagged, never completed by guessing); the full evidence belongs in field_provenance (0065, closing 0050 F1).
+   */
+  octane_source_value: Numeric | null;
+  other_documented_approved_by: string | null;
+  other_documented_reason: string | null;
+  /**
+   * Parking sensors fitted, same true/false/NULL rule as abs. Which end they are on is parking_sensors_position (0065).
    */
   parking_sensors: boolean | null;
   /**
-   * Electrically adjustable seats, same true/false/NULL rule as abs. Which seats are powered is not recorded here (0050).
+   * Which end the parking sensors are on: front, rear, front_and_rear, or not_stated when the source states sensors but not the end. Only beside parking_sensors = true (0065).
+   */
+  parking_sensors_position: string | null;
+  /**
+   * Electrically adjustable seats, same true/false/NULL rule as abs. Which seats are powered is power_seats_scope (0065).
    */
   power_seats: boolean | null;
+  /**
+   * Which seats are electrically adjustable: driver_only, front_seats, front_and_rear, or not_stated. Only beside power_seats = true (0065).
+   */
+  power_seats_scope: string | null;
   /**
    * The figure the source record states, in price_currency. NULL means the record states none.
    */
@@ -1540,7 +1744,7 @@ export interface VehicleConfigurations {
    */
   source_system: string | null;
   /**
-   * Number of speakers the source states. NULL when it states none; the audio system's brand is not recorded here (0050).
+   * Number of speakers the source states. NULL when it states none; the audio system's brand is audio_system_brand (0065).
    */
   speaker_count: number | null;
   /**
@@ -1580,38 +1784,6 @@ export interface VehicleConfigurations {
    * Wheel diameter in inches. A single stated size only; a source that offers a range or several sizes leaves this NULL (0050).
    */
   wheel_size_inches: Numeric | null;
-  battery_capacity_gross_kwh: Numeric | null;
-  battery_capacity_usable_kwh: Numeric | null;
-  charge_ac_power_kw: Numeric | null;
-  charge_ac_soc_from_pct: number | null;
-  charge_ac_soc_to_pct: number | null;
-  charge_dc_power_kw: Numeric | null;
-  charge_dc_soc_from_pct: number | null;
-  charge_dc_soc_to_pct: number | null;
-  charging_conditions_note: string | null;
-  consumption_cycle: string | null;
-  electric_range_cycle: string | null;
-  fuel_cell_power_kw: Numeric | null;
-  fuel_consumption_km_per_l: Numeric | null;
-  hydrogen_consumption_cycle: string | null;
-  hydrogen_consumption_kg_per_100km: Numeric | null;
-  hydrogen_range_cycle: string | null;
-  hydrogen_range_km: number | null;
-  hydrogen_refuel_conditions: string | null;
-  hydrogen_refuel_time_minutes: Numeric | null;
-  hydrogen_storage_pressure_bar: number | null;
-  hydrogen_tank_capacity_kg: Numeric | null;
-  hydrogen_tank_count: number | null;
-  other_documented_approved_by: string | null;
-  other_documented_reason: string | null;
-  octane_source_value: Numeric | null;
-  octane_source_scale: string | null;
-  octane_converted: boolean | null;
-  parking_sensors_position: string | null;
-  apple_carplay_connection: string | null;
-  android_auto_connection: string | null;
-  power_seats_scope: string | null;
-  audio_system_brand: string | null;
 }
 
 export interface VehicleCustomizationSlots {
@@ -1664,17 +1836,23 @@ export interface VehicleImagesDisplayAudit {
 
 export interface VehicleModels {
   body_style: string | null;
+  /**
+   * Optional body subtype; crossover lives here under body_style=suv, never as a rival body (0064).
+   */
+  body_subtype: string | null;
   brand_id: string;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   name: string;
+  other_documented_approved_by: string | null;
+  other_documented_reason: string | null;
+  /**
+   * Editorial segment, separate from body_style and fuel: sedan/suv are bodies, luxury/sports are segments. Canonical set only (0064 decision 6.4).
+   */
   segment: string | null;
   slug: string;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
-  body_subtype: string | null;
-  other_documented_approved_by: string | null;
-  other_documented_reason: string | null;
 }
 
 export interface VehicleSlotOptions {
@@ -1739,124 +1917,6 @@ export interface VerificationAudit {
   table_name: string;
 }
 
-export interface CarSpecValueQuarantine {
-  action: string;
-  canonical_value: string | null;
-  created_at: Generated<Timestamp>;
-  entity_id: string;
-  entity_type: string;
-  field_code: string;
-  id: Generated<string>;
-  raw_value: string;
-  reason: string;
-}
-
-export interface FieldProvenance {
-  approved_by: string | null;
-  canonical_value: string | null;
-  created_at: Generated<Timestamp>;
-  derivation_rule: string | null;
-  derivation_source_provenance_id: string | null;
-  entity_id: string;
-  entity_type: string;
-  evidence_text: string | null;
-  field_code: string;
-  generation_id: string | null;
-  id: Generated<string>;
-  is_active: Generated<boolean>;
-  market_id: string | null;
-  measurement_definition: string | null;
-  model_year: number | null;
-  not_applicable_reason: string | null;
-  /**
-   * Kind of official document actually checked for a not_published_by_source resolution (0067): manufacturer spec sheet/brochure/website, owner manual, type approval, official price list, or other_official_document named in official_check_scope. NULL on a value record, which carries its source instead.
-   */
-  official_check_kind: string | null;
-  /**
-   * Scope of the specific official check behind a not_published_by_source resolution (0067): the document/section read, the market/model-year/trim it covers, and that the field is absent from it. Required with official_check_kind; retrieved_at is the check date. A generic page look is not a specific official check.
-   */
-  official_check_scope: string | null;
-  origin_code: string | null;
-  other_documented_reason: string | null;
-  raw_unit: string | null;
-  raw_value_text: string | null;
-  resolution_status: string;
-  retrieved_at: Timestamp | null;
-  source_id: string | null;
-  source_url: string | null;
-  supersedes_id: string | null;
-  trim_name: string | null;
-  updated_at: Generated<Timestamp>;
-  verification_status: Generated<string>;
-  verified_at: Timestamp | null;
-  verified_by: string | null;
-}
-
-export interface ModelAliases {
-  alias_name: string;
-  alias_name_ar: string | null;
-  alias_type: string;
-  brand_id: string;
-  created_at: Generated<Timestamp>;
-  id: Generated<string>;
-  market: string | null;
-  model_id: string;
-  normalized_alias: string;
-  provenance_id: string;
-  status: Generated<string>;
-  updated_at: Generated<Timestamp>;
-}
-
-export interface ModelIdentityRelations {
-  created_at: Generated<Timestamp>;
-  decided_at: Generated<Timestamp>;
-  decided_by: string;
-  from_model_id: string;
-  id: Generated<string>;
-  provenance_id: string;
-  reason: string;
-  relation_type: string;
-  status: Generated<string>;
-  to_model_id: string;
-}
-
-export interface CarSpecProvenanceCoverage {
-  field_code: string | null;
-  records: number | null;
-  resolution_status: string | null;
-}
-
-export interface CarSpecUnqualifiedConfigurations {
-  charge_ac_unqualified: boolean | null;
-  charge_dc_unqualified: boolean | null;
-  consumption_unqualified: boolean | null;
-  electric_range_unqualified: boolean | null;
-  hydrogen_incomplete: boolean | null;
-  legacy_battery_undefined: boolean | null;
-  legacy_width_undefined: boolean | null;
-  pickup_incomplete: boolean | null;
-  unresolved_canonical_values: number | null;
-  vehicle_configuration_id: string | null;
-  octane_unqualified: boolean | null;
-  octane_conversion_outside_table: boolean | null;
-  parking_sensors_position_unqualified: boolean | null;
-  apple_carplay_connection_unqualified: boolean | null;
-  android_auto_connection_unqualified: boolean | null;
-  power_seats_scope_unqualified: boolean | null;
-}
-
-export interface CarSpecDimensionsResolution {
-  derived_fields: number | null;
-  dimension_fields: number | null;
-  not_applicable_fields: number | null;
-  not_published_fields: number | null;
-  officially_complete: boolean | null;
-  resolution_complete: boolean | null;
-  unresolved_fields: number | null;
-  value_fields: number | null;
-  vehicle_configuration_id: string | null;
-}
-
 export interface DB {
   articles: Articles;
   asset_licenses: AssetLicenses;
@@ -1867,12 +1927,12 @@ export interface DB {
   build_configurations: BuildConfigurations;
   build_selections: BuildSelections;
   camera_presets: CameraPresets;
-  cart_items: CartItems;
-  carts: Carts;
-  car_spec_provenance_coverage: CarSpecProvenanceCoverage;
   car_spec_dimensions_resolution: CarSpecDimensionsResolution;
+  car_spec_provenance_coverage: CarSpecProvenanceCoverage;
   car_spec_unqualified_configurations: CarSpecUnqualifiedConfigurations;
   car_spec_value_quarantine: CarSpecValueQuarantine;
+  cart_items: CartItems;
+  carts: Carts;
   catalog_aliases: CatalogAliases;
   comments: Comments;
   community_posts: CommunityPosts;
@@ -1904,9 +1964,9 @@ export interface DB {
   manufacturers: Manufacturers;
   markets: Markets;
   materials: Materials;
+  media_assets: MediaAssets;
   model_aliases: ModelAliases;
   model_identity_relations: ModelIdentityRelations;
-  media_assets: MediaAssets;
   newsletter_subscriptions: NewsletterSubscriptions;
   notification_preferences: NotificationPreferences;
   notifications: Notifications;

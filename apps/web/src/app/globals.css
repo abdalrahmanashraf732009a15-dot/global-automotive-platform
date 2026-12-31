@@ -10117,6 +10117,18 @@ body:has(.studio-approved) {
   font-size: 32px;
   margin: 0;
 }
+/* Reserve the post-font-swap height in RTL at mobile widths: when
+   NotoKufiArabic swaps in, the Arabic heading/lead wrap to more lines and
+   pushed the chooser grid down (CLS 0.378 on /ar/studio in Lighthouse).
+   Reserving the wrapped height keeps the grid still; LTR does not wrap. */
+@media (max-width: 640px) {
+  [dir='rtl'] .studio-chooser-body h1 {
+    min-height: 83px;
+  }
+  [dir='rtl'] .studio-chooser-body .lead {
+    min-height: 89px;
+  }
+}
 .studio-chooser-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

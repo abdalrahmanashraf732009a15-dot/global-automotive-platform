@@ -151,6 +151,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
   it('approve publishes, raises trust and audits parts.offer.approve', async () => {
     const { db, calls } = fakeDb([
       inReview(),
+      () => [{ url: '/part-offers/photos/offer-1/front.webp' }],
       () => [{ id: 'offer-1', status: 'published' }],
       () => [],
       () => [],
@@ -165,28 +166,48 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
       'SELECT',
+      'SELECT',
       'UPDATE',
       'UPDATE',
       'INSERT',
       'COMMIT',
     ]);
     expect(calls[1].sql).toContain('FOR UPDATE OF o');
-    expect(calls[3].sql).toContain('UPDATE part_fitments');
-    expect(calls[3].params[1]).toBe('oem');
-    expect(calls[4].sql).toContain('INSERT INTO audit_logs');
-    expect(calls[4].params.slice(0, 4)).toEqual([
+    expect(calls[2].sql).toContain('SELECT url FROM part_offer_photos');
+    expect(calls[4].sql).toContain('UPDATE part_fitments');
+    expect(calls[4].params[1]).toBe('oem');
+    expect(calls[5].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[5].params.slice(0, 4)).toEqual([
       'rev-1',
       'parts.offer.approve',
       'part_offers',
       'offer-1',
     ]);
-    expect(JSON.parse(calls[4].params[4] as string)).toMatchObject({
+    expect(JSON.parse(calls[5].params[4] as string)).toMatchObject({
       before: 'in_review',
       after: 'published',
       trust_level: 'oem',
       oem_checked: true,
+      external_photos_checked: false,
+      external_photo_count: 0,
       note: 'checked',
     });
+  });
+
+  it('approve refuses unverified external photo links before publishing', async () => {
+    const { db, calls } = fakeDb([inReview(), () => [{ url: 'https://example.test/part.webp' }]]);
+    const svc = new PartsMarketplaceService(db);
+    await expect(
+      svc.review('rev-1', 'offer-1', { action: 'approve', oemChecked: true }),
+    ).rejects.toMatchObject({
+      response: { code: 'EXTERNAL_PHOTOS_UNVERIFIED' },
+    });
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'SELECT',
+      'ROLLBACK',
+    ]);
   });
 
   it('reject returns to draft and audits parts.offer.reject', async () => {

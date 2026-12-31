@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { preload } from 'react-dom';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { StudioApproved, type StudioCatalogLabels } from '@/components/StudioApproved';
 
@@ -77,6 +78,23 @@ export default async function Studio({
   const arStudio = await getTranslations({ locale: 'ar', namespace: 'studio' });
   const enStudio = await getTranslations({ locale: 'en', namespace: 'studio' });
   const car = sp.car === 'suv' || sp.model === 'suv' ? 'suv' : sp.car || sp.model ? 'coupe' : null;
+
+  /* The Arabic chooser heading is the largest text on this route. Preloading
+     its faces here (as on the car page) gives the browser them before first
+     layout; the reserved mobile heights in globals.css alone still left a
+     deterministic 0.112 CLS when Noto Kufi Arabic swapped in. */
+  preload('/fonts/BarlowCondensed-700.woff2', {
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  });
+  if (locale === 'ar') {
+    preload('/fonts/NotoKufiArabic.woff2', {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
+  }
 
   return (
     <StudioApproved

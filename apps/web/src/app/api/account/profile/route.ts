@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { apiWithAuth, csrfOk } from '@/lib/server-auth';
+import { closedSurfaceBody } from '@/lib/surface-flags';
 
 /**
  * The signed-in user's own profile (GET/PATCH /users/me/profile on the API),
@@ -9,6 +10,8 @@ import { apiWithAuth, csrfOk } from '@/lib/server-auth';
  * softened into a fake profile.
  */
 async function proxy(req: Request) {
+  const closed = closedSurfaceBody('account');
+  if (closed) return NextResponse.json(closed, { status: 403 });
   if (req.method !== 'GET' && !csrfOk(req))
     return NextResponse.json({ code: 'CSRF' }, { status: 403 });
   let res: Response;

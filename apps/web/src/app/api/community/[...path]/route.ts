@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { clientAddress } from '@/lib/client-ip';
 import { apiWithAuth, csrfOk } from '@/lib/server-auth';
+import { closedSurfaceBody } from '@/lib/surface-flags';
 
 /**
  * Proxy for the community API (apps/api/src/community). The browser only ever
@@ -71,6 +72,12 @@ async function proxy(req: Request, path: string[]) {
     return NextResponse.json({ code: 'CSRF' }, { status: 403 });
   const apiPath = apiPathFor(req.method, path);
   if (!apiPath) return NextResponse.json({ code: 'NOT_FOUND' }, { status: 404 });
+  /* Undoing a like/save is the community-viewer surface (the API gates it
+     too); refuse here first while it is closed. Liking/saving stay open. */
+  if (req.method === 'DELETE' && (path[2] === 'like' || path[2] === 'save')) {
+    const closed = closedSurfaceBody('communityViewer');
+    if (closed) return NextResponse.json(closed, { status: 403 });
+  }
 
   // The feed's only query is the sort; pass exactly that, normalised the same
   // way the API normalises it, and nothing else the caller tacked on.

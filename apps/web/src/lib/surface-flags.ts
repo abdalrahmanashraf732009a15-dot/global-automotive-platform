@@ -61,3 +61,20 @@ export function publicRegistrationOpen(env: FlagEnv = process.env): boolean {
   if (isProductionDeployment(env)) return false;
   return explicitlyOpen(env, 'PUBLIC_REGISTRATION');
 }
+
+/**
+ * The refusal body a same-origin proxy returns while a surface is closed, or
+ * null when it is open. Proxies check this before any API call so a closed
+ * surface is refused at the web origin too, not only by the API behind it —
+ * the same FEATURE_CLOSED code the API answers, so clients see one shape.
+ */
+export function closedSurfaceBody(
+  surface: SurfaceName,
+  env: FlagEnv = process.env,
+): { code: 'FEATURE_CLOSED'; message: string } | null {
+  if (surfaceOpen(surface, env)) return null;
+  return {
+    code: 'FEATURE_CLOSED',
+    message: `The ${surface} surface is not open on this deployment`,
+  };
+}

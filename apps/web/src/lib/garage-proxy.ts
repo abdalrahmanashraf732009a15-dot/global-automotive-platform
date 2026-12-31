@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { apiWithAuth, csrfOk } from '@/lib/server-auth';
+import { closedSurfaceBody } from '@/lib/surface-flags';
 
 /**
  * Shared same-origin proxy for the garage handlers: the session cookie stays
@@ -8,6 +9,8 @@ import { apiWithAuth, csrfOk } from '@/lib/server-auth';
  * row that is not the caller's) is passed through unchanged.
  */
 export async function garageProxy(req: Request, apiPath: string) {
+  const closed = closedSurfaceBody('garage');
+  if (closed) return NextResponse.json(closed, { status: 403 });
   if (req.method !== 'GET' && !csrfOk(req))
     return NextResponse.json({ code: 'CSRF' }, { status: 403 });
   let res: Response;

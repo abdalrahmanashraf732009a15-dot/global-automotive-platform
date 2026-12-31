@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { publicRegistrationOpen, surfaceOpen } from '../src/lib/surface-flags.ts';
+import {
+  closedSurfaceBody,
+  publicRegistrationOpen,
+  surfaceOpen,
+} from '../src/lib/surface-flags.ts';
 
 test('branch-review surfaces are closed by default', () => {
   assert.equal(surfaceOpen('account', {}), false);
@@ -66,4 +70,38 @@ test('the web registration proxy applies the production lock before the API call
   assert.ok(guard >= 0, 'registration guard is present');
   assert.ok(apiCall > guard, 'registration guard runs before the API call');
   assert.match(route, /code: 'REGISTRATION_CLOSED'/);
+});
+
+test('closedSurfaceBody refuses closed surfaces and passes open ones', () => {
+  assert.equal(closedSurfaceBody('garage', { VISION_GARAGE: 'open' }), null);
+  assert.deepEqual(closedSurfaceBody('garage', {}), {
+    code: 'FEATURE_CLOSED',
+    message: 'The garage surface is not open on this deployment',
+  });
+  assert.equal(
+    closedSurfaceBody('account', { VISION_ACCOUNT: 'open', VERCEL_ENV: 'production' })?.code,
+    'FEATURE_CLOSED',
+  );
+  assert.equal(closedSurfaceBody('finance', { VISION_FINANCE: 'open' })?.code, 'FEATURE_CLOSED');
+});
+
+test('the garage, account and community-viewer proxies refuse before the API call', () => {
+  const cases: Array<[string, string, string]> = [
+    ['../src/lib/garage-proxy.ts', "closedSurfaceBody('garage')", 'apiWithAuth(apiPath'],
+    [
+      '../src/app/api/account/profile/route.ts',
+      "closedSurfaceBody('account')",
+      "apiWithAuth('/users/me/profile'",
+    ],
+    [
+      '../src/app/api/community/[...path]/route.ts',
+      "closedSurfaceBody('communityViewer')",
+      'apiWithAuth(`${apiPath}${query}`',
+    ],
+  ];
+  for (const [file, guard, apiCall] of cases) {
+    const src = readFileSync(new URL(file, import.meta.url), 'utf8');
+    assert.ok(src.indexOf(guard) >= 0, `${file} has its surface guard`);
+    assert.ok(src.indexOf(apiCall) > src.indexOf(guard), `${file} guard runs before the API call`);
+  }
 });

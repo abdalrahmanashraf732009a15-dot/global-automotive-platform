@@ -1,6 +1,12 @@
 import { Body, Controller, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { ApiCookieAuth, ApiNoContentResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiCookieAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { ApiErrors } from '../common/error-response';
 import type { CookieOptions, Request, Response } from 'express';
 import { API_PREFIX } from '../config/api-version';
@@ -67,7 +73,7 @@ export class AuthController {
   @HttpCode(201)
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @ApiErrors(400, 403, 409, 429)
-  @ApiOkResponse({
+  @ApiCreatedResponse({
     type: AccessTokenResponse,
     description: 'Account created and signed in; sets the HttpOnly refresh cookie gap_rt',
   })

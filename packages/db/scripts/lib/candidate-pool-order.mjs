@@ -1,0 +1,147 @@
+/**
+ * Candidate-pool ordering for the 2000 distinct-model goal (owner decision
+ * via the reviewer, 2026-12-31).
+ *
+ * The pool holds 1682 candidates against a need of 1405 new distinct models
+ * above the live 595. The decision: a documented `not_published_by_source`
+ * resolution after a specific official check completes spec filling for that
+ * field, no new batches are created for full-dimensions strictness, and the
+ * pool is ordered officially-complete first and impossible last with a
+ * documented resolution. Nothing is invented: this module only orders
+ * candidates the reviewer already matched and resolved; it creates no
+ * candidate, value or batch. A new batch is sized only when the pool itself
+ * falls short of the need, and then exactly to the shortfall.
+ *
+ * A candidate carries its dimensions resolution in the shape of the
+ * `car_spec_dimensions_resolution` view (migration 0067):
+ *   { dimensionFields, valueFields, notPublishedFields,
+ *     notApplicableFields, derivedFields, unresolvedFields }
+ * `notPublishedFields` there counts only fully documented unpublished
+ * records, so an undocumented absence stays unresolved here too.
+ *
+ * Tiers, first to last:
+ *   0 officially_complete   every dimension field value-verified
+ *   1 resolution_complete   no unresolved dimension field; documented
+ *                           unpublished / not-applicable / derived fields
+ *                           complete the filling under the criterion
+ *   2 partial               unresolved dimension fields remain
+ *   3 impossible_documented officially complete dimensions are unattainable
+ *                           and that is documented (reason + evidence);
+ *                           last, never silently dropped or promoted
+ *
+ * An impossible candidate without its documented resolution is refused:
+ * placing it would invent the very documentation the decision requires.
+ */
+
+export const POOL_NEED_2000 = 1405;
+
+const COUNT_FIELDS = [
+  'dimensionFields',
+  'valueFields',
+  'notPublishedFields',
+  'notApplicableFields',
+  'derivedFields',
+  'unresolvedFields',
+];
+
+function validateCandidate(candidate, index) {
+  const label = candidate?.name ?? candidate?.id ?? `candidate ${index}`;
+  const r = candidate?.dimensions;
+  if (!r || typeof r !== 'object') {
+    throw new Error(`${label}: dimensions resolution is required`);
+  }
+  for (const field of COUNT_FIELDS) {
+    if (!Number.isInteger(r[field]) || r[field] < 0) {
+      throw new Error(`${label}: dimensions.${field} must be a non-negative integer`);
+    }
+  }
+  if (r.dimensionFields === 0) {
+    throw new Error(`${label}: dimensions.dimensionFields must be positive`);
+  }
+  const accounted =
+    r.valueFields +
+    r.notPublishedFields +
+    r.notApplicableFields +
+    r.derivedFields +
+    r.unresolvedFields;
+  if (accounted !== r.dimensionFields) {
+    throw new Error(
+      `${label}: dimension counts account for ${accounted} of ${r.dimensionFields} fields`,
+    );
+  }
+  if (candidate.impossible) {
+    const doc = candidate.impossible;
+    if (
+      typeof doc !== 'object' ||
+      !String(doc.reason ?? '').trim() ||
+      !String(doc.evidence ?? '').trim()
+    ) {
+      throw new Error(
+        `${label}: impossible candidates need a documented resolution (reason and evidence)`,
+      );
+    }
+  }
+  return label;
+}
+
+export function candidateTier(candidate) {
+  const r = candidate.dimensions;
+  if (candidate.impossible) return 3;
+  if (r.valueFields === r.dimensionFields) return 0;
+  if (r.unresolvedFields === 0) return 1;
+  return 2;
+}
+
+export const TIER_NAMES = [
+  'officially_complete',
+  'resolution_complete',
+  'partial',
+  'impossible_documented',
+];
+
+/**
+ * Order the pool and split it at the need. Returns the ordered candidates
+ * (each annotated with its tier), the selected first `need`, the deferred
+ * remainder, and the shortfall a new batch would have to cover exactly —
+ * zero while the pool covers the need, so no batch 184 is created for
+ * dimensions strictness or anything else.
+ */
+export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
+  if (!Array.isArray(candidates)) throw new Error('candidates must be an array');
+  if (!Number.isInteger(need) || need < 0) {
+    throw new Error('need must be a non-negative integer');
+  }
+  const annotated = candidates.map((candidate, index) => {
+    validateCandidate(candidate, index);
+    const tier = candidateTier(candidate);
+    return { ...candidate, tier, tierName: TIER_NAMES[tier], poolIndex: index };
+  });
+  annotated.sort(
+    (a, b) =>
+      a.tier - b.tier ||
+      a.dimensions.unresolvedFields - b.dimensions.unresolvedFields ||
+      b.dimensions.valueFields - a.dimensions.valueFields ||
+      String(a.name ?? a.id ?? '').localeCompare(String(b.name ?? b.id ?? ''), 'en') ||
+      a.poolIndex - b.poolIndex,
+  );
+  const selected = annotated.slice(0, need);
+  const deferred = annotated.slice(need);
+  const shortfall = Math.max(0, need - annotated.length);
+  return {
+    need,
+    poolSize: annotated.length,
+    surplus: Math.max(0, annotated.length - need),
+    shortfall,
+    // A new batch exists only for an actual shortfall, sized exactly to it.
+    newBatchSize: shortfall,
+    tiers: TIER_NAMES.map((name, tier) => ({
+      tier,
+      name,
+      candidates: annotated.filter((c) => c.tier === tier).length,
+      selected: selected.filter((c) => c.tier === tier).length,
+    })),
+    ordered: annotated,
+    selected,
+    deferred,
+  };
+}

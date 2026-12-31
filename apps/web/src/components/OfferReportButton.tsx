@@ -2,15 +2,40 @@
 
 import { useId, useState } from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
 import {
   OFFER_REPORT_CATEGORIES,
   OFFER_REPORT_REASON_MAX,
   buildOfferReportPayload,
   isValidOfferReportReason,
   offerReportErrorKey,
+  type OfferReportCategory,
   type OfferReportErrorKey,
 } from '@/lib/offer-report';
+
+/**
+ * The strings this form renders, resolved on the server by the offer page.
+ * Passing labels instead of calling useTranslations keeps the next-intl
+ * client runtime out of this route's first-load JS: measured at d4e10384,
+ * the offer page was 120 kB with it and 107 kB without, against a
+ * 106 kB baseline + 8 kB allowance (bundle budget gate).
+ */
+export interface OfferReportLabels {
+  actionBusy: string;
+  button: string;
+  title: string;
+  lead: string;
+  category: string;
+  categoryPlaceholder: string;
+  categories: Record<OfferReportCategory, string>;
+  reason: string;
+  reasonPlaceholder: string;
+  reasonHint: string;
+  submit: string;
+  cancel: string;
+  sent: string;
+  loginCta: string;
+  errors: Record<OfferReportErrorKey, string>;
+}
 
 /**
  * Buyer report on a published dealer offer (الإبلاغ عن العرض).
@@ -22,8 +47,15 @@ import {
  * (or one already on file) closes the form for good: there is nothing more
  * for this buyer to do here.
  */
-export function OfferReportButton({ offerId, locale }: { offerId: string; locale: string }) {
-  const t = useTranslations('partsMarket');
+export function OfferReportButton({
+  offerId,
+  locale,
+  labels,
+}: {
+  offerId: string;
+  locale: string;
+  labels: OfferReportLabels;
+}) {
   const formId = useId();
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState('');
@@ -71,16 +103,16 @@ export function OfferReportButton({ offerId, locale }: { offerId: string; locale
 
   if (done) {
     return (
-      <section className="offer-report" aria-label={t('report.title')}>
+      <section className="offer-report" aria-label={labels.title}>
         <p role="status" aria-live="polite">
-          {done === 'sent' ? t('report.sent') : t('report.errors.alreadyReported')}
+          {done === 'sent' ? labels.sent : labels.errors.alreadyReported}
         </p>
       </section>
     );
   }
 
   return (
-    <section className="offer-report" aria-label={t('report.title')}>
+    <section className="offer-report" aria-label={labels.title}>
       <button
         type="button"
         className="btn ghost"
@@ -91,52 +123,52 @@ export function OfferReportButton({ offerId, locale }: { offerId: string; locale
           setError(null);
         }}
       >
-        {t('report.button')}
+        {labels.button}
       </button>
       {open ? (
         <form id={formId} className="offer-report-form" onSubmit={(e) => void submit(e)}>
-          <h2>{t('report.title')}</h2>
-          <p>{t('report.lead')}</p>
+          <h2>{labels.title}</h2>
+          <p>{labels.lead}</p>
           {error ? (
             <p role="alert" aria-live="assertive">
-              {t(`report.errors.${error}`)}{' '}
+              {labels.errors[error]}{' '}
               {error === 'login' ? (
-                <Link href={`/${locale}/sign-in`}>{t('report.loginCta')}</Link>
+                <Link href={`/${locale}/sign-in`}>{labels.loginCta}</Link>
               ) : null}
             </p>
           ) : null}
-          <label htmlFor={`${formId}-category`}>{t('report.category')}</label>
+          <label htmlFor={`${formId}-category`}>{labels.category}</label>
           <select
             id={`${formId}-category`}
             value={category}
             required
             onChange={(e) => setCategory(e.target.value)}
           >
-            <option value="">{t('report.categoryPlaceholder')}</option>
+            <option value="">{labels.categoryPlaceholder}</option>
             {OFFER_REPORT_CATEGORIES.map((c) => (
               <option key={c} value={c}>
-                {t(`report.categories.${c}`)}
+                {labels.categories[c]}
               </option>
             ))}
           </select>
-          <label htmlFor={`${formId}-reason`}>{t('report.reason')}</label>
+          <label htmlFor={`${formId}-reason`}>{labels.reason}</label>
           <textarea
             id={`${formId}-reason`}
             value={reason}
             required
             rows={4}
             maxLength={OFFER_REPORT_REASON_MAX}
-            placeholder={t('report.reasonPlaceholder')}
+            placeholder={labels.reasonPlaceholder}
             aria-invalid={reasonTooShort || undefined}
             aria-describedby={`${formId}-hint`}
             onChange={(e) => setReason(e.target.value)}
           />
           <p id={`${formId}-hint`} className="offer-report-hint">
-            {t('report.reasonHint')}
+            {labels.reasonHint}
           </p>
           <div className="offer-report-actions">
             <button type="submit" className="btn primary" disabled={!payload || busy}>
-              {busy ? t('actionBusy') : t('report.submit')}
+              {busy ? labels.actionBusy : labels.submit}
             </button>
             <button
               type="button"
@@ -147,7 +179,7 @@ export function OfferReportButton({ offerId, locale }: { offerId: string; locale
                 setError(null);
               }}
             >
-              {t('report.cancel')}
+              {labels.cancel}
             </button>
           </div>
         </form>

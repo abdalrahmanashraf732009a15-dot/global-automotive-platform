@@ -89,6 +89,7 @@ work-package record.
 | 0064   | car-spec nine     | per-field provenance, qualified width/consumption/battery, hydrogen, canonical values, model aliases/identity, payload/towing/pickup/off-road | in use on this branch (`0064_car_spec_nine_schema.sql`); production applied level not proven from the repo; no model batch                                    |
 | 0065   | 0050 gaps         | fuel/octane gate, octane raw scale/conversion, equipment qualifiers, spec contradiction checks                                                | in use on this branch (`0065_vehicle_specification_qualifiers.sql`); production applied level not proven from the repo; no model batch                        |
 | 0066   | report resolution | optional moderator comment; resolution reason is the decision type (community + offer reports)                                                | in use on this branch (`0066_report_resolution_comment.sql`); production applied level not proven from the repo                                               |
+| 0067   | dimensions check  | official-check kind/scope on field_provenance; dimensions resolution view (documented not_published resolves)                                 | in use on this branch (`0067_dimensions_resolution_official_check.sql`); production applied level not proven from the repo; no model batch, no value invented |
 
 In one line, as the orders state it:
 
@@ -256,3 +257,18 @@ moderator text is lost; existing closed community reports get the decision
 type as reason with resolver/time left NULL (unknown, not invented).
 Rollback moves the comment back into the offer `resolution_reason` and drops
 the added columns.
+
+`0067` records the owner dimensions criterion for the 2000, relayed by the
+reviewer: a documented `not_published_by_source` resolution after a specific
+official check completes spec filling for that field, no new batches are
+created for full-dimensions strictness, and the candidate pool is ordered
+officially-complete first and impossible last with a documented resolution.
+0064 required the checked source, URL, date and evidence; 0067 adds the
+check kind and scope, refuses a value on an unpublished resolution, and
+adds `car_spec_dimensions_resolution`, which counts only a fully documented
+unpublished record as resolved and keeps `officially_complete` (every
+dimension field value-verified) separate. The requirement is `NOT VALID`
+so pre-0067 rows are not silently repaired or invented; the view counts
+them unresolved until their check is recorded. Rollback refuses while any
+record carries official-check evidence. No model batch and no spec filling
+here: filling stays with the reviewer.

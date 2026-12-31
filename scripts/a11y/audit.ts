@@ -267,6 +267,28 @@ async function resolvePartSlug(api: string): Promise<string | null> {
   }
 }
 
+/* The first published dealer offer and its dealer's slug, from the same
+   search a buyer runs. One answer resolves both marketplace detail routes
+   (parts/offers/[id] and parts/dealers/[slug]); when the API publishes no
+   offer — the seeded CI database publishes none — both pages are measured
+   in the unavailable state a visitor meets, exactly as parts/[slug] is,
+   instead of failing the audit as unresolved. */
+async function resolveOffer(
+  api: string,
+): Promise<{ offerId: string | null; dealerSlug: string | null }> {
+  try {
+    const response = await fetch(`${api}/api/v1/part-offers/search?take=1`);
+    if (!response.ok) return { offerId: null, dealerSlug: null };
+    const body = (await response.json()) as {
+      items?: { id?: string; dealer_slug?: string }[];
+    } | null;
+    const first = body?.items?.[0];
+    return { offerId: first?.id ?? null, dealerSlug: first?.dealer_slug ?? null };
+  } catch {
+    return { offerId: null, dealerSlug: null };
+  }
+}
+
 async function resolveCarId(api: string): Promise<string | null> {
   try {
     // WP63: the API's client routes live under /api/v1 (docs/api/versioning.md).
@@ -301,6 +323,7 @@ async function resolveRoute(
   api: string,
   carId: string | null,
   partSlug: string | null,
+  offer: { offerId: string | null; dealerSlug: string | null },
 ): Promise<ResolvedPage> {
   const route = segments.length ? segments.join('/') : '(home)';
   const resolved: string[] = [];
@@ -335,6 +358,20 @@ async function resolveRoute(
       resolved.push(partSlug ?? 'no-part-published');
       if (!partSlug) {
         note = `measured in its unavailable state: ${api} published no part to resolve ${segment} with`;
+      }
+      continue;
+    }
+    if (segment === '[id]' && segments[i - 1] === 'offers') {
+      resolved.push(offer.offerId ?? 'no-offer-published');
+      if (!offer.offerId) {
+        note = `measured in its unavailable state: ${api} published no dealer offer to resolve ${segment} with`;
+      }
+      continue;
+    }
+    if (segment === '[slug]' && segments[i - 1] === 'dealers') {
+      resolved.push(offer.dealerSlug ?? 'no-dealer-published');
+      if (!offer.dealerSlug) {
+        note = `measured in its unavailable state: ${api} published no dealer offer to resolve ${segment} with`;
       }
       continue;
     }
@@ -515,11 +552,12 @@ async function main(): Promise<void> {
   const templates = routeTemplates(APP_DIR);
   const carId = await resolveCarId(opts.api);
   const partSlug = await resolvePartSlug(opts.api);
+  const offer = await resolveOffer(opts.api);
 
   const planned: ResolvedPage[] = [];
   for (const locale of locales)
     for (const segments of templates)
-      planned.push(await resolveRoute(segments, locale, opts.api, carId, partSlug));
+      planned.push(await resolveRoute(segments, locale, opts.api, carId, partSlug, offer));
 
   for (const target of planned)
     if (target.note) process.stdout.write(`note: ${target.path} (${target.note})\n`);

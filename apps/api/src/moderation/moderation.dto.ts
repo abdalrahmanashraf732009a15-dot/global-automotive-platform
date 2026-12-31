@@ -70,11 +70,35 @@ export class PenaltyResponse {
   @ApiProperty({ type: String, nullable: true, format: 'date-time' })
   revoked_at!: string | null;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
+  /** Present on the admin list rows; create/revoke return the narrower row. */
+  @ApiProperty({ required: false, type: String, nullable: true, format: 'uuid' })
+  revoked_by?: string | null;
+  /** Present on the admin list rows; create/revoke return the narrower row. */
+  @ApiProperty({ required: false, type: String, nullable: true })
+  revoke_reason?: string | null;
+  /** Present only when a penalty is created: the next escalation suggested by history. */
+  @ApiProperty({ required: false, enum: PENALTY_LEVELS })
+  suggestedLevel?: PenaltyLevel;
 }
 
 export class PenaltyList {
   @ApiProperty() total!: number;
   @ApiProperty({ type: PenaltyResponse, isArray: true }) items!: PenaltyResponse[];
+}
+
+/** One row of GET /moderation/me/penalties: the caller's own penalty history. */
+export class MyPenaltyResponse {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ enum: PENALTY_LEVELS }) level!: PenaltyLevel;
+  @ApiProperty() reason!: string;
+  @ApiProperty({ format: 'date-time' }) starts_at!: string;
+  @ApiProperty({ type: String, nullable: true, format: 'date-time' })
+  expires_at!: string | null;
+  @ApiProperty({ type: String, nullable: true, format: 'date-time' })
+  revoked_at!: string | null;
+  @ApiProperty({ type: String, nullable: true }) revoke_reason!: string | null;
+  @ApiProperty({ format: 'date-time' }) created_at!: string;
+  @ApiProperty() active!: boolean;
 }
 
 export const OFFER_REPORT_CATEGORIES = [
@@ -150,9 +174,39 @@ export class OfferReportResponse {
   @ApiProperty({ format: 'date-time' }) created_at!: string;
 }
 
+/** The narrower row returned when a buyer first reports an offer. */
+export class OfferReportCreatedResponse {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ format: 'uuid' }) offer_id!: string;
+  @ApiProperty({ format: 'uuid' }) reporter_id!: string;
+  @ApiProperty({ enum: OFFER_REPORT_CATEGORIES }) category!: OfferReportCategory;
+  @ApiProperty() reason!: string;
+  @ApiProperty({ enum: ['open', 'resolved', 'dismissed'] }) status!: string;
+  @ApiProperty({ format: 'date-time' }) created_at!: string;
+}
+
+/** One admin queue row: the report plus the offer/dealer context shown inline. */
+export class OfferReportListItemResponse extends OfferReportResponse {
+  @ApiProperty({
+    enum: ['draft', 'in_review', 'published', 'sold', 'suspended', 'expired'],
+  })
+  offer_status!: string;
+  /** PostgreSQL numeric, serialized as a string so no precision is lost. */
+  @ApiProperty() price_amount!: string;
+  @ApiProperty() currency_code!: string;
+  @ApiProperty() city!: string;
+  @ApiProperty() market_name!: string;
+  @ApiProperty() manufacturer!: string;
+  @ApiProperty({ type: String, nullable: true }) part_model!: string | null;
+  @ApiProperty() dealer_name!: string;
+  @ApiProperty({ type: String, nullable: true }) dealer_slug!: string | null;
+  @ApiProperty() open_report_count!: number;
+}
+
 export class OfferReportList {
   @ApiProperty() total!: number;
-  @ApiProperty({ type: OfferReportResponse, isArray: true }) items!: OfferReportResponse[];
+  @ApiProperty({ type: OfferReportListItemResponse, isArray: true })
+  items!: OfferReportListItemResponse[];
 }
 
 export class ResolveOfferReportResponse {

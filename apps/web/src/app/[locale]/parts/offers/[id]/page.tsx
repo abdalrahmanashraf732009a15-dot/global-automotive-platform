@@ -200,7 +200,40 @@ export default async function PartOfferPage({
         {/* This page only renders for a published, unexpired offer, so a
             buyer can always report it; the API refuses own/duplicate
             reports and the form explains each refusal. */}
-        <OfferReportButton offerId={id} locale={locale} />
+        <OfferReportButton
+          offerId={id}
+          locale={locale}
+          labels={{
+            actionBusy: t('actionBusy'),
+            button: t('report.button'),
+            title: t('report.title'),
+            lead: t('report.lead'),
+            category: t('report.category'),
+            categoryPlaceholder: t('report.categoryPlaceholder'),
+            categories: {
+              scam: t('report.categories.scam'),
+              wrong_part: t('report.categories.wrong_part'),
+              wrong_price: t('report.categories.wrong_price'),
+              unavailable: t('report.categories.unavailable'),
+              abusive: t('report.categories.abusive'),
+              other: t('report.categories.other'),
+            },
+            reason: t('report.reason'),
+            reasonPlaceholder: t('report.reasonPlaceholder'),
+            reasonHint: t('report.reasonHint'),
+            submit: t('report.submit'),
+            cancel: t('report.cancel'),
+            sent: t('report.sent'),
+            loginCta: t('report.loginCta'),
+            errors: {
+              login: t('report.errors.login'),
+              ownOffer: t('report.errors.ownOffer'),
+              alreadyReported: t('report.errors.alreadyReported'),
+              offerGone: t('report.errors.offerGone'),
+              generic: t('report.errors.generic'),
+            },
+          }}
+        />
 
         {detail.otherOffersForSamePart.length ? (
           <section>

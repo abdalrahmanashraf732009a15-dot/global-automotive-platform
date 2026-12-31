@@ -1,0 +1,124 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { buildPlan, classifyRisks, RANGE } from './production-migrate-plan.mjs';
+
+// The planner is the files-only half of extending production-migrate past
+// 0053/0054. These tests pin the real 0055-0066 chain and prove the planner
+// refuses the shapes that would make a manual production dispatch unsafe:
+// a gap or duplicate in the range, a register that disagrees with the
+// files, an empty down section, and SQL the --single-transaction runner
+// cannot execute.
+
+const migrationsDir = new URL('../../packages/db/migrations/', import.meta.url);
+const realFiles = readdirSync(migrationsDir).sort();
+const realRegister = readFileSync(
+  new URL('../../docs/migrations-numbering.md', import.meta.url),
+  'utf8',
+);
+const realPlan = () =>
+  buildPlan({
+    files: realFiles,
+    readFile: (file) => readFileSync(new URL(file, migrationsDir), 'utf8'),
+    register: realRegister,
+  });
+
+test('the real 0055-0066 chain plans contiguously with fingerprints', () => {
+  const plan = realPlan();
+  assert.equal(plan.length, RANGE.to - RANGE.from + 1);
+  assert.deepEqual(
+    plan.map((s) => s.number),
+    Array.from({ length: plan.length }, (_, i) => String(RANGE.from + i).padStart(4, '0')),
+  );
+  for (const step of plan) assert.match(step.sha256, /^[0-9a-f]{64}$/);
+  assert.equal(new Set(plan.map((s) => s.sha256)).size, plan.length, 'fingerprints are distinct');
+});
+
+test('known production risks are flagged, not hidden', () => {
+  const byNumber = new Map(realPlan().map((s) => [s.number, s]));
+  // 0061 marks the 9,521 transferred fitment claims: an UPDATE in production.
+  assert.ok(byNumber.get('0061').applyRisks.includes('updates-rows'));
+  // 0057 rebuilds identity keys: unique indexes can fail on live duplicates.
+  assert.ok(byNumber.get('0057').applyRisks.includes('unique-index'));
+  // Rolling 0058 back drops the marketplace tables it created.
+  assert.ok(byNumber.get('0058').rollbackRisks.includes('drops-table'));
+  // No migration in the range may drop a table on the way up.
+  for (const step of byNumber.values()) {
+    assert.ok(!step.applyRisks.includes('drops-table'), `${step.number} drops a table on apply`);
+    assert.ok(!step.applyRisks.includes('deletes-rows'), `${step.number} deletes rows on apply`);
+    assert.ok(!step.applyRisks.includes('truncates'), `${step.number} truncates on apply`);
+  }
+});
+
+// Synthetic fixtures: a minimal valid range, mutated one fault at a time.
+function fixture(mutate = () => {}) {
+  const files = [];
+  const contents = new Map();
+  const rows = [];
+  for (let n = RANGE.from; n <= RANGE.to; n += 1) {
+    const number = String(n).padStart(4, '0');
+    const file = `${number}_fixture.sql`;
+    files.push(file);
+    contents.set(
+      file,
+      '-- Up Migration\nCREATE TABLE t (id int);\n-- Down Migration\nDROP TABLE t;\n',
+    );
+    rows.push(`| ${number} | fixture | fixture | in use on this branch (\`${file}\`) |`);
+  }
+  const fx = { files, contents, register: rows.join('\n') };
+  mutate(fx);
+  return () =>
+    buildPlan({ files: fx.files, readFile: (f) => fx.contents.get(f), register: fx.register });
+}
+
+test('a gap, a duplicate, and a disagreeing register all refuse', () => {
+  assert.throws(
+    fixture((fx) => fx.files.splice(3, 1)),
+    /expected exactly one file, found 0/,
+  );
+  assert.throws(
+    fixture((fx) => fx.files.push('0055_second.sql')),
+    /expected exactly one file, found 2/,
+  );
+  assert.throws(
+    fixture((fx) => {
+      fx.register = fx.register.replace('0055_fixture.sql', '0055_renamed.sql');
+    }),
+    /register row must say "in use" and name/,
+  );
+});
+
+test('an empty down section and runner-incompatible SQL refuse', () => {
+  assert.throws(
+    fixture((fx) =>
+      fx.contents.set(
+        '0060_fixture.sql',
+        '-- Up Migration\nSELECT 1;\n-- Down Migration\n-- nothing\n',
+      ),
+    ),
+    /down section is empty/,
+  );
+  assert.throws(
+    fixture((fx) =>
+      fx.contents.set(
+        '0060_fixture.sql',
+        '-- Up Migration\nCREATE INDEX CONCURRENTLY i ON t (id);\n-- Down Migration\nDROP INDEX i;\n',
+      ),
+    ),
+    /concurrently/,
+  );
+  assert.throws(
+    fixture((fx) =>
+      fx.contents.set(
+        '0060_fixture.sql',
+        '-- Up Migration\nBEGIN;\nSELECT 1;\nCOMMIT;\n-- Down Migration\nSELECT 1;\n',
+      ),
+    ),
+    /transaction-control/,
+  );
+});
+
+test('risk classification ignores comments', () => {
+  assert.deepEqual(classifyRisks('-- DROP TABLE everything\nCREATE TABLE t (id int);'), []);
+  assert.deepEqual(classifyRisks('UPDATE t SET id = 1;'), ['updates-rows']);
+});

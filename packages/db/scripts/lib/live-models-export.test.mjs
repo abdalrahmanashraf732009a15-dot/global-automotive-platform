@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  buildLiveModelsExport,
+  LIVE_MODELS_QUERY,
+  readLiveModelsExport,
+} from './live-models-export.mjs';
+
+const rows = [
+  {
+    brand_name: 'Fixture',
+    brand_slug: 'fixture',
+    model_id: 'm1',
+    model_name: 'Fixture One',
+    model_slug: 'fixture-one',
+    body_style: 'suv',
+    segment: 'compact',
+    status: 'published',
+    configurations: 3,
+  },
+  {
+    brand_name: 'Fixture',
+    brand_slug: 'fixture',
+    model_id: 'm2',
+    model_name: 'Fixture Two',
+    model_slug: 'fixture-two',
+    body_style: null,
+    segment: null,
+    status: 'draft',
+    configurations: 0,
+  },
+];
+
+test('export counts distinct models separately from configurations', () => {
+  const document = buildLiveModelsExport(
+    rows,
+    [
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-one',
+        alias_name: 'Fixture Uno',
+        alias_name_ar: null,
+        alias_type: 'market_name',
+        market: 'EG',
+      },
+    ],
+    '2026-12-31T00:00:00.000Z',
+  );
+  assert.equal(document.internal, true);
+  assert.deepEqual(document.counts, {
+    brands: 1,
+    models: 2,
+    configurations: 3,
+    aliases: 1,
+    modelsByStatus: { published: 1, draft: 1 },
+    modelsByBodyStyle: { suv: 1, not_recorded: 1 },
+  });
+  assert.equal(document.models[0].aliases[0].name, 'Fixture Uno');
+  assert.deepEqual(document.models[1].aliases, []);
+});
+
+test('absent aliases table is reported, never guessed', () => {
+  const document = buildLiveModelsExport(rows, null, '2026-12-31T00:00:00.000Z');
+  assert.equal(document.aliasesTablePresent, false);
+  assert.equal(document.counts.aliases, null);
+});
+
+test('the read runs in a read-only transaction and writes nothing', async () => {
+  const queries = [];
+  const client = {
+    async query(sql) {
+      queries.push(sql);
+      if (sql.includes('to_regclass')) return { rows: [{ present: false }] };
+      if (sql === LIVE_MODELS_QUERY) return { rows };
+      return { rows: [] };
+    },
+  };
+  const document = await readLiveModelsExport(client, '2026-12-31T00:00:00.000Z');
+  assert.equal(document.counts.models, 2);
+  assert.equal(queries[0], 'BEGIN READ ONLY');
+  assert.equal(queries.at(-1), 'COMMIT');
+  assert.ok(
+    queries.every((sql) => !/^\s*(INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\b/i.test(sql)),
+    'no writing statement reaches the live database',
+  );
+});

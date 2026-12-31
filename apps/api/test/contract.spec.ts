@@ -79,6 +79,7 @@ describe('API contract vs apps/api/openapi.json', () => {
   const covered = new Set<string>();
   const exercised = new Set<string>();
   let plainTok: string;
+  let plainId: string;
   let presetModelId: string;
   let buildModelId: string;
   let buildIds: string[] = [];
@@ -89,7 +90,7 @@ describe('API contract vs apps/api/openapi.json', () => {
     await createUser(db, 'j7-admin@example.test', PW, { role: 'admin' });
     await createUser(db, 'j7-moderator@example.test', PW, { role: 'moderator' });
     userId = await createUser(db, 'j7-user@example.test', PW);
-    await createUser(db, 'j7-plain@example.test', PW);
+    plainId = await createUser(db, 'j7-plain@example.test', PW);
     const post = await db.query<{ id: string }>(
       `INSERT INTO community_posts (user_id, post_type, title, body, visibility, status)
        VALUES ($1,'build','Synthetic contract post','body','public','published') RETURNING id`,
@@ -662,6 +663,48 @@ describe('API contract vs apps/api/openapi.json', () => {
         .set(bearer(adminTok))
         .expect(201);
       check('POST', '/admin/part-offers/expire-stale', 201, expired.body);
+
+      // Buyer offer reports while the fixture offer is still live: create,
+      // the one-open-report conflict, the dealer's own-offer refusal, then
+      // the admin queue and its one-time resolution.
+      const offerReportBody = {
+        category: 'wrong_part',
+        reason: 'Contract offer report.',
+      };
+      const offerReported = await request(http)
+        .post(v1(`/part-offers/${offerId}/report`))
+        .set(bearer(plainTok))
+        .send(offerReportBody)
+        .expect(201);
+      check('POST', '/part-offers/{id}/report', 201, offerReported.body);
+      const offerReportId = offerReported.body.id as string;
+      const duplicateOfferReport = await request(http)
+        .post(v1(`/part-offers/${offerId}/report`))
+        .set(bearer(plainTok))
+        .send(offerReportBody)
+        .expect(409);
+      check('POST', '/part-offers/{id}/report', 409, duplicateOfferReport.body);
+      const ownOfferReport = await request(http)
+        .post(v1(`/part-offers/${offerId}/report`))
+        .set(bearer(userTok))
+        .send(offerReportBody)
+        .expect(403);
+      check('POST', '/part-offers/{id}/report', 403, ownOfferReport.body);
+      const offerReports = await request(http)
+        .get(v1(`/admin/moderation/offer-reports?status=open&offerId=${offerId}`))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/moderation/offer-reports', 200, offerReports.body);
+      expect(
+        (offerReports.body.items as { id: string }[]).some((item) => item.id === offerReportId),
+      ).toBe(true);
+      const offerReportResolved = await request(http)
+        .patch(v1(`/admin/moderation/offer-reports/${offerReportId}`))
+        .set(bearer(adminTok))
+        .send({ action: 'resolved', comment: 'Contract resolution.', suspendOffer: false })
+        .expect(200);
+      check('PATCH', '/admin/moderation/offer-reports/{id}', 200, offerReportResolved.body);
+
       const sold = await request(http)
         .post(v1(`/part-offers/${offerId}/sold`))
         .set(bearer(userTok))
@@ -716,6 +759,63 @@ describe('API contract vs apps/api/openapi.json', () => {
         .send({ reason: 'Contract report.' })
         .expect(201);
       check('POST', '/community/posts/{id}/report', 201, reported.body);
+      const communityReportId = reported.body.id as string;
+      const communityReports = await request(http)
+        .get(v1('/admin/moderation/reports?status=open'))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/moderation/reports', 200, communityReports.body);
+      expect(
+        (communityReports.body.items as { id: string }[]).some(
+          (item) => item.id === communityReportId,
+        ),
+      ).toBe(true);
+      const communityReportResolved = await request(http)
+        .patch(v1(`/admin/moderation/reports/${communityReportId}`))
+        .set(bearer(adminTok))
+        .send({ action: 'resolved', comment: 'Contract resolution.' })
+        .expect(200);
+      check('PATCH', '/admin/moderation/reports/{id}', 200, communityReportResolved.body);
+
+      // Penalties: issue a short warn to the plain fixture user, prove the
+      // user can see it and the admin queue lists it, then revoke it.
+      const penalty = await request(http)
+        .post(v1('/admin/moderation/penalties'))
+        .set(bearer(adminTok))
+        .send({
+          userId: plainId,
+          level: 'warn',
+          reason: 'Contract penalty.',
+          durationDays: 1,
+        })
+        .expect(201);
+      check('POST', '/admin/moderation/penalties', 201, penalty.body);
+      const penaltyId = penalty.body.id as string;
+      const myPenalties = await request(http)
+        .get(v1('/moderation/me/penalties'))
+        .set(bearer(plainTok))
+        .expect(200);
+      check('GET', '/moderation/me/penalties', 200, myPenalties.body);
+      expect(
+        (myPenalties.body as { id: string; active: boolean }[]).some(
+          (item) => item.id === penaltyId && item.active,
+        ),
+      ).toBe(true);
+      const penalties = await request(http)
+        .get(v1(`/admin/moderation/penalties?status=active&userId=${plainId}`))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/moderation/penalties', 200, penalties.body);
+      expect((penalties.body.items as { id: string }[]).some((item) => item.id === penaltyId)).toBe(
+        true,
+      );
+      const penaltyRevoked = await request(http)
+        .patch(v1(`/admin/moderation/penalties/${penaltyId}/revoke`))
+        .set(bearer(adminTok))
+        .send({ reason: 'Contract revocation.' })
+        .expect(200);
+      check('PATCH', '/admin/moderation/penalties/{id}/revoke', 200, penaltyRevoked.body);
+
       await servePhoto('/community/photos/community/{user}/{name}', communityPhoto.url);
       const [, communityOwner, communityName] = communityPhoto.key.split('/');
       const communityDeleted = await request(http)
@@ -740,11 +840,72 @@ describe('API contract vs apps/api/openapi.json', () => {
         .expect(201);
       check('POST', '/newsletter/unsubscribe', 201, unsubscribed.body);
 
+      // Public registration is closed on the main contract app (its 403 is
+      // exercised in the error suite). A second app with registration open
+      // proves the created account, the duplicate-email conflict, and the
+      // route's own throttle without weakening the main app's config.
+      const registrationEmail = 'contract-register@j7.test';
+      const registrationApp = await createApp({ publicRegistrationOpen: true });
+      try {
+        const registrationHttp = registrationApp.getHttpServer();
+        const registrationBody = {
+          email: registrationEmail,
+          password: PW,
+          displayName: 'Contract Register',
+          locale: 'ar',
+        };
+        const registered = await request(registrationHttp)
+          .post(v1('/auth/register'))
+          .set('X-Forwarded-For', '10.8.0.1')
+          .send(registrationBody)
+          .expect(201);
+        check('POST', '/auth/register', 201, registered.body);
+        expect(cookieValue(registered.headers['set-cookie'], 'gap_rt')).toBeTruthy();
+
+        const duplicateRegistration = await request(registrationHttp)
+          .post(v1('/auth/register'))
+          .set('X-Forwarded-For', '10.8.0.2')
+          .send(registrationBody)
+          .expect(409);
+        check('POST', '/auth/register', 409, duplicateRegistration.body);
+
+        let throttledRegistration: request.Response | undefined;
+        for (let i = 0; i < 8; i++) {
+          throttledRegistration = await request(registrationHttp)
+            .post(v1('/auth/register'))
+            .set('X-Forwarded-For', '10.8.0.3')
+            .send(registrationBody);
+          if (throttledRegistration.status === 429) break;
+          expect(throttledRegistration.status).toBe(409);
+        }
+        expect(throttledRegistration?.status).toBe(429);
+        check('POST', '/auth/register', 429, throttledRegistration?.body);
+      } finally {
+        await registrationApp.close();
+        await db.query(
+          `DELETE FROM auth_sessions
+            WHERE user_id IN (SELECT id FROM users WHERE email = $1)`,
+          [registrationEmail],
+        );
+        await db.query(
+          `DELETE FROM user_profiles
+            WHERE user_id IN (SELECT id FROM users WHERE email = $1)`,
+          [registrationEmail],
+        );
+        await db.query(
+          `DELETE FROM user_roles
+            WHERE user_id IN (SELECT id FROM users WHERE email = $1)`,
+          [registrationEmail],
+        );
+        await db.query(`DELETE FROM users WHERE email = $1`, [registrationEmail]);
+      }
+
       // The fixtures go again, children before parents.
-      await db.query(`DELETE FROM audit_logs WHERE entity_id IN ($1, $2)`, [
-        offerId,
-        profile.body.id,
+      await db.query(`DELETE FROM audit_logs WHERE entity_id = ANY($1::uuid[])`, [
+        [offerId, profile.body.id, offerReportId, communityReportId, penaltyId],
       ]);
+      await db.query(`DELETE FROM part_offer_reports WHERE id = $1`, [offerReportId]);
+      await db.query(`DELETE FROM user_penalties WHERE id = $1`, [penaltyId]);
       await db.query(`DELETE FROM part_offer_photos WHERE offer_id = $1`, [offerId]);
       await db.query(`DELETE FROM part_offers WHERE id = $1`, [offerId]);
       await db.query(`DELETE FROM part_fitments WHERE definition_id = $1`, [
@@ -802,6 +963,28 @@ describe('API contract vs apps/api/openapi.json', () => {
     }
     fail('POST', '/auth/login', 429, last as request.Response);
     fail('POST', '/auth/refresh', 401, await request(http).post(v1('/auth/refresh')));
+
+    // POST /auth/register on the main app: validation still answers 400, and
+    // a valid body is refused because public registration is closed here.
+    // The open-registration 201/409/429 paths run in the success suite.
+    fail(
+      'POST',
+      '/auth/register',
+      400,
+      await request(http)
+        .post(v1('/auth/register'))
+        .set('X-Forwarded-For', '10.7.1.1')
+        .send({ email: 'nope', password: 'short' }),
+    );
+    fail(
+      'POST',
+      '/auth/register',
+      403,
+      await request(http)
+        .post(v1('/auth/register'))
+        .set('X-Forwarded-For', '10.7.1.2')
+        .send({ email: 'contract-closed@j7.test', password: PW }),
+    );
 
     // GET /users/me
     fail('GET', '/users/me', 401, await request(http).get(v1('/users/me')));
@@ -958,6 +1141,129 @@ describe('API contract vs apps/api/openapi.json', () => {
       '/admin/moderation/items/{type}/{id}',
       404,
       await request(http).patch(mod('post', NIL)).set(bearer(adminTok)).send(body),
+    );
+
+    // Community reports, offer reports and penalties: the same admin guard
+    // and validation shape on every queue, plus each resolver's 404.
+    for (const path of [
+      '/admin/moderation/reports',
+      '/admin/moderation/offer-reports',
+      '/admin/moderation/penalties',
+    ]) {
+      fail(
+        'GET',
+        path,
+        400,
+        await request(http)
+          .get(v1(`${path}?status=nope`))
+          .set(bearer(adminTok)),
+      );
+      fail('GET', path, 401, await request(http).get(v1(path)));
+      fail('GET', path, 403, await request(http).get(v1(path)).set(bearer(plainTok)));
+    }
+    for (const [path, url, payload] of [
+      [
+        '/admin/moderation/reports/{id}',
+        (id: string) => v1(`/admin/moderation/reports/${id}`),
+        { action: 'resolved' },
+      ],
+      [
+        '/admin/moderation/offer-reports/{id}',
+        (id: string) => v1(`/admin/moderation/offer-reports/${id}`),
+        { action: 'resolved' },
+      ],
+      [
+        '/admin/moderation/penalties/{id}/revoke',
+        (id: string) => v1(`/admin/moderation/penalties/${id}/revoke`),
+        { reason: 'contract error test' },
+      ],
+    ] as const) {
+      fail(
+        'PATCH',
+        path,
+        400,
+        await request(http).patch(url('x')).set(bearer(adminTok)).send(payload),
+      );
+      fail('PATCH', path, 401, await request(http).patch(url(NIL)).send(payload));
+      fail(
+        'PATCH',
+        path,
+        403,
+        await request(http).patch(url(NIL)).set(bearer(plainTok)).send(payload),
+      );
+      fail(
+        'PATCH',
+        path,
+        404,
+        await request(http).patch(url(NIL)).set(bearer(adminTok)).send(payload),
+      );
+    }
+    const penaltyBody = { userId: plainId, level: 'warn', reason: 'contract error test' };
+    fail(
+      'POST',
+      '/admin/moderation/penalties',
+      400,
+      await request(http)
+        .post(v1('/admin/moderation/penalties'))
+        .set(bearer(adminTok))
+        .send({ userId: 'x', level: 'nope', reason: 'x' }),
+    );
+    fail(
+      'POST',
+      '/admin/moderation/penalties',
+      401,
+      await request(http).post(v1('/admin/moderation/penalties')).send(penaltyBody),
+    );
+    fail(
+      'POST',
+      '/admin/moderation/penalties',
+      403,
+      await request(http)
+        .post(v1('/admin/moderation/penalties'))
+        .set(bearer(plainTok))
+        .send(penaltyBody),
+    );
+    fail(
+      'POST',
+      '/admin/moderation/penalties',
+      404,
+      await request(http)
+        .post(v1('/admin/moderation/penalties'))
+        .set(bearer(adminTok))
+        .send({ ...penaltyBody, userId: NIL }),
+    );
+    fail(
+      'GET',
+      '/moderation/me/penalties',
+      401,
+      await request(http).get(v1('/moderation/me/penalties')),
+    );
+    const offerReportBody = { category: 'other', reason: 'contract error test' };
+    fail(
+      'POST',
+      '/part-offers/{id}/report',
+      400,
+      await request(http)
+        .post(v1('/part-offers/x/report'))
+        .set(bearer(plainTok))
+        .send(offerReportBody),
+    );
+    fail(
+      'POST',
+      '/part-offers/{id}/report',
+      401,
+      await request(http)
+        .post(v1(`/part-offers/${NIL}/report`))
+        .send(offerReportBody),
+    );
+    fail(
+      'POST',
+      '/part-offers/{id}/report',
+      404,
+      await request(http)
+        .post(v1(`/part-offers/${NIL}/report`))
+        .set(bearer(plainTok))
+        .send(offerReportBody),
     );
 
     // media

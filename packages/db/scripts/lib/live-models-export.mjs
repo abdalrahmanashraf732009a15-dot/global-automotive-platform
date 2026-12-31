@@ -1,0 +1,116 @@
+/**
+ * Internal live-catalogue model export (the "595 export").
+ *
+ * The counted catalogue — 595 distinct models / 3063 configurations /
+ * 61 brands — exists in no repository file, so matching the candidate pool
+ * against it needs an export from the live database itself: every brand,
+ * model and slug, grouped with body style and configuration count, so a
+ * candidate is never duplicated under a second name. This module is that
+ * export's read half. It is internal tooling: it reads through a read-only
+ * transaction, writes nothing to the database, prints no connection string,
+ * and its output file is for the reviewer matching work, not publication.
+ *
+ * Only baseline columns are read (brands, vehicle_models, and the
+ * generation/production-year/trim chain for configuration counts), because
+ * the production applied level of the later migrations is not proven from
+ * the repository; an export that required 0064 columns could fail against
+ * the very database it exists to read. Model aliases are included when the
+ * 0064 table is present and reported as absent when it is not — never
+ * guessed.
+ */
+
+export const LIVE_MODELS_QUERY = `
+  SELECT b.name AS brand_name, b.slug AS brand_slug,
+         m.id::text AS model_id, m.name AS model_name, m.slug AS model_slug,
+         m.body_style, m.segment, m.status::text AS status,
+         count(DISTINCT vc.id)::int AS configurations
+    FROM vehicle_models m
+    JOIN brands b ON b.id = m.brand_id
+    LEFT JOIN generations g ON g.model_id = m.id
+    LEFT JOIN production_years py ON py.generation_id = g.id
+    LEFT JOIN trims t ON t.production_year_id = py.id
+    LEFT JOIN vehicle_configurations vc ON vc.trim_id = t.id
+   GROUP BY b.name, b.slug, m.id, m.name, m.slug, m.body_style, m.segment,
+            m.status
+   ORDER BY b.slug, m.slug`;
+
+export const LIVE_ALIASES_QUERY = `
+  SELECT m.slug AS model_slug, b.slug AS brand_slug,
+         a.alias_name, a.alias_name_ar, a.alias_type, a.market
+    FROM model_aliases a
+    JOIN vehicle_models m ON m.id = a.model_id
+    JOIN brands b ON b.id = a.brand_id
+   ORDER BY b.slug, m.slug, a.alias_name`;
+
+/** Shape the export document from query rows. Pure: no I/O, no clock. */
+export function buildLiveModelsExport(modelRows, aliasRows, exportedAt) {
+  const aliasesByModel = new Map();
+  for (const alias of aliasRows ?? []) {
+    const key = `${alias.brand_slug}/${alias.model_slug}`;
+    if (!aliasesByModel.has(key)) aliasesByModel.set(key, []);
+    aliasesByModel.get(key).push({
+      name: alias.alias_name,
+      nameAr: alias.alias_name_ar ?? null,
+      type: alias.alias_type ?? null,
+      market: alias.market ?? null,
+    });
+  }
+  const models = modelRows.map((row) => ({
+    brand: row.brand_name,
+    brandSlug: row.brand_slug,
+    model: row.model_name,
+    modelSlug: row.model_slug,
+    modelId: row.model_id,
+    bodyStyle: row.body_style ?? null,
+    segment: row.segment ?? null,
+    status: row.status,
+    configurations: row.configurations,
+    aliases: aliasesByModel.get(`${row.brand_slug}/${row.model_slug}`) ?? [],
+  }));
+  const byStatus = {};
+  const byBodyStyle = {};
+  for (const model of models) {
+    byStatus[model.status] = (byStatus[model.status] ?? 0) + 1;
+    const body = model.bodyStyle ?? 'not_recorded';
+    byBodyStyle[body] = (byBodyStyle[body] ?? 0) + 1;
+  }
+  return {
+    kind: 'vision-live-models-export',
+    internal: true,
+    exportedAt,
+    counts: {
+      brands: new Set(models.map((m) => m.brandSlug)).size,
+      models: models.length,
+      configurations: models.reduce((sum, m) => sum + m.configurations, 0),
+      aliases: aliasRows === null ? null : aliasRows.length,
+      modelsByStatus: byStatus,
+      modelsByBodyStyle: byBodyStyle,
+    },
+    aliasesTablePresent: aliasRows !== null,
+    models,
+  };
+}
+
+/**
+ * Read the export through an already-connected pg client, in a read-only
+ * transaction with a statement timeout. The caller owns connecting (and the
+ * credential); this function never sees or logs a connection string.
+ */
+export async function readLiveModelsExport(client, exportedAt) {
+  await client.query('BEGIN READ ONLY');
+  try {
+    await client.query("SET LOCAL statement_timeout = '60s'");
+    const models = await client.query(LIVE_MODELS_QUERY);
+    const aliasesPresent = await client.query(
+      `SELECT to_regclass('public.model_aliases') IS NOT NULL AS present`,
+    );
+    const aliases = aliasesPresent.rows[0]?.present
+      ? (await client.query(LIVE_ALIASES_QUERY)).rows
+      : null;
+    await client.query('COMMIT');
+    return buildLiveModelsExport(models.rows, aliases, exportedAt);
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw error;
+  }
+}

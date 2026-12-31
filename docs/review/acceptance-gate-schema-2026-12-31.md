@@ -123,3 +123,58 @@ again. What this does not close: the production applied level of
 branch CI run. The 595-model export stays a documented blocker,
 model-name matching stays with the reviewer, and no 184-model batch was
 attempted.
+
+## Update — production-migrate 0055–0066 prepared, not run
+
+The files-only half of extending `production-migrate.yml` past
+`0053`/`0054` is done; nothing was dispatched and no database was
+contacted. `scripts/ci/production-migrate-plan.mjs` (wired into the
+`wave-zero` gate step and `pnpm test:wave-zero`, 5/5 tests) proves from
+files alone that `0055`–`0066` is contiguous with exactly one file per
+number, each register row says "in use" and names its file, every down
+section is non-empty, and no file uses `CONCURRENTLY` or in-file
+transaction control (both would break the workflow's
+`--single-transaction` runner mid-run). It prints each file's sha256 —
+the fingerprints a future workflow extension must pin, exactly as
+`0053`/`0054` are pinned — and refuses to run while `DATABASE_URL` is
+set, so it cannot sit beside a credential. Run it with
+`node scripts/ci/production-migrate-plan.mjs` (`--json` for machine
+reading).
+
+Flagged production risks the operator checklist must carry, per
+migration: `0061`/`0064`/`0065`/`0066` update existing rows (`0061` is
+the 9,521-claim marking — its dry-run counts are still owed before any
+apply); `0057`/`0058`/`0060`/`0062`/`0064` create unique indexes, which
+fail on live duplicates and lock writes while building inside the
+transaction; `0057`/`0061`–`0066` add check constraints, which scan the
+table for validation; `0055`/`0056`/`0063` replace `search_catalog`, so
+each needs the same real-search verify stage `0054` has. No migration in
+the range drops a table, deletes rows, or truncates on the way up
+(test-asserted); rollbacks of `0057`/`0058`/`0060`/`0062`/`0064` do drop
+the tables/columns they created, so a rollback after real data lands in
+them is data loss, not a free undo.
+
+Still blocked on the same fact as before: the production applied level
+of `0055`–`0066` is not proven from the repository. The sequence, once
+the owner reports it, is one migration per dispatch with a verify stage
+between each — never `up` with no count — and if production sits behind
+`0055`, this plan does not start until that gap is closed. The workflow
+file itself is unchanged: extending it is the reviewer's/owner's call,
+with these fingerprints and risks as its input.
+
+## Update — dimensions criterion for the 2000 (owner decision via reviewer)
+
+Owner decision relayed by the reviewer on 2026-12-31: a documented
+`not_published_by_source` resolution after a specific official check
+completes spec filling for that field; no new model batches are created
+for full-dimensions strictness; the candidate pool (1682 against a need
+of 1405) is ordered officially-complete first and impossible last with a
+documented resolution; nothing is invented. This side owns the site and
+the schema only: `field_provenance` (0064) already requires, for
+`not_published_by_source` exactly as for `value_verified`, a source, a
+non-empty source URL, a retrieval date and evidence text
+(`ck_field_provenance_sourced`), so an unpublished resolution cannot be
+recorded without its official-check evidence, and completeness views
+count it resolved while `not_recorded`/`conflict_open` block. The
+internal 595 export remains required, and spec filling itself stays with
+the reviewer — it is not duplicated here.

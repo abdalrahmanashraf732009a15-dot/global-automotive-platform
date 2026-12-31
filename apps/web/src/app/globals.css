@@ -1888,6 +1888,11 @@ svg {
 .cmp-table tfoot .btn {
   font-size: var(--gap-text-xs);
 }
+.cmp-action-note {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+  margin: 6px 0 0;
+}
 
 /* ---- Sign-in screen ----
  * The reference's split: a dark brand panel on the reading side and the form card
@@ -9407,6 +9412,16 @@ textarea {
 .auth-brand {
   background: var(--gap-studio-light-bg);
   color: var(--gap-fg);
+}
+/* The light panel replaced the dark one, but the mark and the crumb kept
+   their dark-panel colours: white on #f7faff measured 1.04:1 and #a9b6c9
+   1.96:1 in the axe audit (serious color-contrast on login, sign-in,
+   sign-up and every signed-out admin page, which renders the login). */
+.auth-mark {
+  color: var(--gap-navy-800);
+}
+.auth-crumbs {
+  color: var(--gap-fg-dim);
 }
 .auth-headline {
   color: var(--gap-fg);

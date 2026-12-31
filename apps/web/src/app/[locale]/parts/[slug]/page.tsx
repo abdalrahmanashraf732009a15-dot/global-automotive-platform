@@ -8,7 +8,9 @@ import { StateBlock } from '@/components/StateBlock';
 import { loadPart } from '@/lib/parts-catalogue';
 import { genericNameKey } from '@/lib/part-labels';
 
-export const revalidate = 60;
+/* A part can be unpublished after this page is rendered; a cached copy
+   would keep a draft/unpublished row public. Read the API per request. */
+export const dynamic = 'force-dynamic';
 
 /**
  * One part. A part the API does not return is a 404 here, and the 404 is the

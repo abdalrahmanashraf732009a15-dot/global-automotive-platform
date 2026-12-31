@@ -1329,7 +1329,7 @@
           }
         },
         "responses": {
-          "200": {
+          "201": {
             "description": "",
             "content": {
               "application/json": {
@@ -2732,7 +2732,7 @@
           }
         },
         "responses": {
-          "200": {
+          "201": {
             "description": "Account created and signed in; sets the HttpOnly refresh cookie gap_rt",
             "content": {
               "application/json": {
@@ -3810,6 +3810,19 @@
         "operationId": "ModerationController_myPenalties",
         "parameters": [],
         "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MyPenaltyResponse"
+                  }
+                }
+              }
+            }
+          },
           "401": {
             "description": "Missing or invalid credentials",
             "content": {
@@ -4324,12 +4337,12 @@
           }
         },
         "responses": {
-          "200": {
+          "201": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OfferReportResponse"
+                  "$ref": "#/components/schemas/OfferReportCreatedResponse"
                 }
               }
             }
@@ -8549,6 +8562,68 @@
           "photos"
         ]
       },
+      "MyPenaltyResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "warn",
+              "suspend",
+              "ban"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "revoked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "revoke_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "level",
+          "reason",
+          "starts_at",
+          "expires_at",
+          "revoked_at",
+          "revoke_reason",
+          "created_at",
+          "active"
+        ]
+      },
       "NewsletterDto": {
         "type": "object",
         "properties": {}
@@ -9073,6 +9148,58 @@
           "url"
         ]
       },
+      "OfferReportCreatedResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "offer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reporter_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "scam",
+              "wrong_part",
+              "wrong_price",
+              "unavailable",
+              "abusive",
+              "other"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "offer_id",
+          "reporter_id",
+          "category",
+          "reason",
+          "status",
+          "created_at"
+        ]
+      },
       "OfferReportList": {
         "type": "object",
         "properties": {
@@ -9082,7 +9209,7 @@
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/OfferReportResponse"
+              "$ref": "#/components/schemas/OfferReportListItemResponse"
             }
           }
         },
@@ -9091,7 +9218,7 @@
           "items"
         ]
       },
-      "OfferReportResponse": {
+      "OfferReportListItemResponse": {
         "type": "object",
         "properties": {
           "id": {
@@ -9161,6 +9288,50 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "offer_status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in_review",
+              "published",
+              "sold",
+              "suspended",
+              "expired"
+            ]
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_slug": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "open_report_count": {
+            "type": "number"
           }
         },
         "required": [
@@ -9174,7 +9345,17 @@
           "resolved_at",
           "resolution_reason",
           "resolution_comment",
-          "created_at"
+          "created_at",
+          "offer_status",
+          "price_amount",
+          "currency_code",
+          "city",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "dealer_name",
+          "dealer_slug",
+          "open_report_count"
         ]
       },
       "OfferSearchItem": {
@@ -9844,6 +10025,27 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "revoked_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "revoke_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suggestedLevel": {
+            "type": "string",
+            "enum": [
+              "warn",
+              "suspend",
+              "ban"
+            ]
           }
         },
         "required": [
@@ -11626,6 +11828,18 @@
               "string",
               "null"
             ]
+          },
+          "officialCheckKind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "officialCheckScope": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -11636,7 +11850,9 @@
           "evidenceText",
           "measurementDefinition",
           "rawValueText",
-          "rawUnit"
+          "rawUnit",
+          "officialCheckKind",
+          "officialCheckScope"
         ]
       },
       "VehicleList": {

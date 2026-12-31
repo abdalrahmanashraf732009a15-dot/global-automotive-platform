@@ -71,6 +71,14 @@ export interface VehicleDetail extends VehicleSummary {
     resolutionStatus: string;
     sourceUrl: string | null;
     retrievedAt: string | null;
+    evidenceText?: string | null;
+    measurementDefinition?: string | null;
+    rawValueText?: string | null;
+    rawUnit?: string | null;
+    /* 0067: the specific official check behind a documented
+       not_published_by_source resolution; retrievedAt is the check date. */
+    officialCheckKind?: string | null;
+    officialCheckScope?: string | null;
   }[];
   dimensions: Record<string, number | null> | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
@@ -361,6 +369,9 @@ export interface PartCategoryOption {
   parts: number;
 }
 
+/* Parts publication is a gate, not catalogue copy: these reads are
+   uncached so a newly published part appears and an unpublished one
+   disappears on the next request, never up to a minute later. */
 export async function listParts(
   filters: { brand?: string; category?: string; take?: number; skip?: number } = {},
 ): Promise<PartListResult> {
@@ -370,26 +381,26 @@ export async function listParts(
     params.set(key, String(value));
   }
   const qs = params.toString();
-  const r = await apiGet(`/parts${qs ? `?${qs}` : ''}`, 60);
+  const r = await apiGet(`/parts${qs ? `?${qs}` : ''}`, 0);
   if (!r.ok) throw new Error(`API /parts ${r.status}`);
   return r.json();
 }
 
 export async function getPart(slug: string): Promise<PartDetail | null> {
-  const r = await apiGet(`/parts/${encodeURIComponent(slug)}`, 60);
+  const r = await apiGet(`/parts/${encodeURIComponent(slug)}`, 0);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(`API /parts/${slug} ${r.status}`);
   return r.json();
 }
 
 export async function listPartBrands(): Promise<PartFilterOption[]> {
-  const r = await apiGet('/part-brands', 60);
+  const r = await apiGet('/part-brands', 0);
   if (!r.ok) throw new Error(`API /part-brands ${r.status}`);
   return r.json();
 }
 
 export async function listPartCategories(): Promise<PartCategoryOption[]> {
-  const r = await apiGet('/part-categories', 60);
+  const r = await apiGet('/part-categories', 0);
   if (!r.ok) throw new Error(`API /part-categories ${r.status}`);
   return r.json();
 }
@@ -453,6 +464,8 @@ export async function listPartTypes(): Promise<PartTypeOption[]> {
   return r.json();
 }
 
+/* Offer state changes when an offer is sold, suspended or expires; a
+   cached search/detail/dealer read would keep it on the market. */
 export async function searchPartOffers(
   filters: Record<string, string | number | undefined> = {},
 ): Promise<PartOfferSearchResult> {
@@ -462,7 +475,7 @@ export async function searchPartOffers(
     params.set(key, String(value));
   }
   const qs = params.toString();
-  const r = await apiGet(`/part-offers/search${qs ? `?${qs}` : ''}`, 30);
+  const r = await apiGet(`/part-offers/search${qs ? `?${qs}` : ''}`, 0);
   if (!r.ok) throw new Error(`API /part-offers/search ${r.status}`);
   return r.json();
 }
@@ -475,7 +488,7 @@ export interface PartOfferDetail {
 }
 
 export async function getPartOffer(id: string): Promise<PartOfferDetail | null> {
-  const r = await apiGet(`/part-offers/${encodeURIComponent(id)}`, 30);
+  const r = await apiGet(`/part-offers/${encodeURIComponent(id)}`, 0);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(`API /part-offers/${id} ${r.status}`);
   return r.json();
@@ -488,7 +501,7 @@ export interface PartDealerPage {
 }
 
 export async function getPartDealer(slug: string): Promise<PartDealerPage | null> {
-  const r = await apiGet(`/part-dealers/${encodeURIComponent(slug)}`, 30);
+  const r = await apiGet(`/part-dealers/${encodeURIComponent(slug)}`, 0);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(`API /part-dealers/${slug} ${r.status}`);
   return r.json();

@@ -82,7 +82,6 @@ export const viewport: Viewport = {
 
 type Messages = {
   brand: string;
-  ui: { accountsClosed: string };
   nav: { label: string; home: string; cars: string; studio: string; language: string };
   werks: {
     skip: string;
@@ -204,17 +203,10 @@ export default async function LocaleLayout({
               </Link>
               <NavLinks brandLabel={w.nav.label} items={navItems} />
               <div className="top-tools">
-                {/* Accounts are not open yet: the sign-in that exists is the admin
-                    console's, so sending a visitor there would be the wrong door.
-                    Both controls keep the reference's shape and stay inert until
-                    there is an account system behind them. */}
+                {/* Sign-in is the public account door (parts, community);
+                    the admin console has its own /login. */}
                 <span className="top-account">
-                  <Link
-                    prefetch={false}
-                    className="btn ghost top-btn"
-                    href={`/${locale}/sign-in`}
-                    title={m.ui.accountsClosed}
-                  >
+                  <Link prefetch={false} className="btn ghost top-btn" href={`/${locale}/sign-in`}>
                     {w.nav.login}
                   </Link>
                   <Link

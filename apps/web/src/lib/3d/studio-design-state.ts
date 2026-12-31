@@ -1,0 +1,98 @@
+import { STUDIO_CATEGORIES, STUDIO_DEFAULTS } from './studio-approved-catalog';
+
+/** Categories that accept a visitor-picked colour on top of their options. */
+export const CUSTOM_COLOUR_CATEGORIES = ['paint', 'interior', 'seats'] as const;
+
+export interface StudioDesignState {
+  selections: Record<string, string>;
+  /** One custom colour per category — an interior colour must never repaint
+   *  the body, so these are never collapsed into a single value. */
+  customColors: Record<string, string>;
+}
+
+export const emptyDesign = (): StudioDesignState => ({
+  selections: { ...STUDIO_DEFAULTS },
+  customColors: {},
+});
+
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+/**
+ * A design arriving from a share link or from this device's saved list is
+ * untrusted input: unknown categories, unknown option ids and malformed
+ * colours are dropped instead of being counted as modifications the stage
+ * cannot draw. The legacy share shape (a bare selections record, and saved
+ * designs with a single `customColor` for the paint) still loads.
+ */
+export function sanitizeDesign(raw: unknown): StudioDesignState {
+  const design = emptyDesign();
+  if (!raw || typeof raw !== 'object') return design;
+  const record = raw as Record<string, unknown>;
+  const selections =
+    record.selections && typeof record.selections === 'object'
+      ? (record.selections as Record<string, unknown>)
+      : record;
+  for (const cat of STUDIO_CATEGORIES) {
+    const id = selections[cat.id];
+    if (typeof id === 'string' && cat.options.some((o) => o.id === id)) {
+      design.selections[cat.id] = id;
+    }
+  }
+  const custom =
+    record.customColors && typeof record.customColors === 'object'
+      ? (record.customColors as Record<string, unknown>)
+      : {};
+  for (const catId of CUSTOM_COLOUR_CATEGORIES) {
+    const colour = custom[catId];
+    if (typeof colour === 'string' && HEX.test(colour)) {
+      design.customColors[catId] = colour.toLowerCase();
+    }
+  }
+  if (
+    !design.customColors.paint &&
+    typeof record.customColor === 'string' &&
+    HEX.test(record.customColor)
+  ) {
+    design.customColors.paint = record.customColor.toLowerCase();
+  }
+  return design;
+}
+
+/** Share token: selections and custom colours together, so the design that
+ *  opens is the design that was shared. */
+export function encodeDesign(design: StudioDesignState): string {
+  return btoa(encodeURIComponent(JSON.stringify(design)));
+}
+
+export function decodeDesign(token: string): StudioDesignState | null {
+  try {
+    return sanitizeDesign(JSON.parse(decodeURIComponent(atob(token))) as unknown);
+  } catch {
+    return null;
+  }
+}
+
+export interface SavedDesign {
+  model: string | null;
+  savedAt: number;
+  design: StudioDesignState;
+}
+
+/** Parse this device's saved list; malformed entries are dropped, newest first. */
+export function parseSavedDesigns(raw: string | null): SavedDesign[] {
+  if (!raw) return [];
+  try {
+    const list = JSON.parse(raw) as unknown;
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter((e): e is Record<string, unknown> => Boolean(e) && typeof e === 'object')
+      .map((e) => ({
+        model: e.model === 'suv' || e.model === 'coupe' ? e.model : null,
+        savedAt: typeof e.savedAt === 'number' ? e.savedAt : 0,
+        design: sanitizeDesign(e.design ?? e),
+      }))
+      .sort((a, b) => b.savedAt - a.savedAt);
+  } catch {
+    return [];
+  }
+}

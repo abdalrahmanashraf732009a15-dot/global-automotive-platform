@@ -132,6 +132,10 @@ export class VehicleFieldSource {
   @ApiProperty({ type: String, nullable: true }) measurementDefinition!: string | null;
   @ApiProperty({ type: String, nullable: true }) rawValueText!: string | null;
   @ApiProperty({ type: String, nullable: true }) rawUnit!: string | null;
+  /* 0067: kind and scope of the specific official check behind a documented
+     not_published_by_source resolution; retrievedAt is the check date. */
+  @ApiProperty({ type: String, nullable: true }) officialCheckKind!: string | null;
+  @ApiProperty({ type: String, nullable: true }) officialCheckScope!: string | null;
 }
 
 export class VehicleSource {

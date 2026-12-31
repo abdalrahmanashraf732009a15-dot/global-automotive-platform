@@ -9,6 +9,17 @@ import {
   type StudioCategory,
   type StudioOption,
 } from '@/lib/3d/studio-approved-catalog';
+import {
+  CUSTOM_COLOUR_CATEGORIES,
+  decodeDesign,
+  emptyDesign,
+  encodeDesign,
+  parseSavedDesigns,
+  type SavedDesign,
+  type StudioDesignState,
+} from '@/lib/3d/studio-design-state';
+
+const SAVE_KEY = 'vision.studio.designs.v2';
 
 const StudioViewer = dynamic(() => import('./StudioViewer'), {
   ssr: false,
@@ -65,25 +76,44 @@ export function StudioApproved({
   const [query, setQuery] = useState('');
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [customColor, setCustomColor] = useState<string | null>(null);
-  const [selections, setSelections] = useState<Record<string, string>>({ ...STUDIO_DEFAULTS });
-  const [past, setPast] = useState<Record<string, string>[]>([]);
-  const [future, setFuture] = useState<Record<string, string>[]>([]);
+  const [design, setDesign] = useState<StudioDesignState>(emptyDesign);
+  const selections = design.selections;
+  const customColors = design.customColors;
+  const [past, setPast] = useState<StudioDesignState[]>([]);
+  const [future, setFuture] = useState<StudioDesignState[]>([]);
+  const [saved, setSaved] = useState<SavedDesign[]>([]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setViewer(params.get('viewer') === '1');
-    const design = params.get('d');
-    if (design) {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(atob(design))) as Record<string, string>;
-        setSelections({ ...STUDIO_DEFAULTS, ...parsed });
+    const token = params.get('d');
+    if (token) {
+      const shared = decodeDesign(token);
+      if (shared) {
+        setDesign(shared);
         if (!car) setModel('coupe');
-      } catch {
-        /* a malformed design link falls back to the chooser/defaults */
+      } else {
+        /* A malformed design link is said out loud, not silently swapped
+           for the defaults as if it had opened. */
+        setNotice(L.studioDesignLinkInvalid);
       }
     }
+    try {
+      setSaved(parseSavedDesigns(localStorage.getItem(SAVE_KEY)));
+    } catch {
+      /* storage unavailable: the saved list simply starts empty */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!summaryOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSummaryOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [summaryOpen]);
 
   const cat = STUDIO_CATEGORIES.find((c) => c.id === activeCat) ?? null;
   const chosen = useMemo(() => {
@@ -92,34 +122,39 @@ export function StudioApproved({
     return map;
   }, [selections]);
 
-  function apply(next: Record<string, string>) {
-    setPast((p) => [...p.slice(-49), selections]);
+  function apply(next: StudioDesignState) {
+    setPast((p) => [...p.slice(-49), design]);
     setFuture([]);
-    setSelections(next);
+    setDesign(next);
   }
 
   function pick(catId: string, optionId: string) {
-    if (catId === 'paint') setCustomColor(null);
-    apply({ ...selections, [catId]: optionId });
+    const nextCustom = { ...customColors };
+    delete nextCustom[catId];
+    apply({ selections: { ...selections, [catId]: optionId }, customColors: nextCustom });
+  }
+
+  function pickCustomColour(catId: string, colour: string) {
+    apply({ selections, customColors: { ...customColors, [catId]: colour } });
   }
 
   function undo() {
     const prev = past[past.length - 1];
     if (!prev) return;
-    setFuture((f) => [selections, ...f]);
+    setFuture((f) => [design, ...f]);
     setPast(past.slice(0, -1));
-    setSelections(prev);
+    setDesign(prev);
   }
   function redo() {
     const next = future[0];
     if (!next) return;
-    setPast((p) => [...p, selections]);
+    setPast((p) => [...p, design]);
     setFuture(future.slice(1));
-    setSelections(next);
+    setDesign(next);
   }
 
   async function share() {
-    const token = btoa(encodeURIComponent(JSON.stringify(selections)));
+    const token = encodeDesign(design);
     const url = `${window.location.origin}/${locale}/studio?car=${model ?? 'coupe'}&d=${token}`;
     try {
       if (navigator.share) {
@@ -139,13 +174,31 @@ export function StudioApproved({
 
   function save() {
     try {
-      const raw = localStorage.getItem('vision.studio.designs.v2');
-      const list = raw ? (JSON.parse(raw) as unknown[]) : [];
-      list.push({ model, selections, customColor, savedAt: Date.now() });
-      localStorage.setItem('vision.studio.designs.v2', JSON.stringify(list));
+      const entry: SavedDesign = { model, savedAt: Date.now(), design };
+      const list = [entry, ...saved];
+      localStorage.setItem(SAVE_KEY, JSON.stringify(list));
+      setSaved(list);
       setNotice(L.studioSaved);
     } catch {
-      setNotice(L.studioSaved);
+      /* A failed save must not read as a saved design. */
+      setNotice(L.studioSaveFailed);
+    }
+  }
+
+  function loadSaved(entry: SavedDesign) {
+    if (entry.model) setModel(entry.model);
+    apply(entry.design);
+    setSummaryOpen(false);
+    setNotice(L.studioSavedLoaded);
+  }
+
+  function deleteSaved(entry: SavedDesign) {
+    const list = saved.filter((e) => e !== entry);
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(list));
+      setSaved(list);
+    } catch {
+      setNotice(L.studioSaveFailed);
     }
   }
 
@@ -174,12 +227,17 @@ export function StudioApproved({
                 onClick={() => setModel(m.id)}
               >
                 <span className="home-studio-badge">3D</span>
-                <CarArt model={m.id} chosen={chosen} customColor={customColor} />
+                <CarArt model={m.id} chosen={chosen} customColors={customColors} />
                 <b>{m.name}</b>
                 <span>{L.studioReady}</span>
               </button>
             ))}
           </div>
+          {notice ? (
+            <p className="studio-approved-notice" role="status">
+              {notice}
+            </p>
+          ) : null}
           <p className="studio-chooser-note">{L.studioCatalogNote}</p>
           <Link className="btn ghost" href={`/${locale}/cars`}>
             {L.studioBrowseCatalog}
@@ -189,7 +247,7 @@ export function StudioApproved({
     );
   }
 
-  const paint = customColor ?? chosen.paint.color ?? '#266ae9';
+  const paint = customColors.paint ?? chosen.paint.color ?? '#266ae9';
   const changed = STUDIO_CATEGORIES.filter((c) => selections[c.id] !== STUDIO_DEFAULTS[c.id]);
 
   return (
@@ -211,19 +269,14 @@ export function StudioApproved({
           <button type="button" className="studio-bar-btn" disabled={!future.length} onClick={redo}>
             {L.studioRedo}
           </button>
-          <button
-            type="button"
-            className="studio-bar-btn"
-            onClick={() => {
-              setCustomColor(null);
-              apply({ ...STUDIO_DEFAULTS });
-            }}
-          >
+          <button type="button" className="studio-bar-btn" onClick={() => apply(emptyDesign())}>
             {L.studioReset}
           </button>
           <button type="button" className="studio-bar-btn" onClick={() => setSummaryOpen(true)}>
             {L.studioSummary}
-            {changed.length ? <span dir="ltr"> ({changed.length})</span> : null}
+            {changed.length + Object.keys(customColors).length ? (
+              <span dir="ltr"> ({changed.length + Object.keys(customColors).length})</span>
+            ) : null}
           </button>
           <Link
             className="studio-bar-btn"
@@ -252,7 +305,7 @@ export function StudioApproved({
             <StudioViewer labels={viewerLabels} />
           </div>
         ) : (
-          <CarArt model={model ?? 'coupe'} chosen={chosen} customColor={customColor} />
+          <CarArt model={model ?? 'coupe'} chosen={chosen} customColors={customColors} />
         )}
         <span className="home-studio-badge studio-stage-badge">3D</span>
       </div>
@@ -295,8 +348,7 @@ export function StudioApproved({
             {cat.options
               .filter((o) => matchesQuery(cat, o, query.trim().toLowerCase()))
               .map((o) => {
-                const selected =
-                  selections[cat.id] === o.id && !(cat.id === 'paint' && customColor);
+                const selected = selections[cat.id] === o.id && !customColors[cat.id];
                 return (
                   <button
                     key={o.id}
@@ -320,17 +372,13 @@ export function StudioApproved({
               <p className="studio-no-options">{L.studioNoOptions}</p>
             ) : null}
           </div>
-          {cat.id === 'paint' || cat.id === 'interior' || cat.id === 'seats' ? (
+          {(CUSTOM_COLOUR_CATEGORIES as readonly string[]).includes(cat.id) ? (
             <label className="studio-custom-color">
               <span>{L.studioCustomColor}</span>
               <input
                 type="color"
-                value={customColor ?? paint}
-                onChange={(e) => {
-                  if (cat.id === 'paint') setCustomColor(e.target.value);
-                  else pick(cat.id, selections[cat.id]);
-                  if (cat.id !== 'paint') setCustomColor(e.target.value);
-                }}
+                value={customColors[cat.id] ?? chosen[cat.id].color ?? paint}
+                onChange={(e) => pickCustomColour(cat.id, e.target.value)}
               />
             </label>
           ) : null}
@@ -400,16 +448,16 @@ export function StudioApproved({
                 ×
               </button>
             </div>
-            {changed.length === 0 && !customColor ? (
+            {changed.length === 0 && Object.keys(customColors).length === 0 ? (
               <p>{L.studioSummaryEmpty}</p>
             ) : (
               <ul>
-                {customColor ? (
-                  <li>
-                    <span>{catalog.paint?.title}</span>
-                    <b dir="ltr">{customColor}</b>
+                {Object.entries(customColors).map(([catId, colour]) => (
+                  <li key={`custom-${catId}`}>
+                    <span>{catalog[catId]?.title ?? catId}</span>
+                    <b dir="ltr">{colour}</b>
                   </li>
-                ) : null}
+                ))}
                 {changed.map((c) => (
                   <li key={c.id}>
                     <span>{catTitle(c)}</span>
@@ -429,6 +477,35 @@ export function StudioApproved({
                 ))}
               </ul>
             )}
+            <h3>{L.studioSavedDesigns}</h3>
+            {saved.length === 0 ? (
+              <p>{L.studioSavedEmpty}</p>
+            ) : (
+              <ul>
+                {saved.map((entry, i) => (
+                  <li key={`${entry.savedAt}-${i}`}>
+                    <span>
+                      {entry.model === 'suv' ? L.studioSuv : L.studioCoupe}
+                      {entry.savedAt ? ` · ${new Date(entry.savedAt).toLocaleString(locale)}` : ''}
+                    </span>
+                    <button
+                      type="button"
+                      className="studio-linklike"
+                      onClick={() => loadSaved(entry)}
+                    >
+                      {L.studioLoadDesign}
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-linklike"
+                      onClick={() => deleteSaved(entry)}
+                    >
+                      {L.studioDeleteDesign}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       ) : null}
@@ -440,13 +517,13 @@ export function StudioApproved({
 function CarArt({
   model,
   chosen,
-  customColor,
+  customColors,
 }: {
   model: string;
   chosen: Record<string, StudioOption>;
-  customColor: string | null;
+  customColors: Record<string, string>;
 }) {
-  const paint = customColor ?? chosen.paint.color ?? '#266ae9';
+  const paint = customColors.paint ?? chosen.paint.color ?? '#266ae9';
   const tint = chosen.tint.value ?? 0;
   const spoilerH = (chosen.spoiler.value ?? 0) * 26;
   const wheelSize = 30 + ((chosen.wheels.value ?? 19) - 17) * 2.2;
@@ -480,8 +557,8 @@ function CarArt({
       <path d={body} fill={paint} stroke="#0b1b33" strokeOpacity="0.18" strokeWidth="2" />
       <path d={body} fill="#ffffff" opacity={0.1 * light} />
       {/* interior + seats seen through the glass */}
-      <path d={glass} fill={chosen.interior.color} opacity="0.85" />
-      <g fill={chosen.seats.color}>
+      <path d={glass} fill={customColors.interior ?? chosen.interior.color} opacity="0.85" />
+      <g fill={customColors.seats ?? chosen.seats.color}>
         <rect x="252" y="104" width="26" height="30" rx="7" />
         <rect x="356" y="104" width="26" height="30" rx="7" />
       </g>

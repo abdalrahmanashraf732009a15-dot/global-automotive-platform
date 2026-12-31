@@ -250,6 +250,9 @@ export interface CommunityReports {
   reason: string;
   reporter_id: string;
   resolution_comment: string | null;
+  /**
+   * The decision type that closed the report (resolved/dismissed); the optional moderator comment lives in resolution_comment.
+   */
   resolution_reason: string | null;
   resolved_at: Timestamp | null;
   resolved_by: string | null;
@@ -841,6 +844,9 @@ export interface PartOfferReports {
   reason: string;
   reporter_id: string;
   resolution_comment: string | null;
+  /**
+   * The decision type that closed the report (resolved/dismissed); the optional moderator comment lives in resolution_comment.
+   */
   resolution_reason: string | null;
   resolved_at: Timestamp | null;
   resolved_by: string | null;
@@ -1762,6 +1768,14 @@ export interface FieldProvenance {
   measurement_definition: string | null;
   model_year: number | null;
   not_applicable_reason: string | null;
+  /**
+   * Kind of official document actually checked for a not_published_by_source resolution (0067): manufacturer spec sheet/brochure/website, owner manual, type approval, official price list, or other_official_document named in official_check_scope. NULL on a value record, which carries its source instead.
+   */
+  official_check_kind: string | null;
+  /**
+   * Scope of the specific official check behind a not_published_by_source resolution (0067): the document/section read, the market/model-year/trim it covers, and that the field is absent from it. Required with official_check_kind; retrieved_at is the check date. A generic page look is not a specific official check.
+   */
+  official_check_scope: string | null;
   origin_code: string | null;
   other_documented_reason: string | null;
   raw_unit: string | null;
@@ -1831,6 +1845,18 @@ export interface CarSpecUnqualifiedConfigurations {
   power_seats_scope_unqualified: boolean | null;
 }
 
+export interface CarSpecDimensionsResolution {
+  derived_fields: number | null;
+  dimension_fields: number | null;
+  not_applicable_fields: number | null;
+  not_published_fields: number | null;
+  officially_complete: boolean | null;
+  resolution_complete: boolean | null;
+  unresolved_fields: number | null;
+  value_fields: number | null;
+  vehicle_configuration_id: string | null;
+}
+
 export interface DB {
   articles: Articles;
   asset_licenses: AssetLicenses;
@@ -1844,6 +1870,7 @@ export interface DB {
   cart_items: CartItems;
   carts: Carts;
   car_spec_provenance_coverage: CarSpecProvenanceCoverage;
+  car_spec_dimensions_resolution: CarSpecDimensionsResolution;
   car_spec_unqualified_configurations: CarSpecUnqualifiedConfigurations;
   car_spec_value_quarantine: CarSpecValueQuarantine;
   catalog_aliases: CatalogAliases;

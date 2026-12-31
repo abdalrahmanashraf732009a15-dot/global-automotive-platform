@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 
 interface MyOffer {
@@ -34,7 +35,11 @@ export function isPastWindow(offer: Pick<MyOffer, 'status' | 'expires_at'>, now 
  *  Every action reports back: a silent button is a broken button. */
 export function MyPartOffers() {
   const t = useTranslations('partsMarket');
+  const locale = useLocale();
   const [offers, setOffers] = useState<MyOffer[] | null>(null);
+  const [loadState, setLoadState] = useState<'loading' | 'signed-out' | 'error' | 'ready'>(
+    'loading',
+  );
   const [busyId, setBusyId] = useState<string | null>(null);
   const [busyPhoto, setBusyPhoto] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -43,9 +48,18 @@ export function MyPartOffers() {
   const load = useCallback(async () => {
     try {
       const res = await fetch('/api/part-offers/my-offers');
-      setOffers(res.ok ? ((await res.json()) as MyOffer[]) : []);
+      if (res.status === 401) {
+        setLoadState('signed-out');
+        return;
+      }
+      if (!res.ok) {
+        setLoadState('error');
+        return;
+      }
+      setOffers((await res.json()) as MyOffer[]);
+      setLoadState('ready');
     } catch {
-      setOffers([]);
+      setLoadState('error');
     }
   }, []);
 
@@ -101,7 +115,47 @@ export function MyPartOffers() {
     }
   }
 
-  if (!offers || offers.length === 0) return null;
+  /* Loading, signed-out, failure and a genuinely empty list are four
+     different answers; collapsing them into a missing section told a
+     dealer with offers that they had none whenever the API hiccuped. */
+  if (loadState !== 'ready' || !offers || offers.length === 0) {
+    return (
+      <section>
+        <h2>{t('myOffers')}</h2>
+        {notice ? (
+          <p role="status" aria-live="polite">
+            {notice}
+          </p>
+        ) : null}
+        {error ? (
+          <p role="alert" aria-live="assertive">
+            {error}
+          </p>
+        ) : null}
+        {loadState === 'loading' ? (
+          <p role="status" aria-busy="true">
+            {t('myOffersLoading')}
+          </p>
+        ) : loadState === 'signed-out' ? (
+          <p>
+            {t('myOffersSignIn')}{' '}
+            <Link className="btn ghost" href={`/${locale}/sign-in?next=/${locale}/parts/sell`}>
+              {t('signIn')}
+            </Link>
+          </p>
+        ) : loadState === 'error' ? (
+          <p role="alert">
+            {t('myOffersLoadError')}{' '}
+            <button type="button" onClick={() => void load()}>
+              {t('retry')}
+            </button>
+          </p>
+        ) : (
+          <p>{t('myOffersEmpty')}</p>
+        )}
+      </section>
+    );
+  }
   return (
     <section>
       <h2>{t('myOffers')}</h2>

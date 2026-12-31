@@ -608,7 +608,8 @@ export class VehiclesService {
     const fieldSources = await this.db.query<Record<string, unknown>>(
       `SELECT p.field_code, p.resolution_status, p.source_url,
               p.retrieved_at::text AS retrieved_at, p.evidence_text,
-              p.measurement_definition, p.raw_value_text, p.raw_unit
+              p.measurement_definition, p.raw_value_text, p.raw_unit,
+              p.official_check_kind, p.official_check_scope
          FROM field_provenance p
         WHERE p.is_active AND (
           (p.entity_type = 'vehicle_configuration' AND p.entity_id = $1)
@@ -707,6 +708,10 @@ export class VehiclesService {
         measurementDefinition: (f.measurement_definition as string | null) ?? null,
         rawValueText: (f.raw_value_text as string | null) ?? null,
         rawUnit: (f.raw_unit as string | null) ?? null,
+        /* 0067: the specific official check behind a documented
+           not_published_by_source resolution; null on a value record. */
+        officialCheckKind: (f.official_check_kind as string | null) ?? null,
+        officialCheckScope: (f.official_check_scope as string | null) ?? null,
       })),
       media: images,
     };

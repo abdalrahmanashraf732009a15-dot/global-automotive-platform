@@ -65,6 +65,13 @@ export default async function Studio({
     'studioSummaryEmpty',
     'studioCopied',
     'studioEdit',
+    'studioSaveFailed',
+    'studioSavedDesigns',
+    'studioSavedEmpty',
+    'studioLoadDesign',
+    'studioDeleteDesign',
+    'studioSavedLoaded',
+    'studioDesignLinkInvalid',
   ] as const;
   const labels = Object.fromEntries(keys.map((k) => [k, v(k)]));
   const arStudio = await getTranslations({ locale: 'ar', namespace: 'studio' });

@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { orderCandidatePool, POOL_NEED_2000 } from './candidate-pool-order.mjs';
+
+const dims = (over = {}) => ({
+  dimensionFields: 8,
+  valueFields: 8,
+  notPublishedFields: 0,
+  notApplicableFields: 0,
+  derivedFields: 0,
+  unresolvedFields: 0,
+  ...over,
+});
+const candidate = (name, dimensions, extra = {}) => ({ name, dimensions, ...extra });
+
+test('officially complete first, documented unpublished next, impossible last', () => {
+  const pool = [
+    candidate('Impossible', dims({ valueFields: 2, unresolvedFields: 6 }), {
+      impossible: {
+        reason: 'manufacturer publishes no dimensions for this model',
+        evidence: 'official spec sheet checked 2026-12-31, dimensions absent',
+      },
+    }),
+    candidate('Partial', dims({ valueFields: 5, unresolvedFields: 3 })),
+    candidate('Documented unpublished', dims({ valueFields: 7, notPublishedFields: 1 })),
+    candidate('Officially complete', dims()),
+    candidate('Nearly partial', dims({ valueFields: 7, unresolvedFields: 1 })),
+  ];
+  const result = orderCandidatePool(pool, 3);
+  assert.deepEqual(
+    result.ordered.map((c) => c.name),
+    ['Officially complete', 'Documented unpublished', 'Nearly partial', 'Partial', 'Impossible'],
+  );
+  assert.deepEqual(
+    result.selected.map((c) => c.tierName),
+    ['officially_complete', 'resolution_complete', 'partial'],
+  );
+  assert.equal(result.deferred.length, 2);
+  assert.equal(result.shortfall, 0);
+  assert.equal(result.newBatchSize, 0);
+});
+
+test('1682 against a need of 1405 leaves a 277 surplus and no new batch', () => {
+  const pool = Array.from({ length: 1682 }, (_, i) =>
+    candidate(`Candidate ${String(i).padStart(4, '0')}`, dims()),
+  );
+  const result = orderCandidatePool(pool);
+  assert.equal(result.need, POOL_NEED_2000);
+  assert.equal(result.poolSize, 1682);
+  assert.equal(result.selected.length, 1405);
+  assert.equal(result.deferred.length, 277);
+  assert.equal(result.surplus, 277);
+  assert.equal(result.shortfall, 0);
+  assert.equal(result.newBatchSize, 0);
+});
+
+test('a pool below the need sizes a new batch exactly to the shortfall', () => {
+  const pool = Array.from({ length: 1400 }, (_, i) => candidate(`C${i}`, dims()));
+  const result = orderCandidatePool(pool);
+  assert.equal(result.selected.length, 1400);
+  assert.equal(result.shortfall, 5);
+  assert.equal(result.newBatchSize, 5);
+});
+
+test('undocumented impossible and unaccounted counts are refused, not invented', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('No evidence', dims({ valueFields: 0, unresolvedFields: 8 }), {
+          impossible: { reason: 'cannot obtain' },
+        }),
+      ]),
+    /documented resolution/,
+  );
+  assert.throws(
+    () => orderCandidatePool([candidate('Bad counts', dims({ valueFields: 9 }))]),
+    /account for 9 of 8/,
+  );
+  assert.throws(
+    () => orderCandidatePool([{ name: 'No resolution' }]),
+    /dimensions resolution is required/,
+  );
+});

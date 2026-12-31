@@ -2,8 +2,12 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
-import { penaltyStatus, type MyPenalty } from '@/lib/penalties';
+import {
+  penaltyStatus,
+  type MyPenalty,
+  type PenaltyLevel,
+  type PenaltyStatus,
+} from '@/lib/penalties';
 
 type State =
   | { kind: 'loading' }
@@ -13,15 +17,42 @@ type State =
   | { kind: 'ready'; items: MyPenalty[] };
 
 /**
+ * The strings this card renders, resolved on the server by the account page.
+ * Passing labels instead of calling useTranslations keeps the next-intl
+ * client runtime out of this route's first-load JS: measured at d4e10384,
+ * the account page was 120 kB with it and 107 kB without, against a
+ * 106 kB baseline + 8 kB allowance (bundle budget gate).
+ */
+export interface MyPenaltiesLabels {
+  title: string;
+  lead: string;
+  loading: string;
+  empty: string;
+  retry: string;
+  signInPrompt: string;
+  signIn: string;
+  /** Raw template with a `{level}` placeholder, filled per active penalty. */
+  activeBanner: string;
+  level: Record<PenaltyLevel, string>;
+  levelEffect: Record<PenaltyLevel, string>;
+  status: Record<PenaltyStatus, string>;
+  reasonLabel: string;
+  startsLabel: string;
+  expiresLabel: string;
+  permanent: string;
+  revokedLabel: string;
+  revokeReasonLabel: string;
+  errors: { forbidden: string; load: string };
+}
+
+/**
  * The signed-in user's own penalties (GET /moderation/me/penalties through
  * the same-origin proxy): level, reason, window and status, so a warning or
  * suspension is never silent. Signed-out is a sign-in prompt, a refusal is
  * the forbidden state, and a failure offers a retry — never an empty list
  * pretending there is nothing.
  */
-export function MyPenalties() {
-  const t = useTranslations('penalties');
-  const locale = useLocale();
+export function MyPenalties({ locale, labels }: { locale: string; labels: MyPenaltiesLabels }) {
   const [state, setState] = useState<State>({ kind: 'loading' });
 
   const load = useCallback(async () => {
@@ -46,37 +77,38 @@ export function MyPenalties() {
 
   return (
     <section aria-labelledby="my-penalties-title">
-      <h2 id="my-penalties-title">{t('title')}</h2>
-      <p>{t('lead')}</p>
+      <h2 id="my-penalties-title">{labels.title}</h2>
+      <p>{labels.lead}</p>
       {state.kind === 'loading' ? (
         <p role="status" aria-busy="true">
-          {t('loading')}
+          {labels.loading}
         </p>
       ) : state.kind === 'signed-out' ? (
         <p>
-          {t('signInPrompt')}{' '}
+          {labels.signInPrompt}{' '}
           <Link className="btn ghost" href={`/${locale}/sign-in`}>
-            {t('signIn')}
+            {labels.signIn}
           </Link>
         </p>
       ) : state.kind === 'forbidden' ? (
-        <p role="alert">{t('errors.forbidden')}</p>
+        <p role="alert">{labels.errors.forbidden}</p>
       ) : state.kind === 'error' ? (
         <p role="alert">
-          {t('errors.load')}{' '}
+          {labels.errors.load}{' '}
           <button type="button" onClick={() => void load()}>
-            {t('retry')}
+            {labels.retry}
           </button>
         </p>
       ) : state.items.length === 0 ? (
-        <p>{t('empty')}</p>
+        <p>{labels.empty}</p>
       ) : (
         <>
           {state.items
             .filter((p) => p.active)
             .map((p) => (
               <p key={`active-${p.id}`} role="alert">
-                {t('activeBanner', { level: t(`level.${p.level}`) })} {t(`levelEffect.${p.level}`)}
+                {labels.activeBanner.replace('{level}', labels.level[p.level])}{' '}
+                {labels.levelEffect[p.level]}
               </p>
             ))}
           <ul>
@@ -84,17 +116,17 @@ export function MyPenalties() {
               const st = penaltyStatus(p);
               return (
                 <li key={p.id}>
-                  <strong>{t(`level.${p.level}`)}</strong> · {t(`status.${st}`)}
+                  <strong>{labels.level[p.level]}</strong> · {labels.status[st]}
                   <br />
-                  {t('reasonLabel')}: {p.reason}
+                  {labels.reasonLabel}: {p.reason}
                   <br />
-                  {t('startsLabel')}: {fmt(p.starts_at)} · {t('expiresLabel')}:{' '}
-                  {p.expires_at ? fmt(p.expires_at) : t('permanent')}
+                  {labels.startsLabel}: {fmt(p.starts_at)} · {labels.expiresLabel}:{' '}
+                  {p.expires_at ? fmt(p.expires_at) : labels.permanent}
                   {p.revoked_at ? (
                     <>
                       <br />
-                      {t('revokedLabel')}: {fmt(p.revoked_at)}
-                      {p.revoke_reason ? ` · ${t('revokeReasonLabel')}: ${p.revoke_reason}` : ''}
+                      {labels.revokedLabel}: {fmt(p.revoked_at)}
+                      {p.revoke_reason ? ` · ${labels.revokeReasonLabel}: ${p.revoke_reason}` : ''}
                     </>
                   ) : null}
                 </li>

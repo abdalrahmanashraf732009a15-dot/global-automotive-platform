@@ -23,10 +23,11 @@ export async function generateMetadata({
  * My Garage (design page 8).
  *
  * The design's frame: breadcrumb, title, four counters, the section tabs, the
- * card grid and the activity panel. Accounts are out of this phase, so every
- * counter is a real zero and the grid holds one honest empty state instead of
- * placeholder cars. The tabs are not controls: a tab that cannot show anything
- * would promise a filter the page cannot keep.
+ * card grid and the activity panel. Accounts exist (parts, community), but
+ * garage saving itself is not built, so every counter is a real zero and the
+ * grid holds one honest empty state with real ways forward instead of
+ * placeholder cars. The tabs are not controls and none is marked current: a
+ * tab that cannot show anything would promise a filter the page cannot keep.
  */
 /* One small mark per counter, as the reference draws them. The counters are real
    zeros, so the icon is the only thing the card adds. */
@@ -57,9 +58,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <span>{t('crumb')}</span>
       </nav>
 
-      {/* No "add a vehicle" control: the audit is explicit that the button must not
-        appear until there is an approved, working account system behind it, and there
-        is none yet. The page is deferred, so the control is gone rather than disabled. */}
+      {/* No "add a vehicle" control: garage saving is not built, so the
+        control is gone rather than disabled, and the empty state below
+        carries the reason plus links that do work. */}
       <div className="sec-head">
         <h1>{t('title')}</h1>
         <p className="lead">{t('lead')}</p>
@@ -91,19 +92,28 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </ul>
 
       <ul className="gtabs">
-        {tabs.map((tab, i) => (
+        {tabs.map((tab) => (
           <li key={tab}>
-            <span
-              className={i === 0 ? 'on' : undefined}
-              aria-current={i === 0 ? 'true' : undefined}
-            >
-              {tab}
-            </span>
+            <span>{tab}</span>
           </li>
         ))}
       </ul>
 
-      <StateBlock kind="empty" title={state.title} body={state.body} />
+      <StateBlock
+        kind="empty"
+        title={state.title}
+        body={state.body}
+        actions={
+          <>
+            <Link className="btn primary" href={`/${locale}/cars`}>
+              {t('toCatalogue')}
+            </Link>
+            <Link className="btn ghost" href={`/${locale}/studio`}>
+              {t('toStudio')}
+            </Link>
+          </>
+        }
+      />
 
       <section className="gpanel" aria-labelledby="garage-activity-title">
         <h2 id="garage-activity-title">{activity.title}</h2>

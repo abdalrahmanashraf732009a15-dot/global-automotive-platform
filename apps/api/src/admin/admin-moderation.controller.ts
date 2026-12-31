@@ -11,7 +11,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { ApiErrors } from '../common/error-response';
 import { JwtAuthGuard, AuthedRequest } from '../auth/jwt-auth.guard';
 import { Roles } from '../common/roles.decorator';
@@ -99,7 +99,7 @@ export class AdminModerationController {
     );
   }
 
-  @ApiOkResponse({ type: PenaltyResponse })
+  @ApiCreatedResponse({ type: PenaltyResponse })
   @ApiErrors(400, 401, 403, 404)
   @Post('penalties')
   createPenalty(@Body() dto: CreatePenaltyDto, @Req() req: AuthedRequest) {

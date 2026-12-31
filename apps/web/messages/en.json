@@ -134,7 +134,7 @@
     "weight": "Weight",
     "performance": "Performance & powertrain",
     "railLabel": "Actions",
-    "garageNote": "My Garage opens in a later phase.",
+    "garageNote": "Saving a car to the garage is not available yet.",
     "dealersCta": "Find dealers and workshops",
     "dataSources": "Data sources",
     "noSource": "No source is recorded for this vehicle.",
@@ -1834,6 +1834,8 @@
       "crumbHome": "Home",
       "crumb": "My Garage",
       "addVehicle": "Add a vehicle",
+      "toCatalogue": "Browse the catalogue",
+      "toStudio": "Open the 3D Studio",
       "stats": [
         {
           "label": "Saved vehicles",
@@ -1861,8 +1863,8 @@
         "Service appointments"
       ],
       "state": {
-        "title": "Accounts are not enabled yet",
-        "body": "My Garage needs a saved account, and accounts are out of this phase. Nothing is saved here, and no numbers are invented to fill the space."
+        "title": "Garage saving is not available yet",
+        "body": "Your account works for selling parts and the community, but saving cars and builds to the garage is not built yet. Nothing is saved here, and no numbers are invented to fill the space."
       },
       "activity": {
         "title": "Recent activity and service history",
@@ -1871,9 +1873,9 @@
     },
     "account": {
       "title": "Account settings",
-      "lead": "Your details, preferences and notifications, managed here once accounts are active.",
+      "lead": "Your account, part offers and penalties, in one place.",
       "railTitle": "Account",
-      "railNote": "These are the settings sections the design shows. Nothing here is editable before accounts are active.",
+      "railNote": "These are the settings sections the design shows. Editing settings is not built yet, so no field suggests a feature that does not exist.",
       "groups": [
         {
           "title": "Sections",
@@ -1881,13 +1883,24 @@
         }
       ],
       "state": {
-        "title": "Accounts are not active yet",
-        "body": "Sign-in works for the admin dashboard only, and no personal data is stored. Settings open when accounts do, and no field is shown that would suggest a feature that does not exist."
+        "title": "Your account",
+        "body": "Sign in or create an account to sell parts, join the community, and follow your offers and penalties. Editing profile details is not built yet."
       },
       "crumbHome": "Home",
       "cardTitle": "Profile information",
-      "cardSub": "Your profile will appear here when accounts are switched on. Nothing on this page is editable yet.",
-      "toCatalogue": "Browse the catalogue"
+      "cardSub": "Your session actions and offers live here. Editing profile details is not built yet.",
+      "toCatalogue": "Browse the catalogue",
+      "sessionLoading": "Checking your session…",
+      "signIn": "Sign in",
+      "signUp": "Create account",
+      "signOut": "Sign out",
+      "signingOut": "Signing out…",
+      "signOutFailed": "Signing out did not work. Try again.",
+      "myOffers": "My part offers",
+      "sessionLoadError": "Your session could not be checked right now.",
+      "retry": "Try again",
+      "toStudio": "Open the 3D Studio",
+      "toGarage": "My Garage"
     },
     "community": {
       "title": "Community",
@@ -2122,7 +2135,7 @@
     "performanceEngine": "Performance & Engine",
     "dimensionsWeight": "Dimensions & Weight",
     "financed": "Compare Financed Offers",
-    "actionNote": "Available once accounts open",
+    "actionNote": "Garage saving and financed offers are not available yet — no financed offers are published here.",
     "highlightHint": "Mark the rows where the selected vehicles differ",
     "byMaker": "By {make},",
     "crumbHome": "Home"
@@ -2477,6 +2490,8 @@
     "used": "Used",
     "offersFound": "{count} published offers",
     "noOffers": "No published offers match. Try the part number or widen the search.",
+    "clearOfferSearch": "Clear the offer search",
+    "typesUnavailable": "The part-type list is unavailable right now — searching by name or number still works.",
     "completeness": "{score}% complete",
     "trustOem": "OEM-confirmed fitment",
     "trustReviewed": "Reviewed fitment",
@@ -2553,6 +2568,12 @@
     "noDealerOffers": "This dealer has no published offers right now.",
     "offerNotFound": "This offer does not exist, expired, or was sold.",
     "myOffers": "My offers",
+    "myOffersLoading": "Loading your offers…",
+    "myOffersEmpty": "You have no part offers yet. List your first part with the form above.",
+    "myOffersSignIn": "Sign in to see and manage your offers.",
+    "signIn": "Sign in",
+    "myOffersLoadError": "Your offers could not be loaded right now.",
+    "retry": "Try again",
     "confirmAvailability": "Still available — confirm (new 30 days)",
     "markSold": "Sold",
     "catalogueTitle": "Reference parts catalogue",
@@ -2721,7 +2742,14 @@
     "studioCustomColor": "Custom colour",
     "studioSummaryEmpty": "No modifications yet — pick a section below.",
     "studioCopied": "Design link copied",
-    "studioEdit": "Edit"
+    "studioEdit": "Edit",
+    "studioSaveFailed": "Saving on this device failed. Try again, or copy the share link.",
+    "studioSavedDesigns": "My designs saved on this device",
+    "studioSavedEmpty": "No design saved on this device yet.",
+    "studioLoadDesign": "Open",
+    "studioDeleteDesign": "Delete",
+    "studioSavedLoaded": "Saved design opened",
+    "studioDesignLinkInvalid": "That design link is not valid, so the studio opened with the default choices."
   },
   "penalties": {
     "title": "My penalties",

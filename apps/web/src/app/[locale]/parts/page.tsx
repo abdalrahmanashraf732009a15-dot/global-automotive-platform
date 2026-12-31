@@ -13,7 +13,11 @@ import { hasOfferSearch, parsePartsFilters, partsHref } from '@/lib/parts-filter
  *  for exactly that so the pager's arithmetic matches what came back. */
 const PAGE_SIZE = 24;
 
-export const revalidate = 60;
+/* Publication and marketplace state are mutable: an ISR copy can keep
+   showing an empty catalogue after a part is published, or a sold/suspended
+   offer after it leaves the market. This page reads the API per request;
+   the parts reads in lib/api.ts are likewise uncached. */
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -109,7 +113,7 @@ export default async function PartsPage({
   const market = await getTranslations({ locale, namespace: 'partsMarket' });
   const searching = hasOfferSearch(filters);
   const [partTypes, offers] = await Promise.all([
-    listPartTypes().catch(() => []),
+    listPartTypes().catch(() => null),
     searching
       ? searchPartOffers({
           q: q || undefined,
@@ -198,10 +202,10 @@ export default async function PartsPage({
               <option value="">{market('allTypes')}</option>
               {/* A type the URL asked for stays visible even when the list no
                   longer carries it, so the control matches the results. */}
-              {type && !partTypes.some((x) => x.code === type) ? (
+              {type && !(partTypes ?? []).some((x) => x.code === type) ? (
                 <option value={type}>{type}</option>
               ) : null}
-              {partTypes.map((x) => (
+              {(partTypes ?? []).map((x) => (
                 <option key={x.code} value={x.code}>
                   {locale === 'ar' ? x.nameAr : x.nameEn}
                 </option>
@@ -234,8 +238,23 @@ export default async function PartsPage({
           </label>
           <button type="submit">{market('search')}</button>
         </form>
+        {partTypes === null ? <p role="status">{market('typesUnavailable')}</p> : null}
         {searching ? (
-          offers && offers.items.length ? (
+          offers === null ? (
+            /* A failed search is not an empty market: saying "no offers
+               match" when the API never answered invents a result. */
+            <StateBlock
+              kind="unavailable"
+              title={states('unavailableTitle')}
+              body={states('unavailableBody')}
+              hint={states('unavailableHint')}
+              actions={
+                <Link className="btn primary" href={href()}>
+                  {states('retry')}
+                </Link>
+              }
+            />
+          ) : offers.items.length ? (
             <>
               <p>{market('offersFound', { count: offers.total })}</p>
               <ul>
@@ -268,7 +287,27 @@ export default async function PartsPage({
               </ul>
             </>
           ) : (
-            <StateBlock kind="empty" title={market('noOffers')} body="" />
+            <StateBlock
+              kind="search"
+              title={market('noOffers')}
+              body=""
+              actions={
+                <Link
+                  className="btn ghost"
+                  href={href({
+                    q: '',
+                    type: '',
+                    carBrand: '',
+                    carModel: '',
+                    year: '',
+                    city: '',
+                    condition: '',
+                  })}
+                >
+                  {market('clearOfferSearch')}
+                </Link>
+              }
+            />
           )
         ) : null}
       </section>

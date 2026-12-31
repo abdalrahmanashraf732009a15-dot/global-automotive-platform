@@ -513,6 +513,9 @@ export function CompareBoard({
                     <button type="button" className="btn ghost" disabled title={labels.actionNote}>
                       {labels.financed}
                     </button>
+                    {/* The reason is visible text, not only a hover title:
+                        touch and keyboard users never see a title. */}
+                    <p className="cmp-action-note">{labels.actionNote}</p>
                   </td>
                 ))}
               </tr>

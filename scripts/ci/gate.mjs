@@ -300,6 +300,7 @@ export const EXTRA_STEPS = [
         'scripts/ci/gate.test.mjs',
         'scripts/ci/preview-oidc-guard.test.mjs',
         'scripts/ci/schema-inventory.test.mjs',
+        'scripts/ci/production-migrate-plan.test.mjs',
       ],
     },
   },

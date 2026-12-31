@@ -719,6 +719,26 @@ describe('API contract vs apps/api/openapi.json', () => {
         .expect(200);
       check('DELETE', '/part-offers/photos/parts/{dealer}/{name}', 200, partDeleted.body);
 
+      /* Storage decision: community photo upload is branch-review only and
+         hard-closed in production until durable storage is proven. Closed
+         by default here, then opened explicitly for this non-production
+         contract run; serve/delete below run after restoring the closed
+         state, proving supervision/removal stay available. */
+      const savedUploadEnv = {
+        upload: process.env.VISION_COMMUNITY_PHOTO_UPLOAD,
+        vercel: process.env.VERCEL_ENV,
+        phase: process.env.GAP_PHASE,
+      };
+      delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
+      const closedUpload = await request(http)
+        .post(v1('/community/photos/upload'))
+        .set(bearer(plainTok))
+        .attach('file', pngBytes, 'contract.png')
+        .expect(403);
+      expect(closedUpload.body.code).toBe('FEATURE_CLOSED');
+      process.env.VISION_COMMUNITY_PHOTO_UPLOAD = 'open';
+      delete process.env.VERCEL_ENV;
+      process.env.GAP_PHASE = 'private';
       const communityPhoto = await uploadPhoto('/community/photos/upload', plainTok);
       const post = await request(http)
         .post(v1('/community/posts'))
@@ -730,6 +750,12 @@ describe('API contract vs apps/api/openapi.json', () => {
         })
         .expect(201);
       check('POST', '/community/posts', 201, post.body);
+      if (savedUploadEnv.upload === undefined) delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
+      else process.env.VISION_COMMUNITY_PHOTO_UPLOAD = savedUploadEnv.upload;
+      if (savedUploadEnv.vercel === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = savedUploadEnv.vercel;
+      if (savedUploadEnv.phase === undefined) delete process.env.GAP_PHASE;
+      else process.env.GAP_PHASE = savedUploadEnv.phase;
       const newPostId = post.body.id as string;
       const feed = await request(http).get(v1('/community/posts')).expect(200);
       check('GET', '/community/posts', 200, feed.body);

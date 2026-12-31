@@ -27,14 +27,19 @@ failed boot, not a wrong site.
   intent explicit and a preview refuses to boot with it open.
 - **The API documentation stays off** unless the deployment sets `OPENAPI_DOCS=public`
   (META-011 item 8).
-- **Branch-review surfaces open only here.** The account profile, garage and community
-  viewer (`VISION_ACCOUNT`, `VISION_GARAGE`, `VISION_COMMUNITY_VIEWER`) are closed by
+- **Branch-review surfaces open only here.** The account profile, garage, community
+  viewer and community photo upload (`VISION_ACCOUNT`, `VISION_GARAGE`,
+  `VISION_COMMUNITY_VIEWER`, `VISION_COMMUNITY_PHOTO_UPLOAD`) are closed by
   default and hard-closed in production whatever they say; a branch preview is where the
   reviewer opens them by setting a variable to exactly `open` on both the web and API
-  deployments. Both sides evaluate the flags at runtime and flagged pages are never
-  cached as static HTML. Finance has no switch and stays closed everywhere until a
-  verified source and a separate decision. The rules live in
-  `apps/web/src/lib/surface-flags.ts` and `apps/api/src/config/surface-flags.ts`.
+  deployments. Community photo upload is in this class by the reviewer's storage
+  decision: local disk is temporary, not durable production storage, and upload stays
+  closed in production until a free durable store is proven with supervision, deletion
+  and backup. Reading/deleting an existing community photo stays available. Both sides
+  evaluate the flags at runtime and flagged pages are never cached as static HTML.
+  Finance has no switch and stays closed everywhere until a verified source and a
+  separate decision. The rules live in `apps/web/src/lib/surface-flags.ts` and
+  `apps/api/src/config/surface-flags.ts`.
 
 ## Where the rules live
 

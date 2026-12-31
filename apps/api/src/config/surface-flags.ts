@@ -16,13 +16,22 @@ import { ForbiddenException } from '@nestjs/common';
  * The web UI hiding a surface is never the only lock: every endpoint behind
  * one of these flags refuses here too, so production cannot be reached by
  * calling the API directly.
+ *
+ * Community photo upload is in the same branch-review class by the
+ * reviewer's storage decision: the only driver today is temporary local
+ * disk, which is not durable production storage. Upload therefore stays
+ * hard-closed in production — whatever its variable says — until a free
+ * durable store is proven together with supervision, deletion and backup,
+ * and a deliberate code decision opens it. Reading and deleting an already
+ * stored photo are not gated: supervision and removal must keep working.
  */
-export type SurfaceName = 'account' | 'garage' | 'communityViewer';
+export type SurfaceName = 'account' | 'garage' | 'communityViewer' | 'communityPhotoUpload';
 
 const ENV_OF: Record<SurfaceName, string> = {
   account: 'VISION_ACCOUNT',
   garage: 'VISION_GARAGE',
   communityViewer: 'VISION_COMMUNITY_VIEWER',
+  communityPhotoUpload: 'VISION_COMMUNITY_PHOTO_UPLOAD',
 };
 
 export type FlagEnv = Record<string, string | undefined>;

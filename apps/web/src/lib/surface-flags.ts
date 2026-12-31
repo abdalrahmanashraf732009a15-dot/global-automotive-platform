@@ -19,18 +19,28 @@
  * until a verified source for prices, rates and instalments exists and a
  * separate decision opens it. No financed figure is ever invented here.
  *
+ * Community photo upload follows the branch-review rule by the reviewer's
+ * storage decision: today's local-disk driver is temporary, not durable
+ * production storage, so upload is hard-closed in production whatever its
+ * variable says until a free durable store is proven with supervision,
+ * deletion and backup and a deliberate code decision opens it. The picker
+ * is hidden while closed; reading/deleting existing photos stays available
+ * for supervision.
+ *
  * Public registration follows the existing API rule
  * (`PUBLIC_REGISTRATION=open`, closed by default; accounts are issued by an
  * administrator meanwhile). Production is hard-closed even if that variable is opened by mistake. The web side mirrors that lock so the
  * sign-up page can state the closed state up front instead of after a
  * submit; the API remains the authority that refuses.
  */
-export type SurfaceName = 'account' | 'garage' | 'communityViewer' | 'finance';
+export type SurfaceName =
+  'account' | 'garage' | 'communityViewer' | 'communityPhotoUpload' | 'finance';
 
 const ENV_OF: Record<SurfaceName, string> = {
   account: 'VISION_ACCOUNT',
   garage: 'VISION_GARAGE',
   communityViewer: 'VISION_COMMUNITY_VIEWER',
+  communityPhotoUpload: 'VISION_COMMUNITY_PHOTO_UPLOAD',
   finance: 'VISION_FINANCE',
 };
 

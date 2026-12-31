@@ -28,6 +28,10 @@ import { closedSurfaceBody } from '@/lib/surface-flags';
  *   DELETE /api/community/posts/:id/save       -> DELETE /community/posts/:id/save
  *   POST   /api/community/posts/:id/report     -> POST   /community/posts/:id/report
  *   DELETE /api/community/posts/:id            -> DELETE /community/posts/:id
+ *   POST   /api/community/photos/upload        -> POST   /community/photos/upload
+ *                                                 (branch review only; hard-closed
+ *                                                 in production until durable
+ *                                                 storage is proven)
  *   DELETE /api/community/photos/community/:user/:name
  *                                              -> DELETE /community/photos/community/:user/:name
  *                                                 (own uploaded photo file, or admin)
@@ -76,6 +80,14 @@ async function proxy(req: Request, path: string[]) {
      too); refuse here first while it is closed. Liking/saving stay open. */
   if (req.method === 'DELETE' && (path[2] === 'like' || path[2] === 'save')) {
     const closed = closedSurfaceBody('communityViewer');
+    if (closed) return NextResponse.json(closed, { status: 403 });
+  }
+  /* Community photo upload is branch-review only: temporary local disk is
+     not durable production storage (reviewer storage decision). Refuse at
+     this origin before the API call; GET/DELETE of an existing photo stay
+     open so supervision and removal keep working. */
+  if (req.method === 'POST' && path[0] === 'photos' && path[1] === 'upload') {
+    const closed = closedSurfaceBody('communityPhotoUpload');
     if (closed) return NextResponse.json(closed, { status: 403 });
   }
 

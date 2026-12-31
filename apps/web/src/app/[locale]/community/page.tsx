@@ -31,10 +31,14 @@ export async function generateMetadata({
  * commenting, saving, reporting and deleting need a signed-in account and
  * the API's answer is what the page shows — a 401 becomes a sign-in prompt,
  * never a claimed success. A picked photo uploads on publish and is shown
- * complete beside the text. Author/viewer state, unlike/unsave and the
- * full-photo viewer sit behind the community-viewer surface flag: open on
- * a branch review, hard-closed in production until the merge/publish
- * decision; see CommunityFeed's header for the full limits.
+ * complete beside the text — on a branch review only: photo upload is
+ * hard-closed in production until free durable storage is proven with
+ * supervision, deletion and backup (reviewer storage decision), so the
+ * picker is not drawn there and text publishing carries on. Author/viewer
+ * state, unlike/unsave and the full-photo viewer sit behind the
+ * community-viewer surface flag: open on a branch review, hard-closed in
+ * production until the merge/publish decision; see CommunityFeed's header
+ * for the full limits.
  */
 export default async function Community({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -126,6 +130,7 @@ export default async function Community({ params }: { params: Promise<{ locale: 
         labels={labels}
         locale={locale}
         viewerEnabled={surfaceOpen('communityViewer')}
+        photoUploadEnabled={surfaceOpen('communityPhotoUpload')}
         registrationOpen={publicRegistrationOpen()}
       />
     </PageShell>

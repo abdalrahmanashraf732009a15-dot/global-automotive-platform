@@ -84,7 +84,7 @@ export interface AppConfig {
    * produced it. Empty by default, so an unconfigured deployment grants no service quota.
    */
   quotaServiceTokens: Record<string, string>;
-  /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
+  /** Local media storage root (LocalDiskDriver): temporary, not durable production storage. */
   mediaDir: string;
   /** Max upload size in bytes. PROPOSED default 10 MB (not owner-approved). */
   mediaMaxBytes: number;

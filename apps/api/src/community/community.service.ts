@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { ModerationService } from '../moderation/moderation.service';
-import { surfaceOpen } from '../config/surface-flags';
+import { requireSurfaceOpen, surfaceOpen } from '../config/surface-flags';
 
 @Injectable()
 export class CommunityService {
@@ -66,6 +66,11 @@ export class CommunityService {
   }
 
   async create(userId: string, body: string, imageUrl?: string, imageAlt?: string) {
+    /* A new post may not attach one of our uploaded community photos while
+       upload is closed (production, until durable storage is proven): that
+       would adopt temporary local disk through the back door. Text posts
+       and already-published photos are unaffected. */
+    if (imageUrl?.startsWith('/community/photos/')) requireSurfaceOpen('communityPhotoUpload');
     // Suspend/ban refuse; warn or a spam verdict holds the post for
     // pre-moderation (`held` is invisible to the feed until released).
     const gate = await this.moderation.gate(userId, 'post');

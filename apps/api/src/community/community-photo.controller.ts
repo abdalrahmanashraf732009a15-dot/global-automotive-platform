@@ -17,6 +17,7 @@ import { ApiCreatedResponse, ApiOkResponse, ApiResponse, ApiTags } from '@nestjs
 import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { requireSurfaceOpen } from '../config/surface-flags';
 import { Db } from '../db/db.module';
 import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
 import { deleteOwnedPhoto } from '../media/photo-delete';
@@ -44,9 +45,13 @@ export function sniffImageExt(buffer: Buffer): 'jpg' | 'png' | 'webp' | null {
   return null;
 }
 
-/** Community post photo upload: the full photo the composer picked, stored on
- *  local disk (free) and served back by key, so the post's image_url points
- *  at a real uploaded file instead of a preview that never leaves the device. */
+/** Community post photo upload: the full photo the composer picked, stored
+ *  through the StorageDriver and served back by key, so the post's image_url
+ *  points at a real uploaded file instead of a preview that never leaves the
+ *  device. Today's driver is temporary local disk, so by the reviewer's
+ *  storage decision upload is branch-review only and hard-closed in
+ *  production until free durable storage is proven with supervision,
+ *  deletion and backup. Serve/delete below stay open for existing photos. */
 @ApiTags('community')
 @Controller('community/photos')
 export class CommunityPhotoController {
@@ -63,6 +68,9 @@ export class CommunityPhotoController {
     @Req() req: AuthedRequest,
     @UploadedFile() file?: { buffer: Buffer; mimetype: string; size: number },
   ) {
+    /* Refuse before anything is written: temporary local disk must never be
+       adopted as production storage by an environment variable. */
+    requireSurfaceOpen('communityPhotoUpload');
     if (!file) throw new BadRequestException('photo file is required');
     if (file.size > MAX) throw new BadRequestException('photo is too large (10MB max)');
     const ext = sniffImageExt(file.buffer);

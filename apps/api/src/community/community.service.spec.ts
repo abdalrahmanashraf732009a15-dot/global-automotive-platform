@@ -1,4 +1,4 @@
-import { sniffImageExt } from './community-photo.controller';
+import { CommunityPhotoController, sniffImageExt } from './community-photo.controller';
 import { CommunityService } from './community.service';
 
 describe('CommunityService', () => {
@@ -84,6 +84,51 @@ describe('CommunityService', () => {
     expect(sniffImageExt(Buffer.from('RIFFxxxxWEBP'))).toBe('webp');
     expect(sniffImageExt(Buffer.from('MZ executable'))).toBeNull();
   });
+  describe('community photo upload storage lock', () => {
+    const saved = { ...process.env };
+    afterEach(() => {
+      process.env = { ...saved };
+    });
+
+    it('refuses the upload before writing anything while closed', async () => {
+      delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
+      const put = jest.fn(async () => undefined);
+      const controller = new CommunityPhotoController(db as never, { put } as never);
+      await expect(
+        controller.upload({ user: { sub: 'u1' } } as never, {
+          buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0]),
+          mimetype: 'image/jpeg',
+          size: 4,
+        }),
+      ).rejects.toMatchObject({ response: { code: 'FEATURE_CLOSED' } });
+      expect(put).not.toHaveBeenCalled();
+    });
+
+    it('stays refused in production even when the variable says open', async () => {
+      process.env.VISION_COMMUNITY_PHOTO_UPLOAD = 'open';
+      process.env.VERCEL_ENV = 'production';
+      const put = jest.fn(async () => undefined);
+      const controller = new CommunityPhotoController(db as never, { put } as never);
+      await expect(
+        controller.upload({ user: { sub: 'u1' } } as never, {
+          buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0]),
+          mimetype: 'image/jpeg',
+          size: 4,
+        }),
+      ).rejects.toMatchObject({ response: { code: 'FEATURE_CLOSED' } });
+      expect(put).not.toHaveBeenCalled();
+    });
+
+    it('refuses attaching an uploaded community photo to a new post while closed', async () => {
+      delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
+      const before = calls.length;
+      await expect(
+        svc.create('u1', 'بوست', '/community/photos/community/u1/photo.jpg'),
+      ).rejects.toMatchObject({ response: { code: 'FEATURE_CLOSED' } });
+      expect(calls.length).toBe(before);
+    });
+  });
+
   it('subscribes newsletter lowercased', async () => {
     await svc.subscribe('A@B.COM', 'ar');
     expect(calls.at(-1)?.[1]).toEqual(['a@b.com', 'ar']);

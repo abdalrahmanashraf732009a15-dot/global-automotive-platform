@@ -4,8 +4,12 @@ import { dirname, join, normalize } from 'node:path';
 
 /**
  * File storage abstraction (J4). One implementation exists: LocalDiskDriver.
- * An S3-compatible driver can be added later behind this interface - that is an
- * owner decision (no R2/S3 code or credentials are added now).
+ * It is temporary branch-review storage, not durable production storage:
+ * community photo upload is hard-closed in production until a free durable
+ * driver is proven with supervision, deletion and backup (reviewer storage
+ * decision). An S3-compatible driver can be added later behind this
+ * interface; no R2/S3 code or credentials are added now, and local disk is
+ * never adopted as the durable answer by default.
  */
 export interface StorageDriver {
   put(key: string, data: Buffer): Promise<void>;

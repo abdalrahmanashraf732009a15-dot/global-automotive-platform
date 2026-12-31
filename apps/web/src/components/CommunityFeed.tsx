@@ -56,8 +56,11 @@ const WRITE_HEADERS = {
  *
  * A picked photo uploads through POST /community/photos/upload on publish
  * and the returned URL rides on the post, so the photo shown complete in
- * the composer is the photo published beside the text. The feed pages with
- * limit/offset and a load-more button.
+ * the composer is the photo published beside the text. Upload is
+ * branch-review only (photoUploadEnabled): temporary local disk is not
+ * durable production storage, so in production the picker is not drawn at
+ * all and text publishing carries on; the proxy and API refuse the upload
+ * regardless. The feed pages with limit/offset and a load-more button.
  *
  * Viewer state (author, mine/liked/saved/reported, unlike/unsave, and the
  * full-photo viewer) belongs to the community-viewer surface: built for
@@ -80,11 +83,13 @@ export function CommunityFeed({
   labels: L,
   locale,
   viewerEnabled = false,
+  photoUploadEnabled = false,
   registrationOpen = false,
 }: {
   labels: CommunityLabels;
   locale: string;
   viewerEnabled?: boolean;
+  photoUploadEnabled?: boolean;
   registrationOpen?: boolean;
 }) {
   const [posts, setPosts] = useState<ApiPost[] | null>(null);
@@ -121,9 +126,11 @@ export function CommunityFeed({
   const fileRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
 
-  // The photo picker is a preview only (see the header note); it is offered
-  // only once its warning label exists, so a photo is never dropped silently.
-  const photoPreviewOffered = Boolean(L.communityImagePreviewNote);
+  // The photo picker is offered only while upload is open on this
+  // deployment (branch review; hard-closed in production until durable
+  // storage is proven) and once its warning label exists, so a photo is
+  // never picked only to be dropped silently.
+  const photoPreviewOffered = photoUploadEnabled && Boolean(L.communityImagePreviewNote);
   const reportOffered = Boolean(L.communityReport);
 
   const PAGE = 30;
@@ -236,6 +243,12 @@ export function CommunityFeed({
       // what was previewed complete is what gets published. A failed upload
       // stops the publish instead of silently dropping the photo.
       let imageUrl: string | undefined;
+      if (imageFile && !photoUploadEnabled) {
+        // Never upload while closed, and never drop the picked photo
+        // silently either: stop and say the action failed.
+        setError(L.communityActionError ?? null);
+        return;
+      }
       if (imageFile) {
         const form = new FormData();
         form.append('file', imageFile);

@@ -12,6 +12,11 @@ test('branch-review surfaces are closed by default', () => {
   assert.equal(surfaceOpen('account', {}), false);
   assert.equal(surfaceOpen('garage', {}), false);
   assert.equal(surfaceOpen('communityViewer', {}), false);
+  assert.equal(surfaceOpen('communityPhotoUpload', {}), false);
+  assert.equal(
+    surfaceOpen('communityPhotoUpload', { VISION_COMMUNITY_PHOTO_UPLOAD: 'true' }),
+    false,
+  );
   assert.equal(surfaceOpen('garage', { VISION_GARAGE: 'closed' }), false);
   assert.equal(surfaceOpen('garage', { VISION_GARAGE: 'true' }), false);
 });
@@ -23,15 +28,32 @@ test('a surface opens only where its variable is exactly open', () => {
     surfaceOpen('communityViewer', { VERCEL_ENV: 'preview', VISION_COMMUNITY_VIEWER: 'open' }),
     true,
   );
+  assert.equal(
+    surfaceOpen('communityPhotoUpload', {
+      VERCEL_ENV: 'preview',
+      VISION_COMMUNITY_PHOTO_UPLOAD: 'open',
+    }),
+    true,
+  );
   /* One surface opening never opens another. */
   assert.equal(surfaceOpen('garage', { VISION_ACCOUNT: 'open' }), false);
+  assert.equal(surfaceOpen('communityPhotoUpload', { VISION_COMMUNITY_VIEWER: 'open' }), false);
 });
 
 test('production is hard-closed whatever the variables say', () => {
-  const open = { VISION_ACCOUNT: 'open', VISION_GARAGE: 'open', VISION_COMMUNITY_VIEWER: 'open' };
+  const open = {
+    VISION_ACCOUNT: 'open',
+    VISION_GARAGE: 'open',
+    VISION_COMMUNITY_VIEWER: 'open',
+    VISION_COMMUNITY_PHOTO_UPLOAD: 'open',
+  };
   assert.equal(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' }), false);
   assert.equal(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' }), false);
   assert.equal(surfaceOpen('communityViewer', { ...open, VERCEL_ENV: 'production' }), false);
+  /* Storage decision: temporary local disk is never production storage. */
+  assert.equal(surfaceOpen('communityPhotoUpload', { ...open, VERCEL_ENV: 'production' }), false);
+  assert.equal(surfaceOpen('communityPhotoUpload', { ...open, GAP_PHASE: 'public' }), false);
+  assert.equal(surfaceOpen('communityPhotoUpload', { ...open, NODE_ENV: 'production' }), false);
   /* An undeclared production runtime is production too; a declared
      preview/private review deployment stays reviewable. */
   assert.equal(surfaceOpen('garage', { ...open, NODE_ENV: 'production' }), false);
@@ -141,6 +163,40 @@ test('the garage, account and community-viewer proxies refuse before the API cal
     assert.ok(src.indexOf(guard) >= 0, `${file} has its surface guard`);
     assert.ok(src.indexOf(apiCall) > src.indexOf(guard), `${file} guard runs before the API call`);
   }
+});
+
+test('community photo upload refuses at the proxy and the picker is drawn only while open', () => {
+  const route = readFileSync(
+    new URL('../src/app/api/community/[...path]/route.ts', import.meta.url),
+    'utf8',
+  );
+  const guard = route.indexOf("closedSurfaceBody('communityPhotoUpload')");
+  assert.ok(guard >= 0, 'community photo upload guard is present');
+  assert.ok(
+    route.indexOf('apiWithAuth(`${apiPath}${query}`') > guard,
+    'upload guard runs before the API call',
+  );
+  /* Existing-photo read/delete stay open for supervision and removal. */
+  assert.match(route, /method === 'GET' \|\| method === 'DELETE'/);
+
+  const page = readFileSync(
+    new URL('../src/app/[locale]/community/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(page, /photoUploadEnabled=\{surfaceOpen\('communityPhotoUpload'\)\}/);
+
+  const feed = readFileSync(
+    new URL('../src/components/CommunityFeed.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(
+    feed,
+    /const photoPreviewOffered = photoUploadEnabled && Boolean\(L\.communityImagePreviewNote\);/,
+  );
+  assert.ok(
+    feed.indexOf('{photoPreviewOffered ? (') < feed.indexOf('className="cm-add-photo"'),
+    'add-photo button is inside the upload-open branch',
+  );
 });
 
 test('garage deep link carries the exact configuration and capped picker text', () => {

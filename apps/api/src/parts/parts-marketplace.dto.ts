@@ -98,6 +98,10 @@ export class ReviewOfferDto {
   @IsOptional() @IsString() @MaxLength(1000) note?: string;
   /** Reviewer confirms the OEM number against the part: raises trust to `oem`. */
   @IsOptional() @IsBoolean() oemChecked?: boolean;
+  /** Reviewer verified every external photo link before display: required
+   *  to approve an offer carrying external (non-uploaded) photo URLs while
+   *  part-photo upload is closed in production. */
+  @IsOptional() @IsBoolean() externalPhotosChecked?: boolean;
 }
 
 export class DealerProfileDto {

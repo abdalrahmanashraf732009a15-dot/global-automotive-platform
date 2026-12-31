@@ -42,7 +42,17 @@ const emptyFitment = (): Fitment => ({
   isExclusion: false,
 });
 
-export function SellPartForm({ types, locale }: { types: PartTypeOption[]; locale: string }) {
+export function SellPartForm({
+  types,
+  locale,
+  photoUploadEnabled,
+}: {
+  types: PartTypeOption[];
+  locale: string;
+  /* Branch-review only: part-photo upload is hard-closed in production
+     until free durable storage is proven; external photo URLs stay. */
+  photoUploadEnabled: boolean;
+}) {
   const t = useTranslations('partsMarket');
   const [typeCode, setTypeCode] = useState(types[0]?.code ?? '');
   const type = useMemo(() => types.find((x) => x.code === typeCode), [types, typeCode]);
@@ -317,39 +327,41 @@ export function SellPartForm({ types, locale }: { types: PartTypeOption[]; local
                 <option value="other">{t('photoOther')}</option>
               </select>
             </label>
-            <label>
-              {t('photoUpload')}
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={async (e) => {
-                  const file = e.target.files?.[0];
-                  if (!file) return;
-                  setPhotoBusy(i);
-                  setPhotoError(null);
-                  setPhotoNotice(null);
-                  try {
-                    const fd = new FormData();
-                    fd.append('file', file);
-                    const res = await fetch('/api/part-offers/photos/upload', {
-                      method: 'POST',
-                      headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                      body: fd,
-                    });
-                    if (!res.ok) throw new Error('upload');
-                    const data = (await res.json()) as { url: string };
-                    setPhotos((prev) =>
-                      prev.map((p, j) => (j === i ? { ...p, url: data.url } : p)),
-                    );
-                  } catch {
-                    setPhotoError(t('photoUploadError'));
-                  } finally {
-                    setPhotoBusy(null);
-                    e.target.value = '';
-                  }
-                }}
-              />
-            </label>
+            {photoUploadEnabled ? (
+              <label>
+                {t('photoUpload')}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    setPhotoBusy(i);
+                    setPhotoError(null);
+                    setPhotoNotice(null);
+                    try {
+                      const fd = new FormData();
+                      fd.append('file', file);
+                      const res = await fetch('/api/part-offers/photos/upload', {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        body: fd,
+                      });
+                      if (!res.ok) throw new Error('upload');
+                      const data = (await res.json()) as { url: string };
+                      setPhotos((prev) =>
+                        prev.map((p, j) => (j === i ? { ...p, url: data.url } : p)),
+                      );
+                    } catch {
+                      setPhotoError(t('photoUploadError'));
+                    } finally {
+                      setPhotoBusy(null);
+                      e.target.value = '';
+                    }
+                  }}
+                />
+              </label>
+            ) : null}
             <label>
               {t('photoUrl')}
               <input

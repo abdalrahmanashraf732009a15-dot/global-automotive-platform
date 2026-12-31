@@ -6,6 +6,7 @@ import { MyPartOffers } from '@/components/MyPartOffers';
 import { SellPartForm } from '@/components/SellPartForm';
 import { StateBlock } from '@/components/StateBlock';
 import { listPartTypes } from '@/lib/api';
+import { surfaceOpen } from '@/lib/surface-flags';
 
 export async function generateMetadata({
   params,
@@ -20,6 +21,9 @@ export async function generateMetadata({
     robots: { index: false, follow: true },
   };
 }
+
+/* Runtime surface state (part-photo upload lock) must not bake into HTML. */
+export const dynamic = 'force-dynamic';
 
 /** Sell a part: basic filters, exact identity fields, guided fields, directed
  *  photos, separate sale data. The offer is reviewed before publishing. */
@@ -53,7 +57,11 @@ export default async function SellPartPage({ params }: { params: Promise<{ local
     <PageShell>
       <h1>{t('sellTitle')}</h1>
       <p className="lead">{t('sellLead')}</p>
-      <SellPartForm types={types} locale={locale} />
+      <SellPartForm
+        types={types}
+        locale={locale}
+        photoUploadEnabled={surfaceOpen('partPhotoUpload')}
+      />
       <MyPartOffers />
     </PageShell>
   );

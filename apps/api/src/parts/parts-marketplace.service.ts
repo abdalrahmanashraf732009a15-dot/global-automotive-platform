@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { PoolClient } from 'pg';
+import { surfaceOpen } from '../config/surface-flags';
 import { Db } from '../db/db.module';
 import { ModerationService } from '../moderation/moderation.service';
 import { OnModuleInit } from '@nestjs/common';
@@ -293,6 +294,19 @@ export class PartsMarketplaceService implements OnModuleInit {
   }
 
   async createOffer(userId: string, dto: CreateOfferDto) {
+    /* Storage decision: while part-photo upload is closed (production,
+       until free durable storage is proven), a new offer cannot attach an
+       uploaded local-disk photo through the back door. External photo URLs
+       stay allowed and are verified by the reviewer before approval. */
+    if (
+      !surfaceOpen('partPhotoUpload') &&
+      dto.photos.some((photo) => photo.url.trim().startsWith('/part-offers/photos/'))
+    ) {
+      throw new ForbiddenException({
+        code: 'FEATURE_CLOSED',
+        message: 'The partPhotoUpload surface is not open on this deployment',
+      });
+    }
     // Suspend/ban refuse offer creation; warn holds it to stricter review.
     const gate = await this.moderation.gate(userId, 'offer');
     if (!partTypeByCode(dto.partTypeCode)) throw new BadRequestException('unknown part type');
@@ -714,6 +728,26 @@ export class PartsMarketplaceService implements OnModuleInit {
           throw new BadRequestException(`cannot publish from ${offer.status}`);
         if (offer.seller_status !== 'approved')
           throw new ForbiddenException('dealer is not approved yet');
+        /* External photo links are verified before display: approving an
+           offer that carries external (non-uploaded) photo URLs requires
+           the reviewer to confirm they checked every link. Uploaded local
+           photos were magic-byte checked at upload and need no such check. */
+        const photoRows = (
+          await client.query<{ url: string }>(
+            `SELECT url FROM part_offer_photos WHERE offer_id = $1`,
+            [offerId],
+          )
+        ).rows;
+        const externalPhotoCount = photoRows.filter(
+          (photo) => !photo.url.trim().startsWith('/part-offers/photos/'),
+        ).length;
+        if (externalPhotoCount > 0 && !dto.externalPhotosChecked) {
+          throw new BadRequestException({
+            code: 'EXTERNAL_PHOTOS_UNVERIFIED',
+            message:
+              'external photo links must be verified before approval (externalPhotosChecked)',
+          });
+        }
         const now = new Date();
         const updated = (
           await client.query(
@@ -740,6 +774,8 @@ export class PartsMarketplaceService implements OnModuleInit {
           definition_id: offer.definition_id,
           trust_level: trustLevel,
           oem_checked: Boolean(dto.oemChecked),
+          external_photos_checked: Boolean(dto.externalPhotosChecked),
+          external_photo_count: externalPhotoCount,
           note: dto.note ?? null,
         });
         return updated[0];

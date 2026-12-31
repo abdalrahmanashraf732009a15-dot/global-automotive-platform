@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { apiWithAuth, csrfOk } from '@/lib/server-auth';
+import { closedSurfaceBody } from '@/lib/surface-flags';
 
 /**
  * Authenticated proxy for dealer writes (dealer profile, create/submit/
@@ -12,6 +13,14 @@ import { apiWithAuth, csrfOk } from '@/lib/server-auth';
  * -> API /part-offers/:id/:action.
  */
 async function proxy(req: Request, path: string[]) {
+  /* Part-photo upload is branch-review only (temporary local disk is not
+     durable storage): refuse at the web origin before any API call while
+     closed. External photo URLs in offer creation are unaffected; reading
+     and deleting existing photos stay open for supervision. */
+  if (req.method === 'POST' && path[0] === 'photos' && path[1] === 'upload') {
+    const closed = closedSurfaceBody('partPhotoUpload');
+    if (closed) return NextResponse.json(closed, { status: 403 });
+  }
   if (req.method !== 'GET' && !csrfOk(req))
     return NextResponse.json({ code: 'CSRF' }, { status: 403 });
   let apiPath: string;

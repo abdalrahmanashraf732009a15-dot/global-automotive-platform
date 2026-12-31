@@ -817,6 +817,7 @@
       "reasonRequired": "Write a clear reason for the dealer — it goes in the decision log.",
       "noteOptional": "Note (optional) — it goes in the decision log.",
       "oemChecked": "I checked the OEM number on the part itself (raises trust to OEM)",
+      "externalPhotosChecked": "I verified every external photo link before display",
       "confirm": "Confirm",
       "cancel": "Cancel",
       "actionDone": "Decision recorded.",

@@ -13,6 +13,7 @@ test('branch-review surfaces are closed by default', () => {
   assert.equal(surfaceOpen('garage', {}), false);
   assert.equal(surfaceOpen('communityViewer', {}), false);
   assert.equal(surfaceOpen('communityPhotoUpload', {}), false);
+  assert.equal(surfaceOpen('partPhotoUpload', {}), false);
   assert.equal(
     surfaceOpen('communityPhotoUpload', { VISION_COMMUNITY_PHOTO_UPLOAD: 'true' }),
     false,
@@ -46,6 +47,7 @@ test('production is hard-closed whatever the variables say', () => {
     VISION_GARAGE: 'open',
     VISION_COMMUNITY_VIEWER: 'open',
     VISION_COMMUNITY_PHOTO_UPLOAD: 'open',
+    VISION_PART_PHOTO_UPLOAD: 'open',
   };
   assert.equal(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' }), false);
   assert.equal(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' }), false);
@@ -54,6 +56,9 @@ test('production is hard-closed whatever the variables say', () => {
   assert.equal(surfaceOpen('communityPhotoUpload', { ...open, VERCEL_ENV: 'production' }), false);
   assert.equal(surfaceOpen('communityPhotoUpload', { ...open, GAP_PHASE: 'public' }), false);
   assert.equal(surfaceOpen('communityPhotoUpload', { ...open, NODE_ENV: 'production' }), false);
+  assert.equal(surfaceOpen('partPhotoUpload', { ...open, VERCEL_ENV: 'production' }), false);
+  assert.equal(surfaceOpen('partPhotoUpload', { ...open, GAP_PHASE: 'public' }), false);
+  assert.equal(surfaceOpen('partPhotoUpload', { ...open, NODE_ENV: 'production' }), false);
   /* An undeclared production runtime is production too; a declared
      preview/private review deployment stays reviewable. */
   assert.equal(surfaceOpen('garage', { ...open, NODE_ENV: 'production' }), false);
@@ -197,6 +202,28 @@ test('community photo upload refuses at the proxy and the picker is drawn only w
     feed.indexOf('{photoPreviewOffered ? (') < feed.indexOf('className="cm-add-photo"'),
     'add-photo button is inside the upload-open branch',
   );
+});
+
+test('part photo upload refuses at the proxy and the file picker is drawn only while open', () => {
+  const route = readFileSync(
+    new URL('../src/app/api/part-offers/[...path]/route.ts', import.meta.url),
+    'utf8',
+  );
+  const guard = route.indexOf("closedSurfaceBody('partPhotoUpload')");
+  assert.ok(guard >= 0, 'part photo upload guard is present');
+  assert.ok(route.indexOf('apiWithAuth(apiPath') > guard, 'upload guard runs before the API call');
+  const page = readFileSync(
+    new URL('../src/app/[locale]/parts/sell/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(page, /photoUploadEnabled=\{surfaceOpen\('partPhotoUpload'\)\}/);
+  const form = readFileSync(new URL('../src/components/SellPartForm.tsx', import.meta.url), 'utf8');
+  assert.ok(
+    form.indexOf('{photoUploadEnabled ? (') < form.indexOf("t('photoUpload')"),
+    'file picker is inside the upload-open branch',
+  );
+  /* External photo URLs stay available while upload is closed. */
+  assert.ok(form.indexOf("t('photoUrl')") > form.indexOf('{photoUploadEnabled ? ('));
 });
 
 test('garage deep link carries the exact configuration and capped picker text', () => {

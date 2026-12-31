@@ -561,6 +561,26 @@ describe('API contract vs apps/api/openapi.json', () => {
         .expect(201);
       check('POST', '/admin/part-offers/dealers/{id}/review', 201, dealerReview.body);
 
+      /* Storage decision: part-photo upload is branch-review only and
+         hard-closed in production until free durable storage is proven.
+         Closed by default here, then opened explicitly for this
+         non-production contract run; external URLs stay allowed and are
+         verified at approval below. */
+      const savedPartUploadEnv = {
+        upload: process.env.VISION_PART_PHOTO_UPLOAD,
+        vercel: process.env.VERCEL_ENV,
+        phase: process.env.GAP_PHASE,
+      };
+      delete process.env.VISION_PART_PHOTO_UPLOAD;
+      const closedPartUpload = await request(http)
+        .post(v1('/part-offers/photos/upload'))
+        .set(bearer(userTok))
+        .attach('file', pngBytes, 'contract.png')
+        .expect(403);
+      expect(closedPartUpload.body.code).toBe('FEATURE_CLOSED');
+      process.env.VISION_PART_PHOTO_UPLOAD = 'open';
+      delete process.env.VERCEL_ENV;
+      process.env.GAP_PHASE = 'private';
       const partPhoto = await uploadPhoto('/part-offers/photos/upload', userTok);
       const created = await request(http)
         .post(v1('/part-offers'))
@@ -591,7 +611,7 @@ describe('API contract vs apps/api/openapi.json', () => {
           ],
           photos: [
             { kind: 'full', url: partPhoto.url },
-            { kind: 'label', url: partPhoto.url },
+            { kind: 'label', url: 'https://example.com/contract-label.jpg' },
             { kind: 'mounting', url: partPhoto.url },
           ],
           condition: 'new',
@@ -609,6 +629,12 @@ describe('API contract vs apps/api/openapi.json', () => {
         })
         .expect(201);
       check('POST', '/part-offers', 201, created.body);
+      if (savedPartUploadEnv.upload === undefined) delete process.env.VISION_PART_PHOTO_UPLOAD;
+      else process.env.VISION_PART_PHOTO_UPLOAD = savedPartUploadEnv.upload;
+      if (savedPartUploadEnv.vercel === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = savedPartUploadEnv.vercel;
+      if (savedPartUploadEnv.phase === undefined) delete process.env.GAP_PHASE;
+      else process.env.GAP_PHASE = savedPartUploadEnv.phase;
       const offerId = created.body.id as string;
 
       const mine = await request(http)
@@ -631,10 +657,23 @@ describe('API contract vs apps/api/openapi.json', () => {
         .set(bearer(adminTok))
         .expect(200);
       check('GET', '/admin/part-offers/{id}/detail', 200, adminDetail.body);
+      /* External photo links are verified before display: approval without
+         the reviewer's confirmation is refused. */
+      const unverified = await request(http)
+        .post(v1(`/admin/part-offers/${offerId}/review`))
+        .set(bearer(adminTok))
+        .send({ action: 'approve', oemChecked: true })
+        .expect(400);
+      expect(unverified.body.code).toBe('EXTERNAL_PHOTOS_UNVERIFIED');
       const reviewed = await request(http)
         .post(v1(`/admin/part-offers/${offerId}/review`))
         .set(bearer(adminTok))
-        .send({ action: 'approve', oemChecked: true, note: 'Contract approval.' })
+        .send({
+          action: 'approve',
+          oemChecked: true,
+          externalPhotosChecked: true,
+          note: 'Contract approval.',
+        })
         .expect(201);
       check('POST', '/admin/part-offers/{id}/review', 201, reviewed.body);
       const audit = await request(http)

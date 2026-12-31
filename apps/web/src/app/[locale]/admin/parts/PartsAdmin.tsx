@@ -136,6 +136,7 @@ export function PartsAdmin({
   const [action, setAction] = useState<{ offer: QueueOffer; kind: ReviewAction } | null>(null);
   const [reason, setReason] = useState('');
   const [oemChecked, setOemChecked] = useState(false);
+  const [externalPhotosChecked, setExternalPhotosChecked] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [busyPhoto, setBusyPhoto] = useState<string | null>(null);
@@ -217,6 +218,7 @@ export function PartsAdmin({
           action: action.kind,
           note: reason.trim() || undefined,
           oemChecked: action.kind === 'approve' ? oemChecked : undefined,
+          externalPhotosChecked: action.kind === 'approve' ? externalPhotosChecked : undefined,
         }),
       });
       if (!res.ok) {
@@ -233,6 +235,7 @@ export function PartsAdmin({
       setAction(null);
       setReason('');
       setOemChecked(false);
+      setExternalPhotosChecked(false);
       setDetails((prev) => {
         const next = { ...prev };
         delete next[action.offer.id];
@@ -661,10 +664,29 @@ export function PartsAdmin({
                 {t('oemChecked' as never)} (<span dir="ltr">{action.offer.oem_number}</span>)
               </label>
             ) : null}
+            {action.kind === 'approve' &&
+            action.offer.photos.some((photo) => !photo.url.startsWith('/part-offers/photos/')) ? (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={externalPhotosChecked}
+                  onChange={(e) => setExternalPhotosChecked(e.target.checked)}
+                />{' '}
+                {t('externalPhotosChecked' as never)}
+              </label>
+            ) : null}
             <div>
               <Button
                 onClick={() => void applyReview()}
-                disabled={busy || (action.kind !== 'approve' && reason.trim().length < 3)}
+                disabled={
+                  busy ||
+                  (action.kind !== 'approve' && reason.trim().length < 3) ||
+                  (action.kind === 'approve' &&
+                    action.offer.photos.some(
+                      (photo) => !photo.url.startsWith('/part-offers/photos/'),
+                    ) &&
+                    !externalPhotosChecked)
+                }
               >
                 {t('confirm' as never)}
               </Button>{' '}

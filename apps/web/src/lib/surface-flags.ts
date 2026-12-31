@@ -19,7 +19,7 @@
  * until a verified source for prices, rates and instalments exists and a
  * separate decision opens it. No financed figure is ever invented here.
  *
- * Community photo upload follows the branch-review rule by the reviewer's
+ * Community and part photo uploads follow the branch-review rule by the reviewer's
  * storage decision: today's local-disk driver is temporary, not durable
  * production storage, so upload is hard-closed in production whatever its
  * variable says until a free durable store is proven with supervision,
@@ -34,13 +34,14 @@
  * submit; the API remains the authority that refuses.
  */
 export type SurfaceName =
-  'account' | 'garage' | 'communityViewer' | 'communityPhotoUpload' | 'finance';
+  'account' | 'garage' | 'communityViewer' | 'communityPhotoUpload' | 'partPhotoUpload' | 'finance';
 
 const ENV_OF: Record<SurfaceName, string> = {
   account: 'VISION_ACCOUNT',
   garage: 'VISION_GARAGE',
   communityViewer: 'VISION_COMMUNITY_VIEWER',
   communityPhotoUpload: 'VISION_COMMUNITY_PHOTO_UPLOAD',
+  partPhotoUpload: 'VISION_PART_PHOTO_UPLOAD',
   finance: 'VISION_FINANCE',
 };
 

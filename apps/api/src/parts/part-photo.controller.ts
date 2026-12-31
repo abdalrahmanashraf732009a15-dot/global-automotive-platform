@@ -21,12 +21,13 @@ import { sniffImageExt } from '../community/community-photo.controller';
 import { Db } from '../db/db.module';
 import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
 import { deleteOwnedPhoto } from '../media/photo-delete';
+import { requireSurfaceOpen } from '../config/surface-flags';
 import { STORAGE_DRIVER } from '../media/media-upload.service';
 import type { StorageDriver } from '../media/storage';
 const MAX = 8 * 1024 * 1024;
 
 /** Dealer part-photo upload: directed photos (full/label/mounting/defect)
- *  stored on local disk (free), served back by key. */
+ *  stored on temporary local disk, branch-review only; served back by key. */
 @ApiTags('parts-marketplace')
 @Controller('part-offers/photos')
 export class PartPhotoController {
@@ -43,6 +44,12 @@ export class PartPhotoController {
     @Req() req: AuthedRequest,
     @UploadedFile() file?: { buffer: Buffer; mimetype: string; size: number },
   ) {
+    /* Reviewer storage decision: part-photo upload is branch-review only and
+       hard-closed in production until free durable storage is proven with
+       supervision, deletion and backup. Refuse before any storage write;
+       external photo URLs remain allowed and are verified at offer approval.
+       Reading/deleting existing photos stays open for supervision. */
+    requireSurfaceOpen('partPhotoUpload');
     if (!file) throw new BadRequestException('photo file is required');
     if (file.size > MAX) throw new BadRequestException('photo is too large (8MB max)');
     // Extension from magic bytes, never the declared mimetype (same rule as

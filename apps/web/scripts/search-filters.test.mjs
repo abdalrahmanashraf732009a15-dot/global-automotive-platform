@@ -205,7 +205,9 @@ test('unusable seats and doors narrow nothing instead of failing the page', () =
   /* Above the API's own bounds the value is clamped, never sent as written. */
   assert.equal(parseSearchFilters({ minSeats: '99' }).minSeats, 12);
   assert.equal(parseSearchFilters({ doors: '9' }).doors, 8);
-  assert.equal(parseSearchFilters({ drivetrain: 'x'.repeat(40) }).drivetrain.length, 32);
+  /* Longer than the API's 32-character limit it is dropped, not truncated
+     into a different exact value. */
+  assert.equal(parseSearchFilters({ drivetrain: 'x'.repeat(40) }).drivetrain, '');
 });
 
 test('minimum power and category are read, bounded and sent like the catalogue', () => {
@@ -246,4 +248,41 @@ test('power thresholds stop at the strongest stated car and the slider ceiling',
     powerThresholds(707),
     [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700],
   );
+});
+
+test('a number is read whole or not at all, never as a sliced prefix', () => {
+  /* doors=10 used to slice to one digit and filter to one-door cars;
+     minSeats=100 became ten seats instead of clamping to the API's twelve. */
+  assert.equal(parseSearchFilters({ doors: '10' }).doors, 8);
+  assert.equal(parseSearchFilters({ minSeats: '100' }).minSeats, 12);
+  assert.equal(parseSearchFilters({ minSeats: '7abc' }).minSeats, 0);
+  assert.equal(parseSearchFilters({ minPower: '200hp' }).minPower, 0);
+  assert.equal(parseSearchFilters({ page: '2.5' }).page, 1);
+  assert.equal(parseSearchFilters({ page: ' 3 ' }).page, 3);
+});
+
+test('a body or exact value longer than the API accepts is dropped, not sent', () => {
+  /* body is capped at 32 on the API while a make slug may carry 64: a 40-char
+     body slug used to pass parsing and earn a 400, which the page reported as
+     the whole catalogue being unavailable. */
+  assert.equal(parseSearchFilters({ body: 'a'.repeat(40) }).body, '');
+  assert.equal(parseSearchFilters({ body: 'a'.repeat(32) }).body.length, 32);
+  assert.equal(parseSearchFilters({ fuel: 'x'.repeat(33) }).fuel, '');
+  assert.equal(parseSearchFilters({ transmission: 'x'.repeat(33) }).transmission, '');
+  assert.equal(hasActiveFilters(parseSearchFilters({ fuel: 'x'.repeat(33) })), false);
+});
+
+test('the search page keeps an asked-for value visible and recovers a page past the end', async () => {
+  const { readFileSync } = await import('node:fs');
+  const page = readFileSync(
+    new URL('../src/app/[locale]/search/page.tsx', import.meta.url),
+    'utf8',
+  );
+  /* Every select renders a fallback option for a value the facets no longer
+     list, the way drivetrain/seats/doors/category/power already did. */
+  for (const field of ['make', 'model', 'year', 'body', 'fuel', 'transmission']) {
+    assert.ok(page.includes(`filters.${field}`), `search page reads filters.${field}`);
+  }
+  assert.ok(page.includes('!modelsByMake.some'), 'model fallback covers a mismatched make');
+  assert.ok(page.includes('filters.page > lastPage'), 'a page past the end recovers');
 });

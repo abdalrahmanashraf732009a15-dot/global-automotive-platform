@@ -57,7 +57,7 @@
         "power_kw": "73 kW @5800 (Rated) / 70 kW net",
         "engine.name": "LAR, 1485 cc, DOHC 16V DVVT petrol"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 4. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 4. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -130,7 +130,7 @@
         "power_hp": "293 hp",
         "engine.name": "3.6L Pentastar V6"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 11. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 11. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -204,7 +204,7 @@
         "power_hp": "255 hp @4700-6500",
         "engine.name": "2.0L TwinPower Turbo 4-cylinder (B48B20O2), 1998 cc"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 15. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 15. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -276,7 +276,7 @@
         "power_hp": "241 hp @4500-6500",
         "engine.name": "2.0L TwinPower Turbo, 1998 cc"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 16. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 16. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -349,7 +349,7 @@
         "power_hp": "348 hp",
         "engine.name": "3.0L V6 single-turbo"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 18. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 18. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -423,7 +423,7 @@
         "power_hp": "375 hp",
         "engine.name": "3.0L inline-6 TwinPower Turbo, 2998 cc, 48V mild hybrid"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 20. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 20. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -496,7 +496,7 @@
         "power_hp": "261 hp @5000-6500",
         "engine.name": "2.0L turbocharged inline-4"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 22. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 22. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -571,7 +571,7 @@
         "power_hp": "149 ps @6200",
         "engine.name": "Smartstream G2.0 petrol, 1999 cc DOHC"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 48. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 48. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -644,7 +644,7 @@
         "power_hp": "143 HP",
         "engine.name": "1.5L Turbo"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 26. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 26. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -720,7 +720,7 @@
         "power_hp": "130 hp",
         "engine.name": "FireFly 1.5L petrol turbo 4-cylinder + 48V e-motor"
       },
-      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), Egypt-demand rank 34. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-first-25 (read 2026-12-31), source-list rank 34. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",

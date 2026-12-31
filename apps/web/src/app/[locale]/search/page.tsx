@@ -83,7 +83,9 @@ export default async function Search({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
-  const filters: SearchFilters = parseSearchFilters(await searchParams);
+  /* Reassigned only when a page past the end is recovered to the last page,
+     the way the catalogue page already answers the same link. */
+  let filters: SearchFilters = parseSearchFilters(await searchParams);
   setRequestLocale(locale);
   const t = await getTranslations('search');
   /* The category options carry the catalogue tabs' own labels, so the two
@@ -150,6 +152,25 @@ export default async function Search({
     if (answer) {
       items = answer.items.map((v) => toCatalogueItem(v, display));
       total = answer.total;
+      /* A page past the end is recovered rather than reported as no matches:
+         the catalogue page already renders its last page for the same link,
+         and this page clamped the pager to that page while showing the empty
+         state over it. The address bar keeps what the visitor asked for. */
+      const lastPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (!items.length && total > 0 && filters.page > lastPage) {
+        const lastFilters = { ...filters, page: lastPage };
+        const last = trace
+          ? await traced(
+              trace,
+              'vehicles',
+              () => queryVehicles(apiQuery(lastFilters)),
+              (v) => v.items.length,
+            )
+          : await queryVehicles(apiQuery(lastFilters));
+        items = last.items.map((v) => toCatalogueItem(v, display));
+        total = last.total;
+        filters = lastFilters;
+      }
     }
   } catch (error) {
     unavailable = true;
@@ -318,6 +339,13 @@ export default async function Search({
           <span>{ui('searchMake')}</span>
           <select name="make" defaultValue={filters.make}>
             <option value="">{ui('anyMake')}</option>
+            {/* A value the URL asked for stays visible even when the facets no
+                longer list it, so the control matches the results shown. The
+                newer fields below already did this; make, model, year, body,
+                fuel and transmission showed "any" over a filtered list. */}
+            {filters.make !== '' && !(facets?.makes ?? []).some((m) => m.slug === filters.make) ? (
+              <option value={filters.make}>{filters.make}</option>
+            ) : null}
             {(facets?.makes ?? []).map((m) => (
               <option key={m.slug} value={m.slug}>
                 {m.name}
@@ -331,7 +359,8 @@ export default async function Search({
             <option value="">{t('anyModel')}</option>
             {/* A URL that names a model without a brand is still answered: the option
                 shows it, so the control matches the results the page is showing. */}
-            {filters.make === '' && filters.model !== '' ? (
+            {filters.model !== '' &&
+            (filters.make === '' || !modelsByMake.some((m) => m.slug === filters.model)) ? (
               <option value={filters.model}>
                 {facets?.models.find((m) => m.slug === filters.model)?.name ?? filters.model}
               </option>
@@ -362,6 +391,9 @@ export default async function Search({
           <span>{ui('filterYear')}</span>
           <select name="year" defaultValue={filters.year}>
             <option value="">{t('anyYear')}</option>
+            {filters.year !== '' && !(facets?.years ?? []).includes(Number(filters.year)) ? (
+              <option value={filters.year}>{filters.year}</option>
+            ) : null}
             {(facets?.years ?? []).map((y) => (
               <option key={y} value={y}>
                 {y}
@@ -373,6 +405,9 @@ export default async function Search({
           <span>{ui('searchBody')}</span>
           <select name="body" defaultValue={filters.body}>
             <option value="">{ui('anyBody')}</option>
+            {filters.body !== '' && !(facets?.bodies ?? []).includes(filters.body) ? (
+              <option value={filters.body}>{filters.body}</option>
+            ) : null}
             {(facets?.bodies ?? []).map((b) => (
               <option key={b} value={b}>
                 {b}
@@ -384,6 +419,9 @@ export default async function Search({
           <span>{t('fuelLabel')}</span>
           <select name="fuel" defaultValue={filters.fuel}>
             <option value="">{t('anyFuel')}</option>
+            {filters.fuel !== '' && !(facets?.fuels ?? []).includes(filters.fuel) ? (
+              <option value={filters.fuel}>{filters.fuel}</option>
+            ) : null}
             {(facets?.fuels ?? []).map((f) => (
               <option key={f} value={f}>
                 {f}
@@ -395,6 +433,10 @@ export default async function Search({
           <span>{t('transmissionLabel')}</span>
           <select name="transmission" defaultValue={filters.transmission}>
             <option value="">{t('anyTransmission')}</option>
+            {filters.transmission !== '' &&
+            !(facets?.transmissions ?? []).includes(filters.transmission) ? (
+              <option value={filters.transmission}>{filters.transmission}</option>
+            ) : null}
             {(facets?.transmissions ?? []).map((g) => (
               <option key={g} value={g}>
                 {g}

@@ -8,7 +8,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
 import type { CatalogueItem } from '@/lib/catalogue-item';
 import type { Facets } from '@/lib/facets';
-import { BODY_CHIP_KEYS, bodyChipLabel, bodyChipText } from '@/lib/body-chip';
+import { BODY_CHIP_KEYS, bodyChipLabel, bodyChipText, type BodyChipKey } from '@/lib/body-chip';
 import {
   catalogueHref,
   cataloguePageHref,
@@ -189,6 +189,7 @@ export function CarsBrowser({
               name="q"
               defaultValue={filters.q}
               placeholder={ui('searchPlaceholder')}
+              dir="auto"
             />
           </label>
           <button type="submit" className="btn primary cat-search-go">
@@ -196,7 +197,9 @@ export function CarsBrowser({
           </button>
         </form>
         <div className="cat-top-right">
-          <p className="cat-showing">{countLine}</p>
+          <p className="cat-showing" role="status" aria-live="polite" aria-atomic="true">
+            {countLine}
+          </p>
           <label className="cat-sort">
             <span>{ui('sortLabel')}</span>
             <select
@@ -212,6 +215,7 @@ export function CarsBrowser({
               <option value="featured">{ui('sortDefault')}</option>
               <option value="power">{ui('sortPower')}</option>
               <option value="year">{ui('sortYearNew')}</option>
+              <option value="yearOld">{ui('sortYearOld')}</option>
               <option value="lightest">{ui('sortLightest')}</option>
             </select>
           </label>
@@ -246,6 +250,7 @@ export function CarsBrowser({
                 onChange={(event) => setBrandQ(event.target.value)}
                 placeholder={t('brandSearch')}
                 aria-label={t('brandSearch')}
+                dir="auto"
               />
             </label>
             <ul className="cat-check2">
@@ -267,7 +272,7 @@ export function CarsBrowser({
                 </li>
               ))}
             </ul>
-            {makes.length > 6 ? (
+            {makes.length > 6 && !brandQ.trim() ? (
               <button type="button" className="cat-more" onClick={() => setMakesOpen((v) => !v)}>
                 {makesOpen ? ui('showLess') : ui('showMore')}
               </button>
@@ -327,6 +332,11 @@ export function CarsBrowser({
                 aria-label={t('yearFrom')}
               >
                 <option value="">{t('yearFrom')}</option>
+                {/* A year the URL asked for stays visible even when the facets
+                    no longer list it, so the control matches the results. */}
+                {filters.yearFrom && !years.includes(Number(filters.yearFrom)) ? (
+                  <option value={filters.yearFrom}>{filters.yearFrom}</option>
+                ) : null}
                 {years.map((year) => (
                   <option key={year} value={year}>
                     {year}
@@ -340,6 +350,11 @@ export function CarsBrowser({
                 aria-label={t('yearTo')}
               >
                 <option value="">{t('yearTo')}</option>
+                {/* A year the URL asked for stays visible even when the facets
+                    no longer list it, so the control matches the results. */}
+                {filters.yearTo && !years.includes(Number(filters.yearTo)) ? (
+                  <option value={filters.yearTo}>{filters.yearTo}</option>
+                ) : null}
                 {years.map((year) => (
                   <option key={year} value={year}>
                     {year}
@@ -498,13 +513,17 @@ export function CarsBrowser({
             {t('apply')}
           </button>
 
-          <p className="cat-note">{ui('coverageNote', { count: total })}</p>
+          {/* The coverage note names the whole catalogue, so it only prints
+              when nothing is filtered: `total` is the filtered count, and
+              calling a filtered count the catalogue's coverage is false. */}
+          {!asked ? <p className="cat-note">{ui('coverageNote', { count: total })}</p> : null}
         </aside>
 
         <div className="cat-main">
           {activeFilters > 0 ? (
             <div className="cat-active-chips" aria-label={ui('filtersTitle')}>
               {[
+                ...(filters.q ? [{ key: 'q', label: filters.q, patch: { q: '' } }] : []),
                 ...(filters.make
                   ? [
                       {
@@ -515,11 +534,29 @@ export function CarsBrowser({
                     ]
                   : []),
                 ...(filters.model
-                  ? [{ key: 'model', label: filters.model, patch: { model: '' } }]
+                  ? [
+                      {
+                        key: 'model',
+                        label:
+                          makeModels.find((m) => m.slug === filters.model)?.name ?? filters.model,
+                        patch: { model: '' },
+                      },
+                    ]
+                  : []),
+                ...(filters.category
+                  ? [
+                      {
+                        key: 'category',
+                        label: t(`cats.${filters.category}` as 'cats.all'),
+                        patch: { category: '' as const },
+                      },
+                    ]
                   : []),
                 ...filters.bodyLike.map((v) => ({
                   key: `body-${v}`,
-                  label: v,
+                  label: (BODY_CHIP_KEYS as readonly string[]).includes(v.toLowerCase())
+                    ? bodyChipText(bodyChipLabel(v.toLowerCase() as BodyChipKey, ui))
+                    : v,
                   patch: { bodyLike: toggle(filters.bodyLike, v) },
                 })),
                 ...filters.fuelAny.map((v) => ({
@@ -577,7 +614,7 @@ export function CarsBrowser({
                   href={catalogueHref(locale, withFilter(filters, chip.patch))}
                   aria-label={`${ui('clearFilters')}: ${chip.label}`}
                 >
-                  {chip.label} <span aria-hidden="true">×</span>
+                  <bdi>{chip.label}</bdi> <span aria-hidden="true">×</span>
                 </Link>
               ))}
               <Link className="cat-chip cat-chip-clear" href={`/${locale}/cars`}>

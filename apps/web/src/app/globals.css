@@ -6591,6 +6591,16 @@ body:has(.cat) .wrap.page {
   border-radius: var(--gap-radius-sm);
   font-size: 11.5px;
 }
+/* The apply button's one job is closing the filter panel, and the panel only
+   exists below 900px: on desktop the rail is always in the layout and every
+   filter already navigated when it was chosen, so the button changed nothing
+   on screen. A control that does nothing reads as broken, so it is not drawn
+   where it cannot act. */
+@media (min-width: 901px) {
+  .cat-apply {
+    display: none;
+  }
+}
 
 /* The rail is taller than the viewport at this density, so it scrolls with the
    page instead of sticking and riding over the last row of cards. */

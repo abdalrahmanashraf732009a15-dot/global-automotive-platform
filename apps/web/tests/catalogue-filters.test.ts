@@ -5,15 +5,19 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import {
   apiQueryFor,
   catalogueHref,
   cataloguePageHref,
+  CATALOGUE_SORTS,
   hasActiveFilters,
+  LABEL_FOR_SORT,
   MAX_CATALOGUE_PAGE,
   GEARBOX_VISIBLE,
   parseCatalogueFilters,
   resolveMake,
+  SORT_FOR_LABEL,
   visibleGearboxes,
   toCatalogueParams,
   withFilter,
@@ -204,4 +208,61 @@ test('drivetrain, seats, doors and lightest sort travel to URL and API', () => {
   /* Out-of-range counts are clamped or dropped, never sent raw. */
   assert.equal(parse({ minSeats: '99' }).filters.minSeats, 12);
   assert.equal(parse({ doors: '0' }).filters.doors, 0);
+});
+
+test('every order the URL can carry has its own label, and labels round-trip', () => {
+  /* year-asc used to share the "newest first" label, so the control misnamed
+     the order it was showing, unlike the search page's two year orders. */
+  const labels = CATALOGUE_SORTS.map((sort) => LABEL_FOR_SORT[sort]);
+  assert.equal(new Set(labels).size, CATALOGUE_SORTS.length);
+  for (const sort of CATALOGUE_SORTS) {
+    assert.equal(SORT_FOR_LABEL[LABEL_FOR_SORT[sort]], sort);
+  }
+  assert.equal(parse({ sort: 'year-asc' }).filters.sort, 'year-asc');
+});
+
+test('a number is read whole or not at all, never as a sliced prefix', () => {
+  /* doors=10 used to slice to one digit and filter to one-door cars;
+     minSeats=100 became ten seats instead of clamping to the API's twelve. */
+  assert.equal(parse({ doors: '10' }).filters.doors, 8);
+  assert.equal(parse({ minSeats: '100' }).filters.minSeats, 12);
+  assert.equal(parse({ minSeats: '7abc' }).filters.minSeats, 0);
+  assert.equal(parse({ minPower: '200hp' }).filters.minPower, 0);
+  assert.equal(parse({ page: '2.5' }).filters.page, 1);
+});
+
+test('a multi-value longer than the API accepts is dropped, not sent to a 400', () => {
+  const parsed = parse({
+    bodyLike: ['suv', 'x'.repeat(33)],
+    fuelAny: ['x'.repeat(40)],
+    transmissionAny: ['manual'],
+    drivetrainAny: ['x'.repeat(33), 'awd'],
+  });
+  assert.deepEqual(parsed.filters.bodyLike, ['suv']);
+  assert.deepEqual(parsed.filters.fuelAny, []);
+  assert.deepEqual(parsed.filters.transmissionAny, ['manual']);
+  assert.deepEqual(parsed.filters.drivetrainAny, ['awd']);
+  /* The hero body field joins the same list, so it is held to the same limit. */
+  assert.deepEqual(parse({ body: 'x'.repeat(33) }).filters.bodyLike, []);
+});
+
+test('the catalogue has a loading state and its count is announced', () => {
+  const loading = readFileSync(
+    new URL('../src/app/[locale]/cars/loading.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(loading.includes('aria-busy="true"'));
+  assert.ok(loading.includes("t('loadingPage')"));
+  const browser = readFileSync(
+    new URL('../src/components/CarsBrowser.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(browser.includes('value="yearOld"'), 'the oldest-first order is offered');
+  assert.ok(browser.includes('aria-live="polite"'), 'the count line is a live region');
+  assert.ok(browser.includes('dir="auto"'), 'free-text fields follow the typed direction');
+  /* The badge counts q and category, so both need a chip that removes them. */
+  assert.ok(browser.includes("key: 'q'"));
+  assert.ok(browser.includes("key: 'category'"));
+  const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('@media (min-width: 901px)'), 'apply is hidden where it cannot act');
 });

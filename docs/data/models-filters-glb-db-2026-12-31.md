@@ -355,3 +355,40 @@ media_asset_id` NOT NULL ومفيش ملف ولا سجل ترخيص، فأي س�
   إنتاج ولا دمج ولا نشر ولا commit ولا push.
 - اختبار المحوِّل: `node --test
 packages/db/scripts/lib/manufacturer-batch.test.mjs` ناجح 7/7.
+
+## ١٠) دفعة G (egypt-demand-tail-dealer-next-25-g) — 2026-12-31
+
+- النطاق: آخر رتب طلب مصر 228–236 بعد تخطي الموجود/الموحَّد
+  (Audi A1 وHyundai Bayon موجودتين، وBMW 550 مع 5 Series) = 6
+  موديلات طلب (V5 وIx20 وBelta و147 و9 3 وBentayga)، ثم أول 19 اسمًا
+  غير مغطى في `egypt-dealer-catalogue-names-2026-12-17.json` بترتيب
+  الملف (من Stelvio لحد BMW X7، بعد تخطي الموجود والفئات الفرعية
+  Quadrifoglio والسيدان A6/A3/A5) حسب خطة قسم ١. رتبة موديلات الطلب
+  هي رتبة الطلب، ورتبة أسماء التجار هي رقم الصف (1-based) في ملف
+  التجار، وده موثق في `name_unification` بالملف نفسه.
+- النتيجة: **5 ready** بمستند مصنع رسمي فيه سنة موديل مكتوبة وقوة
+  بوحدتها ومحرك حرفي (Alfa Romeo Stelvio Competizione 2024 وGiulia
+  Competizione 2024 بقوة 280 horsepower ومحرك 2.0-liter
+  direct-injection turbocharged من media.stellantisnorthamerica.com،
+  وBMW i5 eDrive40 2024 بقوة 335 hp ومحرك كهربائي خلفي، وBMW i4
+  xDrive40 2024 بقوة 396 hp ومحركين synchronous، وBMW X7 xDrive40i
+  2023 بقوة 375 hp ومحرك 3.0-litre TwinPower Turbo inline
+  6-cylinder، والثلاثة من newsroom.bmwgroup.com)، و**15 partial**
+  بقيم `missing` مسماة (Ix20 و147 وBentayga وBJ60 وBJ80 وBJ40 Plus
+  وALL NEW X7 وX55 II وX55e وEU5 وX35 وB70 وiX3 وiX2 وiX1 — أغلبها
+  ناقصها سنة الموديل المكتوبة بس)، و**5 بلا مستند مصنع كافٍ**
+  (Brilliance V5 وToyota Belta وSaab 9 3 وBestune T33 وT55).
+  الملفان: `data/models/manufacturer-batch-2026-12-31-g.json` و
+  `.cars-pass.json` المحوَّل منه بالمستورِد نفسه (`--convert-only`).
+- تعميم محلّل بس، من غير اختراع: ملحوظة الصف المحوَّل بقت
+  `source-list rank` بدل `Egypt-demand rank` لأن رتب أسماء التجار
+  أرقام صفوف في ملف التجار مش رتب طلب، والملف نفسه بيقول كل رتبة
+  تابعة لأي قائمة.
+- تحقق PGlite idempotent: قاعدة dev-db محلية loopback في `/tmp`
+  (47 هجرة)، استيراد أول: 5 موديلات اتخلقت و`imported 5 of 5
+eligible`؛ استيراد تاني على نفس القاعدة: `0 model(s) created`
+  ونفس `configs: 5`. السوق والصورة `missing` معلنة، والصفوف
+  draft/unverified، ومفيش استيراد لقاعدة مشتركة/إنتاج ولا دمج ولا
+  نشر ولا commit ولا push.
+- اختبار المحوِّل: `node --test
+packages/db/scripts/lib/manufacturer-batch.test.mjs` ناجح 7/7.

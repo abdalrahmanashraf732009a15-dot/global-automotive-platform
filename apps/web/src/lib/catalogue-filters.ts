@@ -50,14 +50,19 @@ export const CATALOGUE_SORTS = [
 ] as const;
 export type CatalogueSort = (typeof CATALOGUE_SORTS)[number];
 
-/** The three labels the control shows, and the order each one asks for. */
-export const CATALOGUE_SORT_LABELS = ['featured', 'power', 'year', 'lightest'] as const;
+/** The labels the control shows, and the order each one asks for. Every order
+ *  the URL can carry has its own label: `year-asc` used to share the `year`
+ *  label, so the control read "newest first" over a list sorted oldest first,
+ *  and choosing that label silently flipped the order. The search page offers
+ *  both year orders; the catalogue now names the same two the same way. */
+export const CATALOGUE_SORT_LABELS = ['featured', 'power', 'year', 'yearOld', 'lightest'] as const;
 export type CatalogueSortLabel = (typeof CATALOGUE_SORT_LABELS)[number];
 
 export const SORT_FOR_LABEL: Record<CatalogueSortLabel, CatalogueSort> = {
   featured: 'make',
   power: 'power-desc',
   year: 'year-desc',
+  yearOld: 'year-asc',
   lightest: 'weight-asc',
 };
 
@@ -65,7 +70,7 @@ export const LABEL_FOR_SORT: Record<CatalogueSort, CatalogueSortLabel> = {
   make: 'featured',
   'power-desc': 'power',
   'year-desc': 'year',
-  'year-asc': 'year',
+  'year-asc': 'yearOld',
   'weight-asc': 'lightest',
 };
 
@@ -129,14 +134,27 @@ const year = (value: string | string[] | undefined): string => {
   return YEAR.test(candidate) ? candidate : '';
 };
 
+/** A whole number as written, or NaN. `parseInt` read a prefix, so `doors=10`
+ *  sliced to one digit became a one-door filter and `minSeats=7abc` became
+ *  seven seats: a value the visitor did not write, narrowing the list. The
+ *  whole value must be digits; the caller clamps it to the API's bound, so a
+ *  long run of digits clamps instead of truncating into a different number. */
+const integer = (value: string | string[] | undefined): number => {
+  const candidate = first(value).trim();
+  return /^\d+$/.test(candidate) ? Number(candidate) : Number.NaN;
+};
+
 /** Trim, drop the empty, drop a duplicate that differs only in case, keep the
- *  order the visitor wrote, and stop at the cap. */
+ *  order the visitor wrote, and stop at the cap. A value longer than the API's
+ *  32-character limit for each of these keys is dropped rather than sent: sent,
+ *  it earns a 400 and the page reports the whole catalogue unavailable over one
+ *  unusable value in a hand-written link. */
 export function valuesOf(raw: string[]): string[] {
   const seen = new Set<string>();
   const answer: string[] = [];
   for (const value of raw) {
     const trimmed = value.trim();
-    if (!trimmed) continue;
+    if (!trimmed || trimmed.length > 32) continue;
     const key = trimmed.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
@@ -194,10 +212,10 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
   const modelValue = text(raw.model, 64).toLowerCase();
   const categoryValue = text(raw.category, 16);
   const sortValue = text(raw.sort, 16);
-  const power = Number.parseInt(text(raw.minPower, 5), 10);
-  const seats = Number.parseInt(text(raw.minSeats, 2), 10);
-  const doors = Number.parseInt(text(raw.doors, 1), 10);
-  const pageValue = Number.parseInt(text(raw.page, 6), 10);
+  const power = integer(raw.minPower);
+  const seats = integer(raw.minSeats);
+  const doors = integer(raw.doors);
+  const pageValue = integer(raw.page);
 
   /* A reversed year range (from after to) is the visitor naming the same
      window backwards, not a request for zero cars: read it as the window. */

@@ -222,7 +222,10 @@ function convertRecord(record, batch) {
     },
     notes:
       `Manufacturer batch ${batch.batch ?? 'unnamed'} (read ${batch.reading_date ?? 'undated'}), ` +
-      `Egypt-demand rank ${record.rank ?? 'unranked'}. Only the manufacturer source, model year, ` +
+      /* Source-list rank, not always Egypt-demand: batch G's dealer-catalogue
+         rows carry their row number in that file, and the batch file's
+         name_unification states which list each rank belongs to. */
+      `source-list rank ${record.rank ?? 'unranked'}. Only the manufacturer source, model year, ` +
       'power figure and engine identity are stated; every other field is missing, not estimated.',
     missing,
     catalogue_eligible: true,

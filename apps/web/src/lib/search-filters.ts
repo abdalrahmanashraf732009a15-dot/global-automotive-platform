@@ -104,9 +104,31 @@ function text(value: string | string[] | undefined, max: number): string {
   return typeof first === 'string' ? first.trim().slice(0, max) : '';
 }
 
-function slug(value: string | string[] | undefined): string {
-  const v = text(value, 64).toLowerCase();
-  return SLUG.test(v) ? v : '';
+function slug(value: string | string[] | undefined, max = 64): string {
+  /* The whole value, not a truncated prefix of it: a body slug longer than the
+     API's 32-character limit for `body` is dropped, not cut into a different
+     slug the API would then refuse (or worse, answer). */
+  const first = Array.isArray(value) ? value[0] : value;
+  const v = typeof first === 'string' ? first.trim().toLowerCase() : '';
+  return v.length <= max && SLUG.test(v) ? v : '';
+}
+
+/** A whole number as written, or NaN, matching the catalogue page's reading of
+ *  the same fields. `parseInt` on a sliced prefix turned `doors=10` into one
+ *  door and `minSeats=7abc` into seven seats. */
+function integer(value: string | string[] | undefined): number {
+  const first = Array.isArray(value) ? value[0] : value;
+  const candidate = typeof first === 'string' ? first.trim() : '';
+  return /^\d+$/.test(candidate) ? Number(candidate) : Number.NaN;
+}
+
+/** An exact-match value as the record states it, at the API's 32-character
+ *  limit. Longer than that it cannot be a value the API can answer, so it is
+ *  dropped rather than truncated into a different exact value. */
+function exact(value: string | string[] | undefined): string {
+  const first = Array.isArray(value) ? value[0] : value;
+  const v = typeof first === 'string' ? first.trim().toLowerCase() : '';
+  return v.length <= 32 ? v : '';
 }
 
 function matching(value: string | string[] | undefined, pattern: RegExp, max: number): string {
@@ -124,7 +146,7 @@ export function modelValue(makeSlug: string, modelSlug: string): string {
 /** The filters a URL asks for, with every unusable value dropped. */
 export function parseSearchFilters(raw: Raw): SearchFilters {
   const sort = text(raw.sort, 16);
-  const page = Number.parseInt(text(raw.page, 6), 10);
+  const page = integer(raw.page);
   /* `model=dacia:duster` is a model inside a brand; `model=duster` on its own stays
      what it always was, every brand's model with that slug. */
   const rawModel = text(raw.model, 140).toLowerCase();
@@ -136,22 +158,24 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
      too, and the model stays: it is still a lawful cross-brand filter. */
   const pairModel = pair ? (SLUG.test(pair[1] ?? '') ? pair[1] : '') : '';
   const pairMake = pair && pairModel && SLUG.test(pair[0]) ? pair[0] : '';
-  const seats = Number.parseInt(text(raw.minSeats, 2), 10);
-  const doors = Number.parseInt(text(raw.doors, 1), 10);
-  const power = Number.parseInt(text(raw.minPower, 5), 10);
+  const seats = integer(raw.minSeats);
+  const doors = integer(raw.doors);
+  const power = integer(raw.minPower);
   const category = text(raw.category, 16);
   return {
     q: text(raw.q, MAX_QUERY),
     make: slug(raw.make) || pairMake,
     model: pair ? pairModel : slug(rawModel),
     year: matching(raw.year, YEAR, 4),
-    body: slug(raw.body),
+    /* `body` is exact on the API and capped at 32 characters there, unlike the
+       64 a make or model slug may carry. */
+    body: slug(raw.body, 32),
     /* Fuel and transmission are free text in the records ("petrol", "manual",
        and for some manufacturers a whole phrase), so they are taken as the API
        takes them: trimmed, lowercased, at the API's own 32-character limit. */
-    fuel: text(raw.fuel, 32).toLowerCase(),
-    transmission: text(raw.transmission, 32).toLowerCase(),
-    drivetrain: text(raw.drivetrain, 32).toLowerCase(),
+    fuel: exact(raw.fuel),
+    transmission: exact(raw.transmission),
+    drivetrain: exact(raw.drivetrain),
     /* The API's own bounds (minSeats 1-12, doors 1-8): outside them the value is
        dropped or clamped the way the catalogue page reads the same fields, so a
        hand-written link can never send the page to a 400. */

@@ -103,6 +103,22 @@ test('the admin and login pages are never intercepted (order 052 A)', () => {
   assert.ok(guard > 0 && guard < navHandler);
 });
 
+test('flagged surface pages are network-only and old flag-state copies are cleared', () => {
+  assert.match(worker, /const CACHE_VERSION = 'v4';/);
+  assert.ok(
+    worker.includes(
+      'const FLAGGED_SURFACE_NAVIGATION = /^\\/(?:en|ar)\\/(?:account|garage|community|sign-in|sign-up)(?:\\/|$)/;',
+    ),
+    'the flagged-surface path list is the compiled one',
+  );
+  assert.match(
+    worker,
+    /if \(FLAGGED_SURFACE_NAVIGATION\.test\(url\.pathname\)\) \{\s+event\.respondWith\(navigationFromNetwork\(request, event, false\)\);/,
+  );
+  assert.match(worker, /if \(useCache && storable\(response\)\)/);
+  assert.match(worker, /if \(useCache\) \{\s+const cached = await caches\.match/);
+});
+
 test('cache-first is only for the hashed build files, the rest revalidates (order 052 B)', () => {
   assert.match(worker, /const IMMUTABLE_PREFIXES = \['\/_next\/static\/'\]/);
   const revalidate = /const REVALIDATE_PREFIXES = \[([\s\S]*?)\];/.exec(worker)?.[1] ?? '';

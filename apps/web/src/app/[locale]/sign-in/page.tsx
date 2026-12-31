@@ -10,6 +10,11 @@ export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
 
+/* Surface/registration flags are deployment state, not build state: render
+   per request so a branch-review build can never bake an open surface into
+   a production response. The API and proxies remain the authority. */
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {

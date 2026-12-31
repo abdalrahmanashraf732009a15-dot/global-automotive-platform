@@ -8,6 +8,11 @@
  *  - A navigation to `/{en,ar}/admin` or `/{en,ar}/login`: untouched, no read
  *    and no write. A signed-in page in a cache is a page the next person at this
  *    device can open after the session ended.
+ *  - A navigation to a flagged account/garage/community/auth surface:
+ *    network only, with the offline page as the only fallback. Its HTML
+ *    carries the deployment's surface/registration state, so a copy stored
+ *    while a branch review was open must never answer after production has
+ *    hard-closed that surface.
  *  - Any other navigation: network first, so a page is never stale while the
  *    network answers. The copy is kept only if it may be kept; on failure the
  *    cached copy of that URL answers, then `/offline.html`.
@@ -58,8 +63,13 @@
  * deletes every cache whose name it does not recognise, so `vision-runtime-v2` and its
  * pictures go. A device that never opens the site again keeps its copy — see the note
  * on `/cars/` below.
+ *
+ * v4 (2026-12-31): flagged account/garage/community/auth navigations left the
+ * runtime cache for the same reason: their HTML states whether a branch-review
+ * surface or public registration is open in that deployment. The bump clears
+ * any v3 copy that could otherwise answer offline with yesterday's flag state.
  */
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 
 const PRECACHE = `vision-precache-${CACHE_VERSION}`;
 const RUNTIME = `vision-runtime-${CACHE_VERSION}`;
@@ -115,6 +125,14 @@ const REVALIDATE_PREFIXES = [
  */
 const NEVER_CACHE_NAVIGATION = /^\/(?:en|ar)\/(?:admin|login)(?:\/|$)/;
 
+/**
+ * Pages whose HTML is rendered from deployment surface/registration flags.
+ * They are fetched from the network and never read from or written to a
+ * cache; offline, only the generic offline page may answer.
+ */
+const FLAGGED_SURFACE_NAVIGATION =
+  /^\/(?:en|ar)\/(?:account|garage|community|sign-in|sign-up)(?:\/|$)/;
+
 const worker = self as unknown as ServiceWorkerGlobalScope;
 
 worker.addEventListener('install', (event: ExtendableEvent) => {
@@ -162,6 +180,10 @@ worker.addEventListener('fetch', (event: FetchEvent) => {
     request.mode === 'navigate' || (request.headers.get('accept') ?? '').includes('text/html');
   if (isNavigation) {
     if (NEVER_CACHE_NAVIGATION.test(url.pathname)) return;
+    if (FLAGGED_SURFACE_NAVIGATION.test(url.pathname)) {
+      event.respondWith(navigationFromNetwork(request, event, false));
+      return;
+    }
     event.respondWith(navigationFromNetwork(request, event));
     return;
   }
@@ -236,9 +258,15 @@ async function touch(request: Request): Promise<void> {
 /**
  * Network first: a page is never stale while the network answers. The cached
  * copy of the same URL is the first fallback, the offline page the second, so a
- * navigation that fails still lands on a page of this site.
+ * navigation that fails still lands on a page of this site. Flagged surfaces
+ * pass `useCache=false`: no copy is read or written, and only the generic
+ * offline page may answer when the network cannot.
  */
-async function navigationFromNetwork(request: Request, event: ExtendableEvent): Promise<Response> {
+async function navigationFromNetwork(
+  request: Request,
+  event: ExtendableEvent,
+  useCache = true,
+): Promise<Response> {
   // The document is stored under its URL, not under the navigation request: a
   // navigation Request cannot be re-issued as a cache key, and Next varies the
   // document on its own router headers, which change between two visits to the
@@ -246,11 +274,13 @@ async function navigationFromNetwork(request: Request, event: ExtendableEvent): 
   const key = new Request(request.url);
   try {
     const response = await fetch(request);
-    if (storable(response)) keep(event, RUNTIME, key, await complete(response));
+    if (useCache && storable(response)) keep(event, RUNTIME, key, await complete(response));
     return response;
   } catch {
-    const cached = await caches.match(key, { ignoreVary: true });
-    if (cached) return cached;
+    if (useCache) {
+      const cached = await caches.match(key, { ignoreVary: true });
+      if (cached) return cached;
+    }
     const offline = await caches.match(OFFLINE_URL);
     if (offline) return offline;
     return new Response('Offline', {

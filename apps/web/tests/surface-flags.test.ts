@@ -221,3 +221,17 @@ test('exact garage candidate lookup refuses before the API call while closed', (
   assert.ok(apiCall > guard, 'garage guard runs before the exact-id API call');
   assert.match(route, /car\.id !== id/);
 });
+
+test('flagged pages render per request, never from a build-time flag state', () => {
+  for (const page of ['account', 'garage', 'community', 'sign-in', 'sign-up']) {
+    const src = readFileSync(
+      new URL(`../src/app/[locale]/${page}/page.tsx`, import.meta.url),
+      'utf8',
+    );
+    assert.match(
+      src,
+      /export const dynamic = 'force-dynamic';/,
+      `${page} must evaluate surface/registration flags at request time`,
+    );
+  }
+});

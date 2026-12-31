@@ -11,6 +11,11 @@ export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
 
+/* Surface/registration flags are deployment state, not build state: render
+   per request so a branch-review build can never bake an open surface into
+   a production response. The API and proxies remain the authority. */
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {
@@ -59,7 +64,16 @@ export default async function Page({
   const t = await getTranslations('pages.garage');
   const stats = t.raw('stats') as { label: string; value: string }[];
   const tabs = t.raw('tabs') as string[];
-  const activity = t.raw('activity') as { title: string; empty: string };
+  const activity = t.raw('activity') as {
+    title: string;
+    empty: string;
+    closedTitle: string;
+    closedBody: string;
+  };
+  /* The board/closed-state strings live under pages.garage.activity in both
+     message bundles; reading them from pages.garage rendered the key paths
+     themselves (pages.garage.loading, …) instead of the words. */
+  const boardT = await getTranslations('pages.garage.activity');
   const garageOpen = surfaceOpen('garage');
   const boardLabels = Object.fromEntries(
     [
@@ -114,7 +128,7 @@ export default async function Page({
       'privateBadge',
       'forbidden',
       'toStudio',
-    ].map((k) => [k, t(k as never)]),
+    ].map((k) => [k, k === 'toStudio' ? t(k as never) : boardT(k as never)]),
   );
 
   return (
@@ -174,8 +188,8 @@ export default async function Page({
 
           <StateBlock
             kind="empty"
-            title={t('closedTitle')}
-            body={t('closedBody')}
+            title={activity.closedTitle}
+            body={activity.closedBody}
             actions={
               <>
                 <Link className="btn primary" href={`/${locale}/cars`}>

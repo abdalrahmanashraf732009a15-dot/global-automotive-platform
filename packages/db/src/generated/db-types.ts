@@ -1593,6 +1593,14 @@ export interface VehicleConfigurations {
   hydrogen_tank_count: number | null;
   other_documented_approved_by: string | null;
   other_documented_reason: string | null;
+  octane_source_value: Numeric | null;
+  octane_source_scale: string | null;
+  octane_converted: boolean | null;
+  parking_sensors_position: string | null;
+  apple_carplay_connection: string | null;
+  android_auto_connection: string | null;
+  power_seats_scope: string | null;
+  audio_system_brand: string | null;
 }
 
 export interface VehicleCustomizationSlots {
@@ -1810,6 +1818,12 @@ export interface CarSpecUnqualifiedConfigurations {
   pickup_incomplete: boolean | null;
   unresolved_canonical_values: number | null;
   vehicle_configuration_id: string | null;
+  octane_unqualified: boolean | null;
+  octane_conversion_outside_table: boolean | null;
+  parking_sensors_position_unqualified: boolean | null;
+  apple_carplay_connection_unqualified: boolean | null;
+  android_auto_connection_unqualified: boolean | null;
+  power_seats_scope_unqualified: boolean | null;
 }
 
 export interface DB {

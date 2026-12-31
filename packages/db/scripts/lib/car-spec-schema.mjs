@@ -97,6 +97,12 @@ export const RESOLUTION_STATUSES = [
   'not_recorded',
   'conflict_open',
 ];
+export const OCTANE_SOURCE_SCALES = ['ron', 'aki'];
+export const PARKING_SENSORS_POSITIONS = ['front', 'rear', 'front_and_rear', 'not_stated'];
+export const PHONE_CONNECTIONS = ['wired', 'wireless', 'wired_and_wireless', 'not_stated'];
+export const POWER_SEATS_SCOPES = ['driver_only', 'front_seats', 'front_and_rear', 'not_stated'];
+/** 0050's defined AKI -> RON table; any other pair needs documented conversion. */
+export const OCTANE_AKI_TO_RON = { 87: 91, 91: 95, 93: 98 };
 export const HYDROGEN_FIELDS = [
   'hydrogen_tank_capacity_kg',
   'hydrogen_tank_count',
@@ -408,6 +414,71 @@ export function validateQualifiedSpec(r) {
   }
   if (has('torque_nm') && blank(r.torque_basis)) {
     problems.push('torque value has no torque_basis');
+  }
+  // 0065, closing 0050: octane only beside a documented petrol fuel, with
+  // its raw figure, scale and conversion structured beside the rating.
+  if (has('octane_rating')) {
+    const petrol =
+      ['petrol', 'hybrid', 'plug_in_hybrid'].includes(r.fuel_type) ||
+      (r.electrification === 'range_extender' && ['petrol', 'electric'].includes(r.fuel_type));
+    if (!petrol) {
+      problems.push('octane_rating requires a documented petrol fuel');
+    }
+    if (!has('octane_source_scale')) {
+      problems.push('octane_rating has no octane_source_scale (legacy unqualified)');
+    } else if (!OCTANE_SOURCE_SCALES.includes(r.octane_source_scale)) {
+      problems.push(
+        `octane_source_scale=${JSON.stringify(r.octane_source_scale)} is outside the canonical set`,
+      );
+    } else if (r.octane_source_scale === 'ron') {
+      if (
+        r.octane_converted !== false ||
+        Number(r.octane_source_value) !== Number(r.octane_rating)
+      ) {
+        problems.push('a RON octane figure is quoted unconverted and equals octane_rating');
+      }
+    } else if (r.octane_converted !== true) {
+      problems.push('an AKI octane figure must be marked converted');
+    } else if (OCTANE_AKI_TO_RON[Number(r.octane_source_value)] !== Number(r.octane_rating)) {
+      problems.push(
+        'AKI octane conversion is outside the defined table and needs individually documented conversion',
+      );
+    }
+  } else if (has('octane_source_value') || has('octane_source_scale') || has('octane_converted')) {
+    problems.push('octane qualifier without octane_rating');
+  }
+  // Equipment qualifiers sit beside a true boolean only, and a true
+  // boolean with a NULL/not_stated qualifier is unqualified (0065).
+  for (const [flag, qualifier, set] of [
+    ['parking_sensors', 'parking_sensors_position', PARKING_SENSORS_POSITIONS],
+    ['apple_carplay', 'apple_carplay_connection', PHONE_CONNECTIONS],
+    ['android_auto', 'android_auto_connection', PHONE_CONNECTIONS],
+    ['power_seats', 'power_seats_scope', POWER_SEATS_SCOPES],
+  ]) {
+    if (has(qualifier) && !set.includes(r[qualifier])) {
+      problems.push(`${qualifier}=${JSON.stringify(r[qualifier])} is outside the canonical set`);
+    }
+    if (has(qualifier) && r[flag] !== true) {
+      problems.push(`${qualifier} requires ${flag} = true`);
+    }
+    if (r[flag] === true && (!has(qualifier) || r[qualifier] === 'not_stated')) {
+      problems.push(`${flag} has no qualified ${qualifier}`);
+    }
+  }
+  if (
+    has('battery_capacity_gross_kwh') &&
+    has('battery_capacity_usable_kwh') &&
+    Number(r.battery_capacity_usable_kwh) > Number(r.battery_capacity_gross_kwh)
+  ) {
+    problems.push('usable battery capacity is larger than gross capacity');
+  }
+  if (Array.isArray(r.airbag_positions)) {
+    if (r.airbag_count === 0) {
+      problems.push('airbag_positions beside airbag_count = 0');
+    }
+    if (new Set(r.airbag_positions).size !== r.airbag_positions.length) {
+      problems.push('airbag_positions repeats a position code');
+    }
   }
   return problems;
 }

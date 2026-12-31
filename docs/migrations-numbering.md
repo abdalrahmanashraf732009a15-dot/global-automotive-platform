@@ -87,6 +87,7 @@ work-package record.
 | 0062   | moderation        | spam holds, user penalties and part-offer reports                                                                                             | in use (`0062_moderation_penalties_offer_reports.sql`)                                                                                                        |
 | 0063   | active catalogue  | search serves active trims/configurations; whole source-provenance pairs                                                                      | in use on this branch (`0063_active_catalogue_search.sql`); not applied to any shared/production database by this change                                      |
 | 0064   | car-spec nine     | per-field provenance, qualified width/consumption/battery, hydrogen, canonical values, model aliases/identity, payload/towing/pickup/off-road | in use on this branch (`0064_car_spec_nine_schema.sql`); production applied level not proven from the repo; no model batch                                    |
+| 0065   | 0050 gaps         | fuel/octane gate, octane raw scale/conversion, equipment qualifiers, spec contradiction checks                                                | in use on this branch (`0065_vehicle_specification_qualifiers.sql`); production applied level not proven from the repo; no model batch                        |
 
 In one line, as the orders state it:
 
@@ -223,3 +224,23 @@ completeness, and price stays outside publication/completeness. Rollback
 refuses while provenance, aliases, relations, quarantine/mapped values or
 any new-schema data exist, and restores 0063's search body. No model batch
 was imported and no value was invented by this migration.
+
+`0065` closes the gaps `0050` named in its own header and column comments
+that `0064` left open, without editing either published migration: the
+fuel/octane rule becomes a deferred cross-table gate (octane only beside
+petrol, hybrid, plug-in hybrid, or a range extender's petrol generator;
+never diesel, plain electric, hydrogen or unstated fuel, with a fail-closed
+pre-check on rows already violating it); the octane raw figure, its RON/AKI
+scale and whether it was converted become structured qualifier columns
+coherent with the rating (0050's F1), with legacy unqualified ratings and
+AKI conversions outside the defined 87/91/93 table flagged in
+`car_spec_unqualified_configurations` rather than backfilled; the equipment
+qualifiers 0050 said were not recorded (parking-sensor end, CarPlay/Android
+Auto wired-versus-wireless, powered-seat scope, audio-system brand) become
+closed-set columns that may only sit beside a true boolean; and the A-E
+columns refuse blank free text, airbag positions beside a zero count or
+with duplicated codes, and usable battery capacity above gross. It invents
+no vocabulary for the free-text fields 0050 deliberately left open, writes
+and backfills no value, and imports no model batch. Rollback refuses while
+any qualifier column carries a value and restores 0064's view and 0050's
+comments verbatim.

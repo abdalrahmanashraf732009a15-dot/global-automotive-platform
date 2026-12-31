@@ -113,6 +113,84 @@ test('qualification gate: cycles, battery basis, charging, hydrogen, bases', () 
   );
 });
 
+test('qualification gate: 0065 octane and equipment qualifiers', () => {
+  assert.ok(
+    validateQualifiedSpec({ fuel_type: 'diesel', octane_rating: 95 }).some((p) =>
+      p.includes('documented petrol'),
+    ),
+  );
+  assert.ok(
+    validateQualifiedSpec({ fuel_type: 'petrol', octane_rating: 95 }).some((p) =>
+      p.includes('octane_source_scale'),
+    ),
+  );
+  assert.deepEqual(
+    validateQualifiedSpec({
+      fuel_type: 'petrol',
+      octane_rating: 95,
+      octane_source_value: 95,
+      octane_source_scale: 'ron',
+      octane_converted: false,
+    }),
+    [],
+  );
+  assert.deepEqual(
+    validateQualifiedSpec({
+      fuel_type: 'electric',
+      electrification: 'range_extender',
+      octane_rating: 98,
+      octane_source_value: 93,
+      octane_source_scale: 'aki',
+      octane_converted: true,
+    }),
+    [],
+  );
+  assert.ok(
+    validateQualifiedSpec({
+      fuel_type: 'petrol',
+      octane_rating: 98,
+      octane_source_value: 94,
+      octane_source_scale: 'aki',
+      octane_converted: true,
+    }).some((p) => p.includes('outside the defined table')),
+  );
+  assert.ok(
+    validateQualifiedSpec({ parking_sensors: true }).some((p) =>
+      p.includes('parking_sensors_position'),
+    ),
+  );
+  assert.ok(
+    validateQualifiedSpec({ parking_sensors: false, parking_sensors_position: 'rear' }).some((p) =>
+      p.includes('requires parking_sensors'),
+    ),
+  );
+  assert.deepEqual(
+    validateQualifiedSpec({
+      apple_carplay: true,
+      apple_carplay_connection: 'wireless',
+      power_seats: true,
+      power_seats_scope: 'front_seats',
+    }),
+    [],
+  );
+  assert.ok(
+    validateQualifiedSpec({
+      battery_capacity_gross_kwh: 58,
+      battery_capacity_usable_kwh: 60,
+    }).some((p) => p.includes('larger than gross')),
+  );
+  assert.ok(
+    validateQualifiedSpec({ airbag_count: 0, airbag_positions: ['curtain'] }).some((p) =>
+      p.includes('airbag_count = 0'),
+    ),
+  );
+  assert.ok(
+    validateQualifiedSpec({ airbag_positions: ['curtain', 'curtain'] }).some((p) =>
+      p.includes('repeats'),
+    ),
+  );
+});
+
 test('consumption conversion is same-cycle unit direction only, marked derived', () => {
   const out = convertConsumptionKmPerL(20);
   assert.equal(out.value, 5);

@@ -21,6 +21,8 @@ interface Report {
   reporter_id: string;
   reason: string;
   status: string;
+  resolution_reason: string | null;
+  resolution_comment: string | null;
   post_title: string | null;
   post_status: string;
   created_at: string;
@@ -79,7 +81,9 @@ export function ModerationAdmin() {
   }, [load, loadReports]);
 
   const apply = async () => {
-    if (!action || reason.trim().length < 3) return;
+    // Content actions keep a required reason; a report resolution comment
+    // is optional (reviewer decision) and blank sends no comment at all.
+    if (!action || (action.kind === 'item' && reason.trim().length < 3)) return;
     setBusy(true);
     setActionError(null);
     try {
@@ -91,7 +95,10 @@ export function ModerationAdmin() {
             })
           : await api(`moderation/reports/${action.report.id}`, {
               method: 'PATCH',
-              body: JSON.stringify({ action: action.next, reason: reason.trim() }),
+              body: JSON.stringify({
+                action: action.next,
+                ...(reason.trim() ? { comment: reason.trim() } : {}),
+              }),
             });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { code?: string };
@@ -291,14 +298,21 @@ export function ModerationAdmin() {
         {action ? (
           <div>
             {actionError ? <Alert tone="error">{actionError}</Alert> : null}
-            <p>{t('reasonRequired' as never)}</p>
+            <p>
+              {action.kind === 'item'
+                ? t('reasonRequired' as never)
+                : t('reportCommentOptional' as never)}
+            </p>
             <TextField
-              label={t('reason' as never)}
+              label={action.kind === 'item' ? t('reason' as never) : t('reportComment' as never)}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              required
+              required={action.kind === 'item'}
             />
-            <Button onClick={() => void apply()} disabled={busy || reason.trim().length < 3}>
+            <Button
+              onClick={() => void apply()}
+              disabled={busy || (action.kind === 'item' && reason.trim().length < 3)}
+            >
               {t('confirm' as never)}
             </Button>
           </div>

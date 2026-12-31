@@ -13,6 +13,20 @@ export const PENALTY_LEVELS = ['warn', 'suspend', 'ban'] as const;
 export type PenaltyLevel = (typeof PENALTY_LEVELS)[number];
 
 /** warn < suspend < ban; the strongest live penalty is the one enforced. */
+/**
+ * Report resolution (reviewer DTO decision): the moderator comment is
+ * optional. The recorded resolution reason is the decision type itself
+ * (`resolved`/`dismissed`); a comment, when written, is stored beside it
+ * and shown in admin. Blank input is no comment, never an empty string.
+ */
+export function normalizeResolutionComment(
+  comment?: string | null,
+  legacyReason?: string | null,
+): string | null {
+  const text = (comment ?? legacyReason ?? '').trim();
+  return text === '' ? null : text;
+}
+
 export const PENALTY_RANK: Record<PenaltyLevel, number> = { warn: 1, suspend: 2, ban: 3 };
 
 export interface PenaltyRow {

@@ -9,11 +9,10 @@ import { createScratchDb } from './scratch-db.js';
  * Runs the constraint tests (packages/db/tests/constraint_tests.sql) on an empty
  * database built ONLY by the migrations. Fails unless exactly EXPECTED rows exist and
  * every one passed. One row per expect_reject / expect_accept / expect_reject_msg
- * call, plus the one row the partial-index test inserts directly: 99 calls + 1 = 100
- * rows in the SQL this number was counted from, and the CI database job prints the
- * count it actually got, so the number is checked by a run and not by hand. The job's
- * own name carries the same number (order 046 renamed it from 87 to 142); a rename is
- * the owner's call because the name is a required-check name.
+ * call, plus the rows the partial-index tests insert directly. The count lives
+ * in constraint-test-count.ts (CONSTRAINT_TESTS_EXPECTED), the one place both
+ * this runner and test-mutations.ts read, and the CI database job prints the
+ * count it actually got, so the number is checked by a run and not by hand.
  */
 const EXPECTED = CONSTRAINT_TESTS_EXPECTED;
 const db = await createScratchDb('gap_constraints');

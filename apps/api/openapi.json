@@ -9128,6 +9128,36 @@
               "dismissed"
             ]
           },
+          "resolved_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "resolved_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "resolution_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "resolution_comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -9140,6 +9170,10 @@
           "category",
           "reason",
           "status",
+          "resolved_by",
+          "resolved_at",
+          "resolution_reason",
+          "resolution_comment",
           "created_at"
         ]
       },
@@ -10041,6 +10075,36 @@
               "dismissed"
             ]
           },
+          "resolved_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "resolved_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "resolution_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "resolution_comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "post_title": {
             "type": [
               "string",
@@ -10062,6 +10126,10 @@
           "reporter_id",
           "reason",
           "status",
+          "resolved_by",
+          "resolved_at",
+          "resolution_reason",
+          "resolution_comment",
           "post_title",
           "post_status",
           "created_at"
@@ -10111,18 +10179,21 @@
               "dismissed"
             ]
           },
+          "comment": {
+            "type": "string",
+            "maxLength": 500
+          },
           "reason": {
             "type": "string",
-            "minLength": 3,
-            "maxLength": 500
+            "maxLength": 500,
+            "deprecated": true
           },
           "suspendOffer": {
             "type": "boolean"
           }
         },
         "required": [
-          "action",
-          "reason"
+          "action"
         ]
       },
       "ResolveOfferReportResponse": {
@@ -10144,7 +10215,30 @@
             ]
           },
           "reason": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "resolution_reason": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolution_comment": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "offer_suspended": {
             "type": "boolean"
@@ -10155,6 +10249,9 @@
           "offer_id",
           "status",
           "reason",
+          "resolution_reason",
+          "comment",
+          "resolution_comment",
           "offer_suspended"
         ]
       },
@@ -10168,15 +10265,18 @@
               "dismissed"
             ]
           },
+          "comment": {
+            "type": "string",
+            "maxLength": 500
+          },
           "reason": {
             "type": "string",
-            "minLength": 3,
-            "maxLength": 500
+            "maxLength": 500,
+            "deprecated": true
           }
         },
         "required": [
-          "action",
-          "reason"
+          "action"
         ]
       },
       "ResolveReportResponse": {
@@ -10198,14 +10298,40 @@
             ]
           },
           "reason": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "resolution_reason": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolution_comment": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "id",
           "post_id",
           "status",
-          "reason"
+          "reason",
+          "resolution_reason",
+          "comment",
+          "resolution_comment"
         ]
       },
       "ReviewActionResponse": {
@@ -11175,12 +11301,18 @@
               "null"
             ]
           },
+          "bodySubtype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "segment": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The model classification the record states (sedan, suv, luxury...). Null when it states none."
+            "description": "Canonical editorial segment (city, compact, midsize, luxury, sports...), separate from body style. Null when unresolved."
           },
           "storedContentLevel": {
             "type": "number",
@@ -11213,6 +11345,12 @@
               "null"
             ]
           },
+          "electrification": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "cylinders": {
             "type": [
               "number",
@@ -11237,6 +11375,24 @@
               "null"
             ]
           },
+          "powerPs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "powerBasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "torqueBasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "transmissionType": {
             "type": [
               "string",
@@ -11250,6 +11406,18 @@
             ]
           },
           "drivetrainName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transmissionCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "drivetrainCode": {
             "type": [
               "string",
               "null"
@@ -11292,6 +11460,26 @@
           "widthMm": {
             "type": [
               "number",
+              "null"
+            ],
+            "deprecated": true,
+            "description": "Deprecated alias of widthBodyMm. Never filled from the undefined legacy width."
+          },
+          "widthBodyMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthWithMirrorsMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthMirrorsState": {
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -11358,6 +11546,15 @@
               "$ref": "#/components/schemas/VehicleSource"
             }
           },
+          "specifications": {
+            "type": "object"
+          },
+          "fieldSources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleFieldSource"
+            }
+          },
           "media": {
             "description": "Only images with an approved licence. Empty when none exist.",
             "type": "array",
@@ -11380,7 +11577,66 @@
           "engine",
           "drivetrain",
           "sources",
+          "specifications",
+          "fieldSources",
           "media"
+        ]
+      },
+      "VehicleFieldSource": {
+        "type": "object",
+        "properties": {
+          "fieldCode": {
+            "type": "string"
+          },
+          "resolutionStatus": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrievedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidenceText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "measurementDefinition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rawValueText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rawUnit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "fieldCode",
+          "resolutionStatus",
+          "sourceUrl",
+          "retrievedAt",
+          "evidenceText",
+          "measurementDefinition",
+          "rawValueText",
+          "rawUnit"
         ]
       },
       "VehicleList": {
@@ -11471,12 +11727,18 @@
               "null"
             ]
           },
+          "bodySubtype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "segment": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The model classification the record states (sedan, suv, luxury...). Null when it states none."
+            "description": "Canonical editorial segment (city, compact, midsize, luxury, sports...), separate from body style. Null when unresolved."
           },
           "storedContentLevel": {
             "type": "number",
@@ -11509,6 +11771,12 @@
               "null"
             ]
           },
+          "electrification": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "cylinders": {
             "type": [
               "number",
@@ -11533,6 +11801,24 @@
               "null"
             ]
           },
+          "powerPs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "powerBasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "torqueBasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "transmissionType": {
             "type": [
               "string",
@@ -11546,6 +11832,18 @@
             ]
           },
           "drivetrainName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transmissionCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "drivetrainCode": {
             "type": [
               "string",
               "null"
@@ -11588,6 +11886,26 @@
           "widthMm": {
             "type": [
               "number",
+              "null"
+            ],
+            "deprecated": true,
+            "description": "Deprecated alias of widthBodyMm. Never filled from the undefined legacy width."
+          },
+          "widthBodyMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthWithMirrorsMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthMirrorsState": {
+            "type": [
+              "string",
               "null"
             ]
           },

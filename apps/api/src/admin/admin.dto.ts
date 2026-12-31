@@ -132,12 +132,22 @@ export class ResolveReportDto {
   @ApiProperty({ enum: REPORT_RESOLUTIONS })
   @IsIn(REPORT_RESOLUTIONS)
   action!: ReportResolution;
-  /** Required so the audit row carries a human reason, like moderation actions. */
-  @ApiProperty({ minLength: 3, maxLength: 500 })
+  /**
+   * Optional moderator comment (reviewer decision): when written it is
+   * stored on the report and shown in admin; the recorded resolution
+   * reason is the decision type itself, not this text.
+   */
+  @ApiProperty({ required: false, maxLength: 500 })
+  @IsOptional()
   @IsString()
-  @MinLength(3)
   @MaxLength(500)
-  reason!: string;
+  comment?: string;
+  /** Deprecated alias of `comment`, accepted so older clients keep working. */
+  @ApiProperty({ required: false, maxLength: 500, deprecated: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  reason?: string;
 }
 
 export class ReportItemResponse {
@@ -146,6 +156,14 @@ export class ReportItemResponse {
   @ApiProperty({ format: 'uuid' }) reporter_id!: string;
   @ApiProperty() reason!: string;
   @ApiProperty({ enum: ['open', ...REPORT_RESOLUTIONS] }) status!: string;
+  @ApiProperty({ type: String, nullable: true, format: 'uuid' }) resolved_by!: string | null;
+  @ApiProperty({ type: String, nullable: true, format: 'date-time' })
+  resolved_at!: string | null;
+  /** The decision type that closed the report, recorded as its reason. */
+  @ApiProperty({ enum: REPORT_RESOLUTIONS, nullable: true })
+  resolution_reason!: ReportResolution | null;
+  /** Optional moderator comment, shown in admin when written. */
+  @ApiProperty({ type: String, nullable: true }) resolution_comment!: string | null;
   @ApiProperty({ type: String, nullable: true }) post_title!: string | null;
   @ApiProperty({ example: 'published' }) post_status!: string;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
@@ -160,5 +178,10 @@ export class ResolveReportResponse {
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty({ format: 'uuid' }) post_id!: string;
   @ApiProperty({ enum: REPORT_RESOLUTIONS }) status!: ReportResolution;
-  @ApiProperty() reason!: string;
+  /** The decision type, recorded as the resolution reason. */
+  @ApiProperty({ enum: REPORT_RESOLUTIONS }) reason!: ReportResolution;
+  @ApiProperty({ enum: REPORT_RESOLUTIONS }) resolution_reason!: ReportResolution;
+  /** Optional moderator comment, null when none was written. */
+  @ApiProperty({ type: String, nullable: true }) comment!: string | null;
+  @ApiProperty({ type: String, nullable: true }) resolution_comment!: string | null;
 }

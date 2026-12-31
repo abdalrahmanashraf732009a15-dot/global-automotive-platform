@@ -32,7 +32,7 @@ export function isOfferReportCategory(value: unknown): value is OfferReportCateg
 export const OFFER_REPORT_STATUSES = ['open', 'resolved', 'dismissed'] as const;
 export type OfferReportStatus = (typeof OFFER_REPORT_STATUSES)[number];
 
-/** Reason bounds the API validates (CreateOfferReportDto / ResolveOfferReportDto). */
+/** Buyer reason bounds the API validates (CreateOfferReportDto). */
 export const OFFER_REPORT_REASON_MIN = 3;
 export const OFFER_REPORT_REASON_MAX = 500;
 
@@ -53,19 +53,25 @@ export function buildOfferReportPayload(
 
 /**
  * PATCH /admin/moderation/offer-reports/:id body, or null when not
- * submittable. `suspendOffer` only ever rides along with `resolved` — the
- * API ignores it on a dismissal, and sending it there would promise an
- * action that does not happen.
+ * submittable. Reviewer decision: the moderator comment is optional — a
+ * blank comment sends no `comment` at all, and the recorded resolution
+ * reason is the decision type. A written comment rides along trimmed and
+ * is stored and shown in admin. `suspendOffer` only ever rides along with
+ * `resolved` — the API ignores it on a dismissal, and sending it there
+ * would promise an action that does not happen.
  */
 export function buildResolveOfferReportPayload(
   action: 'resolved' | 'dismissed',
-  reason: string,
+  comment: string,
   suspendOffer: boolean,
-): { action: 'resolved' | 'dismissed'; reason: string; suspendOffer?: boolean } | null {
-  if (!isValidOfferReportReason(reason)) return null;
-  return action === 'resolved' && suspendOffer
-    ? { action, reason: reason.trim(), suspendOffer: true }
-    : { action, reason: reason.trim() };
+): { action: 'resolved' | 'dismissed'; comment?: string; suspendOffer?: boolean } | null {
+  const text = comment.trim();
+  if (text.length > OFFER_REPORT_REASON_MAX) return null;
+  return {
+    action,
+    ...(text ? { comment: text } : {}),
+    ...(action === 'resolved' && suspendOffer ? { suspendOffer: true } : {}),
+  };
 }
 
 /**

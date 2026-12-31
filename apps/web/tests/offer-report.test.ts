@@ -63,21 +63,23 @@ test('buyer payload trims, and refuses an unchosen category or short reason', ()
   assert.equal(buildOfferReportPayload('scam', 'ab'), null);
 });
 
-test('suspendOffer only rides along with a resolution, never a dismissal', () => {
+test('resolution comment is optional; suspendOffer only rides with a resolution', () => {
   assert.deepEqual(buildResolveOfferReportPayload('resolved', '  ثبت التضليل  ', true), {
     action: 'resolved',
-    reason: 'ثبت التضليل',
+    comment: 'ثبت التضليل',
     suspendOffer: true,
   });
-  assert.deepEqual(buildResolveOfferReportPayload('resolved', 'ثبت التضليل', false), {
+  assert.deepEqual(buildResolveOfferReportPayload('resolved', '', false), {
     action: 'resolved',
-    reason: 'ثبت التضليل',
+  });
+  assert.deepEqual(buildResolveOfferReportPayload('dismissed', '   ', true), {
+    action: 'dismissed',
   });
   assert.deepEqual(buildResolveOfferReportPayload('dismissed', 'بلاغ غير صحيح', true), {
     action: 'dismissed',
-    reason: 'بلاغ غير صحيح',
+    comment: 'بلاغ غير صحيح',
   });
-  assert.equal(buildResolveOfferReportPayload('resolved', 'ab', true), null);
+  assert.equal(buildResolveOfferReportPayload('resolved', 'x'.repeat(501), true), null);
 });
 
 test('buyer refusals map to the message the buyer can act on', () => {
@@ -127,8 +129,8 @@ test('every buyer and admin message key resolves in both locales', () => {
     'colDealer',
     'colOpenReports',
     'reporter',
-    'resolutionReason',
-    'reasonRequired',
+    'resolutionComment',
+    'commentOptional',
     'suspendOffer',
     'suspendUnavailable',
     'dismissNote',

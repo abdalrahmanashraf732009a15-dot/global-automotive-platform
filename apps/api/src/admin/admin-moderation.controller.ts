@@ -90,7 +90,13 @@ export class AdminModerationController {
     @Body() dto: ResolveReportDto,
     @Req() req: AuthedRequest,
   ) {
-    return this.moderation.resolveReport(req.user.sub, id, dto.action, dto.reason, req.ip ?? '');
+    return this.moderation.resolveReport(
+      req.user.sub,
+      id,
+      dto.action,
+      dto.comment ?? dto.reason,
+      req.ip ?? '',
+    );
   }
 
   @ApiOkResponse({ type: PenaltyResponse })

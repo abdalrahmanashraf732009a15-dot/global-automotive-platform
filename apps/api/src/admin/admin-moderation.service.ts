@@ -8,6 +8,7 @@ import {
   ReportResolution,
 } from './admin.dto';
 import { ipSha256 } from './admin-users.service';
+import { normalizeResolutionComment } from '../moderation/moderation.domain';
 
 export interface ModerationItem {
   type: 'post' | 'comment';
@@ -149,6 +150,7 @@ export class AdminModerationService {
     );
     const items = await this.db.query(
       `SELECT r.id, r.post_id, r.reporter_id, r.reason, r.status, r.created_at,
+              r.resolved_by, r.resolved_at, r.resolution_reason, r.resolution_comment,
               p.title AS post_title, p.status AS post_status
          FROM community_reports r
          JOIN community_posts p ON p.id = r.post_id
@@ -169,9 +171,12 @@ export class AdminModerationService {
     actorId: string,
     reportId: string,
     action: ReportResolution,
-    reason: string,
+    comment: string | null | undefined,
     actorIp: string,
   ) {
+    // Reviewer decision: the comment is optional; the recorded resolution
+    // reason is the decision type itself.
+    const resolutionComment = normalizeResolutionComment(comment);
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
@@ -190,10 +195,13 @@ export class AdminModerationService {
           code: 'INVALID_TRANSITION',
           message: `Report is already "${row.status}"`,
         });
-      await client.query(`UPDATE community_reports SET status = $2 WHERE id = $1`, [
-        reportId,
-        action,
-      ]);
+      await client.query(
+        `UPDATE community_reports
+            SET status = $2, resolved_by = $3, resolved_at = now(),
+                resolution_reason = $2, resolution_comment = $4
+          WHERE id = $1`,
+        [reportId, action, actorId, resolutionComment],
+      );
       await this.audit(
         client,
         actorId,
@@ -204,12 +212,21 @@ export class AdminModerationService {
           before: row.status,
           after: action,
           post_id: row.post_id,
-          reason,
+          resolution_reason: action,
+          comment: resolutionComment,
           ip_sha256: ipSha256(actorIp),
         },
       );
       await client.query('COMMIT');
-      return { id: reportId, post_id: row.post_id, status: action, reason };
+      return {
+        id: reportId,
+        post_id: row.post_id,
+        status: action,
+        reason: action,
+        resolution_reason: action,
+        comment: resolutionComment,
+        resolution_comment: resolutionComment,
+      };
     } catch (err) {
       await client.query('ROLLBACK').catch(() => {});
       throw err;

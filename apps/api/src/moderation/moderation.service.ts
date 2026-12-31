@@ -23,6 +23,7 @@ import {
   assessSpam,
   isPenaltyActive,
   normalizeForDuplicate,
+  normalizeResolutionComment,
   penaltyExpiry,
   strongestPenalty,
   suggestedPenaltyLevel,
@@ -335,7 +336,7 @@ export class ModerationService {
     params.push(pageSize, (page - 1) * pageSize);
     const items = await this.db.query(
       `SELECT r.id, r.offer_id, r.reporter_id, r.category, r.reason, r.status,
-              r.resolved_by, r.resolved_at, r.resolution_reason, r.created_at,
+              r.resolved_by, r.resolved_at, r.resolution_reason, r.resolution_comment, r.created_at,
               o.status AS offer_status, o.price_amount, o.currency_code, o.city,
               d.market_name, d.manufacturer, d.part_model,
               s.display_name AS dealer_name, s.slug AS dealer_slug,
@@ -365,6 +366,9 @@ export class ModerationService {
     dto: ResolveOfferReportDto,
     actorIp: string,
   ) {
+    // Reviewer decision: the comment is optional; the recorded resolution
+    // reason is the decision type itself.
+    const resolutionComment = normalizeResolutionComment(dto.comment, dto.reason);
     return this.inTransaction(async (client) => {
       const cur = (
         await client.query<{ status: string; offer_id: string }>(
@@ -400,9 +404,10 @@ export class ModerationService {
       }
       await client.query(
         `UPDATE part_offer_reports
-            SET status = $2, resolved_by = $3, resolved_at = now(), resolution_reason = $4
+            SET status = $2, resolved_by = $3, resolved_at = now(),
+                resolution_reason = $2, resolution_comment = $4
           WHERE id = $1`,
-        [reportId, dto.action, actorId, dto.reason],
+        [reportId, dto.action, actorId, resolutionComment],
       );
       await this.audit(
         client,
@@ -415,7 +420,8 @@ export class ModerationService {
           after: dto.action,
           offer_id: cur.offer_id,
           offer_suspended: offerSuspended,
-          reason: dto.reason,
+          resolution_reason: dto.action,
+          comment: resolutionComment,
           ip_sha256: ipSha256(actorIp),
         },
       );
@@ -423,7 +429,10 @@ export class ModerationService {
         id: reportId,
         offer_id: cur.offer_id,
         status: dto.action,
-        reason: dto.reason,
+        reason: dto.action,
+        resolution_reason: dto.action,
+        comment: resolutionComment,
+        resolution_comment: resolutionComment,
         offer_suspended: offerSuspended,
       };
     });

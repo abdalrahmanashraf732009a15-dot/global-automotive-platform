@@ -249,6 +249,10 @@ export interface CommunityReports {
   post_id: string;
   reason: string;
   reporter_id: string;
+  resolution_comment: string | null;
+  resolution_reason: string | null;
+  resolved_at: Timestamp | null;
+  resolved_by: string | null;
   status: Generated<string>;
 }
 
@@ -836,6 +840,7 @@ export interface PartOfferReports {
   offer_id: string;
   reason: string;
   reporter_id: string;
+  resolution_comment: string | null;
   resolution_reason: string | null;
   resolved_at: Timestamp | null;
   resolved_by: string | null;

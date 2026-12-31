@@ -959,8 +959,12 @@
           "transition": "This report was already closed, probably by another moderator. The queue has been refreshed.",
           "notFound": "This report no longer exists. The queue has been refreshed.",
           "generic": "Could not apply the action. Try again."
-        }
-      }
+        },
+        "resolutionComment": "Resolution comment (optional)",
+        "commentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type."
+      },
+      "reportComment": "Resolution comment (optional)",
+      "reportCommentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type."
     },
     "penalties": {
       "title": "Penalties",

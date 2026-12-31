@@ -39,7 +39,10 @@ describe('resolveReport', () => {
       id: 'rep-1',
       post_id: 'post-1',
       status: 'resolved',
-      reason: 'post hidden',
+      reason: 'resolved',
+      resolution_reason: 'resolved',
+      comment: 'post hidden',
+      resolution_comment: 'post hidden',
     });
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
@@ -49,7 +52,8 @@ describe('resolveReport', () => {
       'COMMIT',
     ]);
     expect(calls[1].sql).toContain('FOR UPDATE');
-    expect(calls[2].params).toEqual(['rep-1', 'resolved']);
+    expect(calls[2].params).toEqual(['rep-1', 'resolved', 'mod-1', 'post hidden']);
+    expect(calls[2].sql).toContain('resolution_reason = $2');
     expect(calls[3].sql).toContain('INSERT INTO audit_logs');
     expect(calls[3].params[1]).toBe('admin.moderation.report_resolved');
     expect(calls[3].params[2]).toBe('community_reports');
@@ -63,8 +67,11 @@ describe('resolveReport', () => {
   it('dismisses without touching the reported post', async () => {
     const { db, calls } = fakeDb([openReport, () => [], () => []]);
     const svc = new AdminModerationService(db);
-    const out = await svc.resolveReport('mod-1', 'rep-1', 'dismissed', 'not a violation', '');
+    const out = await svc.resolveReport('mod-1', 'rep-1', 'dismissed', undefined, '');
     expect(out.status).toBe('dismissed');
+    expect(out.reason).toBe('dismissed');
+    expect(out.comment).toBeNull();
+    expect(calls[2].params).toEqual(['rep-1', 'dismissed', 'mod-1', null]);
     expect(calls.some((c) => c.sql.includes('UPDATE community_posts'))).toBe(false);
     expect(calls[3].params[1]).toBe('admin.moderation.report_dismissed');
   });

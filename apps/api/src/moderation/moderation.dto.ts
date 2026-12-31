@@ -109,11 +109,22 @@ export class ResolveOfferReportDto {
   @ApiProperty({ enum: ['resolved', 'dismissed'] })
   @IsIn(['resolved', 'dismissed'])
   action!: 'resolved' | 'dismissed';
-  @ApiProperty({ minLength: 3, maxLength: 500 })
+  /**
+   * Optional moderator comment (reviewer decision): when written it is
+   * stored on the report and shown in admin; the recorded resolution
+   * reason is the decision type itself, not this text.
+   */
+  @ApiProperty({ required: false, maxLength: 500 })
+  @IsOptional()
   @IsString()
-  @MinLength(3)
   @MaxLength(500)
-  reason!: string;
+  comment?: string;
+  /** Deprecated alias of `comment`, accepted so older clients keep working. */
+  @ApiProperty({ required: false, maxLength: 500, deprecated: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  reason?: string;
   /** With `resolved`: also suspend the reported offer in the same transaction. */
   @ApiProperty({ required: false })
   @IsOptional()
@@ -128,6 +139,14 @@ export class OfferReportResponse {
   @ApiProperty({ enum: OFFER_REPORT_CATEGORIES }) category!: OfferReportCategory;
   @ApiProperty() reason!: string;
   @ApiProperty({ enum: ['open', 'resolved', 'dismissed'] }) status!: string;
+  @ApiProperty({ type: String, nullable: true, format: 'uuid' }) resolved_by!: string | null;
+  @ApiProperty({ type: String, nullable: true, format: 'date-time' })
+  resolved_at!: string | null;
+  /** The decision type that closed the report, recorded as its reason. */
+  @ApiProperty({ enum: ['resolved', 'dismissed'], nullable: true })
+  resolution_reason!: 'resolved' | 'dismissed' | null;
+  /** Optional moderator comment, shown in admin when written. */
+  @ApiProperty({ type: String, nullable: true }) resolution_comment!: string | null;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
 }
 
@@ -140,6 +159,12 @@ export class ResolveOfferReportResponse {
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty({ format: 'uuid' }) offer_id!: string;
   @ApiProperty({ enum: ['resolved', 'dismissed'] }) status!: 'resolved' | 'dismissed';
-  @ApiProperty() reason!: string;
+  /** The decision type, recorded as the resolution reason. */
+  @ApiProperty({ enum: ['resolved', 'dismissed'] }) reason!: 'resolved' | 'dismissed';
+  @ApiProperty({ enum: ['resolved', 'dismissed'] })
+  resolution_reason!: 'resolved' | 'dismissed';
+  /** Optional moderator comment, null when none was written. */
+  @ApiProperty({ type: String, nullable: true }) comment!: string | null;
+  @ApiProperty({ type: String, nullable: true }) resolution_comment!: string | null;
   @ApiProperty() offer_suspended!: boolean;
 }

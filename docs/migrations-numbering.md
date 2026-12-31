@@ -88,6 +88,7 @@ work-package record.
 | 0063   | active catalogue  | search serves active trims/configurations; whole source-provenance pairs                                                                      | in use on this branch (`0063_active_catalogue_search.sql`); not applied to any shared/production database by this change                                      |
 | 0064   | car-spec nine     | per-field provenance, qualified width/consumption/battery, hydrogen, canonical values, model aliases/identity, payload/towing/pickup/off-road | in use on this branch (`0064_car_spec_nine_schema.sql`); production applied level not proven from the repo; no model batch                                    |
 | 0065   | 0050 gaps         | fuel/octane gate, octane raw scale/conversion, equipment qualifiers, spec contradiction checks                                                | in use on this branch (`0065_vehicle_specification_qualifiers.sql`); production applied level not proven from the repo; no model batch                        |
+| 0066   | report resolution | optional moderator comment; resolution reason is the decision type (community + offer reports)                                                | in use on this branch (`0066_report_resolution_comment.sql`); production applied level not proven from the repo                                               |
 
 In one line, as the orders state it:
 
@@ -244,3 +245,14 @@ no vocabulary for the free-text fields 0050 deliberately left open, writes
 and backfills no value, and imports no model batch. Rollback refuses while
 any qualifier column carries a value and restores 0064's view and 0050's
 comments verbatim.
+
+`0066` records the reviewer DTO decision on report resolution: the moderator
+comment is optional, not mandatory. `resolution_reason` on both
+`community_reports` and `part_offer_reports` records the decision type
+(`resolved`/`dismissed`) and nothing else; a comment written at closure is
+stored in `resolution_comment` and shown in admin. Existing closed offer
+reports move their old mandatory comment into `resolution_comment` so no
+moderator text is lost; existing closed community reports get the decision
+type as reason with resolver/time left NULL (unknown, not invented).
+Rollback moves the comment back into the offer `resolution_reason` and drops
+the added columns.

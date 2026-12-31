@@ -9,7 +9,6 @@ import {
   OFFER_REPORT_STATUSES,
   buildResolveOfferReportPayload,
   isOfferReportCategory,
-  isValidOfferReportReason,
   resolveOfferReportErrorKey,
   type OfferReportStatus,
   type ResolveOfferReportErrorKey,
@@ -25,6 +24,7 @@ interface OfferReport {
   status: OfferReportStatus;
   resolved_at: string | null;
   resolution_reason: string | null;
+  resolution_comment: string | null;
   created_at: string;
   offer_status: string;
   price_amount: string;
@@ -229,13 +229,18 @@ export function OfferReportsAdmin() {
                         {r.reporter_id.slice(0, 8)}…
                       </span>
                     </small>
-                    {r.status !== 'open' && r.resolution_reason ? (
+                    {r.status !== 'open' ? (
                       <>
                         <br />
                         <small>
                           {t(`offerReports.status.${r.status}` as never)}
-                          {r.resolved_at ? ` · ${date(r.resolved_at)}` : ''}:{' '}
-                          <span dir="auto">{r.resolution_reason}</span>
+                          {r.resolved_at ? ` · ${date(r.resolved_at)}` : ''}
+                          {r.resolution_comment ? (
+                            <>
+                              {': '}
+                              <span dir="auto">{r.resolution_comment}</span>
+                            </>
+                          ) : null}
                         </small>
                       </>
                     ) : null}
@@ -323,19 +328,15 @@ export function OfferReportsAdmin() {
               <strong>{action.report.market_name}</strong> · {action.report.dealer_name} —{' '}
               <span dir="auto">{action.report.reason}</span>
             </p>
-            <p>{t('offerReports.reasonRequired' as never)}</p>
+            <p>{t('offerReports.commentOptional' as never)}</p>
             <label htmlFor="offer-report-resolution">
-              {t('offerReports.resolutionReason' as never)}
+              {t('offerReports.resolutionComment' as never)}
             </label>
             <textarea
               id="offer-report-resolution"
               value={reason}
               rows={3}
               maxLength={OFFER_REPORT_REASON_MAX}
-              required
-              aria-invalid={
-                reason.trim().length > 0 && !isValidOfferReportReason(reason) ? true : undefined
-              }
               onChange={(e) => setReason(e.target.value)}
             />
             {action.next === 'resolved' ? (
@@ -358,10 +359,7 @@ export function OfferReportsAdmin() {
             ) : (
               <p>{t('offerReports.dismissNote' as never)}</p>
             )}
-            <Button
-              onClick={() => void apply()}
-              disabled={busy || !isValidOfferReportReason(reason)}
-            >
+            <Button onClick={() => void apply()} disabled={busy}>
               {busy ? t('offerReports.working' as never) : t('confirm' as never)}
             </Button>
           </div>

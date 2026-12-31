@@ -229,12 +229,11 @@ jobs:
           CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
           CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: pnpm --filter @gap/db test:model-lookup
-      # The mutation tests disable each trigger in turn and assert the row it should
-      # reject is rejected, then restore. Not wired before: the job ran the constraint
-      # tests and the rollback test only, so a trigger that stopped enforcing anything
-      # stayed green. It is red today (84 of 87, three 0008 triggers absent) and is
-      # expected to stay red until that decision lands; a gate that is red for a real
-      # reason is worth more than one that is not run.
+      # The mutation tests disable each of the five Stage 04 guards (migrations
+      # 0004/0005) in turn and require the constraint suite
+      # (CONSTRAINT_TESTS_EXPECTED rows) to notice, then restore on a fresh
+      # database and require every row to pass. Wired here so a trigger that
+      # stops enforcing anything turns this job red instead of staying green.
       - run: pnpm --filter @gap/db test:mutations
       - run: pnpm db:rollback:test
       # The licence function and the constraint the 0018 down/up pair has to leave intact.

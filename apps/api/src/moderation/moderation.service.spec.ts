@@ -248,10 +248,18 @@ describe('part-offer reports (بلاغات عروض)', () => {
     const out = await new ModerationService(db).resolveOfferReport(
       'mod-1',
       'rep-1',
-      { action: 'resolved', reason: 'confirmed scam', suspendOffer: true },
+      { action: 'resolved', comment: 'confirmed scam', suspendOffer: true },
       '',
     );
-    expect(out).toMatchObject({ status: 'resolved', offer_suspended: true });
+    expect(out).toMatchObject({
+      status: 'resolved',
+      reason: 'resolved',
+      resolution_reason: 'resolved',
+      comment: 'confirmed scam',
+      resolution_comment: 'confirmed scam',
+      offer_suspended: true,
+    });
+    expect(calls[4].params).toEqual(['rep-1', 'resolved', 'mod-1', 'confirmed scam']);
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
       'SELECT',
@@ -278,10 +286,13 @@ describe('part-offer reports (بلاغات عروض)', () => {
     const out = await new ModerationService(db).resolveOfferReport(
       'mod-1',
       'rep-1',
-      { action: 'dismissed', reason: 'price is correct', suspendOffer: true },
+      { action: 'dismissed', suspendOffer: true },
       '',
     );
     expect(out.offer_suspended).toBe(false);
+    expect(out.reason).toBe('dismissed');
+    expect(out.comment).toBeNull();
+    expect(calls[2].params).toEqual(['rep-1', 'dismissed', 'mod-1', null]);
     expect(calls.some((c) => c.sql.includes('UPDATE part_offers'))).toBe(false);
 
     const closed = fakeDb([() => [{ status: 'resolved', offer_id: 'offer-1' }]]);
@@ -289,7 +300,7 @@ describe('part-offer reports (بلاغات عروض)', () => {
       new ModerationService(closed.db).resolveOfferReport(
         'mod-1',
         'rep-1',
-        { action: 'dismissed', reason: 'second decision' },
+        { action: 'dismissed' },
         '',
       ),
     ).rejects.toMatchObject({ response: { code: 'INVALID_TRANSITION' } });

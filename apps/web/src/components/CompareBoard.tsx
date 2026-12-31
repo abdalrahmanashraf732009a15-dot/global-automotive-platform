@@ -11,10 +11,21 @@ export type CompareKey =
   | 'year'
   | 'trim'
   | 'bodyStyle'
+  | 'segment'
+  | 'engineName'
   | 'powerHp'
+  | 'powerKw'
   | 'torqueNm'
   | 'displacementCc'
   | 'cylinders'
+  | 'fuelType'
+  | 'transmission'
+  | 'transmissionGears'
+  | 'drivetrain'
+  | 'zeroToHundred'
+  | 'topSpeedKmh'
+  | 'seats'
+  | 'doors'
   | 'lengthMm'
   | 'widthMm'
   | 'heightMm'
@@ -24,10 +35,21 @@ const SECTION_OF: Record<CompareKey, 'identity' | 'engine' | 'dimensions'> = {
   year: 'identity',
   trim: 'identity',
   bodyStyle: 'identity',
+  segment: 'identity',
+  engineName: 'engine',
   powerHp: 'engine',
+  powerKw: 'engine',
   torqueNm: 'engine',
   displacementCc: 'engine',
   cylinders: 'engine',
+  fuelType: 'engine',
+  transmission: 'engine',
+  transmissionGears: 'engine',
+  drivetrain: 'engine',
+  zeroToHundred: 'engine',
+  topSpeedKmh: 'engine',
+  seats: 'dimensions',
+  doors: 'dimensions',
   lengthMm: 'dimensions',
   widthMm: 'dimensions',
   heightMm: 'dimensions',
@@ -38,10 +60,16 @@ const SECTION_OF: Record<CompareKey, 'identity' | 'engine' | 'dimensions'> = {
    design's "best" mark; a row like body style has no better and no worse. */
 const HIGHER_IS_BETTER = new Set<CompareKey>([
   'powerHp',
+  'powerKw',
   'torqueNm',
   'displacementCc',
+  'topSpeedKmh',
   'wheelbaseMm',
 ]);
+
+/* The one row where smaller wins: 0-100 seconds. Marking the largest time
+   "best" would praise the slowest car. */
+const LOWER_IS_BETTER = new Set<CompareKey>(['zeroToHundred']);
 
 type Labels = {
   /* A template with {count} in it: a function cannot cross into the browser. */
@@ -172,13 +200,18 @@ export function CompareBoard({
       const values = cars.map((c) => c[f.key] ?? null);
       const differs = new Set(values.map((v) => String(v ?? ''))).size > 1;
       const numbers = values.filter((v): v is number => typeof v === 'number');
-      const best = HIGHER_IS_BETTER.has(f.key) && numbers.length >= 2 ? Math.max(...numbers) : null;
+      const best =
+        numbers.length >= 2 && HIGHER_IS_BETTER.has(f.key)
+          ? Math.max(...numbers)
+          : numbers.length >= 2 && LOWER_IS_BETTER.has(f.key)
+            ? Math.min(...numbers)
+            : null;
       return { ...f, values, differs, best };
     });
 
   /* A year and a cylinder count are identifiers, not quantities: they never take a
      thousands separator. */
-  const plain = new Set<CompareKey>(['year', 'cylinders']);
+  const plain = new Set<CompareKey>(['year', 'cylinders', 'transmissionGears', 'seats', 'doors']);
   const format = (key: CompareKey, val: string | number | null | undefined) => {
     if (val === null || val === undefined || val === '') return null;
     return typeof val === 'number' && !plain.has(key) ? val.toLocaleString('en-US') : String(val);

@@ -214,9 +214,12 @@ export interface CatalogAliases {
 export interface Comments {
   body: string;
   created_at: Generated<Timestamp>;
+  held_at: Timestamp | null;
   id: Generated<string>;
   parent_comment_id: string | null;
   post_id: string;
+  spam_reasons: Generated<Json>;
+  spam_score: Generated<number>;
   status: Generated<string>;
   updated_at: Generated<Timestamp>;
   user_id: string;
@@ -225,14 +228,34 @@ export interface Comments {
 export interface CommunityPosts {
   body: string | null;
   created_at: Generated<Timestamp>;
+  held_at: Timestamp | null;
   id: Generated<string>;
+  image_alt: string | null;
+  image_url: string | null;
   post_type: string;
   saved_build_id: string | null;
+  spam_reasons: Generated<Json>;
+  spam_score: Generated<number>;
   status: Generated<string>;
   title: string | null;
   updated_at: Generated<Timestamp>;
   user_id: string;
   visibility: Generated<Visibility>;
+}
+
+export interface CommunityReports {
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  post_id: string;
+  reason: string;
+  reporter_id: string;
+  status: Generated<string>;
+}
+
+export interface CommunitySaves {
+  created_at: Generated<Timestamp>;
+  post_id: string;
+  user_id: string;
 }
 
 export interface Companies {
@@ -302,6 +325,10 @@ export interface CompatibilityRecords {
   fitment_notes: string | null;
   generation_id: string | null;
   id: Generated<string>;
+  /**
+   * True for transferred/unverified claims (the 9,521 NGK/ATE catalogue claims) kept as reference and suggestions only; never shown as a verified or guaranteed fitment. Cleared only when a reviewer verifies the row through fn_approve_verified.
+   */
+  is_reference_only: Generated<boolean>;
   product_id: string;
   production_year_id: string | null;
   /**
@@ -651,6 +678,15 @@ export interface MediaAssets {
   width: number | null;
 }
 
+export interface NewsletterSubscriptions {
+  created_at: Generated<Timestamp>;
+  email: string;
+  id: Generated<string>;
+  locale_code: string | null;
+  status: Generated<string>;
+  updated_at: Generated<Timestamp>;
+}
+
 export interface NotificationPreferences {
   /**
    * A saved build finished, failed, or was compared. Default on: it is part of the feature the user used.
@@ -718,6 +754,122 @@ export interface Orders {
   total_amount: Numeric;
   updated_at: Generated<Timestamp>;
   user_id: string;
+}
+
+export interface PartDefinitions {
+  alternate_numbers: Generated<string[]>;
+  country_of_origin: string | null;
+  created_at: Generated<Timestamp>;
+  created_by_seller_id: string | null;
+  description: string | null;
+  fingerprint: string;
+  guided_fields: Generated<Json>;
+  id: Generated<string>;
+  manufacture_year: number | null;
+  manufacturer: string;
+  manufacturer_number: string | null;
+  manufacturer_number_norm: string | null;
+  market_name: string;
+  no_visible_number: Generated<boolean>;
+  notes: string | null;
+  oem_number: string | null;
+  oem_number_norm: string | null;
+  other_fitments: string | null;
+  part_model: string | null;
+  part_type_code: string;
+  updated_at: Generated<Timestamp>;
+}
+
+export interface PartFitments {
+  car_brand: string;
+  car_model: string;
+  created_at: Generated<Timestamp>;
+  definition_id: string;
+  engine: string | null;
+  generation: string | null;
+  id: Generated<string>;
+  is_exclusion: Generated<boolean>;
+  is_reference_only: Generated<boolean>;
+  mounting_position: string | null;
+  reviewed_at: Timestamp | null;
+  reviewed_by: string | null;
+  source_note: string | null;
+  trim: string | null;
+  trust_level: Generated<string>;
+  updated_at: Generated<Timestamp>;
+  year_from: number | null;
+  year_to: number | null;
+}
+
+export interface PartOfferPhotos {
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  kind: string;
+  offer_id: string;
+  sort_order: Generated<number>;
+  url: string;
+}
+
+export interface PartOfferReports {
+  category: string;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  offer_id: string;
+  reason: string;
+  reporter_id: string;
+  resolution_reason: string | null;
+  resolved_at: Timestamp | null;
+  resolved_by: string | null;
+  status: Generated<string>;
+}
+
+export interface PartOffers {
+  city: string;
+  completeness: Generated<number>;
+  condition: Generated<string>;
+  contact_phone: string;
+  contact_whatsapp: string | null;
+  created_at: Generated<Timestamp>;
+  currency_code: Generated<string>;
+  definition_id: string;
+  delivery_available: Generated<boolean>;
+  delivery_note: string | null;
+  expires_at: Timestamp | null;
+  id: Generated<string>;
+  last_confirmed_at: Timestamp | null;
+  pickup_available: Generated<boolean>;
+  price_amount: Numeric;
+  published_at: Timestamp | null;
+  quantity: Generated<number>;
+  review_note: string | null;
+  reviewed_at: Timestamp | null;
+  reviewed_by: string | null;
+  seller_id: string;
+  sold_at: Timestamp | null;
+  spam_reasons: Generated<Json>;
+  spam_score: Generated<number>;
+  status: Generated<string>;
+  stricter_review: Generated<boolean>;
+  updated_at: Generated<Timestamp>;
+  warranty: string | null;
+}
+
+export interface PartSynonyms {
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  part_type_code: string;
+  term: string;
+  term_normalized: string;
+}
+
+export interface PartTypes {
+  code: string;
+  created_at: Generated<Timestamp>;
+  guided_fields: Generated<Json>;
+  name_ar: string;
+  name_en: string;
+  sort_order: Generated<number>;
+  updated_at: Generated<Timestamp>;
 }
 
 export interface Payments {
@@ -903,19 +1055,33 @@ export interface SavedBuilds {
 }
 
 export interface Sellers {
+  address: string | null;
+  approved_at: Timestamp | null;
+  city: string | null;
   country_code: string | null;
   created_at: Generated<Timestamp>;
+  description: string | null;
   display_name: string;
   id: Generated<string>;
   legal_name: string | null;
+  phone: string | null;
   rating_avg: Numeric | null;
+  slug: string | null;
+  /**
+   * pending / approved / suspended. Only an approved dealer may publish; the public dealer page shows approved dealers only. No in-site payment or commission in this phase: the buyer contacts the dealer directly.
+   */
   status: Generated<string>;
   updated_at: Generated<Timestamp>;
   user_id: string;
+  whatsapp: string | null;
 }
 
 export interface ServiceCenters {
   address: string | null;
+  /**
+   * Approved badges only; directory opens with approved rows.
+   */
+  badges: Generated<string[]>;
   brand_id: string | null;
   city: string | null;
   /**
@@ -930,7 +1096,16 @@ export interface ServiceCenters {
   market_code: string;
   name: string;
   name_ar: string | null;
+  /**
+   * Opening hours by weekday; empty means unpublished, never invented.
+   */
+  opening_hours: Generated<Json>;
   phone: string | null;
+  reviewer_id: string | null;
+  /**
+   * Services offered, from source evidence only.
+   */
+  services: Generated<string[]>;
   source_fetched_at: Timestamp | null;
   source_id: string;
   source_note: string | null;
@@ -1064,6 +1239,21 @@ export interface UserAccounts {
    * The same account_status enum users.status uses, so the two cannot drift in meaning.
    */
   status: Generated<AccountStatus>;
+}
+
+export interface UserPenalties {
+  created_at: Generated<Timestamp>;
+  expires_at: Timestamp | null;
+  id: Generated<string>;
+  issued_by: string;
+  level: string;
+  reason: string;
+  revoke_reason: string | null;
+  revoked_at: Timestamp | null;
+  revoked_by: string | null;
+  starts_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
+  user_id: string;
 }
 
 export interface UserProfiles {
@@ -1472,6 +1662,10 @@ export interface VerificationAudit {
    */
   reviewer: string | null;
   /**
+   * Reviewer user uuid link; reviewer text kept for legacy/system actors.
+   */
+  reviewer_id: string | null;
+  /**
    * Physical table the record lives in (e.g. vehicle_configurations). No FK: the trail covers many tables.
    */
   table_name: string;
@@ -1492,6 +1686,8 @@ export interface DB {
   catalog_aliases: CatalogAliases;
   comments: Comments;
   community_posts: CommunityPosts;
+  community_reports: CommunityReports;
+  community_saves: CommunitySaves;
   companies: Companies;
   company_outreach: CompanyOutreach;
   compatibility_records: CompatibilityRecords;
@@ -1518,11 +1714,19 @@ export interface DB {
   markets: Markets;
   materials: Materials;
   media_assets: MediaAssets;
+  newsletter_subscriptions: NewsletterSubscriptions;
   notification_preferences: NotificationPreferences;
   notifications: Notifications;
   oauth_accounts: OauthAccounts;
   order_items: OrderItems;
   orders: Orders;
+  part_definitions: PartDefinitions;
+  part_fitments: PartFitments;
+  part_offer_photos: PartOfferPhotos;
+  part_offer_reports: PartOfferReports;
+  part_offers: PartOffers;
+  part_synonyms: PartSynonyms;
+  part_types: PartTypes;
   payments: Payments;
   pgmigrations: Pgmigrations;
   product_brands: ProductBrands;
@@ -1543,6 +1747,7 @@ export interface DB {
   transmissions: Transmissions;
   trims: Trims;
   user_accounts: UserAccounts;
+  user_penalties: UserPenalties;
   user_profiles: UserProfiles;
   user_roles: UserRoles;
   user_vehicles: UserVehicles;

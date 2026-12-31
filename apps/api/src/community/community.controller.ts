@@ -10,7 +10,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import {
   IsEmail,
   IsIn,
@@ -22,6 +22,18 @@ import {
 } from 'class-validator';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CommunityService } from './community.service';
+import {
+  CommunityComment,
+  CommunityFeed,
+  CreatedComment,
+  CreatedPost,
+  DeletedPost,
+  LikedPost,
+  NewsletterSubscription,
+  NewsletterUnsubscribed,
+  ReportedPost,
+  SavedPost,
+} from './community.types';
 
 class CreatePostDto {
   @IsString() @MinLength(1) @MaxLength(2000) body!: string;
@@ -47,6 +59,7 @@ class NewsletterDto {
 export class CommunityController {
   constructor(private readonly community: CommunityService) {}
   @Get('posts')
+  @ApiOkResponse({ type: CommunityFeed })
   feed(
     @Query('sort') sort?: string,
     @Query('limit') limit?: string,
@@ -60,19 +73,24 @@ export class CommunityController {
   }
   @Post('posts')
   @UseGuards(JwtAuthGuard)
+  @ApiCreatedResponse({ type: CreatedPost })
   create(@Req() req: AuthedRequest, @Body() dto: CreatePostDto) {
     return this.community.create(req.user.sub, dto.body, dto.imageUrl, dto.imageAlt);
   }
   @Post('posts/:id/like')
   @UseGuards(JwtAuthGuard)
+  @ApiCreatedResponse({ type: LikedPost })
   like(@Req() req: AuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
     return this.community.like(req.user.sub, id);
   }
-  @Get('posts/:id/comments') comments(@Param('id', ParseUUIDPipe) id: string) {
+  @Get('posts/:id/comments')
+  @ApiOkResponse({ type: CommunityComment, isArray: true })
+  comments(@Param('id', ParseUUIDPipe) id: string) {
     return this.community.comments(id);
   }
   @Post('posts/:id/comments')
   @UseGuards(JwtAuthGuard)
+  @ApiCreatedResponse({ type: CreatedComment })
   comment(
     @Req() req: AuthedRequest,
     @Param('id', ParseUUIDPipe) id: string,
@@ -82,11 +100,13 @@ export class CommunityController {
   }
   @Post('posts/:id/save')
   @UseGuards(JwtAuthGuard)
+  @ApiCreatedResponse({ type: SavedPost })
   save(@Req() req: AuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
     return this.community.save(req.user.sub, id);
   }
   @Post('posts/:id/report')
   @UseGuards(JwtAuthGuard)
+  @ApiCreatedResponse({ type: ReportedPost })
   report(
     @Req() req: AuthedRequest,
     @Param('id', ParseUUIDPipe) id: string,
@@ -96,6 +116,7 @@ export class CommunityController {
   }
   @Delete('posts/:id')
   @UseGuards(JwtAuthGuard)
+  @ApiOkResponse({ type: DeletedPost })
   remove(@Req() req: AuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
     return this.community.remove(req.user.sub, id);
   }
@@ -105,10 +126,14 @@ export class CommunityController {
 @Controller('newsletter')
 export class NewsletterController {
   constructor(private readonly community: CommunityService) {}
-  @Post('subscribe') subscribe(@Body() dto: NewsletterDto) {
+  @Post('subscribe')
+  @ApiCreatedResponse({ type: NewsletterSubscription })
+  subscribe(@Body() dto: NewsletterDto) {
     return this.community.subscribe(dto.email, dto.locale);
   }
-  @Post('unsubscribe') unsubscribe(@Body() dto: NewsletterDto) {
+  @Post('unsubscribe')
+  @ApiCreatedResponse({ type: NewsletterUnsubscribed })
+  unsubscribe(@Body() dto: NewsletterDto) {
     return this.community.unsubscribe(dto.email);
   }
 }

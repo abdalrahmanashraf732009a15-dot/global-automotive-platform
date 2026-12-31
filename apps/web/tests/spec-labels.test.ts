@@ -200,3 +200,16 @@ test('a known value is resolved through the translator, and isolated only when L
   const english = shown('fuel', 'plug_in_hybrid', 'en');
   assert.deepEqual(english, { text: 'plug-in hybrid', isolated: 'plug-in hybrid' });
 });
+
+test('aspiration and segment resolve to approved labels in both locales', () => {
+  assert.equal(ar(specLabel('aspiration', 'naturally_aspirated', 'ar')), 'تنفس طبيعي');
+  assert.equal(ar(specLabel('aspiration', 'turbocharged', 'ar')), 'تيربو');
+  assert.equal(en(specLabel('aspiration', 'supercharged', 'en')), 'supercharged');
+  assert.equal(ar(specLabel('segment', 'economy', 'ar')), 'اقتصادية');
+  assert.equal(ar(specLabel('segment', 'mid', 'ar')), 'متوسطة');
+  assert.equal(en(specLabel('segment', 'luxury', 'en')), 'luxury');
+  assert.deepEqual(unlabelled('aspiration', ['turbocharged', 'electric_motor']), [
+    'electric_motor',
+  ]);
+  assert.deepEqual(unlabelled('segment', ['mid', 'supercar']), ['supercar']);
+});

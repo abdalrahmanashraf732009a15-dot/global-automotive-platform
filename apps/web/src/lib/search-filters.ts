@@ -51,7 +51,11 @@ export interface SearchFilters {
   q: string;
   make: string;
   model: string;
-  year: string;
+  /** Model-year window, '' for an open end. The catalogue page has always
+   *  offered a range; search offered one exact year, so "2020 or newer" was
+   *  unaskable here. A legacy `year=` link reads as both ends at that year. */
+  yearFrom: string;
+  yearTo: string;
   body: string;
   fuel: string;
   transmission: string;
@@ -77,7 +81,8 @@ export const EMPTY_SEARCH: SearchFilters = {
   q: '',
   make: '',
   model: '',
-  year: '',
+  yearFrom: '',
+  yearTo: '',
   body: '',
   fuel: '',
   transmission: '',
@@ -167,6 +172,18 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
      too, and the model stays: it is still a lawful cross-brand filter. */
   const pairModel = pair ? (SLUG.test(pair[1] ?? '') ? pair[1] : '') : '';
   const pairMake = pair && pairModel && SLUG.test(pair[0]) ? pair[0] : '';
+  const legacyYear = matching(raw.year, YEAR);
+  const askedFrom = matching(raw.yearFrom, YEAR);
+  const askedTo = matching(raw.yearTo, YEAR);
+  /* Explicit bounds win over the legacy exact year; with neither bound, the
+     legacy year is the whole window. A reversed window is read as the
+     window, the catalogue page's rule for the same fields. */
+  const [yearFrom, yearTo] =
+    askedFrom || askedTo
+      ? askedFrom && askedTo && askedFrom > askedTo
+        ? [askedTo, askedFrom]
+        : [askedFrom, askedTo]
+      : [legacyYear, legacyYear];
   const seats = integer(raw.minSeats);
   const doors = integer(raw.doors);
   const power = integer(raw.minPower);
@@ -175,7 +192,8 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
     q: text(raw.q, MAX_QUERY),
     make: slug(raw.make) || pairMake,
     model: unreadablePair ? '' : pair ? pairModel : slug(rawModel),
-    year: matching(raw.year, YEAR),
+    yearFrom,
+    yearTo,
     /* `body` is exact on the API and capped at 32 characters there, unlike the
        64 a make or model slug may carry. */
     body: slug(raw.body, 32),
@@ -208,7 +226,12 @@ export function toSearchParams(filters: SearchFilters): URLSearchParams {
   if (filters.q) params.set('q', filters.q);
   if (filters.make) params.set('make', filters.make);
   if (filters.model) params.set('model', filters.model);
-  if (filters.year) params.set('year', filters.year);
+  /* Equal ends are the old exact-year link, so they keep its spelling. */
+  if (filters.yearFrom && filters.yearFrom === filters.yearTo) params.set('year', filters.yearFrom);
+  else {
+    if (filters.yearFrom) params.set('yearFrom', filters.yearFrom);
+    if (filters.yearTo) params.set('yearTo', filters.yearTo);
+  }
   if (filters.body) params.set('body', filters.body);
   if (filters.fuel) params.set('fuel', filters.fuel);
   if (filters.transmission) params.set('transmission', filters.transmission);
@@ -240,7 +263,8 @@ export function hasActiveFilters(filters: SearchFilters): boolean {
     filters.q ||
     filters.make ||
     filters.model ||
-    filters.year ||
+    filters.yearFrom ||
+    filters.yearTo ||
     filters.body ||
     filters.fuel ||
     filters.transmission ||
@@ -258,7 +282,8 @@ export interface VehicleQuery {
   q?: string;
   make?: string;
   model?: string;
-  year?: number;
+  yearFrom?: number;
+  yearTo?: number;
   body?: string;
   fuel?: string;
   transmission?: string;
@@ -277,7 +302,8 @@ export function apiQuery(filters: SearchFilters, take: number = PAGE_SIZE): Vehi
   if (filters.q) query.q = filters.q;
   if (filters.make) query.make = filters.make;
   if (filters.model) query.model = filters.model;
-  if (filters.year) query.year = Number(filters.year);
+  if (filters.yearFrom) query.yearFrom = Number(filters.yearFrom);
+  if (filters.yearTo) query.yearTo = Number(filters.yearTo);
   if (filters.body) query.body = filters.body;
   if (filters.fuel) query.fuel = filters.fuel;
   if (filters.transmission) query.transmission = filters.transmission;

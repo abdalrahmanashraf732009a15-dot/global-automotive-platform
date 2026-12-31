@@ -213,6 +213,25 @@ describe('API contract vs apps/api/openapi.json', () => {
     expect(ok ? null : `${method} ${path} -> ${status}: ${ajv.errorsText()}`).toBeNull();
   };
 
+  /* The photo-serve operations answer the image itself, not JSON: the
+     documented schema is the binary string under the image content types.
+     Exercising one means the bytes and the content type are what the
+     document declares, which is checked here instead of through ajv. */
+  const checkBinary = (path: string, res: request.Response) => {
+    const documented = servedPath(path);
+    covered.add(`GET ${documented}`);
+    exercised.add(`GET ${documented} 200`);
+    const op = committed.paths[documented]?.get as
+      | { responses?: Record<string, { content?: Record<string, { schema?: unknown }> }> }
+      | undefined;
+    expect(op).toBeDefined();
+    const content = op?.responses?.['200']?.content ?? {};
+    expect(content['image/png']?.schema).toEqual({ type: 'string', format: 'binary' });
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('image/png');
+    expect(res.body.length).toBeGreaterThan(0);
+  };
+
   it('every documented route responds as documented', async () => {
     const http = app.getHttpServer();
     const bearer = (t: string) => ({ Authorization: `Bearer ${t}` });
@@ -234,15 +253,20 @@ describe('API contract vs apps/api/openapi.json', () => {
     const found = await request(http).get(v1('/search?q=toyota')).expect(200);
     check('GET', '/search', 200, found.body);
 
-    /* The catalogue page's own controls. The six keys are the whole answer: a
-       seventh would be a contract change the document does not describe. */
+    /* The catalogue page's own controls. The eleven keys are the whole answer: a
+       twelfth would be a contract change the document does not describe. */
     const facets = await request(http).get(v1('/catalogue/facets')).expect(200);
     check('GET', '/catalogue/facets', 200, facets.body);
     expect(Object.keys(facets.body).sort()).toEqual([
       'bodies',
+      'categories',
+      'doors',
+      'drivetrains',
       'fuels',
       'makes',
+      'maxPower',
       'models',
+      'seats',
       'transmissions',
       'years',
     ]);
@@ -471,6 +495,272 @@ describe('API contract vs apps/api/openapi.json', () => {
       .set(bearer(adminTok))
       .expect(200);
     check('GET', '/admin/companies/outreach/queue', 200, queue.body);
+
+    // Parts marketplace, community, newsletter and service centres: the
+    // operations the approved design added. They are exercised end to end
+    // here - dealer profile, admin approval, offer draft to sold, the
+    // public reads, and a community post through like/comment/save/report -
+    // so every documented response is validated against a real body, and
+    // the fixtures are removed again at the end of the block.
+    {
+      const pngBytes = await png();
+      const uploadPhoto = async (path: string, token: string) => {
+        const res = await request(http)
+          .post(v1(path))
+          .set(bearer(token))
+          .attach('file', pngBytes, 'contract.png')
+          .expect(201);
+        check('POST', path, 201, res.body);
+        return res.body as { url: string; key: string };
+      };
+      const servePhoto = async (documented: string, url: string) => {
+        const res = await request(http)
+          .get(v1(url))
+          .buffer(true)
+          .parse((response, callback) => {
+            const chunks: Buffer[] = [];
+            response.on('data', (chunk: Buffer) => chunks.push(chunk));
+            response.on('end', () => callback(null, Buffer.concat(chunks)));
+          })
+          .expect(200);
+        checkBinary(documented, res);
+      };
+
+      const types = await request(http).get(v1('/part-offers/types')).expect(200);
+      check('GET', '/part-offers/types', 200, types.body);
+      const suggestions = await request(http)
+        .get(v1('/part-offers/suggestions?q=contract'))
+        .expect(200);
+      check('GET', '/part-offers/suggestions', 200, suggestions.body);
+      const centers = await request(http).get(v1('/service-centers')).expect(200);
+      check('GET', '/service-centers', 200, centers.body);
+
+      const profile = await request(http)
+        .post(v1('/part-dealers/me'))
+        .set(bearer(userTok))
+        .send({
+          displayName: 'Contract Dealer',
+          city: 'Cairo',
+          address: '1 Contract St',
+          phone: '01000000000',
+          whatsapp: '01000000000',
+          description: 'Contract fixture dealer.',
+        })
+        .expect(201);
+      check('POST', '/part-dealers/me', 201, profile.body);
+      const dealerQueue = await request(http)
+        .get(v1('/admin/part-offers/dealers/queue'))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/part-offers/dealers/queue', 200, dealerQueue.body);
+      const dealerReview = await request(http)
+        .post(v1(`/admin/part-offers/dealers/${profile.body.id}/review`))
+        .set(bearer(adminTok))
+        .send({ action: 'approve' })
+        .expect(201);
+      check('POST', '/admin/part-offers/dealers/{id}/review', 201, dealerReview.body);
+
+      const partPhoto = await uploadPhoto('/part-offers/photos/upload', userTok);
+      const created = await request(http)
+        .post(v1('/part-offers'))
+        .set(bearer(userTok))
+        .send({
+          partTypeCode: 'spark-plug',
+          marketName: 'بوجيهات',
+          manufacturer: 'ContractNGK',
+          partModel: 'BKR6E',
+          manufacturerNumber: 'BKR6E-11',
+          oemNumber: '22401-1P115',
+          alternateNumbers: ['ALT-CONTRACT'],
+          countryOfOrigin: 'Japan',
+          manufactureYear: 2024,
+          description: 'Contract fixture offer.',
+          notes: 'Contract note.',
+          guidedFields: { threadSize: 'M14' },
+          fitments: [
+            {
+              carBrand: 'Toyota',
+              carModel: 'Corolla',
+              yearFrom: 2015,
+              yearTo: 2020,
+              engine: '1.6',
+              trim: 'GLI',
+              mountingPosition: 'front',
+            },
+          ],
+          photos: [
+            { kind: 'full', url: partPhoto.url },
+            { kind: 'label', url: partPhoto.url },
+            { kind: 'mounting', url: partPhoto.url },
+          ],
+          condition: 'new',
+          quantity: 4,
+          priceAmount: 350,
+          currencyCode: 'EGP',
+          city: 'Cairo',
+          pickupAvailable: true,
+          deliveryAvailable: true,
+          deliveryNote: 'Contract delivery.',
+          warranty: 'Contract warranty.',
+          contactPhone: '01000000000',
+          contactWhatsapp: '01000000000',
+          saveAsDraft: true,
+        })
+        .expect(201);
+      check('POST', '/part-offers', 201, created.body);
+      const offerId = created.body.id as string;
+
+      const mine = await request(http)
+        .get(v1('/part-dealers/me/offers'))
+        .set(bearer(userTok))
+        .expect(200);
+      check('GET', '/part-dealers/me/offers', 200, mine.body);
+      const submitted = await request(http)
+        .post(v1(`/part-offers/${offerId}/submit`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/part-offers/{id}/submit', 201, submitted.body);
+      const reviewQueue = await request(http)
+        .get(v1('/admin/part-offers/review-queue'))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/part-offers/review-queue', 200, reviewQueue.body);
+      const adminDetail = await request(http)
+        .get(v1(`/admin/part-offers/${offerId}/detail`))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/part-offers/{id}/detail', 200, adminDetail.body);
+      const reviewed = await request(http)
+        .post(v1(`/admin/part-offers/${offerId}/review`))
+        .set(bearer(adminTok))
+        .send({ action: 'approve', oemChecked: true, note: 'Contract approval.' })
+        .expect(201);
+      check('POST', '/admin/part-offers/{id}/review', 201, reviewed.body);
+      const audit = await request(http)
+        .get(v1(`/admin/part-offers/${offerId}/audit`))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/part-offers/{id}/audit', 200, audit.body);
+
+      const search = await request(http).get(v1('/part-offers/search?q=ContractNGK')).expect(200);
+      check('GET', '/part-offers/search', 200, search.body);
+      const offerDetail = await request(http)
+        .get(v1(`/part-offers/${offerId}`))
+        .expect(200);
+      check('GET', '/part-offers/{id}', 200, offerDetail.body);
+      const dealerPage = await request(http)
+        .get(v1(`/part-dealers/${profile.body.slug}`))
+        .expect(200);
+      check('GET', '/part-dealers/{slug}', 200, dealerPage.body);
+      const confirmed = await request(http)
+        .post(v1(`/part-offers/${offerId}/confirm-availability`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/part-offers/{id}/confirm-availability', 201, confirmed.body);
+      const expired = await request(http)
+        .post(v1('/admin/part-offers/expire-stale'))
+        .set(bearer(adminTok))
+        .expect(201);
+      check('POST', '/admin/part-offers/expire-stale', 201, expired.body);
+      const sold = await request(http)
+        .post(v1(`/part-offers/${offerId}/sold`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/part-offers/{id}/sold', 201, sold.body);
+
+      await servePhoto('/part-offers/photos/parts/{dealer}/{name}', partPhoto.url);
+      const [, partOwner, partName] = partPhoto.key.split('/');
+      const partDeleted = await request(http)
+        .delete(v1(`/part-offers/photos/parts/${partOwner}/${partName}`))
+        .set(bearer(userTok))
+        .expect(200);
+      check('DELETE', '/part-offers/photos/parts/{dealer}/{name}', 200, partDeleted.body);
+
+      const communityPhoto = await uploadPhoto('/community/photos/upload', plainTok);
+      const post = await request(http)
+        .post(v1('/community/posts'))
+        .set(bearer(plainTok))
+        .send({
+          body: 'Contract community post.',
+          imageUrl: communityPhoto.url,
+          imageAlt: 'Contract photo',
+        })
+        .expect(201);
+      check('POST', '/community/posts', 201, post.body);
+      const newPostId = post.body.id as string;
+      const feed = await request(http).get(v1('/community/posts')).expect(200);
+      check('GET', '/community/posts', 200, feed.body);
+      const liked = await request(http)
+        .post(v1(`/community/posts/${newPostId}/like`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/community/posts/{id}/like', 201, liked.body);
+      const comment = await request(http)
+        .post(v1(`/community/posts/${newPostId}/comments`))
+        .set(bearer(userTok))
+        .send({ body: 'Contract comment.' })
+        .expect(201);
+      check('POST', '/community/posts/{id}/comments', 201, comment.body);
+      const comments = await request(http)
+        .get(v1(`/community/posts/${newPostId}/comments`))
+        .expect(200);
+      check('GET', '/community/posts/{id}/comments', 200, comments.body);
+      const saved = await request(http)
+        .post(v1(`/community/posts/${newPostId}/save`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/community/posts/{id}/save', 201, saved.body);
+      const reported = await request(http)
+        .post(v1(`/community/posts/${newPostId}/report`))
+        .set(bearer(userTok))
+        .send({ reason: 'Contract report.' })
+        .expect(201);
+      check('POST', '/community/posts/{id}/report', 201, reported.body);
+      await servePhoto('/community/photos/community/{user}/{name}', communityPhoto.url);
+      const [, communityOwner, communityName] = communityPhoto.key.split('/');
+      const communityDeleted = await request(http)
+        .delete(v1(`/community/photos/community/${communityOwner}/${communityName}`))
+        .set(bearer(plainTok))
+        .expect(200);
+      check('DELETE', '/community/photos/community/{user}/{name}', 200, communityDeleted.body);
+      const removed = await request(http)
+        .delete(v1(`/community/posts/${newPostId}`))
+        .set(bearer(plainTok))
+        .expect(200);
+      check('DELETE', '/community/posts/{id}', 200, removed.body);
+
+      const subscribed = await request(http)
+        .post(v1('/newsletter/subscribe'))
+        .send({ email: 'contract-newsletter@j7.test', locale: 'ar' })
+        .expect(201);
+      check('POST', '/newsletter/subscribe', 201, subscribed.body);
+      const unsubscribed = await request(http)
+        .post(v1('/newsletter/unsubscribe'))
+        .send({ email: 'contract-newsletter@j7.test' })
+        .expect(201);
+      check('POST', '/newsletter/unsubscribe', 201, unsubscribed.body);
+
+      // The fixtures go again, children before parents.
+      await db.query(`DELETE FROM audit_logs WHERE entity_id IN ($1, $2)`, [
+        offerId,
+        profile.body.id,
+      ]);
+      await db.query(`DELETE FROM part_offer_photos WHERE offer_id = $1`, [offerId]);
+      await db.query(`DELETE FROM part_offers WHERE id = $1`, [offerId]);
+      await db.query(`DELETE FROM part_fitments WHERE definition_id = $1`, [
+        created.body.definitionId,
+      ]);
+      await db.query(`DELETE FROM part_definitions WHERE id = $1`, [created.body.definitionId]);
+      await db.query(`DELETE FROM sellers WHERE id = $1`, [profile.body.id]);
+      await db.query(`DELETE FROM community_reports WHERE post_id = $1`, [newPostId]);
+      await db.query(`DELETE FROM community_saves WHERE post_id = $1`, [newPostId]);
+      await db.query(`DELETE FROM likes WHERE post_id = $1`, [newPostId]);
+      await db.query(`DELETE FROM comments WHERE post_id = $1`, [newPostId]);
+      await db.query(`DELETE FROM community_posts WHERE id = $1`, [newPostId]);
+      await db.query(`DELETE FROM newsletter_subscriptions WHERE email = $1`, [
+        'contract-newsletter@j7.test',
+      ]);
+    }
   }, 120_000);
 
   it('every documented error response is produced by the real API with the documented shape', async () => {

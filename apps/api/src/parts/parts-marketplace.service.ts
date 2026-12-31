@@ -357,7 +357,7 @@ export class PartsMarketplaceService implements OnModuleInit {
           `INSERT INTO part_fitments
              (definition_id, car_brand, car_model, year_from, year_to, generation,
               engine, trim, mounting_position, is_exclusion, trust_level, is_reference_only)
-           SELECT $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'dealer_claim',false
+           SELECT $1,$2::varchar,$3::varchar,$4::smallint,$5::smallint,$6::varchar,$7::varchar,$8::varchar,$9::varchar,$10::boolean,'dealer_claim',false
             WHERE NOT EXISTS (
               SELECT 1 FROM part_fitments
                WHERE definition_id = $1 AND car_brand = $2 AND car_model = $3
@@ -793,7 +793,7 @@ export class PartsMarketplaceService implements OnModuleInit {
       const rows = (
         await client.query(
           `UPDATE sellers
-              SET status = $2, approved_at = CASE WHEN $2 = 'approved' THEN now() ELSE approved_at END,
+              SET status = $2, approved_at = CASE WHEN $2::varchar = 'approved' THEN now() ELSE approved_at END,
                   updated_at = now()
             WHERE id = $1 RETURNING id, slug, display_name, status`,
           [dealerId, next],

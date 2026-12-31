@@ -1676,7 +1676,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DealerQueueItem"
+                  }
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1709,7 +1719,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewedDealer"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1723,7 +1740,14 @@
         "parameters": [],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpiredOffers"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1737,7 +1761,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewQueueItem"
+                  }
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1760,7 +1794,17 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferAuditEntry"
+                  }
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1783,7 +1827,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOfferDetail"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1816,7 +1867,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewedOffer"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2857,7 +2915,27 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "The stored photo itself (JPEG, PNG or WebP)",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2886,7 +2964,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedPhoto"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2900,7 +2985,14 @@
         "parameters": [],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadedPhoto"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2939,7 +3031,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityFeed"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2961,7 +3060,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedPost"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2984,7 +3090,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedPost"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3007,7 +3120,17 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommunityComment"
+                  }
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3038,7 +3161,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedComment"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3061,7 +3191,14 @@
         ],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LikedPost"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3094,7 +3231,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportedPost"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3117,7 +3261,14 @@
         ],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPost"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3696,7 +3847,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsletterSubscription"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3720,7 +3878,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsletterUnsubscribed"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3792,7 +3957,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DealerProfile"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3806,7 +3978,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MyOffer"
+                  }
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3829,7 +4011,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DealerPage"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3853,7 +4042,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedOffer"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3884,7 +4080,27 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "The stored photo itself (JPEG, PNG or WebP)",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3913,7 +4129,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedPhoto"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3927,7 +4150,14 @@
         "parameters": [],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadedPhoto"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3941,7 +4171,14 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferSearchResult"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3964,7 +4201,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferSuggestions"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3978,7 +4222,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartTypeInfo"
+                  }
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -4001,7 +4255,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferDetail"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -4024,7 +4285,14 @@
         ],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmedOffer"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -4142,7 +4410,14 @@
         ],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SoldOffer"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -4165,7 +4440,14 @@
         ],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmittedOffer"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -4637,7 +4919,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceCenterList"
+                }
+              }
+            }
           }
         },
         "summary": "List approved service centres with hours, services and badges",
@@ -5414,6 +5703,31 @@
           "createdAt"
         ]
       },
+      "AdminOfferDetail": {
+        "type": "object",
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/OfferDetailRow"
+          },
+          "fitments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferFitment"
+            }
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferPhoto"
+            }
+          }
+        },
+        "required": [
+          "offer",
+          "fitments",
+          "photos"
+        ]
+      },
       "AdminSummary": {
         "type": "object",
         "properties": {
@@ -6081,6 +6395,113 @@
         "type": "object",
         "properties": {}
       },
+      "CommunityComment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "body",
+          "created_at"
+        ]
+      },
+      "CommunityFeed": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommunityPost"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset",
+          "hasMore"
+        ]
+      },
+      "CommunityPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_alt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "like_count": {
+            "type": "number"
+          },
+          "comment_count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "image_url",
+          "image_alt",
+          "created_at",
+          "user_id",
+          "like_count",
+          "comment_count"
+        ]
+      },
       "CompaniesList": {
         "type": "object",
         "properties": {
@@ -6444,6 +6865,33 @@
           "nextFollowUpOn"
         ]
       },
+      "ConfirmedOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "last_confirmed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
       "ContactMessageCreated": {
         "type": "object",
         "properties": {
@@ -6685,6 +7133,143 @@
         "type": "object",
         "properties": {}
       },
+      "CreatedComment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "heldForReview": {
+            "type": "boolean"
+          },
+          "spamReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "status",
+          "created_at",
+          "heldForReview",
+          "spamReasons"
+        ]
+      },
+      "CreatedOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "definitionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "linkedToExistingDefinition": {
+            "type": "boolean"
+          },
+          "heldForReview": {
+            "type": "boolean"
+          },
+          "spamReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "completeness",
+          "stricter_review",
+          "definitionId",
+          "fingerprint",
+          "linkedToExistingDefinition",
+          "heldForReview",
+          "spamReasons"
+        ]
+      },
+      "CreatedPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_alt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "heldForReview": {
+            "type": "boolean"
+          },
+          "spamReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "image_url",
+          "image_alt",
+          "status",
+          "created_at",
+          "heldForReview",
+          "spamReasons"
+        ]
+      },
       "CurrencyItem": {
         "type": "object",
         "properties": {
@@ -6732,9 +7317,291 @@
           "currencies"
         ]
       },
+      "DealerPage": {
+        "type": "object",
+        "properties": {
+          "dealer": {
+            "$ref": "#/components/schemas/DealerPageInfo"
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DealerPageOffer"
+            }
+          },
+          "offerCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "dealer",
+          "offers",
+          "offerCount"
+        ]
+      },
+      "DealerPageInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rating_avg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "display_name",
+          "city",
+          "address",
+          "phone",
+          "whatsapp",
+          "description",
+          "rating_avg"
+        ]
+      },
+      "DealerPageOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "condition",
+          "price_amount",
+          "currency_code",
+          "city",
+          "completeness",
+          "expires_at",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number"
+        ]
+      },
+      "DealerProfile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "display_name",
+          "status",
+          "city",
+          "phone",
+          "whatsapp"
+        ]
+      },
       "DealerProfileDto": {
         "type": "object",
         "properties": {}
+      },
+      "DealerQueueItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "display_name",
+          "city",
+          "phone",
+          "whatsapp",
+          "status",
+          "created_at"
+        ]
+      },
+      "DeletedPhoto": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "key": {
+            "type": "string"
+          },
+          "detached": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "deleted",
+          "key",
+          "detached"
+        ]
+      },
+      "DeletedPost": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
+        ]
       },
       "ErrorResponse": {
         "type": "object",
@@ -6775,6 +7642,42 @@
           "timestamp"
         ]
       },
+      "ExpandedQuery": {
+        "type": "object",
+        "properties": {
+          "typeCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "numberCandidate": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "typeCodes",
+          "terms",
+          "numberCandidate"
+        ]
+      },
+      "ExpiredOffers": {
+        "type": "object",
+        "properties": {
+          "expired": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "expired"
+        ]
+      },
       "FacetMake": {
         "type": "object",
         "properties": {
@@ -6811,6 +7714,35 @@
           "name",
           "makeSlug",
           "makeName"
+        ]
+      },
+      "GuidedField": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "labelAr": {
+            "type": "string"
+          },
+          "labelEn": {
+            "type": "string"
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mounting": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "labelAr",
+          "labelEn",
+          "suggestions"
         ]
       },
       "HealthCheckDto": {
@@ -7122,6 +8054,21 @@
           "verified_at",
           "evidence_media_asset_id",
           "created_at"
+        ]
+      },
+      "LikedPost": {
+        "type": "object",
+        "properties": {
+          "liked": {
+            "type": "boolean"
+          },
+          "likeCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "liked",
+          "likeCount"
         ]
       },
       "LivenessResponse": {
@@ -7505,9 +8452,137 @@
           "items"
         ]
       },
+      "MyOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferPhotoRef"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "condition",
+          "price_amount",
+          "currency_code",
+          "city",
+          "completeness",
+          "stricter_review",
+          "review_note",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "photos"
+        ]
+      },
       "NewsletterDto": {
         "type": "object",
         "properties": {}
+      },
+      "NewsletterSubscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "status"
+        ]
+      },
+      "NewsletterUnsubscribed": {
+        "type": "object",
+        "properties": {
+          "unsubscribed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "unsubscribed"
+        ]
       },
       "NotificationPreferences": {
         "type": "object",
@@ -7539,6 +8614,463 @@
           "marketplaceUpdates",
           "productNews",
           "updatedAt"
+        ]
+      },
+      "OfferAuditEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actor_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "changes": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "actor_user_id",
+          "action",
+          "changes",
+          "created_at"
+        ]
+      },
+      "OfferDetail": {
+        "type": "object",
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/OfferDetailRow"
+          },
+          "fitments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferFitment"
+            }
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferPhoto"
+            }
+          },
+          "otherOffersForSamePart": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SiblingOffer"
+            }
+          }
+        },
+        "required": [
+          "offer",
+          "fitments",
+          "photos",
+          "otherOffersForSamePart"
+        ]
+      },
+      "OfferDetailRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "seller_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "pickup_available": {
+            "type": "boolean"
+          },
+          "delivery_available": {
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warranty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "contact_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewed_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "sold_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "spam_score": {
+            "type": "number"
+          },
+          "spam_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alternate_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country_of_origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacture_year": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "other_fitments": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guided_fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "dealer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_status": {
+            "type": "string"
+          },
+          "dealer_city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "definition_id",
+          "seller_id",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "pickup_available",
+          "delivery_available",
+          "delivery_note",
+          "warranty",
+          "contact_phone",
+          "contact_whatsapp",
+          "status",
+          "completeness",
+          "stricter_review",
+          "review_note",
+          "reviewed_by",
+          "reviewed_at",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "sold_at",
+          "created_at",
+          "updated_at",
+          "spam_score",
+          "spam_reasons",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "alternate_numbers",
+          "country_of_origin",
+          "manufacture_year",
+          "description",
+          "notes",
+          "other_fitments",
+          "guided_fields",
+          "no_visible_number",
+          "fingerprint",
+          "dealer_slug",
+          "dealer_name",
+          "dealer_city",
+          "dealer_phone",
+          "dealer_whatsapp"
+        ]
+      },
+      "OfferFitment": {
+        "type": "object",
+        "properties": {
+          "car_brand": {
+            "type": "string"
+          },
+          "car_model": {
+            "type": "string"
+          },
+          "year_from": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "year_to": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "generation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "engine": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trim": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mounting_position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_exclusion": {
+            "type": "boolean"
+          },
+          "trust_level": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "car_brand",
+          "car_model",
+          "year_from",
+          "year_to",
+          "generation",
+          "engine",
+          "trim",
+          "mounting_position",
+          "is_exclusion",
+          "trust_level"
+        ]
+      },
+      "OfferPhoto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "sort_order": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "url",
+          "sort_order"
+        ]
+      },
+      "OfferPhotoRef": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "url"
         ]
       },
       "OfferReportList": {
@@ -7609,6 +9141,216 @@
           "reason",
           "status",
           "created_at"
+        ]
+      },
+      "OfferSearchItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "pickup_available": {
+            "type": "boolean"
+          },
+          "delivery_available": {
+            "type": "boolean"
+          },
+          "warranty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "exact_number_match": {
+            "type": "boolean"
+          },
+          "trust_rank": {
+            "type": "number"
+          },
+          "photo_count": {
+            "type": "string"
+          },
+          "total_count": {
+            "type": "string"
+          },
+          "trustLevel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "pickup_available",
+          "delivery_available",
+          "warranty",
+          "completeness",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "definition_id",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "no_visible_number",
+          "dealer_slug",
+          "dealer_name",
+          "exact_number_match",
+          "trust_rank",
+          "photo_count",
+          "total_count",
+          "trustLevel"
+        ]
+      },
+      "OfferSearchResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferSearchItem"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "take": {
+            "type": "number"
+          },
+          "skip": {
+            "type": "number"
+          },
+          "expandedQuery": {
+            "$ref": "#/components/schemas/ExpandedQuery"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "take",
+          "skip",
+          "expandedQuery"
+        ]
+      },
+      "OfferSuggestions": {
+        "type": "object",
+        "properties": {
+          "manufacturers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "marketNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartTypeSummary"
+            }
+          }
+        },
+        "required": [
+          "manufacturers",
+          "marketNames",
+          "cities",
+          "types"
         ]
       },
       "OutreachFollowUp": {
@@ -7942,6 +9684,65 @@
           "categoryCode",
           "verificationStatus",
           "hasImage"
+        ]
+      },
+      "PartTypeInfo": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "synonyms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "guidedFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuidedField"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "nameAr",
+          "nameEn",
+          "synonyms",
+          "guidedFields"
+        ]
+      },
+      "PartTypeSummary": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "guidedFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuidedField"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "nameAr",
+          "nameEn",
+          "guidedFields"
         ]
       },
       "PenaltyList": {
@@ -8284,6 +10085,22 @@
           "items"
         ]
       },
+      "ReportedPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
       "ResolveOfferReportDto": {
         "type": "object",
         "properties": {
@@ -8465,6 +10282,175 @@
           "items"
         ]
       },
+      "ReviewQueueItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "spam_score": {
+            "type": "number"
+          },
+          "spam_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "dealer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_status": {
+            "type": "string"
+          },
+          "trust_rank": {
+            "type": "number"
+          },
+          "photo_count": {
+            "type": "string"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferPhotoRef"
+            }
+          },
+          "trustLevel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "completeness",
+          "stricter_review",
+          "spam_score",
+          "spam_reasons",
+          "review_note",
+          "reviewed_at",
+          "published_at",
+          "expires_at",
+          "created_at",
+          "definition_id",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "no_visible_number",
+          "dealer_id",
+          "dealer_slug",
+          "dealer_name",
+          "dealer_status",
+          "trust_rank",
+          "photo_count",
+          "photos",
+          "trustLevel"
+        ]
+      },
       "ReviewRow": {
         "type": "object",
         "properties": {
@@ -8569,6 +10555,60 @@
           "pending"
         ]
       },
+      "ReviewedDealer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "display_name",
+          "status"
+        ]
+      },
+      "ReviewedOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
       "RevokeLicenceResponse": {
         "type": "object",
         "properties": {
@@ -8627,6 +10667,17 @@
         "required": [
           "id",
           "sessionsRevoked"
+        ]
+      },
+      "SavedPost": {
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
         ]
       },
       "ScheduleFollowUpDto": {
@@ -8769,6 +10820,116 @@
           "items"
         ]
       },
+      "ServiceCenter": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "market_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "opening_hours": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "badges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification_status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "name_ar",
+          "market_code",
+          "city",
+          "address",
+          "phone",
+          "website",
+          "latitude",
+          "longitude",
+          "opening_hours",
+          "services",
+          "badges",
+          "verification_status"
+        ]
+      },
+      "ServiceCenterList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceCenter"
+            }
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "data",
+          "count"
+        ]
+      },
       "SetRolesDto": {
         "type": "object",
         "properties": {
@@ -8807,6 +10968,106 @@
           "roles"
         ]
       },
+      "SiblingOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "condition",
+          "price_amount",
+          "currency_code",
+          "city",
+          "completeness",
+          "expires_at",
+          "dealer_slug",
+          "dealer_name"
+        ]
+      },
+      "SoldOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "sold_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "sold_at"
+        ]
+      },
+      "SubmittedOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "heldForReview": {
+            "type": "boolean"
+          },
+          "spamReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "stricter_review",
+          "heldForReview",
+          "spamReasons"
+        ]
+      },
       "UpdateContactStatusDto": {
         "type": "object",
         "properties": {
@@ -8840,6 +11101,21 @@
             "type": "boolean"
           }
         }
+      },
+      "UploadedPhoto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "key"
+        ]
       },
       "VapidPublicKey": {
         "type": "object",

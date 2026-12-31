@@ -45,7 +45,7 @@ describe('CommunityService', () => {
     expect(out.status).toBe('held');
     expect(out.heldForReview).toBe(true);
     expect(out.spamReasons).toContain('many_links');
-    expect(calls.at(-1)?.[0] as string).toContain("CASE WHEN $5 = 'held'");
+    expect(calls.at(-1)?.[0] as string).toContain("CASE WHEN $5::varchar = 'held'");
   });
   it('refuses posting while suspended', async () => {
     penaltyRows = [

@@ -165,8 +165,15 @@ jobs:
         run: python3 tools/dataset/test_rowcounts.py
       - name: Dedupe provenance still matches the tree
         run: python3 tools/dataset/dedupe.py --check
+      # Same vendored openpyxl as the lint job's determinism step: without it this job
+      # used whatever openpyxl the runner happened to preinstall, and a different
+      # version rewrites docProps/app.xml, so the committed workbook never reproduced.
       - name: Regenerating the dataset changes nothing
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.py-deps
         run: |
+          python3 tools/ci/python-deps.py
+          python3 -c "import openpyxl; print('openpyxl', openpyxl.__version__, openpyxl.__file__)"
           python3 tools/dataset/export.py
           drift="$(git status --porcelain -- data)"
           if [ -n "$drift" ]; then

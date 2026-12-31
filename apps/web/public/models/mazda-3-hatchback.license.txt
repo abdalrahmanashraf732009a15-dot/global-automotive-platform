@@ -9,8 +9,8 @@ Commercial use is allowed; the author must be credited.
 
 Attribution: "Mazda 3 Hatchback vector" (https://sketchfab.com/3d-models/mazda-3-hatchback-vector-4a169a5dec9f4407a47aa9b74f6bf5e4) by Antonis_zks (https://sketchfab.com/Antonis_zks), licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-File: mazda-3-hatchback.high.glb (6,062,788 bytes)
-SHA-256: 045674fff700696502458de3fe2047136b57c0db87217f630f88a16a73ee1fd9
+File: mazda-3-hatchback.high.glb (1,597,540 bytes)
+SHA-256: 5fcfe77c6a1b098e7220f2d0931037a947e36992614a7822aa1dc48a758d7f5b
 Retrieved: 2026-12-31, without authentication, from the public TokyoRT
 assets-1 release archive (models/axela.glb):
 https://github.com/threert/TokyoRT/releases/download/assets-1/tokyort-assets-1.tar.xz
@@ -21,8 +21,12 @@ against the unauthenticated Sketchfab API model record on 2026-12-31
 (license slug "by", CC-BY-4.0, downloadable). The GLB's own asset.extras
 carries the same author, licence, source and title.
 
-Changes by VISION: none to the GLB bytes; the file was renamed from
-axela.glb to mazda-3-hatchback.high.glb. TokyoRT documents runtime changes
+Changes by VISION: the file was renamed from axela.glb to
+mazda-3-hatchback.high.glb, then optimised with glTF-Transform (dedup,
+weld, resample, prune of unused primitives/accessors,
+EXT_meshopt_compression quantize): 6,062,788 -> 1,597,540 bytes, same geometry,
+bounds and render vertex count, asset.extras attribution preserved. No
+simplification, no texture or material change. TokyoRT documents runtime changes
 in its own bake pipeline (scaling, turning, mirroring to right-hand drive,
 hidden faces dropped, textures turned into vertex colours, windows filled,
 Japanese number plates added); those are not applied to this file by VISION.

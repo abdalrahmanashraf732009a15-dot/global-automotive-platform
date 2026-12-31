@@ -50,7 +50,7 @@ export class CommunityService {
     const rows = await this.db.query(
       `INSERT INTO community_posts
          (user_id, post_type, body, image_url, image_alt, status, spam_score, spam_reasons, held_at)
-       VALUES ($1,'photo',$2,$3,$4,$5,$6,$7, CASE WHEN $5 = 'held' THEN now() END)
+       VALUES ($1,'photo',$2,$3,$4,$5,$6,$7, CASE WHEN $5::varchar = 'held' THEN now() END)
        RETURNING id, body, image_url, image_alt, status, created_at`,
       [
         userId,
@@ -94,7 +94,7 @@ export class CommunityService {
     const status = spam.held ? 'held' : 'published';
     const rows = await this.db.query(
       `INSERT INTO comments (post_id, user_id, body, status, spam_score, spam_reasons, held_at)
-       VALUES ($1,$2,$3,$4,$5,$6, CASE WHEN $4 = 'held' THEN now() END)
+       VALUES ($1,$2,$3,$4,$5,$6, CASE WHEN $4::varchar = 'held' THEN now() END)
        RETURNING id, body, status, created_at`,
       [postId, userId, body, status, spam.score, JSON.stringify(spam.reasons)],
     );

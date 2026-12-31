@@ -137,8 +137,15 @@ describe('the OpenAPI 3.1 contract', () => {
         if (codes.length === 0) problems.push(`${method.toUpperCase()} ${path}: no response`);
         for (const code of codes) {
           if (code === '204') continue;
-          if (!responses?.[code]?.content?.['application/json']?.schema) {
-            problems.push(`${method.toUpperCase()} ${path} ${code}: no JSON schema`);
+          /* A JSON answer must carry a JSON schema. The two photo-serve
+             operations answer the image itself, so their schema is the
+             binary string under the image content types they declare;
+             demanding a JSON schema there would document a body the
+             endpoint never sends. Either way a schema is required. */
+          const content = responses?.[code]?.content ?? {};
+          const hasSchema = Object.values(content).some((entry) => entry?.schema);
+          if (!hasSchema) {
+            problems.push(`${method.toUpperCase()} ${path} ${code}: no schema`);
           }
         }
       }

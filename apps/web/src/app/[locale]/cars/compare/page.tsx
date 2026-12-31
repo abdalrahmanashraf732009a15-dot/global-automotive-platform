@@ -9,6 +9,7 @@ import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import PageShell from '@/components/PageShell';
 import { parseCompareIds } from '@/lib/car-actions';
+import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -52,9 +53,25 @@ export default async function Compare({
      board used to apply in the browser: the render first, then the row's own
      catalogue picture, then the placeholder. The board is handed the finished
      photo and one boolean, never the display record. */
+  /* Enum-ish values print their approved label, not the record's raw word:
+     the board is a client component and cannot resolve message keys, so the
+     page localizes body/segment/fuel/drivetrain here. Transmission stays the
+     record's free text, per the spec-labels ruling. */
+  const specText = (kind: SpecKind, value: string | null | undefined) =>
+    value == null
+      ? null
+      : (resolveSpecLabel(specLabel(kind, value, locale === 'ar' ? 'ar' : 'en'), ui)?.text ??
+        value);
   const items = (await getAllVehicles()).map((v) => {
     const item = toCatalogueItem(v, display);
-    return { ...item, photo: item.photo ?? vehiclePhoto(item, display) };
+    return {
+      ...item,
+      bodyStyle: specText('body', item.bodyStyle),
+      segment: specText('segment', item.segment),
+      fuelType: specText('fuel', item.fuelType),
+      drivetrain: specText('drive', item.drivetrain),
+      photo: item.photo ?? vehiclePhoto(item, display),
+    };
   });
 
   /* "Popular comparisons": pairs the catalogue really carries, taken in catalogue
@@ -120,17 +137,28 @@ export default async function Compare({
           view: ui('viewDetails'),
           unavailable: ui('valueUnavailable'),
           fields: [
+            { label: t2('engine'), key: 'engineName' },
             { label: t2('power'), key: 'powerHp' },
+            { label: t2('powerKw'), key: 'powerKw' },
             { label: t2('torque'), key: 'torqueNm' },
             { label: t2('displacement'), key: 'displacementCc' },
             { label: t2('cylinders'), key: 'cylinders' },
+            { label: t2('fuel'), key: 'fuelType' },
+            { label: t2('transmission'), key: 'transmission' },
+            { label: t2('gears'), key: 'transmissionGears' },
+            { label: t2('drivetrain'), key: 'drivetrain' },
+            { label: ui('specZeroToHundred'), key: 'zeroToHundred' },
+            { label: t2('topSpeed'), key: 'topSpeedKmh' },
             { label: t2('length'), key: 'lengthMm' },
             { label: t2('width'), key: 'widthMm' },
             { label: t2('height'), key: 'heightMm' },
             { label: t2('wheelbase'), key: 'wheelbaseMm' },
+            { label: t2('seats'), key: 'seats' },
+            { label: t2('doors'), key: 'doors' },
             { label: t2('year'), key: 'year' },
             { label: t2('trim'), key: 'trim' },
             { label: t2('body'), key: 'bodyStyle' },
+            { label: t2('segment'), key: 'segment' },
           ],
         }}
       />

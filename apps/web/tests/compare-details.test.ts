@@ -94,3 +94,80 @@ test('search and compare count/state messages exist in both locales', () => {
     );
   }
 });
+
+test('the mapper carries the whole summary to the compare board', () => {
+  const card = toCatalogueItem(
+    summary({
+      engineName: '2.0 TSI',
+      powerKw: 180,
+      transmissionGears: 7,
+      drivetrainName: 'FWD',
+      seats: 5,
+      doors: 4,
+      topSpeedKmh: 250,
+      fuelType: 'petrol',
+      transmissionType: 'automatic',
+      acceleration0To100: 6.5,
+    }),
+    {},
+  );
+  assert.equal(card.engineName, '2.0 TSI');
+  assert.equal(card.powerKw, 180);
+  assert.equal(card.transmissionGears, 7);
+  assert.equal(card.drivetrain, 'FWD');
+  assert.equal(card.seats, 5);
+  assert.equal(card.doors, 4);
+  assert.equal(card.topSpeedKmh, 250);
+  const empty = toCatalogueItem(summary({}), {});
+  assert.equal(empty.powerKw, null);
+  assert.equal(empty.seats, null);
+  assert.equal(empty.topSpeedKmh, null);
+});
+
+test('the board marks the quickest 0-100 best, and the page localizes enum values', () => {
+  const board = readFileSync(
+    new URL('../src/components/CompareBoard.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(board.includes('LOWER_IS_BETTER'), 'a smaller 0-100 time can win');
+  assert.ok(board.includes('Math.min(...numbers)'), 'the minimum, not the maximum, is best');
+  const page = readFileSync(
+    new URL('../src/app/[locale]/cars/compare/page.tsx', import.meta.url),
+    'utf8',
+  );
+  for (const key of ['zeroToHundred', 'topSpeedKmh', 'seats', 'doors', 'segment']) {
+    assert.ok(page.includes(`key: '${key}'`), `compare field ${key} is handed to the board`);
+  }
+  assert.ok(page.includes("specText('fuel'"), 'fuel prints its approved label');
+  assert.ok(page.includes("specText('drive'"), 'drivetrain prints its approved label');
+});
+
+test('the car page states the whole detail record, not a subset', () => {
+  const page = readFileSync(
+    new URL('../src/app/[locale]/cars/[id]/page.tsx', import.meta.url),
+    'utf8',
+  );
+  for (const key of [
+    'engineLayout',
+    'aspiration',
+    'powerKw',
+    'maxRpm',
+    'emissions',
+    'gears',
+    'cargo',
+    'fuelTank',
+    'segment',
+  ]) {
+    assert.ok(page.includes(`t('${key}')`), `car page row ${key}`);
+  }
+  for (const locale of ['ar', 'en']) {
+    const messages = JSON.parse(
+      readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8'),
+    ) as { car: Record<string, string>; search: Record<string, string> };
+    for (const key of ['engineLayout', 'aspiration', 'powerKw', 'cargo', 'fuelTank', 'segment']) {
+      assert.equal(typeof messages.car[key], 'string', `${locale} car.${key}`);
+    }
+    assert.equal(typeof messages.search.yearFrom, 'string', `${locale} search.yearFrom`);
+    assert.equal(typeof messages.search.yearTo, 'string', `${locale} search.yearTo`);
+  }
+});

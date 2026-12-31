@@ -137,6 +137,21 @@ type View = {
   zeroTo100: number | null;
   topSpeed: number | null;
   weightKg: number | null;
+  /* The rest of the detail record the page used to drop: the engine's own
+     name/layout/aspiration, power in kW, the rev ceiling, the emissions
+     standard, the gearbox's gears and stated name, and the model's segment.
+     Every one is nullable in the record and stays null here. */
+  segment: string | null;
+  engineName: string | null;
+  engineLayout: string | null;
+  aspiration: string | null;
+  powerKw: number | null;
+  maxRpm: number | null;
+  emissions: string | null;
+  gears: number | null;
+  transmissionName: string | null;
+  cargoL: number | null;
+  fuelTankL: number | null;
   dims: {
     lengthMm: number | null;
     widthMm: number | null;
@@ -156,6 +171,7 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
   const engine = (v.engine ?? {}) as Record<string, unknown>;
   const dims = (v.dimensions ?? {}) as Record<string, unknown>;
   const num = (value: unknown) => (typeof value === 'number' ? value : null);
+  const str = (value: unknown) => (typeof value === 'string' && value.trim() !== '' ? value : null);
   return {
     id: v.id,
     make: v.make,
@@ -181,6 +197,17 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     zeroTo100: v.acceleration0To100 ?? null,
     topSpeed: v.topSpeedKmh ?? null,
     weightKg: num(dims.curbWeightKg),
+    segment: v.segment ?? null,
+    engineName: v.engineName ?? str(engine.name),
+    engineLayout: str(engine.layout),
+    aspiration: str(engine.aspiration),
+    powerKw: v.powerKw ?? num(engine.powerKw),
+    maxRpm: num(engine.maxRpm),
+    emissions: str(engine.emissionsStandard),
+    gears: v.transmission?.gears ?? v.transmissionGears ?? null,
+    transmissionName: v.transmission?.name ?? null,
+    cargoL: num(dims.cargoVolumeL),
+    fuelTankL: num(dims.fuelTankL),
     dims: {
       lengthMm: num(dims.lengthMm),
       widthMm: num(dims.widthMm),
@@ -270,6 +297,7 @@ export default async function Car({ params }: P) {
      languages. Inventing a year is the one thing the catalogue forbids. */
   const facts = [
     ['body', t('body'), stated(spec('body', car.body))],
+    ['trim', t('segment'), stated(spec('segment', car.segment))],
     ['seats', t('seats'), car.seats == null ? t('unknown') : String(car.seats)],
     ['doors', t('doors'), car.doors == null ? t('unknown') : String(car.doors)],
     ['fuel', t('fuel'), stated(spec('fuel', car.fuel))],
@@ -281,7 +309,13 @@ export default async function Car({ params }: P) {
 
   const perf = (
     [
+      [t('engine'), car.engineName],
+      [t('engineLayout'), car.engineLayout],
+      [t('aspiration'), spec('aspiration', car.aspiration)],
       [t('power'), car.powerHp == null ? null : `${car.powerHp} ${ui('unitHp')}`],
+      [t('powerKw'), car.powerKw == null ? null : String(car.powerKw)],
+      [t('maxRpm'), car.maxRpm == null ? null : String(car.maxRpm)],
+      [t('emissions'), car.emissions],
       [t('torque'), car.torqueNm == null ? null : `${car.torqueNm} Nm`],
       [t('displacement'), car.displacementCc == null ? null : String(car.displacementCc)],
       [t('cylinders'), car.cylinders == null ? null : String(car.cylinders)],
@@ -293,6 +327,8 @@ export default async function Car({ params }: P) {
       [t('fuel'), spec('fuel', car.fuel)],
       [t('drivetrain'), spec('drive', car.drivetrain)],
       [t('transmission'), spec('transmission', car.transmission)],
+      [t('transmissionName'), car.transmissionName],
+      [t('gears'), car.gears == null ? null : String(car.gears)],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 
@@ -303,7 +339,10 @@ export default async function Car({ params }: P) {
       [t('height'), car.dims.heightMm == null ? null : `${car.dims.heightMm} mm`],
       [t('wheelbase'), car.dims.wheelbaseMm == null ? null : `${car.dims.wheelbaseMm} mm`],
       [t('weight'), car.weightKg == null ? null : `${car.weightKg} kg`],
+      [t('cargo'), car.cargoL == null ? null : String(car.cargoL)],
+      [t('fuelTank'), car.fuelTankL == null ? null : String(car.fuelTankL)],
       [t('seats'), car.seats == null ? null : String(car.seats)],
+      [t('doors'), car.doors == null ? null : String(car.doors)],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 

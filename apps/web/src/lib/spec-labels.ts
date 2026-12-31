@@ -29,7 +29,7 @@
  *    real data.
  */
 
-export type SpecKind = 'body' | 'fuel' | 'drive' | 'transmission';
+export type SpecKind = 'body' | 'fuel' | 'drive' | 'transmission' | 'aspiration' | 'segment';
 export type Locale = 'ar' | 'en';
 
 /**
@@ -85,6 +85,24 @@ const DRIVE: Record<string, Keyed> = {
   '4wd': { key: 'spec_drive_four_wheel' },
 };
 
+/* Aspiration is stored as a snake_case enum (naturally_aspirated,
+   turbocharged), so the raw value is never a label a visitor should read. */
+const ASPIRATION: Record<string, Keyed> = {
+  naturally_aspirated: { key: 'spec_aspiration_naturally_aspirated' },
+  turbocharged: { key: 'spec_aspiration_turbocharged' },
+  supercharged: { key: 'spec_aspiration_supercharged' },
+};
+
+/* The model's segment classification, stored as a bare English word. */
+const SEGMENT: Record<string, Keyed> = {
+  economy: { key: 'spec_segment_economy' },
+  mid: { key: 'spec_segment_mid' },
+  premium: { key: 'spec_segment_premium' },
+  luxury: { key: 'spec_segment_luxury' },
+  sports: { key: 'spec_segment_sports' },
+  electric: { key: 'spec_segment_electric' },
+};
+
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');
 
 export function specLabel(
@@ -107,7 +125,16 @@ export function specLabel(
 
   if (kind === 'body' && key === 'suv') return SUV;
 
-  const table = kind === 'body' ? BODY : kind === 'fuel' ? FUEL : DRIVE;
+  const table =
+    kind === 'body'
+      ? BODY
+      : kind === 'fuel'
+        ? FUEL
+        : kind === 'aspiration'
+          ? ASPIRATION
+          : kind === 'segment'
+            ? SEGMENT
+            : DRIVE;
   const hit = table[key];
   if (hit) return { key: hit.key, ltr: hit.ltr === true };
 
@@ -127,7 +154,11 @@ export function unlabelled(kind: SpecKind, values: Iterable<string | null | unde
         ? new Set(Object.keys(FUEL))
         : kind === 'drive'
           ? new Set(Object.keys(DRIVE))
-          : new Set<string>();
+          : kind === 'aspiration'
+            ? new Set(Object.keys(ASPIRATION))
+            : kind === 'segment'
+              ? new Set(Object.keys(SEGMENT))
+              : new Set<string>();
   if (kind === 'transmission') return [];
   return [...new Set([...values].filter((v): v is string => !!v && !known.has(normalise(v))))];
 }

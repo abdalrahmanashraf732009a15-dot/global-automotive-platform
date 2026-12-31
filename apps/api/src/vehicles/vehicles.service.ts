@@ -530,12 +530,16 @@ export class VehiclesService {
       r.production_year_id as string,
       r.trim_id as string,
     );
+    /* Cargo and tank count too: a record stating only those two used to
+       answer dimensions: null and lose figures it actually carries. */
     const hasDimensions =
       r.length_mm !== null ||
       r.width_mm !== null ||
       r.height_mm !== null ||
       r.wheelbase_mm !== null ||
-      r.curb_weight_kg !== null;
+      r.curb_weight_kg !== null ||
+      r.cargo_volume_l !== null ||
+      r.fuel_tank_l !== null;
     return {
       ...toSummary(r),
       engine: {

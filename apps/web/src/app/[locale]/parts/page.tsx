@@ -7,6 +7,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { loadParts } from '@/lib/parts-catalogue';
 import { categoryNameKey, genericNameKey } from '@/lib/part-labels';
 import { listPartTypes, searchPartOffers } from '@/lib/api';
+import { hasOfferSearch, parsePartsFilters, partsHref } from '@/lib/parts-filters';
 
 /** One page of the list. The API's own ceiling is 24 for this route, and the page asks
  *  for exactly that so the pager's arithmetic matches what came back. */
@@ -61,7 +62,7 @@ function Pager({
 }: {
   page: number;
   pages: number;
-  hrefFor: (next: { page?: number }) => string;
+  hrefFor: (page: number) => string;
   t: Awaited<ReturnType<typeof getTranslations>>;
 }) {
   const status = t('pageOf', {
@@ -71,7 +72,7 @@ function Pager({
   return (
     <nav className="part-pager" aria-label={t('pagination')}>
       {page > 1 ? (
-        <Link className="btn ghost" href={hrefFor({ page: page - 1 })} rel="prev">
+        <Link className="btn ghost" href={hrefFor(page - 1)} rel="prev">
           {t('previous')}
         </Link>
       ) : (
@@ -81,7 +82,7 @@ function Pager({
       )}
       <span className="part-pager-status">{status}</span>
       {page < pages ? (
-        <Link className="btn ghost" href={hrefFor({ page: page + 1 })} rel="next">
+        <Link className="btn ghost" href={hrefFor(page + 1)} rel="next">
           {t('next')}
         </Link>
       ) : (
@@ -98,67 +99,42 @@ export default async function PartsPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{
-    brand?: string;
-    category?: string;
-    page?: string;
-    q?: string;
-    type?: string;
-    carBrand?: string;
-    carModel?: string;
-    year?: string;
-    city?: string;
-    condition?: string;
-  }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
-  const {
-    brand,
-    category,
-    page: pageParam,
-    q,
-    type,
-    carBrand,
-    carModel,
-    year,
-    city,
-    condition,
-  } = await searchParams;
+  /* One parsed state for both sections: invalid values are dropped here,
+     never forwarded to the API to fail the whole page. */
+  const filters = parsePartsFilters(await searchParams);
+  const { brand, category, page, q, type, carBrand, carModel, year, city, condition } = filters;
   const market = await getTranslations({ locale, namespace: 'partsMarket' });
-  const searching = Boolean(q || type || carBrand || carModel || year || city || condition);
+  const searching = hasOfferSearch(filters);
   const [partTypes, offers] = await Promise.all([
     listPartTypes().catch(() => []),
     searching
       ? searchPartOffers({
-          q,
-          type,
-          carBrand,
-          carModel,
+          q: q || undefined,
+          type: type || undefined,
+          carBrand: carBrand || undefined,
+          carModel: carModel || undefined,
           year: year ? Number(year) : undefined,
-          city,
-          condition,
+          city: city || undefined,
+          condition: condition || undefined,
           take: 24,
         }).catch(() => null)
       : Promise.resolve(null),
   ]);
   const t = await getTranslations({ locale, namespace: 'parts' });
   const states = await getTranslations({ locale, namespace: 'states' });
-  const page = Math.max(1, Number.parseInt(pageParam ?? '1', 10) || 1);
   const loaded = await loadParts({
-    brand,
-    category,
+    brand: brand || undefined,
+    category: category || undefined,
     take: PAGE_SIZE,
     skip: (page - 1) * PAGE_SIZE,
   });
 
-  const href = (next: { brand?: string; category?: string; page?: number }) => {
-    const qs = new URLSearchParams();
-    if (next.brand) qs.set('brand', next.brand);
-    if (next.category) qs.set('category', next.category);
-    if (next.page && next.page > 1) qs.set('page', String(next.page));
-    const s = qs.toString();
-    return `/${locale}/parts${s ? `?${s}` : ''}`;
-  };
+  /* Every link keeps both sections' state; a brand/category change resets
+     the catalogue page, the pager keeps the filters it pages through. */
+  const href = (patch: Parameters<typeof partsHref>[2] = {}) => partsHref(locale, filters, patch);
 
   if (loaded.state === 'unavailable') {
     return (
@@ -171,7 +147,7 @@ export default async function PartsPage({
           body={loaded.timedOut ? states('timeoutBody') : states('unavailableBody')}
           hint={states('unavailableHint')}
           actions={
-            <Link className="btn primary" href={href({ brand, category, page })}>
+            <Link className="btn primary" href={href()}>
               {states('retry')}
             </Link>
           }
@@ -207,14 +183,24 @@ export default async function PartsPage({
           </Link>
         </p>
         <form method="get" action={`/${locale}/parts`}>
+          {/* The catalogue half of the state rides along, so searching offers
+              does not silently clear the brand/category/page below. */}
+          {brand ? <input type="hidden" name="brand" value={brand} /> : null}
+          {category ? <input type="hidden" name="category" value={category} /> : null}
+          {page > 1 ? <input type="hidden" name="page" value={page} /> : null}
           <label>
             {market('q')}
-            <input name="q" defaultValue={q ?? ''} placeholder={market('qPlaceholder')} />
+            <input name="q" defaultValue={q} placeholder={market('qPlaceholder')} />
           </label>
           <label>
             {market('type')}
-            <select name="type" defaultValue={type ?? ''}>
+            <select name="type" defaultValue={type}>
               <option value="">{market('allTypes')}</option>
+              {/* A type the URL asked for stays visible even when the list no
+                  longer carries it, so the control matches the results. */}
+              {type && !partTypes.some((x) => x.code === type) ? (
+                <option value={type}>{type}</option>
+              ) : null}
               {partTypes.map((x) => (
                 <option key={x.code} value={x.code}>
                   {locale === 'ar' ? x.nameAr : x.nameEn}
@@ -224,23 +210,23 @@ export default async function PartsPage({
           </label>
           <label>
             {market('carBrand')}
-            <input name="carBrand" defaultValue={carBrand ?? ''} />
+            <input name="carBrand" defaultValue={carBrand} />
           </label>
           <label>
             {market('carModel')}
-            <input name="carModel" defaultValue={carModel ?? ''} />
+            <input name="carModel" defaultValue={carModel} />
           </label>
           <label>
             {market('year')}
-            <input name="year" type="number" defaultValue={year ?? ''} />
+            <input name="year" type="number" min={1950} max={2100} step={1} defaultValue={year} />
           </label>
           <label>
             {market('city')}
-            <input name="city" defaultValue={city ?? ''} />
+            <input name="city" defaultValue={city} />
           </label>
           <label>
             {market('condition')}
-            <select name="condition" defaultValue={condition ?? ''}>
+            <select name="condition" defaultValue={condition}>
               <option value="">{market('allTypes')}</option>
               <option value="new">{market('new')}</option>
               <option value="used">{market('used')}</option>
@@ -293,14 +279,14 @@ export default async function PartsPage({
         <p>{t('brand')}</p>
         <ul>
           <li>
-            <Link href={href({ category })} aria-current={brand ? undefined : 'page'}>
+            <Link href={href({ brand: '' })} aria-current={brand ? undefined : 'page'}>
               {t('allBrands')}
             </Link>
           </li>
           {brands.map((option) => (
             <li key={option.slug}>
               <Link
-                href={href({ brand: option.slug, category })}
+                href={href({ brand: option.slug })}
                 aria-current={brand === option.slug ? 'page' : undefined}
               >
                 {option.name} ({option.parts})
@@ -311,7 +297,7 @@ export default async function PartsPage({
         <p>{t('category')}</p>
         <ul>
           <li>
-            <Link href={href({ brand })} aria-current={category ? undefined : 'page'}>
+            <Link href={href({ category: '' })} aria-current={category ? undefined : 'page'}>
               {t('allCategories')}
             </Link>
           </li>
@@ -329,7 +315,7 @@ export default async function PartsPage({
               <li key={option.code}>
                 {addressable ? (
                   <Link
-                    href={href({ brand, category: addressable })}
+                    href={href({ category: addressable })}
                     aria-current={category === addressable ? 'page' : undefined}
                   >
                     {label} ({option.parts})
@@ -360,7 +346,9 @@ export default async function PartsPage({
               total: total.toLocaleString('en-US'),
             })}
           </p>
-          {pages > 1 ? <Pager page={page} pages={pages} hrefFor={href} t={t} /> : null}
+          {pages > 1 ? (
+            <Pager page={page} pages={pages} hrefFor={(next) => href({ page: next })} t={t} />
+          ) : null}
           <ul>
             {parts.items.map((part) => {
               const catKey = categoryNameKey(part.categoryCode);
@@ -379,7 +367,9 @@ export default async function PartsPage({
               );
             })}
           </ul>
-          {pages > 1 ? <Pager page={page} pages={pages} hrefFor={href} t={t} /> : null}
+          {pages > 1 ? (
+            <Pager page={page} pages={pages} hrefFor={(next) => href({ page: next })} t={t} />
+          ) : null}
         </>
       )}
     </PageShell>

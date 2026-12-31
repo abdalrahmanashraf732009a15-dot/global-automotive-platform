@@ -86,7 +86,9 @@
     "countMany": "{count} results",
     "count": "{count} results",
     "idleTitle": "Start with a word or a filter",
-    "idleBody": "Type a make or a model, or pick a filter, then press search. The link that comes back keeps the filters, the order and the page, so it can be shared."
+    "idleBody": "Type a make or a model, or pick a filter, then press search. The link that comes back keeps the filters, the order and the page, so it can be shared.",
+    "yearFrom": "Year from",
+    "yearTo": "Year to"
   },
   "car": {
     "back": "All cars",
@@ -137,7 +139,17 @@
     "dataSources": "Data sources",
     "noSource": "No source is recorded for this vehicle.",
     "oneSource": "One source",
-    "noFacts": "This record holds no figures for this tab."
+    "noFacts": "This record holds no figures for this tab.",
+    "engineLayout": "Engine layout",
+    "aspiration": "Aspiration",
+    "powerKw": "Power (kW)",
+    "maxRpm": "Max engine speed (rpm)",
+    "emissions": "Emissions standard",
+    "gears": "Gears",
+    "transmissionName": "Transmission name",
+    "cargo": "Cargo volume (L)",
+    "fuelTank": "Fuel tank (L)",
+    "segment": "Segment"
   },
   "footer": {
     "note": "VISION is a car platform: a catalogue and a visual modification studio, with sources shown where we have them.",
@@ -1897,7 +1909,16 @@
     "demoNote": "The figures in the band under the search are presentation copy for this preview, and the car images are illustrative renders, not photographs.",
     "showMore": "+ Show More",
     "showLess": "- Show Less",
-    "search": "Search"
+    "search": "Search",
+    "spec_aspiration_naturally_aspirated": "naturally aspirated",
+    "spec_aspiration_turbocharged": "turbocharged",
+    "spec_aspiration_supercharged": "supercharged",
+    "spec_segment_economy": "economy",
+    "spec_segment_mid": "mid-range",
+    "spec_segment_premium": "premium",
+    "spec_segment_luxury": "luxury",
+    "spec_segment_sports": "sports",
+    "spec_segment_electric": "electric"
   },
   "compare": {
     "title": "Compare Vehicles",

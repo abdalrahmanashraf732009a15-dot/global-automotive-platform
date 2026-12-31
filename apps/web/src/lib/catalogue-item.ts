@@ -30,7 +30,15 @@ export type CatalogueItem = {
   torqueNm: number | null;
   displacementCc: number | null;
   zeroToHundred?: number | null;
-  /* Read on the compare board only. */
+  /* Read on the compare board only: every figure the list answer carries,
+     so a comparison is not thinner than the cars' own pages. */
+  engineName?: string | null;
+  powerKw?: number | null;
+  transmissionGears?: number | null;
+  drivetrain?: string | null;
+  seats?: number | null;
+  doors?: number | null;
+  topSpeedKmh?: number | null;
   cylinders?: number | null;
   wheelbaseMm?: number | null;
   lengthMm?: number | null;
@@ -64,6 +72,13 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     /* The compare board's rows: the list answer carries these, and leaving
        them unmapped kept the cylinders and dimensions rows off the board
        for every car, however complete its record. */
+    engineName: v.engineName ?? null,
+    powerKw: v.powerKw ?? null,
+    transmissionGears: v.transmissionGears ?? null,
+    drivetrain: v.drivetrainName ?? null,
+    seats: v.seats ?? null,
+    doors: v.doors ?? null,
+    topSpeedKmh: v.topSpeedKmh ?? null,
     cylinders: v.cylinders ?? null,
     lengthMm: v.lengthMm ?? null,
     widthMm: v.widthMm ?? null,

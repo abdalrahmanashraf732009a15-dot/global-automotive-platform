@@ -13,11 +13,12 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiCreatedResponse, ApiOkResponse, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Db } from '../db/db.module';
+import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
 import { deleteOwnedPhoto } from '../media/photo-delete';
 import { STORAGE_DRIVER } from '../media/media-upload.service';
 import type { StorageDriver } from '../media/storage';
@@ -56,6 +57,7 @@ export class CommunityPhotoController {
 
   @Post('upload')
   @UseGuards(JwtAuthGuard)
+  @ApiCreatedResponse({ type: UploadedPhoto })
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX } }))
   async upload(
     @Req() req: AuthedRequest,
@@ -72,6 +74,15 @@ export class CommunityPhotoController {
   }
 
   @Get('community/:user/:name')
+  @ApiResponse({
+    status: 200,
+    description: 'The stored photo itself (JPEG, PNG or WebP)',
+    content: {
+      'image/jpeg': { schema: { type: 'string', format: 'binary' } },
+      'image/png': { schema: { type: 'string', format: 'binary' } },
+      'image/webp': { schema: { type: 'string', format: 'binary' } },
+    },
+  })
   async serve(@Param('user') user: string, @Param('name') name: string, @Res() res: Response) {
     if (!/^[\w-]+$/.test(user) || !/^[\w.-]+$/.test(name)) {
       res.status(400).json({ code: 'BAD_KEY' });
@@ -96,6 +107,7 @@ export class CommunityPhotoController {
    *  instead of a broken image. Post status/moderation is untouched. */
   @Delete('community/:user/:name')
   @UseGuards(JwtAuthGuard)
+  @ApiOkResponse({ type: DeletedPhoto })
   async remove(
     @Req() req: AuthedRequest,
     @Param('user') user: string,

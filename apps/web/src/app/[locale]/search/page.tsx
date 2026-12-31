@@ -413,20 +413,29 @@ export default async function Search({
                 ))}
           </select>
         </label>
-        <label className="secbar-field">
-          <span>{ui('filterYear')}</span>
-          <select name="year" defaultValue={filters.year}>
-            <option value="">{t('anyYear')}</option>
-            {filters.year !== '' && !(facets?.years ?? []).includes(Number(filters.year)) ? (
-              <option value={filters.year}>{filters.year}</option>
-            ) : null}
-            {(facets?.years ?? []).map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
-        </label>
+        {/* A year window, like the catalogue rail: either end may stay open,
+            and a legacy exact-year link arrives with both ends at that year. */}
+        {(
+          [
+            ['yearFrom', t('yearFrom'), filters.yearFrom],
+            ['yearTo', t('yearTo'), filters.yearTo],
+          ] as const
+        ).map(([name, label, value]) => (
+          <label className="secbar-field" key={name}>
+            <span>{label}</span>
+            <select name={name} defaultValue={value}>
+              <option value="">{t('anyYear')}</option>
+              {value !== '' && !(facets?.years ?? []).includes(Number(value)) ? (
+                <option value={value}>{value}</option>
+              ) : null}
+              {(facets?.years ?? []).map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
         <label className="secbar-field">
           <span>{ui('searchBody')}</span>
           <select name="body" defaultValue={filters.body}>

@@ -50,6 +50,15 @@ export interface VehicleSummary {
 }
 export interface VehicleDetail extends VehicleSummary {
   engine: Record<string, number | string | null>;
+  /* The detail answer's own objects: the summary carries only the type/name
+     pair, so gears and the transmission's stated name live here. */
+  transmission?: {
+    code: string | null;
+    type: string | null;
+    gears: number | null;
+    name: string | null;
+  } | null;
+  drivetrain?: { code: string | null; name: string | null };
   dimensions: Record<string, number | null> | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];

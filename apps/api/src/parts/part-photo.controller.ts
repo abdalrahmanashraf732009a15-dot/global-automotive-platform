@@ -13,12 +13,13 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiCreatedResponse, ApiOkResponse, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { sniffImageExt } from '../community/community-photo.controller';
 import { Db } from '../db/db.module';
+import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
 import { deleteOwnedPhoto } from '../media/photo-delete';
 import { STORAGE_DRIVER } from '../media/media-upload.service';
 import type { StorageDriver } from '../media/storage';
@@ -36,6 +37,7 @@ export class PartPhotoController {
 
   @Post('upload')
   @UseGuards(JwtAuthGuard)
+  @ApiCreatedResponse({ type: UploadedPhoto })
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX } }))
   async upload(
     @Req() req: AuthedRequest,
@@ -54,6 +56,15 @@ export class PartPhotoController {
   }
 
   @Get('parts/:dealer/:name')
+  @ApiResponse({
+    status: 200,
+    description: 'The stored photo itself (JPEG, PNG or WebP)',
+    content: {
+      'image/jpeg': { schema: { type: 'string', format: 'binary' } },
+      'image/png': { schema: { type: 'string', format: 'binary' } },
+      'image/webp': { schema: { type: 'string', format: 'binary' } },
+    },
+  })
   async serve(@Param('dealer') dealer: string, @Param('name') name: string, @Res() res: Response) {
     if (!/^[\w-]+$/.test(dealer) || !/^[\w.-]+$/.test(name)) {
       res.status(400).json({ code: 'BAD_KEY' });
@@ -78,6 +89,7 @@ export class PartPhotoController {
    *  pointing at a photo that is gone. */
   @Delete('parts/:dealer/:name')
   @UseGuards(JwtAuthGuard)
+  @ApiOkResponse({ type: DeletedPhoto })
   async remove(
     @Req() req: AuthedRequest,
     @Param('dealer') dealer: string,

@@ -1,0 +1,154 @@
+{
+  "batch": "dealer-catalogue-next-25-l",
+  "configurations_not_counted": [
+    "Kaiyi X7 phev (row 158) under X7; Kaiyi E04 (row 161) alternate name under E-QUTE 04",
+    "KGM Tivoli XLV (row 164) under Tivoli",
+    "Kia Sportage (row 168), Carnival (169), Sorento (170), Seltos (171), K4 (172), EV3 (173) and EV5 (174) already counted in cars-pass.json / batch C; not counted again",
+    "Kia PV5 Cargo (row 178) under PV5; PV5 Passenger (row 177) is the PV5 record in partial",
+    "Jetour Dashing (row 154) already partial in batch A and Jetour X70 (row 155) already no-source in batch B; dealer-row coverage only, not new distinct models"
+  ],
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Reviewer ruling applied: body/performance/powertrain variants and alternate names are configurations under the model, not distinct models, unless the manufacturer's official name is genuinely different and documented as a distinct model with distinct specifications. The 2000 goal counts distinct models only; no count inflation by body variants, performance variants or alternate names.",
+    "Reviewer ruling for batch L applied retroactively to batch K: Hyundai i30 Sedan is a configuration under i30, not a distinct model, so it does not make i30 ready as a separate model and its values are not transferred to the i30 hatchback/tourer record; i30 stays partial in batch K. Hyundai IONIQ 6 is one model; regional manufacturer domains are market configurations/specifications under that one model, are not counted as separate models, and figures from one market are never mixed with another market's figures; IONIQ 6 stays partial in batch K as recorded there and is not recounted in batch L.",
+    "Scope: dealer catalogue rows 154-178 after batch K ended at Jeep Grand Cherokee L (row 153). Rank = 1-based row in egypt-dealer-catalogue-names-2026-12-17.json. Next batch M starts at row 179 (Land Rover RANGE ROVER).",
+    "Configurations not counted as models: Kaiyi X7 phev under X7; Kaiyi E04 as alternate name under E-QUTE 04; KGM Tivoli XLV under Tivoli; Kia PV5 Passenger and PV5 Cargo under PV5. Already counted and skipped: Kia Sportage, Carnival, Sorento, Seltos, K4, EV3 and EV5. Jetour Dashing and X70 were already attempted in batches A/B and add no new distinct model.",
+    "A brochure publication/printing date is not a model year (Kia PV5), and a regional distributor site is not the manufacturer (Jetour Dashing, as in batch A); neither passes the gate."
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Jetour",
+      "missing": ["year", "power", "engine"],
+      "model": "X70",
+      "note": "No X70 document found on a Jetour manufacturer domain; specifications found only on distributor/third-party sites. Already no-source in batch B; not a new distinct model.",
+      "rank": 155,
+      "source_url": null
+    },
+    {
+      "make": "Kaiyi",
+      "missing": ["year", "power", "engine"],
+      "model": "E-QUTE 04",
+      "note": "Manufacturer global site articles name the e-Qute 04 and state range only, with no model year, power figure or motor identity in a specification document. E04 (row 161) is an alternate name under E-QUTE 04, not a distinct model.",
+      "rank": 160,
+      "source_url": "https://www.kaiyiglobal.com/Global-Events/438"
+    },
+    {
+      "make": "KGM",
+      "missing": ["year", "power", "engine"],
+      "model": "Tivoli",
+      "note": "Manufacturer product line-up document lists Tivoli by name only; no Tivoli specification document with year, power and engine found on a KG Mobility manufacturer domain. Tivoli XLV (row 164) is a configuration under Tivoli.",
+      "rank": 163,
+      "source_url": "https://en.kg-mobility.com/download/2023_kgmobility_english.pdf"
+    },
+    {
+      "make": "KGM",
+      "missing": ["year", "power", "engine"],
+      "model": "Rexton",
+      "note": "Manufacturer product line-up document lists Rexton by name only; no Rexton specification document with year, power and engine found on a KG Mobility manufacturer domain; figures found only on distributor/third-party sites.",
+      "rank": 165,
+      "source_url": "https://en.kg-mobility.com/download/2023_kgmobility_english.pdf"
+    },
+    {
+      "make": "KGM",
+      "missing": ["year", "power", "engine"],
+      "model": "Rodius",
+      "note": "No Rodius document found on a SsangYong/KG Mobility manufacturer domain; figures found only on third-party sites.",
+      "rank": 166,
+      "source_url": null
+    },
+    {
+      "make": "KGM",
+      "missing": ["year", "power", "engine"],
+      "model": "Actyon Sports",
+      "note": "No Actyon Sports document found on a SsangYong/KG Mobility manufacturer domain; brochure text found only on third-party archive sites, with no model year stated.",
+      "rank": 167,
+      "source_url": null
+    }
+  ],
+  "partial": [
+    {
+      "documented": "156 hp, 1.5L turbo 4-cylinder, 2025 MODEL YEAR in brochure",
+      "make": "Jetour",
+      "missing": ["manufacturer-source decision"],
+      "model": "Dashing",
+      "note": "Regional distributor site, not the global manufacturer; reviewer decision needed, as already recorded in batch A. Not a new distinct model.",
+      "rank": 154,
+      "source_url": "https://www.jetouruae.com/static/pdfs/jetour-dashing1_5t-2025my.pdf",
+      "year": null
+    },
+    {
+      "documented": "X3 Pro configuration: 1.5-liter turbocharged four-cylinder produces 156 hp; 2026 model mentioned for Argentina",
+      "make": "Kaiyi",
+      "missing": ["manufacturer specification document"],
+      "model": "X3",
+      "note": "Values appear in a manufacturer-site article, not a manufacturer specification document/brochure, and the year mention is a market listing mention, not a stated model year for the documented configuration; not taken as ready. X3 Pro is a configuration under X3.",
+      "rank": 156,
+      "source_url": "https://www.kaiyiglobal.com/Global-Events/726",
+      "year": null
+    },
+    {
+      "documented": "X7 iHD plug-in hybrid configuration: combined output exceeding 260kW",
+      "make": "Kaiyi",
+      "missing": ["year", "power", "engine"],
+      "model": "X7",
+      "note": "Manufacturer-site article states no model year, no exact power figure and no engine identity; X7 phev (row 158) is a configuration under X7 and its values were not transferred to a plain X7 record.",
+      "rank": 157,
+      "source_url": "https://www.kaiyiglobal.com/Global-Events/438",
+      "year": null
+    },
+    {
+      "documented": "1.5-liter turbocharged gasoline engine; 1.5T powertrain",
+      "make": "Kaiyi",
+      "missing": ["year", "power"],
+      "model": "E5",
+      "note": "Manufacturer-site article states engine identity only, with no model year and no power figure.",
+      "rank": 159,
+      "source_url": "https://www.kaiyiglobal.com/Global-Events/721",
+      "year": null
+    },
+    {
+      "documented": "Torres EVX configuration: 152.2 kW / 207 PS Max. Power; Interior permanent magnet synchronous motor",
+      "make": "KGM",
+      "missing": ["year"],
+      "model": "Torres",
+      "note": "Manufacturer showroom page states power and motor identity but no model year inside it; Torres EVX is a powertrain configuration under Torres, not a distinct model.",
+      "rank": 162,
+      "source_url": "https://m.kg-mobility.com/global/showroom/torresevx/",
+      "year": null
+    },
+    {
+      "documented": "Passenger configurations: Max. power (kW) 120; Motor heading with no motor type stated; brochure date of publication 11/02 2026",
+      "make": "Kia",
+      "missing": ["year", "engine"],
+      "model": "PV5",
+      "note": "Publication date is not a model year and no motor type is stated in this manufacturer brochure; PV5 Passenger (row 177) and PV5 Cargo (row 178) are configurations under PV5. Motor-type figures from other market pages were not mixed into this record.",
+      "rank": 177,
+      "source_url": "https://kia.com/content/dam/kwp/kr/ko/vehicles/pdf/en_brochure/en_catalog_pv5-prime.pdf",
+      "year": null
+    }
+  ],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "Permanent Magnet Synchronous Motor",
+      "evidence": "EV6 Model Year 2027; EV6 MY27 - Mechanical & Feature List; Specifications apply to 2027 Model Year EV6; Combined System Output 168 kW / 350 Nm (RWD Single Motor); Motor Type Rear Permanent Magnet Synchronous Motor",
+      "make": "Kia",
+      "model": "EV6",
+      "power": "168 kW",
+      "rank": 175,
+      "source_url": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/ev6/kia-ev6-brochure.pdf",
+      "year": 2027
+    },
+    {
+      "engine": "Permanent Magnet Synchronous Motor (PMSM)",
+      "evidence": "Kia EV9 2024 specifications page title; Type Permanent Magnet Synchronous Motor (PMSM); AIR [Rear] Max. power 160 @ 4,400~9,000 rpm (kW/rpm), Available power / torque 160 / 350 (kW / Nm)",
+      "make": "Kia",
+      "model": "EV9",
+      "power": "160 kW",
+      "rank": 176,
+      "source_url": "https://www.kia.com/bn/showroom/ev9/specification.html",
+      "year": 2024
+    }
+  ],
+  "status": "2 ready, 6 partial, 6 without a sufficient manufacturer document, 11 dealer names unified as configurations/already counted (rows 154-178; 12 new distinct models attempted, Jetour Dashing/X70 already attempted in batches A/B); the 2 ready converted to manufacturer-batch-2026-12-31-l.cars-pass.json and import-verified twice (idempotent: 2 models created then 0, 2 configurations both runs) on a local loopback PGlite only (47 migrations), market and image declared missing; not imported into any shared or production database"
+}

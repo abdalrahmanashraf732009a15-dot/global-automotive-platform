@@ -25,7 +25,8 @@ test('every filter is read from its own parameter', () => {
     q: '  civic  ',
     make: 'honda',
     model: 'honda-civic-type-r',
-    year: '2024',
+    yearFrom: '2024',
+    yearTo: '2024',
     body: 'coupe',
     fuel: 'Petrol',
     transmission: 'CVT',
@@ -36,7 +37,8 @@ test('every filter is read from its own parameter', () => {
     q: 'civic',
     make: 'honda',
     model: 'honda-civic-type-r',
-    year: '2024',
+    yearFrom: '2024',
+    yearTo: '2024',
     body: 'coupe',
     fuel: 'petrol',
     transmission: 'cvt',
@@ -148,13 +150,15 @@ test('the API request carries numbers as numbers and a skip that matches the pag
   const filters = {
     ...EMPTY_SEARCH,
     q: 'civic',
-    year: '2024',
+    yearFrom: '2020',
+    yearTo: '2024',
     sort: 'year-desc',
     page: 3,
   };
   assert.deepEqual(apiQuery(filters), {
     q: 'civic',
-    year: 2024,
+    yearFrom: 2020,
+    yearTo: 2024,
     sort: 'year-desc',
     take: PAGE_SIZE,
     skip: PAGE_SIZE * 2,
@@ -280,7 +284,7 @@ test('the search page keeps an asked-for value visible and recovers a page past 
   );
   /* Every select renders a fallback option for a value the facets no longer
      list, the way drivetrain/seats/doors/category/power already did. */
-  for (const field of ['make', 'model', 'year', 'body', 'fuel', 'transmission']) {
+  for (const field of ['make', 'model', 'yearFrom', 'yearTo', 'body', 'fuel', 'transmission']) {
     assert.ok(page.includes(`filters.${field}`), `search page reads filters.${field}`);
   }
   assert.ok(page.includes('!modelsByMake.some'), 'model fallback covers a mismatched make');
@@ -290,9 +294,13 @@ test('the search page keeps an asked-for value visible and recovers a page past 
 test('a year and a model pair are read whole or not at all', () => {
   /* year=20255 used to slice to 2025, and model=bmw:x5:extra read as the
      pair bmw:x5 with the last segment silently dropped. */
-  assert.equal(parseSearchFilters({ year: '20255' }).year, '');
-  assert.equal(parseSearchFilters({ year: '2025x' }).year, '');
-  assert.equal(parseSearchFilters({ year: ' 2025 ' }).year, '2025');
+  assert.equal(parseSearchFilters({ year: '20255' }).yearFrom, '');
+  assert.equal(parseSearchFilters({ year: '2025x' }).yearTo, '');
+  const legacy = parseSearchFilters({ year: ' 2025 ' });
+  assert.equal(legacy.yearFrom, '2025');
+  assert.equal(legacy.yearTo, '2025');
+  /* Equal ends keep the legacy spelling in the link. */
+  assert.equal(toSearchParams(legacy).toString(), 'year=2025');
   const extra = parseSearchFilters({ model: 'bmw:x5:extra' });
   assert.equal(extra.model, '');
   assert.equal(extra.make, '');
@@ -301,4 +309,21 @@ test('a year and a model pair are read whole or not at all', () => {
   assert.equal(pair.make, 'bmw');
   assert.equal(pair.model, 'x5');
   assert.equal(parseSearchFilters({ model: 'x5' }).model, 'x5');
+});
+
+test('a year window is askable, open-ended, and reversed reads as the window', () => {
+  const open = parseSearchFilters({ yearFrom: '2020' });
+  assert.equal(open.yearFrom, '2020');
+  assert.equal(open.yearTo, '');
+  assert.equal(toSearchParams(open).toString(), 'yearFrom=2020');
+  assert.deepEqual(apiQuery(open), { yearFrom: 2020, sort: 'make', take: PAGE_SIZE, skip: 0 });
+  const reversed = parseSearchFilters({ yearFrom: '2024', yearTo: '2020' });
+  assert.equal(reversed.yearFrom, '2020');
+  assert.equal(reversed.yearTo, '2024');
+  assert.equal(toSearchParams(reversed).toString(), 'yearFrom=2020&yearTo=2024');
+  /* Explicit bounds win over a legacy exact year in the same link. */
+  const both = parseSearchFilters({ year: '2019', yearFrom: '2020' });
+  assert.equal(both.yearFrom, '2020');
+  assert.equal(both.yearTo, '');
+  assert.equal(hasActiveFilters(open), true);
 });

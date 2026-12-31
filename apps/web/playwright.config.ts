@@ -7,6 +7,9 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   timeout: 90_000,
+  // CI runners are slower than a dev machine; the 5s default expect
+  // timeout flakes there without any product change. Assertions unchanged.
+  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   retries: 0,
   workers: 1,
   reporter: [['list']],

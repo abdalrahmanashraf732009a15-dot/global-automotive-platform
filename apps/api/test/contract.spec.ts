@@ -779,6 +779,100 @@ describe('API contract vs apps/api/openapi.json', () => {
         .set(bearer(userTok))
         .expect(201);
       check('POST', '/community/posts/{id}/save', 201, saved.body);
+
+      /* Account, garage and community-viewer surfaces are branch-review
+         only and hard-closed in production. Open them explicitly for this
+         non-production contract run (same pattern as photo upload above)
+         so every documented operation is exercised; their closed 403s are
+         proven in the error suite. */
+      const savedSurfaceEnv = {
+        account: process.env.VISION_ACCOUNT,
+        garage: process.env.VISION_GARAGE,
+        viewer: process.env.VISION_COMMUNITY_VIEWER,
+        vercel: process.env.VERCEL_ENV,
+        phase: process.env.GAP_PHASE,
+      };
+      process.env.VISION_ACCOUNT = 'open';
+      process.env.VISION_GARAGE = 'open';
+      process.env.VISION_COMMUNITY_VIEWER = 'open';
+      delete process.env.VERCEL_ENV;
+      process.env.GAP_PHASE = 'private';
+      try {
+        const unliked = await request(http)
+          .delete(v1(`/community/posts/${newPostId}/like`))
+          .set(bearer(userTok))
+          .expect(200);
+        check('DELETE', '/community/posts/{id}/like', 200, unliked.body);
+        const unsaved = await request(http)
+          .delete(v1(`/community/posts/${newPostId}/save`))
+          .set(bearer(userTok))
+          .expect(200);
+        check('DELETE', '/community/posts/{id}/save', 200, unsaved.body);
+
+        const profileBefore = await request(http)
+          .get(v1('/users/me/profile'))
+          .set(bearer(plainTok))
+          .expect(200);
+        check('GET', '/users/me/profile', 200, profileBefore.body);
+        const profileAfter = await request(http)
+          .patch(v1('/users/me/profile'))
+          .set(bearer(plainTok))
+          .send({
+            displayName: 'Contract Plain',
+            handle: 'contract-plain',
+            bio: null,
+            countryCode: null,
+            units: 'metric',
+            isPublic: false,
+            localeCode: 'ar',
+          })
+          .expect(200);
+        check('PATCH', '/users/me/profile', 200, profileAfter.body);
+
+        const garageBefore = await request(http)
+          .get(v1('/garage'))
+          .set(bearer(plainTok))
+          .expect(200);
+        check('GET', '/garage', 200, garageBefore.body);
+        const cfg = await db.query<{ id: string }>(
+          'SELECT id FROM vehicle_configurations ORDER BY created_at LIMIT 1',
+        );
+        const garageAdded = await request(http)
+          .post(v1('/garage/vehicles'))
+          .set(bearer(plainTok))
+          .send({
+            vehicleConfigurationId: cfg.rows[0].id,
+            nickname: null,
+            colorName: null,
+            notes: null,
+            isPublic: false,
+          })
+          .expect(201);
+        check('POST', '/garage/vehicles', 201, garageAdded.body);
+        const garageVehicleId = garageAdded.body.id as string;
+        const garageUpdated = await request(http)
+          .patch(v1(`/garage/vehicles/${garageVehicleId}`))
+          .set(bearer(plainTok))
+          .send({ nickname: 'Contract car', colorName: 'Blue', notes: null, isPublic: true })
+          .expect(200);
+        check('PATCH', '/garage/vehicles/{id}', 200, garageUpdated.body);
+        const garageRemoved = await request(http)
+          .delete(v1(`/garage/vehicles/${garageVehicleId}`))
+          .set(bearer(plainTok))
+          .expect(200);
+        check('DELETE', '/garage/vehicles/{id}', 200, garageRemoved.body);
+      } finally {
+        const restore = (key: string, value: string | undefined) => {
+          if (value === undefined) delete process.env[key];
+          else process.env[key] = value;
+        };
+        restore('VISION_ACCOUNT', savedSurfaceEnv.account);
+        restore('VISION_GARAGE', savedSurfaceEnv.garage);
+        restore('VISION_COMMUNITY_VIEWER', savedSurfaceEnv.viewer);
+        restore('VERCEL_ENV', savedSurfaceEnv.vercel);
+        restore('GAP_PHASE', savedSurfaceEnv.phase);
+      }
+
       const reported = await request(http)
         .post(v1(`/community/posts/${newPostId}/report`))
         .set(bearer(userTok))
@@ -1025,6 +1119,187 @@ describe('API contract vs apps/api/openapi.json', () => {
     ).body.access as string;
     await db.query(`UPDATE users SET status = 'suspended' WHERE email = 'j7-gone@example.test'`);
     fail('GET', '/users/me', 404, await request(http).get(v1('/users/me')).set(bearer(goneTok)));
+
+    /* Account/garage surfaces: closed by default in this environment, so a
+       signed-in caller gets 403 FEATURE_CLOSED and a signed-out caller 401.
+       Then open them explicitly (non-production) for the 400/404/409s. */
+    const savedSurfaceEnv = {
+      account: process.env.VISION_ACCOUNT,
+      garage: process.env.VISION_GARAGE,
+      vercel: process.env.VERCEL_ENV,
+      phase: process.env.GAP_PHASE,
+    };
+    delete process.env.VISION_ACCOUNT;
+    delete process.env.VISION_GARAGE;
+    fail('GET', '/users/me/profile', 401, await request(http).get(v1('/users/me/profile')));
+    fail(
+      'PATCH',
+      '/users/me/profile',
+      401,
+      await request(http).patch(v1('/users/me/profile')).send({ displayName: 'Nope' }),
+    );
+    fail('GET', '/garage', 401, await request(http).get(v1('/garage')));
+    fail(
+      'POST',
+      '/garage/vehicles',
+      401,
+      await request(http).post(v1('/garage/vehicles')).send({ vehicleConfigurationId: NIL }),
+    );
+    fail(
+      'PATCH',
+      '/garage/vehicles/{id}',
+      401,
+      await request(http)
+        .patch(v1(`/garage/vehicles/${NIL}`))
+        .send({ nickname: 'Nope' }),
+    );
+    fail(
+      'DELETE',
+      '/garage/vehicles/{id}',
+      401,
+      await request(http).delete(v1(`/garage/vehicles/${NIL}`)),
+    );
+    fail(
+      'GET',
+      '/users/me/profile',
+      403,
+      await request(http).get(v1('/users/me/profile')).set(bearer(userTok)),
+    );
+    fail(
+      'PATCH',
+      '/users/me/profile',
+      403,
+      await request(http)
+        .patch(v1('/users/me/profile'))
+        .set(bearer(userTok))
+        .send({ displayName: 'Closed' }),
+    );
+    fail('GET', '/garage', 403, await request(http).get(v1('/garage')).set(bearer(userTok)));
+    fail(
+      'POST',
+      '/garage/vehicles',
+      403,
+      await request(http)
+        .post(v1('/garage/vehicles'))
+        .set(bearer(userTok))
+        .send({ vehicleConfigurationId: NIL }),
+    );
+    fail(
+      'PATCH',
+      '/garage/vehicles/{id}',
+      403,
+      await request(http)
+        .patch(v1(`/garage/vehicles/${NIL}`))
+        .set(bearer(userTok))
+        .send({ nickname: 'Closed' }),
+    );
+    fail(
+      'DELETE',
+      '/garage/vehicles/{id}',
+      403,
+      await request(http)
+        .delete(v1(`/garage/vehicles/${NIL}`))
+        .set(bearer(userTok)),
+    );
+    process.env.VISION_ACCOUNT = 'open';
+    process.env.VISION_GARAGE = 'open';
+    delete process.env.VERCEL_ENV;
+    process.env.GAP_PHASE = 'private';
+    try {
+      fail(
+        'GET',
+        '/users/me/profile',
+        404,
+        await request(http).get(v1('/users/me/profile')).set(bearer(goneTok)),
+      );
+      fail(
+        'PATCH',
+        '/users/me/profile',
+        404,
+        await request(http)
+          .patch(v1('/users/me/profile'))
+          .set(bearer(goneTok))
+          .send({ displayName: 'Gone' }),
+      );
+      fail(
+        'PATCH',
+        '/users/me/profile',
+        400,
+        await request(http)
+          .patch(v1('/users/me/profile'))
+          .set(bearer(userTok))
+          .send({ handle: 'BAD HANDLE!' }),
+      );
+      /* The success suite gave the plain user the handle contract-plain. */
+      fail(
+        'PATCH',
+        '/users/me/profile',
+        409,
+        await request(http)
+          .patch(v1('/users/me/profile'))
+          .set(bearer(userTok))
+          .send({ displayName: 'Contract User', handle: 'contract-plain' }),
+      );
+      fail(
+        'POST',
+        '/garage/vehicles',
+        400,
+        await request(http)
+          .post(v1('/garage/vehicles'))
+          .set(bearer(userTok))
+          .send({ vehicleConfigurationId: 'not-a-uuid' }),
+      );
+      fail(
+        'POST',
+        '/garage/vehicles',
+        404,
+        await request(http)
+          .post(v1('/garage/vehicles'))
+          .set(bearer(userTok))
+          .send({ vehicleConfigurationId: NIL }),
+      );
+      fail(
+        'PATCH',
+        '/garage/vehicles/{id}',
+        400,
+        await request(http)
+          .patch(v1('/garage/vehicles/not-a-uuid'))
+          .set(bearer(userTok))
+          .send({ nickname: 'Nope' }),
+      );
+      fail(
+        'PATCH',
+        '/garage/vehicles/{id}',
+        404,
+        await request(http)
+          .patch(v1(`/garage/vehicles/${NIL}`))
+          .set(bearer(userTok))
+          .send({ nickname: 'Nope' }),
+      );
+      fail(
+        'DELETE',
+        '/garage/vehicles/{id}',
+        400,
+        await request(http).delete(v1('/garage/vehicles/not-a-uuid')).set(bearer(userTok)),
+      );
+      fail(
+        'DELETE',
+        '/garage/vehicles/{id}',
+        404,
+        await request(http)
+          .delete(v1(`/garage/vehicles/${NIL}`))
+          .set(bearer(userTok)),
+      );
+    } finally {
+      const restore = (key: string, value: string | undefined) => {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      };
+      restore('VISION_ACCOUNT', savedSurfaceEnv.account);
+      restore('VISION_GARAGE', savedSurfaceEnv.garage);
+      restore('VERCEL_ENV', savedSurfaceEnv.vercel);
+      restore('GAP_PHASE', savedSurfaceEnv.phase);
+    }
 
     // vehicles
     fail('GET', '/vehicles', 400, await request(http).get(v1('/vehicles?take=-5')));

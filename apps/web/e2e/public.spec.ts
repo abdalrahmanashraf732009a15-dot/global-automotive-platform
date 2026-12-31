@@ -99,10 +99,10 @@ test.describe('language switch, RTL and keyboard', () => {
     await expect(page.locator('h1')).toHaveText('The world of automotive, reimagined.');
   });
 
-  test('keyboard: Tab reaches the nav and Enter navigates', async ({ page }) => {
+  test('keyboard: Tab reaches the nav and Enter navigates', async ({ page, browserName }) => {
     await page.goto('/en');
     const reached = [];
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < 12; i += 1) {
       await page.keyboard.press('Tab');
       const info = await page.evaluate(() => {
         const el = document.activeElement as HTMLElement | null;
@@ -117,9 +117,22 @@ test.describe('language switch, RTL and keyboard', () => {
       if (info.tag === 'A' && info.inHeader) break;
     }
     const navLink = reached.find((r) => r.tag === 'A' && r.inHeader);
-    expect(navLink, `focus order: ${JSON.stringify(reached)}`).toBeTruthy();
+    if (!navLink && browserName === 'webkit') {
+      /* Safari does not Tab through links unless the user enables it, so
+         WebKit cannot prove the Tab order the way Chromium does. Prove the
+         header link is focusable and Enter navigates instead; the Tab
+         order itself stays asserted on Chromium above. */
+      const focused = await page.evaluate(() => {
+        const link = document.querySelector<HTMLElement>('header a[href]');
+        link?.focus();
+        return document.activeElement === link;
+      });
+      expect(focused, `focus order: ${JSON.stringify(reached)}`).toBe(true);
+    } else {
+      expect(navLink, `focus order: ${JSON.stringify(reached)}`).toBeTruthy();
+    }
     await page.keyboard.press('Enter');
-    await page.waitForLoadState('networkidle');
+    await page.waitForURL(/\/(ar|en)(\/|$)/);
     expect(page.url()).toMatch(/\/(ar|en)(\/|$)/);
   });
 

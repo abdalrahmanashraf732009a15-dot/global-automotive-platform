@@ -1,6 +1,7 @@
 import { config as loadDotenv } from 'dotenv';
 import { resolve } from 'node:path';
 import { previewLeakedVariables, type Phase } from './phase';
+import { publicRegistrationOpen } from './surface-flags';
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
@@ -36,7 +37,8 @@ export interface AppConfig {
   phase: Phase;
   /**
    * Whether public registration is switched on (META-011 preview mode). Closed unless
-   * PUBLIC_REGISTRATION=open, and a preview deployment refuses to boot with it open.
+   * PUBLIC_REGISTRATION=open on a non-production deployment; production is
+   * hard-closed and a preview deployment refuses to boot with it open.
    */
   publicRegistrationOpen: boolean;
   databaseUrl: string;
@@ -179,7 +181,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   return {
     port: Number(env.API_PORT ?? 4000),
     phase,
-    publicRegistrationOpen: (env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open',
+    publicRegistrationOpen: publicRegistrationOpen(env),
     databaseUrl: databaseUrl || 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
     databasePoolMax: intRange('DATABASE_POOL_MAX', env.DATABASE_POOL_MAX, 10, 1, 100),
     webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')

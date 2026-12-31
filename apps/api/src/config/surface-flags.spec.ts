@@ -1,4 +1,4 @@
-import { requireSurfaceOpen, surfaceOpen } from './surface-flags';
+import { publicRegistrationOpen, requireSurfaceOpen, surfaceOpen } from './surface-flags';
 
 describe('surface flags (branch review, production closed)', () => {
   it('are closed by default and for any value other than open', () => {
@@ -27,5 +27,27 @@ describe('surface flags (branch review, production closed)', () => {
       expect.objectContaining({ response: expect.objectContaining({ code: 'FEATURE_CLOSED' }) }),
     );
     expect(() => requireSurfaceOpen('garage', { VISION_GARAGE: 'open' })).not.toThrow();
+  });
+});
+
+describe('public registration production lock', () => {
+  it('opens only explicitly outside production', () => {
+    expect(publicRegistrationOpen({})).toBe(false);
+    expect(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open' })).toBe(true);
+    expect(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', VERCEL_ENV: 'preview' })).toBe(
+      true,
+    );
+  });
+
+  it('is hard-closed in production whatever the variable says', () => {
+    expect(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', VERCEL_ENV: 'production' })).toBe(
+      false,
+    );
+    expect(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', GAP_PHASE: 'public' })).toBe(
+      false,
+    );
+    expect(
+      publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', VERCEL_ENV: ' Production ' }),
+    ).toBe(false);
   });
 });

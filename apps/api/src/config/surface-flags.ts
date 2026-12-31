@@ -29,8 +29,19 @@ export type FlagEnv = Record<string, string | undefined>;
 /** True on a deployment that serves the public production site. */
 export function isProductionDeployment(env: FlagEnv): boolean {
   return (
-    (env.VERCEL_ENV ?? '').trim() === 'production' || (env.GAP_PHASE ?? '').trim() === 'public'
+    (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production' ||
+    (env.GAP_PHASE ?? '').trim().toLowerCase() === 'public'
   );
+}
+
+/**
+ * Public registration follows the same production lock as the branch-review
+ * surfaces: it may open only on an explicitly opened non-production
+ * deployment, never in production by environment variable alone.
+ */
+export function publicRegistrationOpen(env: FlagEnv = process.env): boolean {
+  if (isProductionDeployment(env)) return false;
+  return (env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open';
 }
 
 /** Whether a branch-review surface may answer in this deployment. */

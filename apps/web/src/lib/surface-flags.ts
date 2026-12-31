@@ -20,7 +20,7 @@
  *
  * Public registration follows the existing API rule
  * (`PUBLIC_REGISTRATION=open`, closed by default; accounts are issued by an
- * administrator meanwhile). The web side only mirrors that switch so the
+ * administrator meanwhile). Production is hard-closed even if that variable is opened by mistake. The web side mirrors that lock so the
  * sign-up page can state the closed state up front instead of after a
  * submit; the API remains the authority that refuses.
  */
@@ -38,7 +38,8 @@ export type FlagEnv = Record<string, string | undefined>;
 /** True on a deployment that serves the public production site. */
 export function isProductionDeployment(env: FlagEnv): boolean {
   return (
-    (env.VERCEL_ENV ?? '').trim() === 'production' || (env.GAP_PHASE ?? '').trim() === 'public'
+    (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production' ||
+    (env.GAP_PHASE ?? '').trim().toLowerCase() === 'public'
   );
 }
 
@@ -57,5 +58,6 @@ export function surfaceOpen(surface: SurfaceName, env: FlagEnv = process.env): b
 
 /** Whether public registration is open (mirrors the API switch). */
 export function publicRegistrationOpen(env: FlagEnv = process.env): boolean {
+  if (isProductionDeployment(env)) return false;
   return explicitlyOpen(env, 'PUBLIC_REGISTRATION');
 }

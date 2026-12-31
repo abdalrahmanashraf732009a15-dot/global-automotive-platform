@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { apiBase } from '@/lib/api-base';
 import { csrfOk, parseRefreshFromSetCookie, setSessionCookies } from '@/lib/server-auth';
 import { trustedSourceHeaders } from '@/lib/api-trusted-source';
+import { publicRegistrationOpen } from '@/lib/surface-flags';
 
 const base = apiBase;
 
@@ -10,10 +11,15 @@ const base = apiBase;
  * registration is open (PUBLIC_REGISTRATION) and creates the account; the
  * session cookies are set here so tokens never reach page JavaScript.
  * The API's error code is passed through so the form can say the true thing
- * (closed, email taken, invalid) instead of one generic failure.
+ * (closed, email taken, invalid) instead of one generic failure. This proxy
+ * also applies the same production lock before calling the API, so a
+ * mismatched API environment cannot open registration on the public site.
  */
 export async function POST(req: Request) {
   if (!csrfOk(req)) return NextResponse.json({ code: 'CSRF' }, { status: 403 });
+  if (!publicRegistrationOpen()) {
+    return NextResponse.json({ code: 'REGISTRATION_CLOSED' }, { status: 403 });
+  }
   const body = await req.text();
   let res: Response;
   try {

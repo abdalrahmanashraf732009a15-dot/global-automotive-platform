@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { publicRegistrationOpen, surfaceOpen } from '../src/lib/surface-flags.ts';
 
@@ -37,4 +38,32 @@ test('public registration is closed unless explicitly open', () => {
   assert.equal(publicRegistrationOpen({}), false);
   assert.equal(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'closed' }), false);
   assert.equal(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open' }), true);
+  assert.equal(
+    publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', VERCEL_ENV: 'preview' }),
+    true,
+  );
+});
+
+test('public registration is hard-closed in production', () => {
+  assert.equal(
+    publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', VERCEL_ENV: 'production' }),
+    false,
+  );
+  assert.equal(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', GAP_PHASE: 'public' }), false);
+  assert.equal(
+    publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', VERCEL_ENV: ' Production ' }),
+    false,
+  );
+});
+
+test('the web registration proxy applies the production lock before the API call', () => {
+  const route = readFileSync(
+    new URL('../src/app/api/auth/register/route.ts', import.meta.url),
+    'utf8',
+  );
+  const guard = route.indexOf('if (!publicRegistrationOpen())');
+  const apiCall = route.indexOf('fetch(`${base()}/auth/register`');
+  assert.ok(guard >= 0, 'registration guard is present');
+  assert.ok(apiCall > guard, 'registration guard runs before the API call');
+  assert.match(route, /code: 'REGISTRATION_CLOSED'/);
 });

@@ -224,5 +224,5 @@
       "year": 2022
     }
   ],
-  "status": "research batch only: 4 ready, 12 partial, 9 without a sufficient manufacturer document; not imported into any database, no commit, no push"
+  "status": "4 ready, 12 partial, 9 without a sufficient manufacturer document; the 4 ready converted to manufacturer-batch-2026-12-31-c.cars-pass.json and import-verified twice (idempotent: 4 models/configurations/trims after two runs) on a local loopback PGlite only, market and image declared missing; not imported into any shared or production database"
 }

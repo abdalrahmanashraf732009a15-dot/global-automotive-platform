@@ -1,0 +1,253 @@
+{
+  "batch": "egypt-demand-next-25-d",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Kia Carnival (135), Hyundai I10 (147), Opel Mokka (154), Citroen C4 (159) and Citroen C5 Aircross (160) already exist in cars-pass.json; CUPRA Leon Cupra (142) unifies with existing Cupra Leon; Mercedes-Benz E 180 (146) and E 300 (162) with E-Class; Mercedes-Benz A 200 (156) with A-Class; Mercedes-Benz Glc 43 (166) with GLC; Mercedes-Benz Cla 180 (167) with CLA-Class counted in batch B; do not count twice",
+    "Skoda Fantasia (134) is the Egypt market name for the facelifted Octavia A5; no manufacturer document under the Fantasia name was found",
+    "Fiat Puntu (149) is named Punto in the manufacturer document; Subaru Xv (155) is named XV Crosstrek in the manufacturer document; Suzuki Swift Dzire (168) is named Dzire in the manufacturer document",
+    "Land Rover Vogue (140) is a Range Rover trim name in the manufacturer document; Mercedes-Benz S 450 (157) and Mercedes Benz G63 (163) are trims of S-Class/G-Class, which do not exist yet, counted once each as demand names in partial",
+    "Hyundai Elantra MD (148), Hyundai Elantra CN7 (161), Skoda Octavia A7 (150) and Skoda Octavia A5 (164) are generation names; none has a single manufacturer document writing that generation name together with model year, power and engine identity",
+    "Speranza Tiggo (138) and Chery Chery Tiggo (169) are kept as separate demand names; neither has a manufacturer document under that plain Tiggo name"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Skoda",
+      "model": "Fantasia",
+      "note": "Egypt market name for facelifted Octavia A5; manufacturer documents found name the car Octavia, not Fantasia",
+      "rank": 134
+    },
+    {
+      "make": "Speranza",
+      "model": "Tiggo",
+      "rank": 138
+    },
+    {
+      "make": "Jetour",
+      "model": "X70 Plus",
+      "note": "material found only on dealer/third-party sites, not a Jetour manufacturer domain",
+      "rank": 141
+    },
+    {
+      "make": "Chery",
+      "model": "Chery Tiggo",
+      "note": "manufacturer documents found are for Tiggo 4/7/8 CSH, not plain Tiggo",
+      "rank": 169
+    }
+  ],
+  "partial": [
+    {
+      "documented": "Smartstream G1.6 engine, max. power 123 ps/6,300 rpm; K3 1.6 gasoline, displacement 1,598 cc",
+      "make": "Kia",
+      "missing": ["year"],
+      "model": "K3",
+      "note": "brochure PDF reference date Jul. 3, 2023 is a publication date, not written as model year",
+      "rank": 137,
+      "source_url": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/en_brochure/en_catalog_k3_gt.pdf",
+      "year": null
+    },
+    {
+      "documented": "Range Rover Vogue 3.0-litre TDV6; diesel 3.0-litre 258PS TDV6 engine",
+      "make": "Land Rover",
+      "missing": ["year"],
+      "model": "Vogue",
+      "note": "document dated September 27 2012; no model year figure written for the car",
+      "rank": 140,
+      "source_url": "https://media.jlr.com/landrover/en-gb/news/2012/09/all-new-range-rover-revealed-paris-motor-show",
+      "trim": "Vogue",
+      "year": null
+    },
+    {
+      "documented": "TIGGO7 CSH HEV; 3-engine power combination: 1.5T engine+dual motor",
+      "make": "Chery",
+      "missing": ["year", "power"],
+      "model": "Tiggo 7",
+      "rank": 143,
+      "source_url": "https://www.cheryinternational.com/be/en/tiggo7.html",
+      "year": null
+    },
+    {
+      "documented": "CITROEN C-Elysee sedan manufactured in Vigo, Spain; launched at the end of 2012",
+      "make": "Citroen",
+      "missing": ["year", "power", "engine identity"],
+      "model": "C Elysee",
+      "note": "end of 2012 is the launch timing, not written as model year; no engine or power figure in the document",
+      "rank": 144,
+      "source_url": "https://www.media.stellantis.com/em-en/citroen/press/the-citroen-c4-l-and-c-elysee-acclaimed-internationally",
+      "year": null
+    },
+    {
+      "documented": "all-new Pajero equipped with a 2.4-liter clean diesel turbo engine producing a maximum output of 150 kW at 3,500 rpm",
+      "make": "Mitsubishi",
+      "missing": ["year"],
+      "model": "Pajero",
+      "note": "release dated October 29, 2026 announcing December sales in Japan; no model year figure written for the car",
+      "rank": 145,
+      "source_url": "https://www.mitsubishi-motors.com/file.jsp?id=238119",
+      "year": null
+    },
+    {
+      "documented": "the 5th generation ELANTRA (MD) was launched, following the design evolution by 2010",
+      "make": "Hyundai",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Elantra MD",
+      "rank": 148,
+      "source_url": "https://www.hyundai.com/worldwide/en/brand-journal/heritage/elantra-the-daring-venture",
+      "year": null
+    },
+    {
+      "documented": "third-generation OCTAVIA; engines ranging from 63 kW (86 PS) to 135 kW (184 PS), 1.4-l G-TEC 81 kW (110 PS)",
+      "make": "Skoda",
+      "missing": ["year"],
+      "model": "Octavia A7",
+      "note": "press kit dated 10 January 2017 and third generation in production since November 2012; neither is written as model year, and A7 is not written in the document",
+      "rank": 150,
+      "source_url": "https://www.skoda-storyboard.com/en/press-kits/skoda-octavia-bestseller-comprehensive-upgrade/",
+      "year": null
+    },
+    {
+      "documented": "T1 1.5 TGDI, maximum power 170 PS @ 5500 RPM",
+      "make": "Jetour",
+      "missing": ["year", "manufacturer-source decision"],
+      "model": "T1",
+      "note": "flyer hosted on cms.jetour.co.id for an authorized dealer, not the global manufacturer; reviewer decision needed",
+      "rank": 152,
+      "source_url": "https://cms.jetour.co.id/storage/T1/T1Flyer.pdf",
+      "year": null
+    },
+    {
+      "documented": "Citroen C5 and C5 Tourer with new BlueHDi 150 S&S manual 6-speed and BlueHDi 180 S&S EAT 6-speed engines",
+      "make": "Citroen",
+      "missing": ["year"],
+      "model": "C5",
+      "note": "release dated 07 Jul 2015; no model year figure written for the car",
+      "rank": 153,
+      "source_url": "https://www.Media.stellantis.com/em-en/citroen/press/citroen-c5-and-c5-tourer-ready-for-the-summer-rush",
+      "year": null
+    },
+    {
+      "documented": "Mercedes-Benz is refining the S-Class with updates for the 2025 model year",
+      "make": "Mercedes-Benz",
+      "missing": ["power", "engine identity"],
+      "model": "S 450",
+      "note": "the 2025 model year document states no S 450 engine or power figure",
+      "rank": 157,
+      "source_url": "https://media.mercedes-benz.com/en/article/6bb53b7a-3df6-486f-bd13-e7cae042d7fa",
+      "year": null
+    },
+    {
+      "documented": "Pride, 1987; inline 4-cylinder gasoline engine, displacement 1,139 - 1,323cc",
+      "make": "Kia",
+      "missing": ["year", "power"],
+      "model": "Pride",
+      "note": "1987 is the heritage launch year, not written as model year; no power figure in the document",
+      "rank": 158,
+      "source_url": "https://worldwide.kia.com/en/brand/our-brand/heritage/vehicles/pride",
+      "year": null
+    },
+    {
+      "documented": "all-new 2021 ELANTRA, seventh-generation; 2.0L MPI Atkinson Cycle engine generates 147 horsepower @ 6,200 RPM",
+      "make": "Hyundai",
+      "missing": ["model identity in same document"],
+      "model": "Elantra CN7",
+      "note": "CN7 is not written in this document; a separate Hyundai heritage document identifies the 7th generation as CN7, reviewer unification needed, not counted ready",
+      "rank": 161,
+      "source_url": "https://www.hyundai.com/worldwide/en/newsroom/detail/all-new-2021-hyundai-elantra-and-elantra-hybrid-make-world-premiere-in-hollywood-0000000713",
+      "year": null
+    },
+    {
+      "documented": "Mercedes-AMG G 63 of the new G-Class presented in February 2018",
+      "make": "Mercedes-Benz",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Mercedes Benz G63",
+      "note": "February 2018 is the presentation date, not written as model year",
+      "rank": 163,
+      "source_url": "https://media.mercedes-benz.com/en/article/94a42c0f-4e6e-43ab-8b81-859f886da6fe",
+      "year": null
+    },
+    {
+      "documented": "second generation Octavia produced from summer 2004; the succeeding Octavia A5",
+      "make": "Skoda",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Octavia A5",
+      "note": "summer 2004 is production start, not written as model year",
+      "rank": 164,
+      "source_url": "https://www.skoda-storyboard.com/en/press-releases/the-perfect-everyday-companion-25-years-of-the-skoda-octavia-combi/",
+      "year": null
+    },
+    {
+      "documented": "latest Daihatsu Terios in 2023 uses a 2 NR-VE Euro IV DOHC Dual VVT-i engine, 1,496 cc, maximum power 104 Ps at 6,000 RPM",
+      "make": "Daihatsu",
+      "missing": ["year"],
+      "model": "Terios",
+      "note": "2023 is written as the latest-car year on the Daihatsu Indonesia site, not as model year",
+      "rank": 165,
+      "source_url": "https://daihatsu.co.id/en/tips-and-event/tips-sahabat/detail-content/berapa-cc-mobil-daihatsu-terios-ini-spesifikasi-lengkapnya/",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "2.0-liter inline four cylinder",
+      "evidence": "The new 2023 Kia Soul; For 2023, Soul is powered by a single powertrain. The efficient 2.0-liter inline four cylinder produces 147-horsepower at 6,200 rpm",
+      "make": "Kia",
+      "model": "Soul",
+      "power": "147 horsepower",
+      "rank": 136,
+      "source_url": "https://www.kiamedia.com/us/en/models/soul/2023",
+      "year": 2023
+    },
+    {
+      "engine": "2.0-liter turbocharged I-4 engine",
+      "evidence": "The new 2024 Jeep Wrangler; New for the 2024 model year; 2.0-liter turbocharged I-4 engine: 270 horsepower",
+      "make": "Jeep",
+      "model": "Wrangler",
+      "power": "270 horsepower",
+      "rank": 139,
+      "source_url": "https://www.media.stellantis.com/me-en/jeep/press/jeep-brand-introduces-new-2024-wrangler",
+      "year": 2024
+    },
+    {
+      "engine": "1.2 8-valve petrol",
+      "evidence": "Pricing for the Model Year 2012 Fiat Punto; 1.2 8-valve petrol (69hp)",
+      "make": "Fiat",
+      "model": "Puntu",
+      "power": "69hp",
+      "rank": 149,
+      "source_url": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-punto-prices-announced",
+      "year": 2012
+    },
+    {
+      "engine": "2.0 liter 4-cylinder turbo engine",
+      "evidence": "THE NEW MINI FAMILY – 11 NEW MODELS FOR 2025 MODEL YEAR; 2025 MINI Cooper; The New MINI Cooper 2-door features a 2.0 liter 4-cylinder turbo engine generating 161 horsepower",
+      "make": "MINI",
+      "model": "Cooper",
+      "power": "161 horsepower",
+      "rank": 151,
+      "source_url": "https://newsroom.bmwgroup.com/americas/download/c3723870-8463-4e50-b0e1-52e2c6ed5c35/20260729095659729-794.pdf",
+      "year": 2025
+    },
+    {
+      "engine": "2.0-liter BOXER engine",
+      "evidence": "2015 Subaru XV Crosstrek; All gasoline models are powered by a 148-horsepower 2.0-liter BOXER engine",
+      "make": "Subaru",
+      "model": "Xv",
+      "power": "148 horsepower",
+      "rank": 155,
+      "source_url": "https://media.subaru.com/pressrelease/665/1/2015-subaru-xv-crosstrek-xv-crosstrek-hybrid-get",
+      "year": 2015
+    },
+    {
+      "engine": "K-series Dual Jet, Dual VVT BS6 petrol engine",
+      "evidence": "2020 Dzire with advanced K-series Dual Jet, Dual VVT BS6 petrol engine; The new K-series engine also offers increased power output of 66kW@6000rpm",
+      "make": "Suzuki",
+      "model": "Swift Dzire",
+      "power": "66 kW @6000 rpm",
+      "rank": 168,
+      "source_url": "https://www.marutisuzuki.com/content/dam/arena-eds/corporate/press-release/assets/documents/2020/march/Press_Release_Indias_No.1_selling_sedan_Maruti_Suzuki_Dzire_in_a_new.pdf",
+      "year": 2020
+    }
+  ],
+  "status": "6 ready, 15 partial, 4 without a sufficient manufacturer document; the 6 ready converted to manufacturer-batch-2026-12-31-d.cars-pass.json and import-verified twice (idempotent: 6 models/configurations/trims after two runs) on a local loopback PGlite only, market and image declared missing; not imported into any shared or production database"
+}

@@ -10,6 +10,8 @@ export interface ModerationItem {
   author_id: string;
   title: string | null;
   body: string | null;
+  image_url: string | null;
+  report_count: number;
   status: string;
   created_at: string;
   updated_at: string;
@@ -39,12 +41,15 @@ export class AdminModerationService {
     const addPart = (type: 'post' | 'comment') => {
       if (type === 'post') {
         parts.push(
-          `SELECT 'post' AS type, p.id, p.user_id AS author_id, p.title, p.body, p.status, p.created_at, p.updated_at
+          `SELECT 'post' AS type, p.id, p.user_id AS author_id, p.title, p.body, p.image_url,
+                  (SELECT count(*)::int FROM community_reports r WHERE r.post_id = p.id AND r.status = 'open') AS report_count,
+                  p.status, p.created_at, p.updated_at
            FROM community_posts p`,
         );
       } else {
         parts.push(
-          `SELECT 'comment' AS type, c.id, c.user_id AS author_id, NULL AS title, c.body, c.status, c.created_at, c.updated_at
+          `SELECT 'comment' AS type, c.id, c.user_id AS author_id, NULL AS title, c.body, NULL AS image_url,
+                  0 AS report_count, c.status, c.created_at, c.updated_at
            FROM comments c`,
         );
       }

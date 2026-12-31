@@ -513,7 +513,10 @@ export class PartsMarketplaceService implements OnModuleInit {
               o.stricter_review, o.created_at, d.part_type_code, d.market_name,
               d.manufacturer, d.part_model, d.manufacturer_number, d.oem_number,
               d.no_visible_number, s.display_name AS dealer_name, s.status AS dealer_status,
-              (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count
+              (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
+              COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
+                                        ORDER BY ph.sort_order)
+                          FROM part_offer_photos ph WHERE ph.offer_id = o.id), '[]'::json) AS photos
          FROM part_offers o
          JOIN part_definitions d ON d.id = o.definition_id
          JOIN sellers s ON s.id = o.seller_id

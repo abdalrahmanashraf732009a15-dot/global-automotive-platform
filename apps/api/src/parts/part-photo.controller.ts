@@ -15,13 +15,8 @@ import { ApiTags } from '@nestjs/swagger';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { sniffImageExt } from '../community/community-photo.controller';
 import { LocalDiskDriver } from '../media/storage';
-
-const TYPES: Record<string, string> = {
-  'image/jpeg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-};
 const MAX = 8 * 1024 * 1024;
 
 /** Dealer part-photo upload: directed photos (full/label/mounting/defect)
@@ -39,9 +34,11 @@ export class PartPhotoController {
     @UploadedFile() file?: { buffer: Buffer; mimetype: string; size: number },
   ) {
     if (!file) throw new BadRequestException('photo file is required');
-    const ext = TYPES[file.mimetype];
-    if (!ext) throw new BadRequestException('photo must be JPEG, PNG or WebP');
     if (file.size > MAX) throw new BadRequestException('photo is too large (8MB max)');
+    // Extension from magic bytes, never the declared mimetype (same rule as
+    // community photos): a renamed file must not become a served "photo".
+    const ext = sniffImageExt(file.buffer);
+    if (!ext) throw new BadRequestException('photo must be JPEG, PNG or WebP');
     const hash = createHash('sha256').update(file.buffer).digest('hex').slice(0, 16);
     const key = `parts/${req.user.sub}/${randomUUID()}-${hash}.${ext}`;
     await this.store.put(key, file.buffer);

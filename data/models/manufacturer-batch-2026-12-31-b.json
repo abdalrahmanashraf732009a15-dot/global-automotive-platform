@@ -1,0 +1,210 @@
+{
+  "batch": "egypt-demand-next-25",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Audi A5 (54) already exists as Audi A5 Sedan in cars-pass.json; not a new model",
+    "Hyundai Tucson GDI (60) unifies with existing Hyundai Tucson; Mercedes-Benz C 200 (64) with C-Class; BMW 520 (69) with 5 Series; BMW 320i (71) and 318 (81) with 3 Series; Mercedes-Benz GLC 300 (72) with GLC; MG HS (91) already exists; do not count twice",
+    "Mercedes-Benz CLA 200 (88) is a trim of CLA-Class, which does not exist yet; counted once as CLA-Class in partial",
+    "Mitsubishi Lancer EX Shark (80) and Lancer (90) are the same Lancer family in different generations/names; both kept as demand names, neither counted ready",
+    "Hyundai Accent RB (82) is a different generation from the documented Accent 2018 (89) and still lacks its own manufacturer document"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Jetour",
+      "model": "X70",
+      "rank": 49
+    },
+    {
+      "make": "Changan",
+      "model": "Eado",
+      "rank": 56
+    },
+    {
+      "make": "Geely",
+      "model": "GX3 Pro",
+      "note": "Geely newsroom launch release found without power/engine figures",
+      "rank": 59
+    },
+    {
+      "make": "JAC",
+      "model": "J7",
+      "rank": 61
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Lanos2",
+      "rank": 62
+    },
+    {
+      "make": "Chery",
+      "model": "Tiggo3",
+      "rank": 74
+    },
+    {
+      "make": "BYD",
+      "model": "F3",
+      "rank": 77
+    },
+    {
+      "make": "Jetour",
+      "model": "T2",
+      "rank": 78
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "rank": 79
+    },
+    {
+      "make": "Hyundai",
+      "model": "Accent RB",
+      "rank": 82
+    },
+    {
+      "make": "MG",
+      "model": "RX5",
+      "note": "RX5 Plus exists in cars-pass.json; plain RX5 manufacturer document not found",
+      "rank": 83
+    },
+    {
+      "make": "Hyundai",
+      "model": "Matrix",
+      "rank": 85
+    }
+  ],
+  "partial": [
+    {
+      "documented": "81 kW/110 hp, 1.2-litre three-cylinder turbo direct injection petrol",
+      "make": "Opel",
+      "missing": ["year"],
+      "model": "Astra",
+      "rank": 53,
+      "source_url": "https://www.Media.stellantis.com/em-en/opel/press/press-kit-opel-astra",
+      "year": null
+    },
+    {
+      "documented": "Cerato MY22, 2.0L MPI petrol 1,999 cc, 112 kW @ 6,200",
+      "make": "Kia",
+      "missing": ["manufacturer-source decision"],
+      "model": "Cerato",
+      "note": "spec sheet hosted on a dealer-solutions CDN, not a Kia manufacturer domain; reviewer decision needed",
+      "rank": 58,
+      "source_url": "https://web-assets.cdn.dealersolutions.com.au/modular.multisite.dealer.solutions/wp-content/uploads/2021/07/31121431/kia-cerato-brochure.pdf",
+      "year": null
+    },
+    {
+      "documented": "1.5 l MPi Petrol, max power 84.4 kW (115 PS) @ 6 300 r/min; brochure dated Nov-Dec 2023",
+      "make": "Hyundai",
+      "missing": ["year"],
+      "model": "Verna",
+      "note": "2023 is the brochure print date/copyright, not written as model year",
+      "rank": 65,
+      "source_url": "https://www.hyundai.com/content/dam/hyundai/in/en/data/brochure/newVerna-brochure.pdf",
+      "year": null
+    },
+    {
+      "documented": "1.0L petrol engine, launched 30 September 2019 in India",
+      "make": "Suzuki",
+      "missing": ["year", "power"],
+      "model": "S Presso",
+      "power": null,
+      "rank": 68,
+      "source_url": "https://www.globalsuzuki.com/globalnews/2019/0930a.html",
+      "year": null
+    },
+    {
+      "documented": "gasoline version 1.5T engine, up to 187 horsepower; shown 29 Oct 2024, release scheduled Q1 2025",
+      "make": "BAIC",
+      "missing": ["year"],
+      "model": "BJ30",
+      "rank": 73,
+      "source_url": "https://www.baicglobal.com/news/newsRelease/detail/225",
+      "year": null
+    },
+    {
+      "documented": "2016 Lancer, 2.4-liter four-cylinder engine available",
+      "make": "Mitsubishi",
+      "missing": ["power"],
+      "model": "Lancer EX Shark",
+      "note": "manufacturer document names the car Lancer, not Lancer EX Shark; no power figure in the document",
+      "power": null,
+      "rank": 80,
+      "source_url": "https://media.mitsubishicars.com/en-US/releases/2016-mitsubishi-lancer-bold-new-styling-and-increased-value",
+      "year": null
+    },
+    {
+      "documented": "Kadjar MY21 TCe 140, 1333 cc direct injection-turbo petrol, maximum power 103 kW / 140 hp DIN",
+      "make": "Renault",
+      "missing": ["manufacturer-source decision"],
+      "model": "Kadjar",
+      "note": "brochure on renaultcanada.com (Renault subsidiary/distributor domain), not the global manufacturer; reviewer decision needed",
+      "rank": 86,
+      "source_url": "https://www.renaultcanada.com/en-CA/gpc/_media/Document/brochure-kadjar-en-2021.pdf",
+      "year": null
+    },
+    {
+      "documented": "CLA 200, 1,499 cc four-cylinder, output 120/163 kW/hp; release dated 4 Nov 2025",
+      "make": "Mercedes-Benz",
+      "missing": ["year"],
+      "model": "CLA-Class",
+      "rank": 88,
+      "source_url": "https://media.mercedes-benz.com/en/article/2cbb1f31-888b-4912-b201-793d8eb2bb26",
+      "trim": "200",
+      "year": null
+    },
+    {
+      "documented": "2016 Lancer, 2.4-liter four-cylinder engine available",
+      "make": "Mitsubishi",
+      "missing": ["power"],
+      "model": "Lancer",
+      "power": null,
+      "rank": 90,
+      "source_url": "https://media.mitsubishicars.com/en-US/releases/2016-mitsubishi-lancer-bold-new-styling-and-increased-value",
+      "year": null
+    },
+    {
+      "documented": "1.6 l VTi 85 kW (115 bhp)",
+      "make": "Peugeot",
+      "missing": ["year"],
+      "model": "301",
+      "rank": 92,
+      "source_url": "https://www.media.stellantis.com/em-en/psa-archive/press/the-new-peugeot-301-a-compact-four-door-saloon-for-the-international-market",
+      "year": null
+    },
+    {
+      "documented": "Focus 2020.25MY price list, 1.0L EcoBoost 125PS petrol",
+      "make": "Ford",
+      "missing": ["year"],
+      "model": "Focus",
+      "note": "2020.25MY is written in the document title; whether that counts as model year 2020 needs a reviewer decision, so year stays null",
+      "rank": 94,
+      "source_url": "https://media.ford.com/content/dam/fordmedia/Europe/gb/2020/06/PL-All_New_Focus.pdf",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "Gamma 1.6-liter GDI four-cylinder",
+      "evidence": "Completely redesigned for the 2018 model year; 2018 Rio powered by Gamma 1.6-liter GDI, output 130 horsepower",
+      "make": "Kia",
+      "model": "Rio",
+      "power": "130 horsepower",
+      "rank": 76,
+      "source_url": "https://www.kiamedia.com/us/en/media/pressreleases/14436/2018-kia-rio-receives-top-safety-pick-plus-rating-from-insurance-institute-for-highway-safety",
+      "year": 2018
+    },
+    {
+      "engine": "1.6 MPi gasoline engine",
+      "evidence": "ACCENT 2018; 1.6 MPi gasoline engine maximum 123.0 ps at 6,300 rpm",
+      "make": "Hyundai",
+      "model": "Accent",
+      "power": "123.0 ps @6,300 rpm",
+      "rank": 89,
+      "source_url": "https://org2.hyundai.com/template_en/en/find-a-car/accent-2018/performance",
+      "year": 2018
+    }
+  ],
+  "status": "research batch only: 2 ready, 11 partial, 12 without a sufficient manufacturer document; not imported into any database, no commit, no push"
+}

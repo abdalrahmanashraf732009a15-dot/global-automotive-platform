@@ -121,6 +121,12 @@ export interface VehicleFilters {
   fuelAny?: string[];
   /** Transmission type, exact, repeatable. */
   transmissionAny?: string[];
+  /** Drivetrain name, exact, repeatable. */
+  drivetrainAny?: string[];
+  /** Minimum seats; a row stating no seats does not match. */
+  minSeats?: number;
+  /** Exact doors; a row stating no doors does not match. */
+  doors?: number;
   yearFrom?: number;
   yearTo?: number;
   minPower?: number;

@@ -44,7 +44,8 @@ import {
  * uses). There is no second index, no search service and no client-side filtering
  * of a hidden list: what the page prints is what the database matched.
  *
- * The facets (makes, models, years, bodies, fuels, transmissions) are read from
+ * The facets (makes, models, years, bodies, fuels, transmissions, drivetrains,
+ * seats, doors) are read from
  * the same catalogue rather than written by hand, and only values the API can
  * answer are offered, so a control can never send the page to a 400.
  *
@@ -389,6 +390,59 @@ export default async function Search({
             ))}
           </select>
         </label>
+        {/* Drivetrain, seats and doors narrow only when the catalogue states
+            them: a facet with no values renders no control at all, and a value
+            the URL asked for stays visible even if the facet no longer lists
+            it, so the control always matches the results shown. */}
+        {(facets?.drivetrains.length ?? 0) > 0 || filters.drivetrain !== '' ? (
+          <label className="secbar-field">
+            <span>{t('drivetrainLabel')}</span>
+            <select name="drivetrain" defaultValue={filters.drivetrain}>
+              <option value="">{t('anyDrivetrain')}</option>
+              {filters.drivetrain !== '' &&
+              !(facets?.drivetrains ?? []).includes(filters.drivetrain) ? (
+                <option value={filters.drivetrain}>{filters.drivetrain}</option>
+              ) : null}
+              {(facets?.drivetrains ?? []).map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {(facets?.seats.length ?? 0) > 0 || filters.minSeats > 0 ? (
+          <label className="secbar-field">
+            <span>{t('seatsLabel')}</span>
+            <select name="minSeats" defaultValue={filters.minSeats || ''}>
+              <option value="">{t('anySeats')}</option>
+              {filters.minSeats > 0 && !(facets?.seats ?? []).includes(filters.minSeats) ? (
+                <option value={filters.minSeats}>{filters.minSeats}+</option>
+              ) : null}
+              {(facets?.seats ?? []).map((n) => (
+                <option key={n} value={n}>
+                  {n}+
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {(facets?.doors.length ?? 0) > 0 || filters.doors > 0 ? (
+          <label className="secbar-field">
+            <span>{t('doorsLabel')}</span>
+            <select name="doors" defaultValue={filters.doors || ''}>
+              <option value="">{t('anyDoors')}</option>
+              {filters.doors > 0 && !(facets?.doors ?? []).includes(filters.doors) ? (
+                <option value={filters.doors}>{filters.doors}</option>
+              ) : null}
+              {(facets?.doors ?? []).map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         {/* The order is chosen with the links below; the form keeps it across a
             filter change instead of quietly resetting it. */}
         <input type="hidden" name="sort" value={filters.sort} />

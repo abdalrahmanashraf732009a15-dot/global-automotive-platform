@@ -105,7 +105,10 @@ test('no component draws a price', () => {
   // prices stay prohibited everywhere else.
   const allowed = new Set(['components/MyPartOffers.tsx', 'components/SellPartForm.tsx']);
   const components = FILES.filter((path) => relative(path).startsWith('components/'));
-  const withPrice = components.filter((path) => /price/i.test(code(path))).map(relative).filter((f) => !allowed.has(f));
+  const withPrice = components
+    .filter((path) => /price/i.test(code(path)))
+    .map(relative)
+    .filter((f) => !allowed.has(f));
   assert.deepEqual(withPrice, []);
 });
 
@@ -146,7 +149,9 @@ test('no page and no component draws a price or a cost, not only the components'
     'components/SellPartForm.tsx',
     'lib/api.ts',
   ]);
-  const offenders = FILES.filter((path) => /price|cost/i.test(code(path))).map(relative).filter((f) => !allowed.has(f));
+  const offenders = FILES.filter((path) => /price|cost/i.test(code(path)))
+    .map(relative)
+    .filter((f) => !allowed.has(f));
   assert.deepEqual(offenders, []);
 });
 
@@ -166,7 +171,8 @@ test('no message carries a price, a cost line or a money amount', () => {
       if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${path}[${i}]`));
       if (node && typeof node === 'object') {
         for (const [key, value] of Object.entries(node)) {
-          if (/price|cost/i.test(key) && !path.startsWith('partsMarket')) problems.push(`${locale} ${path}.${key} is a price key`);
+          if (/price|cost/i.test(key) && !path.startsWith('partsMarket'))
+            problems.push(`${locale} ${path}.${key} is a price key`);
           walk(value, path ? `${path}.${key}` : key);
         }
         return;

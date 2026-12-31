@@ -30,6 +30,13 @@ export interface SearchFilters {
   body: string;
   fuel: string;
   transmission: string;
+  /** Drivetrain name as the record states it (FWD/RWD/AWD/4WD), one value like
+   *  fuel; the API takes it repeatable as `drivetrainAny`. */
+  drivetrain: string;
+  /** Minimum seats, 0 for "not asked". A row stating no seats never matches. */
+  minSeats: number;
+  /** Exact doors, 0 for "not asked". A row stating no doors never matches. */
+  doors: number;
   sort: SearchSort;
   page: number;
 }
@@ -45,6 +52,9 @@ export const EMPTY_SEARCH: SearchFilters = {
   body: '',
   fuel: '',
   transmission: '',
+  drivetrain: '',
+  minSeats: 0,
+  doors: 0,
   sort: 'make',
   page: 1,
 };
@@ -95,6 +105,8 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
      too, and the model stays: it is still a lawful cross-brand filter. */
   const pairModel = pair ? (SLUG.test(pair[1] ?? '') ? pair[1] : '') : '';
   const pairMake = pair && pairModel && SLUG.test(pair[0]) ? pair[0] : '';
+  const seats = Number.parseInt(text(raw.minSeats, 2), 10);
+  const doors = Number.parseInt(text(raw.doors, 1), 10);
   return {
     q: text(raw.q, MAX_QUERY),
     make: slug(raw.make) || pairMake,
@@ -106,6 +118,12 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
        takes them: trimmed, lowercased, at the API's own 32-character limit. */
     fuel: text(raw.fuel, 32).toLowerCase(),
     transmission: text(raw.transmission, 32).toLowerCase(),
+    drivetrain: text(raw.drivetrain, 32).toLowerCase(),
+    /* The API's own bounds (minSeats 1-12, doors 1-8): outside them the value is
+       dropped or clamped the way the catalogue page reads the same fields, so a
+       hand-written link can never send the page to a 400. */
+    minSeats: Number.isFinite(seats) && seats >= 1 ? Math.min(seats, 12) : 0,
+    doors: Number.isFinite(doors) && doors >= 1 ? Math.min(doors, 8) : 0,
     sort: (SEARCH_SORTS as readonly string[]).includes(sort) ? (sort as SearchSort) : 'make',
     page: Number.isFinite(page) && page >= 1 ? Math.min(page, MAX_PAGE) : 1,
   };
@@ -122,6 +140,9 @@ export function toSearchParams(filters: SearchFilters): URLSearchParams {
   if (filters.body) params.set('body', filters.body);
   if (filters.fuel) params.set('fuel', filters.fuel);
   if (filters.transmission) params.set('transmission', filters.transmission);
+  if (filters.drivetrain) params.set('drivetrain', filters.drivetrain);
+  if (filters.minSeats > 0) params.set('minSeats', String(filters.minSeats));
+  if (filters.doors > 0) params.set('doors', String(filters.doors));
   if (filters.sort !== 'make') params.set('sort', filters.sort);
   if (filters.page > 1) params.set('page', String(filters.page));
   return params;
@@ -148,7 +169,10 @@ export function hasActiveFilters(filters: SearchFilters): boolean {
     filters.year ||
     filters.body ||
     filters.fuel ||
-    filters.transmission,
+    filters.transmission ||
+    filters.drivetrain ||
+    filters.minSeats > 0 ||
+    filters.doors > 0,
   );
 }
 
@@ -162,6 +186,9 @@ export interface VehicleQuery {
   body?: string;
   fuel?: string;
   transmission?: string;
+  drivetrainAny?: string[];
+  minSeats?: number;
+  doors?: number;
   sort: SearchSort;
   take: number;
   skip: number;
@@ -176,6 +203,9 @@ export function apiQuery(filters: SearchFilters, take: number = PAGE_SIZE): Vehi
   if (filters.body) query.body = filters.body;
   if (filters.fuel) query.fuel = filters.fuel;
   if (filters.transmission) query.transmission = filters.transmission;
+  if (filters.drivetrain) query.drivetrainAny = [filters.drivetrain];
+  if (filters.minSeats > 0) query.minSeats = filters.minSeats;
+  if (filters.doors > 0) query.doors = filters.doors;
   return query;
 }
 

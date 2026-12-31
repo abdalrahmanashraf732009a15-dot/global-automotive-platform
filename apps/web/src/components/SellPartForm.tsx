@@ -302,7 +302,9 @@ export function SellPartForm({ types, locale }: { types: PartTypeOption[]; local
                   });
                   if (res.ok) {
                     const data = (await res.json()) as { url: string };
-                    setPhotos((prev) => prev.map((p, j) => (j === i ? { ...p, url: data.url } : p)));
+                    setPhotos((prev) =>
+                      prev.map((p, j) => (j === i ? { ...p, url: data.url } : p)),
+                    );
                   }
                 }}
               />

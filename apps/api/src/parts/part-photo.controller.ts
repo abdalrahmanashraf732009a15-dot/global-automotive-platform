@@ -1,6 +1,14 @@
 import {
-  BadRequestException, Controller, Get, Param, Post, Req, Res, UploadedFile,
-  UseGuards, UseInterceptors,
+  BadRequestException,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Req,
+  Res,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiTags } from '@nestjs/swagger';
@@ -10,7 +18,9 @@ import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { LocalDiskDriver } from '../media/storage';
 
 const TYPES: Record<string, string> = {
-  'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp',
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
 };
 const MAX = 8 * 1024 * 1024;
 
@@ -41,12 +51,16 @@ export class PartPhotoController {
   @Get('parts/:dealer/:name')
   async serve(@Param('dealer') dealer: string, @Param('name') name: string, @Res() res: Response) {
     if (!/^[\w-]+$/.test(dealer) || !/^[\w.-]+$/.test(name)) {
-      res.status(400).json({ code: 'BAD_KEY' }); return;
+      res.status(400).json({ code: 'BAD_KEY' });
+      return;
     }
     try {
       const data = await this.store.get(`parts/${dealer}/${name}`);
       const ext = name.split('.').pop();
-      res.setHeader('Content-Type', ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg');
+      res.setHeader(
+        'Content-Type',
+        ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg',
+      );
       res.setHeader('Cache-Control', 'public, max-age=86400');
       res.send(data);
     } catch {

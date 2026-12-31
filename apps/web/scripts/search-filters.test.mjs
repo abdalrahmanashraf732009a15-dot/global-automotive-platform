@@ -39,6 +39,9 @@ test('every filter is read from its own parameter', () => {
     body: 'coupe',
     fuel: 'petrol',
     transmission: 'cvt',
+    drivetrain: '',
+    minSeats: 0,
+    doors: 0,
     sort: 'year-desc',
     page: 3,
   });
@@ -170,4 +173,34 @@ test('the pager window shows every page until there are more than seven', () => 
   assert.deepEqual(pageWindow(1, 12), [1, 2, 0, 12]);
   assert.deepEqual(pageWindow(6, 12), [1, 0, 5, 6, 7, 0, 12]);
   assert.deepEqual(pageWindow(12, 12), [1, 0, 11, 12]);
+});
+
+test('drivetrain, seats and doors are read, bounded and sent like the catalogue', () => {
+  const filters = parseSearchFilters({ drivetrain: 'AWD', minSeats: '7', doors: '5' });
+  assert.equal(filters.drivetrain, 'awd');
+  assert.equal(filters.minSeats, 7);
+  assert.equal(filters.doors, 5);
+  assert.equal(hasActiveFilters(filters), true);
+  assert.equal(toSearchParams(filters).toString(), 'drivetrain=awd&minSeats=7&doors=5');
+  assert.deepEqual(apiQuery(filters), {
+    drivetrainAny: ['awd'],
+    minSeats: 7,
+    doors: 5,
+    sort: 'make',
+    take: PAGE_SIZE,
+    skip: 0,
+  });
+});
+
+test('unusable seats and doors narrow nothing instead of failing the page', () => {
+  for (const raw of [{ minSeats: '0' }, { minSeats: 'x' }, { doors: '0' }, { doors: 'x' }]) {
+    const filters = parseSearchFilters(raw);
+    assert.equal(filters.minSeats, 0);
+    assert.equal(filters.doors, 0);
+    assert.equal(hasActiveFilters(filters), false);
+  }
+  /* Above the API's own bounds the value is clamped, never sent as written. */
+  assert.equal(parseSearchFilters({ minSeats: '99' }).minSeats, 12);
+  assert.equal(parseSearchFilters({ doors: '9' }).doors, 8);
+  assert.equal(parseSearchFilters({ drivetrain: 'x'.repeat(40) }).drivetrain.length, 32);
 });

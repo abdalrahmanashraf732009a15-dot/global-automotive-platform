@@ -22,7 +22,8 @@ async function proxy(req: Request, path: string[]) {
     apiPath = `/part-offers${path.length > 1 ? `/${path.slice(1).join('/')}` : ''}`;
   else return NextResponse.json({ code: 'NOT_FOUND' }, { status: 404 });
   const isMultipart = (req.headers.get('content-type') ?? '').includes('multipart/form-data');
-  const body = req.method === 'GET' ? undefined : isMultipart ? await req.formData() : await req.text();
+  const body =
+    req.method === 'GET' ? undefined : isMultipart ? await req.formData() : await req.text();
   let res: Response;
   try {
     res = await apiWithAuth(apiPath, { method: req.method, body });

@@ -26,6 +26,7 @@ import {
   type CatalogueSortLabel,
 } from '@/lib/catalogue-filters';
 import { pageWindow } from '@/lib/search-filters';
+import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 
 export type { CatalogueItem };
 
@@ -171,6 +172,12 @@ export function CarsBrowser({
   const chosen = (values: string[], value: string) => values.some((item) => same(item, value));
   const toggle = (values: string[], value: string): string[] =>
     chosen(values, value) ? values.filter((item) => !same(item, value)) : [...values, value];
+  /* Filter values are the record's own words ("petrol", "fwd"); the rail
+     prints the site's approved label for them, the way the cards and the
+     car page already do. The value sent in the URL never changes, and a
+     value with no approved label prints itself. */
+  const specText = (kind: SpecKind, value: string) =>
+    resolveSpecLabel(specLabel(kind, value, locale === 'ar' ? 'ar' : 'en'), ui)?.text ?? value;
   const asked = hasActiveFilters(filters) || unresolvedMake;
   /* Every group offers its facet's values plus any chosen value the facet no
      longer lists, and renders while either exists: an active filter keeps
@@ -426,7 +433,9 @@ export function CarsBrowser({
                       )}
                     >
                       <span className="cat-box" aria-hidden="true" />
-                      <span>{fuel}</span>
+                      <span>
+                        <bdi>{specText('fuel', fuel)}</bdi>
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -479,7 +488,9 @@ export function CarsBrowser({
                       )}
                     >
                       <span className="cat-box" aria-hidden="true" />
-                      <span dir="ltr">{drive}</span>
+                      <span>
+                        <bdi>{specText('drive', drive)}</bdi>
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -541,12 +552,22 @@ export function CarsBrowser({
               step={10}
               value={power}
               onChange={(event) => setPower(Number(event.target.value))}
-              onPointerUp={(event) =>
-                go(withFilter(filters, { minPower: Number(event.currentTarget.value) }))
-              }
-              onKeyUp={(event) =>
-                go(withFilter(filters, { minPower: Number(event.currentTarget.value) }))
-              }
+              /* Commit only a changed value: a click on the thumb, or
+                 tabbing through the slider, used to navigate to the same
+                 address and reload the page. Blur commits too, for a drag
+                 released outside the rail. */
+              onPointerUp={(event) => {
+                const next = Number(event.currentTarget.value);
+                if (next !== filters.minPower) go(withFilter(filters, { minPower: next }));
+              }}
+              onKeyUp={(event) => {
+                const next = Number(event.currentTarget.value);
+                if (next !== filters.minPower) go(withFilter(filters, { minPower: next }));
+              }}
+              onBlur={(event) => {
+                const next = Number(event.currentTarget.value);
+                if (next !== filters.minPower) go(withFilter(filters, { minPower: next }));
+              }}
               aria-label={t('powerTitle')}
             />
             <p className="cat-range-ends" dir="ltr">
@@ -613,7 +634,7 @@ export function CarsBrowser({
                 })),
                 ...filters.fuelAny.map((v) => ({
                   key: `fuel-${v}`,
-                  label: v,
+                  label: specText('fuel', v),
                   patch: { fuelAny: toggle(filters.fuelAny, v) },
                 })),
                 ...filters.transmissionAny.map((v) => ({
@@ -623,7 +644,7 @@ export function CarsBrowser({
                 })),
                 ...filters.drivetrainAny.map((v) => ({
                   key: `drive-${v}`,
-                  label: v,
+                  label: specText('drive', v),
                   patch: { drivetrainAny: toggle(filters.drivetrainAny, v) },
                 })),
                 ...(filters.minSeats > 0

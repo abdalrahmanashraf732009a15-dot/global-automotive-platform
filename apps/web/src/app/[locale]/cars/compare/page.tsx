@@ -8,6 +8,7 @@ import { displayState } from '@/lib/image-display-db';
 import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import PageShell from '@/components/PageShell';
+import { parseCompareIds } from '@/lib/car-actions';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -21,8 +22,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'compare' });
-  /* Deferred from Phase 1: the page stays as a reference and is reachable by
-     URL, but it is not indexed and nothing links to it. */
+  /* Not indexed: a comparison is a visitor's own selection, and the car
+     page's compare button links here with that car already chosen. */
   return {
     title: t('title'),
     alternates: { canonical: `/${locale}/cars/compare` },
@@ -30,8 +31,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function Compare({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Compare({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ ids?: string | string[] }>;
+}) {
   const { locale } = await params;
+  const { ids } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('compare');
   const t2 = await getTranslations('car');
@@ -76,6 +84,10 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
       <CompareBoard
         locale={locale}
         items={items}
+        initialPicked={parseCompareIds(
+          ids,
+          items.map((item) => item.id),
+        )}
         popular={popular}
         rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
         labels={{

@@ -17,6 +17,7 @@ import {
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { bodyFacetValue, facetsFromApi, modelKey, type Facets } from '@/lib/facets';
 import { displayState } from '@/lib/image-display-db';
+import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import {
   PAGE_SIZE,
@@ -220,6 +221,14 @@ export default async function Search({
     'weight-asc': ui('sortLightest'),
   };
 
+  /* Option values are the record's own words ("suv", "petrol", "fwd"); the
+     form prints the site's approved label for them, the way the catalogue
+     rail, the cards and the car page do. Values never change, and a value
+     with no approved label prints itself. Transmission stays the record's
+     free text, per the spec-labels ruling. */
+  const specText = (kind: SpecKind, value: string) =>
+    resolveSpecLabel(specLabel(kind, value, locale === 'ar' ? 'ar' : 'en'), ui)?.text ?? value;
+
   const resultsRegion = unavailable ? (
     <StateBlock
       kind="unavailable"
@@ -406,11 +415,11 @@ export default async function Search({
           <select name="body" defaultValue={filters.body}>
             <option value="">{ui('anyBody')}</option>
             {filters.body !== '' && !(facets?.bodies ?? []).includes(filters.body) ? (
-              <option value={filters.body}>{filters.body}</option>
+              <option value={filters.body}>{specText('body', filters.body)}</option>
             ) : null}
             {(facets?.bodies ?? []).map((b) => (
               <option key={b} value={b}>
-                {b}
+                {specText('body', b)}
               </option>
             ))}
           </select>
@@ -420,11 +429,11 @@ export default async function Search({
           <select name="fuel" defaultValue={filters.fuel}>
             <option value="">{t('anyFuel')}</option>
             {filters.fuel !== '' && !(facets?.fuels ?? []).includes(filters.fuel) ? (
-              <option value={filters.fuel}>{filters.fuel}</option>
+              <option value={filters.fuel}>{specText('fuel', filters.fuel)}</option>
             ) : null}
             {(facets?.fuels ?? []).map((f) => (
               <option key={f} value={f}>
-                {f}
+                {specText('fuel', f)}
               </option>
             ))}
           </select>
@@ -456,11 +465,11 @@ export default async function Search({
               <option value="">{t('anyDrivetrain')}</option>
               {filters.drivetrain !== '' &&
               !(facets?.drivetrains ?? []).includes(filters.drivetrain) ? (
-                <option value={filters.drivetrain}>{filters.drivetrain}</option>
+                <option value={filters.drivetrain}>{specText('drive', filters.drivetrain)}</option>
               ) : null}
               {(facets?.drivetrains ?? []).map((d) => (
                 <option key={d} value={d}>
-                  {d}
+                  {specText('drive', d)}
                 </option>
               ))}
             </select>

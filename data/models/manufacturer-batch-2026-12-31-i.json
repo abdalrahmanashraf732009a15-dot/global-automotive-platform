@@ -1,0 +1,255 @@
+{
+  "batch": "dealer-catalogue-next-25-i",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Scope: the next 25 uncovered names in egypt-dealer-catalogue-names-2026-12-17.json file order after batch H ended at Chevrolet T-Series (dealer row 71), per the plan in docs/data/models-filters-glb-db-2026-12-31.md section 1 (dealer names after the Egypt-demand list, which batch G exhausted)",
+    "Rank meaning: every rank here is the 1-based row number in the dealer catalogue file (Chevrolet N-Series row 72 through Genesis GV60 row 101), not an Egypt-demand rank",
+    "Dealer skips before Genesis GV60: Exeed VX is already in cars-pass.json; Fiat Tipo and 500x were counted in the first batch; Geely Emgrand was counted in batch E as Gelly Emgrand and Geely GX3 Pro in batch B",
+    "Dongfeng dealer names SHINE, MAGE, MAGE EV and BOX are written Shine, Mage, Mage EV and Box as the manufacturer writes them; 007 and 008 keep their numeric names",
+    "Forthing dealer names keep their powertrain suffixes (T5 EVO, T5 EV, S7 EV, T5 REEV, S7 REEV, V9 PHEV, Commercial VAN V2 EV) because the suffix is what distinguishes the dealer name; U Tour MPV is the manufacturer's U-Tour",
+    "GAC dealer names GS4 MAX, EMZOOM and EMPOW keep the manufacturer casing; Geely Coolray, Starray and Cityray and Genesis GV60 are written as the manufacturers write them"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Chevrolet",
+      "model": "N-Series",
+      "note": "no N-Series document stating power and engine identity found on a Chevrolet or GM manufacturer domain; figures found only on third-party sites",
+      "rank": 72
+    },
+    {
+      "make": "Exeed",
+      "model": "RX",
+      "note": "no RX document stating power and engine identity found on an Exeed or Chery manufacturer domain; figures found only on distributor and third-party sites",
+      "rank": 79
+    },
+    {
+      "make": "Forthing",
+      "model": "T5 EV",
+      "note": "no T5 EV document stating power and engine identity found under that name on a Forthing manufacturer domain; electric figures found only under other model names and on third-party sites",
+      "rank": 87
+    },
+    {
+      "make": "Forthing",
+      "model": "T5 REEV",
+      "note": "no T5 REEV document stating power and engine identity found under that name on a Forthing manufacturer domain; figures found only on third-party sites",
+      "rank": 89
+    }
+  ],
+  "partial": [
+    {
+      "documented": "the new SHINE is matched with 1.5T Mach power + Gertrak DCT gold power combination, with a maximum power of 145kW and a maximum torque of 300Nm",
+      "make": "Dongfeng",
+      "missing": ["year"],
+      "model": "Shine",
+      "note": "manufacturer launch document states engine and power but writes no model year",
+      "rank": 73,
+      "source_url": "https://www.dongfeng-global.com/news/384",
+      "year": null
+    },
+    {
+      "documented": "The HEV model has a combined power of 215 kW and a combined torque of 565 N·m; The DONGFENG Mach Hybrid 1.5T dedicated engine",
+      "make": "Dongfeng",
+      "missing": ["year"],
+      "model": "Mage",
+      "note": "manufacturer launch document states engine and power for the HEV version but writes no model year; July 9th is the unveiling date, not written as model year",
+      "rank": 74,
+      "source_url": "https://www.dongfeng-global.com/news/396",
+      "year": null
+    },
+    {
+      "documented": "The DONGFENG MAGE EV, DONGFENG's first global model, not only offers a pure electric version",
+      "make": "Dongfeng",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Mage EV",
+      "note": "manufacturer launch document names the Mage EV but states no motor identity, power figure or model year",
+      "rank": 75,
+      "source_url": "https://www.dongfeng-global.com/news/429",
+      "year": null
+    },
+    {
+      "documented": "the DONGFENG BOX has garnered widespread attention in the market due to its leading electric range",
+      "make": "Dongfeng",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Box",
+      "note": "manufacturer launch document names the Box but states no motor identity, power figure or model year",
+      "rank": 76,
+      "source_url": "https://www.dongfeng-global.com/news/429",
+      "year": null
+    },
+    {
+      "documented": "The models launched include DONGFENG BOX, DONGFENG 007, DONGFENG MAGE, DONGFENG MAGE EV, DONGFENG SHINE",
+      "make": "Dongfeng",
+      "missing": ["year", "power", "engine identity"],
+      "model": "007",
+      "note": "manufacturer launch document names the 007 but states no motor identity, power figure or model year",
+      "rank": 77,
+      "source_url": "https://www.dongfeng-global.com/news/152",
+      "year": null
+    },
+    {
+      "documented": "Three brands brought new cars at the show, including DONGFENG 008, DONGFENG L7, and BOX 01",
+      "make": "Dongfeng",
+      "missing": ["year", "power", "engine identity"],
+      "model": "008",
+      "note": "manufacturer show document names the 008 but states no motor identity, power figure or model year; the 2024 Beijing International Auto Show is the show, not written as model year",
+      "rank": 78,
+      "source_url": "https://www.dongfeng-global.com/news/362",
+      "year": null
+    },
+    {
+      "documented": "Equipped with a 6 kW (8.2hp) electric motor, Topolino has a driving range of up to 47 miles on a single charge",
+      "make": "Fiat",
+      "missing": ["year"],
+      "model": "Topolino",
+      "note": "manufacturer document states motor and power but writes no model year; set to go on sale in the UK from 2024 is the sale date, not written as model year",
+      "rank": 83,
+      "source_url": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-topolino-electrifying-urban-mobility-with-a-unique-taste-of-dolce-vita",
+      "year": null
+    },
+    {
+      "documented": "FIAT launches the new E-Ulysse, the full-electric people mover; maximum power of 100 kW (136 hp); torque of 260 Nm",
+      "make": "Fiat",
+      "missing": ["year", "engine identity"],
+      "model": "E-Ulysse",
+      "note": "manufacturer document states power but names no specific motor identity and writes no model year",
+      "rank": 84,
+      "source_url": "https://www.media.stellantis.com/em-en/fiat/press/new-e-ulysse-continuing-the-fiat-journey-towards-electrification",
+      "year": null
+    },
+    {
+      "documented": "2025 T5 EVO specifications; Displacement 1.5; Rated power (kW) 95; Engine technology DVVT+GDI",
+      "make": "Forthing",
+      "missing": ["engine identity"],
+      "model": "T5 EVO",
+      "note": "manufacturer specification page writes the year, displacement and rated power but names no specific engine identity; the 95 kW rated figure is not promoted to ready without that identity",
+      "rank": 85,
+      "source_url": "https://hmn.forthingmotor.com/2022-overseas-version-dongfeng-forthing-t5evo-sale-product/",
+      "year": null
+    },
+    {
+      "documented": "Engine model 4A95TD; Displacement (L) 1.481; Turbocharged; Maximum net power 145",
+      "make": "Forthing",
+      "missing": ["year"],
+      "model": "U Tour MPV",
+      "note": "manufacturer specification page states engine and power but writes no model year; dealer name U Tour MPV is the manufacturer's U-Tour",
+      "rank": 86,
+      "source_url": "https://hmn.forthingmotor.com/df-forthing-mini-van-bus-high-speed-product/",
+      "year": null
+    },
+    {
+      "documented": "Motor type permanent magnet / synchronous; Total motor power (kW) 160; Front motor model TZ200XS3F0",
+      "make": "Forthing",
+      "missing": ["year"],
+      "model": "S7 EV",
+      "note": "manufacturer specification page states motor and power but writes no model year",
+      "rank": 88,
+      "source_url": "https://hmn.forthingmotor.com/dongfeng-forthings-xinghai-s7-electric-sedan-long-range-pure-electric-automatic-gearbox-r18-tires-rear-camera-ev-left-single-product/",
+      "year": null
+    },
+    {
+      "documented": "The S7 REEV is oriented toward long-distance highway travel: with rear-wheel drive, 188 km of electric-only range and a combined range of 1,040 km",
+      "make": "Forthing",
+      "missing": ["year", "power", "engine identity"],
+      "model": "S7 REEV",
+      "note": "manufacturer launch document names the S7 REEV but states no motor or engine identity, power figure or model year; October 29, 2026 is the launch event date, not written as model year",
+      "rank": 90,
+      "source_url": "https://www.forthingmotor.com/news/forthing-makes-its-official-debut-in-chile-with-six-all-scenario-models-expanding-its-latin-american-presence/",
+      "year": null
+    },
+    {
+      "documented": "Engine Displacement (L) 1.5; Working Mode Four-stroke, In-cylinder Direct Injection, Turbocharged; Motor Model TZ236XY080; Battery Total Battery Power (kwh) PHEV:34.9",
+      "make": "Forthing",
+      "missing": ["year", "power"],
+      "model": "V9 PHEV",
+      "note": "manufacturer specification page states engine and motor identity but no power figure and no model year",
+      "rank": 91,
+      "source_url": "https://www.forthingmotor.com/v9-2-product/",
+      "year": null
+    },
+    {
+      "documented": "FORTHING V2; Maximum drive power 60 kW; Maximum torque 220 N·m; Battery capacity 41.8 kWh",
+      "make": "Forthing",
+      "missing": ["year", "engine identity"],
+      "model": "Commercial VAN V2 EV",
+      "note": "manufacturer specification page states power but names no specific motor identity and writes no model year",
+      "rank": 92,
+      "source_url": "https://hmn.forthingmotor.com/forthing-v2-product/",
+      "year": null
+    },
+    {
+      "documented": "The 2.0TGDI engine and AISIN 8AT transmission form a high-performance powertrain combination, with a maximum horsepower of up to 248HP",
+      "make": "GAC",
+      "missing": ["year"],
+      "model": "GS4 MAX",
+      "note": "manufacturer launch document states engine and power but writes no model year; December 11, 2025 is the launch date, not written as model year",
+      "rank": 93,
+      "source_url": "https://www.gacgroup.com/en/news/article/gac-kuwait-one-gac-flagship-store-grandly-opens--with-gs4-max-and-hyptec-ht-simultaneously-launched-as-heavyweight-models-260",
+      "year": null
+    },
+    {
+      "documented": "the EMZOOM is powered by a 1.5-liter turbocharged four-cylinder engine, generating 177 PS and 270 Nm of torque",
+      "make": "GAC",
+      "missing": ["year"],
+      "model": "EMZOOM",
+      "note": "manufacturer document states engine and power but writes no model year; 2024-06-20 is the document date, not written as model year",
+      "rank": 94,
+      "source_url": "https://www.gacgroup.com/en/news/article/11-22",
+      "year": null
+    },
+    {
+      "documented": "Equipped with GAC's powerful third-generation 1.5TGDI engine, offering a max power of 130 kW",
+      "make": "GAC",
+      "missing": ["year"],
+      "model": "EMPOW",
+      "note": "manufacturer model page states engine and power but writes no model year",
+      "rank": 95,
+      "source_url": "https://www.gacgroup.com/en-ae/sedan/gac-empow",
+      "year": null
+    },
+    {
+      "documented": "2.0TD Engine; STARRAY is equipped with the 2.0TD engine that boasts a robust output of 218hp of power and 325nm of torque",
+      "make": "Geely",
+      "missing": ["year"],
+      "model": "Starray",
+      "note": "manufacturer model page states engine and power but writes no model year",
+      "rank": 98,
+      "source_url": "https://global.geely.com/models/starray",
+      "year": null
+    },
+    {
+      "documented": "the arrival of the 2025 Cityray; boasts a powerful yet efficient 172-horsepower engine",
+      "make": "Geely",
+      "missing": ["engine identity"],
+      "model": "Cityray",
+      "note": "manufacturer launch document writes the model year and power but names no specific engine identity",
+      "rank": 99,
+      "source_url": "http://newsroom.geely.com/geely-mexico-launch-cityray",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "1.5-liter turbocharged engine",
+      "evidence": "Geely Coolray 2024; The 2024 Geely Coolray is powered by a 1.5-liter turbocharged engine for all trims, delivering 172 horsepower and 214 lb-ft of torque",
+      "make": "Geely",
+      "model": "Coolray",
+      "power": "172 horsepower",
+      "rank": 96,
+      "source_url": "https://newsroom.geely.com/geely-auto-starts-operation-mexico",
+      "year": 2024
+    },
+    {
+      "engine": "dual high-powered electric motors",
+      "evidence": "2026 GENESIS GV60; With dual high-powered electric motors and available 429 horsepower, the GV60 delivers lightning-fast response and dynamic control",
+      "make": "Genesis",
+      "model": "GV60",
+      "power": "429 horsepower",
+      "rank": 101,
+      "source_url": "https://org-us.genesis.com/us/en/gv60",
+      "year": 2026
+    }
+  ],
+  "status": "2 ready, 19 partial, 4 without a sufficient manufacturer document; the 2 ready converted to manufacturer-batch-2026-12-31-i.cars-pass.json and import-verified twice (idempotent: 2 models created then 0, 2 configurations both runs) on a local loopback PGlite only (47 migrations), market and image declared missing; not imported into any shared or production database"
+}

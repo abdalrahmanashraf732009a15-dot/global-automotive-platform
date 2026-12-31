@@ -16,6 +16,7 @@ import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 import { displayState } from '@/lib/image-display-db';
 import { carTitle } from '@/lib/car-title';
 import { sourceBadgeKey } from '@/lib/source-badge';
+import { compareHref, studioModelForBody } from '@/lib/car-actions';
 
 /* One car page, one source: the API's record for this id. The page used to draw
  * the static snapshot's row when that file held the id and the API's record
@@ -322,11 +323,14 @@ export default async function Car({ params }: P) {
 
   const bodyPill = spec('body', car.body);
 
-  const factGrid = (rows: [string, string][], withIcons: boolean) => (
+  /* Rows carry their fact key beside the label: the icon is chosen by the
+     key, not by the localized label, which never matched an icon name and
+     drew the trim glyph on every row. */
+  const factGrid = (rows: [string, string, string?][], withIcons: boolean) => (
     <dl className={`car-facts${withIcons ? ' car-facts-icons' : ''}`}>
-      {rows.map(([label, value]) => (
+      {rows.map(([label, value, icon]) => (
         <div key={label}>
-          {withIcons ? <FactIcon name={label} /> : null}
+          {withIcons && icon ? <FactIcon name={icon} /> : null}
           <dt>{label}</dt>
           <dd>
             <bdi>{value}</bdi>
@@ -419,16 +423,21 @@ export default async function Car({ params }: P) {
 
         <aside className="car-rail" aria-label={t('railLabel')}>
           <div className="car-actions">
-            {/* Garage and compare are still deferred, so both controls are shown
-                and disabled with the reason, the way page 03 and the studio do
-                it: a button that leads nowhere reads as a broken product. */}
+            {/* Garage is still deferred (no account system behind it yet), so
+                it is shown disabled with the reason: a button that leads
+                nowhere reads as a broken product. Compare and customize are
+                real: compare arrives at the board with this car chosen, and
+                customize opens the studio model nearer this car's body. */}
             <span className="btn primary" aria-disabled="true" title={t('garageNote')}>
               {t('addGarage')}
             </span>
-            <span className="btn ghost" aria-disabled="true" title={t('compareNote')}>
+            <Link className="btn ghost" href={compareHref(locale, [car.id])}>
               {t('compare')}
-            </span>
-            <Link className="btn cyan" href={`/${locale}/studio?car=coupe`}>
+            </Link>
+            <Link
+              className="btn cyan"
+              href={`/${locale}/studio?car=${studioModelForBody(car.body)}`}
+            >
               {t('customize')}
             </Link>
           </div>
@@ -463,7 +472,7 @@ export default async function Car({ params }: P) {
           <>
             {facts.length
               ? factGrid(
-                  facts.map(([, l, v]) => [l, v as string]),
+                  facts.map(([icon, l, v]) => [l, v as string, icon] as [string, string, string]),
                   true,
                 )
               : null}

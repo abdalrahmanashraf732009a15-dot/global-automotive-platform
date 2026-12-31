@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { ASSET_VEHICLE_RENDERS } from '@/lib/image-display';
+import { compareHref, MAX_COMPARE_CARS } from '@/lib/car-actions';
 
 export type CompareKey =
   | 'year'
@@ -72,7 +73,7 @@ type Labels = {
   unavailable: string;
 };
 
-const MAX_CARS = 4;
+const MAX_CARS = MAX_COMPARE_CARS;
 
 /** Compare board, laid out like the reference screen: a card per chosen car with an
  *  empty slot to add one, then one table under it.
@@ -86,10 +87,14 @@ export function CompareBoard({
   labels,
   popular = [],
   rendersDisplayed = false,
+  initialPicked = [],
 }: {
   locale: string;
   items: CatalogueItem[];
   labels: Labels;
+  /** Cars the address asked for (`?ids=`), already checked against the
+   *  catalogue by the page: the car page's compare button lands here. */
+  initialPicked?: string[];
   /** Pairs the catalogue really carries, drawn by the page. An empty list draws no
    *  "popular comparisons" strip rather than an invented pair. */
   popular?: { a: CatalogueItem; b: CatalogueItem }[];
@@ -101,7 +106,15 @@ export function CompareBoard({
      order, which made the empty state unreachable: a visitor who had chosen nothing
      was shown three columns they never picked (META-015 v4, T09). The board now
      starts empty and the visitor adds what they want to compare. */
-  const [picked, setPicked] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string[]>(() =>
+    initialPicked.filter((id) => items.some((item) => item.id === id)).slice(0, MAX_CARS),
+  );
+  /* The address carries the selection, so reload, share and the copied link
+     all reproduce the board the visitor built. replaceState, not a
+     navigation: picking a car must not refetch the catalogue. */
+  useEffect(() => {
+    window.history.replaceState(null, '', compareHref(locale, picked));
+  }, [locale, picked]);
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -132,7 +145,9 @@ export function CompareBoard({
 
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(
+        `${window.location.origin}${compareHref(locale, picked)}`,
+      );
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {

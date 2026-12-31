@@ -28,6 +28,7 @@ import {
 import { readGeneration } from './lib/generation.mjs';
 import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
 import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
+import { mapDrivetrainCode, mapFuelType, mapSegment } from './lib/car-spec-schema.mjs';
 /* The eight governed transmission types. The normaliser is TypeScript and this file is
    not, so the importer runs through tsx (`node --import tsx`, the header's documented
    command), the same runner the ingestion tests use: tsx resolves the `.ts` import, so
@@ -54,6 +55,10 @@ const rows = data.cars.filter((c) => c.catalogue_eligible !== false);
 /* The catalogue this importer writes. It is half the record identity (0045) and half the
    engine identity (0051), which is why it is declared before either is used. */
 const SOURCE_SYSTEM = 'cars-pass';
+/* Canonical-value gate (0064 decision 6): a source word outside the written
+   map is not stored in a canonical column and not guessed; it is listed
+   here with its raw text for a reviewer decision. */
+const canonicalRefused = [];
 
 /* 0007 made the model year nullable, so a record without one is imported with
    NULL instead of being dropped: an absent year is a lawful state. */
@@ -149,10 +154,15 @@ async function model(brandId, name, segment) {
      one takes the record's own classification, which is the only place the
      catalogue ever carried it (0041). */
   if (segment) {
-    await client.query('UPDATE vehicle_models SET segment = $2 WHERE id = $1 AND segment IS NULL', [
-      lookup.modelId,
-      trunc(segment, 40),
-    ]);
+    const canonicalSegment = mapSegment(segment);
+    if (canonicalSegment) {
+      await client.query(
+        'UPDATE vehicle_models SET segment = $2 WHERE id = $1 AND segment IS NULL',
+        [lookup.modelId, canonicalSegment],
+      );
+    } else {
+      canonicalRefused.push({ record: name, field: 'segment', raw: segment });
+    }
   }
   return lookup.modelId;
 } /* `written` comes from lib/generation.mjs and only from there: the code, the years and
@@ -297,7 +307,14 @@ async function engine(r) {
       trunc(r.engine?.layout ?? null, 30),
       r.engine?.cylinders ?? null,
       r.engine?.displacement_cc ?? null,
-      trunc(r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null, 30),
+      (() => {
+        const rawFuel = r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null;
+        const canonicalFuel = rawFuel == null ? null : mapFuelType(rawFuel);
+        if (rawFuel != null && canonicalFuel == null) {
+          canonicalRefused.push({ record: r.id, field: 'fuel_type', raw: rawFuel });
+        }
+        return canonicalFuel;
+      })(),
     ],
   );
   return row.rows[0].id;
@@ -352,20 +369,45 @@ async function transmission(r) {
   const existing = await client.query('SELECT id FROM transmissions WHERE code = $1 LIMIT 1', [
     code,
   ]);
-  if (existing.rows[0]) return existing.rows[0].id;
-  return id('INSERT INTO transmissions (code, type, name) VALUES ($1, $2, $3) RETURNING id', [
-    code,
-    normalizeTransmission(stated).type,
-    stated,
-  ]);
+  const type = normalizeTransmission(stated).type;
+  const transmissionCode = ['manual', 'automatic', 'cvt', 'dct', 'amt', 'single_speed'].includes(
+    type,
+  )
+    ? type
+    : null;
+  if (existing.rows[0]) {
+    if (transmissionCode) {
+      await client.query(
+        'UPDATE transmissions SET transmission_code = COALESCE(transmission_code, $2) WHERE id = $1',
+        [existing.rows[0].id, transmissionCode],
+      );
+    }
+    return existing.rows[0].id;
+  }
+  return id(
+    'INSERT INTO transmissions (code, type, name, transmission_code) VALUES ($1, $2, $3, $4) RETURNING id',
+    [code, type, stated, transmissionCode],
+  );
 }
 async function drivetrain(r) {
   const stated = typeof r.drivetrain === 'string' ? r.drivetrain.trim() : '';
   if (!stated) return null;
   const code = shortCode(stated, 10);
   const existing = await client.query('SELECT id FROM drivetrains WHERE code = $1 LIMIT 1', [code]);
-  if (existing.rows[0]) return existing.rows[0].id;
-  return id('INSERT INTO drivetrains (code, name) VALUES ($1, $2) RETURNING id', [code, stated]);
+  const drivetrainCode = mapDrivetrainCode(stated);
+  if (existing.rows[0]) {
+    if (drivetrainCode) {
+      await client.query(
+        'UPDATE drivetrains SET drivetrain_code = COALESCE(drivetrain_code, $2) WHERE id = $1',
+        [existing.rows[0].id, drivetrainCode],
+      );
+    }
+    return existing.rows[0].id;
+  }
+  return id(
+    'INSERT INTO drivetrains (code, name, drivetrain_code) VALUES ($1, $2, $3) RETURNING id',
+    [code, stated, drivetrainCode],
+  );
 }
 
 /* The figures 0041 restores: the three the snapshot printed and the import used
@@ -430,13 +472,17 @@ async function figureSource(r) {
 async function configuration(tr, ec, tx, dt, r) {
   const byRecord = await client.query(
     `SELECT id FROM vehicle_configurations
-      WHERE source_system = $1 AND source_record_id = $2 LIMIT 1`,
+      WHERE source_system = $1 AND source_record_id = $2 AND lifecycle = 'active' LIMIT 1`,
     [SOURCE_SYSTEM, r.id],
   );
   if (byRecord.rows[0]) {
     return { id: byRecord.rows[0].id, created: false, matched: 'source_record' };
   }
-  /* IS NOT DISTINCT FROM, not =: since 0047 any of the three may be NULL, and
+  /* Active rows only (0057): a retired configuration frees its source record
+     and structural key for the replacement. This importer states no
+     configuration body_style, so the structural match is the body-less row;
+     a stated-body configuration is a different configuration (0057).
+     IS NOT DISTINCT FROM, not =: since 0047 any of the three may be NULL, and
      `transmission_id = NULL` is never true, so a plain comparison would miss the row
      this run wrote and insert the same configuration again. */
   const existing = await client.query(
@@ -445,6 +491,8 @@ async function configuration(tr, ec, tx, dt, r) {
        AND engine_configuration_id IS NOT DISTINCT FROM $2
        AND transmission_id IS NOT DISTINCT FROM $3
        AND drivetrain_id IS NOT DISTINCT FROM $4
+       AND body_style IS NULL
+       AND lifecycle = 'active'
      LIMIT 1`,
     [tr, ec, tx, dt],
   );
@@ -850,6 +898,7 @@ const report = {
      model year. */
   imported_without_model_year: withoutYear.length,
   price_not_stored: priceDropped,
+  canonical_values_refused: canonicalRefused,
   /* Nothing in this importer links a picture to a model and a version: it stages
      a draft file and a draft licence, and the link is a separate, authorised step.
      So the number of pictures this run attached to a vehicle is 0 by design, and

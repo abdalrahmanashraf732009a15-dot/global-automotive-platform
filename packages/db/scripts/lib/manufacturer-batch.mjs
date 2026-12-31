@@ -139,7 +139,7 @@ function parseEngine(record) {
     cylinders,
     layout: null,
     /* "gasoline" is the same fuel named in the maker's other English. */
-    fuel_type: /petrol|gasoline/i.test(text) ? 'Petrol' : null,
+    fuel_type: /petrol|gasoline/i.test(text) ? 'petrol' : null,
     hybrid: /hybrid|e-motor/i.test(text) || /hybrid/i.test(record.trim ?? '') ? true : null,
   };
 }

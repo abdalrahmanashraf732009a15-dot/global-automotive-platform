@@ -211,5 +211,6 @@ test('aspiration and segment resolve to approved labels in both locales', () => 
   assert.deepEqual(unlabelled('aspiration', ['turbocharged', 'electric_motor']), [
     'electric_motor',
   ]);
-  assert.deepEqual(unlabelled('segment', ['mid', 'supercar']), ['supercar']);
+  assert.equal(ar(specLabel('segment', 'supercar', 'ar')), 'سوبر كار');
+  assert.deepEqual(unlabelled('segment', ['mid', 'supercar']), []);
 });

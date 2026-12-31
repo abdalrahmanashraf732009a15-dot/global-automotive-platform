@@ -23,11 +23,12 @@ export class VehicleSummary {
   })
   trim!: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) bodySubtype?: string | null;
   @ApiPropertyOptional({
     type: String,
     nullable: true,
     description:
-      'The model classification the record states (sedan, suv, luxury...). Null when it states none.',
+      'Canonical editorial segment (city, compact, midsize, luxury, sports...), separate from body style. Null when unresolved.',
   })
   segment?: string | null;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
@@ -49,13 +50,19 @@ export class VehicleSummary {
   })
   engineName?: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) fuelType?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) electrification?: string | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) cylinders?: number | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) powerHp?: number | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) powerKw?: number | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) torqueNm?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) powerPs?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) powerBasis?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) torqueBasis?: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) transmissionType?: string | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) transmissionGears?: number | null;
   @ApiPropertyOptional({ type: String, nullable: true }) drivetrainName?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) transmissionCode?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) drivetrainCode?: string | null;
   /* No price is published (order 060 WP56). The amount stays in the database for
      the later commercial phase; it is not part of this response, so a client cannot
      render one and a page cannot leak one. */
@@ -86,7 +93,16 @@ export class VehicleSummary {
   /* The dimensions the compare board prints from the list answer; null when the
      record states none, never a zero. */
   @ApiPropertyOptional({ type: Number, nullable: true }) lengthMm?: number | null;
-  @ApiPropertyOptional({ type: Number, nullable: true }) widthMm?: number | null;
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    deprecated: true,
+    description: 'Deprecated alias of widthBodyMm. Never filled from the undefined legacy width.',
+  })
+  widthMm?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) widthBodyMm?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) widthWithMirrorsMm?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) widthMirrorsState?: string | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) heightMm?: number | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) wheelbaseMm?: number | null;
   /* The primary published image whose licence is approved, as the media table's
@@ -107,6 +123,17 @@ export class VehicleSummary {
   imageIllustrative?: boolean;
 }
 
+export class VehicleFieldSource {
+  @ApiProperty() fieldCode!: string;
+  @ApiProperty() resolutionStatus!: string;
+  @ApiProperty({ type: String, nullable: true }) sourceUrl!: string | null;
+  @ApiProperty({ type: String, nullable: true }) retrievedAt!: string | null;
+  @ApiProperty({ type: String, nullable: true }) evidenceText!: string | null;
+  @ApiProperty({ type: String, nullable: true }) measurementDefinition!: string | null;
+  @ApiProperty({ type: String, nullable: true }) rawValueText!: string | null;
+  @ApiProperty({ type: String, nullable: true }) rawUnit!: string | null;
+}
+
 export class VehicleSource {
   @ApiProperty() name!: string;
   /** Schema-nullable: a source without a printed URL renders as plain text. */
@@ -120,7 +147,7 @@ export class VehicleDetail extends VehicleSummary {
      carry the NULL the record actually has. */
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
   @ApiProperty({ type: Object, example: { code: null, name: null } })
-  drivetrain!: { code: string | null; name: string | null };
+  drivetrain!: { code: string | null; drivetrainCode: string | null; name: string | null };
   @ApiPropertyOptional({
     type: Object,
     nullable: true,
@@ -129,6 +156,7 @@ export class VehicleDetail extends VehicleSummary {
   transmission!: {
     code: string | null;
     type: string | null;
+    transmissionCode: string | null;
     gears: number | null;
     name: string | null;
   } | null;
@@ -137,6 +165,11 @@ export class VehicleDetail extends VehicleSummary {
     unknown
   > | null;
   @ApiProperty({ type: VehicleSource, isArray: true }) sources!: VehicleSource[];
+  /* Qualified specification fields only: unqualified legacy/cycle-less/
+     basis-less figures arrive null here, with their qualifier beside them. */
+  @ApiProperty({ type: Object }) specifications!: Record<string, unknown>;
+  @ApiProperty({ type: VehicleFieldSource, isArray: true })
+  fieldSources!: VehicleFieldSource[];
   @ApiProperty({
     type: Object,
     isArray: true,

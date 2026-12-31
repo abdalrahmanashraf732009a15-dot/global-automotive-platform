@@ -10,7 +10,7 @@ name: Accessibility audit (WCAG 2.2 AA)
 on:
   pull_request:
   push:
-    branches: [main, feat/vision-phase-a]
+    branches: [main, feat/vision-phase-a, feat/vision-approved-design-parts]
   workflow_dispatch:
 
 concurrency:

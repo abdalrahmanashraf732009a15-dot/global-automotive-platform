@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { safeNext } from '../sign-in/SignInCard';
+import { safeNext } from '@/lib/auth-next';
 
 /** The card half of the sign-up screen: a real form against
  *  /api/auth/register. Sign-up only — signing in to an existing account is

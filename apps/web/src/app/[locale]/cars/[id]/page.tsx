@@ -154,10 +154,15 @@ type View = {
   fuelTankL: number | null;
   dims: {
     lengthMm: number | null;
-    widthMm: number | null;
+    widthBodyMm: number | null;
+    widthWithMirrorsMm: number | null;
+    widthMirrorsState: string | null;
     heightMm: number | null;
     wheelbaseMm: number | null;
+    payloadKg: number | null;
+    towingBrakedKg: number | null;
   };
+  specs: Record<string, unknown>;
   photo: ReturnType<typeof vehiclePhoto>;
   alt: string;
   /* The record's own verification status, read for the source badge: the badge
@@ -210,10 +215,15 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     fuelTankL: num(dims.fuelTankL),
     dims: {
       lengthMm: num(dims.lengthMm),
-      widthMm: num(dims.widthMm),
+      widthBodyMm: num(dims.widthBodyMm),
+      widthWithMirrorsMm: num(dims.widthWithMirrorsMm),
+      widthMirrorsState: str(dims.widthMirrorsState),
       heightMm: num(dims.heightMm),
       wheelbaseMm: num(dims.wheelbaseMm),
+      payloadKg: num(dims.payloadKg),
+      towingBrakedKg: num(dims.towingBrakedKg),
     },
+    specs: v.specifications ?? {},
     /* The detail page used to draw only the five studio renders, so a car whose
        record carries a catalogue picture showed the placeholder. The fallback is
        the same resolver the cards use, under the same display gate: the render
@@ -335,7 +345,13 @@ export default async function Car({ params }: P) {
   const dims = (
     [
       [t('length'), car.dims.lengthMm == null ? null : `${car.dims.lengthMm} mm`],
-      [t('width'), car.dims.widthMm == null ? null : `${car.dims.widthMm} mm`],
+      [t('widthBody'), car.dims.widthBodyMm == null ? null : `${car.dims.widthBodyMm} mm`],
+      [
+        t('widthMirrors'),
+        car.dims.widthWithMirrorsMm == null
+          ? null
+          : `${car.dims.widthWithMirrorsMm} mm${car.dims.widthMirrorsState && car.dims.widthMirrorsState !== 'not_stated' ? ` (${car.dims.widthMirrorsState})` : ''}`,
+      ],
       [t('height'), car.dims.heightMm == null ? null : `${car.dims.heightMm} mm`],
       [t('wheelbase'), car.dims.wheelbaseMm == null ? null : `${car.dims.wheelbaseMm} mm`],
       [t('weight'), car.weightKg == null ? null : `${car.weightKg} kg`],
@@ -343,6 +359,47 @@ export default async function Car({ params }: P) {
       [t('fuelTank'), car.fuelTankL == null ? null : String(car.fuelTankL)],
       [t('seats'), car.seats == null ? null : String(car.seats)],
       [t('doors'), car.doors == null ? null : String(car.doors)],
+      [t('payload'), car.dims.payloadKg == null ? null : `${car.dims.payloadKg} kg`],
+      [t('towingBraked'), car.dims.towingBrakedKg == null ? null : `${car.dims.towingBrakedKg} kg`],
+      /* Qualified figures only: the API already nulls a cycle-less
+         consumption/range and a basis-less battery, so a row here always
+         carries its qualifier beside the number. */
+      [
+        t('consumption'),
+        typeof car.specs.consumptionCombinedLPer100km === 'number'
+          ? `${car.specs.consumptionCombinedLPer100km} (${String(car.specs.consumptionCycle).toUpperCase()})`
+          : null,
+      ],
+      [
+        t('electricRange'),
+        typeof car.specs.electricRangeKm === 'number'
+          ? `${car.specs.electricRangeKm} km (${String(car.specs.electricRangeCycle).toUpperCase()})`
+          : null,
+      ],
+      [
+        t('batteryGross'),
+        typeof car.specs.batteryCapacityGrossKwh === 'number'
+          ? String(car.specs.batteryCapacityGrossKwh)
+          : null,
+      ],
+      [
+        t('batteryUsable'),
+        typeof car.specs.batteryCapacityUsableKwh === 'number'
+          ? String(car.specs.batteryCapacityUsableKwh)
+          : null,
+      ],
+      [
+        t('hydrogenTank'),
+        typeof car.specs.hydrogenTankCapacityKg === 'number'
+          ? String(car.specs.hydrogenTankCapacityKg)
+          : null,
+      ],
+      [
+        t('hydrogenRange'),
+        typeof car.specs.hydrogenRangeKm === 'number'
+          ? `${car.specs.hydrogenRangeKm} km (${String(car.specs.hydrogenRangeCycle).toUpperCase()})`
+          : null,
+      ],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 

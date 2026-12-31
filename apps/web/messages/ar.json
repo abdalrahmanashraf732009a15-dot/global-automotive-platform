@@ -149,7 +149,17 @@
     "transmissionName": "اسم ناقل الحركة",
     "cargo": "سعة الشنطة (لتر)",
     "fuelTank": "سعة خزان الوقود (لتر)",
-    "segment": "تصنيف الموديل"
+    "segment": "تصنيف الموديل",
+    "widthBody": "عرض الجسم (مم)",
+    "widthMirrors": "العرض بالمرايا (مم)",
+    "consumption": "الاستهلاك (لتر/100 كم)",
+    "electricRange": "المدى الكهربائي (كم)",
+    "batteryGross": "البطارية إجمالي (كيلوواط ساعة)",
+    "batteryUsable": "البطارية قابل للاستخدام (كيلوواط ساعة)",
+    "hydrogenRange": "مدى الهيدروجين (كم)",
+    "hydrogenTank": "خزان الهيدروجين (كجم)",
+    "payload": "الحمولة (كجم)",
+    "towingBraked": "السحب بمقطورة مكبوحة (كجم)"
   },
   "footer": {
     "note": "⁦VISION⁩ منصة سيارات: كتالوج واستوديو تعديل مرئي، والمصادر معروضة حيث تتوفر لدينا.",
@@ -1911,7 +1921,22 @@
     "spec_segment_premium": "مميزة",
     "spec_segment_luxury": "فاخرة",
     "spec_segment_sports": "رياضية",
-    "spec_segment_electric": "كهربائية"
+    "spec_segment_electric": "كهربائية",
+    "spec_body_liftback": "ليفت باك",
+    "spec_body_convertible": "مكشوفة",
+    "spec_body_van": "فان",
+    "spec_body_pickup": "بيك أب",
+    "spec_body_truck": "شاحنة",
+    "spec_body_micro_kei": "ميكرو/كي",
+    "spec_fuel_hydrogen_fuel_cell": "خلية وقود هيدروجين",
+    "spec_segment_city": "مدينة",
+    "spec_segment_subcompact": "صغيرة",
+    "spec_segment_compact": "مدمجة",
+    "spec_segment_midsize": "متوسطة الحجم",
+    "spec_segment_full_size": "كبيرة",
+    "spec_segment_supercar": "سوبر كار",
+    "spec_segment_off_road": "طرق وعرة",
+    "spec_segment_commercial": "تجارية"
   },
   "compare": {
     "title": "قارن السيارات",

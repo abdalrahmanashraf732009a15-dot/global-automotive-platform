@@ -10090,7 +10090,7 @@ body:has(.studio-approved) {
   top: 16px;
   inset-inline-start: 16px;
 }
-.studio-chooser-card span {
+.studio-chooser-card span:not(.home-studio-badge) {
   color: var(--gap-fg-dim);
   font-size: 14px;
 }

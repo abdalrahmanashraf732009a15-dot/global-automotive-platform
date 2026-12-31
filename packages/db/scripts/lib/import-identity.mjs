@@ -10,6 +10,10 @@
  *
  * Both halves are needed. The index alone turns a duplicate into an error the importer
  * does not handle; the lookup alone leaves the rule unenforced for any other writer.
+ *
+ * Since 0057 the name keys are partial on active rows: a retired category keeps
+ * its name for its references, and a re-import must create/find the active
+ * replacement instead of resurrecting the retired row.
  */
 
 /**
@@ -27,7 +31,7 @@
 export async function upsertTrim(client, productionYearId, name) {
   const find = async () => {
     const { rows } = await client.query(
-      'SELECT id FROM trims WHERE production_year_id = $1 AND name IS NOT DISTINCT FROM $2 LIMIT 1',
+      'SELECT id FROM trims WHERE production_year_id = $1 AND name IS NOT DISTINCT FROM $2 AND lifecycle = \'active\' LIMIT 1',
       [productionYearId, name],
     );
     return rows[0]?.id ?? null;

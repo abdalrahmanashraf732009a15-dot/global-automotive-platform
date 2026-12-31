@@ -3,12 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-
-/** A `next` target is honoured only when it is a path on this site. */
-export function safeNext(next: string | null, locale: string): string {
-  if (next && next.startsWith(`/${locale}/`) && !next.startsWith('//')) return next;
-  return `/${locale}/parts/sell`;
-}
+import { safeNext } from '@/lib/auth-next';
 
 /** The card half of the public sign-in screen: a real form against
  *  /api/auth/login (the same session the dealer parts flow uses).

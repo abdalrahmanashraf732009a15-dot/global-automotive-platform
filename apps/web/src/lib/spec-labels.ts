@@ -59,6 +59,12 @@ const BODY: Record<string, Keyed> = {
   estate: { key: 'spec_body_estate' },
   coupe: { key: 'spec_body_coupe' },
   roadster: { key: 'spec_body_roadster' },
+  liftback: { key: 'spec_body_liftback' },
+  convertible: { key: 'spec_body_convertible' },
+  van: { key: 'spec_body_van' },
+  pickup: { key: 'spec_body_pickup' },
+  truck: { key: 'spec_body_truck' },
+  micro_kei: { key: 'spec_body_micro_kei' },
 };
 
 /* SUV has no key and no translation: the ruling is Latin capitals, isolated. */
@@ -70,6 +76,7 @@ const FUEL: Record<string, Keyed> = {
   hybrid: { key: 'spec_fuel_hybrid' },
   plug_in_hybrid: { key: 'spec_fuel_plug_in_hybrid' },
   electric: { key: 'spec_fuel_electric' },
+  hydrogen_fuel_cell: { key: 'spec_fuel_hydrogen_fuel_cell' },
 };
 
 /* The two four-wheel entries keep different keys on purpose: their English differs
@@ -101,6 +108,14 @@ const SEGMENT: Record<string, Keyed> = {
   luxury: { key: 'spec_segment_luxury' },
   sports: { key: 'spec_segment_sports' },
   electric: { key: 'spec_segment_electric' },
+  city: { key: 'spec_segment_city' },
+  subcompact: { key: 'spec_segment_subcompact' },
+  compact: { key: 'spec_segment_compact' },
+  midsize: { key: 'spec_segment_midsize' },
+  full_size: { key: 'spec_segment_full_size' },
+  supercar: { key: 'spec_segment_supercar' },
+  off_road: { key: 'spec_segment_off_road' },
+  commercial: { key: 'spec_segment_commercial' },
 };
 
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');

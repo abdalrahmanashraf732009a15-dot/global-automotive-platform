@@ -3,6 +3,7 @@ on:
   push:
     branches: [main, fix/stage-02-1, feat/vision-phase-a, feat/vision-approved-design-parts]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -175,12 +176,11 @@ jobs:
           python3 tools/ci/python-deps.py
           python3 -c "import openpyxl; print('openpyxl', openpyxl.__version__, openpyxl.__file__)"
           python3 tools/dataset/export.py
-          drift="$(git status --porcelain -- data)"
-          if [ -n "$drift" ]; then
-            echo "the dataset tools do not reproduce the committed files:"
-            echo "$drift"
-            exit 1
-          fi
+          # Byte-identical for every regenerated file except dataset.xlsx, whose
+          # deflate stream depends on the runner's zlib build; the checker compares
+          # that workbook entry by entry (decompressed bytes + zip metadata), so a
+          # content change still fails and only the compression encoding may differ.
+          python3 tools/dataset/check_export_drift.py
       # Order 048: the two gates this branch adds run here, in the job that already has the
       # repository and Node. `validate:all-data:check` runs the fifteen data-quality checks and
       # refuses a committed report that no longer describes the dataset. `check:performance-budget`

@@ -149,7 +149,17 @@
     "transmissionName": "Transmission name",
     "cargo": "Cargo volume (L)",
     "fuelTank": "Fuel tank (L)",
-    "segment": "Segment"
+    "segment": "Segment",
+    "widthBody": "Body width (mm)",
+    "widthMirrors": "Width with mirrors (mm)",
+    "consumption": "Consumption (L/100 km)",
+    "electricRange": "Electric range (km)",
+    "batteryGross": "Battery gross (kWh)",
+    "batteryUsable": "Battery usable (kWh)",
+    "hydrogenRange": "Hydrogen range (km)",
+    "hydrogenTank": "Hydrogen tank (kg)",
+    "payload": "Payload (kg)",
+    "towingBraked": "Towing, braked (kg)"
   },
   "footer": {
     "note": "VISION is a car platform: a catalogue and a visual modification studio, with sources shown where we have them.",
@@ -1918,7 +1928,22 @@
     "spec_segment_premium": "premium",
     "spec_segment_luxury": "luxury",
     "spec_segment_sports": "sports",
-    "spec_segment_electric": "electric"
+    "spec_segment_electric": "electric",
+    "spec_body_liftback": "liftback",
+    "spec_body_convertible": "convertible",
+    "spec_body_van": "van",
+    "spec_body_pickup": "pickup",
+    "spec_body_truck": "truck",
+    "spec_body_micro_kei": "micro/kei",
+    "spec_fuel_hydrogen_fuel_cell": "hydrogen fuel cell",
+    "spec_segment_city": "city",
+    "spec_segment_subcompact": "subcompact",
+    "spec_segment_compact": "compact",
+    "spec_segment_midsize": "midsize",
+    "spec_segment_full_size": "full-size",
+    "spec_segment_supercar": "supercar",
+    "spec_segment_off_road": "off-road",
+    "spec_segment_commercial": "commercial"
   },
   "compare": {
     "title": "Compare Vehicles",

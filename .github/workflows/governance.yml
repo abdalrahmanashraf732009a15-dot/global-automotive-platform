@@ -5,8 +5,9 @@ name: Governance
 # not name a workflow, so the gate lives here and ci.yml is left as it was.
 on:
   push:
-    branches: [main]
+    branches: [main, feat/vision-approved-design-parts]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -27,7 +27,8 @@ export type CompareKey =
   | 'seats'
   | 'doors'
   | 'lengthMm'
-  | 'widthMm'
+  | 'widthBodyMm'
+  | 'widthWithMirrorsMm'
   | 'heightMm'
   | 'wheelbaseMm';
 
@@ -51,7 +52,8 @@ const SECTION_OF: Record<CompareKey, 'identity' | 'engine' | 'dimensions'> = {
   seats: 'dimensions',
   doors: 'dimensions',
   lengthMm: 'dimensions',
-  widthMm: 'dimensions',
+  widthBodyMm: 'dimensions',
+  widthWithMirrorsMm: 'dimensions',
   heightMm: 'dimensions',
   wheelbaseMm: 'dimensions',
 };

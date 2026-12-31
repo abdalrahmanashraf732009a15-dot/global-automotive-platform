@@ -83,7 +83,7 @@ test('engine identity is verbatim; only stated figures are parsed out of it', ()
   assert.equal(optra.engine.displacement_cc, 1485);
   assert.equal(optra.engine.displacement_l, 1.485);
   assert.equal(optra.engine.cylinders, null);
-  assert.equal(optra.engine.fuel_type, 'Petrol');
+  assert.equal(optra.engine.fuel_type, 'petrol');
 
   const grandCherokee = byId.get('jeep-grand-cherokee-2022');
   assert.equal(grandCherokee.engine.displacement_l, 3.6);
@@ -155,7 +155,7 @@ test('batch B: stated words convert, unstated facts stay declared missing', () =
   assert.equal(accent.year, 2018);
   assert.equal(accent.power_hp, 123);
   assert.equal(accent.power_note, '123.0 ps @6,300 rpm');
-  assert.equal(accent.engine.fuel_type, 'Petrol');
+  assert.equal(accent.engine.fuel_type, 'petrol');
   /* "1.6 MPi" prints no displacement unit, so no litres are claimed. */
   assert.equal(accent.engine.displacement_l, null);
   assert.equal(accent.engine.displacement_cc, null);

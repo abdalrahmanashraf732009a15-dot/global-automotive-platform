@@ -17,11 +17,9 @@ interface FacetRow {
  *  brand or a body style that no configuration carries never appears here: the
  *  answer is the set the catalogue can actually answer with.
  *
- *  A body style, a fuel and a transmission are offered once each, in lowercase:
- *  the list endpoint compares them case-insensitively (`lower(...) = ANY(...)`), so
- *  "Petrol" and "petrol" are one choice on the page and not two. Only case is
- *  folded. Nothing is trimmed, translated or merged, and two different spellings
- *  stay two values: "petrol" and "petrol (gasoline)" are still two options. */
+ *  Body and fuel values are canonical in the database (0064 decision 6), so
+ *  each is offered once, in its canonical spelling: gasoline and Petrol were
+ *  mapped to petrol at the schema gate and cannot appear as two options. */
 @Injectable()
 export class CatalogueService {
   constructor(private readonly db: Db) {}
@@ -43,6 +41,7 @@ export class CatalogueService {
         LEFT JOIN engines e ON e.id = ec.engine_id
         LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
         LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+        WHERE vc.lifecycle = 'active' AND t.lifecycle = 'active'
       )
       SELECT 'make' AS kind, brand_slug AS a, brand_name AS b, NULL::text AS c, NULL::text AS d
       FROM catalogue GROUP BY brand_slug, brand_name
@@ -53,11 +52,11 @@ export class CatalogueService {
       SELECT 'year', model_year::text, NULL, NULL, NULL
       FROM catalogue WHERE model_year IS NOT NULL GROUP BY model_year
       UNION ALL
-      SELECT 'body', lower(body_style), NULL, NULL, NULL
-      FROM catalogue WHERE body_style IS NOT NULL GROUP BY lower(body_style)
+      SELECT 'body', body_style, NULL, NULL, NULL
+      FROM catalogue WHERE body_style IS NOT NULL GROUP BY body_style
       UNION ALL
-      SELECT 'fuel', lower(fuel_type), NULL, NULL, NULL
-      FROM catalogue WHERE fuel_type IS NOT NULL GROUP BY lower(fuel_type)
+      SELECT 'fuel', fuel_type, NULL, NULL, NULL
+      FROM catalogue WHERE fuel_type IS NOT NULL GROUP BY fuel_type
       UNION ALL
       SELECT 'transmission', lower(trans_type), NULL, NULL, NULL
       FROM catalogue WHERE trans_type IS NOT NULL GROUP BY lower(trans_type)
@@ -74,24 +73,24 @@ export class CatalogueService {
       -- The category tabs, by the same predicates the list endpoint's category
       -- filter uses (CATEGORY_SQL in vehicles.service), over this CTE's own
       -- columns: a tab is offered only when a row actually matches it, and
-      -- "sporty" includes "sports" there, so it does here too.
+      -- canonical values only: sporty is the sports segment exactly.
       SELECT 'category', 'suv', NULL, NULL, NULL
-      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(body_style) LIKE '%suv%')
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE body_style = 'suv')
       UNION ALL
       SELECT 'category', 'sports', NULL, NULL, NULL
-      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(segment) = 'sports')
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE segment = 'sports')
       UNION ALL
       SELECT 'category', 'luxury', NULL, NULL, NULL
-      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(segment) = 'luxury')
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE segment = 'luxury')
       UNION ALL
       SELECT 'category', 'electric', NULL, NULL, NULL
-      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(fuel_type) LIKE '%electric%')
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE fuel_type = 'electric')
       UNION ALL
       SELECT 'category', 'sporty', NULL, NULL, NULL
-      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(segment) LIKE '%sport%')
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE segment = 'sports')
       UNION ALL
       SELECT 'category', 'hybrid', NULL, NULL, NULL
-      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(fuel_type) LIKE '%hybrid%')
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE fuel_type IN ('hybrid', 'plug_in_hybrid'))
       UNION ALL
       SELECT 'maxPower', max(power_hp)::text, NULL, NULL, NULL
       FROM catalogue WHERE power_hp IS NOT NULL

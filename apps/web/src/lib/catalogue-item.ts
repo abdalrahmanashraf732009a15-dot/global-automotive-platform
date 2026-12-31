@@ -43,6 +43,8 @@ export type CatalogueItem = {
   wheelbaseMm?: number | null;
   lengthMm?: number | null;
   widthMm?: number | null;
+  widthBodyMm?: number | null;
+  widthWithMirrorsMm?: number | null;
   heightMm?: number | null;
 };
 
@@ -81,7 +83,9 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     topSpeedKmh: v.topSpeedKmh ?? null,
     cylinders: v.cylinders ?? null,
     lengthMm: v.lengthMm ?? null,
-    widthMm: v.widthMm ?? null,
+    widthMm: v.widthBodyMm ?? v.widthMm ?? null,
+    widthBodyMm: v.widthBodyMm ?? null,
+    widthWithMirrorsMm: v.widthWithMirrorsMm ?? null,
     heightMm: v.heightMm ?? null,
     wheelbaseMm: v.wheelbaseMm ?? null,
   };

@@ -469,6 +469,19 @@ export interface Dimensions {
   verified_by: string | null;
   wheelbase_mm: number | null;
   width_mm: number | null;
+  approach_angle_deg: Numeric | null;
+  boot_capacity_l: number | null;
+  breakover_angle_deg: Numeric | null;
+  departure_angle_deg: Numeric | null;
+  payload_kg: number | null;
+  pickup_bed_height_mm: number | null;
+  pickup_bed_length_mm: number | null;
+  pickup_bed_width_mm: number | null;
+  towing_braked_kg: number | null;
+  towing_unbraked_kg: number | null;
+  width_body_mm: number | null;
+  width_mirrors_state: string | null;
+  width_with_mirrors_mm: number | null;
 }
 
 export interface Drivetrains {
@@ -477,6 +490,7 @@ export interface Drivetrains {
   id: Generated<string>;
   name: string;
   updated_at: Generated<Timestamp>;
+  drivetrain_code: string | null;
 }
 
 export interface EngineConfigurations {
@@ -495,6 +509,11 @@ export interface EngineConfigurations {
   verification_status: Generated<VerificationStatus>;
   verified_at: Timestamp | null;
   verified_by: string | null;
+  power_basis: string | null;
+  power_ps: Numeric | null;
+  torque_basis: string | null;
+  torque_front_nm: Numeric | null;
+  torque_rear_nm: Numeric | null;
 }
 
 export interface Engines {
@@ -1199,6 +1218,9 @@ export interface Transmissions {
   name: string | null;
   type: string;
   updated_at: Generated<Timestamp>;
+  other_documented_approved_by: string | null;
+  other_documented_reason: string | null;
+  transmission_code: string | null;
 }
 
 export interface Trims {
@@ -1547,6 +1569,30 @@ export interface VehicleConfigurations {
    * Wheel diameter in inches. A single stated size only; a source that offers a range or several sizes leaves this NULL (0050).
    */
   wheel_size_inches: Numeric | null;
+  battery_capacity_gross_kwh: Numeric | null;
+  battery_capacity_usable_kwh: Numeric | null;
+  charge_ac_power_kw: Numeric | null;
+  charge_ac_soc_from_pct: number | null;
+  charge_ac_soc_to_pct: number | null;
+  charge_dc_power_kw: Numeric | null;
+  charge_dc_soc_from_pct: number | null;
+  charge_dc_soc_to_pct: number | null;
+  charging_conditions_note: string | null;
+  consumption_cycle: string | null;
+  electric_range_cycle: string | null;
+  fuel_cell_power_kw: Numeric | null;
+  fuel_consumption_km_per_l: Numeric | null;
+  hydrogen_consumption_cycle: string | null;
+  hydrogen_consumption_kg_per_100km: Numeric | null;
+  hydrogen_range_cycle: string | null;
+  hydrogen_range_km: number | null;
+  hydrogen_refuel_conditions: string | null;
+  hydrogen_refuel_time_minutes: Numeric | null;
+  hydrogen_storage_pressure_bar: number | null;
+  hydrogen_tank_capacity_kg: Numeric | null;
+  hydrogen_tank_count: number | null;
+  other_documented_approved_by: string | null;
+  other_documented_reason: string | null;
 }
 
 export interface VehicleCustomizationSlots {
@@ -1607,6 +1653,9 @@ export interface VehicleModels {
   slug: string;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
+  body_subtype: string | null;
+  other_documented_approved_by: string | null;
+  other_documented_reason: string | null;
 }
 
 export interface VehicleSlotOptions {
@@ -1671,6 +1720,98 @@ export interface VerificationAudit {
   table_name: string;
 }
 
+export interface CarSpecValueQuarantine {
+  action: string;
+  canonical_value: string | null;
+  created_at: Generated<Timestamp>;
+  entity_id: string;
+  entity_type: string;
+  field_code: string;
+  id: Generated<string>;
+  raw_value: string;
+  reason: string;
+}
+
+export interface FieldProvenance {
+  approved_by: string | null;
+  canonical_value: string | null;
+  created_at: Generated<Timestamp>;
+  derivation_rule: string | null;
+  derivation_source_provenance_id: string | null;
+  entity_id: string;
+  entity_type: string;
+  evidence_text: string | null;
+  field_code: string;
+  generation_id: string | null;
+  id: Generated<string>;
+  is_active: Generated<boolean>;
+  market_id: string | null;
+  measurement_definition: string | null;
+  model_year: number | null;
+  not_applicable_reason: string | null;
+  origin_code: string | null;
+  other_documented_reason: string | null;
+  raw_unit: string | null;
+  raw_value_text: string | null;
+  resolution_status: string;
+  retrieved_at: Timestamp | null;
+  source_id: string | null;
+  source_url: string | null;
+  supersedes_id: string | null;
+  trim_name: string | null;
+  updated_at: Generated<Timestamp>;
+  verification_status: Generated<string>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
+}
+
+export interface ModelAliases {
+  alias_name: string;
+  alias_name_ar: string | null;
+  alias_type: string;
+  brand_id: string;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  market: string | null;
+  model_id: string;
+  normalized_alias: string;
+  provenance_id: string;
+  status: Generated<string>;
+  updated_at: Generated<Timestamp>;
+}
+
+export interface ModelIdentityRelations {
+  created_at: Generated<Timestamp>;
+  decided_at: Generated<Timestamp>;
+  decided_by: string;
+  from_model_id: string;
+  id: Generated<string>;
+  provenance_id: string;
+  reason: string;
+  relation_type: string;
+  status: Generated<string>;
+  to_model_id: string;
+}
+
+export interface CarSpecProvenanceCoverage {
+  field_code: string | null;
+  records: number | null;
+  resolution_status: string | null;
+}
+
+export interface CarSpecUnqualifiedConfigurations {
+  charge_ac_unqualified: boolean | null;
+  charge_dc_unqualified: boolean | null;
+  consumption_unqualified: boolean | null;
+  electric_range_unqualified: boolean | null;
+  hydrogen_incomplete: boolean | null;
+  legacy_battery_undefined: boolean | null;
+  legacy_width_undefined: boolean | null;
+  pickup_incomplete: boolean | null;
+  unresolved_canonical_values: number | null;
+  vehicle_configuration_id: string | null;
+}
+
 export interface DB {
   articles: Articles;
   asset_licenses: AssetLicenses;
@@ -1683,6 +1824,9 @@ export interface DB {
   camera_presets: CameraPresets;
   cart_items: CartItems;
   carts: Carts;
+  car_spec_provenance_coverage: CarSpecProvenanceCoverage;
+  car_spec_unqualified_configurations: CarSpecUnqualifiedConfigurations;
+  car_spec_value_quarantine: CarSpecValueQuarantine;
   catalog_aliases: CatalogAliases;
   comments: Comments;
   community_posts: CommunityPosts;
@@ -1705,6 +1849,7 @@ export interface DB {
   engines: Engines;
   exchange_rates: ExchangeRates;
   favorites: Favorites;
+  field_provenance: FieldProvenance;
   follows: Follows;
   generations: Generations;
   likes: Likes;
@@ -1713,6 +1858,8 @@ export interface DB {
   manufacturers: Manufacturers;
   markets: Markets;
   materials: Materials;
+  model_aliases: ModelAliases;
+  model_identity_relations: ModelIdentityRelations;
   media_assets: MediaAssets;
   newsletter_subscriptions: NewsletterSubscriptions;
   notification_preferences: NotificationPreferences;

@@ -14,6 +14,7 @@ export interface VehicleSummary {
   /** The trim name the record publishes. Null when the record names none. */
   trim: string | null;
   bodyStyle: string | null;
+  bodySubtype?: string | null;
   /** The model classification the record states (sedan, suv, luxury...), or null. */
   segment?: string | null;
   contentLevel: number;
@@ -25,6 +26,7 @@ export interface VehicleSummary {
   /** The engine name the record states, or null when it names none. */
   engineName?: string | null;
   fuelType?: string | null;
+  electrification?: string | null;
   cylinders?: number | null;
   powerHp?: number | null;
   powerKw?: number | null;
@@ -40,6 +42,9 @@ export interface VehicleSummary {
   /* The compare board's dimensions, from the list answer; null when unstated. */
   lengthMm?: number | null;
   widthMm?: number | null;
+  widthBodyMm?: number | null;
+  widthWithMirrorsMm?: number | null;
+  widthMirrorsState?: string | null;
   heightMm?: number | null;
   wheelbaseMm?: number | null;
   /** The primary licensed image's storage key, or null when the car has none. */
@@ -55,10 +60,18 @@ export interface VehicleDetail extends VehicleSummary {
   transmission?: {
     code: string | null;
     type: string | null;
+    transmissionCode?: string | null;
     gears: number | null;
     name: string | null;
   } | null;
-  drivetrain?: { code: string | null; name: string | null };
+  drivetrain?: { code: string | null; drivetrainCode?: string | null; name: string | null };
+  specifications?: Record<string, unknown>;
+  fieldSources?: {
+    fieldCode: string;
+    resolutionStatus: string;
+    sourceUrl: string | null;
+    retrievedAt: string | null;
+  }[];
   dimensions: Record<string, number | null> | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];

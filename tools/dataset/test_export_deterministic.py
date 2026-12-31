@@ -21,7 +21,10 @@ build the interpreter links, so the same workbook compresses into a different (1
 larger) zip on a runner whose zlib differs. Byte identity inside one environment is proven by
 (1); the zero-drift gate that the committed file must equal the tool's output runs in the
 dataset job, where `python3 tools/dataset/export.py` is followed by
-`git status --porcelain -- data` and must print nothing.
+`python3 tools/dataset/check_export_drift.py`: byte-identical for every regenerated file
+except this workbook, which it compares entry by entry (decompressed bytes and zip
+metadata) precisely because the deflate stream is the one part that is not reproducible
+across zlib builds.
 
 Run: python3 tools/dataset/test_export_deterministic.py
 """

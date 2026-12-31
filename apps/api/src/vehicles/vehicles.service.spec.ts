@@ -56,6 +56,12 @@ describe('VehiclesService — the catalogue parameters in SQL', () => {
     expect((sql.match(/, vc\.id/g) ?? []).length).toBe(2);
   });
 
+  it('serves active trims and configurations only (0057/0063)', async () => {
+    const { sql } = await listSql({});
+    expect(sql).toContain("vc.lifecycle = 'active'");
+    expect(sql).toContain("t.lifecycle = 'active'");
+  });
+
   it('matches a body style as a substring and escapes the wildcards in a value', async () => {
     const { sql, params } = await listSql({ bodyLike: ['Suv', '50%_off'] });
     expect(sql).toContain('lower(vm.body_style) LIKE $1');
@@ -77,7 +83,7 @@ describe('VehiclesService — the catalogue parameters in SQL', () => {
   it('matches several exact fuel and transmission values in one comparison', async () => {
     const fuel = await listSql({ fuelAny: ['Petrol', 'petrol (gasoline)'] });
     expect(fuel.sql).toContain('lower(e.fuel_type) = ANY(');
-    expect(fuel.params).toContainEqual(['petrol', 'petrol (gasoline)']);
+    expect(fuel.params).toContainEqual(['petrol']); // gasoline maps to petrol: one filter, not two
 
     const gear = await listSql({ transmissionAny: ['Manual'] });
     expect(gear.sql).toContain('lower(tr.type) = ANY(');
@@ -96,10 +102,11 @@ describe('VehiclesService — the catalogue parameters in SQL', () => {
     expect(zero.sql).not.toContain('coalesce(ec.power_hp, 0) >=');
 
     const sporty = await listSql({ category: 'sporty' });
-    expect(sporty.sql).toContain("lower(vm.segment) LIKE '%sport%'");
+    expect(sporty.sql).toContain("vm.segment = 'sports'");
+    expect(sporty.sql).not.toContain("LIKE '%sport%'");
 
     const sports = await listSql({ category: 'sports' });
-    expect(sports.sql).toContain("lower(vm.segment) = 'sports'");
+    expect(sports.sql).toContain("vm.segment = 'sports'");
   });
 
   it('keeps the legacy exact keys exactly as they were', async () => {

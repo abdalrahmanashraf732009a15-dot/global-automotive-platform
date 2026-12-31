@@ -1,0 +1,259 @@
+/* Convert a documented manufacturer batch into catalogue rows.
+ *
+ * The batch file (data/models/manufacturer-batch-2026-12-31.json) records what
+ * a manufacturer document states and nothing else: make, model, sometimes a
+ * trim, the model year written inside the document, a power figure in the
+ * unit the maker printed, an engine identity, and the document's URL. That is
+ * exactly the catalogue gate (cars-pass.json `gate`): year inside an official
+ * manufacturer document + manufacturer source + power figure + engine
+ * identity. Everything the document does not state stays missing here too —
+ * no body, segment, transmission, drivetrain, price, seats, doors, weight,
+ * dimensions, generation, market or image is derived, guessed or borrowed
+ * from another trim, market or model year. A trim name that hints at a
+ * drivetrain ("xDrive") is a name, not a drivetrain fact.
+ *
+ * Power keeps the unit the maker printed, following the rows already in the
+ * catalogue: hp stated is stored as power_hp; PS stated is stored as
+ * power_hp with the PS figure in power_note (the Audi rows do this); kW only
+ * is stored as power_kw + power_unit 'kW' with power_hp null and the
+ * converted figure only in power_hp_display (the Exeed/Kia rows do this).
+ *
+ * Market is 'missing', declared rather than invented: production_years
+ * requires a market row, the batch states none, and the documents come from
+ * several regions. 'missing' says so in the data, the same honesty
+ * generation_status 'missing' gives a row with no sourced generation. Which
+ * market these records belong to is a reviewer decision; until then no
+ * market is claimed for them.
+ *
+ * Image is null: there is no picture and no licence record for these rows,
+ * and vehicle_images.media_asset_id is NOT NULL, so an image record without
+ * a real file cannot exist without fabricating a file, a checksum and a
+ * licence. The importer reports the row as an image placeholder and imports
+ * the car; attaching a picture is a separate, authorised step.
+ *
+ * Pure: no database, no filesystem, no clock. The orchestrator
+ * (../import-manufacturer-batch.mjs) seeds the model keys and runs the
+ * catalogue importer over the rows this module returns.
+ */
+import { slug } from './engine-identity.mjs';
+
+/* The fields a ready row must carry, all of them: the gate, restated as a
+   refusal so a half-documented row can never ride in with the ready ones. */
+const READY_FIELDS = ['make', 'model', 'year', 'power', 'engine', 'source_url'];
+
+/* Standard catalogue fields this batch never states. They are null on every
+   converted row and named in its `missing` list, so a reader of the row sees
+   the gaps without diffing it against a complete record. */
+const ALWAYS_MISSING = [
+  'body',
+  'segment',
+  'transmission',
+  'drivetrain',
+  'acceleration_0_100_s',
+  'top_speed_kmh',
+  'weight_kg',
+  'seats',
+  'doors',
+  'price',
+  'dimensions_mm',
+  'fuel_consumption_l_100km',
+  'generation',
+  'market',
+  'image',
+];
+
+const POWER = /(\d+(?:\.\d+)?)\s*(hp|ps|kw)\b/i;
+const CC = /(\d{3,5})\s*cc\b/i;
+const LITRES = /(\d+(?:\.\d+)?)\s*L\b/;
+const CYLINDERS = [/(\d+)-cylinder/i, /inline-(\d+)/i, /\bV(\d+)\b/];
+
+/* Factory engine codes the batch states as codes, by make|model. Anything
+   else in the engine string is a description, and a description stored as a
+   code would read downstream as a factory fact nobody published (0051). */
+const STATED_ENGINE_CODES = Object.freeze({
+  'Chevrolet|Optra': 'LAR',
+  'BMW|X3': 'B48B20O2',
+});
+
+function parsePower(text, id) {
+  const match = POWER.exec(text);
+  if (!match) {
+    throw new Error(`manufacturer batch: record ${id} states no readable power figure: "${text}"`);
+  }
+  const value = Number(match[1]);
+  const unit = match[2].toLowerCase();
+  if (unit === 'kw') {
+    return {
+      power_hp: null,
+      power_kw: value,
+      power_unit: 'kW',
+      /* Display only, never stored as the figure: 1 kW = 1.34102 hp. */
+      power_hp_display: Math.round(value * 1.34102),
+    };
+  }
+  /* hp as printed, or PS as printed under the catalogue's existing
+     convention; power_note keeps the printed unit either way. */
+  return { power_hp: value, power_kw: null, power_unit: null, power_hp_display: null };
+}
+
+function parseEngine(record) {
+  const text = record.engine;
+  const cc = CC.exec(text);
+  const litres = LITRES.exec(text);
+  let cylinders = null;
+  for (const pattern of CYLINDERS) {
+    const match = pattern.exec(text);
+    if (match) {
+      cylinders = Number(match[1]);
+      break;
+    }
+  }
+  const displacementCc = cc ? Number(cc[1]) : null;
+  return {
+    /* The engine identity exactly as the batch records the document stating
+       it. Shortening it would be an editorial act on a sourced string. */
+    name: text,
+    code: STATED_ENGINE_CODES[`${record.make}|${record.model}`] ?? null,
+    displacement_cc: displacementCc,
+    /* Litres only when printed, or exact arithmetic on a printed cc figure.
+       A printed "3.6L" never becomes 3600 cc: the real capacity is not a
+       round number and the document did not state it. */
+    displacement_l: litres
+      ? Number(litres[1])
+      : displacementCc != null
+        ? displacementCc / 1000
+        : null,
+    cylinders,
+    layout: null,
+    fuel_type: /petrol/i.test(text) ? 'Petrol' : null,
+    hybrid: /hybrid|e-motor/i.test(text) || /hybrid/i.test(record.trim ?? '') ? true : null,
+  };
+}
+
+function convertRecord(record, batch) {
+  for (const field of READY_FIELDS) {
+    if (record[field] == null || record[field] === '') {
+      throw new Error(
+        `manufacturer batch: ready record ${record.make ?? '?'} ${record.model ?? '?'} ` +
+          `states no ${field}; the gate refuses it`,
+      );
+    }
+  }
+  if (!Number.isInteger(record.year)) {
+    throw new Error(
+      `manufacturer batch: ready record ${record.make} ${record.model} year is not a model year: ${record.year}`,
+    );
+  }
+  if (!/^https:\/\//.test(record.source_url)) {
+    throw new Error(
+      `manufacturer batch: ready record ${record.make} ${record.model} source is not an https manufacturer document: ${record.source_url}`,
+    );
+  }
+
+  const trim = typeof record.trim === 'string' && record.trim ? record.trim : null;
+  const id = slug([record.make, record.model, trim, record.year].filter(Boolean).join('-'));
+  const power = parsePower(record.power, id);
+  const engine = parseEngine(record);
+
+  const missing = [...ALWAYS_MISSING];
+  if (!trim) missing.push('trim');
+  if (engine.displacement_cc == null) missing.push('engine.displacement_cc');
+  if (engine.cylinders == null) missing.push('engine.cylinders');
+  if (engine.fuel_type == null) missing.push('fuel_type');
+  missing.push('torque_nm');
+
+  const powerField = power.power_kw != null ? 'power_kw' : 'power_hp';
+  return {
+    id,
+    make: record.make,
+    model: record.model,
+    trim,
+    year: record.year,
+    body: null,
+    /* Declared missing, not a market claim. See the header. */
+    market: 'missing',
+    market_note:
+      'The manufacturer document states no market for this record; market is missing ' +
+      'until a reviewer assigns one. No market is claimed.',
+    engine,
+    ...power,
+    power_note: record.power,
+    torque_nm: null,
+    torque_note: null,
+    transmission: null,
+    drivetrain: null,
+    acceleration_0_100_s: null,
+    top_speed_kmh: null,
+    weight_kg: null,
+    seats: null,
+    doors: null,
+    fuel_type: engine.fuel_type,
+    price: null,
+    price_currency: null,
+    price_type: null,
+    dimensions_mm: null,
+    fuel_consumption_l_100km: null,
+    segment: null,
+    /* No picture, no licence record, no fabricated file. See the header. */
+    image: null,
+    sources: {
+      year: record.source_url,
+      [powerField]: record.source_url,
+      'engine.name': record.source_url,
+    },
+    evidence: {
+      ...(record.evidence ? { year: record.evidence } : {}),
+      [powerField]: record.power,
+      'engine.name': record.engine,
+    },
+    notes:
+      `Manufacturer batch ${batch.batch ?? 'unnamed'} (read ${batch.reading_date ?? 'undated'}), ` +
+      `Egypt-demand rank ${record.rank ?? 'unranked'}. Only the manufacturer source, model year, ` +
+      'power figure and engine identity are stated; every other field is missing, not estimated.',
+    missing,
+    catalogue_eligible: true,
+  };
+}
+
+/**
+ * The batch's ready records as catalogue rows, in the shape
+ * import-cars-pass.mjs reads. Only `ready` converts: partial, pending and
+ * undocumented records are counted in the returned summary and left in the
+ * batch file, where their missing fields are already named.
+ *
+ * @param {object} batch parsed manufacturer-batch JSON
+ * @returns {{ file: object, summary: object }}
+ */
+export function convertManufacturerBatch(batch) {
+  if (!batch || !Array.isArray(batch.ready)) {
+    throw new Error('manufacturer batch: no ready array; nothing to convert');
+  }
+  const cars = batch.ready.map((record) => convertRecord(record, batch));
+  const ids = new Set();
+  for (const car of cars) {
+    if (ids.has(car.id)) {
+      throw new Error(`manufacturer batch: two ready records convert to the same id ${car.id}`);
+    }
+    ids.add(car.id);
+  }
+  return {
+    file: {
+      gate: batch.gate ?? null,
+      generated_from: `manufacturer batch ${batch.batch ?? 'unnamed'}, read ${batch.reading_date ?? 'undated'}`,
+      count: cars.length,
+      complete_count: 0,
+      catalogue_count: cars.length,
+      draft_count: 0,
+      cars,
+    },
+    summary: {
+      ready: cars.length,
+      not_converted: {
+        partial: batch.partial?.length ?? 0,
+        pending_year_evidence: batch.pending_year_evidence?.length ?? 0,
+        no_manufacturer_document_found: batch.no_manufacturer_document_found?.length ?? 0,
+      },
+      ids: cars.map((car) => car.id),
+    },
+  };
+}

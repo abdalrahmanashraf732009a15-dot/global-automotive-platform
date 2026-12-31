@@ -1,0 +1,115 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { convertManufacturerBatch } from './manufacturer-batch.mjs';
+
+/**
+ * The manufacturer batch conversion: only what the manufacturer document
+ * states enters a catalogue row, and everything else is declared missing.
+ * The real batch file is the fixture, so a future edit that drops a ready
+ * record's year, power, engine or source fails here before it can import.
+ *
+ *   node --test packages/db/scripts/lib/manufacturer-batch.test.mjs
+ */
+
+const batch = JSON.parse(
+  readFileSync(
+    new URL('../../../../data/models/manufacturer-batch-2026-12-31.json', import.meta.url),
+    'utf8',
+  ),
+);
+const { file, summary } = convertManufacturerBatch(batch);
+const byId = new Map(file.cars.map((car) => [car.id, car]));
+
+test('only the 10 ready records convert; partial and undocumented stay out', () => {
+  assert.equal(summary.ready, 10);
+  assert.equal(file.count, 10);
+  assert.equal(file.catalogue_count, 10);
+  assert.deepEqual(summary.not_converted, {
+    partial: 6,
+    pending_year_evidence: 1,
+    no_manufacturer_document_found: 4,
+  });
+  assert.equal(new Set(summary.ids).size, 10);
+});
+
+test('every row carries source, year, power and engine, and nothing invented', () => {
+  for (const car of file.cars) {
+    assert.equal(car.catalogue_eligible, true, car.id);
+    assert.ok(Number.isInteger(car.year), car.id);
+    assert.match(car.sources.year, /^https:\/\//, car.id);
+    assert.ok(car.engine.name.length > 0, car.id);
+    assert.ok(car.power_hp != null || car.power_kw != null, car.id);
+    /* Declared missing, never derived: a trim name is not a drivetrain, a
+       document's region is not a market claim, and there is no picture. */
+    assert.equal(car.market, 'missing', car.id);
+    assert.equal(car.image, null, car.id);
+    assert.equal(car.transmission, null, car.id);
+    assert.equal(car.drivetrain, null, car.id);
+    assert.equal(car.price, null, car.id);
+    assert.equal(car.seats, null, car.id);
+    assert.equal(car.doors, null, car.id);
+    assert.equal(car.segment, null, car.id);
+    assert.equal(car.generation, undefined, car.id);
+    for (const field of ['market', 'image', 'generation', 'transmission', 'drivetrain', 'price']) {
+      assert.ok(car.missing.includes(field), `${car.id} missing list names ${field}`);
+    }
+  }
+});
+
+test('power keeps the printed unit: kW stays kW, PS follows the catalogue convention', () => {
+  const optra = byId.get('chevrolet-optra-2026');
+  assert.equal(optra.power_hp, null);
+  assert.equal(optra.power_kw, 73);
+  assert.equal(optra.power_unit, 'kW');
+  assert.equal(optra.power_hp_display, 98);
+  assert.equal(optra.power_note, '73 kW @5800 (Rated) / 70 kW net');
+  assert.equal(optra.sources.power_kw, optra.sources.year);
+
+  const elantra = byId.get('hyundai-elantra-2025');
+  assert.equal(elantra.power_hp, 149);
+  assert.equal(elantra.power_kw, null);
+  assert.equal(elantra.power_note, '149 ps @6200');
+
+  const x3 = byId.get('bmw-x3-30-xdrive-2025');
+  assert.equal(x3.power_hp, 255);
+  assert.equal(x3.trim, '30 xDrive');
+});
+
+test('engine identity is verbatim; only stated figures are parsed out of it', () => {
+  const optra = byId.get('chevrolet-optra-2026');
+  assert.equal(optra.engine.name, 'LAR, 1485 cc, DOHC 16V DVVT petrol');
+  assert.equal(optra.engine.code, 'LAR');
+  assert.equal(optra.engine.displacement_cc, 1485);
+  assert.equal(optra.engine.displacement_l, 1.485);
+  assert.equal(optra.engine.cylinders, null);
+  assert.equal(optra.engine.fuel_type, 'Petrol');
+
+  const grandCherokee = byId.get('jeep-grand-cherokee-2022');
+  assert.equal(grandCherokee.engine.displacement_l, 3.6);
+  /* A printed 3.6L never becomes an invented 3600 cc. */
+  assert.equal(grandCherokee.engine.displacement_cc, null);
+  assert.equal(grandCherokee.engine.cylinders, 6);
+  assert.equal(grandCherokee.engine.code, null);
+  assert.equal(grandCherokee.trim, null);
+  assert.ok(grandCherokee.missing.includes('trim'));
+
+  const x3 = byId.get('bmw-x3-30-xdrive-2025');
+  assert.equal(x3.engine.code, 'B48B20O2');
+  assert.equal(x3.engine.displacement_cc, 1998);
+  assert.equal(x3.engine.cylinders, 4);
+
+  const fiat = byId.get('fiat-500x-hybrid-2022');
+  assert.equal(fiat.engine.hybrid, true);
+  assert.equal(fiat.power_hp, 130);
+});
+
+test('a ready record missing a gate field is refused, not converted', () => {
+  const broken = structuredClone(batch);
+  delete broken.ready[0].year;
+  assert.throws(() => convertManufacturerBatch(broken), /states no year/);
+
+  const noPower = structuredClone(batch);
+  noPower.ready[0].power = 'plenty';
+  assert.throws(() => convertManufacturerBatch(noPower), /no readable power figure/);
+});

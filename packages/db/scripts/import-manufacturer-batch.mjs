@@ -1,0 +1,133 @@
+/* Import a documented manufacturer batch into a local database.
+ *
+ *   DATABASE_URL=postgresql://... node packages/db/scripts/import-manufacturer-batch.mjs [batch.json]
+ *   node packages/db/scripts/import-manufacturer-batch.mjs --convert-only [batch.json]
+ *
+ * Three steps, each the smallest documented path that already exists:
+ *
+ *   1. Convert. lib/manufacturer-batch.mjs turns the batch's `ready` records
+ *      into catalogue rows carrying only what the manufacturer document
+ *      states (source, model year, power, engine identity); everything else
+ *      is null and named in `missing`. The converted file is written next to
+ *      the batch (<batch>.cars-pass.json) so what will be imported can be
+ *      read before it is.
+ *   2. Seed the model keys. The catalogue importer answers or refuses a model
+ *      lookup and never creates a model (#288), so the manufacturers, brands
+ *      and vehicle_models the batch names are created explicitly here, keys
+ *      only — the same act tools/ci/seed-catalogue-models.mjs performs for
+ *      the committed snapshot, with the same slug rule the lookup expects.
+ *      No specification, image, generation or verification state is seeded.
+ *   3. Import. import-cars-pass.mjs runs over the converted file unchanged,
+ *      in its own transaction, with its own report. A row with no generation
+ *      is imported marked generation_status 'missing'; a row with no picture
+ *      is reported as an image placeholder. Nothing is published: models,
+ *      trims and configurations keep their draft/unverified defaults, and no
+ *      image record is created, because vehicle_images.media_asset_id is NOT
+ *      NULL and there is no real file or licence to point it at.
+ *
+ * Where it may write: a loopback database only. This batch has no assigned
+ * market and no pictures yet, so putting it in a shared or production
+ * database is a reviewer decision, not a side effect of running a script.
+ * The check runs before any write and refuses anything else. --convert-only
+ * writes no database at all.
+ */
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import pg from 'pg';
+import { slug } from './lib/engine-identity.mjs';
+import { convertManufacturerBatch } from './lib/manufacturer-batch.mjs';
+
+const args = process.argv.slice(2);
+const CONVERT_ONLY = args.includes('--convert-only');
+const BATCH_FILE =
+  args.find((arg) => !arg.startsWith('--')) ?? 'data/models/manufacturer-batch-2026-12-31.json';
+const CONVERTED_FILE = BATCH_FILE.replace(/\.json$/, '.cars-pass.json');
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+
+const batch = JSON.parse(readFileSync(BATCH_FILE, 'utf8'));
+const { file, summary } = convertManufacturerBatch(batch);
+writeFileSync(CONVERTED_FILE, `${JSON.stringify(file, null, 2)}\n`);
+console.log(
+  `converted ${summary.ready} ready record(s) from ${BATCH_FILE} to ${CONVERTED_FILE}; ` +
+    `left unconverted: ${JSON.stringify(summary.not_converted)}`,
+);
+for (const car of file.cars) {
+  console.log(
+    `  ${car.id}: ${car.make} ${car.model}${car.trim ? ` ${car.trim}` : ''} ${car.year}, ` +
+      `power ${car.power_note}, market missing, image missing, ${car.missing.length} field(s) missing`,
+  );
+}
+if (CONVERT_ONLY) {
+  console.log('convert-only: no database written');
+  process.exit(0);
+}
+
+const url = process.env.DATABASE_URL;
+if (!url) {
+  console.error('DATABASE_URL is required (or pass --convert-only)');
+  process.exit(1);
+}
+const host = new URL(url).hostname;
+if (!['127.0.0.1', 'localhost', '::1'].includes(host)) {
+  console.error(
+    `REFUSED: this batch import writes only to a loopback database; got host "${host}". ` +
+      'Importing it into a shared or production database is a reviewer decision.',
+  );
+  process.exit(2);
+}
+
+/* Step 2: the model keys, and nothing else. One transaction; an existing
+   manufacturer, brand or model is reused, never overwritten. */
+const client = new pg.Client({ connectionString: url });
+await client.connect();
+let modelsCreated = 0;
+try {
+  await client.query('BEGIN');
+  for (const car of file.cars) {
+    const brandSlug = slug(car.make);
+    await client.query(
+      `INSERT INTO manufacturers (name, slug) VALUES ($1::text, $2::text) ON CONFLICT (slug) DO NOTHING`,
+      [car.make, brandSlug],
+    );
+    await client.query(
+      `INSERT INTO brands (manufacturer_id, name, slug)
+       SELECT id, $1::text, $2::text FROM manufacturers WHERE slug = $2::text
+       ON CONFLICT (slug) DO NOTHING`,
+      [car.make, brandSlug],
+    );
+    const inserted = await client.query(
+      `INSERT INTO vehicle_models (brand_id, name, slug)
+       SELECT id, $1::text, $2::text FROM brands WHERE slug = $3::text
+       ON CONFLICT DO NOTHING RETURNING id`,
+      [car.model, slug(car.model), brandSlug],
+    );
+    if (inserted.rows[0]) modelsCreated += 1;
+  }
+  await client.query('COMMIT');
+} catch (error) {
+  await client.query('ROLLBACK');
+  throw error;
+} finally {
+  await client.end();
+}
+console.log(`seeded model keys: ${modelsCreated} model(s) created, the rest already present`);
+
+/* Step 3: the catalogue importer, unchanged, over the converted file. It
+   runs from the repo root because it resolves licence records and car files
+   relative to the working directory. DATABASE_URL passes through the
+   environment; it is never printed here. */
+const importer = spawnSync(
+  process.execPath,
+  ['--import', 'tsx', 'packages/db/scripts/import-cars-pass.mjs', CONVERTED_FILE],
+  { cwd: REPO_ROOT, env: process.env, stdio: 'inherit' },
+);
+if (importer.status !== 0) {
+  console.error(`catalogue importer failed with exit code ${importer.status ?? 'unknown'}`);
+  process.exit(importer.status ?? 1);
+}
+console.log(
+  'batch import complete: rows are draft/unverified, generation and market and image ' +
+    'are declared missing; nothing was published',
+);

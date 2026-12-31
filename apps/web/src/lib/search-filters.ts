@@ -19,7 +19,7 @@
  *  read and dropped here, so the page answers instead of failing.
  */
 
-export const SEARCH_SORTS = ['make', 'year-desc', 'year-asc', 'power-desc'] as const;
+export const SEARCH_SORTS = ['make', 'year-desc', 'year-asc', 'power-desc', 'weight-asc'] as const;
 export type SearchSort = (typeof SEARCH_SORTS)[number];
 
 export interface SearchFilters {

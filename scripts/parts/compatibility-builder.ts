@@ -9,9 +9,14 @@
  *
  * It also never writes `verified`, and it never writes `in_review` either: a fitment
  * read from a catalogue is `unverified` until a reviewer opens it, and `in_review` is
- * the review console's state. Marking a fitment verified is a reviewer's act, and the
- * database refuses it from anywhere but `fn_approve_verified` (0012); `approveFitment`
- * is that call.
+ * the review console's state. Every claim it writes is also `is_reference_only`
+ * (0058/0061): a transferred claim may seed a suggestion, and it must never be shown
+ * as a verified or guaranteed fitment. Re-importing a claim that is already in the
+ * table marks that existing row too, so the 9,521 NGK/ATE claims cannot stay
+ * unmarked just because they were imported before the flag existed. Marking a
+ * fitment verified is a reviewer's act, and the database refuses it from anywhere
+ * but `fn_approve_verified` (0012); `approveFitment` is that call, and approval is
+ * what clears the reference-only flag (0061's trigger).
  *
  * Usage:
  *   tsx scripts/parts/compatibility-builder.ts --claims claims.json --dry-run
@@ -49,6 +54,12 @@ export interface NormalisedClaim extends Provenance {
   modelYear: number | null;
   trim: string | null;
   note: string | null;
+  /**
+   * Always true: a claim read out of a catalogue is transferred, not reviewed.
+   * It is written as `is_reference_only` so it can never pose as a guaranteed
+   * fitment; only a reviewer's approval clears it.
+   */
+  isReferenceOnly: true;
 }
 
 const CURRENT_YEAR = 2026;
@@ -84,6 +95,7 @@ export function normaliseClaim(claim: FitmentClaim): NormalisedClaim {
     modelYear: claim.modelYear ?? null,
     trim: claim.trim?.trim() ?? null,
     note: claim.note?.trim() ?? null,
+    isReferenceOnly: true,
   };
 }
 
@@ -200,8 +212,8 @@ export async function buildCompatibility(
       const inserted = await client.query<{ id: string }>(
         `INSERT INTO compatibility_records
            (product_id, generation_id, fitment_notes, verification_status, source_id,
-            source_url, source_fetched_at)
-         VALUES ($1, $2, $3, 'unverified', $4, $5, $6)
+            source_url, source_fetched_at, is_reference_only)
+         VALUES ($1, $2, $3, 'unverified', $4, $5, $6, true)
          ON CONFLICT (product_id, generation_id) WHERE generation_id IS NOT NULL DO NOTHING
          RETURNING id`,
         [
@@ -216,7 +228,20 @@ export async function buildCompatibility(
         ],
       );
       if (inserted.rows[0]) written += 1;
-      else duplicates += 1;
+      else {
+        duplicates += 1;
+        // The claim is already in the table — possibly imported before the
+        // reference-only flag existed (0058/0061). Mark that existing row, so
+        // re-running an import is itself a safe marking pass. A row a reviewer
+        // has verified is left standing as verified, never demoted.
+        await client.query(
+          `UPDATE compatibility_records
+              SET is_reference_only = true, updated_at = now()
+            WHERE product_id = $1 AND generation_id = $2
+              AND NOT is_reference_only AND verification_status <> 'verified'`,
+          [product.rows[0].id, row.generation_id],
+        );
+      }
     }
     await client.query('COMMIT');
   } catch (error) {
@@ -229,6 +254,9 @@ export async function buildCompatibility(
 /**
  * The reviewer's path. `fn_approve_verified` (0012) is the only way a fitment
  * becomes `verified`: it needs an actor, a confidence of 90-100 and a reason.
+ * Approving a transferred claim also ends its reference-only state: 0061's
+ * trigger clears `is_reference_only` in the same update, and the CHECK
+ * `ck_compat_reference_not_verified` refuses any row that is both.
  */
 export async function approveFitment(
   client: DbClient,

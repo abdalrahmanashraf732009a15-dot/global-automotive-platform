@@ -181,5 +181,5 @@
       "year": 2022
     }
   ],
-  "status": "documented, not yet imported: import-cars-pass refuses a model that does not already exist in the database, and these rows have no image record yet"
+  "status": "importer ready: import-manufacturer-batch.mjs seeds models and imports the 10 ready rows (verified on PGlite dev-db, idempotent, image placeholder, market missing); not imported into any production database"
 }

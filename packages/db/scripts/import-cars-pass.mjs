@@ -240,6 +240,7 @@ function statesEngine(r) {
     r.fuel_type ||
     e.fuel_type ||
     r.power_hp != null ||
+    r.power_kw != null ||
     r.torque_nm != null,
   );
 }
@@ -301,17 +302,37 @@ async function engine(r) {
   );
   return row.rows[0].id;
 }
+/* Power in the unit the maker printed. A kW-only record carries power_kw and a
+   NULL power_hp (the gate stores kW as power_kw/power_unit and mirrors hp for
+   display only); the column existed since the baseline and the API reads it,
+   but this importer never wrote it, so a kW figure landed nowhere. An existing
+   row that predates the figure is backfilled, never overwritten: COALESCE, the
+   same rule the vehicle figures below follow. A row stating a different kW for
+   the same engine and hp is a different configuration, not a backfill target. */
 async function engineConfig(engineId, r) {
   if (engineId == null) return null;
   const existing = await client.query(
-    'SELECT id FROM engine_configurations WHERE engine_id = $1 AND power_hp IS NOT DISTINCT FROM $2 LIMIT 1',
-    [engineId, r.power_hp ?? null],
+    `SELECT id FROM engine_configurations
+      WHERE engine_id = $1
+        AND power_hp IS NOT DISTINCT FROM $2
+        AND (power_kw IS NOT DISTINCT FROM $3 OR power_kw IS NULL)
+      ORDER BY (power_kw IS NULL)
+      LIMIT 1`,
+    [engineId, r.power_hp ?? null, r.power_kw ?? null],
   );
-  if (existing.rows[0]) return existing.rows[0].id;
+  if (existing.rows[0]) {
+    if (r.power_kw != null) {
+      await client.query(
+        'UPDATE engine_configurations SET power_kw = COALESCE(power_kw, $2) WHERE id = $1',
+        [existing.rows[0].id, r.power_kw],
+      );
+    }
+    return existing.rows[0].id;
+  }
   return id(
-    `INSERT INTO engine_configurations (engine_id, power_hp, torque_nm)
-     VALUES ($1, $2, $3) RETURNING id`,
-    [engineId, r.power_hp ?? null, r.torque_nm ?? null],
+    `INSERT INTO engine_configurations (engine_id, power_hp, power_kw, torque_nm)
+     VALUES ($1, $2, $3, $4) RETURNING id`,
+    [engineId, r.power_hp ?? null, r.power_kw ?? null, r.torque_nm ?? null],
   );
 }
 /* No row when the record states none (0047). The old version wrote a transmission

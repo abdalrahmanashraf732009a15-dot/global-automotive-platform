@@ -21,6 +21,12 @@ describe('the compatibility builder', () => {
     assert.equal(row.modelYear, 2022);
   });
 
+  it('every claim it normalises is reference-only until a reviewer verifies it', () => {
+    assert.equal(normaliseClaim(claim).isReferenceOnly, true);
+    const report = validateClaims([claim]);
+    assert.equal(report.accepted[0]?.isReferenceOnly, true);
+  });
+
   it('refuses a claim that fits nothing in particular', () => {
     assert.throws(
       () => normaliseClaim({ ...claim, generation: undefined, modelYear: undefined }),

@@ -1,3 +1,4 @@
+-- Up Migration
 -- Community posts carry one full uncropped photo beside the text; saves and
 -- reports are first-class; newsletter subscriptions get their own table.
 ALTER TABLE community_posts ADD COLUMN IF NOT EXISTS image_url text;
@@ -25,3 +26,11 @@ CREATE TABLE IF NOT EXISTS newsletter_subscriptions (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Down Migration
+DROP TABLE IF EXISTS newsletter_subscriptions;
+DROP TABLE IF EXISTS community_reports;
+DROP TABLE IF EXISTS community_saves;
+DROP INDEX IF EXISTS ux_likes_user_post;
+ALTER TABLE community_posts DROP COLUMN IF EXISTS image_alt;
+ALTER TABLE community_posts DROP COLUMN IF EXISTS image_url;

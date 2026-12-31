@@ -177,12 +177,13 @@ export default async function Search({
     const key = m.makeName;
     grouped.set(key, [...(grouped.get(key) ?? []), m]);
   }
-  const sorts = ['make', 'year-desc', 'year-asc', 'power-desc'] as const;
+  const sorts = ['make', 'year-desc', 'year-asc', 'power-desc', 'weight-asc'] as const;
   const sortLabel: Record<(typeof sorts)[number], string> = {
     make: ui('sortMake'),
     'year-desc': ui('sortYearNew'),
     'year-asc': ui('sortYearOld'),
     'power-desc': ui('sortPower'),
+    'weight-asc': ui('sortLightest'),
   };
 
   const resultsRegion = unavailable ? (

@@ -51,6 +51,13 @@ test('a retired price order falls back to the catalogue order instead of being r
   assert.equal(parseSearchFilters({ sort: 'price-desc' }).sort, 'make');
 });
 
+test('the lightest order the catalogue offers is an order here too', () => {
+  const filters = parseSearchFilters({ sort: 'weight-asc' });
+  assert.equal(filters.sort, 'weight-asc');
+  assert.equal(toSearchParams(filters).toString(), 'sort=weight-asc');
+  assert.equal(apiQuery(filters).sort, 'weight-asc');
+});
+
 test('an Arabic query survives parsing exactly as it was typed', () => {
   // Folding is the API's job (ArabicNormalizer + search_normalize); the URL keeps
   // the visitor's own spelling so the field reads back what they wrote.

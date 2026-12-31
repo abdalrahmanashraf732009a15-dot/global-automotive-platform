@@ -135,7 +135,7 @@
     "performance": "Performance & powertrain",
     "railLabel": "Actions",
     "garageNote": "Saving a car to the garage is not available yet.",
-    "garageOpenNote": "Add the car from the garage search and it is saved to your account.",
+    "garageOpenNote": "The garage opens with this car selected; review it and press add to save it to your account.",
     "dealersCta": "Find dealers and workshops",
     "dataSources": "Data sources",
     "noSource": "No source is recorded for this vehicle.",
@@ -2217,7 +2217,7 @@
     "financed": "Compare Financed Offers",
     "actionNote": "Garage saving and financed offers are not available yet — no financed offers are published here.",
     "financeNote": "Finance is closed: no prices, rates or instalments are published until a verified source exists and a separate decision opens it.",
-    "garageCompareNote": "Add a compared car from the garage search itself, because the cars compared here come from the display catalogue.",
+    "garageCompareNote": "Saving a compared car to the garage is not available on this deployment.",
     "highlightHint": "Mark the rows where the selected vehicles differ",
     "byMaker": "By {make},",
     "crumbHome": "Home"

@@ -5,6 +5,7 @@ import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { GarageBoard } from '@/components/GarageBoard';
 import { surfaceOpen } from '@/lib/surface-flags';
+import { garageAddId, garageAddQuery } from '@/lib/garage-link';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -45,8 +46,15 @@ const STAT_ICONS = [
   <path key="c" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />,
 ];
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ add?: string | string[]; q?: string | string[] }>;
+}) {
   const { locale } = await params;
+  const query = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('pages.garage');
   const stats = t.raw('stats') as { label: string; value: string }[];
@@ -123,7 +131,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </div>
 
       {garageOpen ? (
-        <GarageBoard locale={locale} labels={boardLabels} />
+        <GarageBoard
+          locale={locale}
+          labels={boardLabels}
+          initialCandidateId={garageAddId(query.add)}
+          initialQuery={garageAddQuery(query.q)}
+        />
       ) : (
         <>
           <ul className="statrow">

@@ -9,6 +9,7 @@ import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import PageShell from '@/components/PageShell';
 import { parseCompareIds } from '@/lib/car-actions';
+import { surfaceOpen } from '@/lib/surface-flags';
 import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 
 export function generateStaticParams() {
@@ -107,6 +108,7 @@ export default async function Compare({
         )}
         popular={popular}
         rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
+        garageOpen={surfaceOpen('garage')}
         labels={{
           selected: t.raw('selectedTemplate') as string,
           highlight: t('highlight'),
@@ -128,6 +130,7 @@ export default async function Compare({
           actionNote: t('actionNote'),
           financeNote: t('financeNote'),
           garageNote: t('garageCompareNote'),
+          garageOpenNote: t2('garageOpenNote'),
           highlightHint: t('highlightHint'),
           byMaker: t.raw('byMaker') as string,
           actions: t('actions'),

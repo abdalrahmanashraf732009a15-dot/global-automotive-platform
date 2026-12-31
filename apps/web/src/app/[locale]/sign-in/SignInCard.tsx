@@ -9,7 +9,13 @@ import { safeNext } from '@/lib/auth-next';
  *  /api/auth/login (the same session the dealer parts flow uses).
  *  Sign-in only — creating an account is the separate /sign-up page,
  *  linked below («ما عندكش حساب؟ إنشاء حساب»), never a stacked tab. */
-export function SignInCard({ locale }: { locale: string }) {
+export function SignInCard({
+  locale,
+  registrationOpen = false,
+}: {
+  locale: string;
+  registrationOpen?: boolean;
+}) {
   const t = useTranslations('pages.signIn');
   const v = useTranslations('vision');
   const router = useRouter();
@@ -76,9 +82,11 @@ export function SignInCard({ locale }: { locale: string }) {
       <p className="auth-note" id="signin-note">
         {t('note')}
       </p>
-      <p className="auth-switch">
-        {v('authNoAccount')} <Link href={`/${locale}/sign-up`}>{v('authCreateAccount')}</Link>
-      </p>
+      {registrationOpen ? (
+        <p className="auth-switch">
+          {v('authNoAccount')} <Link href={`/${locale}/sign-up`}>{v('authCreateAccount')}</Link>
+        </p>
+      ) : null}
       <p className="auth-foot">
         <Link href={`/${locale}/cars`}>{t('back')}</Link>
       </p>

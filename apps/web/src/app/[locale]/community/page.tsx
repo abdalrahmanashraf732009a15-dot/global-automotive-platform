@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { CommunityFeed } from '@/components/CommunityFeed';
-import { surfaceOpen } from '@/lib/surface-flags';
+import { publicRegistrationOpen, surfaceOpen } from '@/lib/surface-flags';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -121,6 +121,7 @@ export default async function Community({ params }: { params: Promise<{ locale: 
         labels={labels}
         locale={locale}
         viewerEnabled={surfaceOpen('communityViewer')}
+        registrationOpen={publicRegistrationOpen()}
       />
     </PageShell>
   );

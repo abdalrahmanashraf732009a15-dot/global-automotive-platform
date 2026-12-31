@@ -62,11 +62,21 @@ function carName(v: { make: string; model: string; trim: string | null; year: nu
  * forbidden, error-with-retry and empty states are all shown, never a
  * placeholder car.
  */
-export function GarageBoard({ locale, labels: L }: { locale: string; labels: GarageLabels }) {
+export function GarageBoard({
+  locale,
+  labels: L,
+  initialCandidateId = null,
+  initialQuery = '',
+}: {
+  locale: string;
+  labels: GarageLabels;
+  initialCandidateId?: string | null;
+  initialQuery?: string;
+}) {
   const [state, setState] = useState<State>('loading');
   const [data, setData] = useState<Overview | null>(null);
   const [tab, setTab] = useState<Tab>('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState(false);
@@ -81,6 +91,8 @@ export function GarageBoard({ locale, labels: L }: { locale: string; labels: Gar
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const searchSeq = useRef(0);
+  const initialSelectionDone = useRef(false);
+  const exactCandidate = useRef<Candidate | null>(null);
 
   const load = useCallback(async () => {
     setState('loading');
@@ -117,7 +129,13 @@ export function GarageBoard({ locale, labels: L }: { locale: string; labels: Gar
         if (seq !== searchSeq.current) return;
         if (!res.ok) throw new Error('search');
         const body = (await res.json()) as { items?: Candidate[] };
-        setCandidates(body.items ?? []);
+        const items = body.items ?? [];
+        const exact = exactCandidate.current;
+        setCandidates(
+          exact && q === initialQuery.trim() && !items.some((c) => c.id === exact.id)
+            ? [exact, ...items]
+            : items,
+        );
         setSearchError(false);
       } catch {
         if (seq !== searchSeq.current) return;
@@ -131,7 +149,38 @@ export function GarageBoard({ locale, labels: L }: { locale: string; labels: Gar
       }
     }, 300);
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, initialQuery]);
+
+  /* A deep link from a car/compare page preselects that exact configuration.
+     It is verified through the same gated garage search proxy (by id, so a
+     same-model configuration cannot be substituted), and only preselected:
+     saving still needs the user's own press on the add button. */
+  useEffect(() => {
+    if (!initialCandidateId || initialSelectionDone.current || state !== 'ready') return;
+    initialSelectionDone.current = true;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(`/api/garage/search?id=${encodeURIComponent(initialCandidateId)}`, {
+          cache: 'no-store',
+        });
+        if (!res.ok) return;
+        const body = (await res.json()) as { items?: Candidate[] };
+        const exact = (body.items ?? []).find((c) => c.id === initialCandidateId);
+        if (!cancelled && exact) {
+          exactCandidate.current = exact;
+          setCandidates((prev) => (prev.some((c) => c.id === exact.id) ? prev : [exact, ...prev]));
+          setChosen((prev) => prev ?? exact);
+          setSearched(true);
+        }
+      } catch {
+        /* The picker search text remains, so the user can still choose. */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [initialCandidateId, state]);
 
   async function add(e: React.FormEvent) {
     e.preventDefault();
@@ -227,7 +276,14 @@ export function GarageBoard({ locale, labels: L }: { locale: string; labels: Gar
       <div className="gpanel">
         <p>{L.signInPrompt}</p>
         <p>
-          <Link className="btn primary" href={`/${locale}/sign-in?next=/${locale}/garage`}>
+          <Link
+            className="btn primary"
+            href={`/${locale}/sign-in?next=${encodeURIComponent(
+              initialCandidateId
+                ? `/${locale}/garage?add=${initialCandidateId}&q=${encodeURIComponent(initialQuery)}`
+                : `/${locale}/garage`,
+            )}`}
+          >
             {L.signIn}
           </Link>
         </p>

@@ -5,7 +5,7 @@ import PageShell from '@/components/PageShell';
 import { MyPenalties } from '@/components/MyPenalties';
 import { AccountSessionActions } from '@/components/AccountSessionActions';
 import { AccountProfile } from '@/components/AccountProfile';
-import { surfaceOpen } from '@/lib/surface-flags';
+import { publicRegistrationOpen, surfaceOpen } from '@/lib/surface-flags';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -140,6 +140,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <p className="set-state-body">{state.body}</p>
               <AccountSessionActions
                 locale={locale}
+                registrationOpen={publicRegistrationOpen()}
                 labels={{
                   loading: t('sessionLoading'),
                   signIn: t('signIn'),

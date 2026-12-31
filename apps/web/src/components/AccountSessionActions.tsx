@@ -15,8 +15,10 @@ type State = 'loading' | 'signed-out' | 'signed-in' | 'error';
 export function AccountSessionActions({
   locale,
   labels,
+  registrationOpen = false,
 }: {
   locale: string;
+  registrationOpen?: boolean;
   labels: {
     loading: string;
     signIn: string;
@@ -90,10 +92,15 @@ export function AccountSessionActions({
       <p>
         <Link className="btn primary" href={`/${locale}/sign-in`}>
           {labels.signIn}
-        </Link>{' '}
-        <Link className="btn ghost" href={`/${locale}/sign-up`}>
-          {labels.signUp}
         </Link>
+        {registrationOpen ? (
+          <>
+            {' '}
+            <Link className="btn ghost" href={`/${locale}/sign-up`}>
+              {labels.signUp}
+            </Link>
+          </>
+        ) : null}
       </p>
     );
   }

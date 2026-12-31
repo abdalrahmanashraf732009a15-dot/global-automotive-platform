@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BrandMark } from '@/components/BrandMark';
 import { SignInCard } from './SignInCard';
+import { publicRegistrationOpen } from '@/lib/surface-flags';
 import workshops from '@/data/workshops.json';
 
 export function generateStaticParams() {
@@ -58,7 +59,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <section className="auth-card" aria-labelledby="signin-title">
         <h2 id="signin-title">{t('cardTitle')}</h2>
         <p className="auth-sub">{t('cardSub')}</p>
-        <SignInCard locale={locale} />
+        <SignInCard locale={locale} registrationOpen={publicRegistrationOpen()} />
         <p className="auth-legal">
           <Link href={`/${locale}/terms`}>{f('terms')}</Link>
           <span aria-hidden="true">·</span>

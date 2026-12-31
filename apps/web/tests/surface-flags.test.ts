@@ -6,6 +6,7 @@ import {
   publicRegistrationOpen,
   surfaceOpen,
 } from '../src/lib/surface-flags.ts';
+import { garageAddHref, garageAddId, garageAddQuery } from '../src/lib/garage-link.ts';
 
 test('branch-review surfaces are closed by default', () => {
   assert.equal(surfaceOpen('account', {}), false);
@@ -101,7 +102,7 @@ test('garage links are drawn only while the garage surface is open', () => {
     'utf8',
   );
   assert.ok(
-    car.indexOf("{surfaceOpen('garage') ? (") < car.indexOf('href={`/${locale}/garage`}'),
+    car.indexOf("{surfaceOpen('garage') ? (") < car.indexOf('href={garageAddHref(locale, car)}'),
     'car garage link is inside the garage-open branch',
   );
 });
@@ -125,4 +126,83 @@ test('the garage, account and community-viewer proxies refuse before the API cal
     assert.ok(src.indexOf(guard) >= 0, `${file} has its surface guard`);
     assert.ok(src.indexOf(apiCall) > src.indexOf(guard), `${file} guard runs before the API call`);
   }
+});
+
+test('garage deep link carries the exact configuration and capped picker text', () => {
+  const id = '123e4567-e89b-42d3-a456-426614174000';
+  assert.equal(
+    garageAddHref('ar', { id, make: 'Kia', model: 'Rio', trim: 'EX', year: 2018 }),
+    `/ar/garage?add=${id}&q=Kia+Rio+EX+2018`,
+  );
+  assert.equal(garageAddId(id), id);
+  assert.equal(garageAddId('not-a-uuid'), null);
+  assert.equal(garageAddId([id]), null);
+  assert.equal(garageAddQuery(`  ${'x'.repeat(80)}  `).length, 64);
+  assert.equal(garageAddQuery(['Kia']), '');
+});
+
+test('sign-up entry points are drawn only while registration is open', () => {
+  const layout = readFileSync(new URL('../src/app/[locale]/layout.tsx', import.meta.url), 'utf8');
+  assert.match(layout, /const registrationOpen = publicRegistrationOpen\(\);/);
+  assert.ok(
+    layout.indexOf('...(registrationOpen ?') < layout.indexOf('href: `/${locale}/sign-up`'),
+    'mobile sign-up link is inside the registration-open branch',
+  );
+  assert.ok(
+    layout.indexOf('{registrationOpen ? (') < layout.lastIndexOf('href={`/${locale}/sign-up`}'),
+    'desktop sign-up link is inside the registration-open branch',
+  );
+
+  const signIn = readFileSync(
+    new URL('../src/app/[locale]/sign-in/SignInCard.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(
+    signIn.indexOf('{registrationOpen ? (') < signIn.indexOf('href={`/${locale}/sign-up`}'),
+    'sign-in switch is inside the registration-open branch',
+  );
+
+  const community = readFileSync(
+    new URL('../src/components/CommunityFeed.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(community, /registrationOpen && L\.authNoAccount/);
+
+  const account = readFileSync(
+    new URL('../src/components/AccountSessionActions.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(
+    account.indexOf('{registrationOpen ? (') < account.indexOf('href={`/${locale}/sign-up`}'),
+    'account sign-up link is inside the registration-open branch',
+  );
+});
+
+test('compare garage action links only while the garage surface is open', () => {
+  const board = readFileSync(
+    new URL('../src/components/CompareBoard.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(
+    board.indexOf('{garageOpen ? (') < board.indexOf('href={garageAddHref(locale, c)}'),
+    'compare garage link is inside the garage-open branch',
+  );
+  assert.match(board, /garageOpen \? labels\.garageOpenNote : labels\.garageNote/);
+  const page = readFileSync(
+    new URL('../src/app/[locale]/cars/compare/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(page, /garageOpen=\{surfaceOpen\('garage'\)\}/);
+});
+
+test('exact garage candidate lookup refuses before the API call while closed', () => {
+  const route = readFileSync(
+    new URL('../src/app/api/garage/search/route.ts', import.meta.url),
+    'utf8',
+  );
+  const guard = route.indexOf("closedSurfaceBody('garage')");
+  const apiCall = route.indexOf('apiWithAuth(`/vehicles/${encodeURIComponent(id)}`)');
+  assert.ok(guard >= 0, 'garage guard is present');
+  assert.ok(apiCall > guard, 'garage guard runs before the exact-id API call');
+  assert.match(route, /car\.id !== id/);
 });

@@ -11,6 +11,7 @@ import { surfaceOpen } from '@/lib/surface-flags';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
+import { garageAddHref } from '@/lib/garage-link';
 import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
@@ -615,7 +616,7 @@ export default async function Car({ params }: P) {
                 Compare and customize are real either way. */}
             {surfaceOpen('garage') ? (
               <>
-                <Link className="btn primary" href={`/${locale}/garage`}>
+                <Link className="btn primary" href={garageAddHref(locale, car)}>
                   {t('addGarage')}
                 </Link>
                 <p className="car-rail-line">{t('garageOpenNote')}</p>

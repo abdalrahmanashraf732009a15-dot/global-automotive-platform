@@ -80,10 +80,12 @@ export function CommunityFeed({
   labels: L,
   locale,
   viewerEnabled = false,
+  registrationOpen = false,
 }: {
   labels: CommunityLabels;
   locale: string;
   viewerEnabled?: boolean;
+  registrationOpen?: boolean;
 }) {
   const [posts, setPosts] = useState<ApiPost[] | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -554,7 +556,7 @@ export function CommunityFeed({
         <p className="cm-local-note" role="alert">
           {L.communityLoginRequired ? <>{L.communityLoginRequired} </> : null}
           <a href={`/${locale}/sign-in`}>{L.authLogin}</a>
-          {L.authNoAccount && L.authCreateAccount ? (
+          {registrationOpen && L.authNoAccount && L.authCreateAccount ? (
             <>
               {' · '}
               {L.authNoAccount} <a href={`/${locale}/sign-up`}>{L.authCreateAccount}</a>

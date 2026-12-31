@@ -6,6 +6,7 @@ import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { ASSET_VEHICLE_RENDERS } from '@/lib/image-display';
 import { compareHref, MAX_COMPARE_CARS } from '@/lib/car-actions';
+import { garageAddHref } from '@/lib/garage-link';
 
 export type CompareKey =
   | 'year'
@@ -95,6 +96,7 @@ type Labels = {
   actionNote: string;
   financeNote: string;
   garageNote: string;
+  garageOpenNote: string;
   highlightHint: string;
   byMaker: string;
   actions: string;
@@ -121,6 +123,7 @@ export function CompareBoard({
   popular = [],
   rendersDisplayed = false,
   initialPicked = [],
+  garageOpen = false,
 }: {
   locale: string;
   items: CatalogueItem[];
@@ -134,6 +137,9 @@ export function CompareBoard({
   /** Whether the record allows the studio renders (order 027). The page decides it
    *  from the database and hands the board the decision, never the record. */
   rendersDisplayed?: boolean;
+  /** Whether the branch-review garage surface is open in this deployment.
+   *  Decided on the server; production is hard-closed by the surface flag. */
+  garageOpen?: boolean;
 }) {
   /* Open on nothing. The page used to open on the first three cars in the catalogue
      order, which made the empty state unreachable: a visitor who had chosen nothing
@@ -509,9 +515,20 @@ export function CompareBoard({
                 <th scope="row">{labels.actions}</th>
                 {cars.map((c) => (
                   <td key={c.id}>
-                    <button type="button" className="btn ghost" disabled title={labels.garageNote}>
-                      {labels.garage}
-                    </button>
+                    {garageOpen ? (
+                      <Link className="btn ghost" href={garageAddHref(locale, c)}>
+                        {labels.garage}
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn ghost"
+                        disabled
+                        title={labels.garageNote}
+                      >
+                        {labels.garage}
+                      </button>
+                    )}
                     {/* Finance stays closed: no prices, rates or instalments
                         exist to compare until a verified source and a
                         separate decision open it. The reason is visible
@@ -519,7 +536,9 @@ export function CompareBoard({
                     <button type="button" className="btn ghost" disabled title={labels.financeNote}>
                       {labels.financed}
                     </button>
-                    <p className="cmp-action-note">{labels.garageNote}</p>
+                    <p className="cmp-action-note">
+                      {garageOpen ? labels.garageOpenNote : labels.garageNote}
+                    </p>
                     <p className="cmp-action-note">{labels.financeNote}</p>
                   </td>
                 ))}

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
 import { FEATURES } from '@/lib/features';
+import { publicRegistrationOpen } from '@/lib/surface-flags';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
@@ -153,11 +154,16 @@ export default async function LocaleLayout({
     ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
     { href: `/${locale}/community`, label: w.nav.community },
   ];
+  /* Registration is closed in production by reviewer decision: do not
+     advertise a sign-up door that can only refuse. The direct /sign-up page
+     still states the closed state; entry points appear only where public
+     registration is explicitly open on a non-production deployment. */
+  const registrationOpen = publicRegistrationOpen();
   const mobileLinks = [
     ...navItems,
     { href: `/${locale}/studio`, label: m.vision.navStudio3d },
     { href: `/${locale}/sign-in`, label: w.nav.login },
-    { href: `/${locale}/sign-up`, label: w.nav.signup },
+    ...(registrationOpen ? [{ href: `/${locale}/sign-up`, label: w.nav.signup }] : []),
   ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
@@ -301,9 +307,15 @@ export default async function LocaleLayout({
                   </svg>
                   {m.vision.navStudio3d}
                 </Link>
-                <Link prefetch={false} className="btn primary top-btn" href={`/${locale}/sign-up`}>
-                  {w.nav.signup}
-                </Link>
+                {registrationOpen ? (
+                  <Link
+                    prefetch={false}
+                    className="btn primary top-btn"
+                    href={`/${locale}/sign-up`}
+                  >
+                    {w.nav.signup}
+                  </Link>
+                ) : null}
                 <MobileMenu label={w.nav.menu} navLabel={w.nav.label} links={mobileLinks} />
               </div>
             </div>

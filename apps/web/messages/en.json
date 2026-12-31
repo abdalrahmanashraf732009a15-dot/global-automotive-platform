@@ -715,6 +715,7 @@
       "parts": "Parts catalogue",
       "users": "Users",
       "moderation": "Moderation",
+      "penalties": "Penalties",
       "quality": "Data quality",
       "review": "Review",
       "bulk": "Bulk approve",
@@ -891,6 +892,7 @@
         "resolved": "Mark resolved",
         "dismissed": "Dismiss"
       },
+      "penalizeAuthor": "Penalize author",
       "empty": "The queue is empty for these filters.",
       "loading": "Loading the queue",
       "prev": "Previous",
@@ -903,6 +905,132 @@
         "save": "Could not apply the action.",
         "transition": "That status change is not allowed from the current state.",
         "forbidden": "Your account does not have access to moderation."
+      },
+      "offerReports": {
+        "title": "Dealer offer reports",
+        "lead": "Buyer reports on published spare-part offers, oldest first. Resolving can suspend the offer in the same step; dismissing never touches it.",
+        "filterStatus": "Report status",
+        "total": "{count} reports",
+        "loading": "Loading offer reports",
+        "retry": "Try again",
+        "status": {
+          "open": "Open",
+          "resolved": "Resolved",
+          "dismissed": "Dismissed"
+        },
+        "empty": {
+          "open": "No open offer reports. All clear.",
+          "resolved": "No resolved offer reports yet.",
+          "dismissed": "No dismissed offer reports yet."
+        },
+        "categories": {
+          "scam": "Scam / fraud",
+          "wrong_part": "Different part than advertised",
+          "wrong_price": "Different price than advertised",
+          "unavailable": "Part unavailable",
+          "abusive": "Abuse or offensive language",
+          "other": "Another reason"
+        },
+        "offerStatus": {
+          "draft": "Draft",
+          "in_review": "In review",
+          "published": "Published",
+          "sold": "Sold",
+          "suspended": "Suspended",
+          "expired": "Expired"
+        },
+        "colCategory": "Category",
+        "colReason": "Report reason",
+        "colOffer": "Reported offer",
+        "colDealer": "Dealer",
+        "colOpenReports": "Open reports on offer",
+        "reporter": "Reporter",
+        "resolutionReason": "Resolution comment",
+        "reasonRequired": "A comment is required (3–500 characters). It is stored with the report and in the audit log.",
+        "suspendOffer": "Also suspend the offer (it leaves search immediately)",
+        "suspendUnavailable": "— the offer is neither published nor in review, so it cannot be suspended.",
+        "dismissNote": "Dismissing the report does not change or suspend the offer.",
+        "working": "Working…",
+        "noticeResolved": "Report resolved. The offer is still published.",
+        "noticeResolvedSuspended": "Report resolved and the offer suspended; it has left search.",
+        "noticeDismissed": "Report dismissed; the offer is unchanged.",
+        "errors": {
+          "load": "Could not load offer reports.",
+          "transition": "This report was already closed, probably by another moderator. The queue has been refreshed.",
+          "notFound": "This report no longer exists. The queue has been refreshed.",
+          "generic": "Could not apply the action. Try again."
+        }
+      }
+    },
+    "penalties": {
+      "title": "Penalties",
+      "lead": "Warn, suspend or ban an account, and revoke a live penalty early. The reason is shown to the user and kept in the audit log; a revoked or expired penalty stays as history.",
+      "loading": "Loading penalties",
+      "empty": "No penalties match these filters.",
+      "prev": "Previous",
+      "next": "Next",
+      "retry": "Try again",
+      "filterStatus": "Status",
+      "filterUserId": "User ID (optional)",
+      "filterUserIdHint": "Paste a user UUID to see only that account's penalties.",
+      "search": "Search",
+      "status": {
+        "active": "Active",
+        "scheduled": "Scheduled",
+        "expired": "Expired",
+        "revoked": "Revoked",
+        "all": "All"
+      },
+      "level": {
+        "warn": "Warning",
+        "suspend": "Suspension",
+        "ban": "Ban"
+      },
+      "levelEffect": {
+        "warn": "New posts, comments and offers are held for review before they appear.",
+        "suspend": "Posting and creating offers are blocked until the penalty expires.",
+        "ban": "Posting and creating offers are blocked; with no duration the ban is permanent."
+      },
+      "colUser": "User",
+      "colLevel": "Level",
+      "colReason": "Reason",
+      "colStatus": "Status",
+      "colWindow": "Starts – expires",
+      "colIssuedBy": "Issued by",
+      "colActions": "Actions",
+      "permanent": "Permanent",
+      "revoke": "Revoke",
+      "revokeTitle": "Revoke penalty",
+      "revokeReasonLabel": "Revoke reason",
+      "reason": "Reason",
+      "reasonRequired": "A reason is required. It is stored in the audit log and shown to the user.",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "revoked": "Penalty revoked. Enforcement stops at once.",
+      "issueTitle": "Issue a penalty",
+      "issueLead": "The user sees the level, the reason and the expiry on their account page; a penalty is never silent.",
+      "userId": "User ID",
+      "userIdHint": "The account UUID. From the moderation queue, the author link fills this in.",
+      "levelLabel": "Level",
+      "durationDays": "Duration in days (optional)",
+      "durationHint": "Leave empty for the level default: warning 30 days, suspension 7 days, ban permanent.",
+      "issue": "Issue penalty",
+      "issuing": "Issuing…",
+      "issued": "Penalty issued.",
+      "issuedSuggested": "Penalty issued. Based on this account's history, the suggested level was: {level}.",
+      "errors": {
+        "load": "Could not load penalties.",
+        "save": "Could not apply the action. Try again.",
+        "forbidden": "Your account does not have access to penalties. Admins and moderators only.",
+        "selfPenalty": "You cannot penalize your own account.",
+        "userNotFound": "No account with that user ID.",
+        "penaltyNotFound": "That penalty no longer exists. Reload the list.",
+        "transition": "That penalty is already revoked or expired.",
+        "invalidUserId": "Enter a valid user UUID.",
+        "invalidLevel": "Choose a penalty level.",
+        "invalidReason": "Write a reason of 3 to 500 characters.",
+        "invalidDuration": "Duration must be a whole number of days, 1 to 3650, or empty for the default.",
+        "invalidRevokeReason": "Write a revoke reason of 3 to 500 characters."
       }
     },
     "tabs": {
@@ -2437,7 +2565,36 @@
     "photoDeleteError": "The photo was not deleted. Check you are signed in and try again.",
     "photoUploading": "Uploading photo…",
     "photoUploadError": "The photo did not upload. Check it is JPEG, PNG or WebP and try again.",
-    "removePhoto": "Remove"
+    "removePhoto": "Remove",
+    "report": {
+      "button": "Report this offer",
+      "title": "Report this offer",
+      "lead": "If the offer is misleading, or the part or price differs from what is advertised, tell us and we will review the offer and the dealer. The dealer does not see your report.",
+      "category": "Problem type",
+      "categoryPlaceholder": "Choose the problem type",
+      "categories": {
+        "scam": "Scam / fraud",
+        "wrong_part": "Different part than advertised",
+        "wrong_price": "Different price than advertised",
+        "unavailable": "Part unavailable",
+        "abusive": "Abuse or offensive language",
+        "other": "Another reason"
+      },
+      "reason": "What happened?",
+      "reasonPlaceholder": "e.g. advertised as genuine spark plugs, but the dealer offered copies at a different price… or brake pads listed as fitting my car that do not fit.",
+      "reasonHint": "Name the part by its market name (spark plugs, brake pads…) and exactly what differed. 3–500 characters.",
+      "submit": "Send report",
+      "cancel": "Cancel",
+      "sent": "Your report is in, thank you. We will review the offer and the dealer.",
+      "loginCta": "Sign in",
+      "errors": {
+        "login": "Sign in first to report an offer.",
+        "ownOffer": "This is your own offer, so you cannot report it. Edit or suspend it from your offers.",
+        "alreadyReported": "You already reported this offer and your report is still open with us.",
+        "offerGone": "This offer is no longer published (expired, sold or suspended), so it needs no report.",
+        "generic": "The report was not sent. Try again in a moment."
+      }
+    }
   },
   "vision": {
     "navParts": "Spare Parts",
@@ -2561,5 +2718,41 @@
     "studioSummaryEmpty": "No modifications yet — pick a section below.",
     "studioCopied": "Design link copied",
     "studioEdit": "Edit"
+  },
+  "penalties": {
+    "title": "My penalties",
+    "lead": "Warnings, suspensions and bans on your account, with the reason and the expiry. Nothing here is silent.",
+    "loading": "Loading your penalties",
+    "empty": "No penalties on your account.",
+    "retry": "Try again",
+    "signInPrompt": "Sign in to see penalties on your account.",
+    "signIn": "Sign in",
+    "activeBanner": "You have an active penalty: {level}.",
+    "level": {
+      "warn": "Warning",
+      "suspend": "Suspension",
+      "ban": "Ban"
+    },
+    "levelEffect": {
+      "warn": "Your new posts, comments and offers are held for review before they appear.",
+      "suspend": "You cannot post or create offers until this penalty expires.",
+      "ban": "You cannot post or create offers while this ban is active."
+    },
+    "status": {
+      "active": "Active",
+      "scheduled": "Scheduled",
+      "expired": "Expired",
+      "revoked": "Revoked"
+    },
+    "reasonLabel": "Reason",
+    "startsLabel": "Starts",
+    "expiresLabel": "Expires",
+    "permanent": "Permanent",
+    "revokedLabel": "Revoked",
+    "revokeReasonLabel": "Revoke reason",
+    "errors": {
+      "load": "Could not load your penalties.",
+      "forbidden": "Your account cannot view this list."
+    }
   }
 }

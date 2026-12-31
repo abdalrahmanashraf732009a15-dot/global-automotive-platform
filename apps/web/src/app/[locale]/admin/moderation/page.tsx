@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { ModerationAdmin } from './ModerationAdmin';
+import { OfferReportsAdmin } from './OfferReportsAdmin';
 
 // Session-gated: never prerender this route at build time.
 export const dynamic = 'force-dynamic';
@@ -14,6 +15,7 @@ export default async function AdminModerationPage({
     <>
       <h1>{t('title' as never)}</h1>
       <ModerationAdmin />
+      <OfferReportsAdmin />
     </>
   );
 }

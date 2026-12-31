@@ -26,6 +26,7 @@ export const CLIENT_MESSAGE_ROOTS = [
   'country',
   'vision',
   'partsMarket',
+  'penalties',
   'search',
   'footer',
 ] as const;

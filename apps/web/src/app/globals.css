@@ -8740,6 +8740,49 @@ body:has(.car-provenance) .site-foot {
   color: var(--gap-fg-dim);
 }
 
+/* Buyer report on a published offer (بلاغ عرض) and the admin resolution
+   form: one quiet block under the dealer contact, never louder than the
+   offer itself. */
+.offer-report {
+  margin: 24px 0;
+}
+.offer-report-form,
+.admin-report-form {
+  display: grid;
+  gap: 10px;
+  max-width: 640px;
+  margin-top: 12px;
+}
+.offer-report-form label,
+.admin-report-form label {
+  font-weight: 600;
+}
+.offer-report-form select,
+.offer-report-form textarea,
+.admin-report-form textarea {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--gap-line-2);
+  border-radius: 12px;
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font-family: inherit;
+  font-size: 1rem;
+}
+.offer-report-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--gap-fg-dim);
+}
+.offer-report-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin-report-check {
+  font-weight: 400;
+}
+
 /* =====================================================================
  * VISION approved design layer (2026-12-31)
  * Light identity, natural balanced colours, approved sizes:

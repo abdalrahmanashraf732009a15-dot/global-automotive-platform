@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { OfferReportButton } from '@/components/OfferReportButton';
 import { StateBlock } from '@/components/StateBlock';
 import { getPartOffer } from '@/lib/api';
 
@@ -195,6 +196,11 @@ export default async function PartOfferPage({
             </p>
           ) : null}
         </section>
+
+        {/* This page only renders for a published, unexpired offer, so a
+            buyer can always report it; the API refuses own/duplicate
+            reports and the form explains each refusal. */}
+        <OfferReportButton offerId={id} locale={locale} />
 
         {detail.otherOffersForSamePart.length ? (
           <section>

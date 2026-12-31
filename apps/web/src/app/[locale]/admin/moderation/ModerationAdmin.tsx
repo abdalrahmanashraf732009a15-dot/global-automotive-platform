@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
 
 interface Item {
@@ -45,6 +45,7 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
 
 export function ModerationAdmin() {
   const t = useTranslations('admin.moderation' as never);
+  const locale = useLocale();
   const [type, setType] = useState('');
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
@@ -188,6 +189,13 @@ export function ModerationAdmin() {
                 </td>
                 <td>{new Date(i.created_at).toLocaleDateString()}</td>
                 <td>
+                  <a
+                    className="gap-btn"
+                    data-variant="secondary"
+                    href={`/${locale}/admin/penalties?userId=${i.author_id}`}
+                  >
+                    {t('penalizeAuthor' as never)}
+                  </a>
                   {nextStates(i.status).map((next) => (
                     <Button
                       key={next}

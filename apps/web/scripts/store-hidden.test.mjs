@@ -149,6 +149,10 @@ test('no page and no component draws a price or a cost, not only the components'
     // Admin review of dealer offers shows the dealer's asking amount.
     'app/[locale]/admin/parts/PartsAdmin.tsx',
     'components/SellPartForm.tsx',
+    // Offer-report moderation shows the dealer's asking amount and the
+    // wrong_price report category; neither is a platform price.
+    'app/[locale]/admin/moderation/OfferReportsAdmin.tsx',
+    'lib/offer-report.ts',
     'lib/api.ts',
   ]);
   const offenders = FILES.filter((path) => /price|cost/i.test(code(path)))
@@ -173,7 +177,11 @@ test('no message carries a price, a cost line or a money amount', () => {
       if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${path}[${i}]`));
       if (node && typeof node === 'object') {
         for (const [key, value] of Object.entries(node)) {
-          if (/price|cost/i.test(key) && !path.startsWith('partsMarket'))
+          if (
+            /price|cost/i.test(key) &&
+            !path.startsWith('partsMarket') &&
+            path !== 'admin.moderation.offerReports.categories'
+          )
             problems.push(`${locale} ${path}.${key} is a price key`);
           walk(value, path ? `${path}.${key}` : key);
         }

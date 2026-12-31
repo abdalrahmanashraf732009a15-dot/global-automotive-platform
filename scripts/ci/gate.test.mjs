@@ -232,3 +232,62 @@ test('the certificate names the manual workflows it excludes', () => {
   assert.match(text, /manual workflows excluded by decision/);
   assert.match(text, /production-migrate\.yml/);
 });
+
+/** The push branches of one workflow, or null when it has no push trigger.
+ * A push trigger with no branch list runs on every branch, so it reads as
+ * the wildcard. Only the `on:` block (before `jobs:`) is read. */
+function pushBranches(text) {
+  const onBlock = text.split(/^jobs:/m)[0];
+  const push = onBlock.match(/^ {2}push:[^\n]*\n((?: {4}[^\n]*\n?)*)/m);
+  if (!push) return null;
+  const inline = push[1].match(/^ {4}branches:\s*\[([^\]]*)\]/m);
+  if (inline) {
+    return inline[1]
+      .split(',')
+      .map((b) => b.trim().replace(/^['"]|['"]$/g, ''))
+      .filter(Boolean);
+  }
+  const listed = [...push[1].matchAll(/^ {6}-\s*['"]?([^'"\n]+?)['"]?\s*$/gm)].map((m) => m[1]);
+  return listed.length > 0 ? listed : ['*'];
+}
+
+test('every push-triggered workflow runs on the approved-design branch', () => {
+  // This branch once had zero CI runs because every push trigger excluded
+  // it (docs/review/vision-reviewer-batch-2026-12-31.md). The gate mapped
+  // the jobs but never read the triggers, so the omission stayed silent.
+  // Removing the branch after merge is a conscious edit to this test.
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.yml'))
+    .sort();
+  let pushWorkflows = 0;
+  for (const file of files) {
+    const branches = pushBranches(readFileSync(new URL(file, dir), 'utf8'));
+    if (branches === null) continue;
+    pushWorkflows += 1;
+    assert.ok(
+      branches.includes('*') || branches.includes('feat/vision-approved-design-parts'),
+      `${file} push branches [${branches.join(', ')}] exclude feat/vision-approved-design-parts`,
+    );
+  }
+  assert.ok(
+    pushWorkflows > 0,
+    'no push-triggered workflow found, so this test vouches for nothing',
+  );
+});
+
+test('the ci.yml database job runs test:db against a postgres:16 service', () => {
+  const ci = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  const databaseJob = ci.split(/^ {2}database:/m)[1]?.split(/^ {2}[a-z0-9-]+:/m)[0];
+  assert.ok(databaseJob, 'ci.yml has no database job');
+  assert.match(databaseJob, /image:\s*postgres:16/, 'database job has no postgres:16 service');
+  assert.match(databaseJob, /run:\s*pnpm test:db\s*$/m, 'database job never runs pnpm test:db');
+  const rootPackage = JSON.parse(
+    readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(
+    rootPackage.scripts['test:db'],
+    'pnpm --filter @gap/db test:constraints',
+    'root test:db no longer maps to the @gap/db constraint suite',
+  );
+});

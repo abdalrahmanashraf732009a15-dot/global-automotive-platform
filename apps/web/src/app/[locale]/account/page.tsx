@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { MyPenalties } from '@/components/MyPenalties';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -74,6 +75,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <Link className="btn ghost" href={`/${locale}/cars`}>
                 {t('toCatalogue')}
               </Link>
+            </div>
+          </section>
+          {/* A penalty is never silent: the signed-in user's own warnings,
+              suspensions and bans, with reasons and expiry, from the real
+              moderation API. Signed-out shows a sign-in prompt, not a list. */}
+          <section className="set-card">
+            <div className="set-card-body">
+              <MyPenalties />
             </div>
           </section>
         </div>

@@ -83,6 +83,12 @@ export class VehicleSummary {
     description: 'Top speed in km/h as the record states it. Null when it states none.',
   })
   topSpeedKmh?: number | null;
+  /* The dimensions the compare board prints from the list answer; null when the
+     record states none, never a zero. */
+  @ApiPropertyOptional({ type: Number, nullable: true }) lengthMm?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) widthMm?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) heightMm?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) wheelbaseMm?: number | null;
   /* The primary published image whose licence is approved, as the media table's
      storage key. Null when the car has no such image: the card then draws its
      placeholder, and no unlicensed picture is served. */

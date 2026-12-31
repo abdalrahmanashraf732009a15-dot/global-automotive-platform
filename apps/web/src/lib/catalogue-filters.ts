@@ -259,6 +259,15 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
   };
 }
 
+/** The power slider's ceiling for a chosen minimum: the rail's usual 700 hp,
+ *  stretched to the next step when the URL asks for more (the parser accepts
+ *  up to the API's 2000). A fixed 700 left a `minPower=1500` link with the
+ *  thumb pinned at the end under a "1500+" label, and the first drag silently
+ *  rewrote the filter to 700. */
+export function powerSliderCeiling(minPower: number): number {
+  return Math.max(700, Math.ceil(minPower / 10) * 10);
+}
+
 /** How many gearbox values the rail shows before it is expanded. */
 export const GEARBOX_VISIBLE = 4;
 

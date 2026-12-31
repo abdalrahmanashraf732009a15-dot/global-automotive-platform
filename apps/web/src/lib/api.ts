@@ -37,6 +37,11 @@ export interface VehicleSummary {
   seats?: number | null;
   doors?: number | null;
   topSpeedKmh?: number | null;
+  /* The compare board's dimensions, from the list answer; null when unstated. */
+  lengthMm?: number | null;
+  widthMm?: number | null;
+  heightMm?: number | null;
+  wheelbaseMm?: number | null;
   /** The primary licensed image's storage key, or null when the car has none. */
   imageKey?: string | null;
   imageAlt?: string | null;

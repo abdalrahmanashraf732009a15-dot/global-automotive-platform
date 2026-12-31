@@ -132,6 +132,8 @@ type View = {
   doors: number | null;
   powerHp: number | null;
   torqueNm: number | null;
+  displacementCc: number | null;
+  cylinders: number | null;
   zeroTo100: number | null;
   topSpeed: number | null;
   weightKg: number | null;
@@ -171,6 +173,11 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     doors: v.doors ?? null,
     powerHp: v.powerHp ?? num(engine.powerHp),
     torqueNm: v.torqueNm ?? num(engine.torqueNm),
+    /* The record carries both and the labels exist, but the page never read
+       them: the performance tab omitted the engine's size and cylinder count
+       for every car. */
+    displacementCc: v.displacementCc ?? num(engine.displacementCc),
+    cylinders: v.cylinders ?? num(engine.cylinders),
     zeroTo100: v.acceleration0To100 ?? null,
     topSpeed: v.topSpeedKmh ?? null,
     weightKg: num(dims.curbWeightKg),
@@ -276,6 +283,8 @@ export default async function Car({ params }: P) {
     [
       [t('power'), car.powerHp == null ? null : `${car.powerHp} ${ui('unitHp')}`],
       [t('torque'), car.torqueNm == null ? null : `${car.torqueNm} Nm`],
+      [t('displacement'), car.displacementCc == null ? null : String(car.displacementCc)],
+      [t('cylinders'), car.cylinders == null ? null : String(car.cylinders)],
       [
         ui('specZeroToHundred'),
         car.zeroTo100 == null ? null : `${car.zeroTo100} ${ui('unitSeconds')}`,
@@ -303,14 +312,19 @@ export default async function Car({ params }: P) {
      query rather than by pulling the whole catalogue into every car page: the
      build prerenders one page per car, and paging the catalogue from each of them
      spent the API's rate limit on work the filter does in one call. */
-  const similar = (
-    await queryVehicles({
-      body: car.body ? car.body.toLowerCase() : undefined,
-      take: 4,
-    })
-  ).items
-    .filter((r) => r.id !== car.id)
-    .slice(0, 3);
+  /* No stated body, no similar row: asking without the body filter answered
+     with the catalogue's first cars under a "similar" heading they had not
+     earned. The section below already hides on an empty list. */
+  const similar = car.body
+    ? (
+        await queryVehicles({
+          body: car.body.toLowerCase(),
+          take: 4,
+        })
+      ).items
+        .filter((r) => r.id !== car.id)
+        .slice(0, 3)
+    : [];
 
   const ld = {
     '@context': 'https://schema.org',

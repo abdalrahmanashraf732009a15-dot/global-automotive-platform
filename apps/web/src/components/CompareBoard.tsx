@@ -54,6 +54,7 @@ type Labels = {
   remove: string;
   upTo: string;
   needTwo: string;
+  noDifferences: string;
   popular: string;
   share: string;
   print: string;
@@ -143,6 +144,16 @@ export function CompareBoard({
   };
   const remove = (id: string) => setPicked((p) => p.filter((x) => x !== id));
 
+  /* The clear label travelled to this board and was never drawn, so emptying
+     the board meant removing cars one by one. Clearing also drops the
+     differences-only view and the copied mark: both described a selection
+     that no longer exists. The address follows through the effect above. */
+  const clear = () => {
+    setPicked([]);
+    setOnlyDiff(false);
+    setCopied(false);
+  };
+
   const share = async () => {
     try {
       await navigator.clipboard.writeText(
@@ -208,6 +219,11 @@ export function CompareBoard({
         ) : null}
         <div className="cmp-actions">
           {cars.length > 0 ? <span className="cmp-hint">{labels.upTo}</span> : null}
+          {cars.length > 0 ? (
+            <button type="button" className="btn ghost" onClick={clear}>
+              {labels.clear}
+            </button>
+          ) : null}
           <button type="button" className="btn ghost" onClick={share}>
             {copied ? labels.copied : labels.share}
           </button>
@@ -348,6 +364,13 @@ export function CompareBoard({
         <p className="cmp-empty">{labels.empty}</p>
       ) : cars.length === 0 ? null : (
         <div className="cmp-tablewrap">
+          {/* Differences-only over cars that agree on every shown row used to
+              leave a table of section-less actions with no explanation. */}
+          {onlyDiff && rows.length > 0 && !rows.some((r) => r.differs) ? (
+            <p className="cmp-empty" role="status">
+              {labels.noDifferences}
+            </p>
+          ) : null}
           <table className="cmp-table">
             <colgroup>
               <col className="cmp-col-label" />
@@ -370,7 +393,10 @@ export function CompareBoard({
                 ))}
               </tr>
             </thead>
-            {(['engine', 'dimensions'] as const).map((section) => {
+            {/* Identity first: the page always handed the board its label and
+                its year/trim/body fields, and the section list never named
+                it, so those rows were built and then dropped. */}
+            {(['identity', 'engine', 'dimensions'] as const).map((section) => {
               const sectionRows = rows.filter((r) => SECTION_OF[r.key] === section);
               const shown = onlyDiff ? sectionRows.filter((r) => r.differs) : sectionRows;
               if (shown.length === 0) return null;
@@ -386,7 +412,16 @@ export function CompareBoard({
                         aria-hidden="true"
                         focusable="false"
                       >
-                        {section === 'engine' ? (
+                        {section === 'identity' ? (
+                          <path
+                            d="M2.5 3.5h11v9h-11zM5 6.5h3M5 9.5h6"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        ) : section === 'engine' ? (
                           <path
                             d="M8.8 1.5 3.4 9h3.3l-.9 5.5L11.6 7H8.3z"
                             fill="none"

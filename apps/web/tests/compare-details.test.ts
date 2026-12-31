@@ -1,0 +1,96 @@
+/**
+ * The compare board's details actually reach it.
+ *
+ * The board was handed an identity label and year/trim/body fields and never
+ * drew that section; its clear label travelled and was never drawn; and the
+ * cylinders/dimensions rows could never print because the catalogue mapper
+ * dropped those figures (and the list answer did not carry dimensions at
+ * all). These tests pin the mapper's half directly and the board's half by
+ * source, the way the catalogue retry test pins its page.
+ *
+ * Run: node --conditions=react-server --import tsx --test apps/web/tests/compare-details.test.ts
+ */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { toCatalogueItem } from '../src/lib/catalogue-item.ts';
+import type { VehicleSummary } from '../src/lib/api.ts';
+
+const summary = (patch: Partial<VehicleSummary>): VehicleSummary =>
+  ({
+    id: 'car-1',
+    make: 'Toyota',
+    makeSlug: 'toyota',
+    model: 'Corolla',
+    modelSlug: 'corolla',
+    year: 2024,
+    trim: null,
+    bodyStyle: 'sedan',
+    contentLevel: 1,
+    verificationStatus: 'verified',
+    ...patch,
+  }) as VehicleSummary;
+
+test('the mapper carries cylinders and dimensions to the compare board', () => {
+  const card = toCatalogueItem(
+    summary({ cylinders: 4, lengthMm: 4630, widthMm: 1780, heightMm: 1435, wheelbaseMm: 2700 }),
+    {},
+  );
+  assert.equal(card.cylinders, 4);
+  assert.equal(card.lengthMm, 4630);
+  assert.equal(card.widthMm, 1780);
+  assert.equal(card.heightMm, 1435);
+  assert.equal(card.wheelbaseMm, 2700);
+});
+
+test('an unstated figure stays null, never a zero', () => {
+  const card = toCatalogueItem(summary({}), {});
+  assert.equal(card.cylinders, null);
+  assert.equal(card.lengthMm, null);
+  assert.equal(card.wheelbaseMm, null);
+});
+
+test('the board draws its identity section, its clear button and the no-differences state', () => {
+  const board = readFileSync(
+    new URL('../src/components/CompareBoard.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(
+    board.includes("(['identity', 'engine', 'dimensions'] as const)"),
+    'identity rows are rendered, not built and dropped',
+  );
+  assert.ok(board.includes('onClick={clear}'), 'the clear label is a working button');
+  assert.ok(board.includes('labels.noDifferences'), 'differences-only over agreeing cars says so');
+});
+
+test('the car page states displacement and cylinders and invents no similar row', () => {
+  const page = readFileSync(
+    new URL('../src/app/[locale]/cars/[id]/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(page.includes("t('displacement')"), 'engine size reaches the performance tab');
+  assert.ok(page.includes("t('cylinders')"), 'cylinder count reaches the performance tab');
+  assert.ok(
+    page.includes('const similar = car.body'),
+    'no stated body means no unrelated cars under a similar heading',
+  );
+});
+
+test('search and compare count/state messages exist in both locales', () => {
+  for (const locale of ['ar', 'en']) {
+    const messages = JSON.parse(
+      readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8'),
+    ) as {
+      search: Record<string, string>;
+      compare: Record<string, string>;
+    };
+    for (const key of ['countZero', 'countOne', 'countTwo', 'countFew', 'countMany', 'count']) {
+      assert.equal(typeof messages.search[key], 'string', `${locale} search.${key}`);
+    }
+    assert.equal(
+      typeof messages.compare.noDifferences,
+      'string',
+      `${locale} compare.noDifferences`,
+    );
+  }
+});

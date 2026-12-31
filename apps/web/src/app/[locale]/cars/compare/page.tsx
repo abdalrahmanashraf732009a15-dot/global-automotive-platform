@@ -100,6 +100,7 @@ export default async function Compare({
           remove: t('remove'),
           upTo: t('upTo'),
           needTwo: t('needTwo'),
+          noDifferences: t('noDifferences'),
           popular: t('popular'),
           share: t('share'),
           print: t('print'),

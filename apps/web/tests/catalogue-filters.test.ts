@@ -18,6 +18,7 @@ import {
   MAX_CATALOGUE_PAGE,
   GEARBOX_VISIBLE,
   parseCatalogueFilters,
+  powerSliderCeiling,
   resolveMake,
   SORT_FOR_LABEL,
   visibleGearboxes,
@@ -332,4 +333,14 @@ test('the unavailable retry carries the asked query back whole', () => {
   assert.ok(browser.includes('maxLength={64}'), 'the query field states the API limit');
   assert.ok(browser.includes('fuelOptions.length > 0'), 'no empty fuel heading');
   assert.ok(browser.includes('modelOptions.length > 0'), 'a stale model keeps its control');
+});
+
+test('the power slider ceiling stretches to a minimum past the usual 700', () => {
+  assert.equal(powerSliderCeiling(0), 700);
+  assert.equal(powerSliderCeiling(700), 700);
+  /* A hand-written link may ask up to the API's 2000; the thumb must be able
+     to sit on the value the label prints instead of pinning at 700. */
+  assert.equal(powerSliderCeiling(1500), 1500);
+  assert.equal(powerSliderCeiling(1503), 1510);
+  assert.equal(powerSliderCeiling(2000), 2000);
 });

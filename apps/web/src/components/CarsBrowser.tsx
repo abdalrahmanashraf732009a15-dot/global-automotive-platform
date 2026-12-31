@@ -15,6 +15,7 @@ import {
   CATALOGUE_PAGE_SIZE,
   hasActiveFilters,
   GEARBOX_VISIBLE,
+  powerSliderCeiling,
   LABEL_FOR_SORT,
   SORT_FOR_LABEL,
   toCatalogueParams,
@@ -61,9 +62,10 @@ type Props = {
   completeness?: CompletenessMap;
 };
 
-/** The power slider's ceiling. The label under the rail reads the same number, so
- *  a slider that moves cannot disagree with the text beside it. */
-const MAX_POWER = 700;
+/** The power slider's ceiling is `powerSliderCeiling(filters.minPower)`,
+ *  computed where the slider renders: the label under the rail reads the same
+ *  number, so a slider that moves cannot disagree with the text beside it,
+ *  and a minimum past the usual ceiling stays reachable instead of pinned. */
 
 const CATEGORY_TABS = ['all', 'sports', 'suv', 'electric', 'luxury', 'sporty', 'hybrid'] as const;
 
@@ -101,6 +103,7 @@ export function CarsBrowser({
 
   const pages = Math.max(1, Math.ceil(total / CATALOGUE_PAGE_SIZE));
   const current = Math.min(filters.page, pages);
+  const maxPower = powerSliderCeiling(filters.minPower);
 
   /* The badge counts every filter the URL carries, not a subset of them. */
   const activeFilters =
@@ -548,7 +551,7 @@ export function CarsBrowser({
               className="cat-range"
               type="range"
               min={0}
-              max={MAX_POWER}
+              max={maxPower}
               step={10}
               value={power}
               onChange={(event) => setPower(Number(event.target.value))}
@@ -573,7 +576,7 @@ export function CarsBrowser({
             <p className="cat-range-ends" dir="ltr">
               <span>{power === 0 ? `0 ${ui('unitHp')}` : `${power}+ ${ui('unitHp')}`}</span>
               <span>
-                {MAX_POWER} {ui('unitHp')}
+                {maxPower} {ui('unitHp')}
               </span>
             </p>
           </div>

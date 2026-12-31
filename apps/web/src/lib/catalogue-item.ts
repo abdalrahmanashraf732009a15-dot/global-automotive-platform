@@ -61,5 +61,13 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     torqueNm: v.torqueNm ?? null,
     displacementCc: v.displacementCc ?? null,
     zeroToHundred: v.acceleration0To100 ?? null,
+    /* The compare board's rows: the list answer carries these, and leaving
+       them unmapped kept the cylinders and dimensions rows off the board
+       for every car, however complete its record. */
+    cylinders: v.cylinders ?? null,
+    lengthMm: v.lengthMm ?? null,
+    widthMm: v.widthMm ?? null,
+    heightMm: v.heightMm ?? null,
+    wheelbaseMm: v.wheelbaseMm ?? null,
   };
 }

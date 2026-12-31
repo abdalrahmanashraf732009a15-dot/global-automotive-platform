@@ -229,6 +229,23 @@ export default async function Search({
   const specText = (kind: SpecKind, value: string) =>
     resolveSpecLabel(specLabel(kind, value, locale === 'ar' ? 'ar' : 'en'), ui)?.text ?? value;
 
+  /* The count in this locale's plural form, the catalogue's own rule: one
+     fixed "{count} نتيجة" read wrong for one, two and three-to-ten results
+     alike. Zero, one and two carry no numeral in Arabic. */
+  const countForm = {
+    zero: 'countZero',
+    one: 'countOne',
+    two: 'countTwo',
+    few: 'countFew',
+    many: 'countMany',
+    other: 'count',
+  }[new Intl.PluralRules(locale).select(total)] as
+    'countZero' | 'countOne' | 'countTwo' | 'countFew' | 'countMany' | 'count';
+  const countLine =
+    countForm === 'countZero' || countForm === 'countOne' || countForm === 'countTwo'
+      ? t(countForm)
+      : t(countForm, { count: total });
+
   const resultsRegion = unavailable ? (
     <StateBlock
       kind="unavailable"
@@ -571,11 +588,7 @@ export default async function Search({
           search, and a screen reader hears the new number instead of reading the
           grid again from the top. */}
       <p className="cat-showing" role="status" aria-live="polite" aria-atomic="true">
-        {unavailable
-          ? states('unavailableTitle')
-          : active
-            ? ui('resultsCount', { count: total })
-            : t('idleCount')}
+        {unavailable ? states('unavailableTitle') : active ? countLine : t('idleCount')}
       </p>
 
       {/* One element carries the request id and the state, and only when a search

@@ -9007,6 +9007,30 @@
             ],
             "description": "Top speed in km/h as the record states it. Null when it states none."
           },
+          "lengthMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "heightMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "wheelbaseMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "imageKey": {
             "type": [
               "string",
@@ -9278,6 +9302,30 @@
               "null"
             ],
             "description": "Top speed in km/h as the record states it. Null when it states none."
+          },
+          "lengthMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "heightMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "wheelbaseMm": {
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "imageKey": {
             "type": [

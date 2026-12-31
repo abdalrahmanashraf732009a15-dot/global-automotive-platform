@@ -8,6 +8,7 @@ import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 import type {
   Brands,
   DataSources,
+  Dimensions,
   Drivetrains,
   EngineConfigurations,
   Engines,
@@ -91,18 +92,22 @@ e.name AS engine_name, e.displacement_cc, e.fuel_type, e.cylinders,
 ec.power_hp, ec.power_kw, ec.torque_nm,
 tr.type AS trans_type, tr.gears, dt.name AS drive_name,
 vc.acceleration_0_100_s, vc.seats, vc.doors, vc.top_speed_kmh,
+d.length_mm, d.width_mm, d.height_mm, d.wheelbase_mm,
 img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS image_license_type`;
 
 /* The joins the summary columns read. 0047 makes the three powertrain references
    nullable, so an inner join here would drop a configuration that states no
    engine, transmission or drivetrain: the row exists, the specification does not.
    LEFT keeps the row and lets those columns arrive NULL, which is what the card
-   draws — the fields the record carries and nothing else. */
+   draws — the fields the record carries and nothing else. Dimensions ride along
+   the same way: the compare board reads the list, and its dimensions rows could
+   never print while the figures lived only on the detail answer. */
 const SUMMARY_JOINS = `
 LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
 LEFT JOIN engines e ON e.id = ec.engine_id
 LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
-LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
+LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id`;
 
 /* The joins a filter or an order can read, without the summary projection's
    picture work. Same nullable references as SUMMARY_JOINS, so the same LEFT: an
@@ -237,6 +242,11 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   seats: Selectable<VehicleConfigurations>['seats'];
   doors: Selectable<VehicleConfigurations>['doors'];
   top_speed_kmh: Selectable<VehicleConfigurations>['top_speed_kmh'];
+  /* The compare board's dimensions, NULL when the record states none. */
+  length_mm: Dimensions['length_mm'];
+  width_mm: Dimensions['width_mm'];
+  height_mm: Dimensions['height_mm'];
+  wheelbase_mm: Dimensions['wheelbase_mm'];
   /* The one licensed picture, as the storage key the media table holds, or null. */
   image_key: MediaAssets['storage_key'] | null;
   image_alt: MediaAssets['alt_text'] | null;
@@ -273,6 +283,10 @@ function toSummary(r: SummaryRow): VehicleSummary {
     seats: r.seats,
     doors: r.doors,
     topSpeedKmh: r.top_speed_kmh,
+    lengthMm: r.length_mm,
+    widthMm: r.width_mm,
+    heightMm: r.height_mm,
+    wheelbaseMm: r.wheelbase_mm,
     imageKey: r.image_key,
     imageAlt: r.image_alt,
     imageIllustrative: r.image_license_type === 'project_generated',
@@ -487,11 +501,10 @@ export class VehiclesService {
               ec.power_hp, ec.power_kw, ec.torque_nm, ec.max_rpm, ec.emissions_standard,
               tr.code AS trans_code, tr.type AS trans_type, tr.gears, tr.name AS trans_name,
               dt.code AS drive_code, dt.name AS drive_name,
-              d.length_mm, d.width_mm, d.height_mm, d.wheelbase_mm, d.curb_weight_kg, d.cargo_volume_l, d.fuel_tank_l,
+              d.curb_weight_kg, d.cargo_volume_l, d.fuel_tank_l,
               ds.name AS source_name, ds.url AS source_url, ds.retrieved_at AS source_retrieved
        ${BASE_FROM}
        ${SUMMARY_JOINS}
-       LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
        LEFT JOIN data_sources ds ON ds.id = vc.source_id
        ${IMAGE_JOIN}
        WHERE vc.id = $1`,

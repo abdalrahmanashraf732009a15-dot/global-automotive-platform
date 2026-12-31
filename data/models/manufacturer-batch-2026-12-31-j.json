@@ -1,0 +1,260 @@
+{
+  "batch": "dealer-catalogue-next-25-j",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Scope: the next 25 uncovered names in egypt-dealer-catalogue-names-2026-12-17.json file order after batch I ended at Genesis GV60 (dealer row 101), per the plan in docs/data/models-filters-glb-db-2026-12-31.md section 1 (dealer names after the Egypt-demand list, which batch G exhausted)",
+    "Rank meaning: every rank here is the 1-based row number in the dealer catalogue file (Genesis G80 row 102 through Hyundai I30 Station Wagon row 127), not an Egypt-demand rank",
+    "Dealer skip before Hyundai I30 Station Wagon: Honda CRV (row 117) is already in cars-pass.json as CR-V; no other row 102-127 name was counted in batches A-I or found in cars-pass.json",
+    "Genesis dealer names ELECTRIFIED G80, G70 SHOOTING BRAKE and ELECTRIFIED GV70 are written Electrified G80, G70 Shooting Brake and Electrified GV70 as the manufacturer writes them; Electrified G80/GV70, G70 Shooting Brake and GV80 Coupe are kept as separate dealer names from G80/GV70, G70 and GV80",
+    "Haval dealer names keep their suffixes (H7 HEV, H6 HEV, Jolion Facelift, New H6) because the suffix is what distinguishes the dealer name; Jolion was counted in batch E without the Facelift suffix and is not recounted under that name here",
+    "Hongqi dealer names New H9, OUSADO and New HS5 2025 keep the dealer wording; the manufacturer writes H9, Ousado and HS5, and the 2025 in the dealer name is not a manufacturer-document model year, so New HS5 2025 and HS5 are both kept partial and neither is counted ready",
+    "Hyundai dealer name I30 Station Wagon is the manufacturer's i30 Wagon; it is kept as the dealer name in partial and not counted ready"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Haval",
+      "model": "V7",
+      "note": "no V7 document stating power and engine identity found on a GWM or Haval manufacturer domain; figures found only on distributor and third-party sites",
+      "rank": 111
+    },
+    {
+      "make": "Haval",
+      "model": "H7 HEV",
+      "note": "no H7 HEV document stating power and engine identity found under that name on a GWM or Haval manufacturer domain; figures found only on third-party sites",
+      "rank": 112
+    },
+    {
+      "make": "Haval",
+      "model": "Jolion Facelift",
+      "note": "no Jolion Facelift document stating power and engine identity found under that name on a GWM or Haval manufacturer domain; manufacturer documents found name the Jolion and Jolion HEV without the Facelift suffix",
+      "rank": 114
+    }
+  ],
+  "partial": [
+    {
+      "documented": "272kW drive motor (Front wheel 136kW / Rear wheel 136kW dual motor AWD system)",
+      "make": "Genesis",
+      "missing": ["year"],
+      "model": "Electrified G80",
+      "note": "manufacturer specification page states motor and power but writes no model year",
+      "rank": 104,
+      "source_url": "https://www.genesis.com/worldwide/en/models/luxury-sedan-genesis/electrified-g80/specs.html",
+      "year": null
+    },
+    {
+      "documented": "I4 2.5 T-GDi Engine; 252/5,800 Maximum Power(HP/rpm)",
+      "make": "Genesis",
+      "missing": ["year"],
+      "model": "G70 Shooting Brake",
+      "note": "manufacturer model page states engine and power but writes no model year",
+      "rank": 107,
+      "source_url": "https://www.genesis.com/eg/en/models/luxury-sedan-genesis/g70-shooting-brake/highlights.html",
+      "year": null
+    },
+    {
+      "documented": "its powertrain combines a 1.5-liter turbo engine with a 130-kW electric motor, resulting in integrated power output of 179 kW (243 hp)",
+      "make": "Haval",
+      "missing": ["year"],
+      "model": "H6 HEV",
+      "note": "manufacturer launch document for the All New HAVAL H6 Hybrid SUV states engine, motor and power but writes no model year; March 23, 2021 is the motor-show premiere date, not written as model year",
+      "rank": 113,
+      "source_url": "https://www.gwm-global.com/news/3401193.html",
+      "year": null
+    },
+    {
+      "documented": "The new generation HAVAL H6, cherished by 4 million users worldwide, offers 1.5T+7DCT and 2.0T+9DCT power combinations",
+      "make": "Haval",
+      "missing": ["year", "power"],
+      "model": "New H6",
+      "note": "manufacturer document names the new generation HAVAL H6 and its engine combinations but states no power figure and no model year; dealer name New H6 is kept as written",
+      "rank": 115,
+      "source_url": "https://www.gwm-global.com/news/3403413.html",
+      "year": null
+    },
+    {
+      "documented": "It uses Honda's e:HEV technology and produces a maximum power of 184ps delivering a maximum torque of 315 Nm",
+      "make": "Honda",
+      "missing": ["year", "engine identity"],
+      "model": "ZR-V",
+      "note": "manufacturer model page states power but names no specific engine identity beyond the e:HEV technology and writes no model year",
+      "rank": 116,
+      "source_url": "https://www.honda.co.uk/cars/new/zr-v-hybrid-suv/features.html",
+      "year": null
+    },
+    {
+      "documented": "The new Hongqi H5 chose to make its debut in the Middle East in the 2022 Riyadh SEASON",
+      "make": "Hongqi",
+      "missing": ["year", "power", "engine identity"],
+      "model": "H5",
+      "note": "manufacturer launch document names the new Hongqi H5 but states no engine identity, power figure or model year; the 2022 Riyadh SEASON is the debut event, not written as model year",
+      "rank": 118,
+      "source_url": "https://www.hongqi-auto.com/pages/events/1/1620350517798576227.html",
+      "year": null
+    },
+    {
+      "documented": "MODELS, GUOYA, H9, Ousado, H6, HS3, E-HS9, EH7, EHS7, HS5, HS7, E-QM5, EHS4",
+      "make": "Hongqi",
+      "missing": ["year", "power", "engine identity"],
+      "model": "New H9",
+      "note": "manufacturer model list names the H9 but states no engine identity, power figure or model year; dealer name New H9 is kept as written and the manufacturer writes H9",
+      "rank": 119,
+      "source_url": "https://www.hongqi-auto.com/pages/carmodel_gate/carmodel_gate.html",
+      "year": null
+    },
+    {
+      "documented": "MODELS, GUOYA, H9, Ousado, H6, HS3, E-HS9, EH7, EHS7, HS5, HS7, E-QM5, EHS4",
+      "make": "Hongqi",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Ousado",
+      "note": "manufacturer model list names the Ousado but states no engine identity, power figure or model year; dealer name OUSADO is written Ousado as the manufacturer writes it",
+      "rank": 120,
+      "source_url": "https://www.hongqi-auto.com/pages/carmodel_gate/carmodel_gate.html",
+      "year": null
+    },
+    {
+      "documented": "this next-generation powertrain delivers an impressive 185 kW maximum output and 380 N·m peak torque",
+      "make": "Hongqi",
+      "missing": ["year", "engine identity"],
+      "model": "New HS5 2025",
+      "note": "manufacturer HS5 model page states power but names no specific engine identity for that powertrain and writes no model year; the 2025 in the dealer name is not written in the manufacturer document as a model year, so it is not promoted to ready",
+      "rank": 121,
+      "source_url": "https://www.hongqi-auto.com/pages/cartype/cartype_hs5_new.html",
+      "year": null
+    },
+    {
+      "documented": "MODELS, GUOYA, H9, Ousado, H6, HS3, E-HS9, EH7, EHS7, HS5, HS7, E-QM5, EHS4",
+      "make": "Hongqi",
+      "missing": ["year", "power", "engine identity"],
+      "model": "HS3",
+      "note": "manufacturer model list names the HS3 but states no engine identity, power figure or model year",
+      "rank": 122,
+      "source_url": "https://www.hongqi-auto.com/pages/carmodel_gate/carmodel_gate.html",
+      "year": null
+    },
+    {
+      "documented": "this next-generation powertrain delivers an impressive 185 kW maximum output and 380 N·m peak torque",
+      "make": "Hongqi",
+      "missing": ["year", "engine identity"],
+      "model": "HS5",
+      "note": "manufacturer model page states power but names no specific engine identity for that powertrain and writes no model year",
+      "rank": 123,
+      "source_url": "https://www.hongqi-auto.com/pages/cartype/cartype_hs5_new.html",
+      "year": null
+    },
+    {
+      "documented": "HONGQI E-HS9; Full-Size Smart Electric SUV",
+      "make": "Hongqi",
+      "missing": ["year", "power", "engine identity"],
+      "model": "E-HS9",
+      "note": "manufacturer model page names the E-HS9 but states no motor identity, power figure or model year in the document text read",
+      "rank": 124,
+      "source_url": "https://www.hongqi-auto.com/pages/cartype/cartype_E-hs9.html",
+      "year": null
+    },
+    {
+      "documented": "MODELS, GUOYA, H9, Ousado, H6, HS3, E-HS9, EH7, EHS7, HS5, HS7, E-QM5, EHS4",
+      "make": "Hongqi",
+      "missing": ["year", "power", "engine identity"],
+      "model": "E-QM5",
+      "note": "manufacturer model list names the E-QM5 but states no motor identity, power figure or model year",
+      "rank": 125,
+      "source_url": "https://www.hongqi-auto.com/pages/carmodel_gate/carmodel_gate.html",
+      "year": null
+    },
+    {
+      "documented": "The new i30 Wagon is ready for all the things your lifestyle demands of a car",
+      "make": "Hyundai",
+      "missing": ["year", "power", "engine identity"],
+      "model": "I30 Station Wagon",
+      "note": "manufacturer i30 page names the i30 Wagon but states no engine identity, power figure or model year for the Wagon; i30 engine figures on the page are not stated for the Wagon and are not promoted; dealer name I30 Station Wagon is kept as written",
+      "rank": 127,
+      "source_url": "https://www.hyundai.com/worldwide/en/cars/i30/highlights",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "2.5L turbocharged 4-cylinder engine",
+      "evidence": "2026 GENESIS G80; Drivers may choose between two engines: a 2.5L turbocharged 4-cylinder engine that produces 300 horsepower",
+      "make": "Genesis",
+      "model": "G80",
+      "power": "300 horsepower",
+      "rank": 102,
+      "source_url": "https://www.genesis.com/ca/en/genesis/the-brand/blog/best-road-trip-vehicles.html",
+      "year": 2026
+    },
+    {
+      "engine": "turbocharged 2.5L engine",
+      "evidence": "2026 GENESIS GV70; Drivers interested in the GV70 may choose between two powerful engines: the standard turbocharged 2.5L engine, which produces up to 300 horsepower",
+      "make": "Genesis",
+      "model": "GV70",
+      "power": "300 horsepower",
+      "rank": 103,
+      "source_url": "https://www.genesis.com/ca/en/genesis/the-brand/blog/best-road-trip-vehicles.html",
+      "year": 2026
+    },
+    {
+      "engine": "2.5L turbocharged engine",
+      "evidence": "2026 Genesis G70: The G70 is a luxury sports sedan with two available engine configurations. The standard 2.5L turbocharged engine can produce up to 300 horsepower at 5,800 rpm",
+      "make": "Genesis",
+      "model": "G70",
+      "power": "300 horsepower",
+      "rank": 105,
+      "source_url": "https://www.genesis.com/ca/en/genesis/the-brand/blog/turbochargers-vs-superchargers.html",
+      "year": 2026
+    },
+    {
+      "engine": "3.5L twin-turbocharged engine with a 48V e-Supercharger",
+      "evidence": "2026 GENESIS G90; The G90 boasts a 3.5L twin-turbocharged engine with a 48V e-Supercharger, and is capable of producing up to 409 horsepower",
+      "make": "Genesis",
+      "model": "G90",
+      "power": "409 horsepower",
+      "rank": 106,
+      "source_url": "https://www.genesis.com/ca/en/genesis/the-brand/blog/best-road-trip-vehicles.html",
+      "year": 2026
+    },
+    {
+      "engine": "2.5L turbocharged 4-cylinder engine",
+      "evidence": "2026 GENESIS GV80; the base configuration features a 2.5L turbocharged 4-cylinder engine that produces up to 300 horsepower",
+      "make": "Genesis",
+      "model": "GV80",
+      "power": "300 horsepower",
+      "rank": 108,
+      "source_url": "https://www.genesis.com/ca/en/genesis/the-brand/blog/best-road-trip-vehicles.html",
+      "year": 2026
+    },
+    {
+      "engine": "dual motor system",
+      "evidence": "2026 GENESIS ELECTRIFIED GV70; The Electrified GV70 also offers impressive performance, with a dual motor system providing up to 429 horsepower",
+      "make": "Genesis",
+      "model": "Electrified GV70",
+      "power": "429 horsepower",
+      "rank": 109,
+      "source_url": "https://www.genesis.com/ca/en/genesis/the-brand/blog/best-road-trip-vehicles.html",
+      "year": 2026
+    },
+    {
+      "engine": "3.5L engine with a 48V e-Supercharger and twin turbochargers",
+      "evidence": "2026 Genesis GV80 Coupe: The GV80 Coupe is a luxury coupe SUV that features a 3.5L engine with a 48V e-Supercharger and twin turbochargers to maximize power across a wide range of engine speeds; the GV80 Coupe can produce up to 409 horsepower at 5,800 rpm",
+      "make": "Genesis",
+      "model": "GV80 Coupe",
+      "power": "409 horsepower",
+      "rank": 110,
+      "source_url": "https://www.genesis.com/ca/en/genesis/the-brand/blog/turbochargers-vs-superchargers.html",
+      "year": 2026
+    },
+    {
+      "engine": "1.6L DPI 4-cylinder engine",
+      "evidence": "2026 VENUE; 121-hp 1.6L DPI 4-cylinder engine",
+      "make": "Hyundai",
+      "model": "Venue",
+      "power": "121 hp",
+      "rank": 126,
+      "source_url": "https://www.hyundaiusa.com/us/en/vehicles/2026-venue",
+      "year": 2026
+    }
+  ],
+  "status": "8 ready, 14 partial, 3 without a sufficient manufacturer document; the 8 ready converted to manufacturer-batch-2026-12-31-j.cars-pass.json and import-verified twice (idempotent: 8 models created then 0, 8 configurations both runs) on a local loopback PGlite only (47 migrations), market and image declared missing; not imported into any shared or production database"
+}

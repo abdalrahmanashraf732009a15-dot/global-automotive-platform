@@ -47,6 +47,9 @@ const NO_FACETS: Facets = {
   bodies: [],
   fuels: [],
   transmissions: [],
+  drivetrains: [],
+  seats: [],
+  doors: [],
 };
 
 export default async function Cars({

@@ -1,0 +1,85 @@
+import {
+  BadRequestException,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Req,
+  Res,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiTags } from '@nestjs/swagger';
+import { createHash, randomUUID } from 'node:crypto';
+import type { Response } from 'express';
+import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { LocalDiskDriver } from '../media/storage';
+
+const MAX = 10 * 1024 * 1024;
+
+/** Extension from the file's own magic bytes, never from the declared type:
+ *  a renamed executable must not become a served "photo". */
+export function sniffImageExt(buffer: Buffer): 'jpg' | 'png' | 'webp' | null {
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff)
+    return 'jpg';
+  if (
+    buffer.length >= 8 &&
+    buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
+  )
+    return 'png';
+  if (
+    buffer.length >= 12 &&
+    buffer.toString('ascii', 0, 4) === 'RIFF' &&
+    buffer.toString('ascii', 8, 12) === 'WEBP'
+  )
+    return 'webp';
+  return null;
+}
+
+/** Community post photo upload: the full photo the composer picked, stored on
+ *  local disk (free) and served back by key, so the post's image_url points
+ *  at a real uploaded file instead of a preview that never leaves the device. */
+@ApiTags('community')
+@Controller('community/photos')
+export class CommunityPhotoController {
+  private readonly store = new LocalDiskDriver(process.env.MEDIA_DIR ?? './.media');
+
+  @Post('upload')
+  @UseGuards(JwtAuthGuard)
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX } }))
+  async upload(
+    @Req() req: AuthedRequest,
+    @UploadedFile() file?: { buffer: Buffer; mimetype: string; size: number },
+  ) {
+    if (!file) throw new BadRequestException('photo file is required');
+    if (file.size > MAX) throw new BadRequestException('photo is too large (10MB max)');
+    const ext = sniffImageExt(file.buffer);
+    if (!ext) throw new BadRequestException('photo must be JPEG, PNG or WebP');
+    const hash = createHash('sha256').update(file.buffer).digest('hex').slice(0, 16);
+    const key = `community/${req.user.sub}/${randomUUID()}-${hash}.${ext}`;
+    await this.store.put(key, file.buffer);
+    return { url: `/community/photos/${key}`, key };
+  }
+
+  @Get('community/:user/:name')
+  async serve(@Param('user') user: string, @Param('name') name: string, @Res() res: Response) {
+    if (!/^[\w-]+$/.test(user) || !/^[\w.-]+$/.test(name)) {
+      res.status(400).json({ code: 'BAD_KEY' });
+      return;
+    }
+    try {
+      const data = await this.store.get(`community/${user}/${name}`);
+      const ext = name.split('.').pop();
+      res.setHeader(
+        'Content-Type',
+        ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg',
+      );
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.send(data);
+    } catch {
+      res.status(404).json({ code: 'NOT_FOUND' });
+    }
+  }
+}

@@ -5,17 +5,34 @@ import { Db } from '../db/db.module';
 export class CommunityService {
   constructor(private readonly db: Db) {}
 
-  async feed(sort: 'new' | 'top' = 'new', limit = 30) {
-    const order = sort === 'top' ? 'like_count DESC, p.created_at DESC' : 'p.created_at DESC';
-    return this.db.query(
+  async feed(sort: 'new' | 'top' = 'new', limit = 30, offset = 0) {
+    const order =
+      sort === 'top'
+        ? 'like_count DESC, p.created_at DESC, p.id DESC'
+        : 'p.created_at DESC, p.id DESC';
+    const pageSize = Math.min(Math.max(Math.trunc(limit) || 30, 1), 100);
+    const pageOffset = Math.max(Math.trunc(offset) || 0, 0);
+    const items = await this.db.query(
       `SELECT p.id, p.body, p.image_url, p.image_alt, p.created_at, p.user_id,
               (SELECT count(*)::int FROM likes l WHERE l.post_id = p.id) AS like_count,
               (SELECT count(*)::int FROM comments c WHERE c.post_id = p.id AND c.status='published') AS comment_count
          FROM community_posts p
         WHERE p.status = 'published' AND p.visibility = 'public'
-        ORDER BY ${order} LIMIT $1`,
-      [Math.min(Math.max(limit, 1), 100)],
+        ORDER BY ${order} LIMIT $1 OFFSET $2`,
+      [pageSize, pageOffset],
     );
+    const totals = await this.db.query<{ total: number }>(
+      `SELECT count(*)::int AS total FROM community_posts
+        WHERE status = 'published' AND visibility = 'public'`,
+    );
+    const total = totals[0]?.total ?? items.length;
+    return {
+      items,
+      total,
+      limit: pageSize,
+      offset: pageOffset,
+      hasMore: pageOffset + items.length < total,
+    };
   }
 
   async create(userId: string, body: string, imageUrl?: string, imageAlt?: string) {
@@ -28,7 +45,10 @@ export class CommunityService {
   }
 
   private async mustPost(id: string) {
-    const rows = await this.db.query(`SELECT id, user_id FROM community_posts WHERE id=$1 AND status='published'`, [id]);
+    const rows = await this.db.query(
+      `SELECT id, user_id FROM community_posts WHERE id=$1 AND status='published'`,
+      [id],
+    );
     if (!rows[0]) throw new NotFoundException('post not found');
     return rows[0] as { id: string; user_id: string };
   }
@@ -39,7 +59,10 @@ export class CommunityService {
       `INSERT INTO likes (user_id, post_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`,
       [userId, postId],
     );
-    const rows = await this.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM likes WHERE post_id=$1`, [postId]);
+    const rows = await this.db.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM likes WHERE post_id=$1`,
+      [postId],
+    );
     return { liked: true, likeCount: rows[0].n };
   }
 
@@ -81,7 +104,10 @@ export class CommunityService {
   async remove(userId: string, postId: string) {
     const post = await this.mustPost(postId);
     if (post.user_id !== userId) throw new NotFoundException('post not found');
-    await this.db.query(`UPDATE community_posts SET status='deleted', updated_at=now() WHERE id=$1`, [postId]);
+    await this.db.query(
+      `UPDATE community_posts SET status='deleted', updated_at=now() WHERE id=$1`,
+      [postId],
+    );
     return { deleted: true };
   }
 

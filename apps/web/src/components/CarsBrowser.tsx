@@ -108,7 +108,10 @@ export function CarsBrowser({
       ...filters.bodyLike,
       ...filters.fuelAny,
       ...filters.transmissionAny,
+      ...filters.drivetrainAny,
     ].filter(Boolean).length +
+    (filters.minSeats > 0 ? 1 : 0) +
+    (filters.doors > 0 ? 1 : 0) +
     (filters.category ? 1 : 0) +
     (filters.yearFrom ? 1 : 0) +
     (filters.yearTo ? 1 : 0) +
@@ -209,6 +212,7 @@ export function CarsBrowser({
               <option value="featured">{ui('sortDefault')}</option>
               <option value="power">{ui('sortPower')}</option>
               <option value="year">{ui('sortYearNew')}</option>
+              <option value="lightest">{ui('sortLightest')}</option>
             </select>
           </label>
         </div>
@@ -392,6 +396,74 @@ export function CarsBrowser({
             ) : null}
           </div>
 
+          {facets.drivetrains.length > 0 ? (
+            <div className="cat-group">
+              <h3>{search('drivetrainLabel')}</h3>
+              <ul className="cat-check2">
+                {facets.drivetrains.map((drive) => (
+                  <li key={drive}>
+                    <Link
+                      className={chosen(filters.drivetrainAny, drive) ? 'on' : ''}
+                      href={catalogueHref(
+                        locale,
+                        withFilter(filters, {
+                          drivetrainAny: toggle(filters.drivetrainAny, drive),
+                        }),
+                      )}
+                    >
+                      <span className="cat-box" aria-hidden="true" />
+                      <span dir="ltr">{drive}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {facets.seats.length > 0 ? (
+            <div className="cat-group">
+              <h3>{search('seatsLabel')}</h3>
+              <ul className="cat-check2">
+                {facets.seats.map((n) => (
+                  <li key={n}>
+                    <Link
+                      className={filters.minSeats === n ? 'on' : ''}
+                      href={catalogueHref(
+                        locale,
+                        withFilter(filters, { minSeats: filters.minSeats === n ? 0 : n }),
+                      )}
+                    >
+                      <span className="cat-box" aria-hidden="true" />
+                      <span dir="ltr">{n}+</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {facets.doors.length > 0 ? (
+            <div className="cat-group">
+              <h3>{search('doorsLabel')}</h3>
+              <ul className="cat-check2">
+                {facets.doors.map((n) => (
+                  <li key={n}>
+                    <Link
+                      className={filters.doors === n ? 'on' : ''}
+                      href={catalogueHref(
+                        locale,
+                        withFilter(filters, { doors: filters.doors === n ? 0 : n }),
+                      )}
+                    >
+                      <span className="cat-box" aria-hidden="true" />
+                      <span dir="ltr">{n}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
           <div className="cat-group">
             <h3>{t('powerTitle')}</h3>
             <input
@@ -430,6 +502,89 @@ export function CarsBrowser({
         </aside>
 
         <div className="cat-main">
+          {activeFilters > 0 ? (
+            <div className="cat-active-chips" aria-label={ui('filtersTitle')}>
+              {[
+                ...(filters.make
+                  ? [
+                      {
+                        key: 'make',
+                        label: makes.find((m) => m.slug === filters.make)?.name ?? filters.make,
+                        patch: { make: '', model: '' },
+                      },
+                    ]
+                  : []),
+                ...(filters.model
+                  ? [{ key: 'model', label: filters.model, patch: { model: '' } }]
+                  : []),
+                ...filters.bodyLike.map((v) => ({
+                  key: `body-${v}`,
+                  label: v,
+                  patch: { bodyLike: toggle(filters.bodyLike, v) },
+                })),
+                ...filters.fuelAny.map((v) => ({
+                  key: `fuel-${v}`,
+                  label: v,
+                  patch: { fuelAny: toggle(filters.fuelAny, v) },
+                })),
+                ...filters.transmissionAny.map((v) => ({
+                  key: `trans-${v}`,
+                  label: v,
+                  patch: { transmissionAny: toggle(filters.transmissionAny, v) },
+                })),
+                ...filters.drivetrainAny.map((v) => ({
+                  key: `drive-${v}`,
+                  label: v,
+                  patch: { drivetrainAny: toggle(filters.drivetrainAny, v) },
+                })),
+                ...(filters.minSeats > 0
+                  ? [
+                      {
+                        key: 'seats',
+                        label: `${search('seatsLabel')} ${filters.minSeats}+`,
+                        patch: { minSeats: 0 },
+                      },
+                    ]
+                  : []),
+                ...(filters.doors > 0
+                  ? [
+                      {
+                        key: 'doors',
+                        label: `${search('doorsLabel')} ${filters.doors}`,
+                        patch: { doors: 0 },
+                      },
+                    ]
+                  : []),
+                ...(filters.yearFrom
+                  ? [{ key: 'yf', label: filters.yearFrom, patch: { yearFrom: '' } }]
+                  : []),
+                ...(filters.yearTo
+                  ? [{ key: 'yt', label: filters.yearTo, patch: { yearTo: '' } }]
+                  : []),
+                ...(filters.minPower > 0
+                  ? [
+                      {
+                        key: 'power',
+                        label: `${filters.minPower}+ ${ui('unitHp')}`,
+                        patch: { minPower: 0 },
+                      },
+                    ]
+                  : []),
+              ].map((chip) => (
+                <Link
+                  key={chip.key}
+                  className="cat-chip"
+                  href={catalogueHref(locale, withFilter(filters, chip.patch))}
+                  aria-label={`${ui('clearFilters')}: ${chip.label}`}
+                >
+                  {chip.label} <span aria-hidden="true">×</span>
+                </Link>
+              ))}
+              <Link className="cat-chip cat-chip-clear" href={`/${locale}/cars`}>
+                {ui('clearFilters')}
+              </Link>
+            </div>
+          ) : null}
           <div className="tabs cat-tabs" role="tablist" aria-label={t('title')}>
             {CATEGORY_TABS.map((key) => (
               <Link

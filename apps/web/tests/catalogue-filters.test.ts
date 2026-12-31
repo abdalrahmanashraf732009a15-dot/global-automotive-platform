@@ -180,3 +180,28 @@ test('the model filter is a slug inside the make, and travels to the API and the
   assert.equal(parse({ model: 'toyota:corolla' }).filters.model, '');
   assert.equal('model' in apiQueryFor(parse({}).filters), false);
 });
+
+test('drivetrain, seats, doors and lightest sort travel to URL and API', () => {
+  const filters = parse({
+    drivetrainAny: ['awd', 'AWD'],
+    minSeats: '7',
+    doors: '5',
+    sort: 'weight-asc',
+  }).filters;
+  assert.deepEqual(filters.drivetrainAny, ['awd']);
+  assert.equal(filters.minSeats, 7);
+  assert.equal(filters.doors, 5);
+  assert.equal(filters.sort, 'weight-asc');
+  const params = toCatalogueParams(filters);
+  assert.deepEqual(params.getAll('drivetrainAny'), ['awd']);
+  assert.equal(params.get('minSeats'), '7');
+  assert.equal(params.get('doors'), '5');
+  const query = apiQueryFor(filters);
+  assert.deepEqual(query.drivetrainAny, ['awd']);
+  assert.equal(query.minSeats, 7);
+  assert.equal(query.doors, 5);
+  assert.equal(hasActiveFilters(filters), true);
+  /* Out-of-range counts are clamped or dropped, never sent raw. */
+  assert.equal(parse({ minSeats: '99' }).filters.minSeats, 12);
+  assert.equal(parse({ doors: '0' }).filters.doors, 0);
+});

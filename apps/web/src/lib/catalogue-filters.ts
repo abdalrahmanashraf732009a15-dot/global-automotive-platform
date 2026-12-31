@@ -41,17 +41,24 @@ export const CATALOGUE_CATEGORIES = [
 ] as const;
 export type CatalogueCategory = (typeof CATALOGUE_CATEGORIES)[number];
 
-export const CATALOGUE_SORTS = ['make', 'power-desc', 'year-desc', 'year-asc'] as const;
+export const CATALOGUE_SORTS = [
+  'make',
+  'power-desc',
+  'year-desc',
+  'year-asc',
+  'weight-asc',
+] as const;
 export type CatalogueSort = (typeof CATALOGUE_SORTS)[number];
 
 /** The three labels the control shows, and the order each one asks for. */
-export const CATALOGUE_SORT_LABELS = ['featured', 'power', 'year'] as const;
+export const CATALOGUE_SORT_LABELS = ['featured', 'power', 'year', 'lightest'] as const;
 export type CatalogueSortLabel = (typeof CATALOGUE_SORT_LABELS)[number];
 
 export const SORT_FOR_LABEL: Record<CatalogueSortLabel, CatalogueSort> = {
   featured: 'make',
   power: 'power-desc',
   year: 'year-desc',
+  lightest: 'weight-asc',
 };
 
 export const LABEL_FOR_SORT: Record<CatalogueSort, CatalogueSortLabel> = {
@@ -59,6 +66,7 @@ export const LABEL_FOR_SORT: Record<CatalogueSort, CatalogueSortLabel> = {
   'power-desc': 'power',
   'year-desc': 'year',
   'year-asc': 'year',
+  'weight-asc': 'lightest',
 };
 
 export interface BrandOption {
@@ -76,6 +84,9 @@ export interface CatalogueFilters {
   bodyLike: string[];
   fuelAny: string[];
   transmissionAny: string[];
+  drivetrainAny: string[];
+  minSeats: number;
+  doors: number;
   category: CatalogueCategory | '';
   yearFrom: string;
   yearTo: string;
@@ -91,6 +102,9 @@ export const EMPTY_CATALOGUE_FILTERS: CatalogueFilters = {
   bodyLike: [],
   fuelAny: [],
   transmissionAny: [],
+  drivetrainAny: [],
+  minSeats: 0,
+  doors: 0,
   category: '',
   yearFrom: '',
   yearTo: '',
@@ -181,6 +195,8 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
   const categoryValue = text(raw.category, 16);
   const sortValue = text(raw.sort, 16);
   const power = Number.parseInt(text(raw.minPower, 5), 10);
+  const seats = Number.parseInt(text(raw.minSeats, 2), 10);
+  const doors = Number.parseInt(text(raw.doors, 1), 10);
   const pageValue = Number.parseInt(text(raw.page, 6), 10);
 
   /* A reversed year range (from after to) is the visitor naming the same
@@ -198,6 +214,9 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
       bodyLike: bodies,
       fuelAny: valuesOf(all(raw.fuelAny)),
       transmissionAny: valuesOf(all(raw.transmissionAny)),
+      drivetrainAny: valuesOf(all(raw.drivetrainAny)),
+      minSeats: Number.isFinite(seats) && seats >= 1 ? Math.min(seats, 12) : 0,
+      doors: Number.isFinite(doors) && doors >= 1 ? Math.min(doors, 8) : 0,
       category: (CATALOGUE_CATEGORIES as readonly string[]).includes(categoryValue)
         ? (categoryValue as CatalogueCategory)
         : '',
@@ -242,6 +261,9 @@ export function toCatalogueParams(filters: CatalogueFilters): URLSearchParams {
   for (const value of filters.bodyLike) params.append('bodyLike', value);
   for (const value of filters.fuelAny) params.append('fuelAny', value);
   for (const value of filters.transmissionAny) params.append('transmissionAny', value);
+  for (const value of filters.drivetrainAny) params.append('drivetrainAny', value);
+  if (filters.minSeats > 0) params.set('minSeats', String(filters.minSeats));
+  if (filters.doors > 0) params.set('doors', String(filters.doors));
   if (filters.category) params.set('category', filters.category);
   if (filters.yearFrom) params.set('yearFrom', filters.yearFrom);
   if (filters.yearTo) params.set('yearTo', filters.yearTo);
@@ -281,6 +303,9 @@ export function hasActiveFilters(filters: CatalogueFilters): boolean {
     filters.bodyLike.length ||
     filters.fuelAny.length ||
     filters.transmissionAny.length ||
+    filters.drivetrainAny.length ||
+    filters.minSeats > 0 ||
+    filters.doors > 0 ||
     filters.category ||
     filters.yearFrom ||
     filters.yearTo ||
@@ -297,6 +322,9 @@ export interface CatalogueQuery {
   bodyLike?: string[];
   fuelAny?: string[];
   transmissionAny?: string[];
+  drivetrainAny?: string[];
+  minSeats?: number;
+  doors?: number;
   category?: string;
   yearFrom?: number;
   yearTo?: number;
@@ -323,6 +351,9 @@ export function apiQueryFor(
   if (filters.bodyLike.length) query.bodyLike = filters.bodyLike;
   if (filters.fuelAny.length) query.fuelAny = filters.fuelAny;
   if (filters.transmissionAny.length) query.transmissionAny = filters.transmissionAny;
+  if (filters.drivetrainAny.length) query.drivetrainAny = filters.drivetrainAny;
+  if (filters.minSeats > 0) query.minSeats = filters.minSeats;
+  if (filters.doors > 0) query.doors = filters.doors;
   if (filters.category) query.category = filters.category;
   if (filters.yearFrom) query.yearFrom = Number(filters.yearFrom);
   if (filters.yearTo) query.yearTo = Number(filters.yearTo);

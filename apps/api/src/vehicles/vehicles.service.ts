@@ -113,7 +113,9 @@ LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
 const FILTER_JOINS = `
 LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
 LEFT JOIN engines e ON e.id = ec.engine_id
-LEFT JOIN transmissions tr ON tr.id = vc.transmission_id`;
+LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
+LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id`;
 
 /**
  * How many matching ids the catalogue search may hand back for one free-text
@@ -172,6 +174,7 @@ const ORDER_BY: Record<string, string> = {
   'year-desc': 'py.model_year DESC NULLS LAST, b.name, vm.name, t.name',
   'year-asc': 'py.model_year ASC NULLS LAST, b.name, vm.name, t.name',
   'power-desc': 'ec.power_hp DESC NULLS LAST, b.name, vm.name, py.model_year DESC, t.name',
+  'weight-asc': 'd.curb_weight_kg ASC NULLS LAST, b.name, vm.name, py.model_year DESC, t.name',
 };
 
 /* One image, or none: the primary published image for the production year (a
@@ -386,6 +389,21 @@ export class VehiclesService {
     if (q.minPower !== undefined && q.minPower > 0) {
       params.push(q.minPower);
       where.push(`coalesce(ec.power_hp, 0) >= $${params.length}`);
+    }
+    if (q.drivetrainAny !== undefined) {
+      const values = normaliseValues(q.drivetrainAny);
+      if (values.length) {
+        params.push(values);
+        where.push(`lower(dt.name) = ANY($${params.length}::text[])`);
+      }
+    }
+    if (q.minSeats !== undefined) {
+      params.push(q.minSeats);
+      where.push(`vc.seats >= $${params.length}`);
+    }
+    if (q.doors !== undefined) {
+      params.push(q.doors);
+      where.push(`vc.doors = $${params.length}`);
     }
     if (q.category && CATEGORY_SQL[q.category]) {
       where.push(`(${CATEGORY_SQL[q.category]})`);

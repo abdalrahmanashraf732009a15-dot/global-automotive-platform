@@ -86,6 +86,7 @@ export default async function Community({ params }: { params: Promise<{ locale: 
     'communityLoginRequired',
     'communityPublishedServer',
     'communityImagePreviewNote',
+    'communityLoadMore',
     'communityReport',
     'communityReportPlaceholder',
     'communityReported',

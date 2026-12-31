@@ -31,7 +31,8 @@ export class CatalogueService {
       WITH catalogue AS (
         SELECT b.slug AS brand_slug, b.name AS brand_name,
                vm.slug AS model_slug, vm.name AS model_name,
-               vm.body_style, e.fuel_type, tr.type AS trans_type, py.model_year
+               vm.body_style, e.fuel_type, tr.type AS trans_type, py.model_year,
+               dt.name AS drive_name, vc.seats, vc.doors
         FROM vehicle_configurations vc
         JOIN trims t ON t.id = vc.trim_id
         JOIN production_years py ON py.id = t.production_year_id
@@ -41,6 +42,7 @@ export class CatalogueService {
         LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
         LEFT JOIN engines e ON e.id = ec.engine_id
         LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
+        LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
       )
       SELECT 'make' AS kind, brand_slug AS a, brand_name AS b, NULL::text AS c, NULL::text AS d
       FROM catalogue GROUP BY brand_slug, brand_name
@@ -59,6 +61,15 @@ export class CatalogueService {
       UNION ALL
       SELECT 'transmission', lower(trans_type), NULL, NULL, NULL
       FROM catalogue WHERE trans_type IS NOT NULL GROUP BY lower(trans_type)
+      UNION ALL
+      SELECT 'drivetrain', lower(drive_name), NULL, NULL, NULL
+      FROM catalogue WHERE drive_name IS NOT NULL GROUP BY lower(drive_name)
+      UNION ALL
+      SELECT 'seats', seats::text, NULL, NULL, NULL
+      FROM catalogue WHERE seats IS NOT NULL GROUP BY seats
+      UNION ALL
+      SELECT 'doors', doors::text, NULL, NULL, NULL
+      FROM catalogue WHERE doors IS NOT NULL GROUP BY doors
       ORDER BY 1, 2`);
 
     const answer: CatalogueFacets = {
@@ -68,6 +79,9 @@ export class CatalogueService {
       bodies: [],
       fuels: [],
       transmissions: [],
+      drivetrains: [],
+      seats: [],
+      doors: [],
     };
     for (const row of rows) {
       if (row.a === null) continue;
@@ -94,6 +108,15 @@ export class CatalogueService {
           break;
         case 'transmission':
           answer.transmissions.push(row.a);
+          break;
+        case 'drivetrain':
+          answer.drivetrains.push(row.a);
+          break;
+        case 'seats':
+          answer.seats.push(Number(row.a));
+          break;
+        case 'doors':
+          answer.doors.push(Number(row.a));
           break;
         default:
           break;

@@ -175,13 +175,13 @@ export class ListVehiclesDto {
      answered in the catalogue order instead of being refused: a sort is not a
      filter, and falling back changes what the visitor sees rather than hiding it. */
   @ApiPropertyOptional({
-    enum: ['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc'],
+    enum: ['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc', 'weight-asc'],
     default: 'make',
     description:
       'Order of the page. "make" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero. The price orders are retired and answer in the catalogue order.',
   })
   @IsOptional()
-  @IsIn(['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc'])
+  @IsIn(['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc', 'weight-asc'])
   sort: string = 'make';
 
   @ApiPropertyOptional({
@@ -316,4 +316,43 @@ export class ListVehiclesDto {
   @Transform(({ value }) => value === true || value === 'true' || value === '1')
   @IsBoolean()
   stableOrder?: boolean;
+
+  /** Drivetrain name as the record states it (FWD/RWD/AWD/4WD), exact,
+   *  repeatable, case-insensitive like fuel and transmission. */
+  @ApiPropertyOptional({
+    description: 'Drivetrain, exact, repeatable (max 50 values).',
+    maxItems: 50,
+    type: [String],
+  })
+  @IsOptional()
+  @Transform(toArray)
+  @IsArray()
+  @ArrayMaxSize(50)
+  @IsString({ each: true })
+  @MaxLength(32, { each: true })
+  drivetrainAny?: string[];
+
+  @ApiPropertyOptional({
+    minimum: 1,
+    maximum: 12,
+    description: 'Minimum seats. A row stating no seats does not match.',
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(12)
+  minSeats?: number;
+
+  @ApiPropertyOptional({
+    minimum: 1,
+    maximum: 8,
+    description: 'Exact doors. A row stating no doors does not match.',
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(8)
+  doors?: number;
 }

@@ -29,4 +29,7 @@ export class CatalogueFacets {
   @ApiProperty({ type: [String] }) bodies!: string[];
   @ApiProperty({ type: [String] }) fuels!: string[];
   @ApiProperty({ type: [String] }) transmissions!: string[];
+  @ApiProperty({ type: [String] }) drivetrains!: string[];
+  @ApiProperty({ type: [Number] }) seats!: number[];
+  @ApiProperty({ type: [Number] }) doors!: number[];
 }

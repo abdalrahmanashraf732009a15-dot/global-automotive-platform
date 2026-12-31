@@ -18,6 +18,9 @@ export type Facets = {
   bodies: string[];
   fuels: string[];
   transmissions: string[];
+  drivetrains: string[];
+  seats: number[];
+  doors: number[];
 };
 
 /** A facet's own row: the fields buildFacets reads, and nothing else. */
@@ -30,6 +33,9 @@ export type FacetSource = {
   bodyStyle?: string | null;
   fuelType?: string | null;
   transmissionType?: string | null;
+  drivetrainName?: string | null;
+  seats?: number | null;
+  doors?: number | null;
 };
 
 const SLUG = /^[a-z0-9-]{1,64}$/;
@@ -55,6 +61,9 @@ export function buildFacets(items: FacetSource[]): Facets {
   const bodies = new Set<string>();
   const fuels = new Set<string>();
   const transmissions = new Set<string>();
+  const drivetrains = new Set<string>();
+  const seats = new Set<number>();
+  const doors = new Set<number>();
   for (const v of items) {
     if (v.makeSlug) makes.set(v.makeSlug, v.make);
     if (v.modelSlug) {
@@ -77,6 +86,10 @@ export function buildFacets(items: FacetSource[]): Facets {
     if (fuel && fuel.length <= 32) fuels.add(fuel);
     const gear = (v.transmissionType ?? '').toLowerCase();
     if (gear && gear.length <= 32) transmissions.add(gear);
+    const drive = (v.drivetrainName ?? '').toLowerCase();
+    if (drive && drive.length <= 32) drivetrains.add(drive);
+    if (v.seats != null) seats.add(v.seats);
+    if (v.doors != null) doors.add(v.doors);
   }
   return {
     makes: [...makes]
@@ -87,6 +100,9 @@ export function buildFacets(items: FacetSource[]): Facets {
     bodies: [...bodies].sort(),
     fuels: [...fuels].sort(),
     transmissions: [...transmissions].sort(),
+    drivetrains: [...drivetrains].sort(),
+    seats: [...seats].sort((a, b) => a - b),
+    doors: [...doors].sort((a, b) => a - b),
   };
 }
 
@@ -104,6 +120,9 @@ export function facetsFromApi(raw: {
   bodies: string[];
   fuels: string[];
   transmissions: string[];
+  drivetrains?: string[];
+  seats?: number[];
+  doors?: number[];
 }): Facets {
   /* A control may only offer a value the API can answer: body/fuel/
      transmission filters cap each value at 32 characters, and body must be
@@ -130,5 +149,8 @@ export function facetsFromApi(raw: {
     bodies: strings(raw.bodies).filter((body) => bodyFacetValue(body) === body),
     fuels: strings(raw.fuels),
     transmissions: strings(raw.transmissions),
+    drivetrains: strings(raw.drivetrains ?? []),
+    seats: (raw.seats ?? []).filter((n) => Number.isFinite(n)).sort((a, b) => a - b),
+    doors: (raw.doors ?? []).filter((n) => Number.isFinite(n)).sort((a, b) => a - b),
   };
 }

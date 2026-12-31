@@ -26,9 +26,17 @@ export const CLIENT_MESSAGE_ROOTS = [
   'country',
   'vision',
   'partsMarket',
+  'search',
+  'footer',
 ] as const;
 
-export const CLIENT_PAGE_NAMESPACES = ['workshops', 'dealers', 'signIn', 'contact'] as const;
+export const CLIENT_PAGE_NAMESPACES = [
+  'workshops',
+  'dealers',
+  'signIn',
+  'signUp',
+  'contact',
+] as const;
 
 /** The object handed to NextIntlClientProvider. */
 export function pickClientMessages(messages: Record<string, unknown>): Record<string, unknown> {

@@ -218,6 +218,9 @@ export interface CatalogueFacetsResponse {
   bodies: string[];
   fuels: string[];
   transmissions: string[];
+  drivetrains: string[];
+  seats: number[];
+  doors: number[];
 }
 
 export async function listCatalogueFacetsAnswer(): Promise<ApiAnswer<CatalogueFacetsResponse>> {

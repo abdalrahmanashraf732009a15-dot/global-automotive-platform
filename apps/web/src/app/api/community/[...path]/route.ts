@@ -33,6 +33,19 @@ import { apiWithAuth, csrfOk } from '@/lib/server-auth';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function apiPathFor(method: string, path: string[]): string | null {
+  if (path[0] === 'photos') {
+    if (path.length === 2 && path[1] === 'upload' && method === 'POST')
+      return '/community/photos/upload';
+    if (
+      path.length === 4 &&
+      path[1] === 'community' &&
+      /^[\w-]+$/.test(path[2]) &&
+      /^[\w.-]+\.(jpg|png|webp)$/.test(path[3]) &&
+      method === 'GET'
+    )
+      return `/community/photos/community/${path[2]}/${path[3]}`;
+    return null;
+  }
   if (path[0] !== 'posts') return null;
   if (path.length === 1) return method === 'GET' || method === 'POST' ? '/community/posts' : null;
   if (!UUID.test(path[1])) return null;
@@ -54,21 +67,41 @@ async function proxy(req: Request, path: string[]) {
 
   // The feed's only query is the sort; pass exactly that, normalised the same
   // way the API normalises it, and nothing else the caller tacked on.
+  const params = new URL(req.url).searchParams;
+  const intParam = (name: string, fallback: number, max: number) => {
+    const n = Number(params.get(name));
+    return Number.isFinite(n) ? Math.min(Math.max(Math.trunc(n), 0), max) : fallback;
+  };
   const query =
-    req.method === 'GET' && path.length === 1
-      ? `?sort=${new URL(req.url).searchParams.get('sort') === 'top' ? 'top' : 'new'}`
+    req.method === 'GET' && path.length === 1 && path[0] === 'posts'
+      ? `?sort=${params.get('sort') === 'top' ? 'top' : 'new'}&limit=${intParam('limit', 30, 100)}&offset=${intParam('offset', 0, 100000)}`
       : '';
 
   const headers: Record<string, string> = {};
   const address = clientAddress(req.headers);
   if (address) headers['X-Forwarded-For'] = address;
 
-  const body = req.method === 'GET' || req.method === 'DELETE' ? undefined : await req.text();
+  const isMultipart = (req.headers.get('content-type') ?? '').includes('multipart/form-data');
+  const body =
+    req.method === 'GET' || req.method === 'DELETE'
+      ? undefined
+      : isMultipart
+        ? await req.formData()
+        : await req.text();
   let res: Response;
   try {
     res = await apiWithAuth(`${apiPath}${query}`, { method: req.method, headers, body });
   } catch {
     return NextResponse.json({ code: 'API_UNREACHABLE' }, { status: 502 });
+  }
+  if (path[0] === 'photos' && req.method === 'GET') {
+    return new NextResponse(await res.arrayBuffer(), {
+      status: res.status,
+      headers: {
+        'Content-Type': res.headers.get('content-type') ?? 'application/octet-stream',
+        'Cache-Control': res.headers.get('cache-control') ?? 'public, max-age=86400',
+      },
+    });
   }
   const text = await res.text();
   return new NextResponse(text, {

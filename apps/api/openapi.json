@@ -2116,6 +2116,77 @@
         ]
       }
     },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Account created and signed in; sets the HttpOnly refresh cookie gap_rt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/api/v1/builds/{id}/compare/{otherId}": {
       "get": {
         "operationId": "BuildsController_compare",
@@ -2217,6 +2288,268 @@
         },
         "tags": [
           "catalogue"
+        ]
+      }
+    },
+    "/api/v1/community/photos/community/{user}/{name}": {
+      "get": {
+        "operationId": "CommunityPhotoController_serve",
+        "parameters": [
+          {
+            "name": "user",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/photos/upload": {
+      "post": {
+        "operationId": "CommunityPhotoController_upload",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts": {
+      "get": {
+        "operationId": "CommunityController_feed",
+        "parameters": [
+          {
+            "name": "sort",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      },
+      "post": {
+        "operationId": "CommunityController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePostDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}": {
+      "delete": {
+        "operationId": "CommunityController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}/comments": {
+      "get": {
+        "operationId": "CommunityController_comments",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      },
+      "post": {
+        "operationId": "CommunityController_comment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}/like": {
+      "post": {
+        "operationId": "CommunityController_like",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}/report": {
+      "post": {
+        "operationId": "CommunityController_report",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}/save": {
+      "post": {
+        "operationId": "CommunityController_save",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "community"
         ]
       }
     },
@@ -2749,6 +3082,54 @@
         ]
       }
     },
+    "/api/v1/newsletter/subscribe": {
+      "post": {
+        "operationId": "NewsletterController_subscribe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewsletterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "newsletter"
+        ]
+      }
+    },
+    "/api/v1/newsletter/unsubscribe": {
+      "post": {
+        "operationId": "NewsletterController_unsubscribe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewsletterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "newsletter"
+        ]
+      }
+    },
     "/api/v1/part-brands": {
       "get": {
         "operationId": "PartBrandsController_list",
@@ -2872,6 +3253,51 @@
             }
           }
         },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/photos/parts/{dealer}/{name}": {
+      "get": {
+        "operationId": "PartPhotoController_serve",
+        "parameters": [
+          {
+            "name": "dealer",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/photos/upload": {
+      "post": {
+        "operationId": "PartPhotoController_upload",
+        "parameters": [],
         "responses": {
           "201": {
             "description": ""
@@ -3466,6 +3892,38 @@
         ]
       }
     },
+    "/api/v1/service-centers": {
+      "get": {
+        "operationId": "ServiceCentersController_list",
+        "parameters": [
+          {
+            "name": "market",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List approved service centres with hours, services and badges",
+        "tags": [
+          "service-centers"
+        ]
+      }
+    },
     "/api/v1/studio/models/{modelId}/camera-presets": {
       "get": {
         "operationId": "CameraPresetsController_list",
@@ -3856,7 +4314,8 @@
                 "price-desc",
                 "year-desc",
                 "year-asc",
-                "power-desc"
+                "power-desc",
+                "weight-asc"
               ]
             }
           },
@@ -3989,6 +4448,41 @@
             "schema": {
               "default": false,
               "type": "boolean"
+            }
+          },
+          {
+            "name": "drivetrainAny",
+            "required": false,
+            "in": "query",
+            "description": "Drivetrain, exact, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "minSeats",
+            "required": false,
+            "in": "query",
+            "description": "Minimum seats. A row stating no seats does not match.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "type": "number"
+            }
+          },
+          {
+            "name": "doors",
+            "required": false,
+            "in": "query",
+            "description": "Exact doors. A row stating no doors does not match.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 8,
+              "type": "number"
             }
           }
         ],
@@ -4815,6 +5309,24 @@
             "items": {
               "type": "string"
             }
+          },
+          "drivetrains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seats": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "doors": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
           }
         },
         "required": [
@@ -4823,8 +5335,15 @@
           "years",
           "bodies",
           "fuels",
-          "transmissions"
+          "transmissions",
+          "drivetrains",
+          "seats",
+          "doors"
         ]
+      },
+      "CommentDto": {
+        "type": "object",
+        "properties": {}
       },
       "CompaniesList": {
         "type": "object",
@@ -5366,6 +5885,10 @@
         ]
       },
       "CreateOfferDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreatePostDto": {
         "type": "object",
         "properties": {}
       },
@@ -6165,6 +6688,10 @@
           "items"
         ]
       },
+      "NewsletterDto": {
+        "type": "object",
+        "properties": {}
+      },
       "NotificationPreferences": {
         "type": "object",
         "properties": {
@@ -6653,6 +7180,33 @@
           "contact"
         ]
       },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 128
+          },
+          "displayName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "locale": {
+            "type": "string",
+            "example": "ar",
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
       "RegisterPushSubscriptionDto": {
         "type": "object",
         "properties": {
@@ -6689,6 +7243,10 @@
         "required": [
           "reason"
         ]
+      },
+      "ReportDto": {
+        "type": "object",
+        "properties": {}
       },
       "ReviewActionResponse": {
         "type": "object",

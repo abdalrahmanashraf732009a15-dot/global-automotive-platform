@@ -42,14 +42,12 @@ const WRITE_HEADERS = {
  * Photos that arrive on a post are shown complete with object-fit: contain,
  * never cropped, text beside the photo on desktop and above it on mobile.
  *
+ * A picked photo uploads through POST /community/photos/upload on publish
+ * and the returned URL rides on the post, so the photo shown complete in
+ * the composer is the photo published beside the text. The feed pages with
+ * limit/offset and a load-more button.
+ *
  * Known API limits, stated rather than papered over:
- * - No file upload exists for community posts: the API accepts an imageUrl
- *   only, and the only upload routes are the admin catalogue media route and
- *   the dealer part-photo route (whose relative URL the community DTO would
- *   reject). So a photo picked here is a local preview only and is NOT sent;
- *   the composer says so (communityImagePreviewNote) and publishing sends the
- *   text alone. Until that label exists in messages/*.json the photo picker
- *   stays hidden rather than silently dropping someone's photo.
  * - The feed carries user_id but no author name and no "this is yours /
  *   you liked this" viewer state, and there is no /me route to learn the
  *   viewer's id. So no author name is invented, and delete / liked / saved
@@ -57,8 +55,7 @@ const WRITE_HEADERS = {
  *   an own post loses its delete button until the API exposes viewer state.
  * - Like and save are one-way on the API (no unlike/unsave), so once done
  *   in this session the button stays on instead of pretending to toggle.
- * - The feed returns at most 30 posts with no pagination parameter; search
- *   and the photo/text filter run over what was fetched.
+ * - Search and the photo/text filter run over the pages fetched so far.
  *
  * Labels: existing vision/states strings only. Optional labels the i18n
  * owner still has to add (communityLoginRequired, communityPublishedServer,
@@ -72,6 +69,9 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
   const [loading, setLoading] = useState(true);
   const [text, setText] = useState('');
   const [image, setImage] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [alt, setAlt] = useState('');
   const [altOpen, setAltOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -102,13 +102,18 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
   const photoPreviewOffered = Boolean(L.communityImagePreviewNote);
   const reportOffered = Boolean(L.communityReport);
 
+  const PAGE = 30;
   const load = useCallback(async (nextSort: 'new' | 'top') => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/community/posts?sort=${nextSort}`, { cache: 'no-store' });
+      const res = await fetch(`/api/community/posts?sort=${nextSort}&limit=${PAGE}&offset=0`, {
+        cache: 'no-store',
+      });
       if (!res.ok) throw new Error(`feed ${res.status}`);
-      const rows = (await res.json()) as ApiPost[];
-      setPosts(Array.isArray(rows) ? rows : []);
+      const data = (await res.json()) as { items?: ApiPost[]; hasMore?: boolean } | ApiPost[];
+      const rows = Array.isArray(data) ? data : (data.items ?? []);
+      setPosts(rows);
+      setHasMore(!Array.isArray(data) && Boolean(data.hasMore));
       setLoadError(false);
     } catch {
       // Keep whatever is already on screen; only a first load has nothing.
@@ -118,6 +123,29 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
       setLoading(false);
     }
   }, []);
+
+  async function loadMore() {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    try {
+      const offset = (posts ?? []).length;
+      const res = await fetch(`/api/community/posts?sort=${sort}&limit=${PAGE}&offset=${offset}`, {
+        cache: 'no-store',
+      });
+      if (!res.ok) throw new Error(`feed ${res.status}`);
+      const data = (await res.json()) as { items?: ApiPost[]; hasMore?: boolean };
+      const rows = data.items ?? [];
+      setPosts((prev) => {
+        const seen = new Set((prev ?? []).map((p) => p.id));
+        return [...(prev ?? []), ...rows.filter((r) => !seen.has(r.id))];
+      });
+      setHasMore(Boolean(data.hasMore));
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoadingMore(false);
+    }
+  }
 
   useEffect(() => {
     void load(sort);
@@ -153,6 +181,7 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
     const reader = new FileReader();
     reader.onload = () => {
       setImage(String(reader.result));
+      setImageFile(file);
       setError(null);
     };
     reader.onerror = () => setError(L.communityImageError ?? null);
@@ -179,12 +208,35 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
     setError(null);
     setNotice(null);
     try {
-      // Text only: the previewed photo is not sent (no upload route exists),
-      // which the composer already warned about before this click.
+      // Upload the picked photo first; the post carries its real URL, so
+      // what was previewed complete is what gets published. A failed upload
+      // stops the publish instead of silently dropping the photo.
+      let imageUrl: string | undefined;
+      if (imageFile) {
+        const form = new FormData();
+        form.append('file', imageFile);
+        const up = await fetch('/api/community/photos/upload', {
+          method: 'POST',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          body: form,
+        });
+        if (!up.ok) {
+          writeFailed(up.status);
+          return;
+        }
+        imageUrl = ((await up.json()) as { url?: string }).url;
+        if (!imageUrl) {
+          setError(L.communityActionError ?? null);
+          return;
+        }
+      }
       const res = await fetch('/api/community/posts', {
         method: 'POST',
         headers: WRITE_HEADERS,
-        body: JSON.stringify({ body }),
+        body: JSON.stringify({
+          body,
+          ...(imageUrl ? { imageUrl, imageAlt: alt.trim() || undefined } : {}),
+        }),
       });
       if (!res.ok) {
         writeFailed(res.status);
@@ -210,6 +262,7 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
       }
       setText('');
       setImage(null);
+      setImageFile(null);
       setAlt('');
       setAltOpen(false);
       if (L.communityPublishedServer) setNotice(L.communityPublishedServer);
@@ -505,7 +558,10 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
               <button
                 type="button"
                 aria-label={L.communityRemoveImage}
-                onClick={() => setImage(null)}
+                onClick={() => {
+                  setImage(null);
+                  setImageFile(null);
+                }}
               >
                 ×
               </button>
@@ -830,6 +886,16 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
                 </article>
               );
             })}
+            {hasMore && L.communityLoadMore ? (
+              <button
+                type="button"
+                className="btn cm-load-more"
+                disabled={loadingMore}
+                onClick={() => void loadMore()}
+              >
+                {loadingMore ? L.communityLoading : L.communityLoadMore}
+              </button>
+            ) : null}
           </>
         )}
       </div>

@@ -15,6 +15,8 @@
  *   DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:55432/postgres
  */
 import { PGlite } from '@electric-sql/pglite';
+import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
+import { unaccent } from '@electric-sql/pglite/contrib/unaccent';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,17 +24,32 @@ import { join } from 'node:path';
 const dir = process.argv[2] ?? '/tmp/vision-db';
 const port = Number(process.argv[3] ?? 55432);
 
-const db = await PGlite.create({ dataDir: dir });
+/* Migration 0011 creates pg_trgm/unaccent; PGlite only loads a contrib
+   extension when named here, otherwise the chain stops at 0011. */
+const db = await PGlite.create({ dataDir: dir, extensions: { pg_trgm, unaccent } });
 
 // The chain, applied in order, the same way migrate:up does it.
 const MIGRATIONS = join(process.cwd(), 'packages/db/migrations');
+/* Track what this dev database already applied, so restarting on the same
+   data dir does not re-run the whole chain and die on the first CREATE. */
+await db.exec(
+  'CREATE TABLE IF NOT EXISTS _dev_applied_migrations (file text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())',
+);
+const done = new Set(
+  (await db.query('SELECT file FROM _dev_applied_migrations')).rows.map((r) => r.file),
+);
+let applied = 0;
 for (const f of readdirSync(MIGRATIONS)
   .filter((f) => f.endsWith('.sql'))
   .sort()) {
+  if (done.has(f)) continue;
   const sql = readFileSync(join(MIGRATIONS, f), 'utf8');
   const cut = sql.indexOf('-- Down Migration');
   await db.exec(cut === -1 ? sql : sql.slice(0, cut));
+  await db.query('INSERT INTO _dev_applied_migrations (file) VALUES ($1)', [f]);
+  applied += 1;
 }
+console.log(`applied ${applied} new migration(s), ${done.size} already present`);
 console.log('migrations applied to', dir);
 
 const server = new PGLiteSocketServer({ db, port, host: '127.0.0.1' });

@@ -29,6 +29,8 @@ jobs:
         run: pnpm build:real-device --check
       - run: pnpm lint
       - run: pnpm format:check
+      - name: The schema documents still match the migration chain
+        run: node scripts/schema-docs.mjs --check
       - run: pnpm typecheck
       - run: pnpm check:licenses
       # Order 018/022: the image inventory. No database in this job, so the audit

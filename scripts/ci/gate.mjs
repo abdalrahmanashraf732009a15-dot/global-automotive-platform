@@ -27,6 +27,7 @@ export const GATE_STEPS = [
           'pnpm build:real-device --check',
           'pnpm lint',
           'pnpm format:check',
+          'node scripts/schema-docs.mjs --check',
           'pnpm typecheck',
           'pnpm check:licenses',
           'pnpm audit:licenses',
@@ -194,19 +195,19 @@ export const GATE_STEPS = [
     id: '3d-smoke',
     ci: { workflow: '3d-ci.yml', job: 'Optimizer smoke (coupe)' },
     local: null,
-    note: 'no local command yet',
+    note: 'no local equivalent: downloads the pinned Blender 5.3.1 tarball and runs scripts/3d/optimize_glb.py inside it',
   },
   {
     id: '3d-models',
     ci: { workflow: '3d-ci.yml', job: 'Optimize the four studio vehicles' },
     local: null,
-    note: 'no local command yet',
+    note: 'no local equivalent: same pinned Blender download, twelve optimize_glb.py runs and the artifacts summary',
   },
   {
     id: '3d-target',
     ci: { workflow: '3d-ci.yml', job: 'Achievable-savings target (per model)' },
     local: null,
-    note: 'no local command yet',
+    note: 'no local equivalent: consumes the 3d-models job artifacts, which only exist inside that CI run',
   },
 ];
 

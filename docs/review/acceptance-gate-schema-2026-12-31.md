@@ -103,3 +103,23 @@ inventory tests pass, every mapped local step that can run in the
 environment passes, and every step that cannot run is named with its
 reason — never silently skipped, and never upgraded to a claim about CI,
 production, or model counts that the evidence does not carry.
+
+## Update — schema documents regenerated, and guarded
+
+The data-dictionary / schema-diagram row above is closed as a file-chain
+item. `scripts/schema-docs.mjs` applies all 51 migration files
+(`0001`–`0066`, up sections, no seed) to PGlite and regenerates both
+documents from the catalogue: **93 tables (92 in `public`), 191 foreign
+keys, 1097 table columns**, per-table columns/constraints/foreign
+keys/indexes/triggers, enum types with their users, and erDiagram
+components with cardinality read from the constraints. The stale banners
+are gone; each document now names its generator and states it is a
+file-chain measurement, not a production reading. `ci.yml`'s quality job
+and the local gate both run `node scripts/schema-docs.mjs --check`, so a
+migration landing without regeneration fails instead of going stale
+again. What this does not close: the production applied level of
+`0055`–`0066`, the `0061` production marking, and real-PostgreSQL-16
+`test:db` — those still wait on production access and on reading the
+branch CI run. The 595-model export stays a documented blocker,
+model-name matching stays with the reviewer, and no 184-model batch was
+attempted.

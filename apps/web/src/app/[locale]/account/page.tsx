@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { MyPenalties } from '@/components/MyPenalties';
 import { AccountSessionActions } from '@/components/AccountSessionActions';
+import { AccountProfile } from '@/components/AccountProfile';
+import { surfaceOpen } from '@/lib/surface-flags';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -22,10 +24,14 @@ export async function generateMetadata({
 
 /** Account settings (design page 11).
  *
- *  The design's frame: a rail of settings sections on the reading side and a card
- *  on the other. Accounts are real (sign-in/up, part offers, community), so the
- *  card carries the real session actions; profile editing is not built, so it
- *  shows no blank fields that would promise a feature that does not exist. */
+ *  The design's frame: a rail of settings sections on the reading side and
+ *  cards on the other. The full profile (display name, handle, bio, country,
+ *  units, language, visibility) is built behind the account surface flag:
+ *  open on a branch review, hard-closed in production until the
+ *  merge/publish decision, when this page states the closed reason instead
+ *  of drawing fields that cannot save. Session actions, part offers and
+ *  penalties are real either way. Rail items link to their section on this
+ *  page; a section that is closed is plain text, never a dead link. */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -33,6 +39,45 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const pen = await getTranslations('penalties');
   const groups = t.raw('groups') as { title: string; items: string[] }[];
   const state = t.raw('state') as { title: string; body: string };
+  const profileOpen = surfaceOpen('account');
+  const sectionHrefs = [
+    '#account-profile',
+    '#account-session',
+    '#account-preferences',
+    '#account-privacy',
+  ];
+  const profileLabels = Object.fromEntries(
+    [
+      'profileLoading',
+      'profileLoadError',
+      'profileSignInPrompt',
+      'signIn',
+      'retry',
+      'displayName',
+      'handle',
+      'handleHint',
+      'bio',
+      'country',
+      'countryHint',
+      'units',
+      'unitsMetric',
+      'unitsImperial',
+      'localeLabel',
+      'localeAr',
+      'localeEn',
+      'isPublic',
+      'isPublicHint',
+      'emailLabel',
+      'rolesLabel',
+      'saveProfile',
+      'savingProfile',
+      'profileSaved',
+      'profileSaveError',
+      'handleTaken',
+      'displayNameRequired',
+      'profileForbidden',
+    ].map((k) => [k, t(k as never)]),
+  );
 
   return (
     <PageShell>
@@ -51,8 +96,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <div className="sect-group" key={g.title}>
               <h3>{g.title}</h3>
               <ul>
-                {g.items.map((i) => (
-                  <li key={i}>{i}</li>
+                {g.items.map((i, idx) => (
+                  <li key={i}>
+                    {profileOpen || idx === 1 ? <a href={sectionHrefs[idx]}>{i}</a> : i}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -69,6 +116,25 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               </div>
             </header>
             <div className="set-card-body">
+              {profileOpen ? (
+                <AccountProfile locale={locale} labels={profileLabels} />
+              ) : (
+                <>
+                  <p className="set-state-title">{t('closedTitle')}</p>
+                  <p className="set-state-body">{t('closedBody')}</p>
+                </>
+              )}
+            </div>
+          </section>
+
+          <section className="set-card" aria-labelledby="set-session">
+            <header className="set-card-head">
+              <div>
+                <h2 id="set-session">{t('sessionTitle')}</h2>
+                <p>{t('sessionSub')}</p>
+              </div>
+            </header>
+            <div className="set-card-body" id="account-session">
               <p className="set-state-title">{state.title}</p>
               <p className="set-state-body">{state.body}</p>
               <AccountSessionActions

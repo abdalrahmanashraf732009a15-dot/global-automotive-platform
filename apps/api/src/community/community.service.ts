@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { ModerationService } from '../moderation/moderation.service';
+import { surfaceOpen } from '../config/surface-flags';
 
 @Injectable()
 export class CommunityService {
@@ -11,21 +12,44 @@ export class CommunityService {
     private readonly moderation: ModerationService = new ModerationService(db),
   ) {}
 
-  async feed(sort: 'new' | 'top' = 'new', limit = 30, offset = 0) {
+  /**
+   * The public feed. When the community-viewer surface is open (branch
+   * review only; hard-closed in production) and the caller is signed in,
+   * each post also carries its author (only when that profile is public, or
+   * the post is the viewer's own) and the viewer's own state — mine, liked,
+   * saved, reported — so the page never has to guess after a reload. With
+   * the surface closed the answer is exactly the shape it always was.
+   */
+  async feed(sort: 'new' | 'top' = 'new', limit = 30, offset = 0, viewerId?: string) {
     const order =
       sort === 'top'
         ? 'like_count DESC, p.created_at DESC, p.id DESC'
         : 'p.created_at DESC, p.id DESC';
     const pageSize = Math.min(Math.max(Math.trunc(limit) || 30, 1), 100);
     const pageOffset = Math.max(Math.trunc(offset) || 0, 0);
+    const viewer = surfaceOpen('communityViewer') ? (viewerId ?? null) : null;
+    const viewerColumns = surfaceOpen('communityViewer')
+      ? `,
+              CASE WHEN pr.is_public OR p.user_id = $3 THEN pr.display_name END AS author_name,
+              CASE WHEN pr.is_public OR p.user_id = $3 THEN pr.handle END AS author_handle,
+              ($3::uuid IS NOT NULL AND p.user_id = $3) AS viewer_mine,
+              EXISTS (SELECT 1 FROM likes vl WHERE vl.post_id = p.id AND vl.user_id = $3) AS viewer_liked,
+              EXISTS (SELECT 1 FROM community_saves vs WHERE vs.post_id = p.id AND vs.user_id = $3) AS viewer_saved,
+              EXISTS (SELECT 1 FROM community_reports vr WHERE vr.post_id = p.id AND vr.reporter_id = $3) AS viewer_reported`
+      : '';
+    const viewerJoin = surfaceOpen('communityViewer')
+      ? 'LEFT JOIN user_profiles pr ON pr.user_id = p.user_id'
+      : '';
     const items = await this.db.query(
       `SELECT p.id, p.body, p.image_url, p.image_alt, p.created_at, p.user_id,
               (SELECT count(*)::int FROM likes l WHERE l.post_id = p.id) AS like_count,
               (SELECT count(*)::int FROM comments c WHERE c.post_id = p.id AND c.status='published') AS comment_count
+              ${viewerColumns}
          FROM community_posts p
+         ${viewerJoin}
         WHERE p.status = 'published' AND p.visibility = 'public'
         ORDER BY ${order} LIMIT $1 OFFSET $2`,
-      [pageSize, pageOffset],
+      surfaceOpen('communityViewer') ? [pageSize, pageOffset, viewer] : [pageSize, pageOffset],
     );
     const totals = await this.db.query<{ total: number }>(
       `SELECT count(*)::int AS total FROM community_posts
@@ -101,12 +125,45 @@ export class CommunityService {
     return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
   }
 
-  async comments(postId: string) {
+  async comments(postId: string, viewerId?: string) {
     await this.mustPost(postId);
+    if (!surfaceOpen('communityViewer')) {
+      return this.db.query(
+        `SELECT id, user_id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at`,
+        [postId],
+      );
+    }
     return this.db.query(
-      `SELECT id, user_id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at`,
+      `SELECT c.id, c.user_id, c.body, c.created_at,
+              CASE WHEN pr.is_public OR c.user_id = $2 THEN pr.display_name END AS author_name,
+              CASE WHEN pr.is_public OR c.user_id = $2 THEN pr.handle END AS author_handle,
+              ($2::uuid IS NOT NULL AND c.user_id = $2) AS viewer_mine
+         FROM comments c
+         LEFT JOIN user_profiles pr ON pr.user_id = c.user_id
+        WHERE c.post_id=$1 AND c.status='published' ORDER BY c.created_at`,
+      [postId, viewerId ?? null],
+    );
+  }
+
+  /** Undo a like (community-viewer surface; the controller gates it). */
+  async unlike(userId: string, postId: string) {
+    await this.mustPost(postId);
+    await this.db.query('DELETE FROM likes WHERE user_id=$1 AND post_id=$2', [userId, postId]);
+    const rows = await this.db.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM likes WHERE post_id=$1`,
       [postId],
     );
+    return { liked: false, likeCount: rows[0].n };
+  }
+
+  /** Undo a save (community-viewer surface; the controller gates it). */
+  async unsave(userId: string, postId: string) {
+    await this.mustPost(postId);
+    await this.db.query('DELETE FROM community_saves WHERE user_id=$1 AND post_id=$2', [
+      userId,
+      postId,
+    ]);
+    return { saved: false };
   }
 
   async save(userId: string, postId: string) {

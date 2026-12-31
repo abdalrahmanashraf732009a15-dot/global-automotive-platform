@@ -103,7 +103,8 @@ export function StudioApproved({
     } catch {
       /* storage unavailable: the saved list simply starts empty */
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    /* Mount only: the shared-design link and the saved list are read once,
+       when the studio opens, not re-read over the visitor's edits. */
   }, []);
 
   useEffect(() => {

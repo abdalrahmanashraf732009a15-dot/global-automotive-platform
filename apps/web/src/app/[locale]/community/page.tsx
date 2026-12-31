@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { CommunityFeed } from '@/components/CommunityFeed';
+import { surfaceOpen } from '@/lib/surface-flags';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -24,9 +25,11 @@ export async function generateMetadata({
  * same-origin /api/community proxy. Reading is public; publishing, liking,
  * commenting, saving, reporting and deleting need a signed-in account and
  * the API's answer is what the page shows — a 401 becomes a sign-in prompt,
- * never a claimed success. There is no community photo upload on the API
- * yet (imageUrl only), so a picked photo is a warned local preview and the
- * text alone is published; see CommunityFeed's header for the full limits.
+ * never a claimed success. A picked photo uploads on publish and is shown
+ * complete beside the text. Author/viewer state, unlike/unsave and the
+ * full-photo viewer sit behind the community-viewer surface flag: open on
+ * a branch review, hard-closed in production until the merge/publish
+ * decision; see CommunityFeed's header for the full limits.
  */
 export default async function Community({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -69,6 +72,10 @@ export default async function Community({ params }: { params: Promise<{ locale: 
     'authLogin',
     'authNoAccount',
     'authCreateAccount',
+    'communityOpenPhoto',
+    'communityViewerClose',
+    'communityViewerPrev',
+    'communityViewerNext',
   ] as const;
   const labels: Record<string, string | undefined> = Object.fromEntries(keys.map((k) => [k, v(k)]));
   // Generic states the vision namespace has no community wording for yet:
@@ -110,7 +117,11 @@ export default async function Community({ params }: { params: Promise<{ locale: 
         VISION <span className="accent">{t('title')}</span>
       </h1>
       <p className="lead">{t('lead')}</p>
-      <CommunityFeed labels={labels} locale={locale} />
+      <CommunityFeed
+        labels={labels}
+        locale={locale}
+        viewerEnabled={surfaceOpen('communityViewer')}
+      />
     </PageShell>
   );
 }

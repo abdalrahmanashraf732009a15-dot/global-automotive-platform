@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { buildPlan, classifyRisks, RANGE } from './production-migrate-plan.mjs';
 
 // The planner is the files-only half of extending production-migrate past
-// 0053/0054. These tests pin the real 0055-0066 chain and prove the planner
+// 0053/0054. These tests pin the real 0055-0067 chain and prove the planner
 // refuses the shapes that would make a manual production dispatch unsafe:
 // a gap or duplicate in the range, a register that disagrees with the
 // files, an empty down section, and SQL the --single-transaction runner
@@ -23,7 +23,7 @@ const realPlan = () =>
     register: realRegister,
   });
 
-test('the real 0055-0066 chain plans contiguously with fingerprints', () => {
+test('the real 0055-0067 chain plans contiguously with fingerprints', () => {
   const plan = realPlan();
   assert.equal(plan.length, RANGE.to - RANGE.from + 1);
   assert.deepEqual(
@@ -42,6 +42,23 @@ test('known production risks are flagged, not hidden', () => {
   assert.ok(byNumber.get('0057').applyRisks.includes('unique-index'));
   // Rolling 0058 back drops the marketplace tables it created.
   assert.ok(byNumber.get('0058').rollbackRisks.includes('drops-table'));
+  // 0067 (dimensions official check): two NOT VALID check constraints and
+  // a view on the way up — no row updates, no unique index, no scan; the
+  // fingerprint is pinned so an edited file cannot ride this plan.
+  const m67 = byNumber.get('0067');
+  assert.equal(m67.file, '0067_dimensions_resolution_official_check.sql');
+  assert.equal(m67.sha256, 'ff04211deeefa318b9f069dcf09787d58a0d757ead7694924c09cfad973f8fab');
+  assert.ok(m67.applyRisks.includes('check-constraint'));
+  assert.ok(m67.applyRisks.includes('not-valid-constraint'));
+  assert.ok(!m67.applyRisks.includes('updates-rows'));
+  assert.ok(!m67.applyRisks.includes('unique-index'));
+  for (const risk of ['drops-column', 'drops-constraint', 'drops-view']) {
+    assert.ok(m67.rollbackRisks.includes(risk), `0067 rollback flags ${risk}`);
+  }
+  // Its down section refuses while official-check evidence exists, so a
+  // rollback after real records land is blocked, not a silent data loss.
+  const sql67 = readFileSync(new URL(m67.file, migrationsDir), 'utf8');
+  assert.match(sql67, /0067 rollback refused: field_provenance carries official-check evidence/);
   // No migration in the range may drop a table on the way up.
   for (const step of byNumber.values()) {
     assert.ok(!step.applyRisks.includes('drops-table'), `${step.number} drops a table on apply`);

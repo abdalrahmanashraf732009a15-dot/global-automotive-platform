@@ -126,6 +126,8 @@ export default async function Compare({
           garage: t2('addGarage'),
           financed: t('financed'),
           actionNote: t('actionNote'),
+          financeNote: t('financeNote'),
+          garageNote: t('garageCompareNote'),
           highlightHint: t('highlightHint'),
           byMaker: t.raw('byMaker') as string,
           actions: t('actions'),

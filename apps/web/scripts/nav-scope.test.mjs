@@ -5,8 +5,12 @@
  * and both pages exist and render an honest state, the garage's empty one
  * included, so both are in the bar again. Community joined them when its page
  * landed: the route answers with an honest "not open yet" state rather than a 404,
- * so it is a real page and the bar may link it. What stays out is anything with no
- * page at all, which today is the account area. A control that leads nowhere reads
+ * so it is a real page and the bar may link it. The account area joined them when
+ * the full account/garage/community-viewer surfaces were built behind their
+ * branch-review flags: /account renders its real session, offers and penalties
+ * either way and states the closed reason for profile editing while the flag is
+ * shut, so it is a real page too. What stays out is anything with no page at all.
+ * A control that leads nowhere reads
  * as a broken product, which is what this test keeps out of the source. The admin
  * console is allowed to send a signed-out visitor to the admin sign-in, so
  * `/login` is permitted there and nowhere else.
@@ -29,7 +33,7 @@ function files(dir) {
   return out;
 }
 
-const DEFERRED = ['/account'];
+const DEFERRED = [];
 
 test('no link points at a deferred or excluded route', () => {
   const offences = [];

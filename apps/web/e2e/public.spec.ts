@@ -60,6 +60,10 @@ test.describe('cars list and detail', () => {
 
   test('every car detail page renders, and unknown values say so', async ({ page }) => {
     await page.goto('/en/cars');
+    // Wait for the cards before reading them: evaluateAll does not retry, so
+    // reading straight after goto races the catalogue render and can see an
+    // empty list on a page that is about to show all five cars.
+    await expect(page.locator('main a.card')).toHaveCount(5);
     const hrefs = await page
       .locator('main a.card')
       .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href') as string));

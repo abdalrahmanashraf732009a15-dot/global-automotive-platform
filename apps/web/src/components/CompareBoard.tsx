@@ -93,6 +93,8 @@ type Labels = {
   garage: string;
   financed: string;
   actionNote: string;
+  financeNote: string;
+  garageNote: string;
   highlightHint: string;
   byMaker: string;
   actions: string;
@@ -507,15 +509,18 @@ export function CompareBoard({
                 <th scope="row">{labels.actions}</th>
                 {cars.map((c) => (
                   <td key={c.id}>
-                    <button type="button" className="btn ghost" disabled title={labels.actionNote}>
+                    <button type="button" className="btn ghost" disabled title={labels.garageNote}>
                       {labels.garage}
                     </button>
-                    <button type="button" className="btn ghost" disabled title={labels.actionNote}>
+                    {/* Finance stays closed: no prices, rates or instalments
+                        exist to compare until a verified source and a
+                        separate decision open it. The reason is visible
+                        text, not only a hover title. */}
+                    <button type="button" className="btn ghost" disabled title={labels.financeNote}>
                       {labels.financed}
                     </button>
-                    {/* The reason is visible text, not only a hover title:
-                        touch and keyboard users never see a title. */}
-                    <p className="cmp-action-note">{labels.actionNote}</p>
+                    <p className="cmp-action-note">{labels.garageNote}</p>
+                    <p className="cmp-action-note">{labels.financeNote}</p>
                   </td>
                 ))}
               </tr>

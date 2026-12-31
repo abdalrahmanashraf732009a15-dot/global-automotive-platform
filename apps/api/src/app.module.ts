@@ -16,6 +16,7 @@ import { AccountsModule } from './accounts/accounts.module';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { BuildsModule } from './builds/builds.module';
+import { GarageModule } from './garage/garage.module';
 import { CurrencyModule } from './currency/currency.module';
 import { StudioModule } from './studio/studio.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
@@ -128,6 +129,7 @@ export class AppModule implements NestModule {
         CommunityModule,
         ModerationModule,
         BuildsModule,
+        GarageModule,
         StudioModule,
         SearchModule,
         CurrencyModule,

@@ -88,4 +88,52 @@ describe('CommunityService', () => {
     await svc.subscribe('A@B.COM', 'ar');
     expect(calls.at(-1)?.[1]).toEqual(['a@b.com', 'ar']);
   });
+
+  describe('community viewer surface', () => {
+    const saved = { ...process.env };
+    afterEach(() => {
+      process.env = { ...saved };
+    });
+
+    it('sends no author or viewer fields while the surface is closed', async () => {
+      delete process.env.VISION_COMMUNITY_VIEWER;
+      await svc.feed('new', 2, 0, 'u1');
+      const [sql, params] = calls.at(-2) as [string, unknown[]];
+      expect(sql).not.toContain('author_name');
+      expect(sql).not.toContain('viewer_mine');
+      expect(params).toEqual([2, 0]);
+    });
+
+    it('carries author and viewer state for a signed-in viewer while open', async () => {
+      process.env.VISION_COMMUNITY_VIEWER = 'open';
+      delete process.env.VERCEL_ENV;
+      delete process.env.GAP_PHASE;
+      await svc.feed('new', 2, 0, 'u1');
+      const [sql, params] = calls.at(-2) as [string, unknown[]];
+      expect(sql).toContain('author_name');
+      expect(sql).toContain('viewer_liked');
+      expect(sql).toContain('viewer_saved');
+      expect(sql).toContain('viewer_reported');
+      /* A private profile's name is withheld from everyone but its owner. */
+      expect(sql).toContain('pr.is_public OR p.user_id = $3');
+      expect(params).toEqual([2, 0, 'u1']);
+    });
+
+    it('stays closed in production even when the variable says open', async () => {
+      process.env.VISION_COMMUNITY_VIEWER = 'open';
+      process.env.VERCEL_ENV = 'production';
+      await svc.feed('new', 2, 0, 'u1');
+      const [sql] = calls.at(-2) as [string, unknown[]];
+      expect(sql).not.toContain('author_name');
+    });
+
+    it('unlikes and unsaves for the caller only', async () => {
+      await expect(svc.unlike('u2', 'p1')).resolves.toEqual({ liked: false, likeCount: 3 });
+      expect(calls.some(([sql]) => (sql as string).includes('DELETE FROM likes'))).toBe(true);
+      await expect(svc.unsave('u2', 'p1')).resolves.toEqual({ saved: false });
+      expect(calls.some(([sql]) => (sql as string).includes('DELETE FROM community_saves'))).toBe(
+        true,
+      );
+    });
+  });
 });

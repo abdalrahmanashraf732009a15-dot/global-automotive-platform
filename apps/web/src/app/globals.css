@@ -10404,3 +10404,233 @@ body:has(.studio-approved) {
   display: block;
   margin: 16px auto;
 }
+
+/* ---- Branch-review surfaces: account profile, garage, community viewer ----
+   Built on the approved design's tokens and card language; shown only while
+   their surface flag is open (see lib/surface-flags.ts). */
+.profile-form {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  width: 100%;
+}
+.profile-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0;
+}
+.profile-facts dt {
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.profile-facts dd {
+  margin: 2px 0 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg);
+}
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+.profile-wide {
+  grid-column: 1 / -1;
+}
+.profile-form textarea,
+.profile-form select,
+.garage-add textarea,
+.garage-edit textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: inherit;
+}
+.profile-hint {
+  display: block;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.sect-group a {
+  color: inherit;
+  text-decoration: none;
+}
+.sect-group a:hover,
+.sect-group a:focus-visible {
+  color: var(--gap-accent-text);
+  text-decoration: underline;
+}
+.gtab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+  cursor: pointer;
+}
+.gtab.on {
+  border-bottom-color: var(--gap-accent);
+  color: var(--gap-accent-text);
+  font-weight: 600;
+}
+.garage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.garage-card {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+}
+.garage-card h3 {
+  margin: 0;
+  font-size: var(--gap-text-base);
+  color: var(--gap-navy-800);
+}
+.garage-card p {
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.garage-badge {
+  display: inline-flex;
+  padding: 2px 10px;
+  border: 1px solid var(--gap-line);
+  border-radius: 999px;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.garage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.garage-edit,
+.garage-add {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: 100%;
+}
+.garage-candidates {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.garage-candidate {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.garage-candidate.on {
+  border-color: var(--gap-accent);
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+  font-weight: 600;
+}
+.garage-hint {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.garage-builds,
+.garage-activity {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg);
+}
+.cm-post-photo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.cm-author {
+  font-weight: 700;
+  color: var(--gap-fg);
+}
+.cm-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(10 18 32 / 0.82);
+}
+.cm-viewer-card {
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  gap: 18px;
+  align-items: start;
+  width: min(1100px, 100%);
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  padding: 20px;
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+}
+.cm-viewer-card figure {
+  margin: 0;
+}
+.cm-viewer-card img {
+  width: 100%;
+  max-height: calc(100dvh - 140px);
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  background: var(--gap-bg);
+}
+.cm-viewer-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cm-viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+}
+@media (max-width: 760px) {
+  .cm-viewer-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,254 @@
+'use client';
+
+import Link from 'next/link';
+import { useCallback, useEffect, useState } from 'react';
+
+export type AccountProfileLabels = Record<string, string>;
+
+type Profile = {
+  email: string;
+  roles: string[];
+  localeCode: string | null;
+  displayName: string | null;
+  handle: string | null;
+  bio: string | null;
+  countryCode: string | null;
+  units: string;
+  isPublic: boolean;
+};
+
+type State = 'loading' | 'signed-out' | 'forbidden' | 'error' | 'ready';
+
+const WRITE_HEADERS = {
+  'Content-Type': 'application/json',
+  'X-Requested-With': 'XMLHttpRequest',
+} as const;
+
+/**
+ * The account page's profile form (branch-review surface; the page only
+ * renders it while the account flag is open, and the API refuses otherwise).
+ * Every field is stored by PATCH /api/account/profile; email and roles are
+ * shown read-only because they are not the user's to change. States are all
+ * real: loading, signed out (401), forbidden/closed (403), load error with
+ * retry, and save outcomes including a taken handle.
+ */
+export function AccountProfile({
+  locale,
+  labels: L,
+}: {
+  locale: string;
+  labels: AccountProfileLabels;
+}) {
+  const [state, setState] = useState<State>('loading');
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [displayName, setDisplayName] = useState('');
+  const [handle, setHandle] = useState('');
+  const [bio, setBio] = useState('');
+  const [countryCode, setCountryCode] = useState('');
+  const [units, setUnits] = useState('metric');
+  const [localeCode, setLocaleCode] = useState(locale);
+  const [isPublic, setIsPublic] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const apply = useCallback(
+    (p: Profile) => {
+      setProfile(p);
+      setDisplayName(p.displayName ?? '');
+      setHandle(p.handle ?? '');
+      setBio(p.bio ?? '');
+      setCountryCode(p.countryCode ?? '');
+      setUnits(p.units || 'metric');
+      setLocaleCode(p.localeCode ?? locale);
+      setIsPublic(p.isPublic);
+    },
+    [locale],
+  );
+
+  const load = useCallback(async () => {
+    setState('loading');
+    try {
+      const res = await fetch('/api/account/profile', { cache: 'no-store' });
+      if (res.status === 401) return setState('signed-out');
+      if (res.status === 403) return setState('forbidden');
+      if (!res.ok) return setState('error');
+      apply((await res.json()) as Profile);
+      setState('ready');
+    } catch {
+      setState('error');
+    }
+  }, [apply]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch('/api/account/profile', {
+        method: 'PATCH',
+        headers: WRITE_HEADERS,
+        body: JSON.stringify({
+          displayName: displayName.trim(),
+          handle: handle.trim() ? handle.trim().toLowerCase() : undefined,
+          bio: bio.trim() || null,
+          countryCode: countryCode.trim() ? countryCode.trim().toUpperCase() : null,
+          units,
+          isPublic,
+          localeCode,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as Profile & { code?: string };
+      if (!res.ok) {
+        setError(
+          data.code === 'HANDLE_TAKEN'
+            ? L.handleTaken
+            : data.code === 'DISPLAY_NAME_REQUIRED'
+              ? L.displayNameRequired
+              : L.profileSaveError,
+        );
+        return;
+      }
+      apply(data);
+      setNotice(L.profileSaved);
+    } catch {
+      setError(L.profileSaveError);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (state === 'loading') {
+    return (
+      <p role="status" aria-busy="true">
+        {L.profileLoading}
+      </p>
+    );
+  }
+  if (state === 'signed-out') {
+    return (
+      <p>
+        {L.profileSignInPrompt}{' '}
+        <Link className="btn primary" href={`/${locale}/sign-in?next=/${locale}/account`}>
+          {L.signIn}
+        </Link>
+      </p>
+    );
+  }
+  if (state === 'forbidden') {
+    return <p role="alert">{L.profileForbidden}</p>;
+  }
+  if (state === 'error' || !profile) {
+    return (
+      <p role="alert">
+        {L.profileLoadError}{' '}
+        <button type="button" className="btn ghost" onClick={() => void load()}>
+          {L.retry}
+        </button>
+      </p>
+    );
+  }
+
+  return (
+    <form className="profile-form" onSubmit={save}>
+      <dl className="profile-facts">
+        <div>
+          <dt>{L.emailLabel}</dt>
+          <dd dir="ltr">{profile.email}</dd>
+        </div>
+        {profile.roles.length ? (
+          <div>
+            <dt>{L.rolesLabel}</dt>
+            <dd dir="ltr">{profile.roles.join(', ')}</dd>
+          </div>
+        ) : null}
+      </dl>
+
+      <div className="profile-grid" id="account-profile">
+        <label className="auth-lab">
+          <span>{L.displayName}</span>
+          <input
+            type="text"
+            autoComplete="name"
+            required
+            maxLength={80}
+            value={displayName}
+            onChange={(e) => setDisplayName(e.target.value)}
+          />
+        </label>
+        <label className="auth-lab">
+          <span>{L.handle}</span>
+          <input
+            type="text"
+            dir="ltr"
+            maxLength={40}
+            pattern="[a-z0-9][a-z0-9-]{1,39}"
+            value={handle}
+            onChange={(e) => setHandle(e.target.value)}
+          />
+          <small>{L.handleHint}</small>
+        </label>
+        <label className="auth-lab profile-wide">
+          <span>{L.bio}</span>
+          <textarea maxLength={500} rows={3} value={bio} onChange={(e) => setBio(e.target.value)} />
+        </label>
+        <label className="auth-lab">
+          <span>{L.country}</span>
+          <input
+            type="text"
+            dir="ltr"
+            maxLength={2}
+            pattern="[A-Za-z]{2}"
+            value={countryCode}
+            onChange={(e) => setCountryCode(e.target.value)}
+          />
+          <small>{L.countryHint}</small>
+        </label>
+      </div>
+
+      <div className="profile-grid" id="account-preferences">
+        <label className="auth-lab">
+          <span>{L.units}</span>
+          <select value={units} onChange={(e) => setUnits(e.target.value)}>
+            <option value="metric">{L.unitsMetric}</option>
+            <option value="imperial">{L.unitsImperial}</option>
+          </select>
+        </label>
+        <label className="auth-lab">
+          <span>{L.localeLabel}</span>
+          <select value={localeCode} onChange={(e) => setLocaleCode(e.target.value)}>
+            <option value="ar">{L.localeAr}</option>
+            <option value="en">{L.localeEn}</option>
+          </select>
+        </label>
+      </div>
+
+      <label className="auth-remember" id="account-privacy">
+        <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
+        <span>
+          {L.isPublic}
+          <small className="profile-hint">{L.isPublicHint}</small>
+        </span>
+      </label>
+
+      {notice ? (
+        <p className="cm-notice" role="status">
+          {notice}
+        </p>
+      ) : null}
+      {error ? (
+        <p className="auth-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <button type="submit" className="btn primary" disabled={busy}>
+        {busy ? L.savingProfile : L.saveProfile}
+      </button>
+    </form>
+  );
+}

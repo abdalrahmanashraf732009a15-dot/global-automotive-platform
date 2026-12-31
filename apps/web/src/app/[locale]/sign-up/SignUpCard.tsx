@@ -11,7 +11,13 @@ import { safeNext } from '@/lib/auth-next';
  *  the API (name, email, password); there is no decorative field. If the
  *  deployment has registration closed, the API says so and the form shows
  *  that plainly instead of pretending. */
-export function SignUpCard({ locale }: { locale: string }) {
+export function SignUpCard({
+  locale,
+  registrationOpen = false,
+}: {
+  locale: string;
+  registrationOpen?: boolean;
+}) {
   const t = useTranslations('pages.signUp');
   const v = useTranslations('vision');
   const f = useTranslations('footer');
@@ -23,7 +29,7 @@ export function SignUpCard({ locale }: { locale: string }) {
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [closed, setClosed] = useState(false);
+  const [closed, setClosed] = useState(!registrationOpen);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

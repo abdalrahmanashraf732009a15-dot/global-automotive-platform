@@ -7,6 +7,7 @@ import { getAllVehicles, getVehicleById, queryVehicles, type VehicleDetail } fro
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { FEATURES } from '@/lib/features';
+import { surfaceOpen } from '@/lib/surface-flags';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
@@ -606,15 +607,27 @@ export default async function Car({ params }: P) {
 
         <aside className="car-rail" aria-label={t('railLabel')}>
           <div className="car-actions">
-            {/* Garage is still deferred (no account system behind it yet), so
-                it is shown disabled with the reason: a button that leads
-                nowhere reads as a broken product. Compare and customize are
-                real: compare arrives at the board with this car chosen, and
-                customize opens the studio model nearer this car's body. */}
-            <span className="btn primary" aria-disabled="true" title={t('garageNote')}>
-              {t('addGarage')}
-            </span>
-            <p className="car-rail-line">{t('garageNote')}</p>
+            {/* The garage is a branch-review surface: while its flag is open
+                this leads to the garage search that saves the car to the
+                account (a garage row keys on a catalogue configuration, so
+                the add itself happens there); while closed it is shown
+                disabled with the reason, never a button that leads nowhere.
+                Compare and customize are real either way. */}
+            {surfaceOpen('garage') ? (
+              <>
+                <Link className="btn primary" href={`/${locale}/garage`}>
+                  {t('addGarage')}
+                </Link>
+                <p className="car-rail-line">{t('garageOpenNote')}</p>
+              </>
+            ) : (
+              <>
+                <span className="btn primary" aria-disabled="true" title={t('garageNote')}>
+                  {t('addGarage')}
+                </span>
+                <p className="car-rail-line">{t('garageNote')}</p>
+              </>
+            )}
             <Link className="btn ghost" href={compareHref(locale, [car.id])}>
               {t('compare')}
             </Link>

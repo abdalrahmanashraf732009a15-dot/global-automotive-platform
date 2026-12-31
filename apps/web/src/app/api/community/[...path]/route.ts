@@ -23,6 +23,8 @@ import { apiWithAuth, csrfOk } from '@/lib/server-auth';
  *   POST   /api/community/posts/:id/comments   -> POST   /community/posts/:id/comments
  *   POST   /api/community/posts/:id/like       -> POST   /community/posts/:id/like
  *   POST   /api/community/posts/:id/save       -> POST   /community/posts/:id/save
+ *   DELETE /api/community/posts/:id/like       -> DELETE /community/posts/:id/like
+ *   DELETE /api/community/posts/:id/save       -> DELETE /community/posts/:id/save
  *   POST   /api/community/posts/:id/report     -> POST   /community/posts/:id/report
  *   DELETE /api/community/posts/:id            -> DELETE /community/posts/:id
  *   DELETE /api/community/photos/community/:user/:name
@@ -58,6 +60,8 @@ function apiPathFor(method: string, path: string[]): string | null {
   if (action === 'comments' && (method === 'GET' || method === 'POST'))
     return `/community/posts/${path[1]}/comments`;
   if ((action === 'like' || action === 'save' || action === 'report') && method === 'POST')
+    return `/community/posts/${path[1]}/${action}`;
+  if ((action === 'like' || action === 'save') && method === 'DELETE')
     return `/community/posts/${path[1]}/${action}`;
   return null;
 }

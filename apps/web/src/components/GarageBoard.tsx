@@ -1,0 +1,516 @@
+'use client';
+
+import Link from 'next/link';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+export type GarageLabels = Record<string, string>;
+
+type Vehicle = {
+  id: string;
+  vehicleConfigurationId: string;
+  make: string;
+  model: string;
+  trim: string | null;
+  year: number | null;
+  nickname: string | null;
+  colorName: string | null;
+  notes: string | null;
+  isPublic: boolean;
+  updatedAt: string;
+};
+
+type Build = {
+  id: string;
+  name: string;
+  visibility: string;
+  updatedAt: string;
+};
+
+type Overview = {
+  vehicles: Vehicle[];
+  builds: Build[];
+  counts: { vehicles: number; builds: number; favorites: number; communitySaves: number };
+  activity: { kind: 'vehicle' | 'build'; label: string; at: string }[];
+};
+
+type Candidate = {
+  id: string;
+  make: string;
+  model: string;
+  trim: string | null;
+  year: number | null;
+};
+
+type State = 'loading' | 'signed-out' | 'forbidden' | 'error' | 'ready';
+type Tab = 'all' | 'cars' | 'builds';
+
+const WRITE_HEADERS = {
+  'Content-Type': 'application/json',
+  'X-Requested-With': 'XMLHttpRequest',
+} as const;
+
+function carName(v: { make: string; model: string; trim: string | null; year: number | null }) {
+  return [v.make, v.model, v.trim, v.year ? String(v.year) : null].filter(Boolean).join(' ');
+}
+
+/**
+ * My Garage, whole (branch-review surface; the page renders it only while
+ * the garage flag is open, and the API refuses otherwise). Counters, tabs,
+ * activity and builds are the caller's real rows; adding searches the API
+ * catalogue because a garage row keys on a vehicle_configuration id, and
+ * edit/remove write back through the same proxy. Loading, signed-out,
+ * forbidden, error-with-retry and empty states are all shown, never a
+ * placeholder car.
+ */
+export function GarageBoard({ locale, labels: L }: { locale: string; labels: GarageLabels }) {
+  const [state, setState] = useState<State>('loading');
+  const [data, setData] = useState<Overview | null>(null);
+  const [tab, setTab] = useState<Tab>('all');
+  const [query, setQuery] = useState('');
+  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState(false);
+  const [searched, setSearched] = useState(false);
+  const [chosen, setChosen] = useState<Candidate | null>(null);
+  const [nickname, setNickname] = useState('');
+  const [colorName, setColorName] = useState('');
+  const [notes, setNotes] = useState('');
+  const [isPublic, setIsPublic] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const searchSeq = useRef(0);
+
+  const load = useCallback(async () => {
+    setState('loading');
+    try {
+      const res = await fetch('/api/garage', { cache: 'no-store' });
+      if (res.status === 401) return setState('signed-out');
+      if (res.status === 403) return setState('forbidden');
+      if (!res.ok) return setState('error');
+      setData((await res.json()) as Overview);
+      setState('ready');
+    } catch {
+      setState('error');
+    }
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) {
+      setCandidates([]);
+      setSearched(false);
+      return;
+    }
+    const seq = ++searchSeq.current;
+    setSearching(true);
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/garage/search?q=${encodeURIComponent(q)}`, {
+          cache: 'no-store',
+        });
+        if (seq !== searchSeq.current) return;
+        if (!res.ok) throw new Error('search');
+        const body = (await res.json()) as { items?: Candidate[] };
+        setCandidates(body.items ?? []);
+        setSearchError(false);
+      } catch {
+        if (seq !== searchSeq.current) return;
+        setCandidates([]);
+        setSearchError(true);
+      } finally {
+        if (seq === searchSeq.current) {
+          setSearching(false);
+          setSearched(true);
+        }
+      }
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  async function add(e: React.FormEvent) {
+    e.preventDefault();
+    if (!chosen) {
+      setError(L.chooseCar);
+      return;
+    }
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch('/api/garage/vehicles', {
+        method: 'POST',
+        headers: WRITE_HEADERS,
+        body: JSON.stringify({
+          vehicleConfigurationId: chosen.id,
+          nickname: nickname.trim() || null,
+          colorName: colorName.trim() || null,
+          notes: notes.trim() || null,
+          isPublic,
+        }),
+      });
+      if (!res.ok) throw new Error('add');
+      setChosen(null);
+      setQuery('');
+      setNickname('');
+      setColorName('');
+      setNotes('');
+      setIsPublic(false);
+      setNotice(L.added);
+      await load();
+    } catch {
+      setError(L.addError);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveEdit(v: Vehicle, form: FormData) {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch(`/api/garage/vehicles/${v.id}`, {
+        method: 'PATCH',
+        headers: WRITE_HEADERS,
+        body: JSON.stringify({
+          nickname: String(form.get('nickname') ?? '').trim() || null,
+          colorName: String(form.get('colorName') ?? '').trim() || null,
+          notes: String(form.get('notes') ?? '').trim() || null,
+          isPublic: form.get('isPublic') === 'on',
+        }),
+      });
+      if (!res.ok) throw new Error('save');
+      setEditing(null);
+      await load();
+    } catch {
+      setError(L.saveError);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove(v: Vehicle) {
+    if (!window.confirm(L.removeConfirm)) return;
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch(`/api/garage/vehicles/${v.id}`, {
+        method: 'DELETE',
+        headers: WRITE_HEADERS,
+      });
+      if (!res.ok) throw new Error('remove');
+      setNotice(L.removed);
+      await load();
+    } catch {
+      setError(L.saveError);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (state === 'loading') {
+    return (
+      <p role="status" aria-busy="true">
+        {L.loading}
+      </p>
+    );
+  }
+  if (state === 'signed-out') {
+    return (
+      <div className="gpanel">
+        <p>{L.signInPrompt}</p>
+        <p>
+          <Link className="btn primary" href={`/${locale}/sign-in?next=/${locale}/garage`}>
+            {L.signIn}
+          </Link>
+        </p>
+      </div>
+    );
+  }
+  if (state === 'forbidden') {
+    return (
+      <p className="gpanel" role="alert">
+        {L.forbidden}
+      </p>
+    );
+  }
+  if (state === 'error' || !data) {
+    return (
+      <p className="gpanel" role="alert">
+        {L.loadError}{' '}
+        <button type="button" className="btn ghost" onClick={() => void load()}>
+          {L.retry}
+        </button>
+      </p>
+    );
+  }
+
+  const stats: [string, number][] = [
+    [L.statVehicles, data.counts.vehicles],
+    [L.statBuilds, data.counts.builds],
+    [L.statFavorites, data.counts.favorites],
+    [L.statSaves, data.counts.communitySaves],
+  ];
+  const tabs: [Tab, string][] = [
+    ['all', L.tabAll],
+    ['cars', L.tabCars],
+    ['builds', L.tabBuilds],
+  ];
+  const visibility = (v: string) =>
+    v === 'public'
+      ? L.visibilityPublic
+      : v === 'unlisted'
+        ? L.visibilityUnlisted
+        : L.visibilityPrivate;
+
+  return (
+    <div>
+      <ul className="statrow">
+        {stats.map(([label, value]) => (
+          <li key={label}>
+            <span className="stat-label">{label}</span>
+            <b dir="ltr">{value}</b>
+          </li>
+        ))}
+      </ul>
+
+      <div className="gtabs" role="tablist" aria-label={L.tabAll}>
+        {tabs.map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={tab === key}
+            className={tab === key ? 'gtab on' : 'gtab'}
+            onClick={() => setTab(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {notice ? (
+        <p className="cm-notice" role="status">
+          {notice}
+        </p>
+      ) : null}
+      {error ? (
+        <p className="auth-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      {tab !== 'builds' ? (
+        data.vehicles.length === 0 ? (
+          <div className="gpanel">
+            <h2>{L.emptyTitle}</h2>
+            <p>{L.emptyBody}</p>
+          </div>
+        ) : (
+          <ul className="garage-grid">
+            {data.vehicles.map((v) => (
+              <li key={v.id} className="garage-card">
+                <h3 dir="auto">{v.nickname || carName(v)}</h3>
+                <p dir="auto">{carName(v)}</p>
+                {v.colorName ? <p>{v.colorName}</p> : null}
+                {v.notes ? <p>{v.notes}</p> : null}
+                <p>
+                  <span className="garage-badge">
+                    {v.isPublic ? L.publicBadge : L.privateBadge}
+                  </span>
+                </p>
+                {editing === v.id ? (
+                  <form
+                    className="garage-edit"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void saveEdit(v, new FormData(e.currentTarget));
+                    }}
+                  >
+                    <label className="auth-lab">
+                      <span>{L.nickname}</span>
+                      <input name="nickname" maxLength={80} defaultValue={v.nickname ?? ''} />
+                    </label>
+                    <label className="auth-lab">
+                      <span>{L.colorName}</span>
+                      <input name="colorName" maxLength={60} defaultValue={v.colorName ?? ''} />
+                    </label>
+                    <label className="auth-lab">
+                      <span>{L.notes}</span>
+                      <textarea
+                        name="notes"
+                        maxLength={2000}
+                        rows={2}
+                        defaultValue={v.notes ?? ''}
+                      />
+                    </label>
+                    <label className="auth-remember">
+                      <input name="isPublic" type="checkbox" defaultChecked={v.isPublic} />
+                      <span>{L.isPublic}</span>
+                    </label>
+                    <p className="garage-actions">
+                      <button type="submit" className="btn primary" disabled={busy}>
+                        {busy ? L.saving : L.save}
+                      </button>
+                      <button type="button" className="btn ghost" onClick={() => setEditing(null)}>
+                        {L.cancel}
+                      </button>
+                    </p>
+                  </form>
+                ) : (
+                  <p className="garage-actions">
+                    <button type="button" className="btn ghost" onClick={() => setEditing(v.id)}>
+                      {L.edit}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn ghost"
+                      disabled={busy}
+                      onClick={() => void remove(v)}
+                    >
+                      {L.remove}
+                    </button>
+                    <Link className="btn ghost" href={`/${locale}/studio`}>
+                      {L.toStudio}
+                    </Link>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      ) : null}
+
+      {tab !== 'cars' ? (
+        <section className="gpanel" aria-labelledby="garage-builds-title">
+          <h2 id="garage-builds-title">{L.buildsTitle}</h2>
+          {data.builds.length === 0 ? (
+            <p>
+              {L.buildsEmpty} <Link href={`/${locale}/studio`}>{L.toStudio}</Link>
+            </p>
+          ) : (
+            <ul className="garage-builds">
+              {data.builds.map((b) => (
+                <li key={b.id}>
+                  <b dir="auto">{b.name}</b>{' '}
+                  <span className="garage-badge">{visibility(b.visibility)}</span>{' '}
+                  <time dateTime={b.updatedAt}>
+                    {new Date(b.updatedAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
+
+      <section className="gpanel" aria-labelledby="garage-add-title">
+        <h2 id="garage-add-title">{L.addTitle}</h2>
+        <form className="garage-add" onSubmit={add}>
+          <label className="auth-lab">
+            <span>{L.searchLabel}</span>
+            <input
+              type="search"
+              value={query}
+              placeholder={L.searchPlaceholder}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setChosen(null);
+              }}
+            />
+            <small>{L.searchHint}</small>
+          </label>
+          {searching ? (
+            <p role="status" aria-busy="true">
+              {L.searching}
+            </p>
+          ) : searchError ? (
+            <p role="alert">{L.searchError}</p>
+          ) : searched && candidates.length === 0 ? (
+            <p>{L.noResults}</p>
+          ) : candidates.length ? (
+            <ul className="garage-candidates">
+              {candidates.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    aria-pressed={chosen?.id === c.id}
+                    className={chosen?.id === c.id ? 'garage-candidate on' : 'garage-candidate'}
+                    onClick={() => setChosen(c)}
+                  >
+                    <span dir="auto">{carName(c)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <div className="profile-grid">
+            <label className="auth-lab">
+              <span>{L.nickname}</span>
+              <input
+                maxLength={80}
+                value={nickname}
+                onChange={(e) => setNickname(e.target.value)}
+              />
+            </label>
+            <label className="auth-lab">
+              <span>{L.colorName}</span>
+              <input
+                maxLength={60}
+                value={colorName}
+                onChange={(e) => setColorName(e.target.value)}
+              />
+            </label>
+            <label className="auth-lab profile-wide">
+              <span>{L.notes}</span>
+              <textarea
+                maxLength={2000}
+                rows={2}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </label>
+          </div>
+          <label className="auth-remember">
+            <input
+              type="checkbox"
+              checked={isPublic}
+              onChange={(e) => setIsPublic(e.target.checked)}
+            />
+            <span>{L.isPublic}</span>
+          </label>
+          <button type="submit" className="btn primary" disabled={busy || !chosen}>
+            {busy ? L.adding : L.addButton}
+          </button>
+          {!chosen ? <p className="garage-hint">{L.chooseCar}</p> : null}
+        </form>
+      </section>
+
+      <section className="gpanel" aria-labelledby="garage-activity-title">
+        <h2 id="garage-activity-title">{L.activityTitle}</h2>
+        {data.activity.length === 0 ? (
+          <p>{L.activityEmpty}</p>
+        ) : (
+          <ul className="garage-activity">
+            {data.activity.map((a, i) => (
+              <li key={`${a.at}-${i}`}>
+                <span>{a.kind === 'vehicle' ? L.activityVehicle : L.activityBuild}</span>{' '}
+                <b dir="auto">{a.label}</b>{' '}
+                <time dateTime={a.at}>
+                  {new Date(a.at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
+                </time>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

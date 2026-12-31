@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /** Response shapes for community and newsletter, exactly as the service returns them. */
 
@@ -11,6 +11,13 @@ export class CommunityPost {
   @ApiProperty({ format: 'uuid' }) user_id!: string;
   @ApiProperty() like_count!: number;
   @ApiProperty() comment_count!: number;
+  /* Community-viewer surface only (branch review): absent while it is closed. */
+  @ApiPropertyOptional({ type: String, nullable: true }) author_name?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) author_handle?: string | null;
+  @ApiPropertyOptional() viewer_mine?: boolean;
+  @ApiPropertyOptional() viewer_liked?: boolean;
+  @ApiPropertyOptional() viewer_saved?: boolean;
+  @ApiPropertyOptional() viewer_reported?: boolean;
 }
 
 export class CommunityFeed {
@@ -42,6 +49,9 @@ export class CommunityComment {
   @ApiProperty({ format: 'uuid' }) user_id!: string;
   @ApiProperty() body!: string;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
+  @ApiPropertyOptional({ type: String, nullable: true }) author_name?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) author_handle?: string | null;
+  @ApiPropertyOptional() viewer_mine?: boolean;
 }
 
 export class CreatedComment {

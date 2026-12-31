@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BrandMark } from '@/components/BrandMark';
 import { SignUpCard } from './SignUpCard';
+import { publicRegistrationOpen } from '@/lib/surface-flags';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -19,9 +20,11 @@ export async function generateMetadata({
 }
 
 /** Sign up (design page 21), as a page of its own — never stacked with
- *  sign-in. The form is real (POST /api/auth/register via SignUpCard); the
- *  API refuses with REGISTRATION_CLOSED when the deployment has not opened
- *  public registration, and the card then says so plainly. */
+ *  sign-in. Public registration is closed by default and accounts are
+ *  issued by the administration (reviewer decision), so while
+ *  PUBLIC_REGISTRATION is not `open` the card states that up front instead
+ *  of drawing a form that can only be refused; the API remains the
+ *  authority and still refuses with REGISTRATION_CLOSED. */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -48,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <h2 id="signup-title">{t('cardTitle')}</h2>
         <p className="auth-sub">{t('cardSub')}</p>
 
-        <SignUpCard locale={locale} />
+        <SignUpCard locale={locale} registrationOpen={publicRegistrationOpen()} />
 
         <p className="auth-legal">
           <Link href={`/${locale}/terms`}>{f('terms')}</Link>

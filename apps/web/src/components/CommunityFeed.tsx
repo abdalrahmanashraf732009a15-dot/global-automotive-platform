@@ -14,6 +14,13 @@ type ApiPost = {
   user_id: string;
   like_count: number;
   comment_count: number;
+  /* Community-viewer surface only: absent while it is closed. */
+  author_name?: string | null;
+  author_handle?: string | null;
+  viewer_mine?: boolean;
+  viewer_liked?: boolean;
+  viewer_saved?: boolean;
+  viewer_reported?: boolean;
 };
 
 /** One row of GET /community/posts/:id/comments. */
@@ -22,6 +29,9 @@ type ApiComment = {
   user_id: string;
   body: string;
   created_at: string;
+  author_name?: string | null;
+  author_handle?: string | null;
+  viewer_mine?: boolean;
 };
 
 const DRAFT_KEY = 'vision.community.draft.v1';
@@ -49,15 +59,16 @@ const WRITE_HEADERS = {
  * the composer is the photo published beside the text. The feed pages with
  * limit/offset and a load-more button.
  *
- * Known API limits, stated rather than papered over:
- * - The feed carries user_id but no author name and no "this is yours /
- *   you liked this" viewer state, and there is no /me route to learn the
- *   viewer's id. So no author name is invented, and delete / liked / saved
- *   state is tracked only for what this session itself did. After a reload
- *   an own post loses its delete button until the API exposes viewer state.
- * - Like and save are one-way on the API (no unlike/unsave), so once done
- *   in this session the button stays on instead of pretending to toggle.
- * - Search and the photo/text filter run over the pages fetched so far.
+ * Viewer state (author, mine/liked/saved/reported, unlike/unsave, and the
+ * full-photo viewer) belongs to the community-viewer surface: built for
+ * branch review and hard-closed in production until the merge/publish
+ * decision. While it is closed the API sends no author or viewer fields,
+ * no author name is invented, and delete/liked/saved state is tracked only
+ * for what this session itself did, exactly as before. While it is open the
+ * API's viewer fields are the truth, so an own post keeps its delete button
+ * after a reload and like/save toggle for real.
+ *
+ * Search and the photo/text filter run over the pages fetched so far.
  *
  * Labels: existing vision/states strings only. Optional labels the i18n
  * owner still has to add (communityLoginRequired, communityPublishedServer,
@@ -65,7 +76,15 @@ const WRITE_HEADERS = {
  * communityReported) are read when present and their controls stay hidden
  * until then — no hardcoded copy in this file.
  */
-export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; locale: string }) {
+export function CommunityFeed({
+  labels: L,
+  locale,
+  viewerEnabled = false,
+}: {
+  labels: CommunityLabels;
+  locale: string;
+  viewerEnabled?: boolean;
+}) {
   const [posts, setPosts] = useState<ApiPost[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -96,6 +115,7 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
   const [commentText, setCommentText] = useState('');
   const [reportOpen, setReportOpen] = useState<string | null>(null);
   const [reportReason, setReportReason] = useState('');
+  const [viewerPostId, setViewerPostId] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
 
@@ -257,6 +277,10 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
           user_id: row.user_id ?? '',
           like_count: row.like_count ?? 0,
           comment_count: row.comment_count ?? 0,
+          viewer_mine: viewerEnabled ? true : undefined,
+          viewer_liked: viewerEnabled ? false : undefined,
+          viewer_saved: viewerEnabled ? false : undefined,
+          viewer_reported: viewerEnabled ? false : undefined,
         };
         setPosts((prev) => [created, ...(prev ?? []).filter((p) => p.id !== created.id)]);
       } else {
@@ -282,8 +306,13 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
 
   async function act(post: ApiPost, action: 'like' | 'save' | 'delete') {
     if (busyId) return;
-    if (action === 'like' && likedIds.has(post.id)) return;
-    if (action === 'save' && savedIds.has(post.id)) return;
+    const wasLiked = likedIds.has(post.id) || Boolean(viewerEnabled && post.viewer_liked);
+    const wasSaved = savedIds.has(post.id) || Boolean(viewerEnabled && post.viewer_saved);
+    /* One-way while the viewer surface is closed; a real toggle while open. */
+    if (action === 'like' && wasLiked && !viewerEnabled) return;
+    if (action === 'save' && wasSaved && !viewerEnabled) return;
+    const undo =
+      viewerEnabled && ((action === 'like' && wasLiked) || (action === 'save' && wasSaved));
     setBusyId(post.id);
     setError(null);
     try {
@@ -293,11 +322,16 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
               method: 'DELETE',
               headers: { 'X-Requested-With': 'XMLHttpRequest' },
             })
-          : await fetch(`/api/community/posts/${post.id}/${action}`, {
-              method: 'POST',
-              headers: WRITE_HEADERS,
-              body: '{}',
-            });
+          : undo
+            ? await fetch(`/api/community/posts/${post.id}/${action}`, {
+                method: 'DELETE',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+              })
+            : await fetch(`/api/community/posts/${post.id}/${action}`, {
+                method: 'POST',
+                headers: WRITE_HEADERS,
+                body: '{}',
+              });
       if (!res.ok) {
         writeFailed(res.status);
         return;
@@ -307,14 +341,35 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
         setPosts((prev) => (prev ?? []).filter((p) => p.id !== post.id));
       } else if (action === 'like') {
         const data = (await res.json().catch(() => ({}))) as { likeCount?: number };
-        setLikedIds((prev) => new Set(prev).add(post.id));
+        setLikedIds((prev) => {
+          const next = new Set(prev);
+          if (undo) next.delete(post.id);
+          else next.add(post.id);
+          return next;
+        });
         setPosts((prev) =>
           (prev ?? []).map((p) =>
-            p.id === post.id ? { ...p, like_count: data.likeCount ?? p.like_count + 1 } : p,
+            p.id === post.id
+              ? {
+                  ...p,
+                  like_count: data.likeCount ?? p.like_count + (undo ? -1 : 1),
+                  viewer_liked: viewerEnabled ? !undo : p.viewer_liked,
+                }
+              : p,
           ),
         );
       } else {
-        setSavedIds((prev) => new Set(prev).add(post.id));
+        setSavedIds((prev) => {
+          const next = new Set(prev);
+          if (undo) next.delete(post.id);
+          else next.add(post.id);
+          return next;
+        });
+        setPosts((prev) =>
+          (prev ?? []).map((p) =>
+            p.id === post.id ? { ...p, viewer_saved: viewerEnabled ? !undo : p.viewer_saved } : p,
+          ),
+        );
       }
     } catch {
       setError(L.communityActionError ?? null);
@@ -435,6 +490,9 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
       }
       setAuthNeeded(false);
       setReportedIds((prev) => new Set(prev).add(post.id));
+      setPosts((prev) =>
+        (prev ?? []).map((p) => (p.id === post.id ? { ...p, viewer_reported: true } : p)),
+      );
       setReportOpen(null);
       setReportReason('');
       if (L.communityReported) setNotice(L.communityReported);
@@ -471,6 +529,22 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
     if (q) list = list.filter((p) => p.body.toLowerCase().includes(q));
     return list;
   }, [posts, filter, query]);
+
+  const photoPosts = visible.filter((p) => p.image_url);
+  const viewerIndex = photoPosts.findIndex((p) => p.id === viewerPostId);
+  const viewerPost = viewerEnabled && viewerIndex >= 0 ? photoPosts[viewerIndex] : null;
+
+  useEffect(() => {
+    if (!viewerPost) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setViewerPostId(null);
+      if (e.key === 'ArrowLeft' && viewerIndex > 0) setViewerPostId(photoPosts[viewerIndex - 1].id);
+      if (e.key === 'ArrowRight' && viewerIndex < photoPosts.length - 1)
+        setViewerPostId(photoPosts[viewerIndex + 1].id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [viewerPost, viewerIndex, photoPosts]);
 
   const firstLoad = posts === null;
 
@@ -749,18 +823,28 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
               </p>
             ) : null}
             {visible.map((post) => {
-              const mine = myPostIds.has(post.id);
-              const liked = likedIds.has(post.id);
-              const saved = savedIds.has(post.id);
+              const mine = myPostIds.has(post.id) || Boolean(viewerEnabled && post.viewer_mine);
+              const liked = likedIds.has(post.id) || Boolean(viewerEnabled && post.viewer_liked);
+              const saved = savedIds.has(post.id) || Boolean(viewerEnabled && post.viewer_saved);
+              const reported =
+                reportedIds.has(post.id) || Boolean(viewerEnabled && post.viewer_reported);
               return (
                 <article className="cm-post" key={post.id} id={`post-${post.id}`}>
                   <header className="cm-post-head">
                     <span className="cm-avatar" aria-hidden="true">
-                      V
+                      {viewerEnabled && post.author_name ? post.author_name.slice(0, 1) : '✦'}
                     </span>
                     <div>
-                      {/* The API sends no author name, so none is invented;
-                          only a post this session published is marked yours. */}
+                      {/* Author only from the API's viewer fields, never
+                          invented; yours is marked either way. */}
+                      {viewerEnabled && post.author_name ? (
+                        <b className="cm-author" dir="auto">
+                          {post.author_name}
+                          {post.author_handle ? (
+                            <span dir="ltr"> @{post.author_handle}</span>
+                          ) : null}
+                        </b>
+                      ) : null}
                       {mine ? <b>{L.communityYou}</b> : null}
                       <span>
                         {new Date(post.created_at).toLocaleString(undefined, {
@@ -796,7 +880,7 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
                       <button
                         type="button"
                         className="cm-post-delete"
-                        disabled={reportedIds.has(post.id)}
+                        disabled={reported}
                         aria-expanded={reportOpen === post.id}
                         onClick={() => {
                           setReportOpen(reportOpen === post.id ? null : post.id);
@@ -812,12 +896,29 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
                     {post.body ? <p className="cm-post-text">{post.body}</p> : null}
                     {post.image_url ? (
                       <figure className="cm-post-photo">
-                        {/* The post's photo, complete and uncropped (contain). */}
-                        <img
-                          src={photoDisplayUrl(post.image_url)}
-                          alt={post.image_alt ?? ''}
-                          loading="lazy"
-                        />
+                        {/* The post's photo, complete and uncropped (contain).
+                            While the viewer surface is open it opens the
+                            full-photo viewer, text beside the photo. */}
+                        {viewerEnabled ? (
+                          <button
+                            type="button"
+                            className="cm-post-photo-btn"
+                            aria-label={L.communityOpenPhoto}
+                            onClick={() => setViewerPostId(post.id)}
+                          >
+                            <img
+                              src={photoDisplayUrl(post.image_url)}
+                              alt={post.image_alt ?? ''}
+                              loading="lazy"
+                            />
+                          </button>
+                        ) : (
+                          <img
+                            src={photoDisplayUrl(post.image_url)}
+                            alt={post.image_alt ?? ''}
+                            loading="lazy"
+                          />
+                        )}
                       </figure>
                     ) : null}
                   </div>
@@ -899,6 +1000,13 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
                       ) : (
                         (comments[post.id] ?? []).map((c) => (
                           <p key={c.id} className="cm-comment">
+                            {viewerEnabled && c.author_name ? (
+                              <b className="cm-author" dir="auto">
+                                {c.author_name}{' '}
+                              </b>
+                            ) : viewerEnabled && c.viewer_mine ? (
+                              <b>{L.communityYou} </b>
+                            ) : null}
                             {c.body}{' '}
                             <span>
                               {new Date(c.created_at).toLocaleString(undefined, {
@@ -952,6 +1060,62 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
           </>
         )}
       </div>
+      {viewerPost ? (
+        <div
+          className="cm-viewer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={L.communityOpenPhoto}
+          onClick={() => setViewerPostId(null)}
+        >
+          <div className="cm-viewer-card" onClick={(e) => e.stopPropagation()}>
+            <div>
+              {viewerPost.author_name ? (
+                <p className="cm-author" dir="auto">
+                  {viewerPost.author_name}
+                  {viewerPost.author_handle ? (
+                    <span dir="ltr"> @{viewerPost.author_handle}</span>
+                  ) : null}
+                </p>
+              ) : null}
+              {viewerPost.body ? <p className="cm-viewer-text">{viewerPost.body}</p> : null}
+            </div>
+            <figure>
+              {/* Complete and uncropped, text beside it (approved design). */}
+              <img
+                src={photoDisplayUrl(viewerPost.image_url as string)}
+                alt={viewerPost.image_alt ?? ''}
+              />
+            </figure>
+            <div className="cm-viewer-bar">
+              <button
+                type="button"
+                className="btn ghost"
+                disabled={viewerIndex <= 0}
+                onClick={() => setViewerPostId(photoPosts[viewerIndex - 1].id)}
+              >
+                {L.communityViewerPrev}
+              </button>
+              <button
+                type="button"
+                className="btn primary"
+                autoFocus
+                onClick={() => setViewerPostId(null)}
+              >
+                {L.communityViewerClose}
+              </button>
+              <button
+                type="button"
+                className="btn ghost"
+                disabled={viewerIndex >= photoPosts.length - 1}
+                onClick={() => setViewerPostId(photoPosts[viewerIndex + 1].id)}
+              >
+                {L.communityViewerNext}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

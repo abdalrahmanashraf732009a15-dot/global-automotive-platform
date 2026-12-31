@@ -21,6 +21,8 @@ import {
   MinLength,
 } from 'class-validator';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { MaybeAuthedRequest, OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
+import { requireSurfaceOpen } from '../config/surface-flags';
 import { CommunityService } from './community.service';
 import {
   CommunityComment,
@@ -59,8 +61,10 @@ class NewsletterDto {
 export class CommunityController {
   constructor(private readonly community: CommunityService) {}
   @Get('posts')
+  @UseGuards(OptionalJwtAuthGuard)
   @ApiOkResponse({ type: CommunityFeed })
   feed(
+    @Req() req: MaybeAuthedRequest,
     @Query('sort') sort?: string,
     @Query('limit') limit?: string,
     @Query('offset') offset?: string,
@@ -69,6 +73,7 @@ export class CommunityController {
       sort === 'top' ? 'top' : 'new',
       Number(limit ?? 30),
       Number(offset ?? 0),
+      req.user?.sub,
     );
   }
   @Post('posts')
@@ -84,9 +89,10 @@ export class CommunityController {
     return this.community.like(req.user.sub, id);
   }
   @Get('posts/:id/comments')
+  @UseGuards(OptionalJwtAuthGuard)
   @ApiOkResponse({ type: CommunityComment, isArray: true })
-  comments(@Param('id', ParseUUIDPipe) id: string) {
-    return this.community.comments(id);
+  comments(@Req() req: MaybeAuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
+    return this.community.comments(id, req.user?.sub);
   }
   @Post('posts/:id/comments')
   @UseGuards(JwtAuthGuard)
@@ -103,6 +109,23 @@ export class CommunityController {
   @ApiCreatedResponse({ type: SavedPost })
   save(@Req() req: AuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
     return this.community.save(req.user.sub, id);
+  }
+  /* Undoing a like/save belongs to the community-viewer surface: built for
+     branch review, hard-closed in production until the merge/publish
+     decision. Liking/saving themselves stay as they always were. */
+  @Delete('posts/:id/like')
+  @UseGuards(JwtAuthGuard)
+  @ApiOkResponse({ type: LikedPost })
+  unlike(@Req() req: AuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
+    requireSurfaceOpen('communityViewer');
+    return this.community.unlike(req.user.sub, id);
+  }
+  @Delete('posts/:id/save')
+  @UseGuards(JwtAuthGuard)
+  @ApiOkResponse({ type: SavedPost })
+  unsave(@Req() req: AuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
+    requireSurfaceOpen('communityViewer');
+    return this.community.unsave(req.user.sub, id);
   }
   @Post('posts/:id/report')
   @UseGuards(JwtAuthGuard)

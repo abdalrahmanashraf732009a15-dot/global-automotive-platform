@@ -32,6 +32,17 @@ test('production is hard-closed whatever the variables say', () => {
   assert.equal(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' }), false);
   assert.equal(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' }), false);
   assert.equal(surfaceOpen('communityViewer', { ...open, VERCEL_ENV: 'production' }), false);
+  /* An undeclared production runtime is production too; a declared
+     preview/private review deployment stays reviewable. */
+  assert.equal(surfaceOpen('garage', { ...open, NODE_ENV: 'production' }), false);
+  assert.equal(
+    surfaceOpen('garage', { ...open, NODE_ENV: 'production', VERCEL_ENV: 'preview' }),
+    true,
+  );
+  assert.equal(
+    surfaceOpen('garage', { ...open, NODE_ENV: 'production', GAP_PHASE: 'private' }),
+    true,
+  );
 });
 
 test('finance never opens by variable, on any deployment', () => {
@@ -57,6 +68,10 @@ test('public registration is hard-closed in production', () => {
   assert.equal(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', GAP_PHASE: 'public' }), false);
   assert.equal(
     publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', VERCEL_ENV: ' Production ' }),
+    false,
+  );
+  assert.equal(
+    publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', NODE_ENV: 'production' }),
     false,
   );
 });

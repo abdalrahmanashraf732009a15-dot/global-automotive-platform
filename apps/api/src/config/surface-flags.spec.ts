@@ -20,6 +20,16 @@ describe('surface flags (branch review, production closed)', () => {
     expect(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' })).toBe(false);
     expect(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' })).toBe(false);
     expect(surfaceOpen('communityViewer', { ...open, VERCEL_ENV: 'production' })).toBe(false);
+    /* An undeclared production runtime is production too: a copied variable
+       must not open a surface there. A declared preview/private review
+       deployment stays reviewable. */
+    expect(surfaceOpen('garage', { ...open, NODE_ENV: 'production' })).toBe(false);
+    expect(surfaceOpen('garage', { ...open, NODE_ENV: 'production', VERCEL_ENV: 'preview' })).toBe(
+      true,
+    );
+    expect(surfaceOpen('garage', { ...open, NODE_ENV: 'production', GAP_PHASE: 'private' })).toBe(
+      true,
+    );
   });
 
   it('refuse with a named code while closed', () => {
@@ -49,5 +59,8 @@ describe('public registration production lock', () => {
     expect(
       publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', VERCEL_ENV: ' Production ' }),
     ).toBe(false);
+    expect(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', NODE_ENV: 'production' })).toBe(
+      false,
+    );
   });
 });

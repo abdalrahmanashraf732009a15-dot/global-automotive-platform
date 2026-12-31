@@ -9,8 +9,9 @@
  *   - closed by default (no variable, or any value other than `open`);
  *   - open only where the deployment explicitly sets its variable to `open`
  *     (a branch preview / local review), and
- *   - hard-closed on a production deployment (`VERCEL_ENV=production` or
- *     `GAP_PHASE=public`) whatever the variable says, so an environment
+ *   - hard-closed on a production deployment (`VERCEL_ENV=production`,
+ *     `GAP_PHASE=public`, or an undeclared `NODE_ENV=production` runtime)
+ *     whatever the variable says, so an environment
  *     mistake cannot publish an unreviewed surface. Opening production later
  *     is a deliberate code change taken with the merge/publish decision.
  *
@@ -35,12 +36,22 @@ const ENV_OF: Record<SurfaceName, string> = {
 
 export type FlagEnv = Record<string, string | undefined>;
 
-/** True on a deployment that serves the public production site. */
+/**
+ * True on a deployment that serves the public production site.
+ *
+ * `VERCEL_ENV=production` and `GAP_PHASE=public` say so outright. A bare
+ * production runtime (`NODE_ENV=production`) that declares neither a Vercel
+ * environment nor a phase is also treated as production: an undeclared
+ * production process must not open a branch-review surface just because a
+ * variable was copied into its environment. A declared preview/private
+ * review deployment stays reviewable, which is where these surfaces open.
+ */
 export function isProductionDeployment(env: FlagEnv): boolean {
-  return (
-    (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production' ||
-    (env.GAP_PHASE ?? '').trim().toLowerCase() === 'public'
-  );
+  const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
+  const phase = (env.GAP_PHASE ?? '').trim().toLowerCase();
+  if (vercelEnv === 'production' || phase === 'public') return true;
+  if (vercelEnv !== '' || phase !== '') return false;
+  return (env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 }
 
 function explicitlyOpen(env: FlagEnv, name: string): boolean {

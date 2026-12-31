@@ -1,0 +1,218 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import PageShell from '@/components/PageShell';
+import { StateBlock } from '@/components/StateBlock';
+import { getPartOffer } from '@/lib/api';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  try {
+    const detail = await getPartOffer(id);
+    if (!detail) return {};
+    const o = detail.offer;
+    return {
+      title: String(o.market_name ?? ''),
+      description: `${o.manufacturer ?? ''} · ${o.manufacturer_number ?? o.oem_number ?? ''} · ${o.city ?? ''}`,
+    };
+  } catch {
+    return {};
+  }
+}
+
+/** One dealer offer: exact identity, fitments with explicit trust, photos,
+ *  sale data, dealer contact (no in-site payment), and other dealers' offers
+ *  for the same part definition. */
+export default async function PartOfferPage({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'partsMarket' });
+  const states = await getTranslations({ locale, namespace: 'states' });
+  let detail;
+  try {
+    detail = await getPartOffer(id);
+  } catch {
+    return (
+      <PageShell>
+        <StateBlock
+          kind="unavailable"
+          title={states('unavailableTitle')}
+          body={states('unavailableBody')}
+          actions={
+            <Link className="btn primary" href={`/${locale}/parts/offers/${id}`}>
+              {states('retry')}
+            </Link>
+          }
+        />
+      </PageShell>
+    );
+  }
+  if (!detail) notFound();
+  const o = detail.offer;
+  const s = (v: unknown) => (v === null || v === undefined || v === '' ? null : String(v));
+  const trustLabel = (level: unknown) =>
+    level === 'oem'
+      ? t('trustOem')
+      : level === 'reviewed'
+        ? t('trustReviewed')
+        : t('trustDealerClaim');
+  const guided = (o.guided_fields ?? {}) as Record<string, string>;
+
+  return (
+    <PageShell>
+      <article>
+        <h1>{s(o.market_name)}</h1>
+        <p>
+          {s(o.manufacturer)} · {s(o.part_model)} · {o.condition === 'used' ? t('used') : t('new')}{' '}
+          · {t('completeness', { score: Number(o.completeness ?? 0) })}
+        </p>
+        <p>
+          <strong>
+            {s(o.price_amount)} {s(o.currency_code)}
+          </strong>{' '}
+          · {s(o.city)}
+          {o.pickup_available ? ` · ${t('pickup')}` : ''}
+          {o.delivery_available ? ` · ${t('delivery')}` : ''}
+          {s(o.warranty) ? ` · ${t('warranty')}: ${s(o.warranty)}` : ''}
+        </p>
+        {s(o.expires_at) ? (
+          <p>{t('expires', { date: new Date(String(o.expires_at)).toLocaleDateString(locale) })}</p>
+        ) : null}
+
+        {detail.photos.length ? (
+          <section aria-label={t('photos')}>
+            <h2>{t('photos')}</h2>
+            <ul>
+              {detail.photos.map((photo, i) => (
+                <li key={i}>
+                  {/* Dealer-supplied photo URL; plain img because the host is the dealer's. */}
+                  <img src={photo.url} alt={photo.kind} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <dl>
+          {s(o.manufacturer_number) ? (
+            <>
+              <dt>{t('manufacturerNumber')}</dt>
+              <dd dir="ltr">{s(o.manufacturer_number)}</dd>
+            </>
+          ) : null}
+          {s(o.oem_number) ? (
+            <>
+              <dt>{t('oemNumber')}</dt>
+              <dd dir="ltr">{s(o.oem_number)}</dd>
+            </>
+          ) : null}
+          {Array.isArray(o.alternate_numbers) && o.alternate_numbers.length ? (
+            <>
+              <dt>{t('alternateNumbers')}</dt>
+              <dd dir="ltr">{(o.alternate_numbers as string[]).join(', ')}</dd>
+            </>
+          ) : null}
+          {s(o.country_of_origin) ? (
+            <>
+              <dt>{t('countryOfOrigin')}</dt>
+              <dd>{s(o.country_of_origin)}</dd>
+            </>
+          ) : null}
+          {s(o.manufacture_year) ? (
+            <>
+              <dt>{t('manufactureYear')}</dt>
+              <dd>{s(o.manufacture_year)}</dd>
+            </>
+          ) : null}
+          {Object.entries(guided).map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {s(o.description) ? <p dir="auto">{s(o.description)}</p> : null}
+        {s(o.notes) ? (
+          <p dir="auto">
+            {t('notes')}: {s(o.notes)}
+          </p>
+        ) : null}
+        {s(o.other_fitments) ? (
+          <p dir="auto">
+            {t('otherFitments')}: {s(o.other_fitments)}
+          </p>
+        ) : null}
+
+        <section>
+          <h2>{t('fitments')}</h2>
+          <ul>
+            {detail.fitments.map((fit, i) => (
+              <li key={i}>
+                {fit.is_exclusion ? `${t('exclusion')}: ` : ''}
+                {s(fit.car_brand)} {s(fit.car_model)}
+                {s(fit.year_from) || s(fit.year_to)
+                  ? ` ${s(fit.year_from) ?? ''}–${s(fit.year_to) ?? ''}`
+                  : ''}
+                {s(fit.generation) ? ` · ${s(fit.generation)}` : ''}
+                {s(fit.engine) ? ` · ${s(fit.engine)}` : ''}
+                {s(fit.trim) ? ` · ${s(fit.trim)}` : ''}
+                {s(fit.mounting_position) ? ` · ${s(fit.mounting_position)}` : ''} —{' '}
+                {trustLabel(fit.trust_level)}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>{t('contactDealer')}</h2>
+          <p>
+            {s(o.dealer_slug) ? (
+              <Link href={`/${locale}/parts/dealers/${s(o.dealer_slug)}`}>{s(o.dealer_name)}</Link>
+            ) : (
+              s(o.dealer_name)
+            )}
+            {s(o.dealer_city) ? ` · ${s(o.dealer_city)}` : ''}
+          </p>
+          {s(o.contact_phone) ? (
+            <p>
+              <a href={`tel:${s(o.contact_phone)}`}>{s(o.contact_phone)}</a>
+            </p>
+          ) : null}
+          {s(o.contact_whatsapp) ? (
+            <p>
+              <a href={`https://wa.me/${String(o.contact_whatsapp).replace(/[^0-9]/g, '')}`}>
+                {t('dealerWhatsapp')}: {s(o.contact_whatsapp)}
+              </a>
+            </p>
+          ) : null}
+        </section>
+
+        {detail.otherOffersForSamePart.length ? (
+          <section>
+            <h2>{t('samePartOffers')}</h2>
+            <ul>
+              {detail.otherOffersForSamePart.map((other, i) => (
+                <li key={i}>
+                  <Link href={`/${locale}/parts/offers/${s(other.id)}`}>
+                    {s(other.dealer_name)} · {s(other.city)} · {s(other.price_amount)}{' '}
+                    {s(other.currency_code)} ·{' '}
+                    {t('completeness', { score: Number(other.completeness ?? 0) })}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </article>
+    </PageShell>
+  );
+}

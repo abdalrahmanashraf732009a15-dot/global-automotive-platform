@@ -1,5 +1,12 @@
 import { Module } from '@nestjs/common';
+import { AuthModule } from '../auth/auth.module';
 import { DbModule } from '../db/db.module';
+import {
+  PartDealersController,
+  PartOffersAdminController,
+  PartOffersController,
+} from './parts-marketplace.controller';
+import { PartsMarketplaceService } from './parts-marketplace.service';
 import {
   PartBrandsController,
   PartCategoriesController,
@@ -8,15 +15,20 @@ import {
 import { PartsService } from './parts.service';
 
 /**
- * The read-only parts catalogue.
- *
- * Read-only is the whole surface: there is no write endpoint here, and nothing in
- * this module changes a row. The publication gate lives in PartsService and every
- * query in it carries the same predicate.
+ * Two surfaces: the read-only catalogue (PartsService, publication gate in SQL)
+ * and the dealer marketplace (PartsMarketplaceService: offers over shared part
+ * definitions, review before publishing, 30-day expiry, no in-site payment).
  */
 @Module({
-  imports: [DbModule],
-  controllers: [PartsController, PartBrandsController, PartCategoriesController],
-  providers: [PartsService],
+  imports: [DbModule, AuthModule],
+  controllers: [
+    PartsController,
+    PartBrandsController,
+    PartCategoriesController,
+    PartOffersController,
+    PartDealersController,
+    PartOffersAdminController,
+  ],
+  providers: [PartsService, PartsMarketplaceService],
 })
 export class PartsModule {}

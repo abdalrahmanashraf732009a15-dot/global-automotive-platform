@@ -1,0 +1,114 @@
+import { Type } from 'class-transformer';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsBoolean,
+  IsIn,
+  IsInt,
+  IsNumber,
+  IsObject,
+  IsOptional,
+  IsString,
+  Max,
+  MaxLength,
+  Min,
+  ValidateNested,
+} from 'class-validator';
+
+export class FitmentDto {
+  @IsString() @MaxLength(120) carBrand!: string;
+  @IsString() @MaxLength(160) carModel!: string;
+  @IsOptional() @IsInt() @Min(1950) @Max(2100) yearFrom?: number;
+  @IsOptional() @IsInt() @Min(1950) @Max(2100) yearTo?: number;
+  @IsOptional() @IsString() @MaxLength(120) generation?: string;
+  @IsOptional() @IsString() @MaxLength(160) engine?: string;
+  @IsOptional() @IsString() @MaxLength(160) trim?: string;
+  @IsOptional() @IsString() @MaxLength(120) mountingPosition?: string;
+  @IsOptional() @IsBoolean() isExclusion?: boolean;
+}
+
+export class PhotoDto {
+  @IsIn(['full', 'label', 'mounting', 'defect', 'other']) kind!:
+    'full' | 'label' | 'mounting' | 'defect' | 'other';
+  @IsString() @MaxLength(1000) url!: string;
+}
+
+/** Dealer submission: basic filters + exact identity fields + separate sale data. */
+export class CreateOfferDto {
+  // Basic classification
+  @IsString() @MaxLength(60) partTypeCode!: string;
+  // Exact identity, each in its own field
+  @IsString() @MaxLength(200) marketName!: string;
+  @IsString() @MaxLength(160) manufacturer!: string;
+  @IsOptional() @IsString() @MaxLength(160) partModel?: string;
+  @IsOptional() @IsString() @MaxLength(120) manufacturerNumber?: string;
+  @IsOptional() @IsString() @MaxLength(120) oemNumber?: string;
+  @IsOptional() @IsArray() @ArrayMaxSize(20) @IsString({ each: true }) alternateNumbers?: string[];
+  @IsOptional() @IsBoolean() noVisibleNumber?: boolean;
+  @IsOptional() @IsString() @MaxLength(80) countryOfOrigin?: string;
+  @IsOptional() @IsInt() @Min(1950) @Max(2100) manufactureYear?: number;
+  @IsOptional() @IsString() @MaxLength(4000) otherFitments?: string;
+  @IsOptional() @IsString() @MaxLength(4000) notes?: string;
+  @IsOptional() @IsString() @MaxLength(8000) description?: string;
+  /** 3-6 guided fields for the type; values are choose-or-write. */
+  @IsOptional() @IsObject() guidedFields?: Record<string, string>;
+  @IsArray()
+  @ArrayMaxSize(30)
+  @ValidateNested({ each: true })
+  @Type(() => FitmentDto)
+  fitments!: FitmentDto[];
+  @IsArray()
+  @ArrayMaxSize(12)
+  @ValidateNested({ each: true })
+  @Type(() => PhotoDto)
+  photos!: PhotoDto[];
+  // Sale data, separate from the definition. No payment/commission this phase.
+  @IsIn(['new', 'used']) condition!: 'new' | 'used';
+  @IsOptional() @IsInt() @Min(0) @Max(100000) quantity?: number;
+  @IsNumber() @Min(0) priceAmount!: number;
+  @IsOptional() @IsString() @MaxLength(3) currencyCode?: string;
+  @IsString() @MaxLength(120) city!: string;
+  @IsOptional() @IsBoolean() pickupAvailable?: boolean;
+  @IsOptional() @IsBoolean() deliveryAvailable?: boolean;
+  @IsOptional() @IsString() @MaxLength(500) deliveryNote?: string;
+  @IsOptional() @IsString() @MaxLength(200) warranty?: string;
+  @IsString() @MaxLength(60) contactPhone!: string;
+  @IsOptional() @IsString() @MaxLength(60) contactWhatsapp?: string;
+  /** true = save as draft only; default submits straight into review. */
+  @IsOptional() @IsBoolean() saveAsDraft?: boolean;
+}
+
+export class SearchOffersDto {
+  @IsOptional() @IsString() @MaxLength(200) q?: string;
+  @IsOptional() @IsString() @MaxLength(60) type?: string;
+  @IsOptional() @IsString() @MaxLength(120) carBrand?: string;
+  @IsOptional() @IsString() @MaxLength(160) carModel?: string;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1950) @Max(2100) year?: number;
+  @IsOptional() @IsString() @MaxLength(160) engine?: string;
+  @IsOptional() @IsString() @MaxLength(160) trim?: string;
+  @IsOptional() @IsString() @MaxLength(120) mountingPosition?: string;
+  @IsOptional() @IsString() @MaxLength(120) city?: string;
+  @IsOptional() @IsIn(['new', 'used']) condition?: 'new' | 'used';
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) take?: number;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(0) skip?: number;
+}
+
+export class ReviewOfferDto {
+  @IsIn(['approve', 'reject', 'suspend']) action!: 'approve' | 'reject' | 'suspend';
+  @IsOptional() @IsString() @MaxLength(1000) note?: string;
+  /** Reviewer confirms the OEM number against the part: raises trust to `oem`. */
+  @IsOptional() @IsBoolean() oemChecked?: boolean;
+}
+
+export class DealerProfileDto {
+  @IsString() @MaxLength(160) displayName!: string;
+  @IsOptional() @IsString() @MaxLength(120) city?: string;
+  @IsOptional() @IsString() @MaxLength(500) address?: string;
+  @IsOptional() @IsString() @MaxLength(60) phone?: string;
+  @IsOptional() @IsString() @MaxLength(60) whatsapp?: string;
+  @IsOptional() @IsString() @MaxLength(2000) description?: string;
+}
+
+export class ReviewDealerDto {
+  @IsIn(['approve', 'suspend']) action!: 'approve' | 'suspend';
+}

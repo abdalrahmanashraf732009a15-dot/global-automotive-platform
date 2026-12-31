@@ -51,6 +51,7 @@ import { LicensesModule } from './licenses/licenses.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
 import { MediaModule } from './media/media.module';
 import { PartsModule } from './parts/parts.module';
+import { ServiceCentersModule } from './service-centers/service-centers.module';
 import { PushModule } from './push/push.module';
 import { SearchModule } from './search/search.module';
 import { SecurityModule } from './security/security.module';
@@ -121,6 +122,7 @@ export class AppModule implements NestModule {
         LicensesModule,
         MonitoringModule,
         PartsModule,
+        ServiceCentersModule,
         MarketplaceModule,
         CommunityModule,
         BuildsModule,

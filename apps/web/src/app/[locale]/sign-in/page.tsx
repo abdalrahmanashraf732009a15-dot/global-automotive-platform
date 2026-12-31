@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BrandMark } from '@/components/BrandMark';
 import { SignInCard } from './SignInCard';
 import workshops from '@/data/workshops.json';
-import dealers from '@/data/dealers.json';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -34,7 +33,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const f = await getTranslations('footer');
 
   const workshopCount = Array.isArray(workshops) ? workshops.length : 0;
-  const dealerCount = Array.isArray(dealers) ? dealers.length : 0;
 
   return (
     <main className="auth">
@@ -54,10 +52,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <li>
             <b dir="ltr">{workshopCount.toLocaleString('en-US')}</b>
             <span>{t('statWorkshops')}</span>
-          </li>
-          <li>
-            <b dir="ltr">{dealerCount.toLocaleString('en-US')}</b>
-            <span>{t('statDealers')}</span>
           </li>
         </ul>
       </aside>

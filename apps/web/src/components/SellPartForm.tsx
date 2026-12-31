@@ -1,0 +1,348 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
+import type { PartTypeOption } from '@/lib/api';
+
+/**
+ * The dealer sell form, in the order the system thinks: dealer profile, a few
+ * basic filters (type + cars, with exclusions), the exact identity in separate
+ * fields, the type's 3-6 guided fields (choose-or-write), directed photos
+ * (full / label / mounting, defect for used; minimum 3), then sale data kept
+ * apart from the definition. Submitting sends the offer to review; nothing
+ * publishes from this form directly.
+ */
+
+interface Fitment {
+  carBrand: string;
+  carModel: string;
+  yearFrom: string;
+  yearTo: string;
+  generation: string;
+  engine: string;
+  trim: string;
+  mountingPosition: string;
+  isExclusion: boolean;
+}
+interface Photo {
+  kind: string;
+  url: string;
+}
+
+const emptyFitment = (): Fitment => ({
+  carBrand: '',
+  carModel: '',
+  yearFrom: '',
+  yearTo: '',
+  generation: '',
+  engine: '',
+  trim: '',
+  mountingPosition: '',
+  isExclusion: false,
+});
+
+export function SellPartForm({ types, locale }: { types: PartTypeOption[]; locale: string }) {
+  const t = useTranslations('partsMarket');
+  const [typeCode, setTypeCode] = useState(types[0]?.code ?? '');
+  const type = useMemo(() => types.find((x) => x.code === typeCode), [types, typeCode]);
+  const [guided, setGuided] = useState<Record<string, string>>({});
+  const [fitments, setFitments] = useState<Fitment[]>([emptyFitment()]);
+  const [photos, setPhotos] = useState<Photo[]>([
+    { kind: 'full', url: '' },
+    { kind: 'label', url: '' },
+    { kind: 'mounting', url: '' },
+  ]);
+  const [state, setState] = useState<'idle' | 'sending' | 'review' | 'draft' | 'error'>('idle');
+
+  const field = (label: string, name: string, required = false, typeAttr = 'text') => (
+    <label>
+      {label}
+      <input name={name} required={required} type={typeAttr} />
+    </label>
+  );
+
+  async function submit(event: React.FormEvent<HTMLFormElement>, saveAsDraft: boolean) {
+    event.preventDefault();
+    setState('sending');
+    const form = new FormData(event.currentTarget);
+    const get = (k: string) => String(form.get(k) ?? '').trim();
+    const headers = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
+    try {
+      const dealer = await fetch('/api/part-offers/dealer', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          displayName: get('dealerName'),
+          city: get('dealerCity') || undefined,
+          phone: get('dealerPhone') || undefined,
+          whatsapp: get('dealerWhatsapp') || undefined,
+        }),
+      });
+      if (!dealer.ok) throw new Error('dealer');
+      const offer = await fetch('/api/part-offers/offer', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          partTypeCode: typeCode,
+          marketName: get('marketName'),
+          manufacturer: get('manufacturer'),
+          partModel: get('partModel') || undefined,
+          manufacturerNumber: get('manufacturerNumber') || undefined,
+          oemNumber: get('oemNumber') || undefined,
+          alternateNumbers: get('alternateNumbers')
+            .split(/[,،]/)
+            .map((s) => s.trim())
+            .filter(Boolean),
+          noVisibleNumber: form.get('noVisibleNumber') === 'on',
+          countryOfOrigin: get('countryOfOrigin') || undefined,
+          manufactureYear: get('manufactureYear') ? Number(get('manufactureYear')) : undefined,
+          otherFitments: get('otherFitments') || undefined,
+          notes: get('notes') || undefined,
+          description: get('description') || undefined,
+          guidedFields: Object.fromEntries(Object.entries(guided).filter(([, v]) => v.trim())),
+          fitments: fitments.map((f) => ({
+            carBrand: f.carBrand,
+            carModel: f.carModel,
+            yearFrom: f.yearFrom ? Number(f.yearFrom) : undefined,
+            yearTo: f.yearTo ? Number(f.yearTo) : undefined,
+            generation: f.generation || undefined,
+            engine: f.engine || undefined,
+            trim: f.trim || undefined,
+            mountingPosition: f.mountingPosition || guided.mountingPosition || undefined,
+            isExclusion: f.isExclusion,
+          })),
+          photos: photos.filter((p) => p.url.trim()),
+          condition: get('condition') || 'new',
+          quantity: get('quantity') ? Number(get('quantity')) : undefined,
+          priceAmount: Number(get('priceAmount')),
+          city: get('saleCity'),
+          pickupAvailable: form.get('pickupAvailable') === 'on',
+          deliveryAvailable: form.get('deliveryAvailable') === 'on',
+          deliveryNote: get('deliveryNote') || undefined,
+          warranty: get('warranty') || undefined,
+          contactPhone: get('contactPhone'),
+          contactWhatsapp: get('contactWhatsapp') || undefined,
+          saveAsDraft,
+        }),
+      });
+      if (!offer.ok) throw new Error('offer');
+      setState(saveAsDraft ? 'draft' : 'review');
+    } catch {
+      setState('error');
+    }
+  }
+
+  return (
+    <form onSubmit={(e) => submit(e, false)}>
+      <fieldset>
+        <legend>{t('dealerProfile')}</legend>
+        {field(t('dealerName'), 'dealerName', true)}
+        {field(t('dealerCity'), 'dealerCity')}
+        {field(t('dealerPhone'), 'dealerPhone')}
+        {field(t('dealerWhatsapp'), 'dealerWhatsapp')}
+      </fieldset>
+
+      <fieldset>
+        <legend>{t('basicFilters')}</legend>
+        <label>
+          {t('type')}
+          <select
+            value={typeCode}
+            onChange={(e) => {
+              setTypeCode(e.target.value);
+              setGuided({});
+            }}
+            required
+          >
+            {types.map((x) => (
+              <option key={x.code} value={x.code}>
+                {locale === 'ar' ? x.nameAr : x.nameEn}
+              </option>
+            ))}
+          </select>
+        </label>
+        {fitments.map((fit, i) => (
+          <div key={i}>
+            {(
+              ['carBrand', 'carModel', 'generation', 'engine', 'trim', 'mountingPosition'] as const
+            ).map((key) => (
+              <label key={key}>
+                {t(key)}
+                <input
+                  value={fit[key]}
+                  required={key === 'carBrand' || key === 'carModel'}
+                  onChange={(e) =>
+                    setFitments(
+                      fitments.map((f, j) => (j === i ? { ...f, [key]: e.target.value } : f)),
+                    )
+                  }
+                />
+              </label>
+            ))}
+            <label>
+              {t('yearFrom')}
+              <input
+                type="number"
+                value={fit.yearFrom}
+                onChange={(e) =>
+                  setFitments(
+                    fitments.map((f, j) => (j === i ? { ...f, yearFrom: e.target.value } : f)),
+                  )
+                }
+              />
+            </label>
+            <label>
+              {t('yearTo')}
+              <input
+                type="number"
+                value={fit.yearTo}
+                onChange={(e) =>
+                  setFitments(
+                    fitments.map((f, j) => (j === i ? { ...f, yearTo: e.target.value } : f)),
+                  )
+                }
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={fit.isExclusion}
+                onChange={(e) =>
+                  setFitments(
+                    fitments.map((f, j) => (j === i ? { ...f, isExclusion: e.target.checked } : f)),
+                  )
+                }
+              />
+              {t('exclusionToggle')}
+            </label>
+          </div>
+        ))}
+        <button type="button" onClick={() => setFitments([...fitments, emptyFitment()])}>
+          {t('addCar')}
+        </button>
+      </fieldset>
+
+      <fieldset>
+        <legend>{t('exactFields')}</legend>
+        {field(t('marketName'), 'marketName', true)}
+        {field(t('manufacturer'), 'manufacturer', true)}
+        {field(t('partModel'), 'partModel')}
+        {field(t('manufacturerNumber'), 'manufacturerNumber')}
+        {field(t('oemNumber'), 'oemNumber')}
+        {field(t('alternateNumbers'), 'alternateNumbers')}
+        <label>
+          <input type="checkbox" name="noVisibleNumber" /> {t('noVisibleNumber')}
+        </label>
+        {field(t('countryOfOrigin'), 'countryOfOrigin')}
+        {field(t('manufactureYear'), 'manufactureYear', false, 'number')}
+        {field(t('otherFitments'), 'otherFitments')}
+        {field(t('notes'), 'notes')}
+        <label>
+          {t('description')}
+          <textarea name="description" rows={4} />
+        </label>
+      </fieldset>
+
+      {type ? (
+        <fieldset>
+          <legend>
+            {t('guidedFields')} — {t('chooseOrWrite')}
+          </legend>
+          {type.guidedFields.map((g) => (
+            <label key={g.key}>
+              {locale === 'ar' ? g.labelAr : g.labelEn}
+              <input
+                list={`guided-${g.key}`}
+                value={guided[g.key] ?? ''}
+                onChange={(e) => setGuided({ ...guided, [g.key]: e.target.value })}
+              />
+              <datalist id={`guided-${g.key}`}>
+                {g.suggestions.map((s) => (
+                  <option key={s} value={s} />
+                ))}
+              </datalist>
+            </label>
+          ))}
+        </fieldset>
+      ) : null}
+
+      <fieldset>
+        <legend>{t('photosTitle')}</legend>
+        {photos.map((photo, i) => (
+          <div key={i}>
+            <label>
+              {t('photoKind')}
+              <select
+                value={photo.kind}
+                onChange={(e) =>
+                  setPhotos(photos.map((p, j) => (j === i ? { ...p, kind: e.target.value } : p)))
+                }
+              >
+                <option value="full">{t('photoFull')}</option>
+                <option value="label">{t('photoLabel')}</option>
+                <option value="mounting">{t('photoMounting')}</option>
+                <option value="defect">{t('photoDefect')}</option>
+                <option value="other">{t('photoOther')}</option>
+              </select>
+            </label>
+            <label>
+              {t('photoUrl')}
+              <input
+                type="url"
+                value={photo.url}
+                required={i < 3}
+                onChange={(e) =>
+                  setPhotos(photos.map((p, j) => (j === i ? { ...p, url: e.target.value } : p)))
+                }
+              />
+            </label>
+          </div>
+        ))}
+        <button type="button" onClick={() => setPhotos([...photos, { kind: 'other', url: '' }])}>
+          {t('addPhoto')}
+        </button>
+      </fieldset>
+
+      <fieldset>
+        <legend>{t('saleData')}</legend>
+        <label>
+          {t('condition')}
+          <select name="condition" defaultValue="new">
+            <option value="new">{t('new')}</option>
+            <option value="used">{t('used')}</option>
+          </select>
+        </label>
+        {field(t('quantity'), 'quantity', false, 'number')}
+        {field(t('priceAmount'), 'priceAmount', true, 'number')}
+        {field(t('saleCity'), 'saleCity', true)}
+        <label>
+          <input type="checkbox" name="pickupAvailable" defaultChecked /> {t('pickup')}
+        </label>
+        <label>
+          <input type="checkbox" name="deliveryAvailable" /> {t('delivery')}
+        </label>
+        {field(t('deliveryNote'), 'deliveryNote')}
+        {field(t('warranty'), 'warranty')}
+        {field(t('contactPhone'), 'contactPhone', true)}
+        {field(t('contactWhatsapp'), 'contactWhatsapp')}
+      </fieldset>
+
+      <button type="submit" disabled={state === 'sending'}>
+        {t('submitReview')}
+      </button>
+      <button
+        type="button"
+        disabled={state === 'sending'}
+        onClick={(e) => {
+          const form = (e.currentTarget as HTMLButtonElement).form;
+          if (form) void submit({ preventDefault: () => {}, currentTarget: form } as never, true);
+        }}
+      >
+        {t('saveDraft')}
+      </button>
+      {state === 'review' ? <p role="status">{t('submitted')}</p> : null}
+      {state === 'draft' ? <p role="status">{t('savedDraft')}</p> : null}
+      {state === 'error' ? <p role="alert">{t('submitError')}</p> : null}
+    </form>
+  );
+}

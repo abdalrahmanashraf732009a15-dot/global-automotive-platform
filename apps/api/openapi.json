@@ -1173,6 +1173,114 @@
         ]
       }
     },
+    "/api/v1/admin/part-offers/dealers/queue": {
+      "get": {
+        "operationId": "PartOffersAdminController_dealerQueue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/dealers/{id}/review": {
+      "post": {
+        "operationId": "PartOffersAdminController_reviewDealer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewDealerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/expire-stale": {
+      "post": {
+        "operationId": "PartOffersAdminController_expireStale",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/review-queue": {
+      "get": {
+        "operationId": "PartOffersAdminController_queue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/{id}/review": {
+      "post": {
+        "operationId": "PartOffersAdminController_review",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewOfferDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
     "/api/v1/admin/review/summary": {
       "get": {
         "operationId": "AdminController_reviewSummary",
@@ -2686,6 +2794,234 @@
         },
         "tags": [
           "parts"
+        ]
+      }
+    },
+    "/api/v1/part-dealers/me": {
+      "post": {
+        "operationId": "PartDealersController_profile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DealerProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-dealers/me/offers": {
+      "get": {
+        "operationId": "PartDealersController_myOffers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-dealers/{slug}": {
+      "get": {
+        "operationId": "PartDealersController_dealer",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers": {
+      "post": {
+        "operationId": "PartOffersController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/search": {
+      "get": {
+        "operationId": "PartOffersController_search",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/suggestions": {
+      "get": {
+        "operationId": "PartOffersController_suggestions",
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/types": {
+      "get": {
+        "operationId": "PartOffersController_types",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}": {
+      "get": {
+        "operationId": "PartOffersController_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}/confirm-availability": {
+      "post": {
+        "operationId": "PartOffersController_confirm",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}/sold": {
+      "post": {
+        "operationId": "PartOffersController_sold",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}/submit": {
+      "post": {
+        "operationId": "PartOffersController_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "parts-marketplace"
         ]
       }
     },
@@ -5029,6 +5365,10 @@
           "body"
         ]
       },
+      "CreateOfferDto": {
+        "type": "object",
+        "properties": {}
+      },
       "CurrencyItem": {
         "type": "object",
         "properties": {
@@ -5075,6 +5415,10 @@
         "required": [
           "currencies"
         ]
+      },
+      "DealerProfileDto": {
+        "type": "object",
+        "properties": {}
       },
       "ErrorResponse": {
         "type": "object",
@@ -6367,6 +6711,14 @@
           "id",
           "status"
         ]
+      },
+      "ReviewDealerDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "ReviewOfferDto": {
+        "type": "object",
+        "properties": {}
       },
       "ReviewQueue": {
         "type": "object",

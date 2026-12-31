@@ -1,0 +1,44 @@
+import { NextResponse } from 'next/server';
+import { apiWithAuth, csrfOk } from '@/lib/server-auth';
+
+/**
+ * Authenticated proxy for dealer writes (dealer profile, create/submit/
+ * confirm/sold an offer). The session cookie stays HttpOnly on this origin;
+ * the API decides who may write. Writes require X-Requested-With, which a
+ * cross-site form cannot set without a CORS preflight.
+ *
+ * Path mapping: /api/part-offers/dealer -> API /part-dealers/me;
+ * /api/part-offers/offer -> API /part-offers; /api/part-offers/offer/:id/:action
+ * -> API /part-offers/:id/:action.
+ */
+async function proxy(req: Request, path: string[]) {
+  if (req.method !== 'GET' && !csrfOk(req))
+    return NextResponse.json({ code: 'CSRF' }, { status: 403 });
+  let apiPath: string;
+  if (path[0] === 'dealer') apiPath = '/part-dealers/me';
+  else if (path[0] === 'my-offers') apiPath = '/part-dealers/me/offers';
+  else if (path[0] === 'offer')
+    apiPath = `/part-offers${path.length > 1 ? `/${path.slice(1).join('/')}` : ''}`;
+  else return NextResponse.json({ code: 'NOT_FOUND' }, { status: 404 });
+  const body = req.method === 'GET' ? undefined : await req.text();
+  let res: Response;
+  try {
+    res = await apiWithAuth(apiPath, { method: req.method, body });
+  } catch {
+    return NextResponse.json({ code: 'API_UNREACHABLE' }, { status: 502 });
+  }
+  const text = await res.text();
+  return new NextResponse(text, {
+    status: res.status,
+    headers: { 'Content-Type': res.headers.get('content-type') ?? 'application/json' },
+  });
+}
+
+type Ctx = { params: Promise<{ path: string[] }> };
+
+export async function GET(req: Request, ctx: Ctx) {
+  return proxy(req, (await ctx.params).path);
+}
+export async function POST(req: Request, ctx: Ctx) {
+  return proxy(req, (await ctx.params).path);
+}

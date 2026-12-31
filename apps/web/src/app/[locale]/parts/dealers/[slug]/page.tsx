@@ -1,0 +1,106 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import PageShell from '@/components/PageShell';
+import { StateBlock } from '@/components/StateBlock';
+import { getPartDealer } from '@/lib/api';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  try {
+    const page = await getPartDealer(slug);
+    if (!page) return {};
+    return {
+      title: String(page.dealer.display_name ?? ''),
+      description: String(page.dealer.description ?? ''),
+    };
+  } catch {
+    return {};
+  }
+}
+
+/** Public page of an approved parts dealer, with only their live offers. */
+export default async function PartDealerPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'partsMarket' });
+  const states = await getTranslations({ locale, namespace: 'states' });
+  let page;
+  try {
+    page = await getPartDealer(slug);
+  } catch {
+    return (
+      <PageShell>
+        <StateBlock
+          kind="unavailable"
+          title={states('unavailableTitle')}
+          body={states('unavailableBody')}
+          actions={
+            <Link className="btn primary" href={`/${locale}/parts/dealers/${slug}`}>
+              {states('retry')}
+            </Link>
+          }
+        />
+      </PageShell>
+    );
+  }
+  if (!page) notFound();
+  const d = page.dealer;
+  const s = (v: unknown) => (v === null || v === undefined || v === '' ? null : String(v));
+
+  return (
+    <PageShell>
+      <h1>{s(d.display_name)}</h1>
+      <p>
+        {[s(d.city), s(d.address)].filter(Boolean).join(' · ')}
+        {s(d.phone) ? (
+          <>
+            {' · '}
+            <a href={`tel:${s(d.phone)}`}>{s(d.phone)}</a>
+          </>
+        ) : null}
+        {s(d.whatsapp) ? (
+          <>
+            {' · '}
+            <a href={`https://wa.me/${String(d.whatsapp).replace(/[^0-9]/g, '')}`}>
+              {s(d.whatsapp)}
+            </a>
+          </>
+        ) : null}
+      </p>
+      {s(d.description) ? <p dir="auto">{s(d.description)}</p> : null}
+
+      <h2>
+        {t('dealerOffers')} ({page.offerCount})
+      </h2>
+      {page.offers.length === 0 ? (
+        <StateBlock kind="empty" title={t('noDealerOffers')} body="" />
+      ) : (
+        <ul>
+          {page.offers.map((offer, i) => (
+            <li key={i}>
+              <Link href={`/${locale}/parts/offers/${s(offer.id)}`}>{s(offer.market_name)}</Link>
+              <p>
+                {s(offer.manufacturer)} · {s(offer.part_model)} ·{' '}
+                {s(offer.manufacturer_number) ?? s(offer.oem_number)} · {s(offer.city)} ·{' '}
+                <strong>
+                  {s(offer.price_amount)} {s(offer.currency_code)}
+                </strong>{' '}
+                · {t('completeness', { score: Number(offer.completeness ?? 0) })}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </PageShell>
+  );
+}

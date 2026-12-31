@@ -31,6 +31,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations('pages.signUp');
   const f = await getTranslations('footer');
+  const v = await getTranslations('vision');
 
   return (
     <main className="auth">
@@ -88,7 +89,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
 
         <p className="auth-note" id="signup-closed">
-          {t('haveAccount')} <Link href={`/${locale}/sign-in`}>{t('signIn')}</Link>
+          {v('authHaveAccount')} <Link href={`/${locale}/sign-in`}>{v('authLogin')}</Link>
         </p>
 
         <p className="auth-legal">

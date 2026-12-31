@@ -6,6 +6,7 @@ import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadParts } from '@/lib/parts-catalogue';
 import { categoryNameKey, genericNameKey } from '@/lib/part-labels';
+import { listPartTypes, searchPartOffers } from '@/lib/api';
 
 /** One page of the list. The API's own ceiling is 24 for this route, and the page asks
  *  for exactly that so the pager's arithmetic matches what came back. */
@@ -97,10 +98,49 @@ export default async function PartsPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ brand?: string; category?: string; page?: string }>;
+  searchParams: Promise<{
+    brand?: string;
+    category?: string;
+    page?: string;
+    q?: string;
+    type?: string;
+    carBrand?: string;
+    carModel?: string;
+    year?: string;
+    city?: string;
+    condition?: string;
+  }>;
 }) {
   const { locale } = await params;
-  const { brand, category, page: pageParam } = await searchParams;
+  const {
+    brand,
+    category,
+    page: pageParam,
+    q,
+    type,
+    carBrand,
+    carModel,
+    year,
+    city,
+    condition,
+  } = await searchParams;
+  const market = await getTranslations({ locale, namespace: 'partsMarket' });
+  const searching = Boolean(q || type || carBrand || carModel || year || city || condition);
+  const [partTypes, offers] = await Promise.all([
+    listPartTypes().catch(() => []),
+    searching
+      ? searchPartOffers({
+          q,
+          type,
+          carBrand,
+          carModel,
+          year: year ? Number(year) : undefined,
+          city,
+          condition,
+          take: 24,
+        }).catch(() => null)
+      : Promise.resolve(null),
+  ]);
   const t = await getTranslations({ locale, namespace: 'parts' });
   const states = await getTranslations({ locale, namespace: 'states' });
   const page = Math.max(1, Number.parseInt(pageParam ?? '1', 10) || 1);
@@ -157,6 +197,97 @@ export default async function PartsPage({
     <PageShell>
       <h1>{t('title')}</h1>
       <p>{t('lead')}</p>
+
+      <section aria-label={market('searchTitle')}>
+        <h2>{market('searchTitle')}</h2>
+        <p>{market('searchLead')}</p>
+        <p>
+          <Link className="btn primary" href={`/${locale}/parts/sell`}>
+            {market('sellCta')}
+          </Link>
+        </p>
+        <form method="get" action={`/${locale}/parts`}>
+          <label>
+            {market('q')}
+            <input name="q" defaultValue={q ?? ''} placeholder={market('qPlaceholder')} />
+          </label>
+          <label>
+            {market('type')}
+            <select name="type" defaultValue={type ?? ''}>
+              <option value="">{market('allTypes')}</option>
+              {partTypes.map((x) => (
+                <option key={x.code} value={x.code}>
+                  {locale === 'ar' ? x.nameAr : x.nameEn}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {market('carBrand')}
+            <input name="carBrand" defaultValue={carBrand ?? ''} />
+          </label>
+          <label>
+            {market('carModel')}
+            <input name="carModel" defaultValue={carModel ?? ''} />
+          </label>
+          <label>
+            {market('year')}
+            <input name="year" type="number" defaultValue={year ?? ''} />
+          </label>
+          <label>
+            {market('city')}
+            <input name="city" defaultValue={city ?? ''} />
+          </label>
+          <label>
+            {market('condition')}
+            <select name="condition" defaultValue={condition ?? ''}>
+              <option value="">{market('allTypes')}</option>
+              <option value="new">{market('new')}</option>
+              <option value="used">{market('used')}</option>
+            </select>
+          </label>
+          <button type="submit">{market('search')}</button>
+        </form>
+        {searching ? (
+          offers && offers.items.length ? (
+            <>
+              <p>{market('offersFound', { count: offers.total })}</p>
+              <ul>
+                {offers.items.map((offer) => (
+                  <li key={offer.id}>
+                    <Link href={`/${locale}/parts/offers/${offer.id}`}>{offer.market_name}</Link>
+                    <p>
+                      {offer.manufacturer} · {offer.part_model} ·{' '}
+                      {offer.manufacturer_number ?? offer.oem_number} · {offer.city} ·{' '}
+                      <strong>
+                        {offer.price_amount} {offer.currency_code}
+                      </strong>{' '}
+                      · {market('completeness', { score: offer.completeness })} ·{' '}
+                      {offer.trustLevel === 'oem'
+                        ? market('trustOem')
+                        : offer.trustLevel === 'reviewed'
+                          ? market('trustReviewed')
+                          : market('trustDealerClaim')}
+                      {offer.exact_number_match ? ` · ${market('exactNumber')}` : ''} ·{' '}
+                      {offer.dealer_slug ? (
+                        <Link href={`/${locale}/parts/dealers/${offer.dealer_slug}`}>
+                          {offer.dealer_name}
+                        </Link>
+                      ) : (
+                        offer.dealer_name
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <StateBlock kind="empty" title={market('noOffers')} body="" />
+          )
+        ) : null}
+      </section>
+
+      <h2>{market('catalogueTitle')}</h2>
 
       <nav aria-label={t('filters')}>
         <p>{t('brand')}</p>

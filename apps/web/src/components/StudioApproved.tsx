@@ -1,0 +1,581 @@
+'use client';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
+import type { StudioViewerLabels } from './StudioViewer';
+import {
+  STUDIO_CATEGORIES,
+  STUDIO_DEFAULTS,
+  type StudioCategory,
+  type StudioOption,
+} from '@/lib/3d/studio-approved-catalog';
+
+const StudioViewer = dynamic(() => import('./StudioViewer'), {
+  ssr: false,
+  loading: () => <div className="studio-approved-loading" aria-hidden="true" />,
+});
+
+export type StudioLabels = Record<string, string>;
+
+function optionOf(cat: StudioCategory, id: string | undefined): StudioOption {
+  return cat.options.find((o) => o.id === id) ?? cat.options[0];
+}
+
+/**
+ * Approved 3D Studio (2026-12-31): a separate full-screen section with no
+ * site header/footer, modification categories in a bottom dock, and the
+ * selected category's details in a panel on the physical left (a bottom
+ * sheet on mobile). No car-photo strip anywhere. Every category offers
+ * many options and choosing one changes the car on the stage immediately.
+ * The real three.js viewer stays available at ?viewer=1.
+ */
+export function StudioApproved({
+  locale,
+  labels: L,
+  car,
+  viewerLabels,
+}: {
+  locale: string;
+  labels: StudioLabels;
+  car: string | null;
+  viewerLabels: StudioViewerLabels;
+}) {
+  const ar = locale === 'ar';
+  const [model, setModel] = useState<string | null>(car);
+  const [viewer, setViewer] = useState(false);
+  const [activeCat, setActiveCat] = useState<string | null>('paint');
+  const [panelOpen, setPanelOpen] = useState(true);
+  const [query, setQuery] = useState('');
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [customColor, setCustomColor] = useState<string | null>(null);
+  const [selections, setSelections] = useState<Record<string, string>>({ ...STUDIO_DEFAULTS });
+  const [past, setPast] = useState<Record<string, string>[]>([]);
+  const [future, setFuture] = useState<Record<string, string>[]>([]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setViewer(params.get('viewer') === '1');
+    const design = params.get('d');
+    if (design) {
+      try {
+        const parsed = JSON.parse(decodeURIComponent(atob(design))) as Record<string, string>;
+        setSelections({ ...STUDIO_DEFAULTS, ...parsed });
+        if (!car) setModel('coupe');
+      } catch {
+        /* a malformed design link falls back to the chooser/defaults */
+      }
+    }
+  }, []);
+
+  const cat = STUDIO_CATEGORIES.find((c) => c.id === activeCat) ?? null;
+  const chosen = useMemo(() => {
+    const map: Record<string, StudioOption> = {};
+    for (const c of STUDIO_CATEGORIES) map[c.id] = optionOf(c, selections[c.id]);
+    return map;
+  }, [selections]);
+
+  function apply(next: Record<string, string>) {
+    setPast((p) => [...p.slice(-49), selections]);
+    setFuture([]);
+    setSelections(next);
+  }
+
+  function pick(catId: string, optionId: string) {
+    if (catId === 'paint') setCustomColor(null);
+    apply({ ...selections, [catId]: optionId });
+  }
+
+  function undo() {
+    const prev = past[past.length - 1];
+    if (!prev) return;
+    setFuture((f) => [selections, ...f]);
+    setPast(past.slice(0, -1));
+    setSelections(prev);
+  }
+  function redo() {
+    const next = future[0];
+    if (!next) return;
+    setPast((p) => [...p, selections]);
+    setFuture(future.slice(1));
+    setSelections(next);
+  }
+
+  async function share() {
+    const token = btoa(encodeURIComponent(JSON.stringify(selections)));
+    const url = `${window.location.origin}/${locale}/studio?car=${model ?? 'coupe'}&d=${token}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'VISION 3D Studio', url });
+        return;
+      }
+      throw new Error('no-share');
+    } catch {
+      try {
+        await navigator.clipboard.writeText(url);
+        setNotice(L.studioCopied);
+      } catch {
+        setNotice(url);
+      }
+    }
+  }
+
+  function save() {
+    try {
+      const raw = localStorage.getItem('vision.studio.designs.v2');
+      const list = raw ? (JSON.parse(raw) as unknown[]) : [];
+      list.push({ model, selections, customColor, savedAt: Date.now() });
+      localStorage.setItem('vision.studio.designs.v2', JSON.stringify(list));
+      setNotice(L.studioSaved);
+    } catch {
+      setNotice(L.studioSaved);
+    }
+  }
+
+  /* ---- Car selection first (entry from home / header) ---- */
+  if (!model && !viewer) {
+    return (
+      <div className="studio-approved studio-chooser">
+        <div className="studio-chooser-bar">
+          <b>VISION 3D</b>
+          <Link className="btn ghost" href={`/${locale}`}>
+            {L.studioExit}
+          </Link>
+        </div>
+        <div className="wrap studio-chooser-body">
+          <h1>{L.studioChooseTitle}</h1>
+          <p className="lead">{L.studioChooseLead}</p>
+          <div className="studio-chooser-grid">
+            {[
+              { id: 'coupe', name: L.studioCoupe },
+              { id: 'suv', name: L.studioSuv },
+            ].map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                className="studio-chooser-card"
+                onClick={() => setModel(m.id)}
+              >
+                <span className="home-studio-badge">3D</span>
+                <CarArt model={m.id} chosen={chosen} customColor={customColor} />
+                <b>{m.name}</b>
+                <span>{L.studioReady}</span>
+              </button>
+            ))}
+          </div>
+          <p className="studio-chooser-note">{L.studioCatalogNote}</p>
+          <Link className="btn ghost" href={`/${locale}/cars`}>
+            {L.studioBrowseCatalog}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const paint = customColor ?? chosen.paint.color ?? '#266ae9';
+  const changed = STUDIO_CATEGORIES.filter((c) => selections[c.id] !== STUDIO_DEFAULTS[c.id]);
+
+  return (
+    <div className="studio-approved">
+      <div className="studio-approved-bar">
+        <Link className="studio-bar-btn" href={`/${locale}`}>
+          ← {L.studioExit}
+        </Link>
+        <div className="studio-approved-title">
+          <b>{model === 'suv' ? L.studioSuv : L.studioCoupe}</b>
+          <button type="button" className="studio-linklike" onClick={() => setModel(null)}>
+            {L.studioChangeCar}
+          </button>
+        </div>
+        <div className="studio-approved-tools">
+          <button type="button" className="studio-bar-btn" disabled={!past.length} onClick={undo}>
+            {L.studioUndo}
+          </button>
+          <button type="button" className="studio-bar-btn" disabled={!future.length} onClick={redo}>
+            {L.studioRedo}
+          </button>
+          <button
+            type="button"
+            className="studio-bar-btn"
+            onClick={() => {
+              setCustomColor(null);
+              apply({ ...STUDIO_DEFAULTS });
+            }}
+          >
+            {L.studioReset}
+          </button>
+          <button type="button" className="studio-bar-btn" onClick={() => setSummaryOpen(true)}>
+            {L.studioSummary}
+            {changed.length ? <span dir="ltr"> ({changed.length})</span> : null}
+          </button>
+          <Link
+            className="studio-bar-btn"
+            href={`/${locale}/studio?car=${model ?? 'coupe'}&viewer=1`}
+          >
+            {L.studioViewer3d}
+          </Link>
+          <button type="button" className="studio-bar-btn" onClick={() => void share()}>
+            {L.studioShare}
+          </button>
+          <button type="button" className="btn primary studio-save-btn" onClick={save}>
+            {L.studioSave}
+          </button>
+        </div>
+      </div>
+
+      {notice ? (
+        <p className="studio-approved-notice" role="status">
+          {notice}
+        </p>
+      ) : null}
+
+      <div className="studio-approved-stage" style={{ background: chosen.environment.color }}>
+        {viewer ? (
+          <div data-studio-viewer="1" className="studio-approved-viewer">
+            <StudioViewer labels={viewerLabels} />
+          </div>
+        ) : (
+          <CarArt model={model ?? 'coupe'} chosen={chosen} customColor={customColor} />
+        )}
+        <span className="home-studio-badge studio-stage-badge">3D</span>
+      </div>
+
+      {panelOpen && cat ? (
+        <aside className="studio-panel" aria-label={ar ? cat.ar : cat.en}>
+          <div className="studio-panel-head">
+            <div>
+              <h2>{ar ? cat.ar : cat.en}</h2>
+              <span dir="ltr">
+                {cat.options.length} {L.studioOptionsCount}
+              </span>
+            </div>
+            <button
+              type="button"
+              className="studio-linklike"
+              onClick={() => pick(cat.id, cat.options[0].id)}
+            >
+              {L.studioResetSection}
+            </button>
+            <button
+              type="button"
+              className="studio-panel-close"
+              aria-label={L.studioClose}
+              onClick={() => setPanelOpen(false)}
+            >
+              ×
+            </button>
+          </div>
+          <label className="studio-panel-search">
+            <span className="sr-only">{L.studioSearchOptions}</span>
+            <input
+              type="search"
+              placeholder={L.studioSearchOptions}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          <div className="studio-options">
+            {cat.options
+              .filter((o) => {
+                const q = query.trim().toLowerCase();
+                return !q || o.ar.toLowerCase().includes(q) || o.en.toLowerCase().includes(q);
+              })
+              .map((o) => {
+                const selected =
+                  selections[cat.id] === o.id && !(cat.id === 'paint' && customColor);
+                return (
+                  <button
+                    key={o.id}
+                    type="button"
+                    aria-pressed={selected}
+                    className={selected ? 'studio-option is-on' : 'studio-option'}
+                    onClick={() => pick(cat.id, o.id)}
+                  >
+                    <span
+                      className="studio-option-swatch"
+                      style={{ background: o.color ?? paint }}
+                      aria-hidden="true"
+                    />
+                    <span>{ar ? o.ar : o.en}</span>
+                    {selected ? <span aria-hidden="true">✓</span> : null}
+                  </button>
+                );
+              })}
+            {cat.options.every((o) => {
+              const q = query.trim().toLowerCase();
+              return q && !o.ar.toLowerCase().includes(q) && !o.en.toLowerCase().includes(q);
+            }) ? (
+              <p className="studio-no-options">{L.studioNoOptions}</p>
+            ) : null}
+          </div>
+          {cat.id === 'paint' || cat.id === 'interior' || cat.id === 'seats' ? (
+            <label className="studio-custom-color">
+              <span>{L.studioCustomColor}</span>
+              <input
+                type="color"
+                value={customColor ?? paint}
+                onChange={(e) => {
+                  if (cat.id === 'paint') setCustomColor(e.target.value);
+                  else pick(cat.id, selections[cat.id]);
+                  if (cat.id !== 'paint') setCustomColor(e.target.value);
+                }}
+              />
+            </label>
+          ) : null}
+        </aside>
+      ) : null}
+
+      <nav className="studio-dock" aria-label={L.studioSummary}>
+        {STUDIO_CATEGORIES.map((c) => {
+          const on = activeCat === c.id && panelOpen;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={on}
+              className={on ? 'studio-dock-item is-on' : 'studio-dock-item'}
+              onClick={() => {
+                if (activeCat === c.id) setPanelOpen((o) => !o);
+                else {
+                  setActiveCat(c.id);
+                  setPanelOpen(true);
+                  setQuery('');
+                }
+              }}
+            >
+              <svg
+                className="ico"
+                viewBox="0 0 24 24"
+                width={22}
+                height={22}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d={c.icon} />
+              </svg>
+              <span>{ar ? c.ar : c.en}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {summaryOpen ? (
+        <div
+          className="studio-summary-backdrop"
+          role="presentation"
+          onClick={() => setSummaryOpen(false)}
+        >
+          <div
+            className="studio-summary"
+            role="dialog"
+            aria-modal="true"
+            aria-label={L.studioSummary}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="studio-panel-head">
+              <h2>{L.studioSummary}</h2>
+              <button
+                type="button"
+                className="studio-panel-close"
+                aria-label={L.studioClose}
+                onClick={() => setSummaryOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            {changed.length === 0 && !customColor ? (
+              <p>{L.studioSummaryEmpty}</p>
+            ) : (
+              <ul>
+                {customColor ? (
+                  <li>
+                    <span>{ar ? 'الألوان' : 'Paint'}</span>
+                    <b dir="ltr">{customColor}</b>
+                  </li>
+                ) : null}
+                {changed.map((c) => (
+                  <li key={c.id}>
+                    <span>{ar ? c.ar : c.en}</span>
+                    <b>{ar ? chosen[c.id].ar : chosen[c.id].en}</b>
+                    <button
+                      type="button"
+                      className="studio-linklike"
+                      onClick={() => {
+                        setActiveCat(c.id);
+                        setPanelOpen(true);
+                        setSummaryOpen(false);
+                      }}
+                    >
+                      {ar ? 'تعديل' : 'Edit'}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** The stage car: every category selection is drawn on it immediately. */
+function CarArt({
+  model,
+  chosen,
+  customColor,
+}: {
+  model: string;
+  chosen: Record<string, StudioOption>;
+  customColor: string | null;
+}) {
+  const paint = customColor ?? chosen.paint.color ?? '#266ae9';
+  const tint = chosen.tint.value ?? 0;
+  const spoilerH = (chosen.spoiler.value ?? 0) * 26;
+  const wheelSize = 30 + ((chosen.wheels.value ?? 19) - 17) * 2.2;
+  const tyreW = chosen.tyres.value ?? 1;
+  const exhaustCount = Math.round(chosen.exhaust.value ?? 1);
+  const light = chosen.lighting.value ?? 1;
+  const suv = model === 'suv';
+  const body = suv
+    ? 'M40 190 C60 178 84 172 112 168 L150 104 C162 84 186 72 224 70 L392 70 C436 70 468 92 496 126 L536 146 C556 156 564 168 560 190 L552 208 L486 208 A48 48 0 0 0 390 208 L206 208 A48 48 0 0 0 110 208 L52 208 C40 208 34 198 40 190 Z'
+    : 'M30 192 C72 182 116 176 158 168 L216 112 C238 92 272 82 320 82 L402 82 C446 82 480 102 510 132 L548 150 C566 160 570 176 564 192 L556 208 L488 208 A48 48 0 0 0 392 208 L208 208 A48 48 0 0 0 112 208 L44 208 C32 208 24 198 30 192 Z';
+  const glass = suv
+    ? 'M168 110 L196 84 L300 84 L300 128 L156 136 Z M314 84 L394 84 C428 84 452 100 472 124 L314 128 Z'
+    : 'M228 116 L268 94 L330 94 L330 128 L212 136 Z M344 94 L404 94 C436 94 462 108 484 128 L344 128 Z';
+
+  return (
+    <svg
+      className="studio-car-art"
+      viewBox="0 0 600 280"
+      width={600}
+      height={280}
+      role="img"
+      aria-label="VISION 3D"
+    >
+      <ellipse cx="300" cy="248" rx="260" ry="16" fill="#0b1b33" opacity={0.14 * light} />
+      {spoilerH > 0 ? (
+        <g stroke={chosen.spoiler.color} strokeWidth="7" strokeLinecap="round">
+          <line x1="52" y1={150 - spoilerH} x2="118" y2={142 - spoilerH} />
+          <line x1="82" y1={146 - spoilerH} x2="88" y2="168" strokeWidth="5" />
+        </g>
+      ) : null}
+      <path d={body} fill={paint} stroke="#0b1b33" strokeOpacity="0.18" strokeWidth="2" />
+      <path d={body} fill="#ffffff" opacity={0.1 * light} />
+      {/* interior + seats seen through the glass */}
+      <path d={glass} fill={chosen.interior.color} opacity="0.85" />
+      <g fill={chosen.seats.color}>
+        <rect x="252" y="104" width="26" height="30" rx="7" />
+        <rect x="356" y="104" width="26" height="30" rx="7" />
+      </g>
+      <path d={glass} fill="#0b1b33" opacity={tint} />
+      <path d={glass} fill="none" stroke="#0b1b33" strokeOpacity="0.25" strokeWidth="2" />
+      {/* roof */}
+      <path
+        d={suv ? 'M196 76 L420 76' : 'M262 88 L420 88'}
+        stroke={chosen.roof.color}
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      {/* grille + lights (front, right side) */}
+      <rect x="540" y="158" width="20" height="30" rx="6" fill={chosen.grille.color} />
+      <path d="M516 150 L552 160 L548 172 L514 164 Z" fill={chosen.lights.color} />
+      <path d="M38 162 L66 156 L68 170 L40 176 Z" fill={chosen.lights.color} opacity="0.9" />
+      {/* mirror */}
+      <rect x="466" y="122" width="26" height="15" rx="6" fill={chosen.mirrors.color} />
+      {/* splitters + bumpers */}
+      <rect
+        x="520"
+        y="202"
+        width="42"
+        height={7 * (chosen.splitters.value ?? 1)}
+        rx="3"
+        fill={chosen.splitters.color}
+      />
+      <rect
+        x="34"
+        y="202"
+        width="36"
+        height={7 * (chosen.splitters.value ?? 1)}
+        rx="3"
+        fill={chosen.splitters.color}
+      />
+      <rect
+        x="532"
+        y="184"
+        width="28"
+        height={10 * (chosen.bumpers.value ?? 1)}
+        rx="5"
+        fill={chosen.bumpers.color}
+        opacity="0.85"
+      />
+      {/* exhaust */}
+      {Array.from({ length: exhaustCount }, (_, i) => (
+        <rect
+          key={i}
+          x={26 - i * 2}
+          y={214 + i * 9}
+          width="22"
+          height="7"
+          rx="3.5"
+          fill={chosen.exhaust.color}
+          stroke="#0b1b33"
+          strokeOpacity="0.3"
+        />
+      ))}
+      {/* wheels + tyres */}
+      {[160, 440].map((cx) => (
+        <g key={cx}>
+          <circle cx={cx} cy="208" r={wheelSize * tyreW} fill="#14171c" />
+          <circle
+            cx={cx}
+            cy="208"
+            r={wheelSize * tyreW}
+            fill="none"
+            stroke={chosen.tyres.color}
+            strokeWidth="2"
+            strokeDasharray="5 7"
+            opacity="0.8"
+          />
+          <circle
+            cx={cx}
+            cy="208"
+            r={wheelSize * 0.58}
+            fill="none"
+            stroke={chosen.wheels.color}
+            strokeWidth="6"
+          />
+          {Array.from({ length: 3 + ((chosen.wheels.variant ?? 0) % 4) }, (_, i) => {
+            const a = (i / (3 + ((chosen.wheels.variant ?? 0) % 4))) * Math.PI * 2;
+            return (
+              <line
+                key={i}
+                x1={cx}
+                y1="208"
+                x2={cx + Math.cos(a) * wheelSize * 0.55}
+                y2={208 + Math.sin(a) * wheelSize * 0.55}
+                stroke={chosen.wheels.color}
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+            );
+          })}
+          <circle cx={cx} cy="208" r="6" fill={chosen.wheels.color} />
+        </g>
+      ))}
+      <rect
+        x="0"
+        y="0"
+        width="600"
+        height="280"
+        fill="#ffd9a0"
+        opacity={Math.max(0, (1 - light) * 0.18)}
+      />
+    </svg>
+  );
+}

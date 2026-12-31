@@ -14,6 +14,7 @@ import { NavLinks } from '@/components/NavLinks';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { SiteFooter } from '@/components/SiteFooter';
+import { BottomNav } from '@/components/BottomNav';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -104,6 +105,12 @@ type Messages = {
     langLabel: string;
   };
   states: { offline: string };
+  vision: {
+    navParts: string;
+    navCompare: string;
+    navStudio3d: string;
+    navAccount: string;
+  };
 };
 
 export default async function LocaleLayout({
@@ -135,12 +142,23 @@ export default async function LocaleLayout({
      The dealer directory is dropped here as well while FEATURES.DEALERS is off
      (order 060 WP57): the page answers 404, so a bar link to it would be a dead
      end. The route and its components stay in the build. */
+  /* Approved header (2026-12-31): home, cars, compare, parts, workshops,
+     community, plus a distinct 3D Studio entry that clearly signals the 3D
+     inside and leads to car selection first. */
   const navItems = [
     { href: `/${locale}`, label: w.nav.home, exact: true },
     { href: `/${locale}/cars`, label: w.nav.explore },
+    { href: `/${locale}/cars/compare`, label: m.vision.navCompare },
+    { href: `/${locale}/parts`, label: m.vision.navParts },
     { href: `/${locale}/workshops`, label: w.nav.workshops },
     ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
     { href: `/${locale}/community`, label: w.nav.community },
+  ];
+  const mobileLinks = [
+    ...navItems,
+    { href: `/${locale}/studio`, label: m.vision.navStudio3d },
+    { href: `/${locale}/sign-in`, label: w.nav.login },
+    { href: `/${locale}/sign-up`, label: w.nav.signup },
   ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
@@ -202,7 +220,7 @@ export default async function LocaleLayout({
                   <Link
                     prefetch={false}
                     className="top-icon"
-                    href={`/${locale}/cars`}
+                    href={`/${locale}/search`}
                     aria-label={w.nav.search}
                   >
                     <svg
@@ -270,19 +288,47 @@ export default async function LocaleLayout({
                     {w.langShort} — {w.langLabel}
                   </span>
                 </Link>
-                <span
-                  className="btn primary top-btn"
-                  aria-disabled="true"
-                  title={m.ui.accountsClosed}
+                <Link
+                  prefetch={false}
+                  className="btn studio-3d-btn top-btn"
+                  href={`/${locale}/studio`}
                 >
+                  <svg
+                    className="ico"
+                    viewBox="0 0 24 24"
+                    width={18}
+                    height={18}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.7}
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12 20 7.5M12 12v9M12 12 4 7.5" />
+                  </svg>
+                  {m.vision.navStudio3d}
+                </Link>
+                <Link prefetch={false} className="btn primary top-btn" href={`/${locale}/sign-up`}>
                   {w.nav.signup}
-                </span>
-                <MobileMenu label={w.nav.menu} navLabel={w.nav.label} links={navItems} />
+                </Link>
+                <MobileMenu label={w.nav.menu} navLabel={w.nav.label} links={mobileLinks} />
               </div>
             </div>
           </header>
           <main id="content">{children}</main>
           <SiteFooter locale={locale} />
+          <BottomNav
+            locale={locale}
+            labels={{
+              home: w.nav.home,
+              cars: w.nav.explore,
+              studio: m.vision.navStudio3d,
+              community: w.nav.community,
+              account: m.vision.navAccount,
+              label: w.nav.label,
+            }}
+          />
           <OfflineNotice message={m.states.offline} />
           <ServiceWorkerRegister />
         </NextIntlClientProvider>

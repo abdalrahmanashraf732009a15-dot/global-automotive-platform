@@ -131,6 +131,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations('werks');
   const ui = await getTranslations('ui');
+  const v = await getTranslations('vision');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
   /* The display state comes from the database, one read per request (order 027).
@@ -462,6 +463,143 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           }}
         />
       ) : null}
+
+      {/* Approved home order continues: body types, the 3D studio section,
+          compare, parts + workshops, community, final call. Every card and
+          button leads to a real route; the studio entry goes to car
+          selection first, never to an empty studio. */}
+      {bodies.length > 0 ? (
+        <section className="home-sec" aria-labelledby="bodies-title">
+          <div className="wrap">
+            <div className="home-sec-head">
+              <h2 id="bodies-title">{v('homeBodyTitle')}</h2>
+              <Link className="home-sec-all" href={`/${locale}/cars`}>
+                {v('homeAllModels')}
+              </Link>
+            </div>
+            <ul className="body-chips">
+              {bodies.map((b) => (
+                <li key={b}>
+                  <Link href={`/${locale}/cars?body=${encodeURIComponent(b)}`}>{b}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="home-sec" aria-labelledby="home-studio-title">
+        <div className="wrap">
+          <div className="home-studio">
+            <div className="home-studio-copy">
+              <span className="home-studio-badge">{v('homeStudioBadge')}</span>
+              <h2 id="home-studio-title">{v('homeStudioTitle')}</h2>
+              <p>{v('homeStudioLead')}</p>
+              <ul className="home-studio-chips" aria-hidden="true">
+                <li>360°</li>
+                <li>3D</li>
+              </ul>
+              <Link className="btn primary" href={`/${locale}/studio`}>
+                {v('homeStudioCta')}
+              </Link>
+            </div>
+            <div className="home-studio-art" aria-hidden="true">
+              <svg
+                className="ico home-studio-svg"
+                viewBox="0 0 560 240"
+                width={560}
+                height={240}
+                role="presentation"
+                focusable="false"
+              >
+                <defs>
+                  <linearGradient id="hs-body" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#266ae9" />
+                    <stop offset="0.55" stopColor="#266ae9" stopOpacity="0.25" />
+                    <stop offset="1" stopColor="#266ae9" stopOpacity="0.05" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M30 168 C70 160 110 156 150 150 L205 104 C225 88 255 80 300 80 L380 80 C420 80 450 96 478 122 L520 138 C540 146 548 156 546 168 L540 182 L470 182 A42 42 0 0 0 386 182 L190 182 A42 42 0 0 0 106 182 L38 182 C28 182 24 172 30 168 Z"
+                  fill="url(#hs-body)"
+                  stroke="#266ae9"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M215 106 L255 88 L320 88 L320 118 L200 124 Z M335 88 L385 88 C415 88 440 102 462 120 L335 118 Z"
+                  fill="#eaf1fd"
+                  stroke="#266ae9"
+                  strokeWidth="1.5"
+                />
+                {[148, 428].map((cx) => (
+                  <g key={cx}>
+                    <circle cx={cx} cy="182" r="34" fill="#0b1b33" />
+                    <circle cx={cx} cy="182" r="17" fill="none" stroke="#ffffff" strokeWidth="3" />
+                    <circle cx={cx} cy="182" r="4" fill="#ffffff" />
+                  </g>
+                ))}
+                {Array.from({ length: 9 }, (_, i) => (
+                  <line
+                    key={i}
+                    x1={60 + i * 55}
+                    y1="70"
+                    x2={60 + i * 55}
+                    y2="210"
+                    stroke="#266ae9"
+                    strokeOpacity="0.18"
+                  />
+                ))}
+                {Array.from({ length: 4 }, (_, i) => (
+                  <line
+                    key={i}
+                    x1="30"
+                    y1={90 + i * 36}
+                    x2="546"
+                    y2={90 + i * 36}
+                    stroke="#266ae9"
+                    strokeOpacity="0.18"
+                  />
+                ))}
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-sec" aria-labelledby="home-compare-title">
+        <div className="wrap home-cards">
+          <article className="home-card">
+            <h2 id="home-compare-title">{v('homeCompareTitle')}</h2>
+            <p>{v('homeCompareLead')}</p>
+            <Link className="btn primary" href={`/${locale}/cars/compare`}>
+              {v('homeCompareCta')}
+            </Link>
+          </article>
+          <article className="home-card">
+            <h2>{v('homePartsTitle')}</h2>
+            <p>{v('homePartsLead')}</p>
+            <Link className="btn ghost" href={`/${locale}/parts`}>
+              {v('homePartsCta')}
+            </Link>
+          </article>
+          <article className="home-card">
+            <h2>
+              {v('homeWorkshopsTitle')} · <span dir="ltr">{HERO_WORKSHOPS}</span>
+            </h2>
+            <p>{v('homeWorkshopsLead')}</p>
+            <Link className="btn ghost" href={`/${locale}/workshops`}>
+              {v('homeWorkshopsCta')}
+            </Link>
+          </article>
+          <article className="home-card">
+            <h2>{v('homeCommunityTitle')}</h2>
+            <p>{v('homeCommunityLead')}</p>
+            <Link className="btn ghost" href={`/${locale}/community`}>
+              {v('homeCommunityCta')}
+            </Link>
+          </article>
+        </div>
+      </section>
     </>
   );
 }

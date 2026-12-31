@@ -1,0 +1,573 @@
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { Db } from '../db/db.module';
+import {
+  CreateOfferDto,
+  DealerProfileDto,
+  ReviewOfferDto,
+  SearchOffersDto,
+} from './parts-marketplace.dto';
+import {
+  PART_TYPES,
+  canTransition,
+  checkSubmission,
+  completenessScore,
+  confirmAvailability,
+  expandSynonyms,
+  normalizePartNumber,
+  offerExpiresAt,
+  partFingerprint,
+  partTypeByCode,
+  type OfferStatus,
+} from './parts-marketplace.domain';
+
+/**
+ * Dealer offers over shared part definitions. Buyer reads only ever see
+ * published, unexpired offers from approved dealers; reference-only fitments
+ * (the transferred claims) never satisfy a car filter and never raise trust.
+ * There is no payment or commission here: the offer carries the dealer's
+ * contact and the buyer deals with the dealer directly.
+ */
+@Injectable()
+export class PartsMarketplaceService {
+  constructor(private readonly db: Db) {}
+
+  types() {
+    return PART_TYPES;
+  }
+
+  async suggestions(q?: string) {
+    const like = q ? `%${q}%` : '%';
+    const [manufacturers, marketNames, cities] = await Promise.all([
+      this.db.query<{ v: string }>(
+        `SELECT DISTINCT manufacturer AS v FROM part_definitions
+          WHERE manufacturer ILIKE $1 ORDER BY 1 LIMIT 20`,
+        [like],
+      ),
+      this.db.query<{ v: string }>(
+        `SELECT DISTINCT market_name AS v FROM part_definitions
+          WHERE market_name ILIKE $1 ORDER BY 1 LIMIT 20`,
+        [like],
+      ),
+      this.db.query<{ v: string }>(
+        `SELECT DISTINCT city AS v FROM part_offers WHERE city ILIKE $1 ORDER BY 1 LIMIT 20`,
+        [like],
+      ),
+    ]);
+    return {
+      manufacturers: manufacturers.map((r) => r.v),
+      marketNames: marketNames.map((r) => r.v),
+      cities: cities.map((r) => r.v),
+      types: PART_TYPES.map((t) => ({
+        code: t.code,
+        nameAr: t.nameAr,
+        nameEn: t.nameEn,
+        guidedFields: t.guidedFields,
+      })),
+    };
+  }
+
+  async search(dto: SearchOffersDto) {
+    const take = dto.take ?? 24;
+    const skip = dto.skip ?? 0;
+    const expanded = dto.q
+      ? expandSynonyms(dto.q)
+      : { typeCodes: [], terms: [], numberCandidate: '' };
+    const typeCodes = dto.type ? [dto.type] : expanded.typeCodes;
+    const params: unknown[] = [];
+    const where: string[] = [
+      `o.status = 'published'`,
+      `o.expires_at > now()`,
+      `s.status = 'approved'`,
+    ];
+    const push = (v: unknown) => `$${params.push(v)}`;
+    if (typeCodes.length) where.push(`d.part_type_code = ANY(${push(typeCodes)}::text[])`);
+    if (dto.condition) where.push(`o.condition = ${push(dto.condition)}`);
+    for (const term of expanded.terms) {
+      const p = push(`%${term}%`);
+      where.push(
+        `(d.market_name ILIKE ${p} OR d.manufacturer ILIKE ${p} OR d.part_model ILIKE ${p})`,
+      );
+    }
+    // Car filters are satisfied by a real (non-reference, non-exclusion)
+    // fitment, and vetoed by a matching exclusion row.
+    const carConds: string[] = [];
+    if (dto.carBrand) carConds.push(`lower(f.car_brand) = lower(${push(dto.carBrand)})`);
+    if (dto.carModel) carConds.push(`lower(f.car_model) = lower(${push(dto.carModel)})`);
+    if (dto.year) {
+      const p = push(dto.year);
+      carConds.push(`(f.year_from IS NULL OR f.year_from <= ${p})`);
+      carConds.push(`(f.year_to IS NULL OR f.year_to >= ${p})`);
+    }
+    if (dto.engine)
+      carConds.push(`(f.engine IS NULL OR f.engine ILIKE ${push(`%${dto.engine}%`)})`);
+    if (dto.trim) carConds.push(`(f.trim IS NULL OR f.trim ILIKE ${push(`%${dto.trim}%`)})`);
+    if (dto.mountingPosition)
+      carConds.push(`f.mounting_position ILIKE ${push(`%${dto.mountingPosition}%`)}`);
+    if (carConds.length) {
+      where.push(
+        `EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
+           AND NOT f.is_exclusion AND NOT f.is_reference_only AND ${carConds.join(' AND ')})`,
+      );
+      where.push(
+        `NOT EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
+           AND f.is_exclusion AND NOT f.is_reference_only AND ${carConds.join(' AND ')})`,
+      );
+    }
+    const numberParam = expanded.numberCandidate ? push(expanded.numberCandidate) : null;
+    const exactExpr = numberParam
+      ? `(d.manufacturer_number_norm = ${numberParam} OR d.oem_number_norm = ${numberParam}
+          OR EXISTS (SELECT 1 FROM unnest(d.alternate_numbers) n
+                      WHERE regexp_replace(upper(n), '[^A-Z0-9]', '', 'g') = ${numberParam}))`
+      : 'false';
+    if (numberParam && expanded.terms.length === 0 && typeCodes.length === 0) {
+      // A bare number query is a number search.
+      where.push(exactExpr);
+    }
+    const cityParam = dto.city ? push(dto.city) : null;
+    const rows = await this.db.query(
+      `SELECT o.id, o.condition, o.quantity, o.price_amount, o.currency_code, o.city,
+              o.pickup_available, o.delivery_available, o.warranty, o.completeness,
+              o.published_at, o.last_confirmed_at, o.expires_at,
+              d.id AS definition_id, d.part_type_code, d.market_name, d.manufacturer,
+              d.part_model, d.manufacturer_number, d.oem_number, d.no_visible_number,
+              s.slug AS dealer_slug, s.display_name AS dealer_name,
+              ${exactExpr} AS exact_number_match,
+              COALESCE((SELECT max(CASE f.trust_level WHEN 'oem' THEN 3
+                                        WHEN 'reviewed' THEN 2 ELSE 1 END)
+                          FROM part_fitments f
+                         WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                           AND NOT f.is_exclusion), 1) AS trust_rank,
+              (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
+              count(*) OVER () AS total_count
+         FROM part_offers o
+         JOIN part_definitions d ON d.id = o.definition_id
+         JOIN sellers s ON s.id = o.seller_id
+        WHERE ${where.join(' AND ')}
+        ORDER BY exact_number_match DESC, trust_rank DESC, o.completeness DESC,
+                 ${cityParam ? `(lower(o.city) = lower(${cityParam})) DESC,` : ''}
+                 COALESCE(o.last_confirmed_at, o.published_at) DESC,
+                 o.price_amount ASC
+        LIMIT ${push(take)} OFFSET ${push(skip)}`,
+      params,
+    );
+    return {
+      items: rows.map((r: Record<string, unknown>) => ({
+        ...r,
+        trustLevel: r.trust_rank === 3 ? 'oem' : r.trust_rank === 2 ? 'reviewed' : 'dealer_claim',
+      })),
+      total: rows.length ? Number((rows[0] as Record<string, unknown>).total_count) : 0,
+      take,
+      skip,
+      expandedQuery: expanded,
+    };
+  }
+
+  /** One published offer, its definition, fitments, photos and sibling offers. */
+  async offerDetail(id: string) {
+    const offers = await this.db.query(
+      `SELECT o.*, d.part_type_code, d.market_name, d.manufacturer, d.part_model,
+              d.manufacturer_number, d.oem_number, d.alternate_numbers,
+              d.country_of_origin, d.manufacture_year, d.description, d.notes,
+              d.other_fitments, d.guided_fields, d.no_visible_number, d.fingerprint,
+              s.slug AS dealer_slug, s.display_name AS dealer_name, s.city AS dealer_city,
+              s.phone AS dealer_phone, s.whatsapp AS dealer_whatsapp
+         FROM part_offers o
+         JOIN part_definitions d ON d.id = o.definition_id
+         JOIN sellers s ON s.id = o.seller_id
+        WHERE o.id = $1 AND o.status = 'published' AND o.expires_at > now()
+          AND s.status = 'approved'`,
+      [id],
+    );
+    const offer = offers[0] as Record<string, unknown> | undefined;
+    if (!offer) throw new NotFoundException('offer not found');
+    const [fitments, photos, siblings] = await Promise.all([
+      this.db.query(
+        `SELECT car_brand, car_model, year_from, year_to, generation, engine, trim,
+                mounting_position, is_exclusion, trust_level
+           FROM part_fitments
+          WHERE definition_id = $1 AND NOT is_reference_only
+          ORDER BY is_exclusion, car_brand, car_model`,
+        [offer.definition_id],
+      ),
+      this.db.query(
+        `SELECT kind, url, sort_order FROM part_offer_photos
+          WHERE offer_id = $1 ORDER BY sort_order`,
+        [id],
+      ),
+      this.db.query(
+        `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
+                o.expires_at, s.slug AS dealer_slug, s.display_name AS dealer_name
+           FROM part_offers o JOIN sellers s ON s.id = o.seller_id
+          WHERE o.definition_id = $1 AND o.id <> $2 AND o.status = 'published'
+            AND o.expires_at > now() AND s.status = 'approved'
+          ORDER BY o.completeness DESC, o.price_amount ASC`,
+        [offer.definition_id, id],
+      ),
+    ]);
+    return { offer, fitments, photos, otherOffersForSamePart: siblings };
+  }
+
+  /** Public dealer page: approved dealers only, with their live offers. */
+  async dealerPage(slug: string) {
+    const dealers = await this.db.query(
+      `SELECT id, slug, display_name, city, address, phone, whatsapp, description, rating_avg
+         FROM sellers WHERE slug = $1 AND status = 'approved'`,
+      [slug],
+    );
+    const dealer = dealers[0] as Record<string, unknown> | undefined;
+    if (!dealer) throw new NotFoundException('dealer not found');
+    const offers = await this.db.query(
+      `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
+              o.expires_at, d.part_type_code, d.market_name, d.manufacturer, d.part_model,
+              d.manufacturer_number, d.oem_number
+         FROM part_offers o JOIN part_definitions d ON d.id = o.definition_id
+        WHERE o.seller_id = $1 AND o.status = 'published' AND o.expires_at > now()
+        ORDER BY COALESCE(o.last_confirmed_at, o.published_at) DESC`,
+      [dealer.id],
+    );
+    return { dealer, offers, offerCount: offers.length };
+  }
+
+  async upsertDealerProfile(userId: string, dto: DealerProfileDto) {
+    const slugBase =
+      dto.displayName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'dealer';
+    const rows = await this.db.query(
+      `INSERT INTO sellers (user_id, display_name, slug, city, address, phone, whatsapp, description, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'pending')
+       ON CONFLICT (user_id) DO UPDATE SET
+         display_name = EXCLUDED.display_name, city = EXCLUDED.city,
+         address = EXCLUDED.address, phone = EXCLUDED.phone,
+         whatsapp = EXCLUDED.whatsapp, description = EXCLUDED.description,
+         updated_at = now()
+       RETURNING id, slug, display_name, status, city, phone, whatsapp`,
+      [
+        userId,
+        dto.displayName,
+        `${slugBase}-${userId.slice(0, 8)}`,
+        dto.city ?? null,
+        dto.address ?? null,
+        dto.phone ?? null,
+        dto.whatsapp ?? null,
+        dto.description ?? null,
+      ],
+    );
+    return rows[0];
+  }
+
+  private async sellerFor(userId: string) {
+    const rows = await this.db.query<{ id: string; status: string }>(
+      `SELECT id, status FROM sellers WHERE user_id = $1`,
+      [userId],
+    );
+    if (!rows[0])
+      throw new BadRequestException('create a dealer profile first (POST /part-dealers/me)');
+    return rows[0];
+  }
+
+  async createOffer(userId: string, dto: CreateOfferDto) {
+    if (!partTypeByCode(dto.partTypeCode)) throw new BadRequestException('unknown part type');
+    const check = checkSubmission(dto);
+    if (!dto.saveAsDraft && !check.ok)
+      throw new BadRequestException({ code: 'INCOMPLETE_OFFER', errors: check.errors });
+    const seller = await this.sellerFor(userId);
+    // Guided values are choose-or-write strings; coerce anything else a client
+    // sent so fingerprinting and storage see one shape.
+    dto.guidedFields = Object.fromEntries(
+      Object.entries(dto.guidedFields ?? {}).map(([k, v]) => [k, String(v)]),
+    );
+    const fingerprint = partFingerprint(dto);
+    const completeness = completenessScore(dto);
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const def = await client.query(
+        `INSERT INTO part_definitions
+           (fingerprint, part_type_code, market_name, manufacturer, part_model,
+            manufacturer_number, oem_number, alternate_numbers,
+            manufacturer_number_norm, oem_number_norm, country_of_origin,
+            manufacture_year, description, notes, other_fitments, guided_fields,
+            no_visible_number, created_by_seller_id)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
+         ON CONFLICT (fingerprint) DO UPDATE SET updated_at = now()
+         RETURNING id, (xmax = 0) AS created`,
+        [
+          fingerprint,
+          dto.partTypeCode,
+          dto.marketName,
+          dto.manufacturer,
+          dto.partModel ?? null,
+          dto.manufacturerNumber ?? null,
+          dto.oemNumber ?? null,
+          dto.alternateNumbers ?? [],
+          dto.manufacturerNumber ? normalizePartNumber(dto.manufacturerNumber) : null,
+          dto.oemNumber ? normalizePartNumber(dto.oemNumber) : null,
+          dto.countryOfOrigin ?? null,
+          dto.manufactureYear ?? null,
+          dto.description ?? null,
+          dto.notes ?? null,
+          dto.otherFitments ?? null,
+          JSON.stringify(dto.guidedFields ?? {}),
+          Boolean(dto.noVisibleNumber),
+          seller.id,
+        ],
+      );
+      const definitionId = def.rows[0].id as string;
+      for (const fit of dto.fitments) {
+        await client.query(
+          `INSERT INTO part_fitments
+             (definition_id, car_brand, car_model, year_from, year_to, generation,
+              engine, trim, mounting_position, is_exclusion, trust_level, is_reference_only)
+           SELECT $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'dealer_claim',false
+            WHERE NOT EXISTS (
+              SELECT 1 FROM part_fitments
+               WHERE definition_id = $1 AND car_brand = $2 AND car_model = $3
+                 AND year_from IS NOT DISTINCT FROM $4 AND year_to IS NOT DISTINCT FROM $5
+                 AND engine IS NOT DISTINCT FROM $7 AND trim IS NOT DISTINCT FROM $8
+                 AND is_exclusion = $10)`,
+          [
+            definitionId,
+            fit.carBrand,
+            fit.carModel,
+            fit.yearFrom ?? null,
+            fit.yearTo ?? null,
+            fit.generation ?? null,
+            fit.engine ?? null,
+            fit.trim ?? null,
+            fit.mountingPosition ?? dto.guidedFields?.mountingPosition ?? null,
+            Boolean(fit.isExclusion),
+          ],
+        );
+      }
+      const offer = await client.query(
+        `INSERT INTO part_offers
+           (definition_id, seller_id, condition, quantity, price_amount, currency_code,
+            city, pickup_available, delivery_available, delivery_note, warranty,
+            contact_phone, contact_whatsapp, status, completeness, stricter_review)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+         RETURNING id, status, completeness, stricter_review`,
+        [
+          definitionId,
+          seller.id,
+          dto.condition,
+          dto.quantity ?? 1,
+          dto.priceAmount,
+          (dto.currencyCode ?? 'EGP').toUpperCase(),
+          dto.city,
+          dto.pickupAvailable ?? true,
+          dto.deliveryAvailable ?? false,
+          dto.deliveryNote ?? null,
+          dto.warranty ?? null,
+          dto.contactPhone,
+          dto.contactWhatsapp ?? null,
+          dto.saveAsDraft ? 'draft' : 'in_review',
+          completeness,
+          check.stricterReview,
+        ],
+      );
+      for (const [i, photo] of dto.photos.entries()) {
+        await client.query(
+          `INSERT INTO part_offer_photos (offer_id, kind, url, sort_order) VALUES ($1,$2,$3,$4)`,
+          [offer.rows[0].id, photo.kind, photo.url, i],
+        );
+      }
+      await client.query('COMMIT');
+      return {
+        ...offer.rows[0],
+        definitionId,
+        fingerprint,
+        linkedToExistingDefinition: !def.rows[0].created,
+      };
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async myOffers(userId: string) {
+    const seller = await this.sellerFor(userId);
+    return this.db.query(
+      `SELECT o.id, o.status, o.condition, o.price_amount, o.currency_code, o.city,
+              o.completeness, o.stricter_review, o.review_note, o.published_at,
+              o.last_confirmed_at, o.expires_at, d.part_type_code, d.market_name,
+              d.manufacturer, d.part_model
+         FROM part_offers o JOIN part_definitions d ON d.id = o.definition_id
+        WHERE o.seller_id = $1 ORDER BY o.updated_at DESC`,
+      [seller.id],
+    );
+  }
+
+  private async ownOffer(userId: string, offerId: string) {
+    const seller = await this.sellerFor(userId);
+    const rows = await this.db.query<{ id: string; status: OfferStatus; definition_id: string }>(
+      `SELECT id, status, definition_id FROM part_offers WHERE id = $1 AND seller_id = $2`,
+      [offerId, seller.id],
+    );
+    if (!rows[0]) throw new NotFoundException('offer not found');
+    return rows[0];
+  }
+
+  async submitForReview(userId: string, offerId: string) {
+    const offer = await this.ownOffer(userId, offerId);
+    if (!canTransition(offer.status, 'in_review'))
+      throw new BadRequestException(`cannot submit from ${offer.status}`);
+    const photos = await this.db.query<{ kind: string }>(
+      `SELECT kind FROM part_offer_photos WHERE offer_id = $1`,
+      [offerId],
+    );
+    const kinds = new Set(photos.map((p) => p.kind));
+    const missing = ['full', 'label', 'mounting'].filter((k) => !kinds.has(k));
+    if (photos.length < 3 || missing.length)
+      throw new BadRequestException({
+        code: 'INCOMPLETE_OFFER',
+        errors: [`at least 3 photos including full/label/mounting; missing: ${missing.join(', ')}`],
+      });
+    const rows = await this.db.query(
+      `UPDATE part_offers SET status = 'in_review', updated_at = now()
+        WHERE id = $1 RETURNING id, status`,
+      [offerId],
+    );
+    return rows[0];
+  }
+
+  /** Availability confirmation restarts the 30-day clock. */
+  async confirmAvailability(userId: string, offerId: string) {
+    const offer = await this.ownOffer(userId, offerId);
+    if (offer.status === 'expired') {
+      // An expired offer is reviewed again before it can live another 30 days.
+      const rows = await this.db.query(
+        `UPDATE part_offers SET status = 'in_review', updated_at = now()
+          WHERE id = $1 RETURNING id, status`,
+        [offerId],
+      );
+      return { ...rows[0], note: 'expired offer sent back to review' };
+    }
+    if (offer.status !== 'published')
+      throw new BadRequestException(`cannot confirm availability from ${offer.status}`);
+    const { lastConfirmedAt, expiresAt } = confirmAvailability();
+    const rows = await this.db.query(
+      `UPDATE part_offers SET last_confirmed_at = $2, expires_at = $3, updated_at = now()
+        WHERE id = $1 RETURNING id, status, last_confirmed_at, expires_at`,
+      [offerId, lastConfirmedAt, expiresAt],
+    );
+    return rows[0];
+  }
+
+  async markSold(userId: string, offerId: string) {
+    const offer = await this.ownOffer(userId, offerId);
+    if (!canTransition(offer.status, 'sold'))
+      throw new BadRequestException(`cannot mark sold from ${offer.status}`);
+    const rows = await this.db.query(
+      `UPDATE part_offers SET status = 'sold', sold_at = now(), quantity = 0, updated_at = now()
+        WHERE id = $1 RETURNING id, status, sold_at`,
+      [offerId],
+    );
+    return rows[0];
+  }
+
+  /** Review queue, stricter-review (no visible number) first. */
+  async reviewQueue() {
+    return this.db.query(
+      `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
+              o.stricter_review, o.created_at, d.part_type_code, d.market_name,
+              d.manufacturer, d.part_model, d.manufacturer_number, d.oem_number,
+              d.no_visible_number, s.display_name AS dealer_name, s.status AS dealer_status,
+              (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count
+         FROM part_offers o
+         JOIN part_definitions d ON d.id = o.definition_id
+         JOIN sellers s ON s.id = o.seller_id
+        WHERE o.status = 'in_review'
+        ORDER BY o.stricter_review DESC, o.created_at ASC`,
+    );
+  }
+
+  async review(reviewerId: string, offerId: string, dto: ReviewOfferDto) {
+    const rows = await this.db.query<{
+      status: OfferStatus;
+      definition_id: string;
+      seller_status: string;
+      oem_number: string | null;
+    }>(
+      `SELECT o.status, o.definition_id, s.status AS seller_status, d.oem_number
+         FROM part_offers o
+         JOIN sellers s ON s.id = o.seller_id
+         JOIN part_definitions d ON d.id = o.definition_id
+        WHERE o.id = $1`,
+      [offerId],
+    );
+    const offer = rows[0];
+    if (!offer) throw new NotFoundException('offer not found');
+    if (dto.action === 'approve') {
+      if (!canTransition(offer.status, 'published'))
+        throw new BadRequestException(`cannot publish from ${offer.status}`);
+      if (offer.seller_status !== 'approved')
+        throw new ForbiddenException('dealer is not approved yet');
+      const now = new Date();
+      const updated = await this.db.query(
+        `UPDATE part_offers
+            SET status = 'published', published_at = $2, last_confirmed_at = $2,
+                expires_at = $3, reviewed_by = $4, reviewed_at = $2,
+                review_note = $5, updated_at = now()
+          WHERE id = $1 RETURNING id, status, published_at, expires_at`,
+        [offerId, now, offerExpiresAt(now), reviewerId, dto.note ?? null],
+      );
+      // Trust is raised only by review, and to OEM only when the OEM number
+      // was actually checked.
+      await this.db.query(
+        `UPDATE part_fitments
+            SET trust_level = $2, reviewed_by = $3, reviewed_at = now(), updated_at = now()
+          WHERE definition_id = $1 AND NOT is_reference_only AND NOT is_exclusion`,
+        [offer.definition_id, dto.oemChecked && offer.oem_number ? 'oem' : 'reviewed', reviewerId],
+      );
+      return updated[0];
+    }
+    const next: OfferStatus = dto.action === 'reject' ? 'draft' : 'suspended';
+    if (!canTransition(offer.status, next))
+      throw new BadRequestException(`cannot move from ${offer.status} to ${next}`);
+    const updated = await this.db.query(
+      `UPDATE part_offers SET status = $2, review_note = $3, reviewed_by = $4,
+              reviewed_at = now(), updated_at = now()
+        WHERE id = $1 RETURNING id, status, review_note`,
+      [offerId, next, dto.note ?? null, reviewerId],
+    );
+    return updated[0];
+  }
+
+  /** Dealers awaiting approval (admin). */
+  async dealerQueue() {
+    return this.db.query(
+      `SELECT id, slug, display_name, city, phone, whatsapp, status, created_at
+         FROM sellers WHERE status = 'pending' ORDER BY created_at ASC`,
+    );
+  }
+
+  async reviewDealer(dealerId: string, action: 'approve' | 'suspend') {
+    const rows = await this.db.query(
+      `UPDATE sellers
+          SET status = $2, approved_at = CASE WHEN $2 = 'approved' THEN now() ELSE approved_at END,
+              updated_at = now()
+        WHERE id = $1 RETURNING id, slug, display_name, status`,
+      [dealerId, action === 'approve' ? 'approved' : 'suspended'],
+    );
+    if (!rows[0]) throw new NotFoundException('dealer not found');
+    return rows[0];
+  }
+
+  /** Sweep published offers past their 30 days into `expired`. */
+  async expireStale() {
+    const rows = await this.db.query<{ id: string }>(
+      `UPDATE part_offers SET status = 'expired', updated_at = now()
+        WHERE status = 'published' AND expires_at <= now() RETURNING id`,
+    );
+    return { expired: rows.length };
+  }
+}

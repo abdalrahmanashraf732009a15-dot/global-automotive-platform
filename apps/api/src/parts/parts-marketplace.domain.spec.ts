@@ -1,0 +1,244 @@
+import {
+  PART_TYPES,
+  canTransition,
+  checkSubmission,
+  compareOffers,
+  completenessScore,
+  confirmAvailability,
+  expandSynonyms,
+  isOfferExpired,
+  normalizePartNumber,
+  offerExpiresAt,
+  partFingerprint,
+  trustLevel,
+  type OfferDraft,
+} from './parts-marketplace.domain';
+
+const photos = [
+  { kind: 'full' as const, url: 'https://example.test/full.jpg' },
+  { kind: 'label' as const, url: 'https://example.test/label.jpg' },
+  { kind: 'mounting' as const, url: 'https://example.test/mount.jpg' },
+];
+
+const baseOffer: OfferDraft = {
+  partTypeCode: 'spark-plug',
+  marketName: 'بوجيه إيريديوم',
+  manufacturer: 'NGK',
+  partModel: 'Laser Iridium',
+  manufacturerNumber: 'ILZKR7B-11',
+  oemNumber: '12290-R48-H01',
+  alternateNumbers: ['5787'],
+  countryOfOrigin: 'اليابان',
+  manufactureYear: 2025,
+  description: 'بوجيه إيريديوم أصلي',
+  guidedFields: {
+    threadSize: 'M12',
+    electrodeMaterial: 'إيريديوم',
+    gap: '1.1',
+    quantityPerPack: '4',
+  },
+  fitments: [{ carBrand: 'Honda', carModel: 'Accord' }],
+  photos,
+  condition: 'new',
+  quantity: 10,
+  priceAmount: 450,
+  city: 'القاهرة',
+  warranty: '6 شهور',
+  contactPhone: '01000000000',
+};
+
+describe('part types registry', () => {
+  it('has at least 17 types, each with 3-6 guided fields', () => {
+    expect(PART_TYPES.length).toBeGreaterThanOrEqual(17);
+    for (const t of PART_TYPES) {
+      expect(t.guidedFields.length).toBeGreaterThanOrEqual(3);
+      expect(t.guidedFields.length).toBeLessThanOrEqual(6);
+    }
+  });
+});
+
+describe('synonym expansion', () => {
+  it('maps the baseline market words بوجيهات and تيل فرامل', () => {
+    expect(expandSynonyms('بوجيهات').typeCodes).toEqual(['spark-plug']);
+    expect(expandSynonyms('عاوز تيل فرامل').typeCodes).toEqual(['brake-pad']);
+    expect(expandSynonyms('تيل').typeCodes).toEqual(['brake-pad']);
+  });
+  it('folds Arabic spelling variants', () => {
+    expect(expandSynonyms('بطاريه').typeCodes).toEqual(['battery']);
+    expect(expandSynonyms('شمعة احتراق').typeCodes).toEqual(['spark-plug']);
+  });
+  it('keeps leftover terms and detects a number candidate', () => {
+    const r = expandSynonyms('بوجيهات NGK');
+    expect(r.typeCodes).toEqual(['spark-plug']);
+    expect(r.terms).toContain('ngk');
+    expect(expandSynonyms('ILZKR7B-11').numberCandidate).toBe('ILZKR7B11');
+    expect(expandSynonyms('بوجيهات').numberCandidate).toBe('');
+  });
+});
+
+describe('fingerprint', () => {
+  it('links two dealers describing the same numbered part', () => {
+    const a = partFingerprint(baseOffer);
+    const b = partFingerprint({
+      ...baseOffer,
+      marketName: 'اسم سوق مختلف',
+      manufacturerNumber: 'ilzkr7b 11',
+      oemNumber: null,
+    });
+    expect(a).toBe(b);
+  });
+  it('separates different numbers, types and manufacturers', () => {
+    const a = partFingerprint(baseOffer);
+    expect(partFingerprint({ ...baseOffer, manufacturerNumber: 'OTHER-1' })).not.toBe(a);
+    expect(partFingerprint({ ...baseOffer, partTypeCode: 'ignition-coil' })).not.toBe(a);
+    expect(partFingerprint({ ...baseOffer, manufacturer: 'Bosch' })).not.toBe(a);
+  });
+  it('uses model + guided fields when there is no visible number', () => {
+    const unnumbered = {
+      ...baseOffer,
+      manufacturerNumber: null,
+      oemNumber: null,
+      alternateNumbers: [],
+      noVisibleNumber: true,
+    };
+    expect(partFingerprint(unnumbered)).toBe(partFingerprint({ ...unnumbered }));
+    expect(
+      partFingerprint({
+        ...unnumbered,
+        guidedFields: { ...unnumbered.guidedFields, gap: '0.8' },
+      }),
+    ).not.toBe(partFingerprint(unnumbered));
+  });
+  it('normalizes numbers separator-free', () => {
+    expect(normalizePartNumber('03.0137-0150.2')).toBe('03013701502');
+  });
+});
+
+describe('completeness', () => {
+  it('scores a full listing high and a thin one low', () => {
+    expect(completenessScore(baseOffer)).toBeGreaterThanOrEqual(90);
+    expect(
+      completenessScore({
+        partTypeCode: 'spark-plug',
+        marketName: 'بوجيه',
+        manufacturer: 'NGK',
+      }),
+    ).toBeLessThan(30);
+  });
+  it('rewards photos and the label photo', () => {
+    const without = completenessScore({ ...baseOffer, photos: [] });
+    expect(completenessScore(baseOffer)).toBeGreaterThan(without);
+  });
+});
+
+describe('submission check', () => {
+  it('accepts a complete offer', () => {
+    expect(checkSubmission(baseOffer)).toEqual({ ok: true, errors: [], stricterReview: false });
+  });
+  it('requires name, manufacturer, model-or-number and one number', () => {
+    const r = checkSubmission({ partTypeCode: 'spark-plug', marketName: '', manufacturer: '' });
+    expect(r.ok).toBe(false);
+    expect(r.errors.join(' ')).toMatch(/market name/);
+    expect(r.errors.join(' ')).toMatch(/manufacturer/);
+    expect(r.errors.join(' ')).toMatch(/one number/);
+  });
+  it('allows no-visible-number but flags stricter review', () => {
+    const r = checkSubmission({
+      ...baseOffer,
+      manufacturerNumber: null,
+      oemNumber: null,
+      alternateNumbers: [],
+      noVisibleNumber: true,
+    });
+    expect(r.ok).toBe(true);
+    expect(r.stricterReview).toBe(true);
+  });
+  it('requires 3 directed photos, and a defect photo for used parts', () => {
+    expect(checkSubmission({ ...baseOffer, photos: photos.slice(0, 2) }).ok).toBe(false);
+    expect(
+      checkSubmission({
+        ...baseOffer,
+        photos: [
+          { kind: 'full', url: 'a' },
+          { kind: 'full', url: 'b' },
+          { kind: 'full', url: 'c' },
+        ],
+      }).errors.join(' '),
+    ).toMatch(/label/);
+    expect(checkSubmission({ ...baseOffer, condition: 'used' }).errors.join(' ')).toMatch(/defect/);
+    expect(
+      checkSubmission({
+        ...baseOffer,
+        condition: 'used',
+        photos: [...photos, { kind: 'defect', url: 'd' }],
+      }).ok,
+    ).toBe(true);
+  });
+});
+
+describe('trust', () => {
+  it('never upgrades a dealer claim or a transferred reference', () => {
+    expect(trustLevel({ oemNumber: 'X', reviewed: false })).toBe('dealer_claim');
+    expect(trustLevel({ oemNumber: 'X', reviewed: true, referenceOnly: true })).toBe(
+      'dealer_claim',
+    );
+    expect(trustLevel({ reviewed: true })).toBe('reviewed');
+    expect(trustLevel({ oemNumber: 'X', reviewed: true })).toBe('oem');
+  });
+});
+
+describe('expiry (30 days)', () => {
+  const published = new Date('2026-12-31T10:00:00Z');
+  it('expires exactly 30 days after publishing', () => {
+    expect(offerExpiresAt(published).toISOString()).toBe('2027-01-30T10:00:00.000Z');
+    expect(isOfferExpired(offerExpiresAt(published), new Date('2027-01-30T09:59:00Z'))).toBe(false);
+    expect(isOfferExpired(offerExpiresAt(published), new Date('2027-01-30T10:00:00Z'))).toBe(true);
+  });
+  it('confirmation restarts the clock without stacking', () => {
+    const confirmAt = new Date('2027-01-20T10:00:00Z');
+    const { lastConfirmedAt, expiresAt } = confirmAvailability(confirmAt);
+    expect(lastConfirmedAt).toEqual(confirmAt);
+    expect(expiresAt.toISOString()).toBe('2027-02-19T10:00:00.000Z');
+  });
+});
+
+describe('status transitions', () => {
+  it('publishes only out of review', () => {
+    expect(canTransition('draft', 'published')).toBe(false);
+    expect(canTransition('draft', 'in_review')).toBe(true);
+    expect(canTransition('in_review', 'published')).toBe(true);
+    expect(canTransition('published', 'sold')).toBe(true);
+    expect(canTransition('published', 'expired')).toBe(true);
+    expect(canTransition('sold', 'published')).toBe(false);
+  });
+});
+
+describe('search ranking', () => {
+  const offer = (over: Partial<Parameters<typeof compareOffers>[0]>) => ({
+    exactNumberMatch: false,
+    trust: 'dealer_claim' as const,
+    completeness: 50,
+    sameCity: false,
+    freshnessAt: 1000,
+    priceAmount: 100,
+    ...over,
+  });
+  it('orders exact number > trust > completeness > proximity > freshness > price', () => {
+    const sorted = [
+      offer({ priceAmount: 10 }), // cheapest but nothing else: last
+      offer({ freshnessAt: 2000 }),
+      offer({ sameCity: true }),
+      offer({ completeness: 90 }),
+      offer({ trust: 'reviewed' }),
+      offer({ trust: 'oem' }),
+      offer({ exactNumberMatch: true }),
+    ].sort(compareOffers);
+    expect(sorted[0].exactNumberMatch).toBe(true);
+    expect(sorted[1].trust).toBe('oem');
+    expect(sorted[2].trust).toBe('reviewed');
+    expect(sorted[3].completeness).toBe(90);
+    expect(sorted[4].sameCity).toBe(true);
+    expect(sorted[5].freshnessAt).toBe(2000);
+    expect(sorted[6].priceAmount).toBe(10);
+  });
+});

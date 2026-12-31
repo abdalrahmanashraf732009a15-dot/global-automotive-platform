@@ -428,7 +428,7 @@ export default async function Car({ params }: P) {
             <span className="btn ghost" aria-disabled="true" title={t('compareNote')}>
               {t('compare')}
             </span>
-            <Link className="btn cyan" href={`/${locale}/studio`}>
+            <Link className="btn cyan" href={`/${locale}/studio?car=coupe`}>
               {t('customize')}
             </Link>
           </div>

@@ -1,0 +1,15 @@
+import { Controller, Get, Query } from '@nestjs/common';
+import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ServiceCentersService } from './service-centers.service';
+@ApiTags('service-centers')
+@Controller('service-centers')
+export class ServiceCentersController {
+  constructor(private readonly service: ServiceCentersService) {}
+  @Get()
+  @ApiOperation({ summary: 'List approved service centres with hours, services and badges' })
+  @ApiQuery({ name: 'market', required: false })
+  @ApiQuery({ name: 'city', required: false })
+  list(@Query('market') market?: string, @Query('city') city?: string) {
+    return this.service.list({ market, city });
+  }
+}

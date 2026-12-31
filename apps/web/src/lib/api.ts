@@ -353,3 +353,103 @@ export async function listPartCategories(): Promise<PartCategoryOption[]> {
   if (!r.ok) throw new Error(`API /part-categories ${r.status}`);
   return r.json();
 }
+
+/* ---------------------------------------------------------------------------
+ * Parts marketplace (dealer offers). Buyer reads only: published, unexpired
+ * offers from approved dealers, ranked exact number > trust > completeness >
+ * proximity > freshness > price by the API. Writing goes through the web
+ * proxy at /api/part-offers so the session cookie never reaches JavaScript.
+ * ------------------------------------------------------------------------- */
+
+export interface GuidedFieldOption {
+  key: string;
+  labelAr: string;
+  labelEn: string;
+  suggestions: string[];
+  mounting?: boolean;
+}
+export interface PartTypeOption {
+  code: string;
+  nameAr: string;
+  nameEn: string;
+  synonyms: string[];
+  guidedFields: GuidedFieldOption[];
+}
+export interface PartOfferSummary {
+  id: string;
+  condition: 'new' | 'used';
+  quantity: number;
+  price_amount: string;
+  currency_code: string;
+  city: string;
+  pickup_available: boolean;
+  delivery_available: boolean;
+  warranty: string | null;
+  completeness: number;
+  expires_at: string;
+  part_type_code: string;
+  market_name: string;
+  manufacturer: string;
+  part_model: string | null;
+  manufacturer_number: string | null;
+  oem_number: string | null;
+  no_visible_number: boolean;
+  dealer_slug: string | null;
+  dealer_name: string;
+  exact_number_match: boolean;
+  trustLevel: 'oem' | 'reviewed' | 'dealer_claim';
+  photo_count: string;
+}
+export interface PartOfferSearchResult {
+  items: PartOfferSummary[];
+  total: number;
+  take: number;
+  skip: number;
+}
+
+export async function listPartTypes(): Promise<PartTypeOption[]> {
+  const r = await apiGet('/part-offers/types', 300);
+  if (!r.ok) throw new Error(`API /part-offers/types ${r.status}`);
+  return r.json();
+}
+
+export async function searchPartOffers(
+  filters: Record<string, string | number | undefined> = {},
+): Promise<PartOfferSearchResult> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value === undefined || value === null || value === '') continue;
+    params.set(key, String(value));
+  }
+  const qs = params.toString();
+  const r = await apiGet(`/part-offers/search${qs ? `?${qs}` : ''}`, 30);
+  if (!r.ok) throw new Error(`API /part-offers/search ${r.status}`);
+  return r.json();
+}
+
+export interface PartOfferDetail {
+  offer: Record<string, unknown>;
+  fitments: Record<string, unknown>[];
+  photos: { kind: string; url: string; sort_order: number }[];
+  otherOffersForSamePart: Record<string, unknown>[];
+}
+
+export async function getPartOffer(id: string): Promise<PartOfferDetail | null> {
+  const r = await apiGet(`/part-offers/${encodeURIComponent(id)}`, 30);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`API /part-offers/${id} ${r.status}`);
+  return r.json();
+}
+
+export interface PartDealerPage {
+  dealer: Record<string, unknown>;
+  offers: Record<string, unknown>[];
+  offerCount: number;
+}
+
+export async function getPartDealer(slug: string): Promise<PartDealerPage | null> {
+  const r = await apiGet(`/part-dealers/${encodeURIComponent(slug)}`, 30);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`API /part-dealers/${slug} ${r.status}`);
+  return r.json();
+}

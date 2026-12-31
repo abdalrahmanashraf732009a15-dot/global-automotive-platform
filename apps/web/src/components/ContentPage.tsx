@@ -26,7 +26,7 @@ export function ContentPage({
         <h1>{title}</h1>
         <p className="lead">{lead}</p>
         {sections.map((s) => (
-          <section key={s.h}>
+          <section key={s.h} id={/cookie|ارتباط/i.test(s.h) ? 'cookies' : undefined}>
             <h2>{s.h}</h2>
             <p>{s.p}</p>
           </section>

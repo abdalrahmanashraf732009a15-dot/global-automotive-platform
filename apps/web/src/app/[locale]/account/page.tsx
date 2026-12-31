@@ -40,6 +40,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const groups = t.raw('groups') as { title: string; items: string[] }[];
   const state = t.raw('state') as { title: string; body: string };
   const profileOpen = surfaceOpen('account');
+  const garageOpen = surfaceOpen('garage');
   const sectionHrefs = [
     '#account-profile',
     '#account-session',
@@ -152,9 +153,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 }}
               />
               <p>
-                <Link className="btn ghost" href={`/${locale}/garage`}>
-                  {t('toGarage')}
-                </Link>{' '}
+                {garageOpen ? (
+                  <>
+                    <Link className="btn ghost" href={`/${locale}/garage`}>
+                      {t('toGarage')}
+                    </Link>{' '}
+                  </>
+                ) : null}
                 <Link className="btn ghost" href={`/${locale}/studio`}>
                   {t('toStudio')}
                 </Link>{' '}

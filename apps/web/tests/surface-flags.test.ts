@@ -85,6 +85,27 @@ test('closedSurfaceBody refuses closed surfaces and passes open ones', () => {
   assert.equal(closedSurfaceBody('finance', { VISION_FINANCE: 'open' })?.code, 'FEATURE_CLOSED');
 });
 
+test('garage links are drawn only while the garage surface is open', () => {
+  const account = readFileSync(
+    new URL('../src/app/[locale]/account/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(account, /const garageOpen = surfaceOpen\('garage'\);/);
+  assert.ok(
+    account.indexOf('{garageOpen ? (') < account.indexOf('href={`/${locale}/garage`}'),
+    'account garage link is inside the garage-open branch',
+  );
+
+  const car = readFileSync(
+    new URL('../src/app/[locale]/cars/[id]/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(
+    car.indexOf("{surfaceOpen('garage') ? (") < car.indexOf('href={`/${locale}/garage`}'),
+    'car garage link is inside the garage-open branch',
+  );
+});
+
 test('the garage, account and community-viewer proxies refuse before the API call', () => {
   const cases: Array<[string, string, string]> = [
     ['../src/lib/garage-proxy.ts', "closedSurfaceBody('garage')", 'apiWithAuth(apiPath'],

@@ -11,7 +11,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildFacets, modelKey } from '../src/lib/facets.ts';
+import { buildFacets, facetsFromApi, modelKey } from '../src/lib/facets.ts';
 
 const car = (over: Partial<Parameters<typeof buildFacets>[0][number]>) => ({
   make: 'Renault',
@@ -109,4 +109,18 @@ test('an explicit make wins over the brand inside the model value', async () => 
   const parsed = parseSearchFilters({ make: 'renault', model: 'dacia:duster' });
   assert.equal(parsed.make, 'renault');
   assert.equal(parsed.model, 'duster');
+});
+
+test('facetsFromApi never offers a value the filter API would refuse', () => {
+  const facets = facetsFromApi({
+    makes: [],
+    models: [],
+    years: [],
+    bodies: ['suv', 'a body style with spaces', 'x'.repeat(33)],
+    fuels: ['petrol', 'a very long fuel description over the cap'],
+    transmissions: ['manual', 't'.repeat(33)],
+  });
+  assert.deepEqual(facets.bodies, ['suv']);
+  assert.deepEqual(facets.fuels, ['petrol']);
+  assert.deepEqual(facets.transmissions, ['manual']);
 });

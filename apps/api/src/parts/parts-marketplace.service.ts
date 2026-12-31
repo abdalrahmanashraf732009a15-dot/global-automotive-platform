@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Db } from '../db/db.module';
+import { OnModuleInit } from '@nestjs/common';
 import {
   CreateOfferDto,
   DealerProfileDto,
@@ -33,7 +34,18 @@ import {
  * contact and the buyer deals with the dealer directly.
  */
 @Injectable()
-export class PartsMarketplaceService {
+export class PartsMarketplaceService implements OnModuleInit {
+  private expiryTimer?: NodeJS.Timeout;
+  /** 30-day expiry sweep runs hourly in-process; search also filters expires_at. */
+  onModuleInit() {
+    const run = () => {
+      this.expireStale().catch(() => undefined);
+    };
+    run();
+    this.expiryTimer = setInterval(run, 60 * 60 * 1000);
+    this.expiryTimer.unref?.();
+  }
+
   constructor(private readonly db: Db) {}
 
   types() {
@@ -408,8 +420,13 @@ export class PartsMarketplaceService {
 
   private async ownOffer(userId: string, offerId: string) {
     const seller = await this.sellerFor(userId);
-    const rows = await this.db.query<{ id: string; status: OfferStatus; definition_id: string }>(
-      `SELECT id, status, definition_id FROM part_offers WHERE id = $1 AND seller_id = $2`,
+    const rows = await this.db.query<{
+      id: string;
+      status: OfferStatus;
+      definition_id: string;
+      expires_at: string | null;
+    }>(
+      `SELECT id, status, definition_id, expires_at FROM part_offers WHERE id = $1 AND seller_id = $2`,
       [offerId, seller.id],
     );
     if (!rows[0]) throw new NotFoundException('offer not found');
@@ -439,10 +456,21 @@ export class PartsMarketplaceService {
     return rows[0];
   }
 
-  /** Availability confirmation restarts the 30-day clock. */
+  /**
+   * Availability confirmation («لسه متوفرة») restarts the 30-day clock.
+   *
+   * A published offer whose window has already passed is expired in every
+   * way that matters — buyers stopped seeing it at `expires_at` — even if
+   * the sweep has not stored that yet. Confirming must not resurrect it
+   * without review, so it takes the expired path below.
+   */
   async confirmAvailability(userId: string, offerId: string) {
     const offer = await this.ownOffer(userId, offerId);
-    if (offer.status === 'expired') {
+    const pastWindow =
+      offer.status === 'published' &&
+      offer.expires_at !== null &&
+      new Date(offer.expires_at).getTime() <= Date.now();
+    if (offer.status === 'expired' || pastWindow) {
       // An expired offer is reviewed again before it can live another 30 days.
       const rows = await this.db.query(
         `UPDATE part_offers SET status = 'in_review', updated_at = now()
@@ -456,12 +484,16 @@ export class PartsMarketplaceService {
     const { lastConfirmedAt, expiresAt } = confirmAvailability();
     const rows = await this.db.query(
       `UPDATE part_offers SET last_confirmed_at = $2, expires_at = $3, updated_at = now()
-        WHERE id = $1 RETURNING id, status, last_confirmed_at, expires_at`,
+        WHERE id = $1 AND status = 'published' AND expires_at > now()
+        RETURNING id, status, last_confirmed_at, expires_at`,
       [offerId, lastConfirmedAt, expiresAt],
     );
+    if (!rows[0])
+      throw new BadRequestException('offer expired before availability could be confirmed');
     return rows[0];
   }
 
+  /** «اتباعت»: terminal, quantity zeroed, out of search immediately. */
   async markSold(userId: string, offerId: string) {
     const offer = await this.ownOffer(userId, offerId);
     if (!canTransition(offer.status, 'sold'))
@@ -562,7 +594,12 @@ export class PartsMarketplaceService {
     return rows[0];
   }
 
-  /** Sweep published offers past their 30 days into `expired`. */
+  /**
+   * Sweep published offers past their 30 days into `expired`, which removes
+   * them from the dealer's live list state (buyer reads already exclude them
+   * by `expires_at`). Run on a schedule by PartsExpiryScheduler; the admin
+   * endpoint stays as a manual trigger. Idempotent.
+   */
   async expireStale() {
     const rows = await this.db.query<{ id: string }>(
       `UPDATE part_offers SET status = 'expired', updated_at = now()

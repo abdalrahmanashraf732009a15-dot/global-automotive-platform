@@ -6,6 +6,7 @@ import {
   PartOffersAdminController,
   PartOffersController,
 } from './parts-marketplace.controller';
+import { PartsExpiryScheduler } from './parts-expiry.scheduler';
 import { PartsMarketplaceService } from './parts-marketplace.service';
 import {
   PartBrandsController,
@@ -13,6 +14,7 @@ import {
   PartsController,
 } from './parts.controller';
 import { PartsService } from './parts.service';
+import { PartPhotoController } from './part-photo.controller';
 
 /**
  * Two surfaces: the read-only catalogue (PartsService, publication gate in SQL)
@@ -28,7 +30,8 @@ import { PartsService } from './parts.service';
     PartOffersController,
     PartDealersController,
     PartOffersAdminController,
+    PartPhotoController,
   ],
-  providers: [PartsService, PartsMarketplaceService],
+  providers: [PartsService, PartsMarketplaceService, PartsExpiryScheduler],
 })
 export class PartsModule {}

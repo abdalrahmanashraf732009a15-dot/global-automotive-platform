@@ -618,7 +618,9 @@ export const OFFER_TRANSITIONS: Record<OfferStatus, OfferStatus[]> = {
   published: ['sold', 'suspended', 'expired', 'in_review'],
   sold: [],
   suspended: ['in_review'],
-  expired: ['in_review'],
+  // Sold stays reachable from expired: whether the sweep has already run
+  // must not decide if a dealer can record that the part is gone.
+  expired: ['in_review', 'sold'],
 };
 export const canTransition = (from: OfferStatus, to: OfferStatus): boolean =>
   OFFER_TRANSITIONS[from]?.includes(to) ?? false;

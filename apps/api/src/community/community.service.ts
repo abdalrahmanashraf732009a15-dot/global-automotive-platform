@@ -1,0 +1,105 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { Db } from '../db/db.module';
+
+@Injectable()
+export class CommunityService {
+  constructor(private readonly db: Db) {}
+
+  async feed(sort: 'new' | 'top' = 'new', limit = 30) {
+    const order = sort === 'top' ? 'like_count DESC, p.created_at DESC' : 'p.created_at DESC';
+    return this.db.query(
+      `SELECT p.id, p.body, p.image_url, p.image_alt, p.created_at, p.user_id,
+              (SELECT count(*)::int FROM likes l WHERE l.post_id = p.id) AS like_count,
+              (SELECT count(*)::int FROM comments c WHERE c.post_id = p.id AND c.status='published') AS comment_count
+         FROM community_posts p
+        WHERE p.status = 'published' AND p.visibility = 'public'
+        ORDER BY ${order} LIMIT $1`,
+      [Math.min(Math.max(limit, 1), 100)],
+    );
+  }
+
+  async create(userId: string, body: string, imageUrl?: string, imageAlt?: string) {
+    const rows = await this.db.query(
+      `INSERT INTO community_posts (user_id, post_type, body, image_url, image_alt)
+       VALUES ($1,'photo',$2,$3,$4) RETURNING id, body, image_url, image_alt, created_at`,
+      [userId, body, imageUrl ?? null, imageAlt ?? null],
+    );
+    return rows[0];
+  }
+
+  private async mustPost(id: string) {
+    const rows = await this.db.query(`SELECT id, user_id FROM community_posts WHERE id=$1 AND status='published'`, [id]);
+    if (!rows[0]) throw new NotFoundException('post not found');
+    return rows[0] as { id: string; user_id: string };
+  }
+
+  async like(userId: string, postId: string) {
+    await this.mustPost(postId);
+    await this.db.query(
+      `INSERT INTO likes (user_id, post_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`,
+      [userId, postId],
+    );
+    const rows = await this.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM likes WHERE post_id=$1`, [postId]);
+    return { liked: true, likeCount: rows[0].n };
+  }
+
+  async comment(userId: string, postId: string, body: string) {
+    await this.mustPost(postId);
+    const rows = await this.db.query(
+      `INSERT INTO comments (post_id, user_id, body) VALUES ($1,$2,$3) RETURNING id, body, created_at`,
+      [postId, userId, body],
+    );
+    return rows[0];
+  }
+
+  async comments(postId: string) {
+    await this.mustPost(postId);
+    return this.db.query(
+      `SELECT id, user_id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at`,
+      [postId],
+    );
+  }
+
+  async save(userId: string, postId: string) {
+    await this.mustPost(postId);
+    await this.db.query(
+      `INSERT INTO community_saves (user_id, post_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`,
+      [userId, postId],
+    );
+    return { saved: true };
+  }
+
+  async report(userId: string, postId: string, reason: string) {
+    await this.mustPost(postId);
+    const rows = await this.db.query(
+      `INSERT INTO community_reports (post_id, reporter_id, reason) VALUES ($1,$2,$3) RETURNING id, status`,
+      [postId, userId, reason],
+    );
+    return rows[0];
+  }
+
+  async remove(userId: string, postId: string) {
+    const post = await this.mustPost(postId);
+    if (post.user_id !== userId) throw new NotFoundException('post not found');
+    await this.db.query(`UPDATE community_posts SET status='deleted', updated_at=now() WHERE id=$1`, [postId]);
+    return { deleted: true };
+  }
+
+  async subscribe(email: string, locale?: string) {
+    const rows = await this.db.query(
+      `INSERT INTO newsletter_subscriptions (email, locale_code) VALUES ($1,$2)
+       ON CONFLICT (email) DO UPDATE SET status='subscribed', updated_at=now()
+       RETURNING id, email, status`,
+      [email.toLowerCase(), locale ?? null],
+    );
+    return rows[0];
+  }
+
+  async unsubscribe(email: string) {
+    await this.db.query(
+      `UPDATE newsletter_subscriptions SET status='unsubscribed', updated_at=now() WHERE email=$1`,
+      [email.toLowerCase()],
+    );
+    return { unsubscribed: true };
+  }
+}

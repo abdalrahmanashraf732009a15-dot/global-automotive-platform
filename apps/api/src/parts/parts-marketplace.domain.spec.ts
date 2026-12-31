@@ -210,6 +210,9 @@ describe('status transitions', () => {
     expect(canTransition('published', 'sold')).toBe(true);
     expect(canTransition('published', 'expired')).toBe(true);
     expect(canTransition('sold', 'published')).toBe(false);
+    expect(canTransition('expired', 'in_review')).toBe(true);
+    expect(canTransition('expired', 'sold')).toBe(true);
+    expect(canTransition('expired', 'published')).toBe(false);
   });
 });
 

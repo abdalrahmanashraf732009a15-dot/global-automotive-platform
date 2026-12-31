@@ -286,6 +286,28 @@ export function SellPartForm({ types, locale }: { types: PartTypeOption[]; local
               </select>
             </label>
             <label>
+              {t('photoUpload')}
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const fd = new FormData();
+                  fd.append('file', file);
+                  const res = await fetch('/api/part-offers/photos/upload', {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    body: fd,
+                  });
+                  if (res.ok) {
+                    const data = (await res.json()) as { url: string };
+                    setPhotos((prev) => prev.map((p, j) => (j === i ? { ...p, url: data.url } : p)));
+                  }
+                }}
+              />
+            </label>
+            <label>
               {t('photoUrl')}
               <input
                 type="url"

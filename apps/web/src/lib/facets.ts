@@ -105,8 +105,14 @@ export function facetsFromApi(raw: {
   fuels: string[];
   transmissions: string[];
 }): Facets {
+  /* A control may only offer a value the API can answer: body/fuel/
+     transmission filters cap each value at 32 characters, and body must be
+     a lowercase slug. A longer stored phrase offered here would send the
+     page to a 400 (catalogue unavailable) when clicked. */
   const strings = (values: string[]): string[] =>
-    values.filter((value): value is string => typeof value === 'string' && value !== '');
+    values.filter(
+      (value): value is string => typeof value === 'string' && value !== '' && value.length <= 32,
+    );
   const years = raw.years.filter((year): year is number => Number.isFinite(year));
   return {
     makes: raw.makes
@@ -121,7 +127,7 @@ export function facetsFromApi(raw: {
         makeName: model.makeName ?? model.makeSlug ?? '',
       })),
     years,
-    bodies: strings(raw.bodies),
+    bodies: strings(raw.bodies).filter((body) => bodyFacetValue(body) === body),
     fuels: strings(raw.fuels),
     transmissions: strings(raw.transmissions),
   };

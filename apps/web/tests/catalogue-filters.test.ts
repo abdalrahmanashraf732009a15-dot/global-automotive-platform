@@ -154,3 +154,15 @@ test('choosing a gearbox keeps every other filter and returns to the first page'
   assert.deepEqual(params.getAll('transmissionAny'), ['Manual']);
   assert.equal(params.get('page'), null);
 });
+
+test('a reversed year range is read as the window it names, a lone bound stays put', () => {
+  const reversed = parse({ yearFrom: '2024', yearTo: '2020' });
+  assert.equal(reversed.filters.yearFrom, '2020');
+  assert.equal(reversed.filters.yearTo, '2024');
+  const loneTo = parse({ yearTo: '2020' });
+  assert.equal(loneTo.filters.yearFrom, '');
+  assert.equal(loneTo.filters.yearTo, '2020');
+  const loneFrom = parse({ yearFrom: '2024' });
+  assert.equal(loneFrom.filters.yearFrom, '2024');
+  assert.equal(loneFrom.filters.yearTo, '');
+});

@@ -24,8 +24,7 @@ export async function generateMetadata({
  *  The reference's split screen: a dark brand panel with the headline and two
  *  counts on the reading side, the form card beside it. The counts are the
  *  directory's own real rows, not the reference's marketing figures. The card
- *  keeps the reference's shape and states plainly that accounts are not open;
- *  see SignInCard for why nothing in it accepts input. */
+ *  is a real sign-in form; creating an account is the separate /sign-up page. */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);

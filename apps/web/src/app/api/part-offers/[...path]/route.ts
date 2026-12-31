@@ -17,10 +17,12 @@ async function proxy(req: Request, path: string[]) {
   let apiPath: string;
   if (path[0] === 'dealer') apiPath = '/part-dealers/me';
   else if (path[0] === 'my-offers') apiPath = '/part-dealers/me/offers';
+  else if (path[0] === 'photos') apiPath = `/part-offers/photos/${path.slice(1).join('/')}`;
   else if (path[0] === 'offer')
     apiPath = `/part-offers${path.length > 1 ? `/${path.slice(1).join('/')}` : ''}`;
   else return NextResponse.json({ code: 'NOT_FOUND' }, { status: 404 });
-  const body = req.method === 'GET' ? undefined : await req.text();
+  const isMultipart = (req.headers.get('content-type') ?? '').includes('multipart/form-data');
+  const body = req.method === 'GET' ? undefined : isMultipart ? await req.formData() : await req.text();
   let res: Response;
   try {
     res = await apiWithAuth(apiPath, { method: req.method, body });

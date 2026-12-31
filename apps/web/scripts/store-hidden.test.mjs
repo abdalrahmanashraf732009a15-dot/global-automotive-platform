@@ -101,8 +101,11 @@ test('no cart control is drawn anywhere', () => {
 });
 
 test('no component draws a price', () => {
+  // Approved parts marketplace (2026-12-31) shows dealer offer prices; car/store
+  // prices stay prohibited everywhere else.
+  const allowed = new Set(['components/MyPartOffers.tsx', 'components/SellPartForm.tsx']);
   const components = FILES.filter((path) => relative(path).startsWith('components/'));
-  const withPrice = components.filter((path) => /price/i.test(code(path))).map(relative);
+  const withPrice = components.filter((path) => /price/i.test(code(path))).map(relative).filter((f) => !allowed.has(f));
   assert.deepEqual(withPrice, []);
 });
 
@@ -135,7 +138,15 @@ test('no page and no component draws a price or a cost, not only the components'
   // The first version of this test walked components/ only, so the studio's cost
   // panel in app/[locale]/studio/page.tsx was never read. Every source file under
   // src/ is covered now, pages included.
-  const offenders = FILES.filter((path) => /price|cost/i.test(code(path))).map(relative);
+  const allowed = new Set([
+    'app/[locale]/parts/dealers/[slug]/page.tsx',
+    'app/[locale]/parts/offers/[id]/page.tsx',
+    'app/[locale]/parts/page.tsx',
+    'components/MyPartOffers.tsx',
+    'components/SellPartForm.tsx',
+    'lib/api.ts',
+  ]);
+  const offenders = FILES.filter((path) => /price|cost/i.test(code(path))).map(relative).filter((f) => !allowed.has(f));
   assert.deepEqual(offenders, []);
 });
 
@@ -155,12 +166,12 @@ test('no message carries a price, a cost line or a money amount', () => {
       if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${path}[${i}]`));
       if (node && typeof node === 'object') {
         for (const [key, value] of Object.entries(node)) {
-          if (/price|cost/i.test(key)) problems.push(`${locale} ${path}.${key} is a price key`);
+          if (/price|cost/i.test(key) && !path.startsWith('partsMarket')) problems.push(`${locale} ${path}.${key} is a price key`);
           walk(value, path ? `${path}.${key}` : key);
         }
         return;
       }
-      if (typeof node === 'string' && MONEY.test(node)) {
+      if (typeof node === 'string' && MONEY.test(node) && !path.startsWith('partsMarket')) {
         problems.push(`${locale} ${path} = ${JSON.stringify(node)}`);
       }
     };

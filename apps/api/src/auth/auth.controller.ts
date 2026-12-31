@@ -1,10 +1,11 @@
 import { Body, Controller, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { ApiCookieAuth, ApiNoContentResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { ApiErrors } from '../common/error-response';
 import type { CookieOptions, Request, Response } from 'express';
 import { API_PREFIX } from '../config/api-version';
 import { APP_CONFIG, AppConfig } from '../config/env';
-import { AccessTokenResponse, LoginDto } from './auth.dto';
+import { AccessTokenResponse, LoginDto, RegisterDto } from './auth.dto';
 import { AuthService } from './auth.service';
 
 export const REFRESH_COOKIE = 'gap_rt';
@@ -52,6 +53,36 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
   ): Promise<AccessTokenResponse> {
     const t = await this.auth.login(dto.email, dto.password, req.headers['user-agent']);
+    res.cookie(REFRESH_COOKIE, t.refresh, this.cookieOptions());
+    return { access: t.access, expiresIn: t.expiresIn };
+  }
+
+  /**
+   * Public sign-up (separate page from sign-in in the approved design).
+   * Refused with 403 REGISTRATION_CLOSED unless the deployment set
+   * PUBLIC_REGISTRATION=open. Throttled like the other public write forms:
+   * creating accounts is a write a stranger can repeat.
+   */
+  @Post('register')
+  @HttpCode(201)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @ApiErrors(400, 403, 409, 429)
+  @ApiOkResponse({
+    type: AccessTokenResponse,
+    description: 'Account created and signed in; sets the HttpOnly refresh cookie gap_rt',
+  })
+  async register(
+    @Body() dto: RegisterDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<AccessTokenResponse> {
+    const t = await this.auth.register(
+      dto.email,
+      dto.password,
+      dto.displayName,
+      dto.locale,
+      req.headers['user-agent'],
+    );
     res.cookie(REFRESH_COOKIE, t.refresh, this.cookieOptions());
     return { access: t.access, expiresIn: t.expiresIn };
   }

@@ -1,4 +1,10 @@
-import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  Inject,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
@@ -52,6 +58,74 @@ export class AuthService {
     }
     await this.users.touchLogin(user.id);
     return this.issue(user.id, randomUUID(), userAgent);
+  }
+
+  /**
+   * Public registration, only when the deployment opened it
+   * (PUBLIC_REGISTRATION=open; a preview refuses to boot with it open).
+   * Creates an active account with the plain `user` role — never a staff
+   * role — and signs it in with the same token pair as login.
+   */
+  async register(
+    email: string,
+    password: string,
+    displayName?: string,
+    locale?: string,
+    userAgent?: string,
+  ): Promise<IssuedTokens> {
+    if (!this.cfg.publicRegistrationOpen) {
+      throw new ForbiddenException({
+        code: 'REGISTRATION_CLOSED',
+        message: 'Registration is not open on this deployment',
+      });
+    }
+    const cleanEmail = email.trim().toLowerCase();
+    const hash = await argon2.hash(password, ARGON);
+    const client = await this.db.pool.connect();
+    let userId: string;
+    try {
+      await client.query('BEGIN');
+      const inserted = await client.query<{ id: string }>(
+        `INSERT INTO users (email, password_hash, status, locale_code)
+         VALUES ($1, $2, 'active', $3) RETURNING id`,
+        [cleanEmail, hash, locale?.slice(0, 10) ?? null],
+      );
+      userId = inserted.rows[0].id;
+      await client.query(
+        `INSERT INTO user_roles (user_id, role_id)
+         SELECT $1, id FROM roles WHERE code = 'user'`,
+        [userId],
+      );
+      const name = displayName?.trim();
+      if (name) {
+        // Handle is derived, never chosen by the caller, and carries the
+        // user id suffix so two people with the same name cannot collide.
+        const base =
+          name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 30) || 'user';
+        await client.query(
+          `INSERT INTO user_profiles (user_id, display_name, handle, is_public)
+           VALUES ($1, $2, $3, false)`,
+          [userId, name.slice(0, 80), `${base}-${userId.slice(0, 8)}`],
+        );
+      }
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => undefined);
+      if ((error as { code?: string }).code === '23505') {
+        throw new ConflictException({
+          code: 'EMAIL_TAKEN',
+          message: 'An account with this email already exists. Sign in instead.',
+        });
+      }
+      throw error;
+    } finally {
+      client.release();
+    }
+    return this.issue(userId, randomUUID(), userAgent);
   }
 
   /** Rotates the refresh token. Presenting a token that was already rotated revokes the whole family. */

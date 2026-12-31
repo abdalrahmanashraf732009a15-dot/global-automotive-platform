@@ -176,6 +176,13 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
   const power = Number.parseInt(text(raw.minPower, 5), 10);
   const pageValue = Number.parseInt(text(raw.page, 6), 10);
 
+  /* A reversed year range (from after to) is the visitor naming the same
+     window backwards, not a request for zero cars: read it as the window. */
+  const askedFrom = year(raw.yearFrom);
+  const askedTo = year(raw.yearTo);
+  const [yearFrom, yearTo] =
+    askedFrom && askedTo && askedFrom > askedTo ? [askedTo, askedFrom] : [askedFrom, askedTo];
+
   return {
     filters: {
       q: text(raw.q, MAX_QUERY),
@@ -186,8 +193,8 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
       category: (CATALOGUE_CATEGORIES as readonly string[]).includes(categoryValue)
         ? (categoryValue as CatalogueCategory)
         : '',
-      yearFrom: year(raw.yearFrom),
-      yearTo: year(raw.yearTo),
+      yearFrom,
+      yearTo,
       minPower: Number.isFinite(power) && power > 0 ? Math.min(power, 2000) : 0,
       sort: (CATALOGUE_SORTS as readonly string[]).includes(sortValue)
         ? (sortValue as CatalogueSort)

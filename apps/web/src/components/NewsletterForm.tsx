@@ -2,11 +2,8 @@
 import { useState } from 'react';
 
 /**
- * Footer newsletter. There is no newsletter table yet, so a subscription is
- * recorded through the site's real contact channel (POST /api/contact, which
- * writes a contact_messages row) with a newsletter subject — the request is
- * stored and handled, never silently dropped. Success is only shown after
- * the server accepts it.
+ * Footer newsletter: POST /api/newsletter writes newsletter_subscriptions.
+ * Success is only shown after the server accepts it.
  */
 export function NewsletterForm({
   labels,
@@ -32,15 +29,10 @@ export function NewsletterForm({
     }
     setState('busy');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-        body: JSON.stringify({
-          name: value.split('@')[0].slice(0, 120) || 'VISION',
-          email: value,
-          subject: 'VISION newsletter subscription',
-          body: 'Newsletter subscription request from the site footer.',
-        }),
+        body: JSON.stringify({ email: value }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setState('ok');

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -90,6 +90,9 @@ export function CarsBrowser({
   const [makesOpen, setMakesOpen] = useState(false);
   const [brandQ, setBrandQ] = useState('');
   const [power, setPower] = useState(filters.minPower);
+  /* The URL is the state: Back/forward or a shared link must move the slider
+     too, not leave it showing the previous visit's value. */
+  useEffect(() => setPower(filters.minPower), [filters.minPower]);
   const [gearsOpen, setGearsOpen] = useState(false);
 
   const pages = Math.max(1, Math.ceil(total / CATALOGUE_PAGE_SIZE));
@@ -115,9 +118,12 @@ export function CarsBrowser({
   );
   const years = useMemo(() => [...facets.years].sort((a, b) => b - a), [facets.years]);
   const gearboxes = visibleGearboxes(facets.transmissions, filters.transmissionAny, gearsOpen);
-  const shownMakes = (makesOpen ? makes : makes.slice(0, 6)).filter((make) =>
+  /* Search first, then collapse: slicing before filtering hid every brand
+     past the first six from the brand search box. */
+  const matchingMakes = makes.filter((make) =>
     make.name.toLowerCase().includes(brandQ.trim().toLowerCase()),
   );
+  const shownMakes = makesOpen || brandQ.trim() ? matchingMakes : matchingMakes.slice(0, 6);
 
   /* The search keeps every filter it is not changing, and drops the page: the
      result set it produced no longer exists. */
@@ -233,7 +239,12 @@ export function CarsBrowser({
                 <li key={make.slug}>
                   <Link
                     className={filters.make === make.slug ? 'on' : ''}
-                    href={catalogueHref(locale, withFilter(filters, { make: make.slug }))}
+                    href={catalogueHref(
+                      locale,
+                      withFilter(filters, {
+                        make: filters.make === make.slug ? '' : make.slug,
+                      }),
+                    )}
                   >
                     <span className="cat-box" aria-hidden="true" />
                     {make.name}
@@ -356,8 +367,12 @@ export function CarsBrowser({
               step={10}
               value={power}
               onChange={(event) => setPower(Number(event.target.value))}
-              onPointerUp={() => go(withFilter(filters, { minPower: power }))}
-              onKeyUp={() => go(withFilter(filters, { minPower: power }))}
+              onPointerUp={(event) =>
+                go(withFilter(filters, { minPower: Number(event.currentTarget.value) }))
+              }
+              onKeyUp={(event) =>
+                go(withFilter(filters, { minPower: Number(event.currentTarget.value) }))
+              }
               aria-label={t('powerTitle')}
             />
             <p className="cat-range-ends" dir="ltr">

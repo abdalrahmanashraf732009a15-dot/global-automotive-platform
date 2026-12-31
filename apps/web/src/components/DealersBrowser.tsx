@@ -5,13 +5,13 @@ import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import {
   approvedDealers,
-  DEALER_BRANDS,
   DEALER_KINDS,
   PAGE_SIZE,
+  dealerBrands,
   dealerCities,
   type Dealer,
   type DealerKind,
-} from '@/lib/dealers';
+} from '@/lib/dealers-shared';
 
 /** The pages worth a button: the ends, and a window around the current one. */
 function pageWindow(current: number, pages: number): number[] {
@@ -40,7 +40,8 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
   const [page, setPage] = useState(1);
   const [mapNote, setMapNote] = useState(false);
 
-  const cities = useMemo(() => dealerCities(), []);
+  const cities = useMemo(() => dealerCities(dealers), [dealers]);
+  const brands = useMemo(() => dealerBrands(dealers), [dealers]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -117,7 +118,7 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
             }}
           >
             <option value="">{t('anyBrand')}</option>
-            {DEALER_BRANDS.map((b) => (
+            {brands.map((b) => (
               <option key={b} value={b}>
                 {b}
               </option>
@@ -202,7 +203,7 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
           </div>
           <div className="ws-group" role="group" aria-labelledby="dlg-brands">
             <h3 id="dlg-brands">{t('groupBrands')}</h3>
-            {DEALER_BRANDS.map((b) => (
+            {brands.map((b) => (
               <label key={b} className="ws-check">
                 <input
                   type="radio"

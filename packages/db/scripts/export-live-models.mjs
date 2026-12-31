@@ -13,18 +13,36 @@
  * Refuses to overwrite an existing export without --force, so a previous
  * matching input is never silently replaced.
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { existsSync, linkSync, mkdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import pg from 'pg';
-import { readLiveModelsExport } from './lib/live-models-export.mjs';
+import { readLiveModelsExport, validateLiveModelsExport } from './lib/live-models-export.mjs';
 
 const args = process.argv.slice(2);
 const outIndex = args.indexOf('--out');
 const out = outIndex === -1 ? null : args[outIndex + 1];
 const force = args.includes('--force');
+const expected = {};
+for (const [flag, field] of [
+  ['--expect-models', 'models'],
+  ['--expect-brands', 'brands'],
+  ['--expect-configurations', 'configurations'],
+]) {
+  const index = args.indexOf(flag);
+  if (index !== -1) {
+    const value = Number(args[index + 1]);
+    if (!Number.isInteger(value) || value < 0) {
+      console.error(`${flag} needs a whole number, 0 or more`);
+      process.exit(2);
+    }
+    expected[field] = value;
+  }
+}
 
 if (!out) {
-  console.error('usage: export-live-models.mjs --out <path> [--force]');
+  console.error(
+    'usage: export-live-models.mjs --out <path> [--force] [--expect-models N] [--expect-brands N] [--expect-configurations N]',
+  );
   process.exit(2);
 }
 if (!process.env.DATABASE_URL) {
@@ -42,9 +60,29 @@ if (existsSync(out) && !force) {
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 try {
-  const document = await readLiveModelsExport(client, new Date().toISOString());
+  const document = validateLiveModelsExport(
+    await readLiveModelsExport(client, new Date().toISOString()),
+    expected,
+  );
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+  const temporary = join(dirname(out), `.${basename(out)}.${process.pid}.tmp`);
+  writeFileSync(temporary, `${JSON.stringify(document, null, 2)}\n`, {
+    encoding: 'utf8',
+    mode: 0o600,
+    flag: 'wx',
+  });
+  try {
+    if (force) renameSync(temporary, out);
+    else {
+      linkSync(temporary, out);
+      unlinkSync(temporary);
+    }
+  } catch (error) {
+    try {
+      unlinkSync(temporary);
+    } catch {}
+    throw error;
+  }
   const { brands, models, configurations, aliases } = document.counts;
   console.log(
     `live models export: ${models} model(s), ${brands} brand(s), ` +

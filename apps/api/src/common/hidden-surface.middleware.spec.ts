@@ -66,6 +66,13 @@ describe('hiddenSurfaceMiddleware', () => {
     expect(run('/orders/2026/12').status).toBe(410);
   });
 
+  it('matches canonical and legacy API paths, not only unversioned paths', () => {
+    for (const path of ['/api/v1/cart', '/api/cart/items', '/api/v1/dealers', '/api/dealers']) {
+      expect(run(path).status).toBe(410);
+    }
+    expect(run('/api/v1/cartography').nextCalled).toBe(true);
+  });
+
   it('drops the query string before matching', () => {
     expect(run('/dealers?region=cairo').status).toBe(410);
   });

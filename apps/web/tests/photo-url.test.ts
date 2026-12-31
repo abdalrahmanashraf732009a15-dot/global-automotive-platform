@@ -31,6 +31,14 @@ test('community photo upload URL maps to the proxy', () => {
   assert.equal(ref?.proxyUrl, '/api/community/photos/community/user-9/def-456.webp');
 });
 
+test('absolute and versioned spellings of our uploads map to the proxy', () => {
+  assert.equal(
+    uploadedPhotoRef('https://api.example.test/api/v1/part-offers/photos/parts/user-1/abc.jpg?x=1')
+      ?.proxyUrl,
+    '/api/part-offers/photos/parts/user-1/abc.jpg',
+  );
+});
+
 test('external or malformed URLs are not our uploads', () => {
   for (const url of [
     'https://dealer.example/photos/parts/user-1/abc.jpg',

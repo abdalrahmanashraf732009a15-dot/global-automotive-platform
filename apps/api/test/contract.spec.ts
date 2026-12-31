@@ -629,12 +629,6 @@ describe('API contract vs apps/api/openapi.json', () => {
         })
         .expect(201);
       check('POST', '/part-offers', 201, created.body);
-      if (savedPartUploadEnv.upload === undefined) delete process.env.VISION_PART_PHOTO_UPLOAD;
-      else process.env.VISION_PART_PHOTO_UPLOAD = savedPartUploadEnv.upload;
-      if (savedPartUploadEnv.vercel === undefined) delete process.env.VERCEL_ENV;
-      else process.env.VERCEL_ENV = savedPartUploadEnv.vercel;
-      if (savedPartUploadEnv.phase === undefined) delete process.env.GAP_PHASE;
-      else process.env.GAP_PHASE = savedPartUploadEnv.phase;
       const offerId = created.body.id as string;
 
       const mine = await request(http)
@@ -676,6 +670,14 @@ describe('API contract vs apps/api/openapi.json', () => {
         })
         .expect(201);
       check('POST', '/admin/part-offers/{id}/review', 201, reviewed.body);
+      /* The uploaded-photo offer was approved while the branch-review upload
+         surface was explicitly open; restore the environment now. */
+      if (savedPartUploadEnv.upload === undefined) delete process.env.VISION_PART_PHOTO_UPLOAD;
+      else process.env.VISION_PART_PHOTO_UPLOAD = savedPartUploadEnv.upload;
+      if (savedPartUploadEnv.vercel === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = savedPartUploadEnv.vercel;
+      if (savedPartUploadEnv.phase === undefined) delete process.env.GAP_PHASE;
+      else process.env.GAP_PHASE = savedPartUploadEnv.phase;
       const audit = await request(http)
         .get(v1(`/admin/part-offers/${offerId}/audit`))
         .set(bearer(adminTok))

@@ -36,7 +36,7 @@ const EXPORT_COVERAGE = join(ROOT, 'data', 'export', 'coverage.json');
 const REPORT_FILE = join(ROOT, 'apps', 'web', 'src', 'data', 'data-quality-report.json');
 
 /** A retrieval date after this is a typo or a broken clock, never a real fetch. Bump on purpose. */
-const MAX_RETRIEVED_AT = '2026-12-31';
+const MAX_RETRIEVED_AT = '2027-12-31';
 /** The project's first source was fetched in December 2026; nothing can predate its start. */
 const MIN_RETRIEVED_AT = '2025-01-01';
 /** Markets the platform launches in. A market string outside this set is a review item. */

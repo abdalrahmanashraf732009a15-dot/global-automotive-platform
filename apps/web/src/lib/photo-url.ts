@@ -18,13 +18,29 @@ export interface UploadedPhotoRef {
   proxyUrl: string;
 }
 
-const PART_RE = /^(?:\/api)?\/part-offers\/photos\/parts\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))$/;
+const PART_RE =
+  /^(?:\/api(?:\/v1)?)?\/part-offers\/photos\/parts\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))$/i;
 const COMMUNITY_RE =
-  /^(?:\/api)?\/community\/photos\/community\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))$/;
+  /^(?:\/api(?:\/v1)?)?\/community\/photos\/community\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))$/i;
+
+function pathnameOf(url: string): string {
+  let pathname: string;
+  try {
+    pathname = new URL(url.trim(), 'https://vision.invalid').pathname;
+  } catch {
+    pathname = url.trim().split(/[?#]/, 1)[0] ?? url.trim();
+  }
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
+}
 
 export function uploadedPhotoRef(url: string | null | undefined): UploadedPhotoRef | null {
   if (!url) return null;
-  const part = PART_RE.exec(url.trim());
+  const pathname = pathnameOf(url);
+  const part = PART_RE.exec(pathname);
   if (part)
     return {
       kind: 'parts',
@@ -32,7 +48,7 @@ export function uploadedPhotoRef(url: string | null | undefined): UploadedPhotoR
       name: part[2],
       proxyUrl: `/api/part-offers/photos/parts/${part[1]}/${part[2]}`,
     };
-  const community = COMMUNITY_RE.exec(url.trim());
+  const community = COMMUNITY_RE.exec(pathname);
   if (community)
     return {
       kind: 'community',

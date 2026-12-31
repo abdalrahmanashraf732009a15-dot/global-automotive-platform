@@ -7,6 +7,7 @@ import {
 import type { PoolClient } from 'pg';
 import { surfaceOpen } from '../config/surface-flags';
 import { Db } from '../db/db.module';
+import { uploadedPhotoRef } from '../media/uploaded-photo';
 import { ModerationService } from '../moderation/moderation.service';
 import { OnModuleInit } from '@nestjs/common';
 import {
@@ -298,13 +299,19 @@ export class PartsMarketplaceService implements OnModuleInit {
        until free durable storage is proven), a new offer cannot attach an
        uploaded local-disk photo through the back door. External photo URLs
        stay allowed and are verified by the reviewer before approval. */
-    if (
-      !surfaceOpen('partPhotoUpload') &&
-      dto.photos.some((photo) => photo.url.trim().startsWith('/part-offers/photos/'))
-    ) {
+    const uploadedPhotos = dto.photos
+      .map((photo) => uploadedPhotoRef(photo.url))
+      .filter((ref) => ref?.kind === 'parts');
+    if (!surfaceOpen('partPhotoUpload') && uploadedPhotos.length > 0) {
       throw new ForbiddenException({
         code: 'FEATURE_CLOSED',
         message: 'The partPhotoUpload surface is not open on this deployment',
+      });
+    }
+    if (uploadedPhotos.some((ref) => ref?.owner !== userId)) {
+      throw new ForbiddenException({
+        code: 'PHOTO_NOT_OWNED',
+        message: 'an uploaded part photo can only be attached by its owner',
       });
     }
     // Suspend/ban refuse offer creation; warn holds it to stricter review.
@@ -738,9 +745,16 @@ export class PartsMarketplaceService implements OnModuleInit {
             [offerId],
           )
         ).rows;
-        const externalPhotoCount = photoRows.filter(
-          (photo) => !photo.url.trim().startsWith('/part-offers/photos/'),
+        const uploadedPhotoCount = photoRows.filter(
+          (photo) => uploadedPhotoRef(photo.url)?.kind === 'parts',
         ).length;
+        if (uploadedPhotoCount > 0 && !surfaceOpen('partPhotoUpload')) {
+          throw new ForbiddenException({
+            code: 'FEATURE_CLOSED',
+            message: 'The partPhotoUpload surface is not open on this deployment',
+          });
+        }
+        const externalPhotoCount = photoRows.length - uploadedPhotoCount;
         if (externalPhotoCount > 0 && !dto.externalPhotosChecked) {
           throw new BadRequestException({
             code: 'EXTERNAL_PHOTOS_UNVERIFIED',

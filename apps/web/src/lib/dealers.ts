@@ -1,4 +1,22 @@
 import raw from '@/data/dealers.json';
+import {
+  approvedDealers,
+  type Dealer,
+  type DealerKind,
+  type DealerService,
+} from '@/lib/dealers-shared';
+
+export {
+  approvedDealers,
+  DEALER_KINDS,
+  DEALER_SERVICES,
+  PAGE_SIZE,
+  dealerBrands,
+  dealerCities,
+  type Dealer,
+  type DealerKind,
+  type DealerService,
+} from '@/lib/dealers-shared';
 
 /**
  * The dealer directory's records, mapped from the collected official locator
@@ -17,35 +35,6 @@ import raw from '@/data/dealers.json';
  * neither render nor be counted, so flipping FEATURES.DEALERS on can never
  * re-publish an unapproved count such as «339 معرض في الدليل».
  */
-
-export type DealerKind = 'dealer' | 'service_centre' | 'both';
-export type DealerService =
-  'new_cars' | 'used_cars' | 'servicing' | 'parts' | 'test_drive' | 'finance';
-
-export type Dealer = {
-  id: string;
-  name: string;
-  nameAr: string | null;
-  brand: string;
-  group: string | null;
-  kind: DealerKind;
-  /** The ISO code the row carries. The name a visitor reads comes from the
-   *  message files (country.<code>), so an Arabic page is not given the English
-   *  word for a country. */
-  countryCode: string;
-  city: string | null;
-  district: string | null;
-  street: string | null;
-  phone: string | null;
-  hours: string | null;
-  services: DealerService[];
-  brandsCarried: string[];
-  sourceUrl: string;
-  sourceName: string;
-  verifiedAt: string | null;
-  /** Explicit reviewer approval; absent/false means collected-only, unpublished. */
-  approved: boolean;
-};
 
 type RawRow = {
   name_en: string | null;
@@ -94,28 +83,4 @@ export const DEALERS: Dealer[] = (raw as RawRow[])
   }))
   .filter((d) => d.name && d.sourceUrl);
 
-/** The only rows the directory may render or count. Empty until approved. */
-export function approvedDealers(dealers: Dealer[]): Dealer[] {
-  return dealers.filter((d) => d.approved);
-}
-
 export const APPROVED_DEALERS: Dealer[] = approvedDealers(DEALERS);
-
-export const DEALER_KINDS: DealerKind[] = ['dealer', 'service_centre', 'both'];
-export const DEALER_BRANDS: string[] = [...new Set(APPROVED_DEALERS.map((d) => d.brand))].sort();
-export const DEALER_SERVICES: DealerService[] = [
-  'new_cars',
-  'used_cars',
-  'servicing',
-  'parts',
-  'test_drive',
-  'finance',
-];
-
-export function dealerCities(): string[] {
-  return [
-    ...new Set(APPROVED_DEALERS.map((d) => d.city).filter((c): c is string => Boolean(c))),
-  ].sort();
-}
-
-export const PAGE_SIZE = 6;

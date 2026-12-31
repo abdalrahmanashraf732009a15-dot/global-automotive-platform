@@ -119,13 +119,27 @@ describe('CommunityService', () => {
       expect(put).not.toHaveBeenCalled();
     });
 
-    it('refuses attaching an uploaded community photo to a new post while closed', async () => {
+    it.each([
+      '/community/photos/community/u1/photo.jpg',
+      '/api/community/photos/community/u1/photo.jpg',
+      'https://api.example.test/api/v1/community/photos/community/u1/photo.jpg?x=1',
+    ])('refuses attaching an uploaded community photo while closed: %s', async (url) => {
       delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
       const before = calls.length;
-      await expect(
-        svc.create('u1', 'بوست', '/community/photos/community/u1/photo.jpg'),
-      ).rejects.toMatchObject({ response: { code: 'FEATURE_CLOSED' } });
+      await expect(svc.create('u1', 'بوست', url)).rejects.toMatchObject({
+        response: { code: 'FEATURE_CLOSED' },
+      });
       expect(calls.length).toBe(before);
+    });
+
+    it('refuses attaching another user uploaded photo even while open', async () => {
+      process.env.VISION_COMMUNITY_PHOTO_UPLOAD = 'open';
+      delete process.env.VERCEL_ENV;
+      delete process.env.GAP_PHASE;
+      delete process.env.NODE_ENV;
+      await expect(
+        svc.create('u1', 'بوست', '/api/community/photos/community/u2/photo.jpg'),
+      ).rejects.toMatchObject({ response: { code: 'PHOTO_NOT_OWNED' } });
     });
   });
 

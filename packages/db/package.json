@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "migrate:up": "node-pg-migrate up -m migrations --migration-file-language sql --check-order false",
-    "migrate:down": "node-pg-migrate down -m migrations --migration-file-language sql --count 999",
+    "migrate:down": "node-pg-migrate down -m migrations --migration-file-language sql 999",
     "seed": "tsx src/seed.ts",
     "test:constraints": "tsx src/test-constraints.ts && node --test scripts/lib/generation.test.mjs",
     "test:model-lookup": "pnpm exec node --import tsx --test tests/model-brand-lookup.test.ts",

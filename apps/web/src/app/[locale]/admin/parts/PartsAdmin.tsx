@@ -665,7 +665,7 @@ export function PartsAdmin({
               </label>
             ) : null}
             {action.kind === 'approve' &&
-            action.offer.photos.some((photo) => !photo.url.startsWith('/part-offers/photos/')) ? (
+            action.offer.photos.some((photo) => uploadedPhotoRef(photo.url)?.kind !== 'parts') ? (
               <label>
                 <input
                   type="checkbox"
@@ -683,7 +683,7 @@ export function PartsAdmin({
                   (action.kind !== 'approve' && reason.trim().length < 3) ||
                   (action.kind === 'approve' &&
                     action.offer.photos.some(
-                      (photo) => !photo.url.startsWith('/part-offers/photos/'),
+                      (photo) => uploadedPhotoRef(photo.url)?.kind !== 'parts',
                     ) &&
                     !externalPhotosChecked)
                 }

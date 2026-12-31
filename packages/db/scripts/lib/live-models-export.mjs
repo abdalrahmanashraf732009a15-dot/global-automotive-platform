@@ -43,7 +43,7 @@ export const LIVE_ALIASES_QUERY = `
    ORDER BY b.slug, m.slug, a.alias_name`;
 
 /** Shape the export document from query rows. Pure: no I/O, no clock. */
-export function buildLiveModelsExport(modelRows, aliasRows, exportedAt) {
+export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata = {}) {
   const aliasesByModel = new Map();
   for (const alias of aliasRows ?? []) {
     const key = `${alias.brand_slug}/${alias.model_slug}`;
@@ -78,8 +78,10 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt) {
     kind: 'vision-live-models-export',
     internal: true,
     exportedAt,
+    migrationHead: metadata.migrationHead ?? null,
     counts: {
-      brands: new Set(models.map((m) => m.brandSlug)).size,
+      brands: metadata.brandsTotal ?? new Set(models.map((m) => m.brandSlug)).size,
+      brandsWithModels: new Set(models.map((m) => m.brandSlug)).size,
       models: models.length,
       configurations: models.reduce((sum, m) => sum + m.configurations, 0),
       aliases: aliasRows === null ? null : aliasRows.length,
@@ -89,6 +91,34 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt) {
     aliasesTablePresent: aliasRows !== null,
     models,
   };
+}
+
+/** Hard-fail assertions for the internal matching input. */
+export function validateLiveModelsExport(document, expected = {}) {
+  const seen = new Set();
+  const duplicates = [];
+  for (const model of document.models) {
+    const key = `${model.brandSlug}/${model.modelSlug}`;
+    if (seen.has(key)) duplicates.push(key);
+    seen.add(key);
+  }
+  if (duplicates.length > 0) {
+    throw new Error(
+      `duplicate brand/model slugs in live export: ${[...new Set(duplicates)].join(', ')}`,
+    );
+  }
+  for (const [field, label] of [
+    ['models', 'models'],
+    ['brands', 'brands'],
+    ['configurations', 'configurations'],
+  ]) {
+    if (expected[field] !== undefined && document.counts[field] !== expected[field]) {
+      throw new Error(
+        `live export ${label} count ${document.counts[field]} does not match expected ${expected[field]}`,
+      );
+    }
+  }
+  return document;
 }
 
 /**
@@ -101,6 +131,14 @@ export async function readLiveModelsExport(client, exportedAt) {
   try {
     await client.query("SET LOCAL statement_timeout = '60s'");
     const models = await client.query(LIVE_MODELS_QUERY);
+    const brands = await client.query('SELECT count(*)::int AS brands FROM brands');
+    const migrationsPresent = await client.query(
+      `SELECT to_regclass('public.pgmigrations') IS NOT NULL AS present`,
+    );
+    const migrationHead = migrationsPresent.rows[0]?.present
+      ? ((await client.query('SELECT name FROM pgmigrations ORDER BY run_on DESC, id DESC LIMIT 1'))
+          .rows[0]?.name ?? null)
+      : null;
     const aliasesPresent = await client.query(
       `SELECT to_regclass('public.model_aliases') IS NOT NULL AS present`,
     );
@@ -108,7 +146,10 @@ export async function readLiveModelsExport(client, exportedAt) {
       ? (await client.query(LIVE_ALIASES_QUERY)).rows
       : null;
     await client.query('COMMIT');
-    return buildLiveModelsExport(models.rows, aliases, exportedAt);
+    return buildLiveModelsExport(models.rows, aliases, exportedAt, {
+      brandsTotal: brands.rows[0]?.brands,
+      migrationHead,
+    });
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     throw error;

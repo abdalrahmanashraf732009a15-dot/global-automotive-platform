@@ -4,6 +4,7 @@ import {
   buildLiveModelsExport,
   LIVE_MODELS_QUERY,
   readLiveModelsExport,
+  validateLiveModelsExport,
 } from './live-models-export.mjs';
 
 const rows = [
@@ -49,6 +50,7 @@ test('export counts distinct models separately from configurations', () => {
   assert.equal(document.internal, true);
   assert.deepEqual(document.counts, {
     brands: 1,
+    brandsWithModels: 1,
     models: 2,
     configurations: 3,
     aliases: 1,
@@ -83,4 +85,24 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
     queries.every((sql) => !/^\s*(INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\b/i.test(sql)),
     'no writing statement reaches the live database',
   );
+});
+
+test('expected counts and duplicate slugs hard-fail', () => {
+  const document = buildLiveModelsExport(rows, null, '2026-12-31T00:00:00.000Z', {
+    brandsTotal: 2,
+    migrationHead: '0067_example',
+  });
+  assert.equal(document.counts.brands, 2);
+  assert.equal(document.counts.brandsWithModels, 1);
+  assert.equal(document.migrationHead, '0067_example');
+  assert.equal(
+    validateLiveModelsExport(document, { models: 2, brands: 2, configurations: 3 }),
+    document,
+  );
+  assert.throws(
+    () => validateLiveModelsExport(document, { models: 595 }),
+    /models count 2 does not match expected 595/,
+  );
+  const duplicate = buildLiveModelsExport([rows[0], rows[0]], null, '2026-12-31T00:00:00.000Z');
+  assert.throws(() => validateLiveModelsExport(duplicate), /duplicate brand\/model slugs/);
 });

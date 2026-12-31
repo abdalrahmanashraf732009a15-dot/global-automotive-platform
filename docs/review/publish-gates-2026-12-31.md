@@ -78,6 +78,33 @@ already see. The staged order below closes them in the fastest safe order.
   Local evidence de-risks both gates; closing them without the preview
   pass named above remains a reviewer decision.
 
+- **Storage-lock spellings, restore and 595 export (after `ba38768c`):**
+  uploaded-photo recognition is now canonical across API-relative, web-proxy,
+  `/api/v1`, absolute-URL, query and percent-encoded spellings. Community and
+  part creation refuse another owner's uploaded photo; part approval refuses
+  an uploaded photo while upload is closed and no longer misclassifies those
+  spellings as external. The part-photo web proxy returns binary photos and
+  only explicit route shapes. Backup restore verifies dump size/sha256 before
+  replay, `--force` uses `--clean --if-exists`, failed scratch restores are
+  kept for inspection, and `--no-verify` no longer claims a manifest match.
+  The documented rollback count is positional for node-pg-migrate 8. The 595
+  export can hard-fail expected model/brand/configuration counts and duplicate
+  brand/model slugs, records brands-with-models and migration head, and writes
+  atomically at mode 0600. Exact-head CI remains gate 1 and is not claimed
+  green from local tests.
+
+- **Gate 9/7/12 qualifications:** “not linked” does not make a GLB unpublished:
+  files under `apps/web/public/models/` are directly addressable, including
+  the Mazda/test models, and the licence register records generic/test models
+  as spike-only/not production-approved; stage 1 therefore needs a reviewer
+  decision to remove/build-exclude unapproved GLBs or explicitly accept the
+  generic set, rather than treating “generic only” as already safe. Admin
+  vehicle-media upload is another local-disk writer outside the community/part
+  storage locks and needs its own recorded decision before production use.
+  “Hard-closed in production” means a production deployment as detected by the
+  flag logic; a deliberately declared preview/private phase is reviewable by
+  design, so preview origins and variables must be controlled accordingly.
+
 ## Fastest safe staged order
 
 1. **CI verdict on the exact head** (gate 1). Fix reds on the branch only.

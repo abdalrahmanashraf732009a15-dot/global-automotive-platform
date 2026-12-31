@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import { unversionedPath } from '../config/api-version';
 import { features } from './features';
 
 /**
@@ -37,7 +38,8 @@ function isUnder(path: string, prefix: string): boolean {
 /** Express middleware; mounted once in configureApp, before the routers. */
 export function hiddenSurfaceMiddleware() {
   return (req: Request, res: Response, next: NextFunction): void => {
-    const path = requestPath(req);
+    const versioned = unversionedPath(requestPath(req));
+    const path = versioned.startsWith('/api/') ? versioned.slice('/api'.length) : versioned;
     const flags = features();
     for (const { prefix, surface } of HIDDEN_SURFACES) {
       if (!isUnder(path, prefix)) continue;

@@ -16,7 +16,7 @@ Expected: `Migrations complete!` and no error. Re-running is safe: nothing is ap
 
 ```bash
 # roll back one migration
-pnpm --filter @gap/db exec node-pg-migrate down -m migrations --migration-file-language sql --count 1
+pnpm --filter @gap/db exec node-pg-migrate down -m migrations --migration-file-language sql 1
 # roll back everything (used by the rollback test)
 pnpm db:rollback:test
 ```

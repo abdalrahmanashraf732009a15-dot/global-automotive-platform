@@ -19,17 +19,21 @@ test('approval comes only from the explicit extra.approved flag', () => {
   const lib = read('../src/lib/dealers.ts');
   assert.match(lib, /approved: row\.extra\?\.approved === true/);
   assert.doesNotMatch(lib, /approved:.*verified/);
-  assert.match(lib, /export function approvedDealers/);
   assert.match(lib, /export const APPROVED_DEALERS: Dealer\[\] = approvedDealers\(DEALERS\)/);
+  const shared = read('../src/lib/dealers-shared.ts');
+  assert.match(shared, /export function approvedDealers/);
   // Brands/cities derive from the approved set, not the collected rows.
-  assert.match(lib, /APPROVED_DEALERS\.map\(\(d\) => d\.brand\)/);
-  assert.match(lib, /APPROVED_DEALERS\.map\(\(d\) => d\.city\)/);
+  assert.match(shared, /approvedDealers\(dealers\)\.map\(\(d\) => d\.brand\)/);
+  assert.match(shared, /approvedDealers\(dealers\)/);
+  assert.doesNotMatch(shared, /from '@\/data\/dealers\.json'/);
 });
 
 test('the browser counts only approved rows, whatever it is handed', () => {
   const browser = read('../src/components/DealersBrowser.tsx');
   assert.match(browser, /approvedDealers\(dealers\)\.filter/);
   assert.match(browser, /results\.length/);
+  assert.match(browser, /from '@\/lib\/dealers-shared'/);
+  assert.doesNotMatch(browser, /from '@\/lib\/dealers'/);
 });
 
 test('the page hands the browser approved rows only', () => {

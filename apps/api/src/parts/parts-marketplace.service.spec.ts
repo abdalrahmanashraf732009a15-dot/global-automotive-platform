@@ -151,17 +151,27 @@ describe('review decisions write audit_logs in the same transaction', () => {
   it('approve publishes, raises trust and audits parts.offer.approve', async () => {
     const { db, calls } = fakeDb([
       inReview(),
-      () => [{ url: '/part-offers/photos/offer-1/front.webp' }],
+      () => [{ url: '/part-offers/photos/parts/u1/front.webp' }],
       () => [{ id: 'offer-1', status: 'published' }],
       () => [],
       () => [],
     ]);
     const svc = new PartsMarketplaceService(db);
-    const out = (await svc.review('rev-1', 'offer-1', {
-      action: 'approve',
-      oemChecked: true,
-      note: 'checked',
-    })) as { status: string };
+    const savedEnv = { ...process.env };
+    process.env.VISION_PART_PHOTO_UPLOAD = 'open';
+    delete process.env.VERCEL_ENV;
+    delete process.env.GAP_PHASE;
+    delete process.env.NODE_ENV;
+    let out: { status: string };
+    try {
+      out = (await svc.review('rev-1', 'offer-1', {
+        action: 'approve',
+        oemChecked: true,
+        note: 'checked',
+      })) as { status: string };
+    } finally {
+      process.env = savedEnv;
+    }
     expect(out.status).toBe('published');
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
@@ -192,6 +202,33 @@ describe('review decisions write audit_logs in the same transaction', () => {
       external_photo_count: 0,
       note: 'checked',
     });
+  });
+
+  it.each([
+    '/api/part-offers/photos/parts/u1/front.webp',
+    'https://api.example.test/api/v1/part-offers/photos/parts/u1/front.webp?x=1',
+  ])('approve refuses an uploaded photo while upload is closed: %s', async (url) => {
+    const savedEnv = { ...process.env };
+    delete process.env.VISION_PART_PHOTO_UPLOAD;
+    const { db, calls } = fakeDb([inReview(), () => [{ url }]]);
+    const svc = new PartsMarketplaceService(db);
+    try {
+      await expect(
+        svc.review('rev-1', 'offer-1', {
+          action: 'approve',
+          oemChecked: true,
+          externalPhotosChecked: true,
+        }),
+      ).rejects.toMatchObject({ response: { code: 'FEATURE_CLOSED' } });
+    } finally {
+      process.env = savedEnv;
+    }
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'SELECT',
+      'ROLLBACK',
+    ]);
   });
 
   it('approve refuses unverified external photo links before publishing', async () => {

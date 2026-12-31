@@ -62,10 +62,18 @@ const ALWAYS_MISSING = [
   'image',
 ];
 
-const POWER = /(\d+(?:\.\d+)?)\s*(hp|ps|kw)\b/i;
+/* "horsepower" is hp spelled out (batch B's Kia Rio: "130 horsepower"); it is
+   the same printed unit, not a conversion. */
+const POWER = /(\d+(?:\.\d+)?)\s*(horsepower|hp|ps|kw)\b/i;
 const CC = /(\d{3,5})\s*cc\b/i;
-const LITRES = /(\d+(?:\.\d+)?)\s*L\b/;
+/* "1.6-liter" states the same litres as "1.6L"; a bare "1.6" with no unit
+   (batch B's Hyundai Accent "1.6 MPi") states no displacement unit and
+   stays null. */
+const LITRES = /(\d+(?:\.\d+)?)[-\s]?(?:liters?|litres?|L)\b/i;
 const CYLINDERS = [/(\d+)-cylinder/i, /inline-(\d+)/i, /\bV(\d+)\b/];
+/* A cylinder count spelled out ("four-cylinder", batch B's Kia Rio) is the
+   same stated figure as "4-cylinder". */
+const CYLINDER_WORDS = { three: 3, four: 4, five: 5, six: 6, eight: 8, twelve: 12 };
 
 /* Factory engine codes the batch states as codes, by make|model. Anything
    else in the engine string is a description, and a description stored as a
@@ -81,7 +89,8 @@ function parsePower(text, id) {
     throw new Error(`manufacturer batch: record ${id} states no readable power figure: "${text}"`);
   }
   const value = Number(match[1]);
-  const unit = match[2].toLowerCase();
+  const printed = match[2].toLowerCase();
+  const unit = printed === 'horsepower' ? 'hp' : printed;
   if (unit === 'kw') {
     return {
       power_hp: null,
@@ -108,6 +117,10 @@ function parseEngine(record) {
       break;
     }
   }
+  if (cylinders == null) {
+    const word = /\b(three|four|five|six|eight|twelve)-cylinder\b/i.exec(text);
+    if (word) cylinders = CYLINDER_WORDS[word[1].toLowerCase()];
+  }
   const displacementCc = cc ? Number(cc[1]) : null;
   return {
     /* The engine identity exactly as the batch records the document stating
@@ -125,7 +138,8 @@ function parseEngine(record) {
         : null,
     cylinders,
     layout: null,
-    fuel_type: /petrol/i.test(text) ? 'Petrol' : null,
+    /* "gasoline" is the same fuel named in the maker's other English. */
+    fuel_type: /petrol|gasoline/i.test(text) ? 'Petrol' : null,
     hybrid: /hybrid|e-motor/i.test(text) || /hybrid/i.test(record.trim ?? '') ? true : null,
   };
 }

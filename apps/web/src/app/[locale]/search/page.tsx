@@ -20,12 +20,14 @@ import { displayState } from '@/lib/image-display-db';
 import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import {
   PAGE_SIZE,
+  SEARCH_CATEGORIES,
   apiQuery,
   hasActiveFilters,
   pageHref,
   pageWindow,
   modelValue,
   parseSearchFilters,
+  powerThresholds,
   searchHref,
   type SearchFilters,
 } from '@/lib/search-filters';
@@ -45,7 +47,7 @@ import {
  * of a hidden list: what the page prints is what the database matched.
  *
  * The facets (makes, models, years, bodies, fuels, transmissions, drivetrains,
- * seats, doors) are read from
+ * seats, doors, categories, strongest stated power) are read from
  * the same catalogue rather than written by hand, and only values the API can
  * answer are offered, so a control can never send the page to a 400.
  *
@@ -84,6 +86,9 @@ export default async function Search({
   const filters: SearchFilters = parseSearchFilters(await searchParams);
   setRequestLocale(locale);
   const t = await getTranslations('search');
+  /* The category options carry the catalogue tabs' own labels, so the two
+     pages name one category one way. */
+  const cars = await getTranslations('cars');
   const ui = await getTranslations('ui');
   const states = await getTranslations('states');
 
@@ -178,6 +183,13 @@ export default async function Search({
     const key = m.makeName;
     grouped.set(key, [...(grouped.get(key) ?? []), m]);
   }
+  /* Only the categories a row actually matches, in the catalogue tabs' order,
+     and only power thresholds the strongest stated car reaches: an empty
+     facet renders no control below. */
+  const categoryOptions = SEARCH_CATEGORIES.filter((category) =>
+    (facets?.categories ?? []).includes(category),
+  );
+  const powerOptions = powerThresholds(facets?.maxPower ?? null);
   const sorts = ['make', 'year-desc', 'year-asc', 'power-desc', 'weight-asc'] as const;
   const sortLabel: Record<(typeof sorts)[number], string> = {
     make: ui('sortMake'),
@@ -390,10 +402,11 @@ export default async function Search({
             ))}
           </select>
         </label>
-        {/* Drivetrain, seats and doors narrow only when the catalogue states
-            them: a facet with no values renders no control at all, and a value
-            the URL asked for stays visible even if the facet no longer lists
-            it, so the control always matches the results shown. */}
+        {/* Drivetrain, seats, doors, category and minimum power narrow only
+            when the catalogue states them: a facet with no values renders no
+            control at all, and a value the URL asked for stays visible even
+            if the facet no longer lists it, so the control always matches
+            the results shown. */}
         {(facets?.drivetrains.length ?? 0) > 0 || filters.drivetrain !== '' ? (
           <label className="secbar-field">
             <span>{t('drivetrainLabel')}</span>
@@ -438,6 +451,42 @@ export default async function Search({
               {(facets?.doors ?? []).map((n) => (
                 <option key={n} value={n}>
                   {n}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {categoryOptions.length > 0 || filters.category !== '' ? (
+          <label className="secbar-field">
+            <span>{t('categoryLabel')}</span>
+            <select name="category" defaultValue={filters.category}>
+              <option value="">{t('anyCategory')}</option>
+              {filters.category !== '' && !categoryOptions.includes(filters.category) ? (
+                <option value={filters.category}>
+                  {cars(`cats.${filters.category}` as 'cats.all')}
+                </option>
+              ) : null}
+              {categoryOptions.map((category) => (
+                <option key={category} value={category}>
+                  {cars(`cats.${category}` as 'cats.all')}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {powerOptions.length > 0 || filters.minPower > 0 ? (
+          <label className="secbar-field">
+            <span>{t('minPowerLabel')}</span>
+            <select name="minPower" defaultValue={filters.minPower || ''}>
+              <option value="">{t('anyPower')}</option>
+              {filters.minPower > 0 && !powerOptions.includes(filters.minPower) ? (
+                <option value={filters.minPower}>
+                  {filters.minPower}+ {ui('unitHp')}
+                </option>
+              ) : null}
+              {powerOptions.map((power) => (
+                <option key={power} value={power}>
+                  {power}+ {ui('unitHp')}
                 </option>
               ))}
             </select>

@@ -5327,6 +5327,18 @@
             "items": {
               "type": "number"
             }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxPower": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "required": [
@@ -5338,7 +5350,9 @@
           "transmissions",
           "drivetrains",
           "seats",
-          "doors"
+          "doors",
+          "categories",
+          "maxPower"
         ]
       },
       "CommentDto": {

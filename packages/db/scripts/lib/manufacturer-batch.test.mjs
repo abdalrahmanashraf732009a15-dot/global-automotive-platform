@@ -113,3 +113,60 @@ test('a ready record missing a gate field is refused, not converted', () => {
   noPower.ready[0].power = 'plenty';
   assert.throws(() => convertManufacturerBatch(noPower), /no readable power figure/);
 });
+
+/* Batch B (egypt-demand-next-25): the same gate and converter, a second file.
+   Its two ready records state power and displacement in words the first
+   batch never used — "130 horsepower", "1.6-liter", "four-cylinder",
+   "gasoline" — which convert as the same printed facts, while a bare "1.6"
+   with no unit and an unstated fuel stay missing. */
+const batchB = JSON.parse(
+  readFileSync(
+    new URL('../../../../data/models/manufacturer-batch-2026-12-31-b.json', import.meta.url),
+    'utf8',
+  ),
+);
+const convertedB = convertManufacturerBatch(batchB);
+const byIdB = new Map(convertedB.file.cars.map((car) => [car.id, car]));
+
+test('batch B: only the 2 ready records convert; 11 partial and 12 undocumented stay out', () => {
+  assert.equal(convertedB.summary.ready, 2);
+  assert.deepEqual(convertedB.summary.not_converted, {
+    partial: 11,
+    pending_year_evidence: 0,
+    no_manufacturer_document_found: 12,
+  });
+  assert.deepEqual(convertedB.summary.ids, ['kia-rio-2018', 'hyundai-accent-2018']);
+});
+
+test('batch B: stated words convert, unstated facts stay declared missing', () => {
+  const rio = byIdB.get('kia-rio-2018');
+  assert.equal(rio.year, 2018);
+  assert.equal(rio.power_hp, 130);
+  assert.equal(rio.power_note, '130 horsepower');
+  assert.equal(rio.engine.name, 'Gamma 1.6-liter GDI four-cylinder');
+  assert.equal(rio.engine.displacement_l, 1.6);
+  assert.equal(rio.engine.displacement_cc, null);
+  assert.equal(rio.engine.cylinders, 4);
+  /* The document names no fuel for the Rio; GDI is not expanded into one. */
+  assert.equal(rio.engine.fuel_type, null);
+  assert.ok(rio.missing.includes('fuel_type'));
+
+  const accent = byIdB.get('hyundai-accent-2018');
+  assert.equal(accent.year, 2018);
+  assert.equal(accent.power_hp, 123);
+  assert.equal(accent.power_note, '123.0 ps @6,300 rpm');
+  assert.equal(accent.engine.fuel_type, 'Petrol');
+  /* "1.6 MPi" prints no displacement unit, so no litres are claimed. */
+  assert.equal(accent.engine.displacement_l, null);
+  assert.equal(accent.engine.displacement_cc, null);
+  assert.equal(accent.engine.cylinders, null);
+
+  for (const car of convertedB.file.cars) {
+    assert.equal(car.market, 'missing', car.id);
+    assert.equal(car.image, null, car.id);
+    assert.equal(car.trim, null, car.id);
+    for (const field of ['market', 'image', 'generation', 'trim']) {
+      assert.ok(car.missing.includes(field), `${car.id} missing list names ${field}`);
+    }
+  }
+});

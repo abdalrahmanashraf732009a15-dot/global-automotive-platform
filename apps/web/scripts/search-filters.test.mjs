@@ -11,6 +11,7 @@ import {
   pageHref,
   pageWindow,
   parseSearchFilters,
+  powerThresholds,
   searchHref,
   toSearchParams,
 } from '../src/lib/search-filters.ts';
@@ -42,6 +43,8 @@ test('every filter is read from its own parameter', () => {
     drivetrain: '',
     minSeats: 0,
     doors: 0,
+    minPower: 0,
+    category: '',
     sort: 'year-desc',
     page: 3,
   });
@@ -203,4 +206,44 @@ test('unusable seats and doors narrow nothing instead of failing the page', () =
   assert.equal(parseSearchFilters({ minSeats: '99' }).minSeats, 12);
   assert.equal(parseSearchFilters({ doors: '9' }).doors, 8);
   assert.equal(parseSearchFilters({ drivetrain: 'x'.repeat(40) }).drivetrain.length, 32);
+});
+
+test('minimum power and category are read, bounded and sent like the catalogue', () => {
+  const filters = parseSearchFilters({ minPower: '200', category: 'suv' });
+  assert.equal(filters.minPower, 200);
+  assert.equal(filters.category, 'suv');
+  assert.equal(hasActiveFilters(filters), true);
+  assert.equal(toSearchParams(filters).toString(), 'minPower=200&category=suv');
+  assert.deepEqual(apiQuery(filters), {
+    minPower: 200,
+    category: 'suv',
+    sort: 'make',
+    take: PAGE_SIZE,
+    skip: 0,
+  });
+  for (const category of ['sports', 'electric', 'luxury', 'sporty', 'hybrid']) {
+    assert.equal(parseSearchFilters({ category }).category, category);
+  }
+});
+
+test('unusable power and category narrow nothing instead of failing the page', () => {
+  for (const raw of [{ minPower: '0' }, { minPower: 'x' }, { category: 'spaceship' }]) {
+    const filters = parseSearchFilters(raw);
+    assert.equal(filters.minPower, 0);
+    assert.equal(filters.category, '');
+    assert.equal(hasActiveFilters(filters), false);
+  }
+  /* Above the API's own bound the value is clamped, never sent as written. */
+  assert.equal(parseSearchFilters({ minPower: '99999' }).minPower, 2000);
+});
+
+test('power thresholds stop at the strongest stated car and the slider ceiling', () => {
+  assert.deepEqual(powerThresholds(null), []);
+  assert.deepEqual(powerThresholds(0), []);
+  assert.deepEqual(powerThresholds(49), []);
+  assert.deepEqual(powerThresholds(120), [50, 100]);
+  assert.deepEqual(
+    powerThresholds(707),
+    [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700],
+  );
 });

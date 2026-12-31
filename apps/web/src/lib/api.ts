@@ -227,6 +227,10 @@ export interface CatalogueFacetsResponse {
   drivetrains: string[];
   seats: number[];
   doors: number[];
+  /** The catalogue category tabs at least one row matches. */
+  categories: string[];
+  /** The strongest stated power in hp, or null when no row states one. */
+  maxPower: number | null;
 }
 
 export async function listCatalogueFacetsAnswer(): Promise<ApiAnswer<CatalogueFacetsResponse>> {

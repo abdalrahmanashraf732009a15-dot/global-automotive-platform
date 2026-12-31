@@ -124,3 +124,57 @@ test('facetsFromApi never offers a value the filter API would refuse', () => {
   assert.deepEqual(facets.fuels, ['petrol']);
   assert.deepEqual(facets.transmissions, ['manual']);
 });
+
+test('categories and strongest power come from the rows, by the API predicates', () => {
+  const facets = buildFacets([
+    car({ segment: 'Sports', powerHp: 510 }),
+    car({ bodyStyle: 'SUV', fuelType: 'Hybrid', powerHp: 218 }),
+    car({ segment: 'luxury', fuelType: 'electric', powerHp: null }),
+    car({ segment: null, bodyStyle: 'Sedan', fuelType: 'petrol', powerHp: 0 }),
+  ]);
+  /* "sporty" includes "sports", exactly as the category filter reads it. */
+  assert.deepEqual(facets.categories, ['electric', 'hybrid', 'luxury', 'sports', 'sporty', 'suv']);
+  assert.equal(facets.maxPower, 510);
+
+  const none = buildFacets([car({ bodyStyle: 'Sedan' })]);
+  assert.deepEqual(none.categories, []);
+  assert.equal(none.maxPower, null);
+});
+
+test('facetsFromApi offers only the six categories and a usable strongest power', () => {
+  const facets = facetsFromApi({
+    makes: [],
+    models: [],
+    years: [],
+    bodies: [],
+    fuels: [],
+    transmissions: [],
+    categories: ['suv', 'spaceship', 'suv', 'hybrid'],
+    maxPower: 707,
+  });
+  assert.deepEqual(facets.categories, ['suv', 'hybrid']);
+  assert.equal(facets.maxPower, 707);
+
+  const missing = facetsFromApi({
+    makes: [],
+    models: [],
+    years: [],
+    bodies: [],
+    fuels: [],
+    transmissions: [],
+  });
+  assert.deepEqual(missing.categories, []);
+  assert.equal(missing.maxPower, null);
+  assert.equal(
+    facetsFromApi({
+      makes: [],
+      models: [],
+      years: [],
+      bodies: [],
+      fuels: [],
+      transmissions: [],
+      maxPower: Number.NaN,
+    }).maxPower,
+    null,
+  );
+});

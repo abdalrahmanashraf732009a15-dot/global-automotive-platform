@@ -21,6 +21,10 @@ export type Facets = {
   drivetrains: string[];
   seats: number[];
   doors: number[];
+  /** The catalogue category tabs at least one row matches. */
+  categories: string[];
+  /** The strongest stated power in hp, or null when no row states one. */
+  maxPower: number | null;
 };
 
 /** A facet's own row: the fields buildFacets reads, and nothing else. */
@@ -36,7 +40,30 @@ export type FacetSource = {
   drivetrainName?: string | null;
   seats?: number | null;
   doors?: number | null;
+  segment?: string | null;
+  powerHp?: number | null;
 };
+
+/** The six category values the API's `category` filter accepts. A facet may
+ *  only offer one of these: anything else would send the page to a 400. */
+const KNOWN_CATEGORIES = new Set(['suv', 'sports', 'luxury', 'electric', 'sporty', 'hybrid']);
+
+/** Which catalogue category tabs one row matches, by the same predicates the
+ *  API's category filter uses (`CATEGORY_SQL` in vehicles.service): "sporty"
+ *  reads the segment for "sport", so it includes "sports". */
+function categoriesOf(v: FacetSource): string[] {
+  const body = (v.bodyStyle ?? '').toLowerCase();
+  const segment = (v.segment ?? '').toLowerCase();
+  const fuel = (v.fuelType ?? '').toLowerCase();
+  const matched: string[] = [];
+  if (body.includes('suv')) matched.push('suv');
+  if (segment === 'sports') matched.push('sports');
+  if (segment === 'luxury') matched.push('luxury');
+  if (fuel.includes('electric')) matched.push('electric');
+  if (segment.includes('sport')) matched.push('sporty');
+  if (fuel.includes('hybrid')) matched.push('hybrid');
+  return matched;
+}
 
 const SLUG = /^[a-z0-9-]{1,64}$/;
 
@@ -64,6 +91,8 @@ export function buildFacets(items: FacetSource[]): Facets {
   const drivetrains = new Set<string>();
   const seats = new Set<number>();
   const doors = new Set<number>();
+  const categories = new Set<string>();
+  let maxPower: number | null = null;
   for (const v of items) {
     if (v.makeSlug) makes.set(v.makeSlug, v.make);
     if (v.modelSlug) {
@@ -90,6 +119,10 @@ export function buildFacets(items: FacetSource[]): Facets {
     if (drive && drive.length <= 32) drivetrains.add(drive);
     if (v.seats != null) seats.add(v.seats);
     if (v.doors != null) doors.add(v.doors);
+    for (const category of categoriesOf(v)) categories.add(category);
+    if (v.powerHp != null && Number.isFinite(v.powerHp) && v.powerHp > 0) {
+      maxPower = maxPower === null ? v.powerHp : Math.max(maxPower, v.powerHp);
+    }
   }
   return {
     makes: [...makes]
@@ -103,6 +136,8 @@ export function buildFacets(items: FacetSource[]): Facets {
     drivetrains: [...drivetrains].sort(),
     seats: [...seats].sort((a, b) => a - b),
     doors: [...doors].sort((a, b) => a - b),
+    categories: [...categories].sort(),
+    maxPower,
   };
 }
 
@@ -123,6 +158,8 @@ export function facetsFromApi(raw: {
   drivetrains?: string[];
   seats?: number[];
   doors?: number[];
+  categories?: string[];
+  maxPower?: number | null;
 }): Facets {
   /* A control may only offer a value the API can answer: body/fuel/
      transmission filters cap each value at 32 characters, and body must be
@@ -152,5 +189,14 @@ export function facetsFromApi(raw: {
     drivetrains: strings(raw.drivetrains ?? []),
     seats: (raw.seats ?? []).filter((n) => Number.isFinite(n)).sort((a, b) => a - b),
     doors: (raw.doors ?? []).filter((n) => Number.isFinite(n)).sort((a, b) => a - b),
+    /* Only the six values the category filter accepts, each once, in the order
+       the API sent them; the page re-orders them as the catalogue tabs do. */
+    categories: [...new Set(strings(raw.categories ?? []))].filter((category) =>
+      KNOWN_CATEGORIES.has(category),
+    ),
+    maxPower:
+      raw.maxPower != null && Number.isFinite(raw.maxPower) && raw.maxPower > 0
+        ? Math.min(raw.maxPower, 2000)
+        : null,
   };
 }

@@ -22,6 +22,31 @@
 export const SEARCH_SORTS = ['make', 'year-desc', 'year-asc', 'power-desc', 'weight-asc'] as const;
 export type SearchSort = (typeof SEARCH_SORTS)[number];
 
+/** The catalogue page's category tabs, in the order the tabs show them, without
+ *  "all": the same six values the API's `category` accepts, so a search link and
+ *  a catalogue link name the same category the same way. */
+export const SEARCH_CATEGORIES = [
+  'sports',
+  'suv',
+  'electric',
+  'luxury',
+  'sporty',
+  'hybrid',
+] as const;
+export type SearchCategory = (typeof SEARCH_CATEGORIES)[number];
+
+/** The minimum-power choices the form offers for a catalogue whose strongest
+ *  stated power is `maxPower`: every 50 hp up to the catalogue slider's own
+ *  700 hp ceiling, and never a threshold no car reaches. No stated power, or a
+ *  strongest car under the first step, offers nothing and the control hides. */
+export function powerThresholds(maxPower: number | null): number[] {
+  if (maxPower === null || !Number.isFinite(maxPower)) return [];
+  const ceiling = Math.min(maxPower, 700);
+  const thresholds: number[] = [];
+  for (let power = 50; power <= ceiling; power += 50) thresholds.push(power);
+  return thresholds;
+}
+
 export interface SearchFilters {
   q: string;
   make: string;
@@ -37,6 +62,10 @@ export interface SearchFilters {
   minSeats: number;
   /** Exact doors, 0 for "not asked". A row stating no doors never matches. */
   doors: number;
+  /** Minimum power in hp, 0 for "not asked", as the catalogue slider reads it. */
+  minPower: number;
+  /** One of the catalogue's category tabs, '' for "not asked". */
+  category: SearchCategory | '';
   sort: SearchSort;
   page: number;
 }
@@ -55,6 +84,8 @@ export const EMPTY_SEARCH: SearchFilters = {
   drivetrain: '',
   minSeats: 0,
   doors: 0,
+  minPower: 0,
+  category: '',
   sort: 'make',
   page: 1,
 };
@@ -107,6 +138,8 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
   const pairMake = pair && pairModel && SLUG.test(pair[0]) ? pair[0] : '';
   const seats = Number.parseInt(text(raw.minSeats, 2), 10);
   const doors = Number.parseInt(text(raw.doors, 1), 10);
+  const power = Number.parseInt(text(raw.minPower, 5), 10);
+  const category = text(raw.category, 16);
   return {
     q: text(raw.q, MAX_QUERY),
     make: slug(raw.make) || pairMake,
@@ -124,6 +157,12 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
        hand-written link can never send the page to a 400. */
     minSeats: Number.isFinite(seats) && seats >= 1 ? Math.min(seats, 12) : 0,
     doors: Number.isFinite(doors) && doors >= 1 ? Math.min(doors, 8) : 0,
+    /* The catalogue page's own reading of the same fields: power clamped to the
+       API's 2000 hp bound, a category only when it is one of the six tabs. */
+    minPower: Number.isFinite(power) && power > 0 ? Math.min(power, 2000) : 0,
+    category: (SEARCH_CATEGORIES as readonly string[]).includes(category)
+      ? (category as SearchCategory)
+      : '',
     sort: (SEARCH_SORTS as readonly string[]).includes(sort) ? (sort as SearchSort) : 'make',
     page: Number.isFinite(page) && page >= 1 ? Math.min(page, MAX_PAGE) : 1,
   };
@@ -143,6 +182,8 @@ export function toSearchParams(filters: SearchFilters): URLSearchParams {
   if (filters.drivetrain) params.set('drivetrain', filters.drivetrain);
   if (filters.minSeats > 0) params.set('minSeats', String(filters.minSeats));
   if (filters.doors > 0) params.set('doors', String(filters.doors));
+  if (filters.minPower > 0) params.set('minPower', String(filters.minPower));
+  if (filters.category) params.set('category', filters.category);
   if (filters.sort !== 'make') params.set('sort', filters.sort);
   if (filters.page > 1) params.set('page', String(filters.page));
   return params;
@@ -172,7 +213,9 @@ export function hasActiveFilters(filters: SearchFilters): boolean {
     filters.transmission ||
     filters.drivetrain ||
     filters.minSeats > 0 ||
-    filters.doors > 0,
+    filters.doors > 0 ||
+    filters.minPower > 0 ||
+    filters.category,
   );
 }
 
@@ -189,6 +232,8 @@ export interface VehicleQuery {
   drivetrainAny?: string[];
   minSeats?: number;
   doors?: number;
+  minPower?: number;
+  category?: string;
   sort: SearchSort;
   take: number;
   skip: number;
@@ -206,6 +251,8 @@ export function apiQuery(filters: SearchFilters, take: number = PAGE_SIZE): Vehi
   if (filters.drivetrain) query.drivetrainAny = [filters.drivetrain];
   if (filters.minSeats > 0) query.minSeats = filters.minSeats;
   if (filters.doors > 0) query.doors = filters.doors;
+  if (filters.minPower > 0) query.minPower = filters.minPower;
+  if (filters.category) query.category = filters.category;
   return query;
 }
 

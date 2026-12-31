@@ -31,8 +31,8 @@ export class CatalogueService {
       WITH catalogue AS (
         SELECT b.slug AS brand_slug, b.name AS brand_name,
                vm.slug AS model_slug, vm.name AS model_name,
-               vm.body_style, e.fuel_type, tr.type AS trans_type, py.model_year,
-               dt.name AS drive_name, vc.seats, vc.doors
+               vm.body_style, vm.segment, e.fuel_type, tr.type AS trans_type, py.model_year,
+               dt.name AS drive_name, vc.seats, vc.doors, ec.power_hp
         FROM vehicle_configurations vc
         JOIN trims t ON t.id = vc.trim_id
         JOIN production_years py ON py.id = t.production_year_id
@@ -70,6 +70,31 @@ export class CatalogueService {
       UNION ALL
       SELECT 'doors', doors::text, NULL, NULL, NULL
       FROM catalogue WHERE doors IS NOT NULL GROUP BY doors
+      UNION ALL
+      -- The category tabs, by the same predicates the list endpoint's category
+      -- filter uses (CATEGORY_SQL in vehicles.service), over this CTE's own
+      -- columns: a tab is offered only when a row actually matches it, and
+      -- "sporty" includes "sports" there, so it does here too.
+      SELECT 'category', 'suv', NULL, NULL, NULL
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(body_style) LIKE '%suv%')
+      UNION ALL
+      SELECT 'category', 'sports', NULL, NULL, NULL
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(segment) = 'sports')
+      UNION ALL
+      SELECT 'category', 'luxury', NULL, NULL, NULL
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(segment) = 'luxury')
+      UNION ALL
+      SELECT 'category', 'electric', NULL, NULL, NULL
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(fuel_type) LIKE '%electric%')
+      UNION ALL
+      SELECT 'category', 'sporty', NULL, NULL, NULL
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(segment) LIKE '%sport%')
+      UNION ALL
+      SELECT 'category', 'hybrid', NULL, NULL, NULL
+      WHERE EXISTS (SELECT 1 FROM catalogue WHERE lower(fuel_type) LIKE '%hybrid%')
+      UNION ALL
+      SELECT 'maxPower', max(power_hp)::text, NULL, NULL, NULL
+      FROM catalogue WHERE power_hp IS NOT NULL
       ORDER BY 1, 2`);
 
     const answer: CatalogueFacets = {
@@ -82,6 +107,8 @@ export class CatalogueService {
       drivetrains: [],
       seats: [],
       doors: [],
+      categories: [],
+      maxPower: null,
     };
     for (const row of rows) {
       if (row.a === null) continue;
@@ -118,6 +145,14 @@ export class CatalogueService {
         case 'doors':
           answer.doors.push(Number(row.a));
           break;
+        case 'category':
+          answer.categories.push(row.a);
+          break;
+        case 'maxPower': {
+          const power = Number(row.a);
+          if (Number.isFinite(power) && power > 0) answer.maxPower = power;
+          break;
+        }
         default:
           break;
       }

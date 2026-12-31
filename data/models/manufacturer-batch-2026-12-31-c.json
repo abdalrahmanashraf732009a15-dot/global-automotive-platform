@@ -1,0 +1,228 @@
+{
+  "batch": "egypt-demand-next-25-c",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Mercedes-Benz GLC 200 (107) unifies with existing GLC; BMW 316 (108) with 3 Series; Mazda Mazda 3 (117) already exists as Mazda 3; Mercedes-Benz GLA 200 (129) with existing GLA; do not count twice",
+    "Hyundai Avante (97) is badged AVANTE in Korea and ELANTRA elsewhere per the Hyundai document; kept as the demand name in partial, not counted ready, reviewer unification with Elantra needed",
+    "Hyundai Elantra HD (103) and Mitsubishi Lancer Puma (104) are generation/market names; neither has a manufacturer document under that name",
+    "Renault Sandero Step Way (98) and Sandero (124) are kept as separate demand names sharing one Dacia document; neither counted ready",
+    "Land Rover Evoque (112) is named Range Rover Evoque in the manufacturer document",
+    "Geely Emgrand7 (132) document names the car Emgrand EC7, not Emgrand 7"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Speranza",
+      "model": "A516",
+      "rank": 101
+    },
+    {
+      "make": "Hyundai",
+      "model": "Elantra HD",
+      "rank": 103
+    },
+    {
+      "make": "Mitsubishi",
+      "model": "Lancer Puma",
+      "rank": 104
+    },
+    {
+      "make": "MG",
+      "model": "Mg 6",
+      "note": "MG6 launch material found only on PR-network sites, not an MG manufacturer domain",
+      "rank": 105
+    },
+    {
+      "make": "Daewoo",
+      "model": "Lanos 2",
+      "rank": 119
+    },
+    {
+      "make": "Renault",
+      "model": "Fluence",
+      "rank": 120
+    },
+    {
+      "make": "Speranza",
+      "model": "A113",
+      "rank": 122
+    },
+    {
+      "make": "ROX",
+      "model": "Rox 01",
+      "rank": 128
+    },
+    {
+      "make": "Suzuki",
+      "model": "Maruti",
+      "rank": 131
+    }
+  ],
+  "partial": [
+    {
+      "documented": "Badged as AVANTE in Korea; 2.0L gasoline engine delivers 149 PS; launched in Korea as AVANTE in August 2026",
+      "make": "Hyundai",
+      "missing": ["year"],
+      "model": "Avante",
+      "note": "August 2026 is the Korea launch date, not written as model year",
+      "rank": 97,
+      "source_url": "https://www.hyundai.com/content/hyundai/worldwide/en/newsroom/detail/0000001306.html",
+      "year": null
+    },
+    {
+      "documented": "All-new Sandero Stepway; exclusively gasoline-powered range with ECO-G gasoline/LPG bi-fuel system",
+      "make": "Renault",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Sandero Step Way",
+      "note": "Dacia global media document; no specific engine or power figure in the document",
+      "rank": 98,
+      "source_url": "https://media.dacia.com/all-new-sandero-stepway-and-logan-dacia-redefines-the-essentiel-contemporary-car/?lang=eng",
+      "year": null
+    },
+    {
+      "documented": "191 kW/260 hp 2.0-litre turbocharged petrol engine, Insignia GSi Grand Sport",
+      "make": "Opel",
+      "missing": ["year"],
+      "model": "Insignia",
+      "rank": 100,
+      "source_url": "https://www.Media.stellantis.com/em-en/opel/press/ready-steady-go-order-books-open-for-new-opel-insignia-gsi",
+      "trim": "GSi",
+      "year": null
+    },
+    {
+      "documented": "Smartstream G1.5 petrol, 1,497 cc, max. power 115 ps / 6,300 rpm",
+      "make": "Kia",
+      "missing": ["year"],
+      "model": "Carens",
+      "note": "2023 appears in the brochure URL only, not written as model year inside the document",
+      "rank": 102,
+      "source_url": "https://www.kia.com/content/dam/kwcms/kw/en/pdf/2023/Carens_Brochure_EN.pdf",
+      "year": null
+    },
+    {
+      "documented": "1.5l turbocharged 4 cylinder eTSI mild hybrid engine, 150PS",
+      "make": "CUPRA",
+      "missing": ["year", "manufacturer-source decision"],
+      "model": "Terramar",
+      "note": "CUPRA Singapore / Volkswagen Group Singapore site, not the global manufacturer; release dated 31 July 2025 is not a model year; reviewer decision needed",
+      "rank": 115,
+      "source_url": "https://www.cupraofficial.sg/the-launch-of-leon-terramar-and-formentor",
+      "year": null
+    },
+    {
+      "documented": "1.6 l 8v, engine code 11186, 1596 cc gasoline, maximum brake power 64 (87) hp/kW at 5100 rpm",
+      "make": "Lada",
+      "missing": ["year", "manufacturer-source decision"],
+      "model": "Granta",
+      "note": "LADA specification sheet dated 04.12.2019 hosted on a panarab-media domain, not a LADA manufacturer domain; 2019 is the sheet date/copyright, not written as model year; reviewer decision needed",
+      "rank": 118,
+      "source_url": "https://abazaapi.panarab-media.com/storage/uploads/cars/catalogue/lada_granta.pdf",
+      "year": null
+    },
+    {
+      "documented": "1.2 liter three-cylinder DOHC MIVEC Gasoline (3A92) engine, maximum output 78 PS at 6,000 rpm",
+      "make": "Mitsubishi",
+      "missing": ["year", "manufacturer-source decision"],
+      "model": "Attrage",
+      "note": "Mitsubishi Oman dealership site, not the global manufacturer; reviewer decision needed",
+      "rank": 121,
+      "source_url": "https://www.mitsubishi-motors.com.om/en/articles/the-next-generation---all-new-mirage-and-attrage-launched-by-mit",
+      "year": null
+    },
+    {
+      "documented": "All-new Sandero; exclusively gasoline-powered range with ECO-G gasoline/LPG bi-fuel system",
+      "make": "Renault",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Sandero",
+      "note": "Dacia global media document; no specific engine or power figure in the document",
+      "rank": 124,
+      "source_url": "https://media.dacia.com/all-new-sandero-stepway-and-logan-dacia-redefines-the-essentiel-contemporary-car/?lang=eng",
+      "year": null
+    },
+    {
+      "documented": "380HP 3.0-liter V6 petrol engine, Velar First Edition; also 247HP four-cylinder Ingenium petrol engine",
+      "make": "Land Rover",
+      "missing": ["year"],
+      "model": "Velar",
+      "note": "document says First Edition available for one model year only and a 2017 launch, but no model year figure is written for the car",
+      "rank": 125,
+      "source_url": "https://media.jlr.com/corporate/en-us/news/2017/03/land-rover-introduces-fourth-member-range-rover-family-range-rover-velar",
+      "trim": "First Edition",
+      "year": null
+    },
+    {
+      "documented": "petrol options developed based on the 1.6L PureTech engine: PureTech 180 and PureTech 225; engine power range 130 to 225 hp",
+      "make": "Peugeot",
+      "missing": ["year"],
+      "model": "508",
+      "rank": 126,
+      "source_url": "https://www.media.stellantis.com/uploads/em/model-document/peugeot_508_220218infopresse_en_0-615a74df4c5eb.pdf",
+      "year": null
+    },
+    {
+      "documented": "1.2 Turbo petrol, max. power 96/130 kW/hp @ 5,500 rpm",
+      "make": "Opel",
+      "missing": ["year"],
+      "model": "Crossland",
+      "note": "press kit dated 13 Nov 2020, dealership arrival early 2021; neither is written as model year",
+      "rank": 130,
+      "source_url": "https://www.media.stellantis.com/em-en/opel/press/new-opel-crossland-press-kit",
+      "year": null
+    },
+    {
+      "documented": "Emgrand EC7, GeTec-series 4-cylinder 1.8l 16V DOHC petrol engine, 1,792cc, delivers 102kW at 6,000 rpm",
+      "make": "Geely",
+      "missing": ["year", "manufacturer-source decision"],
+      "model": "Emgrand7",
+      "note": "emgrand.co.za distributor site dated 8 May 2013, not the Geely global manufacturer, and the document names the car Emgrand EC7; reviewer decision needed",
+      "rank": 132,
+      "source_url": "http://www.emgrand.co.za/technical-features-specs/",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "2.5-liter GDI 4-cylinder",
+      "evidence": "The 2021 model; Four engines are offered on the 2021 Sorento; 2.5-liter GDI 4-cylinder, 191 horsepower",
+      "make": "Kia",
+      "model": "Sorento",
+      "power": "191 horsepower",
+      "rank": 95,
+      "source_url": "https://www.kiamedia.com/us/en/models/sorento/2021",
+      "year": 2021
+    },
+    {
+      "engine": "2.0-liter direct injection turbocharged inline four-cylinder engine",
+      "evidence": "The new 2019 Jeep Cherokee; all-new 2.0-liter direct injection turbocharged inline four-cylinder engine is rated at 270 horsepower",
+      "make": "Jeep",
+      "model": "Cherokee",
+      "power": "270 horsepower",
+      "rank": 110,
+      "source_url": "https://media.stellantisnorthamerica.com/newsrelease.do?id=18761&mid=",
+      "year": 2019
+    },
+    {
+      "engine": "2.0L Turbocharged Ingenium Gas I4",
+      "evidence": "2020 RANGE ROVER EVOQUE; Evoque S P250, 2.0L Turbocharged Ingenium Gas I4 (246hp / 269 lb-ft)",
+      "make": "Land Rover",
+      "model": "Evoque",
+      "power": "246hp",
+      "rank": 112,
+      "source_url": "https://media.jlr.com/en-us/news/2018/12/whats-new-land-rover-2019-2020-model-year-highlights",
+      "trim": "S P250",
+      "year": 2020
+    },
+    {
+      "engine": "1.5-liter turbocharged and direct-injection EA211 engine",
+      "evidence": "2022 Volkswagen Jetta; adoption of the 1.5-liter turbocharged and direct-injection EA211 engine; 158 horsepower",
+      "make": "Volkswagen",
+      "model": "Jetta",
+      "power": "158 horsepower",
+      "rank": 133,
+      "source_url": "https://www.media.vw.com/assets/documents/original/14680-2022JettaGLIreleaseFINAL1.pdf",
+      "year": 2022
+    }
+  ],
+  "status": "research batch only: 4 ready, 12 partial, 9 without a sufficient manufacturer document; not imported into any database, no commit, no push"
+}

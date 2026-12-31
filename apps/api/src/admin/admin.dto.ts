@@ -90,6 +90,9 @@ export class ModerationItemResponse {
   @ApiProperty({ format: 'uuid' }) author_id!: string;
   @ApiProperty({ type: String, nullable: true }) title!: string | null;
   @ApiProperty({ type: String, nullable: true }) body!: string | null;
+  @ApiProperty({ type: String, nullable: true }) image_url!: string | null;
+  /** Open community reports against this post (always 0 for comments). */
+  @ApiProperty() report_count!: number;
   @ApiProperty({ example: 'published' }) status!: string;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
   @ApiProperty({ format: 'date-time' }) updated_at!: string;
@@ -104,5 +107,54 @@ export class ModerationActionResponse {
   @ApiProperty({ enum: ['post', 'comment'] }) type!: 'post' | 'comment';
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty({ enum: ['published', 'hidden', 'removed'] }) status!: string;
+  @ApiProperty() reason!: string;
+}
+
+/**
+ * Community report resolution (mechanics only - no policy): a report starts
+ * `open` and a moderator closes it exactly once, either `resolved` (acted on)
+ * or `dismissed` (no action). Closed reports never reopen through this API.
+ */
+export const REPORT_RESOLUTIONS = ['resolved', 'dismissed'] as const;
+export type ReportResolution = (typeof REPORT_RESOLUTIONS)[number];
+
+export class ReportListQuery {
+  @IsOptional() @IsIn(['open', ...REPORT_RESOLUTIONS]) status?: 'open' | ReportResolution;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = 1;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = 25;
+}
+
+export class ResolveReportDto {
+  @ApiProperty({ enum: REPORT_RESOLUTIONS })
+  @IsIn(REPORT_RESOLUTIONS)
+  action!: ReportResolution;
+  /** Required so the audit row carries a human reason, like moderation actions. */
+  @ApiProperty({ minLength: 3, maxLength: 500 })
+  @IsString()
+  @MinLength(3)
+  @MaxLength(500)
+  reason!: string;
+}
+
+export class ReportItemResponse {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ format: 'uuid' }) post_id!: string;
+  @ApiProperty({ format: 'uuid' }) reporter_id!: string;
+  @ApiProperty() reason!: string;
+  @ApiProperty({ enum: ['open', ...REPORT_RESOLUTIONS] }) status!: string;
+  @ApiProperty({ type: String, nullable: true }) post_title!: string | null;
+  @ApiProperty({ example: 'published' }) post_status!: string;
+  @ApiProperty({ format: 'date-time' }) created_at!: string;
+}
+
+export class ReportList {
+  @ApiProperty() total!: number;
+  @ApiProperty({ type: ReportItemResponse, isArray: true }) items!: ReportItemResponse[];
+}
+
+export class ResolveReportResponse {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ format: 'uuid' }) post_id!: string;
+  @ApiProperty({ enum: REPORT_RESOLUTIONS }) status!: ReportResolution;
   @ApiProperty() reason!: string;
 }

@@ -742,6 +742,15 @@
       "colStatus": "الحالة",
       "colCreated": "تاريخ الإنشاء",
       "colActions": "إجراءات",
+      "colReports": "بلاغات مفتوحة",
+      "reportsTitle": "بلاغات المجتمع المفتوحة",
+      "reportsEmpty": "لا توجد بلاغات مفتوحة.",
+      "colReportReason": "سبب البلاغ",
+      "colReportedPost": "المنشور المُبلَّغ عنه",
+      "reportAction": {
+        "resolved": "تم التعامل",
+        "dismissed": "رفض البلاغ"
+      },
       "empty": "القائمة فارغة لهذه المرشحات.",
       "loading": "جارٍ تحميل القائمة",
       "prev": "السابق",

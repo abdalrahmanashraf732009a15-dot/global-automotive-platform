@@ -21,6 +21,10 @@ import {
   ModerationActionResponse,
   ModerationList,
   ModerationListQuery,
+  ReportList,
+  ReportListQuery,
+  ResolveReportDto,
+  ResolveReportResponse,
 } from './admin.dto';
 
 @ApiTags('admin')
@@ -53,5 +57,23 @@ export class AdminModerationController {
         message: 'type must be "post" or "comment"',
       });
     return this.moderation.setStatus(req.user.sub, type, id, dto.status, dto.reason, req.ip ?? '');
+  }
+
+  @ApiOkResponse({ type: ReportList })
+  @ApiErrors(400, 401, 403)
+  @Get('reports')
+  listReports(@Query() q: ReportListQuery) {
+    return this.moderation.listReports(q);
+  }
+
+  @ApiOkResponse({ type: ResolveReportResponse })
+  @ApiErrors(400, 401, 403, 404)
+  @Patch('reports/:id')
+  resolveReport(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ResolveReportDto,
+    @Req() req: AuthedRequest,
+  ) {
+    return this.moderation.resolveReport(req.user.sub, id, dto.action, dto.reason, req.ip ?? '');
   }
 }

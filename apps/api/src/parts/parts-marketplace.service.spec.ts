@@ -8,13 +8,22 @@ import type { Db } from '../db/db.module';
  */
 function fakeDb(handlers: ((sql: string, params: unknown[]) => unknown[])[]) {
   const calls: { sql: string; params: unknown[] }[] = [];
+  let next = 0;
   const query = jest.fn(async (sql: string, params: unknown[] = []) => {
     calls.push({ sql, params });
-    const handler = handlers[calls.length - 1];
+    if (/^(BEGIN|COMMIT|ROLLBACK)/.test(sql)) return [];
+    const handler = handlers[next++];
     if (!handler) throw new Error(`unexpected query: ${sql}`);
     return handler(sql, params);
   });
-  return { db: { query } as unknown as Db, calls };
+  const client = {
+    query: jest.fn(async (sql: string, params: unknown[] = []) => ({
+      rows: await query(sql, params),
+    })),
+    release: jest.fn(),
+  };
+  const db = { query, pool: { connect: jest.fn(async () => client) } } as unknown as Db;
+  return { db, calls };
 }
 
 const seller = () => [{ id: 'seller-1', status: 'approved' }];
@@ -129,5 +138,122 @@ describe('expireStale (the scheduled sweep)', () => {
     await svc.search({});
     expect(calls[0].sql).toContain("o.status = 'published'");
     expect(calls[0].sql).toContain('o.expires_at > now()');
+  });
+});
+
+describe('review decisions write audit_logs in the same transaction', () => {
+  const inReview =
+    (sellerStatus = 'approved', oem: string | null = '12345') =>
+    () => [
+      { status: 'in_review', definition_id: 'def-1', seller_status: sellerStatus, oem_number: oem },
+    ];
+
+  it('approve publishes, raises trust and audits parts.offer.approve', async () => {
+    const { db, calls } = fakeDb([
+      inReview(),
+      () => [{ id: 'offer-1', status: 'published' }],
+      () => [],
+      () => [],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    const out = (await svc.review('rev-1', 'offer-1', {
+      action: 'approve',
+      oemChecked: true,
+      note: 'checked',
+    })) as { status: string };
+    expect(out.status).toBe('published');
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'UPDATE',
+      'UPDATE',
+      'INSERT',
+      'COMMIT',
+    ]);
+    expect(calls[1].sql).toContain('FOR UPDATE OF o');
+    expect(calls[3].sql).toContain('UPDATE part_fitments');
+    expect(calls[3].params[1]).toBe('oem');
+    expect(calls[4].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[4].params.slice(0, 4)).toEqual([
+      'rev-1',
+      'parts.offer.approve',
+      'part_offers',
+      'offer-1',
+    ]);
+    expect(JSON.parse(calls[4].params[4] as string)).toMatchObject({
+      before: 'in_review',
+      after: 'published',
+      trust_level: 'oem',
+      oem_checked: true,
+      note: 'checked',
+    });
+  });
+
+  it('reject returns to draft and audits parts.offer.reject', async () => {
+    const { db, calls } = fakeDb([
+      inReview(),
+      () => [{ id: 'offer-1', status: 'draft', review_note: 'blurry photo' }],
+      () => [],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    await svc.review('rev-1', 'offer-1', { action: 'reject', note: 'blurry photo' });
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'UPDATE',
+      'INSERT',
+      'COMMIT',
+    ]);
+    expect(calls[3].params[1]).toBe('parts.offer.reject');
+    expect(JSON.parse(calls[3].params[4] as string)).toMatchObject({
+      before: 'in_review',
+      after: 'draft',
+    });
+  });
+
+  it('a refused approve rolls back and writes no audit row', async () => {
+    const { db, calls } = fakeDb([inReview('pending')]);
+    const svc = new PartsMarketplaceService(db);
+    await expect(svc.review('rev-1', 'offer-1', { action: 'approve' })).rejects.toThrow(
+      'dealer is not approved yet',
+    );
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
+  });
+
+  it('dealer approve/suspend audit with before and after status', async () => {
+    for (const [action, next, auditAction] of [
+      ['approve', 'approved', 'parts.dealer.approve'],
+      ['suspend', 'suspended', 'parts.dealer.suspend'],
+    ] as const) {
+      const { db, calls } = fakeDb([
+        () => [{ status: 'pending' }],
+        () => [{ id: 'seller-1', slug: 's', display_name: 'S', status: next }],
+        () => [],
+      ]);
+      const svc = new PartsMarketplaceService(db);
+      const out = (await svc.reviewDealer('rev-1', 'seller-1', action)) as { status: string };
+      expect(out.status).toBe(next);
+      expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+        'BEGIN',
+        'SELECT',
+        'UPDATE',
+        'INSERT',
+        'COMMIT',
+      ]);
+      expect(calls[3].params.slice(0, 4)).toEqual(['rev-1', auditAction, 'sellers', 'seller-1']);
+      expect(JSON.parse(calls[3].params[4] as string)).toEqual({
+        before: 'pending',
+        after: next,
+      });
+    }
+  });
+
+  it('a missing dealer rolls back with no audit row', async () => {
+    const { db, calls } = fakeDb([() => []]);
+    const svc = new PartsMarketplaceService(db);
+    await expect(svc.reviewDealer('rev-1', 'seller-x', 'approve')).rejects.toThrow(
+      'dealer not found',
+    );
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
   });
 });

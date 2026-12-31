@@ -9,9 +9,26 @@ interface Item {
   author_id: string;
   title: string | null;
   body: string | null;
+  image_url: string | null;
+  report_count: number;
   status: string;
   created_at: string;
 }
+
+interface Report {
+  id: string;
+  post_id: string;
+  reporter_id: string;
+  reason: string;
+  status: string;
+  post_title: string | null;
+  post_status: string;
+  created_at: string;
+}
+
+type Action =
+  | { kind: 'item'; item: Item; next: string }
+  | { kind: 'report'; report: Report; next: 'resolved' | 'dismissed' };
 
 const STATUSES = ['published', 'hidden', 'removed'] as const;
 
@@ -33,7 +50,8 @@ export function ModerationAdmin() {
   const [page, setPage] = useState(1);
   const [data, setData] = useState<{ total: number; items: Item[] } | null>(null);
   const [error, setError] = useState<'load' | 'forbidden' | null>(null);
-  const [action, setAction] = useState<{ item: Item; next: string } | null>(null);
+  const [action, setAction] = useState<Action | null>(null);
+  const [reports, setReports] = useState<Report[] | null>(null);
   const [reason, setReason] = useState('');
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -49,19 +67,31 @@ export function ModerationAdmin() {
     setData(await res.json());
   }, [page, type, status]);
 
+  const loadReports = useCallback(async () => {
+    const res = await api('moderation/reports?status=open&pageSize=25');
+    if (res.ok) setReports(((await res.json()) as { items: Report[] }).items);
+  }, []);
+
   useEffect(() => {
     void load();
-  }, [load]);
+    void loadReports();
+  }, [load, loadReports]);
 
   const apply = async () => {
     if (!action || reason.trim().length < 3) return;
     setBusy(true);
     setActionError(null);
     try {
-      const res = await api(`moderation/items/${action.item.type}/${action.item.id}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ status: action.next, reason: reason.trim() }),
-      });
+      const res =
+        action.kind === 'item'
+          ? await api(`moderation/items/${action.item.type}/${action.item.id}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ status: action.next, reason: reason.trim() }),
+            })
+          : await api(`moderation/reports/${action.report.id}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ action: action.next, reason: reason.trim() }),
+            });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { code?: string };
         setActionError(
@@ -74,6 +104,7 @@ export function ModerationAdmin() {
       setAction(null);
       setReason('');
       await load();
+      await loadReports();
     } finally {
       setBusy(false);
     }
@@ -130,6 +161,7 @@ export function ModerationAdmin() {
               <th>{t('colType' as never)}</th>
               <th>{t('colContent' as never)}</th>
               <th>{t('colStatus' as never)}</th>
+              <th>{t('colReports' as never)}</th>
               <th>{t('colCreated' as never)}</th>
               <th>{t('colActions' as never)}</th>
             </tr>
@@ -138,11 +170,23 @@ export function ModerationAdmin() {
             {data.items.map((i) => (
               <tr key={`${i.type}-${i.id}`}>
                 <td>{i.type === 'post' ? t('typePost' as never) : t('typeComment' as never)}</td>
-                <td>{i.title ?? i.body?.slice(0, 80)}</td>
+                <td>
+                  {i.image_url ? (
+                    <img src={i.image_url} alt="" width={48} height={48} />
+                  ) : null}{' '}
+                  {i.title ?? i.body?.slice(0, 80)}
+                </td>
                 <td>
                   <Badge tone={i.status === 'published' ? 'verified' : 'warning'}>
                     {t(`status.${i.status}` as never)}
                   </Badge>
+                </td>
+                <td>
+                  {i.report_count > 0 ? (
+                    <Badge tone="warning">{i.report_count}</Badge>
+                  ) : (
+                    i.report_count
+                  )}
                 </td>
                 <td>{new Date(i.created_at).toLocaleDateString()}</td>
                 <td>
@@ -151,7 +195,7 @@ export function ModerationAdmin() {
                       key={next}
                       variant="secondary"
                       onClick={() => {
-                        setAction({ item: i, next });
+                        setAction({ kind: 'item', item: i, next });
                         setReason('');
                         setActionError(null);
                       }}
@@ -181,9 +225,61 @@ export function ModerationAdmin() {
         </Button>
       </div>
 
+      <h2>{t('reportsTitle' as never)}</h2>
+      {reports === null || reports.length === 0 ? (
+        <p>{t('reportsEmpty' as never)}</p>
+      ) : (
+        <table className="admin-table">
+          <thead>
+            <tr>
+              <th>{t('colReportReason' as never)}</th>
+              <th>{t('colReportedPost' as never)}</th>
+              <th>{t('colStatus' as never)}</th>
+              <th>{t('colCreated' as never)}</th>
+              <th>{t('colActions' as never)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reports.map((r) => (
+              <tr key={r.id}>
+                <td>{r.reason}</td>
+                <td>{r.post_title ?? r.post_id}</td>
+                <td>
+                  <Badge tone={r.post_status === 'published' ? 'verified' : 'warning'}>
+                    {t(`status.${r.post_status}` as never)}
+                  </Badge>
+                </td>
+                <td>{new Date(r.created_at).toLocaleDateString()}</td>
+                <td>
+                  {(['resolved', 'dismissed'] as const).map((next) => (
+                    <Button
+                      key={next}
+                      variant="secondary"
+                      onClick={() => {
+                        setAction({ kind: 'report', report: r, next });
+                        setReason('');
+                        setActionError(null);
+                      }}
+                    >
+                      {t(`reportAction.${next}` as never)}
+                    </Button>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
       <Modal
         open={!!action}
-        title={action ? t(`action.${action.next}` as never) : ''}
+        title={
+          action
+            ? action.kind === 'item'
+              ? t(`action.${action.next}` as never)
+              : t(`reportAction.${action.next}` as never)
+            : ''
+        }
         onClose={() => setAction(null)}
       >
         {action ? (

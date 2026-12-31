@@ -123,8 +123,12 @@ export class PartOffersAdminController {
   }
 
   @Post('dealers/:id/review')
-  reviewDealer(@Param('id', ParseUUIDPipe) id: string, @Body() dto: ReviewDealerDto) {
-    return this.marketplace.reviewDealer(id, dto.action);
+  reviewDealer(
+    @Req() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ReviewDealerDto,
+  ) {
+    return this.marketplace.reviewDealer(req.user.sub, id, dto.action);
   }
 
   @Post(':id/review')

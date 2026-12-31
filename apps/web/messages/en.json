@@ -742,6 +742,15 @@
       "colStatus": "Status",
       "colCreated": "Created",
       "colActions": "Actions",
+      "colReports": "Open reports",
+      "reportsTitle": "Open community reports",
+      "reportsEmpty": "No open reports.",
+      "colReportReason": "Report reason",
+      "colReportedPost": "Reported post",
+      "reportAction": {
+        "resolved": "Mark resolved",
+        "dismissed": "Dismiss"
+      },
       "empty": "The queue is empty for these filters.",
       "loading": "Loading the queue",
       "prev": "Previous",

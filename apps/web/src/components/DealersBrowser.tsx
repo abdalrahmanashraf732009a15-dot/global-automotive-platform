@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import {
+  approvedDealers,
   DEALER_BRANDS,
   DEALER_KINDS,
   PAGE_SIZE,
@@ -43,7 +44,9 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return dealers.filter((d) => {
+    /* Approval gate: unapproved collected rows never render and never count,
+       even if a caller passes the full collected list. */
+    return approvedDealers(dealers).filter((d) => {
       if (city && d.city !== city) return false;
       if (brand && d.brand !== brand) return false;
       if (kind !== 'all' && d.kind !== kind) return false;

@@ -1,7 +1,12 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PoolClient } from 'pg';
 import { Db } from '../db/db.module';
-import { ModerationListQuery, ModerationStatus } from './admin.dto';
+import {
+  ModerationListQuery,
+  ModerationStatus,
+  ReportListQuery,
+  ReportResolution,
+} from './admin.dto';
 import { ipSha256 } from './admin-users.service';
 
 export interface ModerationItem {
@@ -116,6 +121,90 @@ export class AdminModerationService {
       });
       await client.query('COMMIT');
       return { type, id, status, reason };
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  /**
+   * Community reports queue. Defaults to open reports, oldest first, so the
+   * queue drains in arrival order; each row carries the reported post's title
+   * and current status so a moderator can judge without a second lookup.
+   */
+  async listReports(q: ReportListQuery) {
+    const page = q.page ?? 1;
+    const pageSize = q.pageSize ?? 25;
+    const status = q.status ?? 'open';
+    const totalRows = await this.db.query<{ count: string }>(
+      `SELECT count(*) AS count FROM community_reports WHERE status = $1`,
+      [status],
+    );
+    const items = await this.db.query(
+      `SELECT r.id, r.post_id, r.reporter_id, r.reason, r.status, r.created_at,
+              p.title AS post_title, p.status AS post_status
+         FROM community_reports r
+         JOIN community_posts p ON p.id = r.post_id
+        WHERE r.status = $1
+        ORDER BY r.created_at ASC
+        LIMIT $2 OFFSET $3`,
+      [status, pageSize, (page - 1) * pageSize],
+    );
+    return { total: Number(totalRows[0].count), items };
+  }
+
+  /**
+   * Close one open report as resolved or dismissed. The transition and its
+   * audit row commit together; a report that is already closed refuses with
+   * INVALID_TRANSITION instead of silently overwriting the first decision.
+   */
+  async resolveReport(
+    actorId: string,
+    reportId: string,
+    action: ReportResolution,
+    reason: string,
+    actorIp: string,
+  ) {
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const cur = await client.query<{ status: string; post_id: string }>(
+        `SELECT status, post_id FROM community_reports WHERE id = $1 FOR UPDATE`,
+        [reportId],
+      );
+      const row = cur.rows[0];
+      if (!row)
+        throw new NotFoundException({
+          code: 'REPORT_NOT_FOUND',
+          message: 'Community report not found',
+        });
+      if (row.status !== 'open')
+        throw new BadRequestException({
+          code: 'INVALID_TRANSITION',
+          message: `Report is already "${row.status}"`,
+        });
+      await client.query(`UPDATE community_reports SET status = $2 WHERE id = $1`, [
+        reportId,
+        action,
+      ]);
+      await this.audit(
+        client,
+        actorId,
+        `admin.moderation.report_${action}`,
+        'community_reports',
+        reportId,
+        {
+          before: row.status,
+          after: action,
+          post_id: row.post_id,
+          reason,
+          ip_sha256: ipSha256(actorIp),
+        },
+      );
+      await client.query('COMMIT');
+      return { id: reportId, post_id: row.post_id, status: action, reason };
     } catch (err) {
       await client.query('ROLLBACK').catch(() => {});
       throw err;

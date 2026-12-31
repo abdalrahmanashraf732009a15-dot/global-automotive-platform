@@ -69,10 +69,17 @@ queues with constrained transitions and 30-day expiry.
 Fixed in this batch: moderation list now returns `image_url` and open
 `report_count` per post (reports were write-only and invisible); parts
 review queue now returns photo `kind`+`url` list, not just a count.
-Still open: reports resolve endpoint/UI, pre-moderation/spam controls,
-file deletion on removal, user sanctions, parts admin UI (placeholder
-page), audit-log rows for parts decisions, buyer report intake for offers,
-dealer phone/WhatsApp exposure to moderator role (confirm intended).
+Fixed in the follow-up batch (same branch, 2026-12-31): reports resolve
+endpoint/UI (`GET/PATCH /admin/moderation/reports[/:id]`, open queue oldest
+first, resolved/dismissed exactly once with reason + audit row in one
+transaction; moderation UI shows open-report count, post photo thumbnail and
+the reports queue with resolve/dismiss), and audit-log rows for parts
+decisions (`parts.offer.approve/reject/suspend`, `parts.dealer.approve/
+suspend` written in the same transaction as the status change; dealer review
+now carries the reviewer's id).
+Still open: pre-moderation/spam controls, file deletion on removal, user
+sanctions, parts admin UI (placeholder page), buyer report intake for
+offers, dealer phone/WhatsApp exposure to moderator role (confirm intended).
 
 ## GLB linking (Mazda 3 Hatchback, CC-BY-4.0)
 
@@ -106,6 +113,14 @@ dealer phone/WhatsApp exposure to moderator role (confirm intended).
   before any row is an approved dealer. Before re-enabling, filter to
   approved/published records or drop the count label. This file is the
   standalone record of that decision.
+- Fixed in the follow-up batch (2026-12-31): approval gate in code. A row is
+  publishable only when explicitly marked `extra.approved: true` in
+  `dealers.json` (`verified_at` is not an approval); the page passes
+  `APPROVED_DEALERS` only, `DealersBrowser` filters to approved rows before
+  rendering/counting whatever it is handed, and brands/cities derive from
+  the approved set. Today 0 of 339 rows are approved, so flipping `DEALERS`
+  on would show an empty directory with count 0, never «339». Guarded by
+  `apps/web/tests/dealers-approval-gate.test.ts`.
 
 ## Publishing source, live commit, auto-publish
 
@@ -127,11 +142,13 @@ dealer phone/WhatsApp exposure to moderator role (confirm intended).
 ## Manufacturer batches (goal: 2000 distinct models)
 
 Ready counts by strict gate (official manufacturer document stating model
-year + power + engine identity; nothing invented): A=10, B=2, C=4, D=6 —
-22 ready total. Batch C (Kia Sorento 2021, Jeep Cherokee 2019, Land Rover
-Evoque S P250 2020, Volkswagen Jetta 2022) and batch D (Kia Soul 2023,
+year + power + engine identity; nothing invented): A=10, B=2, C=4, D=6,
+E=4 — 26 ready total. Batch C (Kia Sorento 2021, Jeep Cherokee 2019, Land
+Rover Evoque S P250 2020, Volkswagen Jetta 2022), batch D (Kia Soul 2023,
 Jeep Wrangler 2024, Fiat Punto 2012, MINI Cooper 2025, Subaru XV 2015,
-Suzuki Dzire 2020) were import-verified twice each on loopback PGlite
-(idempotent, draft/unverified, market and image declared missing; nothing
-published, nothing in any shared/production DB). Market assignment and
-images for all batches remain reviewer decisions.
+Suzuki Dzire 2020) and batch E (Proton Saga 2022, Jeep Liberty Renegade
+2010, Mercedes-Benz S 500 4MATIC 2022, Hyundai Creta 2021; 13 partial, 8
+without a sufficient manufacturer document) were import-verified twice each
+on loopback PGlite (idempotent, draft/unverified, market and image declared
+missing; nothing published, nothing in any shared/production DB). Market
+assignment and images for all batches remain reviewer decisions.

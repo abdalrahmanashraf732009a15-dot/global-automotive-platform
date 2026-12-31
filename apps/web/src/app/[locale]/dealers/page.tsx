@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { DealersBrowser } from '@/components/DealersBrowser';
 import { DealerFlow } from '@/components/DealerFlow';
-import { DEALERS } from '@/lib/dealers';
+import { APPROVED_DEALERS } from '@/lib/dealers';
 import { FEATURES } from '@/lib/features';
 
 export function generateStaticParams() {
@@ -36,7 +36,10 @@ export async function generateMetadata({
  * The reference's frame around the collected official locator rows: the filter
  * row, the rail, the three-up cards and the pager. The collection carries no
  * rating, no distance, no photograph and no stock count, so none of those is
- * drawn, and the count is the number of rows that pass the filters.
+ * drawn, and the count is the number of rows that pass the filters. Only
+ * explicitly approved rows are passed in (see lib/dealers): the collected
+ * rows are unpublished until a reviewer approves them, so turning
+ * FEATURES.DEALERS on cannot publish an unapproved dealer count.
  */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   /* Hidden, not deleted (order 060 WP57): with FEATURES.DEALERS off the address
@@ -58,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <h1>{t('title')}</h1>
       <p className="lead">{t('lead')}</p>
 
-      <DealersBrowser dealers={DEALERS} />
+      <DealersBrowser dealers={APPROVED_DEALERS} />
 
       <DealerFlow />
     </PageShell>

@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import type { PoolClient } from 'pg';
 import { Db } from '../db/db.module';
 import { OnModuleInit } from '@nestjs/common';
 import {
@@ -525,56 +526,122 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
   }
 
-  async review(reviewerId: string, offerId: string, dto: ReviewOfferDto) {
-    const rows = await this.db.query<{
-      status: OfferStatus;
-      definition_id: string;
-      seller_status: string;
-      oem_number: string | null;
-    }>(
-      `SELECT o.status, o.definition_id, s.status AS seller_status, d.oem_number
-         FROM part_offers o
-         JOIN sellers s ON s.id = o.seller_id
-         JOIN part_definitions d ON d.id = o.definition_id
-        WHERE o.id = $1`,
-      [offerId],
+  /**
+   * Parts decisions are audited like admin/moderation decisions: the status
+   * change and its `audit_logs` row commit in one transaction, so a decision
+   * can never land without its record (or the record without the decision).
+   */
+  private async audit(
+    client: PoolClient,
+    actor: string,
+    action: string,
+    entityType: string,
+    entityId: string,
+    changes: Record<string, unknown>,
+  ): Promise<void> {
+    await client.query(
+      `INSERT INTO audit_logs (actor_user_id, action, entity_type, entity_id, changes)
+       VALUES ($1,$2,$3,$4,$5)`,
+      [actor, action, entityType, entityId, JSON.stringify(changes)],
     );
-    const offer = rows[0];
-    if (!offer) throw new NotFoundException('offer not found');
-    if (dto.action === 'approve') {
-      if (!canTransition(offer.status, 'published'))
-        throw new BadRequestException(`cannot publish from ${offer.status}`);
-      if (offer.seller_status !== 'approved')
-        throw new ForbiddenException('dealer is not approved yet');
-      const now = new Date();
-      const updated = await this.db.query(
-        `UPDATE part_offers
-            SET status = 'published', published_at = $2, last_confirmed_at = $2,
-                expires_at = $3, reviewed_by = $4, reviewed_at = $2,
-                review_note = $5, updated_at = now()
-          WHERE id = $1 RETURNING id, status, published_at, expires_at`,
-        [offerId, now, offerExpiresAt(now), reviewerId, dto.note ?? null],
-      );
-      // Trust is raised only by review, and to OEM only when the OEM number
-      // was actually checked.
-      await this.db.query(
-        `UPDATE part_fitments
-            SET trust_level = $2, reviewed_by = $3, reviewed_at = now(), updated_at = now()
-          WHERE definition_id = $1 AND NOT is_reference_only AND NOT is_exclusion`,
-        [offer.definition_id, dto.oemChecked && offer.oem_number ? 'oem' : 'reviewed', reviewerId],
+  }
+
+  private async inTransaction<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const out = await fn(client);
+      await client.query('COMMIT');
+      return out;
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  async review(reviewerId: string, offerId: string, dto: ReviewOfferDto) {
+    return this.inTransaction(async (client) => {
+      const rows = (
+        await client.query<{
+          status: OfferStatus;
+          definition_id: string;
+          seller_status: string;
+          oem_number: string | null;
+        }>(
+          `SELECT o.status, o.definition_id, s.status AS seller_status, d.oem_number
+             FROM part_offers o
+             JOIN sellers s ON s.id = o.seller_id
+             JOIN part_definitions d ON d.id = o.definition_id
+            WHERE o.id = $1
+            FOR UPDATE OF o`,
+          [offerId],
+        )
+      ).rows;
+      const offer = rows[0];
+      if (!offer) throw new NotFoundException('offer not found');
+      if (dto.action === 'approve') {
+        if (!canTransition(offer.status, 'published'))
+          throw new BadRequestException(`cannot publish from ${offer.status}`);
+        if (offer.seller_status !== 'approved')
+          throw new ForbiddenException('dealer is not approved yet');
+        const now = new Date();
+        const updated = (
+          await client.query(
+            `UPDATE part_offers
+                SET status = 'published', published_at = $2, last_confirmed_at = $2,
+                    expires_at = $3, reviewed_by = $4, reviewed_at = $2,
+                    review_note = $5, updated_at = now()
+              WHERE id = $1 RETURNING id, status, published_at, expires_at`,
+            [offerId, now, offerExpiresAt(now), reviewerId, dto.note ?? null],
+          )
+        ).rows;
+        // Trust is raised only by review, and to OEM only when the OEM number
+        // was actually checked.
+        const trustLevel = dto.oemChecked && offer.oem_number ? 'oem' : 'reviewed';
+        await client.query(
+          `UPDATE part_fitments
+              SET trust_level = $2, reviewed_by = $3, reviewed_at = now(), updated_at = now()
+            WHERE definition_id = $1 AND NOT is_reference_only AND NOT is_exclusion`,
+          [offer.definition_id, trustLevel, reviewerId],
+        );
+        await this.audit(client, reviewerId, 'parts.offer.approve', 'part_offers', offerId, {
+          before: offer.status,
+          after: 'published',
+          definition_id: offer.definition_id,
+          trust_level: trustLevel,
+          oem_checked: Boolean(dto.oemChecked),
+          note: dto.note ?? null,
+        });
+        return updated[0];
+      }
+      const next: OfferStatus = dto.action === 'reject' ? 'draft' : 'suspended';
+      if (!canTransition(offer.status, next))
+        throw new BadRequestException(`cannot move from ${offer.status} to ${next}`);
+      const updated = (
+        await client.query(
+          `UPDATE part_offers SET status = $2, review_note = $3, reviewed_by = $4,
+                  reviewed_at = now(), updated_at = now()
+            WHERE id = $1 RETURNING id, status, review_note`,
+          [offerId, next, dto.note ?? null, reviewerId],
+        )
+      ).rows;
+      await this.audit(
+        client,
+        reviewerId,
+        dto.action === 'reject' ? 'parts.offer.reject' : 'parts.offer.suspend',
+        'part_offers',
+        offerId,
+        {
+          before: offer.status,
+          after: next,
+          definition_id: offer.definition_id,
+          note: dto.note ?? null,
+        },
       );
       return updated[0];
-    }
-    const next: OfferStatus = dto.action === 'reject' ? 'draft' : 'suspended';
-    if (!canTransition(offer.status, next))
-      throw new BadRequestException(`cannot move from ${offer.status} to ${next}`);
-    const updated = await this.db.query(
-      `UPDATE part_offers SET status = $2, review_note = $3, reviewed_by = $4,
-              reviewed_at = now(), updated_at = now()
-        WHERE id = $1 RETURNING id, status, review_note`,
-      [offerId, next, dto.note ?? null, reviewerId],
-    );
-    return updated[0];
+    });
   }
 
   /** Dealers awaiting approval (admin). */
@@ -585,16 +652,35 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
   }
 
-  async reviewDealer(dealerId: string, action: 'approve' | 'suspend') {
-    const rows = await this.db.query(
-      `UPDATE sellers
-          SET status = $2, approved_at = CASE WHEN $2 = 'approved' THEN now() ELSE approved_at END,
-              updated_at = now()
-        WHERE id = $1 RETURNING id, slug, display_name, status`,
-      [dealerId, action === 'approve' ? 'approved' : 'suspended'],
-    );
-    if (!rows[0]) throw new NotFoundException('dealer not found');
-    return rows[0];
+  async reviewDealer(reviewerId: string, dealerId: string, action: 'approve' | 'suspend') {
+    return this.inTransaction(async (client) => {
+      const cur = (
+        await client.query<{ status: string }>(
+          `SELECT status FROM sellers WHERE id = $1 FOR UPDATE`,
+          [dealerId],
+        )
+      ).rows;
+      if (!cur[0]) throw new NotFoundException('dealer not found');
+      const next = action === 'approve' ? 'approved' : 'suspended';
+      const rows = (
+        await client.query(
+          `UPDATE sellers
+              SET status = $2, approved_at = CASE WHEN $2 = 'approved' THEN now() ELSE approved_at END,
+                  updated_at = now()
+            WHERE id = $1 RETURNING id, slug, display_name, status`,
+          [dealerId, next],
+        )
+      ).rows;
+      await this.audit(
+        client,
+        reviewerId,
+        action === 'approve' ? 'parts.dealer.approve' : 'parts.dealer.suspend',
+        'sellers',
+        dealerId,
+        { before: cur[0].status, after: next },
+      );
+      return rows[0];
+    });
   }
 
   /**

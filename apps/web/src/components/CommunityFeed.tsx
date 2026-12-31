@@ -1,58 +1,130 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-export type CommunityLabels = Record<string, string>;
+export type CommunityLabels = Record<string, string | undefined>;
 
-type Post = {
+/** One row of GET /community/posts (snake_case, as the API returns it). */
+type ApiPost = {
   id: string;
-  text: string;
-  image: string | null;
-  alt: string;
-  createdAt: number;
-  likes: number;
-  liked: boolean;
-  saved: boolean;
-  comments: { id: string; text: string; createdAt: number }[];
+  body: string;
+  image_url: string | null;
+  image_alt: string | null;
+  created_at: string;
+  user_id: string;
+  like_count: number;
+  comment_count: number;
 };
 
-const POSTS_KEY = 'vision.community.posts.v1';
+/** One row of GET /community/posts/:id/comments. */
+type ApiComment = {
+  id: string;
+  user_id: string;
+  body: string;
+  created_at: string;
+};
+
 const DRAFT_KEY = 'vision.community.draft.v1';
 const MAX_CHARS = 2000;
 const MAX_IMAGE = 10 * 1024 * 1024;
+const WRITE_HEADERS = {
+  'Content-Type': 'application/json',
+  'X-Requested-With': 'XMLHttpRequest',
+} as const;
 
 /**
- * Community feed + composer (approved design).
+ * Community feed + composer (approved design), wired to the real API through
+ * the same-origin proxy at /api/community/** (see that route handler).
  *
- * Accounts and the public community API are not open yet, so this is honest
- * about its scope: posts are stored only on this device (localStorage) and
- * the page says so. Everything shown works: the add-photo button opens the
- * device picker (drag-and-drop and paste work too), the preview and the
- * published photo are shown complete with object-fit: contain — never
- * cropped — with the text beside the photo on desktop and above it on
- * mobile, and like / comment / share / save / delete, sorting, filtering
- * and search all operate on the real local feed.
+ * What is real here: the feed and comments are read from the API, and
+ * publishing, liking, commenting, saving, reporting and deleting are writes
+ * the API accepts or refuses. A signed-out write comes back 401 and shows a
+ * sign-in prompt with the draft kept — it never claims the post went out.
+ * Photos that arrive on a post are shown complete with object-fit: contain,
+ * never cropped, text beside the photo on desktop and above it on mobile.
+ *
+ * Known API limits, stated rather than papered over:
+ * - No file upload exists for community posts: the API accepts an imageUrl
+ *   only, and the only upload routes are the admin catalogue media route and
+ *   the dealer part-photo route (whose relative URL the community DTO would
+ *   reject). So a photo picked here is a local preview only and is NOT sent;
+ *   the composer says so (communityImagePreviewNote) and publishing sends the
+ *   text alone. Until that label exists in messages/*.json the photo picker
+ *   stays hidden rather than silently dropping someone's photo.
+ * - The feed carries user_id but no author name and no "this is yours /
+ *   you liked this" viewer state, and there is no /me route to learn the
+ *   viewer's id. So no author name is invented, and delete / liked / saved
+ *   state is tracked only for what this session itself did. After a reload
+ *   an own post loses its delete button until the API exposes viewer state.
+ * - Like and save are one-way on the API (no unlike/unsave), so once done
+ *   in this session the button stays on instead of pretending to toggle.
+ * - The feed returns at most 30 posts with no pagination parameter; search
+ *   and the photo/text filter run over what was fetched.
+ *
+ * Labels: existing vision/states strings only. Optional labels the i18n
+ * owner still has to add (communityLoginRequired, communityPublishedServer,
+ * communityImagePreviewNote, communityReport, communityReportPlaceholder,
+ * communityReported) are read when present and their controls stay hidden
+ * until then — no hardcoded copy in this file.
  */
-export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
-  const [posts, setPosts] = useState<Post[]>([]);
+export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; locale: string }) {
+  const [posts, setPosts] = useState<ApiPost[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [text, setText] = useState('');
   const [image, setImage] = useState<string | null>(null);
   const [alt, setAlt] = useState('');
   const [altOpen, setAltOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [authNeeded, setAuthNeeded] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [sort, setSort] = useState<'new' | 'top'>('new');
   const [filter, setFilter] = useState<'all' | 'photos' | 'text'>('all');
   const [query, setQuery] = useState('');
+  const [publishing, setPublishing] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [myPostIds, setMyPostIds] = useState<ReadonlySet<string>>(new Set());
+  const [likedIds, setLikedIds] = useState<ReadonlySet<string>>(new Set());
+  const [savedIds, setSavedIds] = useState<ReadonlySet<string>>(new Set());
+  const [reportedIds, setReportedIds] = useState<ReadonlySet<string>>(new Set());
   const [openComments, setOpenComments] = useState<string | null>(null);
+  const [comments, setComments] = useState<Record<string, ApiComment[]>>({});
+  const [commentsLoading, setCommentsLoading] = useState<string | null>(null);
+  const [commentsError, setCommentsError] = useState<string | null>(null);
   const [commentText, setCommentText] = useState('');
+  const [reportOpen, setReportOpen] = useState<string | null>(null);
+  const [reportReason, setReportReason] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
 
+  // The photo picker is a preview only (see the header note); it is offered
+  // only once its warning label exists, so a photo is never dropped silently.
+  const photoPreviewOffered = Boolean(L.communityImagePreviewNote);
+  const reportOffered = Boolean(L.communityReport);
+
+  const load = useCallback(async (nextSort: 'new' | 'top') => {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/community/posts?sort=${nextSort}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`feed ${res.status}`);
+      const rows = (await res.json()) as ApiPost[];
+      setPosts(Array.isArray(rows) ? rows : []);
+      setLoadError(false);
+    } catch {
+      // Keep whatever is already on screen; only a first load has nothing.
+      setLoadError(true);
+      setPosts((prev) => prev ?? []);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void load(sort);
+  }, [load, sort]);
+
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(POSTS_KEY);
-      if (raw) setPosts(JSON.parse(raw) as Post[]);
       const draft = localStorage.getItem(DRAFT_KEY);
       if (draft) {
         const d = JSON.parse(draft) as { text?: string; alt?: string };
@@ -60,18 +132,9 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
         if (d.alt) setAlt(d.alt);
       }
     } catch {
-      /* storage unavailable: the feed simply starts empty */
+      /* storage unavailable: the composer simply starts empty */
     }
   }, []);
-
-  function persist(next: Post[]) {
-    setPosts(next);
-    try {
-      localStorage.setItem(POSTS_KEY, JSON.stringify(next));
-    } catch {
-      setError(L.communityImageError);
-    }
-  }
 
   function saveDraft(nextText: string, nextAlt: string) {
     try {
@@ -82,9 +145,9 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
   }
 
   function acceptFile(file: File | undefined) {
-    if (!file) return;
+    if (!file || !photoPreviewOffered) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > MAX_IMAGE) {
-      setError(L.communityImageError);
+      setError(L.communityImageError ?? null);
       return;
     }
     const reader = new FileReader();
@@ -92,78 +155,251 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
       setImage(String(reader.result));
       setError(null);
     };
-    reader.onerror = () => setError(L.communityImageError);
+    reader.onerror = () => setError(L.communityImageError ?? null);
     reader.readAsDataURL(file);
   }
 
-  function publish() {
-    if (!text.trim() && !image) return;
-    const post: Post = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      text: text.trim(),
-      image,
-      alt: alt.trim(),
-      createdAt: Date.now(),
-      likes: 0,
-      liked: false,
-      saved: false,
-      comments: [],
-    };
-    persist([post, ...posts]);
-    setText('');
-    setImage(null);
-    setAlt('');
-    setAltOpen(false);
+  /** A write the API refused: 401 means sign in first, anything else is an
+   *  honest failure. Returns true when the caller should stop. */
+  function writeFailed(status: number): boolean {
+    if (status === 401) {
+      setAuthNeeded(true);
+      setError(null);
+    } else {
+      setError(L.communityActionError ?? null);
+    }
+    setNotice(null);
+    return true;
+  }
+
+  async function publish() {
+    const body = text.trim();
+    if (!body || publishing) return;
+    setPublishing(true);
     setError(null);
-    setNotice(L.communityPublished);
+    setNotice(null);
     try {
-      localStorage.removeItem(DRAFT_KEY);
+      // Text only: the previewed photo is not sent (no upload route exists),
+      // which the composer already warned about before this click.
+      const res = await fetch('/api/community/posts', {
+        method: 'POST',
+        headers: WRITE_HEADERS,
+        body: JSON.stringify({ body }),
+      });
+      if (!res.ok) {
+        writeFailed(res.status);
+        return;
+      }
+      const row = (await res.json()) as Partial<ApiPost>;
+      setAuthNeeded(false);
+      if (row.id) {
+        setMyPostIds((prev) => new Set(prev).add(row.id as string));
+        const created: ApiPost = {
+          id: row.id,
+          body: row.body ?? body,
+          image_url: row.image_url ?? null,
+          image_alt: row.image_alt ?? null,
+          created_at: row.created_at ?? new Date().toISOString(),
+          user_id: row.user_id ?? '',
+          like_count: row.like_count ?? 0,
+          comment_count: row.comment_count ?? 0,
+        };
+        setPosts((prev) => [created, ...(prev ?? []).filter((p) => p.id !== created.id)]);
+      } else {
+        await load(sort);
+      }
+      setText('');
+      setImage(null);
+      setAlt('');
+      setAltOpen(false);
+      if (L.communityPublishedServer) setNotice(L.communityPublishedServer);
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        /* ignore */
+      }
     } catch {
-      /* ignore */
+      setError(L.communityActionError ?? null);
+    } finally {
+      setPublishing(false);
     }
   }
 
-  const visible = useMemo(() => {
-    let list = [...posts];
-    if (filter === 'photos') list = list.filter((p) => p.image);
-    if (filter === 'text') list = list.filter((p) => !p.image);
-    const q = query.trim().toLowerCase();
-    if (q) list = list.filter((p) => p.text.toLowerCase().includes(q));
-    list.sort((a, b) =>
-      sort === 'top'
-        ? b.likes + b.comments.length - (a.likes + a.comments.length) || b.createdAt - a.createdAt
-        : b.createdAt - a.createdAt,
-    );
-    return list;
-  }, [posts, filter, query, sort]);
-
-  function update(id: string, fn: (p: Post) => Post) {
-    persist(posts.map((p) => (p.id === id ? fn(p) : p)));
+  async function act(post: ApiPost, action: 'like' | 'save' | 'delete') {
+    if (busyId) return;
+    if (action === 'like' && likedIds.has(post.id)) return;
+    if (action === 'save' && savedIds.has(post.id)) return;
+    setBusyId(post.id);
+    setError(null);
+    try {
+      const res =
+        action === 'delete'
+          ? await fetch(`/api/community/posts/${post.id}`, {
+              method: 'DELETE',
+              headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            })
+          : await fetch(`/api/community/posts/${post.id}/${action}`, {
+              method: 'POST',
+              headers: WRITE_HEADERS,
+              body: '{}',
+            });
+      if (!res.ok) {
+        writeFailed(res.status);
+        return;
+      }
+      setAuthNeeded(false);
+      if (action === 'delete') {
+        setPosts((prev) => (prev ?? []).filter((p) => p.id !== post.id));
+      } else if (action === 'like') {
+        const data = (await res.json().catch(() => ({}))) as { likeCount?: number };
+        setLikedIds((prev) => new Set(prev).add(post.id));
+        setPosts((prev) =>
+          (prev ?? []).map((p) =>
+            p.id === post.id ? { ...p, like_count: data.likeCount ?? p.like_count + 1 } : p,
+          ),
+        );
+      } else {
+        setSavedIds((prev) => new Set(prev).add(post.id));
+      }
+    } catch {
+      setError(L.communityActionError ?? null);
+    } finally {
+      setBusyId(null);
+    }
   }
 
-  async function share(post: Post) {
+  async function toggleComments(post: ApiPost) {
+    if (openComments === post.id) {
+      setOpenComments(null);
+      return;
+    }
+    setOpenComments(post.id);
+    setCommentText('');
+    if (comments[post.id]) return;
+    await fetchComments(post);
+  }
+
+  async function fetchComments(post: ApiPost) {
+    setCommentsError(null);
+    setCommentsLoading(post.id);
+    try {
+      const res = await fetch(`/api/community/posts/${post.id}/comments`, {
+        cache: 'no-store',
+      });
+      if (!res.ok) throw new Error(`comments ${res.status}`);
+      const rows = (await res.json()) as ApiComment[];
+      setComments((prev) => ({ ...prev, [post.id]: Array.isArray(rows) ? rows : [] }));
+    } catch {
+      setCommentsError(post.id);
+    } finally {
+      setCommentsLoading(null);
+    }
+  }
+
+  async function submitComment(post: ApiPost) {
+    const body = commentText.trim();
+    if (!body || busyId) return;
+    setBusyId(post.id);
+    setError(null);
+    try {
+      const res = await fetch(`/api/community/posts/${post.id}/comments`, {
+        method: 'POST',
+        headers: WRITE_HEADERS,
+        body: JSON.stringify({ body }),
+      });
+      if (!res.ok) {
+        writeFailed(res.status);
+        return;
+      }
+      const row = (await res.json()) as ApiComment;
+      setAuthNeeded(false);
+      setComments((prev) => ({
+        ...prev,
+        [post.id]: [...(prev[post.id] ?? []), row],
+      }));
+      setPosts((prev) =>
+        (prev ?? []).map((p) =>
+          p.id === post.id ? { ...p, comment_count: p.comment_count + 1 } : p,
+        ),
+      );
+      setCommentText('');
+    } catch {
+      setError(L.communityActionError ?? null);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function submitReport(post: ApiPost) {
+    const reason = reportReason.trim();
+    if (!reason || busyId) return;
+    setBusyId(post.id);
+    setError(null);
+    try {
+      const res = await fetch(`/api/community/posts/${post.id}/report`, {
+        method: 'POST',
+        headers: WRITE_HEADERS,
+        body: JSON.stringify({ reason }),
+      });
+      if (!res.ok) {
+        writeFailed(res.status);
+        return;
+      }
+      setAuthNeeded(false);
+      setReportedIds((prev) => new Set(prev).add(post.id));
+      setReportOpen(null);
+      setReportReason('');
+      if (L.communityReported) setNotice(L.communityReported);
+    } catch {
+      setError(L.communityActionError ?? null);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function share(post: ApiPost) {
     const url = `${window.location.origin}${window.location.pathname}#post-${post.id}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'VISION', text: post.text.slice(0, 120), url });
+        await navigator.share({ title: 'VISION', text: post.body.slice(0, 120), url });
         return;
       }
       throw new Error('no-share');
     } catch {
       try {
         await navigator.clipboard.writeText(url);
-        setNotice(L.communityCopied);
+        setNotice(L.communityCopied ?? null);
       } catch {
         setNotice(url);
       }
     }
   }
 
+  const visible = useMemo(() => {
+    let list = [...(posts ?? [])];
+    if (filter === 'photos') list = list.filter((p) => p.image_url);
+    if (filter === 'text') list = list.filter((p) => !p.image_url);
+    const q = query.trim().toLowerCase();
+    if (q) list = list.filter((p) => p.body.toLowerCase().includes(q));
+    return list;
+  }, [posts, filter, query]);
+
+  const firstLoad = posts === null;
+
   return (
     <div className="cm-approved">
-      <p className="cm-local-note" role="note">
-        {L.communityLocalNote}
-      </p>
+      {authNeeded ? (
+        <p className="cm-local-note" role="alert">
+          {L.communityLoginRequired ? <>{L.communityLoginRequired} </> : null}
+          <a href={`/${locale}/sign-in`}>{L.authLogin}</a>
+          {L.authNoAccount && L.authCreateAccount ? (
+            <>
+              {' · '}
+              {L.authNoAccount} <a href={`/${locale}/sign-up`}>{L.authCreateAccount}</a>
+            </>
+          ) : null}
+        </p>
+      ) : null}
 
       <div className="cm-toolbar">
         <div className="cm-chips" role="group" aria-label={L.communitySortNew}>
@@ -218,11 +454,13 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
         className={`cm-composer${dragging ? ' is-dragging' : ''}`}
         aria-label={L.communityPublish}
         onDragOver={(e) => {
+          if (!photoPreviewOffered) return;
           e.preventDefault();
           setDragging(true);
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => {
+          if (!photoPreviewOffered) return;
           e.preventDefault();
           setDragging(false);
           acceptFile(e.dataTransfer.files?.[0]);
@@ -247,7 +485,7 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
             }}
             onPaste={(e) => {
               const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
-              if (file) {
+              if (file && photoPreviewOffered) {
                 e.preventDefault();
                 acceptFile(file);
               }
@@ -257,7 +495,8 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
 
         {image ? (
           <figure className="cm-preview">
-            {/* Local preview of the user's own file: shown complete, never cropped. */}
+            {/* Local preview of the user's own file: shown complete, never cropped.
+                It is not uploaded — the note below says so before publishing. */}
             <img src={image} alt={alt} />
             <div className="cm-preview-tools">
               <button type="button" onClick={() => fileRef.current?.click()}>
@@ -272,6 +511,12 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
               </button>
             </div>
           </figure>
+        ) : null}
+
+        {image && L.communityImagePreviewNote ? (
+          <p className="cm-local-note" role="note">
+            {L.communityImagePreviewNote}
+          </p>
         ) : null}
 
         {image ? (
@@ -306,57 +551,77 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
         ) : null}
 
         <div className="cm-composer-bar">
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            className="sr-only"
-            aria-label={L.communityAddImage}
-            onChange={(e) => {
-              acceptFile(e.target.files?.[0]);
-              e.target.value = '';
-            }}
-          />
-          <button type="button" className="cm-add-photo" onClick={() => fileRef.current?.click()}>
-            <svg
-              className="ico"
-              viewBox="0 0 24 24"
-              width={20}
-              height={20}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.7}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <circle cx="9" cy="10" r="1.6" />
-              <path d="m5 17 5-5 3 3 3-3 3 3" />
-            </svg>
-            {L.communityAddImage}
-          </button>
+          {photoPreviewOffered ? (
+            <>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="sr-only"
+                aria-label={L.communityAddImage}
+                onChange={(e) => {
+                  acceptFile(e.target.files?.[0]);
+                  e.target.value = '';
+                }}
+              />
+              <button
+                type="button"
+                className="cm-add-photo"
+                onClick={() => fileRef.current?.click()}
+              >
+                <svg
+                  className="ico"
+                  viewBox="0 0 24 24"
+                  width={20}
+                  height={20}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.7}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="9" cy="10" r="1.6" />
+                  <path d="m5 17 5-5 3 3 3-3 3 3" />
+                </svg>
+                {L.communityAddImage}
+              </button>
+            </>
+          ) : null}
           <span className="cm-counter" dir="ltr">
             {text.length}/{MAX_CHARS}
           </span>
           <button
             type="button"
             className="btn primary cm-publish"
-            disabled={!text.trim() && !image}
-            onClick={publish}
+            disabled={!text.trim() || publishing}
+            onClick={() => void publish()}
           >
             {L.communityPublish}
           </button>
         </div>
       </section>
 
-      <div className="cm-feed-approved">
-        {visible.length === 0 ? (
+      <div className="cm-feed-approved" aria-busy={loading}>
+        {firstLoad && loading ? (
+          <div className="cm-empty-state" role="status">
+            <p>{L.communityLoading}</p>
+          </div>
+        ) : loadError && (posts ?? []).length === 0 ? (
+          <div className="cm-empty-state" role="alert">
+            <h2>{L.communityLoadErrorTitle}</h2>
+            <p>{L.communityLoadErrorBody}</p>
+            <button type="button" className="btn primary" onClick={() => void load(sort)}>
+              {L.communityRetry}
+            </button>
+          </div>
+        ) : visible.length === 0 ? (
           <div className="cm-empty-state">
-            <h2>{posts.length === 0 ? L.communityEmpty : L.communityNoResults}</h2>
+            <h2>{(posts ?? []).length === 0 ? L.communityEmpty : L.communityNoResults}</h2>
             <p>{L.communityEmptyLead}</p>
-            {posts.length === 0 ? (
+            {(posts ?? []).length === 0 ? (
               <button
                 type="button"
                 className="btn primary"
@@ -378,118 +643,194 @@ export function CommunityFeed({ labels: L }: { labels: CommunityLabels }) {
             )}
           </div>
         ) : (
-          visible.map((post) => (
-            <article className="cm-post" key={post.id} id={`post-${post.id}`}>
-              <header className="cm-post-head">
-                <span className="cm-avatar" aria-hidden="true">
-                  V
-                </span>
-                <div>
-                  <b>{L.communityYou}</b>
-                  <span>
-                    {new Date(post.createdAt).toLocaleString(undefined, {
-                      dateStyle: 'medium',
-                      timeStyle: 'short',
-                    })}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="cm-post-delete"
-                  onClick={() => persist(posts.filter((p) => p.id !== post.id))}
-                >
-                  {L.communityDelete}
+          <>
+            {loading ? (
+              <p className="cm-notice" role="status">
+                {L.communityLoading}
+              </p>
+            ) : null}
+            {loadError ? (
+              <p className="cm-error" role="alert">
+                {L.communityLoadErrorBody}{' '}
+                <button type="button" onClick={() => void load(sort)}>
+                  {L.communityRetry}
                 </button>
-              </header>
+              </p>
+            ) : null}
+            {visible.map((post) => {
+              const mine = myPostIds.has(post.id);
+              const liked = likedIds.has(post.id);
+              const saved = savedIds.has(post.id);
+              return (
+                <article className="cm-post" key={post.id} id={`post-${post.id}`}>
+                  <header className="cm-post-head">
+                    <span className="cm-avatar" aria-hidden="true">
+                      V
+                    </span>
+                    <div>
+                      {/* The API sends no author name, so none is invented;
+                          only a post this session published is marked yours. */}
+                      {mine ? <b>{L.communityYou}</b> : null}
+                      <span>
+                        {new Date(post.created_at).toLocaleString(undefined, {
+                          dateStyle: 'medium',
+                          timeStyle: 'short',
+                        })}
+                      </span>
+                    </div>
+                    {mine ? (
+                      <button
+                        type="button"
+                        className="cm-post-delete"
+                        disabled={busyId === post.id}
+                        onClick={() => void act(post, 'delete')}
+                      >
+                        {L.communityDelete}
+                      </button>
+                    ) : reportOffered ? (
+                      <button
+                        type="button"
+                        className="cm-post-delete"
+                        disabled={reportedIds.has(post.id)}
+                        aria-expanded={reportOpen === post.id}
+                        onClick={() => {
+                          setReportOpen(reportOpen === post.id ? null : post.id);
+                          setReportReason('');
+                        }}
+                      >
+                        {L.communityReport}
+                      </button>
+                    ) : null}
+                  </header>
 
-              <div className={post.image ? 'cm-post-body has-photo' : 'cm-post-body'}>
-                {post.text ? <p className="cm-post-text">{post.text}</p> : null}
-                {post.image ? (
-                  <figure className="cm-post-photo">
-                    {/* The user's photo, complete and uncropped (contain). */}
-                    <img src={post.image} alt={post.alt} loading="lazy" />
-                  </figure>
-                ) : null}
-              </div>
+                  <div className={post.image_url ? 'cm-post-body has-photo' : 'cm-post-body'}>
+                    {post.body ? <p className="cm-post-text">{post.body}</p> : null}
+                    {post.image_url ? (
+                      <figure className="cm-post-photo">
+                        {/* The post's photo, complete and uncropped (contain). */}
+                        <img src={post.image_url} alt={post.image_alt ?? ''} loading="lazy" />
+                      </figure>
+                    ) : null}
+                  </div>
 
-              <div className="cm-post-actions">
-                <button
-                  type="button"
-                  aria-pressed={post.liked}
-                  className={post.liked ? 'is-on' : ''}
-                  onClick={() =>
-                    update(post.id, (p) => ({
-                      ...p,
-                      liked: !p.liked,
-                      likes: p.likes + (p.liked ? -1 : 1),
-                    }))
-                  }
-                >
-                  {L.communityLike}
-                  {post.likes > 0 ? <span dir="ltr"> {post.likes}</span> : null}
-                </button>
-                <button
-                  type="button"
-                  aria-expanded={openComments === post.id}
-                  onClick={() => setOpenComments(openComments === post.id ? null : post.id)}
-                >
-                  {L.communityComment}
-                  {post.comments.length > 0 ? <span dir="ltr"> {post.comments.length}</span> : null}
-                </button>
-                <button type="button" onClick={() => void share(post)}>
-                  {L.communityShare}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={post.saved}
-                  className={post.saved ? 'is-on' : ''}
-                  onClick={() => update(post.id, (p) => ({ ...p, saved: !p.saved }))}
-                >
-                  {post.saved ? L.communitySaved : L.communitySave}
-                </button>
-              </div>
+                  {reportOpen === post.id ? (
+                    <form
+                      className="cm-comment-form"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        void submitReport(post);
+                      }}
+                    >
+                      <label className="sr-only" htmlFor={`report-${post.id}`}>
+                        {L.communityReportPlaceholder ?? L.communityReport}
+                      </label>
+                      <input
+                        id={`report-${post.id}`}
+                        value={reportReason}
+                        maxLength={200}
+                        placeholder={L.communityReportPlaceholder}
+                        onChange={(e) => setReportReason(e.target.value)}
+                      />
+                      <button
+                        type="submit"
+                        className="btn primary"
+                        disabled={!reportReason.trim() || busyId === post.id}
+                      >
+                        {L.communitySend}
+                      </button>
+                    </form>
+                  ) : null}
 
-              {openComments === post.id ? (
-                <div className="cm-comments">
-                  {post.comments.map((c) => (
-                    <p key={c.id} className="cm-comment">
-                      <b>{L.communityYou}</b> {c.text}
-                    </p>
-                  ))}
-                  <form
-                    className="cm-comment-form"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      const value = commentText.trim();
-                      if (!value) return;
-                      update(post.id, (p) => ({
-                        ...p,
-                        comments: [
-                          ...p.comments,
-                          { id: `${Date.now()}`, text: value, createdAt: Date.now() },
-                        ],
-                      }));
-                      setCommentText('');
-                    }}
-                  >
-                    <label className="sr-only" htmlFor={`comment-${post.id}`}>
-                      {L.communityCommentPlaceholder}
-                    </label>
-                    <input
-                      id={`comment-${post.id}`}
-                      value={commentText}
-                      maxLength={1000}
-                      placeholder={L.communityCommentPlaceholder}
-                      onChange={(e) => setCommentText(e.target.value)}
-                    />
-                    <button type="submit" className="btn primary" disabled={!commentText.trim()}>
-                      {L.communitySend}
+                  <div className="cm-post-actions">
+                    <button
+                      type="button"
+                      aria-pressed={liked}
+                      className={liked ? 'is-on' : ''}
+                      disabled={busyId === post.id}
+                      onClick={() => void act(post, 'like')}
+                    >
+                      {L.communityLike}
+                      {post.like_count > 0 ? <span dir="ltr"> {post.like_count}</span> : null}
                     </button>
-                  </form>
-                </div>
-              ) : null}
-            </article>
-          ))
+                    <button
+                      type="button"
+                      aria-expanded={openComments === post.id}
+                      onClick={() => void toggleComments(post)}
+                    >
+                      {L.communityComment}
+                      {post.comment_count > 0 ? <span dir="ltr"> {post.comment_count}</span> : null}
+                    </button>
+                    <button type="button" onClick={() => void share(post)}>
+                      {L.communityShare}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={saved}
+                      className={saved ? 'is-on' : ''}
+                      disabled={busyId === post.id}
+                      onClick={() => void act(post, 'save')}
+                    >
+                      {saved ? L.communitySaved : L.communitySave}
+                    </button>
+                  </div>
+
+                  {openComments === post.id ? (
+                    <div className="cm-comments">
+                      {commentsLoading === post.id ? (
+                        <p className="cm-notice" role="status">
+                          {L.communityLoading}
+                        </p>
+                      ) : commentsError === post.id ? (
+                        <p className="cm-error" role="alert">
+                          {L.communityLoadErrorBody}{' '}
+                          <button type="button" onClick={() => void fetchComments(post)}>
+                            {L.communityRetry}
+                          </button>
+                        </p>
+                      ) : (
+                        (comments[post.id] ?? []).map((c) => (
+                          <p key={c.id} className="cm-comment">
+                            {c.body}{' '}
+                            <span>
+                              {new Date(c.created_at).toLocaleString(undefined, {
+                                dateStyle: 'medium',
+                                timeStyle: 'short',
+                              })}
+                            </span>
+                          </p>
+                        ))
+                      )}
+                      <form
+                        className="cm-comment-form"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          void submitComment(post);
+                        }}
+                      >
+                        <label className="sr-only" htmlFor={`comment-${post.id}`}>
+                          {L.communityCommentPlaceholder}
+                        </label>
+                        <input
+                          id={`comment-${post.id}`}
+                          value={commentText}
+                          maxLength={1000}
+                          placeholder={L.communityCommentPlaceholder}
+                          onChange={(e) => setCommentText(e.target.value)}
+                        />
+                        <button
+                          type="submit"
+                          className="btn primary"
+                          disabled={!commentText.trim() || busyId === post.id}
+                        >
+                          {L.communitySend}
+                        </button>
+                      </form>
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+          </>
         )}
       </div>
     </div>

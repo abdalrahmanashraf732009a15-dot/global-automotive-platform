@@ -29,6 +29,7 @@ export const MAX_VALUES_PER_KEY = 50;
 
 const MAX_QUERY = 64;
 const YEAR = /^(19|20)\d{2}$/;
+const MODEL_SLUG = /^[a-z0-9-]{1,64}$/;
 
 export const CATALOGUE_CATEGORIES = [
   'suv',
@@ -68,6 +69,10 @@ export interface BrandOption {
 export interface CatalogueFilters {
   q: string;
   make: string;
+  /** Model slug inside the chosen make (design 2.8). A slug is unique only
+   *  within its brand since 0046, so this never travels without `make` from
+   *  the controls; the API still accepts it alone for older callers. */
+  model: string;
   bodyLike: string[];
   fuelAny: string[];
   transmissionAny: string[];
@@ -82,6 +87,7 @@ export interface CatalogueFilters {
 export const EMPTY_CATALOGUE_FILTERS: CatalogueFilters = {
   q: '',
   make: '',
+  model: '',
   bodyLike: [],
   fuelAny: [],
   transmissionAny: [],
@@ -171,6 +177,7 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
      so an old link cannot widen by accident. */
   const bodies = valuesOf([first(raw.body), ...all(raw.bodyLike)]);
 
+  const modelValue = text(raw.model, 64).toLowerCase();
   const categoryValue = text(raw.category, 16);
   const sortValue = text(raw.sort, 16);
   const power = Number.parseInt(text(raw.minPower, 5), 10);
@@ -187,6 +194,7 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
     filters: {
       q: text(raw.q, MAX_QUERY),
       make: make.slug,
+      model: MODEL_SLUG.test(modelValue) ? modelValue : '',
       bodyLike: bodies,
       fuelAny: valuesOf(all(raw.fuelAny)),
       transmissionAny: valuesOf(all(raw.transmissionAny)),
@@ -230,6 +238,7 @@ export function toCatalogueParams(filters: CatalogueFilters): URLSearchParams {
   const params = new URLSearchParams();
   if (filters.q) params.set('q', filters.q);
   if (filters.make) params.set('make', filters.make);
+  if (filters.model) params.set('model', filters.model);
   for (const value of filters.bodyLike) params.append('bodyLike', value);
   for (const value of filters.fuelAny) params.append('fuelAny', value);
   for (const value of filters.transmissionAny) params.append('transmissionAny', value);
@@ -268,6 +277,7 @@ export function hasActiveFilters(filters: CatalogueFilters): boolean {
   return Boolean(
     filters.q ||
     filters.make ||
+    filters.model ||
     filters.bodyLike.length ||
     filters.fuelAny.length ||
     filters.transmissionAny.length ||
@@ -283,6 +293,7 @@ export function hasActiveFilters(filters: CatalogueFilters): boolean {
 export interface CatalogueQuery {
   q?: string;
   make?: string;
+  model?: string;
   bodyLike?: string[];
   fuelAny?: string[];
   transmissionAny?: string[];
@@ -308,6 +319,7 @@ export function apiQueryFor(
   };
   if (filters.q) query.q = filters.q;
   if (filters.make) query.make = filters.make;
+  if (filters.model) query.model = filters.model;
   if (filters.bodyLike.length) query.bodyLike = filters.bodyLike;
   if (filters.fuelAny.length) query.fuelAny = filters.fuelAny;
   if (filters.transmissionAny.length) query.transmissionAny = filters.transmissionAny;

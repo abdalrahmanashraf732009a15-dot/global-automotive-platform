@@ -2,6 +2,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
+import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
+import { unaccent } from '@electric-sql/pglite/contrib/unaccent';
 
 /**
  * A throwaway PostgreSQL that the real migration files run against, so a
@@ -36,7 +38,12 @@ export function downSql(file: string): string {
 
 /** A fresh in-memory database with the chain applied, up to and including `through`. */
 export async function migratedDb(through = '9999'): Promise<PGlite> {
-  const db = new PGlite();
+  /* Migration 0011 creates the pg_trgm and unaccent extensions. A real
+     PostgreSQL server ships them; PGlite only loads a contrib extension
+     when it is named here, so without this the chain stops at 0011 with
+     `extension "pg_trgm" is not available` and every test using this
+     helper fails before its first assertion. */
+  const db = new PGlite({ extensions: { pg_trgm, unaccent } });
   for (const file of migrationFiles()) {
     await db.exec(upSql(file));
     if (file.startsWith(through)) break;
@@ -58,11 +65,13 @@ INSERT INTO vehicle_models (brand_id, name, slug)
 INSERT INTO generations (model_id, code, start_year)
   SELECT id, 'GEN1', 2020 FROM vehicle_models WHERE slug = 'fixture-one';
 INSERT INTO markets (code, name) VALUES ('EG', 'Egypt');
-INSERT INTO production_years (generation_id, market_id, model_year)
-  SELECT g.id, m.id, 2024 FROM generations g, markets m WHERE g.code = 'GEN1' AND m.code = 'EG';
+INSERT INTO production_years (generation_id, market_id, model_year, model_id)
+  SELECT g.id, m.id, 2024, g.model_id FROM generations g, markets m
+  WHERE g.code = 'GEN1' AND m.code = 'EG';
 INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256)
   VALUES ('images/vehicles/fixture.jpg', 'image/jpeg', 1234, repeat('a', 64));
 INSERT INTO vehicle_images (production_year_id, media_asset_id, view_type)
   SELECT py.id, ma.id, 'exterior'
-  FROM production_years py, media_assets ma;
+  FROM production_years py, media_assets ma
+  WHERE ma.storage_key = 'images/vehicles/fixture.jpg';
 `;

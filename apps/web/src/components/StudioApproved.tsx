@@ -17,6 +17,13 @@ const StudioViewer = dynamic(() => import('./StudioViewer'), {
 
 export type StudioLabels = Record<string, string>;
 
+/** Category title and option names for one locale, from studio.approvedCatalog. */
+export interface StudioCategoryLabels {
+  title: string;
+  options: Record<string, string>;
+}
+export type StudioCatalogLabels = Record<string, StudioCategoryLabels>;
+
 function optionOf(cat: StudioCategory, id: string | undefined): StudioOption {
   return cat.options.find((o) => o.id === id) ?? cat.options[0];
 }
@@ -32,15 +39,25 @@ function optionOf(cat: StudioCategory, id: string | undefined): StudioOption {
 export function StudioApproved({
   locale,
   labels: L,
+  catalogLabels,
   car,
   viewerLabels,
 }: {
   locale: string;
   labels: StudioLabels;
+  /** Both locales: the page shows one and option search matches either. */
+  catalogLabels: Record<'ar' | 'en', StudioCatalogLabels>;
   car: string | null;
   viewerLabels: StudioViewerLabels;
 }) {
   const ar = locale === 'ar';
+  const catalog = catalogLabels[ar ? 'ar' : 'en'];
+  const catTitle = (c: StudioCategory) => catalog[c.id]?.title ?? c.id;
+  const optionLabel = (c: StudioCategory, o: StudioOption) => catalog[c.id]?.options[o.id] ?? o.id;
+  const matchesQuery = (c: StudioCategory, o: StudioOption, q: string) =>
+    !q ||
+    (catalogLabels.ar[c.id]?.options[o.id] ?? '').toLowerCase().includes(q) ||
+    (catalogLabels.en[c.id]?.options[o.id] ?? '').toLowerCase().includes(q);
   const [model, setModel] = useState<string | null>(car);
   const [viewer, setViewer] = useState(false);
   const [activeCat, setActiveCat] = useState<string | null>('paint');
@@ -241,10 +258,10 @@ export function StudioApproved({
       </div>
 
       {panelOpen && cat ? (
-        <aside className="studio-panel" aria-label={ar ? cat.ar : cat.en}>
+        <aside className="studio-panel" aria-label={catTitle(cat)}>
           <div className="studio-panel-head">
             <div>
-              <h2>{ar ? cat.ar : cat.en}</h2>
+              <h2>{catTitle(cat)}</h2>
               <span dir="ltr">
                 {cat.options.length} {L.studioOptionsCount}
               </span>
@@ -276,10 +293,7 @@ export function StudioApproved({
           </label>
           <div className="studio-options">
             {cat.options
-              .filter((o) => {
-                const q = query.trim().toLowerCase();
-                return !q || o.ar.toLowerCase().includes(q) || o.en.toLowerCase().includes(q);
-              })
+              .filter((o) => matchesQuery(cat, o, query.trim().toLowerCase()))
               .map((o) => {
                 const selected =
                   selections[cat.id] === o.id && !(cat.id === 'paint' && customColor);
@@ -296,15 +310,13 @@ export function StudioApproved({
                       style={{ background: o.color ?? paint }}
                       aria-hidden="true"
                     />
-                    <span>{ar ? o.ar : o.en}</span>
+                    <span>{optionLabel(cat, o)}</span>
                     {selected ? <span aria-hidden="true">✓</span> : null}
                   </button>
                 );
               })}
-            {cat.options.every((o) => {
-              const q = query.trim().toLowerCase();
-              return q && !o.ar.toLowerCase().includes(q) && !o.en.toLowerCase().includes(q);
-            }) ? (
+            {cat.options.every((o) => !matchesQuery(cat, o, query.trim().toLowerCase())) &&
+            query.trim() ? (
               <p className="studio-no-options">{L.studioNoOptions}</p>
             ) : null}
           </div>
@@ -358,7 +370,7 @@ export function StudioApproved({
               >
                 <path d={c.icon} />
               </svg>
-              <span>{ar ? c.ar : c.en}</span>
+              <span>{catTitle(c)}</span>
             </button>
           );
         })}
@@ -394,14 +406,14 @@ export function StudioApproved({
               <ul>
                 {customColor ? (
                   <li>
-                    <span>{ar ? 'الألوان' : 'Paint'}</span>
+                    <span>{catalog.paint?.title}</span>
                     <b dir="ltr">{customColor}</b>
                   </li>
                 ) : null}
                 {changed.map((c) => (
                   <li key={c.id}>
-                    <span>{ar ? c.ar : c.en}</span>
-                    <b>{ar ? chosen[c.id].ar : chosen[c.id].en}</b>
+                    <span>{catTitle(c)}</span>
+                    <b>{optionLabel(c, chosen[c.id])}</b>
                     <button
                       type="button"
                       className="studio-linklike"
@@ -411,7 +423,7 @@ export function StudioApproved({
                         setSummaryOpen(false);
                       }}
                     >
-                      {ar ? 'تعديل' : 'Edit'}
+                      {L.studioEdit}
                     </button>
                   </li>
                 ))}

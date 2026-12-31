@@ -166,3 +166,17 @@ test('a reversed year range is read as the window it names, a lone bound stays p
   assert.equal(loneFrom.filters.yearFrom, '2024');
   assert.equal(loneFrom.filters.yearTo, '');
 });
+
+test('the model filter is a slug inside the make, and travels to the API and the URL', () => {
+  const filters = parse({ make: 'toyota', model: 'Corolla' }).filters;
+  assert.equal(filters.make, 'toyota');
+  assert.equal(filters.model, 'corolla');
+  assert.equal(toCatalogueParams(filters).get('model'), 'corolla');
+  assert.equal(apiQueryFor(filters).model, 'corolla');
+  assert.equal(hasActiveFilters(filters), true);
+
+  /* A value the API could not answer as a model slug is dropped, not sent. */
+  assert.equal(parse({ model: 'corolla cross!' }).filters.model, '');
+  assert.equal(parse({ model: 'toyota:corolla' }).filters.model, '');
+  assert.equal('model' in apiQueryFor(parse({}).filters), false);
+});

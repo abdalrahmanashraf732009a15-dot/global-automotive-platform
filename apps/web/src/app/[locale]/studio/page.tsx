@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { StudioApproved } from '@/components/StudioApproved';
+import { StudioApproved, type StudioCatalogLabels } from '@/components/StudioApproved';
 
 export async function generateMetadata({
   params,
@@ -64,14 +64,21 @@ export default async function Studio({
     'studioCustomColor',
     'studioSummaryEmpty',
     'studioCopied',
+    'studioEdit',
   ] as const;
   const labels = Object.fromEntries(keys.map((k) => [k, v(k)]));
+  const arStudio = await getTranslations({ locale: 'ar', namespace: 'studio' });
+  const enStudio = await getTranslations({ locale: 'en', namespace: 'studio' });
   const car = sp.car === 'suv' || sp.model === 'suv' ? 'suv' : sp.car || sp.model ? 'coupe' : null;
 
   return (
     <StudioApproved
       locale={locale}
       labels={labels}
+      catalogLabels={{
+        ar: arStudio.raw('approvedCatalog') as StudioCatalogLabels,
+        en: enStudio.raw('approvedCatalog') as StudioCatalogLabels,
+      }}
       car={car}
       viewerLabels={{
         model: t('model'),

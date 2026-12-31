@@ -81,6 +81,7 @@ export function CarsBrowser({
   displayed,
 }: Props) {
   const t = useTranslations('cars');
+  const search = useTranslations('search');
   const ui = useTranslations('ui');
   const states = useTranslations('states');
   const router = useRouter();
@@ -103,6 +104,7 @@ export function CarsBrowser({
     [
       filters.q,
       filters.make,
+      filters.model,
       ...filters.bodyLike,
       ...filters.fuelAny,
       ...filters.transmissionAny,
@@ -124,6 +126,14 @@ export function CarsBrowser({
     make.name.toLowerCase().includes(brandQ.trim().toLowerCase()),
   );
   const shownMakes = makesOpen || brandQ.trim() ? matchingMakes : matchingMakes.slice(0, 6);
+  /* Design 2.8: the model filter follows the chosen make. A model slug is
+     unique only inside its brand, so models of other brands are never
+     offered here, and changing the make clears the model below. */
+  const makeModels = filters.make
+    ? facets.models
+        .filter((model) => model.makeSlug === filters.make)
+        .sort((a, b) => a.name.localeCompare(b.name))
+    : [];
 
   /* The search keeps every filter it is not changing, and drops the page: the
      result set it produced no longer exists. */
@@ -243,6 +253,7 @@ export function CarsBrowser({
                       locale,
                       withFilter(filters, {
                         make: filters.make === make.slug ? '' : make.slug,
+                        model: '',
                       }),
                     )}
                   >
@@ -258,6 +269,30 @@ export function CarsBrowser({
               </button>
             ) : null}
           </nav>
+
+          {makeModels.length > 0 ? (
+            <nav className="cat-group" aria-label={search('modelLabel')}>
+              <h3>{search('modelLabel')}</h3>
+              <ul className="cat-check2">
+                {makeModels.map((model) => (
+                  <li key={`${model.makeSlug}:${model.slug}`}>
+                    <Link
+                      className={filters.model === model.slug ? 'on' : ''}
+                      href={catalogueHref(
+                        locale,
+                        withFilter(filters, {
+                          model: filters.model === model.slug ? '' : model.slug,
+                        }),
+                      )}
+                    >
+                      <span className="cat-box" aria-hidden="true" />
+                      {model.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
 
           <div className="cat-group">
             <h3>{ui('searchBody')}</h3>

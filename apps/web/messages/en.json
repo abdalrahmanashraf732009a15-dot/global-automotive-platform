@@ -290,6 +290,350 @@
       "viewBar": "Camera views",
       "fullscreen": "Fullscreen",
       "back": "Back to catalogue"
+    },
+    "approvedCatalog": {
+      "paint": {
+        "title": "Paint",
+        "options": {
+          "paint-1": "VISION Blue",
+          "paint-2": "Night Blue",
+          "paint-3": "Sky Blue",
+          "paint-4": "Metallic Blue",
+          "paint-5": "Navy",
+          "paint-6": "Pearl White",
+          "paint-7": "Pure White",
+          "paint-8": "Silver",
+          "paint-9": "Graphite Grey",
+          "paint-10": "Light Grey",
+          "paint-11": "Gloss Black",
+          "paint-12": "Matte Black",
+          "paint-13": "Sport Red",
+          "paint-14": "Burgundy",
+          "paint-15": "Sunset Orange",
+          "paint-16": "Solar Yellow",
+          "paint-17": "Gold",
+          "paint-18": "Bronze",
+          "paint-19": "Coffee Brown",
+          "paint-20": "Sand Beige",
+          "paint-21": "Emerald Green",
+          "paint-22": "Olive Green",
+          "paint-23": "Mint Green",
+          "paint-24": "Turquoise",
+          "paint-25": "Violet",
+          "paint-26": "Rose",
+          "paint-27": "Ice Blue",
+          "paint-28": "Matte Blue",
+          "paint-29": "Matte Red",
+          "paint-30": "Matte Green",
+          "paint-31": "Matte Grey",
+          "paint-32": "Matte White",
+          "paint-33": "Pearl Blue",
+          "paint-34": "Pearl Rose",
+          "paint-35": "Champagne",
+          "paint-36": "Copper",
+          "paint-37": "Electric Blue",
+          "paint-38": "Lime",
+          "paint-39": "Mustard",
+          "paint-40": "Warm Grey",
+          "paint-41": "Slate Blue",
+          "paint-42": "Pearl Black"
+        }
+      },
+      "wheels": {
+        "title": "Wheels",
+        "options": {
+          "wheel-1": "Sport wheel 17in",
+          "wheel-2": "Aero wheel 18in",
+          "wheel-3": "Classic wheel 19in",
+          "wheel-4": "Turbine wheel 20in",
+          "wheel-5": "Star wheel 21in",
+          "wheel-6": "Split wheel 22in",
+          "wheel-7": "Sport wheel 17in",
+          "wheel-8": "Aero wheel 18in",
+          "wheel-9": "Classic wheel 19in",
+          "wheel-10": "Turbine wheel 20in",
+          "wheel-11": "Star wheel 21in",
+          "wheel-12": "Split wheel 22in",
+          "wheel-13": "Sport wheel 17in",
+          "wheel-14": "Aero wheel 18in",
+          "wheel-15": "Classic wheel 19in",
+          "wheel-16": "Turbine wheel 20in",
+          "wheel-17": "Star wheel 21in",
+          "wheel-18": "Split wheel 22in",
+          "wheel-19": "Sport wheel 17in",
+          "wheel-20": "Aero wheel 18in",
+          "wheel-21": "Classic wheel 19in",
+          "wheel-22": "Turbine wheel 20in",
+          "wheel-23": "Star wheel 21in",
+          "wheel-24": "Split wheel 22in"
+        }
+      },
+      "tyres": {
+        "title": "Tyres",
+        "options": {
+          "tyre-1": "Sport tyre 1",
+          "tyre-2": "Comfort tyre 2",
+          "tyre-3": "All-season tyre 3",
+          "tyre-4": "Off-road tyre 4",
+          "tyre-5": "Sport tyre 5",
+          "tyre-6": "Comfort tyre 6",
+          "tyre-7": "All-season tyre 7",
+          "tyre-8": "Off-road tyre 8",
+          "tyre-9": "Sport tyre 9",
+          "tyre-10": "Comfort tyre 10",
+          "tyre-11": "All-season tyre 11",
+          "tyre-12": "Off-road tyre 12",
+          "tyre-13": "Sport tyre 13",
+          "tyre-14": "Comfort tyre 14",
+          "tyre-15": "All-season tyre 15",
+          "tyre-16": "Off-road tyre 16"
+        }
+      },
+      "tint": {
+        "title": "Glass tint",
+        "options": {
+          "tint-1": "Tint 0%",
+          "tint-2": "Tint 8%",
+          "tint-3": "Tint 16%",
+          "tint-4": "Tint 25%",
+          "tint-5": "Tint 33%",
+          "tint-6": "Tint 41%",
+          "tint-7": "Tint 49%",
+          "tint-8": "Tint 57%",
+          "tint-9": "Tint 65%",
+          "tint-10": "Tint 74%",
+          "tint-11": "Tint 82%",
+          "tint-12": "Tint 90%"
+        }
+      },
+      "spoiler": {
+        "title": "Spoiler",
+        "options": {
+          "spoiler-1": "No spoiler",
+          "spoiler-2": "Lip spoiler 1",
+          "spoiler-3": "Sport spoiler 2",
+          "spoiler-4": "Carbon spoiler 3",
+          "spoiler-5": "Adjustable spoiler 4",
+          "spoiler-6": "Lip spoiler 5",
+          "spoiler-7": "Sport spoiler 6",
+          "spoiler-8": "Carbon spoiler 7",
+          "spoiler-9": "Adjustable spoiler 8",
+          "spoiler-10": "Lip spoiler 9",
+          "spoiler-11": "Sport spoiler 10",
+          "spoiler-12": "Carbon spoiler 11",
+          "spoiler-13": "Adjustable spoiler 12",
+          "spoiler-14": "Lip spoiler 13",
+          "spoiler-15": "Sport spoiler 14",
+          "spoiler-16": "Carbon spoiler 15",
+          "spoiler-17": "Adjustable spoiler 16",
+          "spoiler-18": "Lip spoiler 17"
+        }
+      },
+      "splitters": {
+        "title": "Splitters",
+        "options": {
+          "splitter-1": "Front splitter 1",
+          "splitter-2": "Side splitter 2",
+          "splitter-3": "Rear splitter 3",
+          "splitter-4": "Front splitter 4",
+          "splitter-5": "Side splitter 5",
+          "splitter-6": "Rear splitter 6",
+          "splitter-7": "Front splitter 7",
+          "splitter-8": "Side splitter 8",
+          "splitter-9": "Rear splitter 9",
+          "splitter-10": "Front splitter 10",
+          "splitter-11": "Side splitter 11",
+          "splitter-12": "Rear splitter 12",
+          "splitter-13": "Front splitter 13",
+          "splitter-14": "Side splitter 14"
+        }
+      },
+      "bumpers": {
+        "title": "Bumpers",
+        "options": {
+          "bumper-1": "Front bumper 1",
+          "bumper-2": "Rear bumper 2",
+          "bumper-3": "Front bumper 3",
+          "bumper-4": "Rear bumper 4",
+          "bumper-5": "Front bumper 5",
+          "bumper-6": "Rear bumper 6",
+          "bumper-7": "Front bumper 7",
+          "bumper-8": "Rear bumper 8",
+          "bumper-9": "Front bumper 9",
+          "bumper-10": "Rear bumper 10",
+          "bumper-11": "Front bumper 11",
+          "bumper-12": "Rear bumper 12",
+          "bumper-13": "Front bumper 13",
+          "bumper-14": "Rear bumper 14",
+          "bumper-15": "Front bumper 15",
+          "bumper-16": "Rear bumper 16"
+        }
+      },
+      "grille": {
+        "title": "Grille",
+        "options": {
+          "grille-1": "Chrome grille 1",
+          "grille-2": "Gloss black grille 2",
+          "grille-3": "Honeycomb grille 3",
+          "grille-4": "Vertical grille 4",
+          "grille-5": "Lit edge grille 5",
+          "grille-6": "Chrome grille 6",
+          "grille-7": "Gloss black grille 7",
+          "grille-8": "Honeycomb grille 8",
+          "grille-9": "Vertical grille 9",
+          "grille-10": "Lit edge grille 10",
+          "grille-11": "Chrome grille 11",
+          "grille-12": "Gloss black grille 12",
+          "grille-13": "Honeycomb grille 13",
+          "grille-14": "Vertical grille 14"
+        }
+      },
+      "lights": {
+        "title": "Lights",
+        "options": {
+          "lights-1": "LED lights 1",
+          "lights-2": "Laser lights 2",
+          "lights-3": "Round classic lights 3",
+          "lights-4": "Full bar lights 4",
+          "lights-5": "LED lights 5",
+          "lights-6": "Laser lights 6",
+          "lights-7": "Round classic lights 7",
+          "lights-8": "Full bar lights 8",
+          "lights-9": "LED lights 9",
+          "lights-10": "Laser lights 10",
+          "lights-11": "Round classic lights 11",
+          "lights-12": "Full bar lights 12"
+        }
+      },
+      "mirrors": {
+        "title": "Mirrors",
+        "options": {
+          "mirror-1": "Body colour mirrors 1",
+          "mirror-2": "Black mirrors 2",
+          "mirror-3": "Carbon mirrors 3",
+          "mirror-4": "Chrome mirrors 4",
+          "mirror-5": "Sport small mirrors 5",
+          "mirror-6": "Camera mirrors 6",
+          "mirror-7": "Body colour mirrors 7",
+          "mirror-8": "Black mirrors 8",
+          "mirror-9": "Carbon mirrors 9",
+          "mirror-10": "Chrome mirrors 10",
+          "mirror-11": "Sport small mirrors 11",
+          "mirror-12": "Camera mirrors 12"
+        }
+      },
+      "roof": {
+        "title": "Roof",
+        "options": {
+          "roof-1": "Body colour roof 1",
+          "roof-2": "Black panoramic roof 2",
+          "roof-3": "Sunroof roof 3",
+          "roof-4": "Roof rails roof 4",
+          "roof-5": "Carbon roof 5",
+          "roof-6": "Body colour roof 6",
+          "roof-7": "Black panoramic roof 7",
+          "roof-8": "Sunroof roof 8",
+          "roof-9": "Roof rails roof 9",
+          "roof-10": "Carbon roof 10"
+        }
+      },
+      "exhaust": {
+        "title": "Exhaust",
+        "options": {
+          "exhaust-1": "Single exhaust 1",
+          "exhaust-2": "Dual exhaust 2",
+          "exhaust-3": "Quad exhaust 3",
+          "exhaust-4": "Centre exhaust 4",
+          "exhaust-5": "Hidden exhaust 5",
+          "exhaust-6": "Single exhaust 6",
+          "exhaust-7": "Dual exhaust 7",
+          "exhaust-8": "Quad exhaust 8",
+          "exhaust-9": "Centre exhaust 9",
+          "exhaust-10": "Hidden exhaust 10",
+          "exhaust-11": "Single exhaust 11",
+          "exhaust-12": "Dual exhaust 12",
+          "exhaust-13": "Quad exhaust 13",
+          "exhaust-14": "Centre exhaust 14"
+        }
+      },
+      "interior": {
+        "title": "Interior",
+        "options": {
+          "interior-1": "Leather interior 1",
+          "interior-2": "Alcantara interior 2",
+          "interior-3": "Wood interior 3",
+          "interior-4": "Carbon interior 4",
+          "interior-5": "Aluminium interior 5",
+          "interior-6": "Leather interior 6",
+          "interior-7": "Alcantara interior 7",
+          "interior-8": "Wood interior 8",
+          "interior-9": "Carbon interior 9",
+          "interior-10": "Aluminium interior 10",
+          "interior-11": "Leather interior 11",
+          "interior-12": "Alcantara interior 12",
+          "interior-13": "Wood interior 13",
+          "interior-14": "Carbon interior 14",
+          "interior-15": "Aluminium interior 15",
+          "interior-16": "Leather interior 16",
+          "interior-17": "Alcantara interior 17",
+          "interior-18": "Wood interior 18",
+          "interior-19": "Carbon interior 19",
+          "interior-20": "Aluminium interior 20"
+        }
+      },
+      "seats": {
+        "title": "Seats",
+        "options": {
+          "seats-1": "Sport seats 1",
+          "seats-2": "Comfort seats 2",
+          "seats-3": "Perforated leather seats 3",
+          "seats-4": "Fabric seats 4",
+          "seats-5": "Sport seats 5",
+          "seats-6": "Comfort seats 6",
+          "seats-7": "Perforated leather seats 7",
+          "seats-8": "Fabric seats 8",
+          "seats-9": "Sport seats 9",
+          "seats-10": "Comfort seats 10",
+          "seats-11": "Perforated leather seats 11",
+          "seats-12": "Fabric seats 12",
+          "seats-13": "Sport seats 13",
+          "seats-14": "Comfort seats 14",
+          "seats-15": "Perforated leather seats 15",
+          "seats-16": "Fabric seats 16"
+        }
+      },
+      "environment": {
+        "title": "Environment",
+        "options": {
+          "env-1": "White studio",
+          "env-2": "City street",
+          "env-3": "Desert",
+          "env-4": "Coast",
+          "env-5": "Mountains",
+          "env-6": "Race track",
+          "env-7": "Luxury garage",
+          "env-8": "City night",
+          "env-9": "Sunset",
+          "env-10": "Snow",
+          "env-11": "Forest",
+          "env-12": "Airfield"
+        }
+      },
+      "lighting": {
+        "title": "Lighting",
+        "options": {
+          "lighting-1": "Day lighting 1",
+          "lighting-2": "Sunset lighting 2",
+          "lighting-3": "Night lighting 3",
+          "lighting-4": "Soft studio lighting 4",
+          "lighting-5": "Dramatic lighting 5",
+          "lighting-6": "Day lighting 6",
+          "lighting-7": "Sunset lighting 7",
+          "lighting-8": "Night lighting 8",
+          "lighting-9": "Soft studio lighting 9",
+          "lighting-10": "Dramatic lighting 10"
+        }
+      }
     }
   },
   "admin": {
@@ -1966,6 +2310,12 @@
     "communityDraftSaved": "Draft saved",
     "communityPublished": "Your post was saved on this device",
     "communityLocalNote": "Accounts and the public community are not open yet, so your posts here are stored only on your device and are not sent to any server.",
+    "communityLoginRequired": "Posting and interacting require signing in.",
+    "communityPublishedServer": "Your post is published",
+    "communityImagePreviewNote": "The photo is a preview on your device only and will not be published yet; only the text will be posted.",
+    "communityReport": "Report",
+    "communityReportPlaceholder": "Reason for the report",
+    "communityReported": "Report sent, thank you.",
     "communityEmpty": "No posts here yet",
     "communityEmptyLead": "Write the first post or add a full uncropped photo of your car.",
     "communityWriteFirst": "Write the first post",
@@ -2012,6 +2362,7 @@
     "studioResetSection": "Reset section",
     "studioCustomColor": "Custom colour",
     "studioSummaryEmpty": "No modifications yet — pick a section below.",
-    "studioCopied": "Design link copied"
+    "studioCopied": "Design link copied",
+    "studioEdit": "Edit"
   }
 }

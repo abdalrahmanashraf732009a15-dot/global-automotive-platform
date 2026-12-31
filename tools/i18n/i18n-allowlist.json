@@ -14,6 +14,36 @@
       "reason": "The same product name inside a sentence on the community page: a brand word, not prose."
     },
     {
+      "file": "apps/web/src/app/[locale]/page.tsx",
+      "rule": "jsx-text",
+      "text": "3D",
+      "reason": "The 3D badge on the home studio card. '3D' is the same token in both locales (vision.homeStudioBadge is '3D' in ar and en), a technology mark, not prose."
+    },
+    {
+      "file": "apps/web/src/components/CommunityFeed.tsx",
+      "rule": "jsx-text",
+      "text": "V",
+      "reason": "The single-letter VISION monogram in the community avatar mark. A brand initial, identical in both locales and never translated, like the VISION wordmark."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-text",
+      "text": "VISION 3D",
+      "reason": "The studio's brand lockup in the chooser bar: the VISION wordmark plus the 3D mark, identical in both locales and never translated."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-text",
+      "text": "3D",
+      "reason": "The 3D badge on the studio chooser cards and stage. The same token in both locales (vision.homeStudioBadge is '3D' in ar and en), a technology mark, not prose."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-attribute",
+      "text": "aria-label=\"VISION 3D\"",
+      "reason": "The stage car's accessible name is the same VISION 3D brand lockup, identical in both locales."
+    },
+    {
       "file": "apps/web/src/components/SiteFooter.tsx",
       "rule": "string-arabic",
       "text": "العربية",

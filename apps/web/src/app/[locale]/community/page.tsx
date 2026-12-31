@@ -19,17 +19,22 @@ export async function generateMetadata({
 }
 
 /**
- * Community (approved design): composer with a working add-photo button,
- * full uncropped photos with the text beside them, and a working feed.
- * Accounts and the public community API are not open yet, so posts are kept
- * on the visitor's device only — the page states that plainly instead of
- * showing invented posts or dead controls.
+ * Community (approved design): composer, full uncropped photos with the text
+ * beside them, and a feed wired to the real community API through the
+ * same-origin /api/community proxy. Reading is public; publishing, liking,
+ * commenting, saving, reporting and deleting need a signed-in account and
+ * the API's answer is what the page shows — a 401 becomes a sign-in prompt,
+ * never a claimed success. There is no community photo upload on the API
+ * yet (imageUrl only), so a picked photo is a warned local preview and the
+ * text alone is published; see CommunityFeed's header for the full limits.
  */
 export default async function Community({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pages.community' });
   const v = await getTranslations({ locale, namespace: 'vision' });
+  const states = await getTranslations({ locale, namespace: 'states' });
+  const partsMarket = await getTranslations({ locale, namespace: 'partsMarket' });
   const keys = [
     'communityComposerPlaceholder',
     'communityAddImage',
@@ -40,8 +45,6 @@ export default async function Community({ params }: { params: Promise<{ locale: 
     'communityAltPlaceholder',
     'communityDrop',
     'communityImageError',
-    'communityPublished',
-    'communityLocalNote',
     'communityEmpty',
     'communityEmptyLead',
     'communityWriteFirst',
@@ -63,8 +66,33 @@ export default async function Community({ params }: { params: Promise<{ locale: 
     'communitySearch',
     'communityNoResults',
     'communityShowAll',
+    'authLogin',
+    'authNoAccount',
+    'authCreateAccount',
   ] as const;
-  const labels = Object.fromEntries(keys.map((k) => [k, v(k)]));
+  const labels: Record<string, string | undefined> = Object.fromEntries(keys.map((k) => [k, v(k)]));
+  // Generic states the vision namespace has no community wording for yet:
+  // reuse the site's existing loading / unavailable / retry strings, and the
+  // parts market's generic action-failure line, instead of inventing copy.
+  labels.communityLoading = states('loading');
+  labels.communityLoadErrorTitle = states('unavailableTitle');
+  labels.communityLoadErrorBody = states('unavailableBody');
+  labels.communityRetry = states('retry');
+  labels.communityActionError = partsMarket('actionError');
+  // Community-specific strings still to be added to messages/*.json by the
+  // i18n owner. Passed only when they exist; CommunityFeed hides the
+  // controls that need them (photo preview, report) until then.
+  const optionalKeys = [
+    'communityLoginRequired',
+    'communityPublishedServer',
+    'communityImagePreviewNote',
+    'communityReport',
+    'communityReportPlaceholder',
+    'communityReported',
+  ] as const;
+  for (const k of optionalKeys) {
+    if (v.has(k as never)) labels[k] = v(k as never);
+  }
 
   return (
     <PageShell>
@@ -77,7 +105,7 @@ export default async function Community({ params }: { params: Promise<{ locale: 
         VISION <span className="accent">{t('title')}</span>
       </h1>
       <p className="lead">{t('lead')}</p>
-      <CommunityFeed labels={labels} />
+      <CommunityFeed labels={labels} locale={locale} />
     </PageShell>
   );
 }

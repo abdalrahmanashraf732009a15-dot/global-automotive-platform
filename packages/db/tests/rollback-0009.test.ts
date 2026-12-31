@@ -47,7 +47,11 @@ test('0009: the down migration restores the table and loses no picture', async (
 
   const pictures = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM vehicle_images');
   assert.equal(pictures.rows[0].n, 1, 'the picture itself is untouched');
-  const media = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM media_assets');
+  /* Later migrations seed media_assets rows of their own, so the count that
+     means "untouched" is the fixture's row, not the whole table. */
+  const media = await db.query<{ n: number }>(
+    "SELECT count(*)::int AS n FROM media_assets WHERE storage_key = 'images/vehicles/fixture.jpg'",
+  );
   assert.equal(media.rows[0].n, 1, 'the media file row is untouched');
 });
 

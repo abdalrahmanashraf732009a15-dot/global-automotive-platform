@@ -2,12 +2,12 @@
 
 > **Stale — read with the register.** The per-table detail below was read
 > out of PostgreSQL 16.16 after migrations `0001`–`0014` and has not been
-> regenerated since; the chain now runs to `0064`
+> regenerated since; the chain now runs to `0065`
 > ([migration register](../migrations-numbering.md)). Measured on
-> 2026-12-31 by applying all 49 migration files (`0001`–`0064`, `0009`
+> 2026-12-31 by applying all 50 migration files (`0001`–`0065`, `0009`
 > twice) to PGlite (WASM Postgres, `pg_trgm`/`unaccent` contrib, no seed):
-> **92 tables, 3 views, 190 foreign keys, 1095 columns, 269 indexes,
-> 44 non-internal triggers, 14 enum types** in `public`. That is a
+> **92 tables, 3 views, 190 foreign keys, 1109 columns, 269 indexes,
+> 47 non-internal triggers, 14 enum types** in `public`. That is a
 > file-chain measurement, not a production reading and not a substitute
 > for regenerating this dictionary from a real PostgreSQL 16, which
 > remains an open schema item. Until then, the migrations and

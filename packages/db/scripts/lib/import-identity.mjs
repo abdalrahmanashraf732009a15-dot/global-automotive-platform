@@ -31,7 +31,7 @@
 export async function upsertTrim(client, productionYearId, name) {
   const find = async () => {
     const { rows } = await client.query(
-      'SELECT id FROM trims WHERE production_year_id = $1 AND name IS NOT DISTINCT FROM $2 AND lifecycle = \'active\' LIMIT 1',
+      "SELECT id FROM trims WHERE production_year_id = $1 AND name IS NOT DISTINCT FROM $2 AND lifecycle = 'active' LIMIT 1",
       [productionYearId, name],
     );
     return rows[0]?.id ?? null;

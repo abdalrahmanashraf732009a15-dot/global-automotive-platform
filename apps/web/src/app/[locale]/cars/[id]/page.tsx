@@ -306,6 +306,24 @@ export default async function Car({ params }: P) {
      dataset, not a statement about the maker. Every other field keeps `stated()`. */
   const statedDrive = (value: string | null | undefined) =>
     value == null || value === '' ? t('notSpecified') : value;
+  /* 0065 qualifiers: `not_stated` and NULL both stay unstated; the page never
+     turns a fitted boolean into a guessed position, connection or scope. */
+  const qualifier = (value: unknown, labels: Record<string, string>): string | null =>
+    typeof value === 'string' && value !== 'not_stated' ? (labels[value] ?? null) : null;
+  const equipment = (fitted: unknown, detail: string | null): string | null =>
+    fitted === true ? (detail ?? t('equipmentYes')) : fitted === false ? t('equipmentNo') : detail;
+  const octane = (): string | null => {
+    const rating = car.specs.octaneRating;
+    const sourceValue = car.specs.octaneSourceValue;
+    const sourceScale = car.specs.octaneSourceScale;
+    if (typeof sourceValue === 'number' && typeof sourceScale === 'string') {
+      const source = `${sourceValue} ${sourceScale.toUpperCase()}`;
+      return car.specs.octaneConverted === true && typeof rating === 'number'
+        ? `${source} (${rating} RON, ${t('octaneConverted')})`
+        : source;
+    }
+    return typeof rating === 'number' ? `${rating} RON` : null;
+  };
   /* The year and the trim are two facts the page asks for, and a record that
      states neither still answers: the row prints the site's dash in both
      languages. Inventing a year is the one thing the catalogue forbids. */
@@ -402,6 +420,57 @@ export default async function Car({ params }: P) {
         t('hydrogenRange'),
         typeof car.specs.hydrogenRangeKm === 'number'
           ? `${car.specs.hydrogenRangeKm} km (${String(car.specs.hydrogenRangeCycle).toUpperCase()})`
+          : null,
+      ],
+      [t('octane'), octane()],
+      [
+        t('parkingSensors'),
+        equipment(
+          car.specs.parkingSensors,
+          qualifier(car.specs.parkingSensorsPosition, {
+            front: t('qualifierFront'),
+            rear: t('qualifierRear'),
+            front_and_rear: t('qualifierFrontAndRear'),
+          }),
+        ),
+      ],
+      [
+        t('appleCarplay'),
+        equipment(
+          car.specs.appleCarplay,
+          qualifier(car.specs.appleCarplayConnection, {
+            wired: t('qualifierWired'),
+            wireless: t('qualifierWireless'),
+            wired_and_wireless: t('qualifierWiredAndWireless'),
+          }),
+        ),
+      ],
+      [
+        t('androidAuto'),
+        equipment(
+          car.specs.androidAuto,
+          qualifier(car.specs.androidAutoConnection, {
+            wired: t('qualifierWired'),
+            wireless: t('qualifierWireless'),
+            wired_and_wireless: t('qualifierWiredAndWireless'),
+          }),
+        ),
+      ],
+      [
+        t('powerSeats'),
+        equipment(
+          car.specs.powerSeats,
+          qualifier(car.specs.powerSeatsScope, {
+            driver_only: t('qualifierDriverOnly'),
+            front_seats: t('qualifierFrontSeats'),
+            front_and_rear: t('qualifierFrontAndRearSeats'),
+          }),
+        ),
+      ],
+      [
+        t('audioSystem'),
+        typeof car.specs.audioSystemBrand === 'string' && car.specs.audioSystemBrand.trim() !== ''
+          ? car.specs.audioSystemBrand
           : null,
       ],
     ] as [string, string | null][]

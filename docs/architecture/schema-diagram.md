@@ -2,9 +2,9 @@
 
 > **Stale — read with the register.** The diagrams below were generated
 > after migrations `0001`–`0012` (65 tables, 132 foreign keys) and have
-> not been regenerated since; the chain now runs to `0064`
+> not been regenerated since; the chain now runs to `0065`
 > ([migration register](../migrations-numbering.md)). Measured on
-> 2026-12-31 by applying all 49 migration files to PGlite (WASM Postgres,
+> 2026-12-31 by applying all 50 migration files to PGlite (WASM Postgres,
 > no seed): **92 tables and 190 foreign keys** in `public`. Regenerating
 > the diagrams from a real PostgreSQL 16 remains an open schema item;
 > until then these diagrams describe the `0012` schema only.

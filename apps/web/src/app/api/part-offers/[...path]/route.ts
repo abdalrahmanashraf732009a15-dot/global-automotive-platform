@@ -3,7 +3,7 @@ import { apiWithAuth, csrfOk } from '@/lib/server-auth';
 
 /**
  * Authenticated proxy for dealer writes (dealer profile, create/submit/
- * confirm/sold an offer). The session cookie stays HttpOnly on this origin;
+ * confirm/sold an offer, deleting an uploaded part photo). The session cookie stays HttpOnly on this origin;
  * the API decides who may write. Writes require X-Requested-With, which a
  * cross-site form cannot set without a CORS preflight.
  *
@@ -23,7 +23,11 @@ async function proxy(req: Request, path: string[]) {
   else return NextResponse.json({ code: 'NOT_FOUND' }, { status: 404 });
   const isMultipart = (req.headers.get('content-type') ?? '').includes('multipart/form-data');
   const body =
-    req.method === 'GET' ? undefined : isMultipart ? await req.formData() : await req.text();
+    req.method === 'GET' || req.method === 'DELETE'
+      ? undefined
+      : isMultipart
+        ? await req.formData()
+        : await req.text();
   let res: Response;
   try {
     res = await apiWithAuth(apiPath, { method: req.method, body });
@@ -43,5 +47,11 @@ export async function GET(req: Request, ctx: Ctx) {
   return proxy(req, (await ctx.params).path);
 }
 export async function POST(req: Request, ctx: Ctx) {
+  return proxy(req, (await ctx.params).path);
+}
+
+/** DELETE /api/part-offers/photos/parts/:dealer/:name — delete an uploaded
+ *  part photo file (owner or admin; the API decides). */
+export async function DELETE(req: Request, ctx: Ctx) {
   return proxy(req, (await ctx.params).path);
 }

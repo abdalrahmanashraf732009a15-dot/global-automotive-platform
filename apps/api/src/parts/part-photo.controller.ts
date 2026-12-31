@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Controller,
+  Delete,
   Get,
   Param,
   Post,
@@ -16,6 +17,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { sniffImageExt } from '../community/community-photo.controller';
+import { Db } from '../db/db.module';
+import { deleteOwnedPhoto } from '../media/photo-delete';
 import { LocalDiskDriver } from '../media/storage';
 const MAX = 8 * 1024 * 1024;
 
@@ -25,6 +28,8 @@ const MAX = 8 * 1024 * 1024;
 @Controller('part-offers/photos')
 export class PartPhotoController {
   private readonly store = new LocalDiskDriver(process.env.MEDIA_DIR ?? './.media');
+
+  constructor(private readonly db: Db) {}
 
   @Post('upload')
   @UseGuards(JwtAuthGuard)
@@ -63,5 +68,28 @@ export class PartPhotoController {
     } catch {
       res.status(404).json({ code: 'NOT_FOUND' });
     }
+  }
+
+  /** حذف صورة قطعة: the uploading dealer (or an admin/moderator) deletes the
+   *  file from disk and its offer-photo rows go with it, so no offer keeps
+   *  pointing at a photo that is gone. */
+  @Delete('parts/:dealer/:name')
+  @UseGuards(JwtAuthGuard)
+  async remove(
+    @Req() req: AuthedRequest,
+    @Param('dealer') dealer: string,
+    @Param('name') name: string,
+  ) {
+    return deleteOwnedPhoto(this.store, 'parts', dealer, name, req.user, async (urls, isAdmin) => {
+      const rows = await this.db.query(
+        `DELETE FROM part_offer_photos ph
+           USING part_offers o JOIN sellers s ON s.id = o.seller_id
+          WHERE ph.offer_id = o.id AND ph.url IN ($1, $2)
+            AND ($3::boolean OR s.user_id::text = $4)
+          RETURNING ph.id`,
+        [urls[0], urls[1], isAdmin, dealer],
+      );
+      return rows.length;
+    });
   }
 }

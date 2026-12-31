@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module';
 import { DbModule } from '../db/db.module';
+import { ModerationModule } from '../moderation/moderation.module';
 import {
   PartDealersController,
   PartOffersAdminController,
@@ -22,7 +23,7 @@ import { PartPhotoController } from './part-photo.controller';
  * definitions, review before publishing, 30-day expiry, no in-site payment).
  */
 @Module({
-  imports: [DbModule, AuthModule],
+  imports: [DbModule, AuthModule, ModerationModule],
   controllers: [
     PartsController,
     PartBrandsController,

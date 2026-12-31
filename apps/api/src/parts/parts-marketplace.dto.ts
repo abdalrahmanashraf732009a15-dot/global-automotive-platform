@@ -112,3 +112,13 @@ export class DealerProfileDto {
 export class ReviewDealerDto {
   @IsIn(['approve', 'suspend']) action!: 'approve' | 'suspend';
 }
+
+/** Admin queue filters: offer state (default the in-review queue) and the
+ *  explicit compatibility trust (oem / reviewed / dealer_claim). */
+export class ReviewQueueQueryDto {
+  @IsOptional()
+  @IsIn(['draft', 'in_review', 'published', 'sold', 'suspended', 'expired', 'all'])
+  status?: 'draft' | 'in_review' | 'published' | 'sold' | 'suspended' | 'expired' | 'all';
+  @IsOptional() @IsIn(['oem', 'reviewed', 'dealer_claim']) trust?:
+    'oem' | 'reviewed' | 'dealer_claim';
+}

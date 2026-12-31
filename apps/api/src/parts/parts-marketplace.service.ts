@@ -6,11 +6,13 @@ import {
 } from '@nestjs/common';
 import type { PoolClient } from 'pg';
 import { Db } from '../db/db.module';
+import { ModerationService } from '../moderation/moderation.service';
 import { OnModuleInit } from '@nestjs/common';
 import {
   CreateOfferDto,
   DealerProfileDto,
   ReviewOfferDto,
+  ReviewQueueQueryDto,
   SearchOffersDto,
 } from './parts-marketplace.dto';
 import {
@@ -47,7 +49,12 @@ export class PartsMarketplaceService implements OnModuleInit {
     this.expiryTimer.unref?.();
   }
 
-  constructor(private readonly db: Db) {}
+  constructor(
+    private readonly db: Db,
+    // Default keeps direct construction in unit specs working; Nest injects
+    // the shared instance from ModerationModule.
+    private readonly moderation: ModerationService = new ModerationService(db),
+  ) {}
 
   types() {
     return PART_TYPES;
@@ -286,6 +293,8 @@ export class PartsMarketplaceService implements OnModuleInit {
   }
 
   async createOffer(userId: string, dto: CreateOfferDto) {
+    // Suspend/ban refuse offer creation; warn holds it to stricter review.
+    const gate = await this.moderation.gate(userId, 'offer');
     if (!partTypeByCode(dto.partTypeCode)) throw new BadRequestException('unknown part type');
     const check = checkSubmission(dto);
     if (!dto.saveAsDraft && !check.ok)
@@ -298,6 +307,16 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
     const fingerprint = partFingerprint(dto);
     const completeness = completenessScore(dto);
+    // Offers are reviewed before publishing anyway; a spam verdict (rate /
+    // duplicate / links) or a warned dealer raises stricter review and the
+    // reasons are stored for the reviewer.
+    const spam = await this.moderation.assessOffer(
+      seller.id,
+      [dto.marketName, dto.manufacturer, dto.description ?? '', dto.notes ?? ''].join(' '),
+      fingerprint,
+      gate.warned,
+    );
+    const stricterReview = check.stricterReview || spam.held;
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
@@ -363,8 +382,9 @@ export class PartsMarketplaceService implements OnModuleInit {
         `INSERT INTO part_offers
            (definition_id, seller_id, condition, quantity, price_amount, currency_code,
             city, pickup_available, delivery_available, delivery_note, warranty,
-            contact_phone, contact_whatsapp, status, completeness, stricter_review)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+            contact_phone, contact_whatsapp, status, completeness, stricter_review,
+            spam_score, spam_reasons)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
          RETURNING id, status, completeness, stricter_review`,
         [
           definitionId,
@@ -382,7 +402,9 @@ export class PartsMarketplaceService implements OnModuleInit {
           dto.contactWhatsapp ?? null,
           dto.saveAsDraft ? 'draft' : 'in_review',
           completeness,
-          check.stricterReview,
+          stricterReview,
+          spam.score,
+          JSON.stringify(spam.reasons),
         ],
       );
       for (const [i, photo] of dto.photos.entries()) {
@@ -397,6 +419,8 @@ export class PartsMarketplaceService implements OnModuleInit {
         definitionId,
         fingerprint,
         linkedToExistingDefinition: !def.rows[0].created,
+        heldForReview: spam.held && !dto.saveAsDraft,
+        spamReasons: spam.reasons,
       };
     } catch (error) {
       await client.query('ROLLBACK');
@@ -412,7 +436,10 @@ export class PartsMarketplaceService implements OnModuleInit {
       `SELECT o.id, o.status, o.condition, o.price_amount, o.currency_code, o.city,
               o.completeness, o.stricter_review, o.review_note, o.published_at,
               o.last_confirmed_at, o.expires_at, d.part_type_code, d.market_name,
-              d.manufacturer, d.part_model
+              d.manufacturer, d.part_model,
+              COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
+                                        ORDER BY ph.sort_order)
+                          FROM part_offer_photos ph WHERE ph.offer_id = o.id), '[]'::json) AS photos
          FROM part_offers o JOIN part_definitions d ON d.id = o.definition_id
         WHERE o.seller_id = $1 ORDER BY o.updated_at DESC`,
       [seller.id],
@@ -425,9 +452,10 @@ export class PartsMarketplaceService implements OnModuleInit {
       id: string;
       status: OfferStatus;
       definition_id: string;
+      seller_id: string;
       expires_at: string | null;
     }>(
-      `SELECT id, status, definition_id, expires_at FROM part_offers WHERE id = $1 AND seller_id = $2`,
+      `SELECT id, status, definition_id, seller_id, expires_at FROM part_offers WHERE id = $1 AND seller_id = $2`,
       [offerId, seller.id],
     );
     if (!rows[0]) throw new NotFoundException('offer not found');
@@ -435,6 +463,7 @@ export class PartsMarketplaceService implements OnModuleInit {
   }
 
   async submitForReview(userId: string, offerId: string) {
+    const gate = await this.moderation.gate(userId, 'offer');
     const offer = await this.ownOffer(userId, offerId);
     if (!canTransition(offer.status, 'in_review'))
       throw new BadRequestException(`cannot submit from ${offer.status}`);
@@ -449,12 +478,32 @@ export class PartsMarketplaceService implements OnModuleInit {
         code: 'INCOMPLETE_OFFER',
         errors: [`at least 3 photos including full/label/mounting; missing: ${missing.join(', ')}`],
       });
-    const rows = await this.db.query(
-      `UPDATE part_offers SET status = 'in_review', updated_at = now()
-        WHERE id = $1 RETURNING id, status`,
-      [offerId],
+    const def = await this.db.query<{ fingerprint: string; text: string }>(
+      `SELECT fingerprint,
+              market_name || ' ' || manufacturer || ' ' ||
+              COALESCE(description, '') || ' ' || COALESCE(notes, '') AS text
+         FROM part_definitions WHERE id = $1`,
+      [offer.definition_id],
     );
-    return rows[0];
+    const spam = def[0]
+      ? await this.moderation.assessOffer(
+          offer.seller_id,
+          def[0].text,
+          def[0].fingerprint,
+          gate.warned,
+          offerId,
+        )
+      : null;
+    const rows = await this.db.query(
+      `UPDATE part_offers
+          SET status = 'in_review', updated_at = now(),
+              stricter_review = stricter_review OR $2,
+              spam_score = GREATEST(spam_score, $3),
+              spam_reasons = CASE WHEN $3 >= spam_score THEN $4::jsonb ELSE spam_reasons END
+        WHERE id = $1 RETURNING id, status, stricter_review`,
+      [offerId, Boolean(spam?.held), spam?.score ?? 0, JSON.stringify(spam?.reasons ?? [])],
+    );
+    return { ...rows[0], heldForReview: Boolean(spam?.held), spamReasons: spam?.reasons ?? [] };
   }
 
   /**
@@ -507,13 +556,32 @@ export class PartsMarketplaceService implements OnModuleInit {
     return rows[0];
   }
 
-  /** Review queue, stricter-review (no visible number) first. */
-  async reviewQueue() {
-    return this.db.query(
-      `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
-              o.stricter_review, o.created_at, d.part_type_code, d.market_name,
+  /**
+   * Admin offers queue (واجهة إدارة قطع), stricter-review (no visible
+   * number) first. Defaults to the in-review queue; `status` widens it to
+   * any offer state (or `all`) and `trust` filters by the explicit
+   * compatibility trust — the strongest non-reference fitment claim, the
+   * same derivation buyer search ranks by. Trust is reported, never raised
+   * here: only a review decision changes it.
+   */
+  async reviewQueue(q: ReviewQueueQueryDto = {}) {
+    const status = q.status === 'all' ? null : (q.status ?? 'in_review');
+    const trustRank = q.trust === 'oem' ? 3 : q.trust === 'reviewed' ? 2 : q.trust ? 1 : null;
+    const trustExpr = `COALESCE((SELECT max(CASE f.trust_level WHEN 'oem' THEN 3
+                                        WHEN 'reviewed' THEN 2 ELSE 1 END)
+                          FROM part_fitments f
+                         WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                           AND NOT f.is_exclusion), 1)`;
+    const rows = await this.db.query(
+      `SELECT o.id, o.status, o.condition, o.quantity, o.price_amount, o.currency_code,
+              o.city, o.completeness, o.stricter_review, o.spam_score, o.spam_reasons,
+              o.review_note, o.reviewed_at,
+              o.published_at, o.expires_at, o.created_at,
+              d.id AS definition_id, d.part_type_code, d.market_name,
               d.manufacturer, d.part_model, d.manufacturer_number, d.oem_number,
-              d.no_visible_number, s.display_name AS dealer_name, s.status AS dealer_status,
+              d.no_visible_number, s.id AS dealer_id, s.slug AS dealer_slug,
+              s.display_name AS dealer_name, s.status AS dealer_status,
+              ${trustExpr} AS trust_rank,
               (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
               COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
                                         ORDER BY ph.sort_order)
@@ -521,8 +589,64 @@ export class PartsMarketplaceService implements OnModuleInit {
          FROM part_offers o
          JOIN part_definitions d ON d.id = o.definition_id
          JOIN sellers s ON s.id = o.seller_id
-        WHERE o.status = 'in_review'
+        WHERE ($1::text IS NULL OR o.status = $1)
+          AND ($2::int IS NULL OR ${trustExpr} = $2)
         ORDER BY o.stricter_review DESC, o.created_at ASC`,
+      [status, trustRank],
+    );
+    return rows.map((r: Record<string, unknown>) => ({
+      ...r,
+      trustLevel: r.trust_rank === 3 ? 'oem' : r.trust_rank === 2 ? 'reviewed' : 'dealer_claim',
+    }));
+  }
+
+  /** One offer for the admin, whatever its state (buyer detail is published-only). */
+  async adminOfferDetail(id: string) {
+    const offers = await this.db.query(
+      `SELECT o.*, d.part_type_code, d.market_name, d.manufacturer, d.part_model,
+              d.manufacturer_number, d.oem_number, d.alternate_numbers,
+              d.country_of_origin, d.manufacture_year, d.description, d.notes,
+              d.other_fitments, d.guided_fields, d.no_visible_number, d.fingerprint,
+              s.id AS dealer_id, s.slug AS dealer_slug, s.display_name AS dealer_name,
+              s.status AS dealer_status, s.city AS dealer_city,
+              s.phone AS dealer_phone, s.whatsapp AS dealer_whatsapp
+         FROM part_offers o
+         JOIN part_definitions d ON d.id = o.definition_id
+         JOIN sellers s ON s.id = o.seller_id
+        WHERE o.id = $1`,
+      [id],
+    );
+    const offer = offers[0] as Record<string, unknown> | undefined;
+    if (!offer) throw new NotFoundException('offer not found');
+    const [fitments, photos] = await Promise.all([
+      this.db.query(
+        `SELECT car_brand, car_model, year_from, year_to, generation, engine, trim,
+                mounting_position, is_exclusion, trust_level
+           FROM part_fitments
+          WHERE definition_id = $1 AND NOT is_reference_only
+          ORDER BY is_exclusion, car_brand, car_model`,
+        [offer.definition_id],
+      ),
+      this.db.query(
+        `SELECT kind, url, sort_order FROM part_offer_photos
+          WHERE offer_id = $1 ORDER BY sort_order`,
+        [id],
+      ),
+    ]);
+    return { offer, fitments, photos };
+  }
+
+  /** The parts decisions recorded for one offer (audit_logs, newest first). */
+  async offerAudit(id: string) {
+    const offers = await this.db.query(`SELECT id FROM part_offers WHERE id = $1`, [id]);
+    if (!offers[0]) throw new NotFoundException('offer not found');
+    return this.db.query(
+      `SELECT id, actor_user_id, action, changes, created_at
+         FROM audit_logs
+        WHERE entity_type = 'part_offers' AND entity_id = $1
+        ORDER BY created_at DESC, id DESC
+        LIMIT 50`,
+      [id],
     );
   }
 
@@ -562,6 +686,10 @@ export class PartsMarketplaceService implements OnModuleInit {
   }
 
   async review(reviewerId: string, offerId: string, dto: ReviewOfferDto) {
+    // A rejection/suspension without a reason leaves the dealer guessing and
+    // the audit row empty; approving may carry an optional note.
+    if (dto.action !== 'approve' && !dto.note?.trim())
+      throw new BadRequestException('a reason is required to reject or suspend an offer');
     return this.inTransaction(async (client) => {
       const rows = (
         await client.query<{

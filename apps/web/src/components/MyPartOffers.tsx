@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 
 interface MyOffer {
   id: string;
@@ -13,6 +14,7 @@ interface MyOffer {
   completeness: number;
   review_note: string | null;
   expires_at: string | null;
+  photos?: { kind: string; url: string }[];
 }
 
 type Action = 'submit' | 'confirm-availability' | 'sold';
@@ -34,6 +36,7 @@ export function MyPartOffers() {
   const t = useTranslations('partsMarket');
   const [offers, setOffers] = useState<MyOffer[] | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [busyPhoto, setBusyPhoto] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -74,6 +77,30 @@ export function MyPartOffers() {
     }
   }
 
+  /** حذف صورة من عرضي: deletes the uploaded file on the server (the API
+   *  checks it is this dealer's photo and detaches it from the offer). */
+  async function deletePhoto(url: string) {
+    const ref = uploadedPhotoRef(url);
+    if (!ref || busyPhoto) return;
+    if (!window.confirm(t('deletePhotoConfirm'))) return;
+    setBusyPhoto(url);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch(ref.proxyUrl, {
+        method: 'DELETE',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      });
+      if (!res.ok) throw new Error('delete');
+      setNotice(t('photoDeleted'));
+      await load();
+    } catch {
+      setError(t('photoDeleteError'));
+    } finally {
+      setBusyPhoto(null);
+    }
+  }
+
   if (!offers || offers.length === 0) return null;
   return (
     <section>
@@ -102,6 +129,30 @@ export function MyPartOffers() {
                 ? ` · ${t('expires', { date: new Date(offer.expires_at).toLocaleDateString() })}`
                 : ''}
               {offer.review_note ? ` · ${offer.review_note}` : ''}
+              {offer.photos?.length ? (
+                <span>
+                  {offer.photos.map((photo) => (
+                    <span key={photo.url}>
+                      <img
+                        src={photoDisplayUrl(photo.url)}
+                        alt={photo.kind}
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                      />
+                      {uploadedPhotoRef(photo.url) ? (
+                        <button
+                          type="button"
+                          disabled={busyPhoto === photo.url}
+                          onClick={() => void deletePhoto(photo.url)}
+                        >
+                          {busyPhoto === photo.url ? t('actionBusy') : t('deletePhoto')}
+                        </button>
+                      ) : null}
+                    </span>
+                  ))}
+                </span>
+              ) : null}
               {offer.status === 'draft' ? (
                 <button type="button" disabled={busy} onClick={() => act(offer, 'submit')}>
                   {busy ? t('actionBusy') : t('submitReview')}

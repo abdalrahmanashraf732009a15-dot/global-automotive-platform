@@ -90,6 +90,10 @@ export default async function Community({ params }: { params: Promise<{ locale: 
     'communityReport',
     'communityReportPlaceholder',
     'communityReported',
+    'communityDeletePhoto',
+    'communityDeletePhotoConfirm',
+    'communityPhotoDeleted',
+    'communityPhotoDeleteError',
   ] as const;
   for (const k of optionalKeys) {
     if (v.has(k as never)) labels[k] = v(k as never);

@@ -1,0 +1,220 @@
+{
+  "batch": "egypt-demand-next-25-f",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Mercedes-Benz A 180 (201) unifies with existing A-Class; Mercedes-Benz B 180 (213) and B 200 (226) with existing B-Class; Peugeot 208 (222) already exists in cars-pass.json; skipped, do not count twice",
+    "BMW 218 I (200) is named 218i Coupe in the manufacturer document; Kia Koup (203) is named Forte Koup in the manufacturer document, counted once as the demand name Koup in ready",
+    "Hyundai Solaris (212) manufacturer page is under Accent Solaris; Hyundai Grand I10 (214) is kept as the demand name, distinct from existing Hyundai i10, and is not counted ready",
+    "Changan Alsvin (219) manufacturer document found names the Alsvin PLUS, not the plain Alsvin; GMC Hummer EV (221) document names the Edition 1 trim, counted once as Hummer EV in ready",
+    "Speranza Envy (204) and Speranza M11 (216) are Egypt market names; no manufacturer document under those names was found"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Speranza",
+      "model": "Envy",
+      "note": "no Envy document found on a Speranza/Chery manufacturer domain",
+      "rank": 204
+    },
+    {
+      "make": "Geely",
+      "model": "Gelly Pandino",
+      "note": "no Pandino document found on a Geely manufacturer domain",
+      "rank": 205
+    },
+    {
+      "make": "Geely",
+      "model": "Emgrand X7",
+      "note": "no Emgrand X7 document stating power and engine identity found on geely.com; figures found only on third-party sites",
+      "rank": 206
+    },
+    {
+      "make": "Lada",
+      "model": "2105",
+      "note": "no 2105 document found on a Lada/AvtoVAZ manufacturer domain",
+      "rank": 207
+    },
+    {
+      "make": "BYD",
+      "model": "L3",
+      "note": "no L3 document found on a BYD manufacturer domain",
+      "rank": 208
+    },
+    {
+      "make": "Jetour",
+      "model": "X95",
+      "note": "no X95 document found on a Jetour manufacturer domain; figures found only on third-party sites",
+      "rank": 210
+    },
+    {
+      "make": "Brilliance",
+      "model": "Frv",
+      "note": "no FRV document found on a Brilliance manufacturer domain",
+      "rank": 211
+    },
+    {
+      "make": "DFSK",
+      "model": "Eagle 580",
+      "note": "no Eagle 580 document found on a DFSK manufacturer domain; the name appears only in third-party/manual-hosting copies",
+      "rank": 215
+    },
+    {
+      "make": "Speranza",
+      "model": "M11",
+      "note": "no M11 document found on a Speranza/Chery manufacturer domain",
+      "rank": 216
+    },
+    {
+      "make": "JAC",
+      "model": "S2",
+      "note": "no S2 document stating power and engine identity found on a JAC manufacturer domain; figures found only on third-party sites",
+      "rank": 218
+    },
+    {
+      "make": "SsangYong",
+      "model": "Tivoli XLV",
+      "note": "no Tivoli XLV document found on a SsangYong/KG Mobility manufacturer domain; press-release text found only on third-party sites",
+      "rank": 220
+    },
+    {
+      "make": "JAC",
+      "model": "JS3",
+      "note": "no JS3 document stating power and engine identity found on a JAC manufacturer domain; figures found only on third-party sites",
+      "rank": 223
+    },
+    {
+      "make": "Zotye",
+      "model": "T600",
+      "note": "no T600 document found on a Zotye manufacturer domain",
+      "rank": 224
+    }
+  ],
+  "partial": [
+    {
+      "documented": "Sleeker, Smarter 2019 Fusion Is First Ford with Standard Ford Co-Pilot360 Driver-Assist Technology",
+      "make": "Ford",
+      "missing": ["power", "engine identity"],
+      "model": "Fusion",
+      "note": "manufacturer page found states the 2019 Fusion name but no power figure or engine identity in the document read",
+      "rank": 199,
+      "source_url": "https://media.ford.com/content/fordmedia/fna/us/en.relatedmedia.viewmore.image.html/content/fordmedia/fna/us/en/news/2018/03/20/sleeker-smarter-2019-ford-fusion/jcr:content/rightRailPar/relatedmedia.html",
+      "year": null
+    },
+    {
+      "documented": "BMW 218i Coupe three-cylinder petrol engine, cubic capacity 1.5 litres, maximum output 100 kW/136 hp",
+      "make": "BMW",
+      "missing": ["year"],
+      "model": "218 I",
+      "note": "named 218i Coupe in the manufacturer document; December 2014 is the document date and March 2015 the market launch, neither written as model year",
+      "rank": 200,
+      "source_url": "https://newsroom.bmwgroup.com/emea/download/08bd0697-e130-4723-990f-86ee9cc0a71a/20260826113239925-221.pdf",
+      "year": null
+    },
+    {
+      "documented": "PROTON launched the Proton Gen.2, powered by the 1.6-litre CamPro engine (6 FEB 2004 milestone)",
+      "make": "Proton",
+      "missing": ["year", "power"],
+      "model": "Gen 2",
+      "note": "manufacturer milestones page states the engine and launch date; 2004 is a launch date, not written as model year, and no power figure is stated",
+      "rank": 202,
+      "source_url": "https://www.proton.com/corporate/milestones",
+      "year": null
+    },
+    {
+      "documented": "2010 Opel Meriva B; engine portfolio outputs ranged from 55 kW (75 hp) to 103 kW (140 hp)",
+      "make": "Opel",
+      "missing": ["year", "engine identity"],
+      "model": "Meriva",
+      "note": "heritage document states an output range across the portfolio, not one engine identity with its power, and 2010 is the award/model heading, not written as model year for a specific car",
+      "rank": 209,
+      "source_url": "https://www.media.stellantis.com/em-en/opel/press/grand-title-new-opel-grandland-wins-2024-golden-steering-wheel",
+      "year": null
+    },
+    {
+      "documented": "Accent Solaris performance page: maximum power of 136 ps and torque of 30.6 kg·m with 7-speed DCT",
+      "make": "Hyundai",
+      "missing": ["year", "engine identity"],
+      "model": "Solaris",
+      "note": "manufacturer page is under Accent Solaris and states power but names no engine and writes no model year",
+      "rank": 212,
+      "source_url": "https://www.hyundai.com/et/en/find-a-car/accent-solaris/performance",
+      "year": null
+    },
+    {
+      "documented": "GRAND i10 specification: 1.2 Kappa MPi, displacement 1,197 cc, max power 83/6,000 ps/rpm",
+      "make": "Hyundai",
+      "missing": ["year"],
+      "model": "Grand I10",
+      "note": "manufacturer specification page states engine and power but writes no model year",
+      "rank": 214,
+      "source_url": "https://www.hyundai.com/pacific/en/find-a-car/grand-i10/specification",
+      "year": null
+    },
+    {
+      "documented": "PEUGEOT 206 GTi 180 (2003-2007): 2.0-litre engine with variable valve timing produced 180 hp",
+      "make": "Peugeot",
+      "missing": ["year"],
+      "model": "206",
+      "note": "heritage document gives a production range 2003-2007, not a single model year written for the car",
+      "rank": 217,
+      "source_url": "https://www.media.stellantis.com/uk-en/peugeot/press/peugeot-gti-through-the-years-10-icons-that-set-automotive-hearts-racing",
+      "year": null
+    },
+    {
+      "documented": "CHANGAN ALSVIN PLUS sedan; BlueCore 3.0 powertrain system also extends to the Alsvin PLUS",
+      "make": "Changan",
+      "missing": ["year", "power"],
+      "model": "Alsvin",
+      "note": "manufacturer document names the Alsvin PLUS, not the plain Alsvin, and states no power figure or model year for it",
+      "rank": 219,
+      "source_url": "https://www.globalchangan.com/newsroom/2026-changan-global-testing-season-hits-mexico-with-four-new-models.html",
+      "year": null
+    },
+    {
+      "documented": "Renault Symbol / Thalia, thoroughly restyled in 2008, still using Clio II running gear",
+      "make": "Renault",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Symbol",
+      "note": "manufacturer heritage page states no engine identity or power figure; 2008 is a restyle date, not written as model year",
+      "rank": 225,
+      "source_url": "https://www.renaultgroup.com/en/magazine/our-group-news/renault-rarities-get-to-know-siete-encore-rambler/",
+      "year": null
+    },
+    {
+      "documented": "Kia Pegas specification: 1.4 MPI Gasoline Engine, displacement 1,368 cc, max power 95/6,000 ps/rpm",
+      "make": "Kia",
+      "missing": ["year"],
+      "model": "Pegas",
+      "note": "manufacturer specification page states engine and power but writes no model year",
+      "rank": 227,
+      "source_url": "https://www.kia.com/sd/en/showroom/pegas/specification.html",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "1.6-liter GDI turbocharged four-cylinder engine",
+      "evidence": "all-new 2014 Forte Koup; adding turbocharged power to the sporty two-door for the 2014 model; Utilizing a 1.6-liter GDI turbocharged four-cylinder engine, the SX is the most powerful Forte Koup ever; The GDI powerplant produces 201 horsepower at 6,000 rpm",
+      "make": "Kia",
+      "model": "Koup",
+      "power": "201 horsepower",
+      "rank": 203,
+      "source_url": "https://www.kiamedia.com/us/en/media/pressreleases/7557/kia-motors-america-presents-all-new-2014-forte-koup-with-turbocharged-power",
+      "trim": "SX",
+      "year": 2014
+    },
+    {
+      "engine": "three electric drive motors within Ultium Drive",
+      "evidence": "The 2022 GMC HUMMER EV Edition 1; Three-motor Ultium Drive system with GM-estimated, best-in-class 1,000 horsepower; Edition 1's three electric drive motors within Ultium Drive will yield a combined GM-estimated 1,000 horsepower",
+      "make": "GMC",
+      "model": "Hummer EV",
+      "power": "1000 horsepower",
+      "rank": 221,
+      "source_url": "https://pressroom.gmc.com/gmbx/us/en/gmc/pressroom/vehicles/2022.detail.html/content/Pages/vehicle/us/en/gmc/hummer-ev-pickup/2022.html",
+      "trim": "Edition 1",
+      "year": 2022
+    }
+  ],
+  "status": "2 ready, 10 partial, 13 without a sufficient manufacturer document; the 2 ready converted to manufacturer-batch-2026-12-31-f.cars-pass.json and import-verified twice (idempotent: 2 models created then 0, 2 configurations both runs) on a local loopback in-memory PGlite only, market and image declared missing; not imported into any shared or production database"
+}

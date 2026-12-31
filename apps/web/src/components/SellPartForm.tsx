@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { PartTypeOption } from '@/lib/api';
+import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 
 /**
  * The dealer sell form, in the order the system thinks: dealer profile, a few
@@ -53,6 +54,37 @@ export function SellPartForm({ types, locale }: { types: PartTypeOption[]; local
     { kind: 'mounting', url: '' },
   ]);
   const [state, setState] = useState<'idle' | 'sending' | 'review' | 'draft' | 'error'>('idle');
+  // Per-photo upload/delete state: a photo action must never fail silently.
+  const [photoBusy, setPhotoBusy] = useState<number | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const [photoNotice, setPhotoNotice] = useState<string | null>(null);
+
+  /** حذف صورة: an uploaded file is deleted from the server (owner-checked by
+   *  the API) and its row cleared; an external URL is only cleared here. */
+  async function removePhoto(index: number) {
+    const photo = photos[index];
+    if (!photo?.url.trim() || photoBusy !== null) return;
+    const ref = uploadedPhotoRef(photo.url);
+    if (ref && !window.confirm(t('deletePhotoConfirm'))) return;
+    setPhotoBusy(index);
+    setPhotoError(null);
+    setPhotoNotice(null);
+    try {
+      if (ref) {
+        const res = await fetch(ref.proxyUrl, {
+          method: 'DELETE',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        });
+        if (!res.ok) throw new Error('delete');
+        setPhotoNotice(t('photoDeleted'));
+      }
+      setPhotos((prev) => prev.map((p, j) => (j === index ? { ...p, url: '' } : p)));
+    } catch {
+      setPhotoError(t('photoDeleteError'));
+    } finally {
+      setPhotoBusy(null);
+    }
+  }
 
   const field = (label: string, name: string, required = false, typeAttr = 'text') => (
     <label>
@@ -293,18 +325,27 @@ export function SellPartForm({ types, locale }: { types: PartTypeOption[]; local
                 onChange={async (e) => {
                   const file = e.target.files?.[0];
                   if (!file) return;
-                  const fd = new FormData();
-                  fd.append('file', file);
-                  const res = await fetch('/api/part-offers/photos/upload', {
-                    method: 'POST',
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                    body: fd,
-                  });
-                  if (res.ok) {
+                  setPhotoBusy(i);
+                  setPhotoError(null);
+                  setPhotoNotice(null);
+                  try {
+                    const fd = new FormData();
+                    fd.append('file', file);
+                    const res = await fetch('/api/part-offers/photos/upload', {
+                      method: 'POST',
+                      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                      body: fd,
+                    });
+                    if (!res.ok) throw new Error('upload');
                     const data = (await res.json()) as { url: string };
                     setPhotos((prev) =>
                       prev.map((p, j) => (j === i ? { ...p, url: data.url } : p)),
                     );
+                  } catch {
+                    setPhotoError(t('photoUploadError'));
+                  } finally {
+                    setPhotoBusy(null);
+                    e.target.value = '';
                   }
                 }}
               />
@@ -320,8 +361,36 @@ export function SellPartForm({ types, locale }: { types: PartTypeOption[]; local
                 }
               />
             </label>
+            {photoBusy === i ? (
+              <span role="status" aria-live="polite">
+                {t('photoUploading')}
+              </span>
+            ) : null}
+            {photo.url.trim() ? (
+              <>
+                {/* The uploaded photo itself, so deleting the wrong one is visible first. */}
+                <img src={photoDisplayUrl(photo.url)} alt={photo.kind} width={72} height={72} />
+                <button
+                  type="button"
+                  disabled={photoBusy !== null}
+                  onClick={() => void removePhoto(i)}
+                >
+                  {uploadedPhotoRef(photo.url) ? t('deletePhoto') : t('removePhoto')}
+                </button>
+              </>
+            ) : null}
           </div>
         ))}
+        {photoNotice ? (
+          <p role="status" aria-live="polite">
+            {photoNotice}
+          </p>
+        ) : null}
+        {photoError ? (
+          <p role="alert" aria-live="assertive">
+            {photoError}
+          </p>
+        ) : null}
         <button type="button" onClick={() => setPhotos([...photos, { kind: 'other', url: '' }])}>
           {t('addPhoto')}
         </button>

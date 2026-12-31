@@ -1,9 +1,15 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
+import { ModerationService } from '../moderation/moderation.service';
 
 @Injectable()
 export class CommunityService {
-  constructor(private readonly db: Db) {}
+  constructor(
+    private readonly db: Db,
+    // Default keeps direct construction in unit specs working; Nest injects
+    // the shared instance from ModerationModule.
+    private readonly moderation: ModerationService = new ModerationService(db),
+  ) {}
 
   async feed(sort: 'new' | 'top' = 'new', limit = 30, offset = 0) {
     const order =
@@ -36,12 +42,27 @@ export class CommunityService {
   }
 
   async create(userId: string, body: string, imageUrl?: string, imageAlt?: string) {
+    // Suspend/ban refuse; warn or a spam verdict holds the post for
+    // pre-moderation (`held` is invisible to the feed until released).
+    const gate = await this.moderation.gate(userId, 'post');
+    const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
+    const status = spam.held ? 'held' : 'published';
     const rows = await this.db.query(
-      `INSERT INTO community_posts (user_id, post_type, body, image_url, image_alt)
-       VALUES ($1,'photo',$2,$3,$4) RETURNING id, body, image_url, image_alt, created_at`,
-      [userId, body, imageUrl ?? null, imageAlt ?? null],
+      `INSERT INTO community_posts
+         (user_id, post_type, body, image_url, image_alt, status, spam_score, spam_reasons, held_at)
+       VALUES ($1,'photo',$2,$3,$4,$5,$6,$7, CASE WHEN $5 = 'held' THEN now() END)
+       RETURNING id, body, image_url, image_alt, status, created_at`,
+      [
+        userId,
+        body,
+        imageUrl ?? null,
+        imageAlt ?? null,
+        status,
+        spam.score,
+        JSON.stringify(spam.reasons),
+      ],
     );
-    return rows[0];
+    return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
   }
 
   private async mustPost(id: string) {
@@ -68,11 +89,16 @@ export class CommunityService {
 
   async comment(userId: string, postId: string, body: string) {
     await this.mustPost(postId);
+    const gate = await this.moderation.gate(userId, 'comment');
+    const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
+    const status = spam.held ? 'held' : 'published';
     const rows = await this.db.query(
-      `INSERT INTO comments (post_id, user_id, body) VALUES ($1,$2,$3) RETURNING id, body, created_at`,
-      [postId, userId, body],
+      `INSERT INTO comments (post_id, user_id, body, status, spam_score, spam_reasons, held_at)
+       VALUES ($1,$2,$3,$4,$5,$6, CASE WHEN $4 = 'held' THEN now() END)
+       RETURNING id, body, status, created_at`,
+      [postId, userId, body, status, spam.score, JSON.stringify(spam.reasons)],
     );
-    return rows[0];
+    return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
   }
 
   async comments(postId: string) {

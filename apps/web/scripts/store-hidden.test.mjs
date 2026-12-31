@@ -146,6 +146,8 @@ test('no page and no component draws a price or a cost, not only the components'
     'app/[locale]/parts/offers/[id]/page.tsx',
     'app/[locale]/parts/page.tsx',
     'components/MyPartOffers.tsx',
+    // Admin review of dealer offers shows the dealer's asking amount.
+    'app/[locale]/admin/parts/PartsAdmin.tsx',
     'components/SellPartForm.tsx',
     'lib/api.ts',
   ]);

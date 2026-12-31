@@ -171,9 +171,7 @@ export function ModerationAdmin() {
               <tr key={`${i.type}-${i.id}`}>
                 <td>{i.type === 'post' ? t('typePost' as never) : t('typeComment' as never)}</td>
                 <td>
-                  {i.image_url ? (
-                    <img src={i.image_url} alt="" width={48} height={48} />
-                  ) : null}{' '}
+                  {i.image_url ? <img src={i.image_url} alt="" width={48} height={48} /> : null}{' '}
                   {i.title ?? i.body?.slice(0, 80)}
                 </td>
                 <td>

@@ -18,6 +18,7 @@ import {
   DealerProfileDto,
   ReviewDealerDto,
   ReviewOfferDto,
+  ReviewQueueQueryDto,
   SearchOffersDto,
 } from './parts-marketplace.dto';
 import { PartsMarketplaceService } from './parts-marketplace.service';
@@ -108,8 +109,18 @@ export class PartOffersAdminController {
   constructor(private readonly marketplace: PartsMarketplaceService) {}
 
   @Get('review-queue')
-  queue() {
-    return this.marketplace.reviewQueue();
+  queue(@Query() q: ReviewQueueQueryDto) {
+    return this.marketplace.reviewQueue(q);
+  }
+
+  @Get(':id/detail')
+  detail(@Param('id', ParseUUIDPipe) id: string) {
+    return this.marketplace.adminOfferDetail(id);
+  }
+
+  @Get(':id/audit')
+  audit(@Param('id', ParseUUIDPipe) id: string) {
+    return this.marketplace.offerAudit(id);
   }
 
   @Post('expire-stale')

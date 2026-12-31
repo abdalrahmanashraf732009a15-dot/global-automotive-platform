@@ -332,3 +332,26 @@ media_asset_id` NOT NULL ومفيش ملف ولا سجل ترخيص، فأي س�
   `images_placeholder: 2` في تقريره، والواجهة (`VehiclePhoto`) بترسم
   placeholder معلن باسم العربية وملحوظة غياب الصورة. إرفاق صورة حقيقية
   خطوة منفصلة محتاجة ملف وترخيص.
+
+## ٩) دفعة F (egypt-demand-next-25-f) — 2026-12-31
+
+- النطاق: رتب طلب مصر 199–227، بعد تخطي الموحَّد/الموجود أصلًا
+  (Mercedes-Benz A 180 مع A-Class، وB 180/B 200 مع B-Class،
+  وPeugeot 208 موجودة) = 25 موديلًا محسوبًا.
+- النتيجة: **2 ready** (Kia Koup SX 2014 بقوة 201 horsepower ومحرك
+  1.6-liter GDI turbocharged four-cylinder من kiamedia.com، وGMC
+  Hummer EV Edition 1 2022 بقوة 1000 horsepower وثلاثة محركات
+  كهربائية Ultium Drive من pressroom.gmc.com)، و**10 partial** بقيم
+  `missing` مسماة (Fusion و218 I وGen 2 وMeriva وSolaris وGrand I10
+  و206 وAlsvin وSymbol وPegas)، و**13 بلا مستند مصنع كافٍ**.
+  الملفان: `data/models/manufacturer-batch-2026-12-31-f.json` و
+  `.cars-pass.json` المحوَّل منه بالمستورِد نفسه (`--convert-only`).
+- تحقق PGlite idempotent: قاعدة PGlite في الذاكرة محليًا (loopback،
+  47 هجرة شاملة عملًا متوازيًا ظهر أثناء الجلسة؛ مجلد بيانات dev-db
+  على `/tmp` فشل بـ`ErrnoError errno 51` فاستُخدمت الذاكرة)، استيراد
+  أول: موديلان اتخلقوا و`imported 2 of 2 eligible`؛ استيراد تاني:
+  `0 model(s) created` ونفس `configs: 2`. السوق والصورة `missing`
+  معلنة، والصفوف draft/unverified، ومفيش استيراد لقاعدة مشتركة/
+  إنتاج ولا دمج ولا نشر ولا commit ولا push.
+- اختبار المحوِّل: `node --test
+packages/db/scripts/lib/manufacturer-batch.test.mjs` ناجح 7/7.

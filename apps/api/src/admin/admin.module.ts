@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module';
+import { ModerationModule } from '../moderation/moderation.module';
 import { AdminController } from './admin.controller';
 import { AdminModerationController } from './admin-moderation.controller';
 import { AdminModerationService } from './admin-moderation.service';
@@ -14,7 +15,7 @@ import { ManufacturersService } from './manufacturers.service';
 import { Models3dService } from './3d.service';
 
 @Module({
-  imports: [AuthModule],
+  imports: [AuthModule, ModerationModule],
   controllers: [
     AdminUsersController,
     AdminModerationController,

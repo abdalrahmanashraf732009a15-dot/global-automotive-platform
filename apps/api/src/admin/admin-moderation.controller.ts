@@ -6,6 +6,7 @@ import {
   Param,
   ParseUUIDPipe,
   Patch,
+  Post,
   Query,
   Req,
   UseGuards,
@@ -15,6 +16,18 @@ import { ApiErrors } from '../common/error-response';
 import { JwtAuthGuard, AuthedRequest } from '../auth/jwt-auth.guard';
 import { Roles } from '../common/roles.decorator';
 import { RolesGuard } from '../common/roles.guard';
+import {
+  CreatePenaltyDto,
+  OfferReportList,
+  OfferReportListQuery,
+  PenaltyList,
+  PenaltyListQuery,
+  PenaltyResponse,
+  ResolveOfferReportDto,
+  ResolveOfferReportResponse,
+  RevokePenaltyDto,
+} from '../moderation/moderation.dto';
+import { ModerationService } from '../moderation/moderation.service';
 import { AdminModerationService } from './admin-moderation.service';
 import {
   ModerationActionDto,
@@ -33,7 +46,10 @@ import {
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('admin', 'moderator')
 export class AdminModerationController {
-  constructor(private readonly moderation: AdminModerationService) {}
+  constructor(
+    private readonly moderation: AdminModerationService,
+    private readonly penalties: ModerationService,
+  ) {}
 
   @ApiOkResponse({ type: ModerationList })
   @ApiErrors(400, 401, 403)
@@ -75,5 +91,48 @@ export class AdminModerationController {
     @Req() req: AuthedRequest,
   ) {
     return this.moderation.resolveReport(req.user.sub, id, dto.action, dto.reason, req.ip ?? '');
+  }
+
+  @ApiOkResponse({ type: PenaltyResponse })
+  @ApiErrors(400, 401, 403, 404)
+  @Post('penalties')
+  createPenalty(@Body() dto: CreatePenaltyDto, @Req() req: AuthedRequest) {
+    return this.penalties.createPenalty(req.user.sub, dto, req.ip ?? '');
+  }
+
+  @ApiOkResponse({ type: PenaltyList })
+  @ApiErrors(400, 401, 403)
+  @Get('penalties')
+  listPenalties(@Query() q: PenaltyListQuery) {
+    return this.penalties.listPenalties(q);
+  }
+
+  @ApiOkResponse({ type: PenaltyResponse })
+  @ApiErrors(400, 401, 403, 404)
+  @Patch('penalties/:id/revoke')
+  revokePenalty(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: RevokePenaltyDto,
+    @Req() req: AuthedRequest,
+  ) {
+    return this.penalties.revokePenalty(req.user.sub, id, dto.reason, req.ip ?? '');
+  }
+
+  @ApiOkResponse({ type: OfferReportList })
+  @ApiErrors(400, 401, 403)
+  @Get('offer-reports')
+  listOfferReports(@Query() q: OfferReportListQuery) {
+    return this.penalties.listOfferReports(q);
+  }
+
+  @ApiOkResponse({ type: ResolveOfferReportResponse })
+  @ApiErrors(400, 401, 403, 404)
+  @Patch('offer-reports/:id')
+  resolveOfferReport(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ResolveOfferReportDto,
+    @Req() req: AuthedRequest,
+  ) {
+    return this.penalties.resolveOfferReport(req.user.sub, id, dto, req.ip ?? '');
   }
 }

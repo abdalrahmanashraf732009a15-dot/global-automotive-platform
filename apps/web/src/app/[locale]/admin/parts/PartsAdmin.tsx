@@ -1,0 +1,680 @@
+'use client';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
+import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
+
+/**
+ * واجهة إدارة قطع — the parts admin queue.
+ *
+ * Reads GET /admin/part-offers/review-queue (through the /api/admin proxy)
+ * filtered by offer state and explicit compatibility trust, shows one
+ * offer's detail + decision log (audit_logs via /:id/detail and /:id/audit),
+ * and records approve / reject / suspend through POST /:id/review — reject
+ * and suspend need a written reason, approving may confirm the OEM number
+ * was checked on the part. Dealers awaiting approval are approved/suspended
+ * in the same place, since an unapproved dealer's offer cannot publish.
+ * An admin can also delete an uploaded offer photo file (حذف ملفات); the
+ * API checks the role and detaches the photo row.
+ *
+ * Part names are the market names dealers write (بوجيهات، تيل فرامل…) and a
+ * sold offer reads «اتباعت», exactly as the dealer's own button says.
+ */
+
+interface OfferPhoto {
+  kind: string;
+  url: string;
+}
+
+interface QueueOffer {
+  id: string;
+  status: string;
+  condition: string;
+  quantity: number;
+  price_amount: string;
+  currency_code: string;
+  city: string;
+  completeness: number;
+  stricter_review: boolean;
+  review_note: string | null;
+  expires_at: string | null;
+  created_at: string;
+  part_type_code: string;
+  market_name: string;
+  manufacturer: string;
+  part_model: string | null;
+  manufacturer_number: string | null;
+  oem_number: string | null;
+  no_visible_number: boolean;
+  dealer_name: string;
+  dealer_status: string;
+  trustLevel: 'oem' | 'reviewed' | 'dealer_claim';
+  photo_count: string;
+  photos: OfferPhoto[];
+}
+
+interface Fitment {
+  car_brand: string;
+  car_model: string;
+  year_from: number | null;
+  year_to: number | null;
+  generation: string | null;
+  engine: string | null;
+  trim: string | null;
+  mounting_position: string | null;
+  is_exclusion: boolean;
+  trust_level: string;
+}
+
+interface AuditRow {
+  id: string;
+  actor_user_id: string | null;
+  action: string;
+  changes: { before?: string; after?: string; note?: string | null } | null;
+  created_at: string;
+}
+
+interface OfferDetail {
+  offer: Record<string, unknown>;
+  fitments: Fitment[];
+  photos: OfferPhoto[];
+}
+
+interface Dealer {
+  id: string;
+  slug: string | null;
+  display_name: string;
+  city: string | null;
+  phone: string | null;
+  status: string;
+  created_at: string;
+}
+
+type ReviewAction = 'approve' | 'reject' | 'suspend';
+
+const STATUSES = ['draft', 'in_review', 'published', 'sold', 'suspended', 'expired'] as const;
+const TRUSTS = ['oem', 'reviewed', 'dealer_claim'] as const;
+
+/** Which review decisions each state allows (mirrors OFFER_TRANSITIONS). */
+function actionsFor(status: string): ReviewAction[] {
+  if (status === 'in_review') return ['approve', 'reject', 'suspend'];
+  if (status === 'published') return ['suspend'];
+  return [];
+}
+
+async function api(path: string, init: RequestInit = {}): Promise<Response> {
+  return fetch(`/api/admin/${path}`, {
+    ...init,
+    headers: {
+      'X-Requested-With': 'XMLHttpRequest',
+      ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(init.headers ?? {}),
+    },
+  });
+}
+
+export function PartsAdmin({
+  types,
+}: {
+  types: { code: string; nameAr: string; nameEn: string }[];
+}) {
+  const t = useTranslations('admin.parts' as never);
+  const locale = useLocale();
+  const [status, setStatus] = useState('in_review');
+  const [trust, setTrust] = useState('');
+  const [search, setSearch] = useState('');
+  const [stricterOnly, setStricterOnly] = useState(false);
+  const [offers, setOffers] = useState<QueueOffer[] | null>(null);
+  const [dealers, setDealers] = useState<Dealer[] | null>(null);
+  const [error, setError] = useState<'load' | 'forbidden' | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [details, setDetails] = useState<
+    Record<string, { detail: OfferDetail; audit: AuditRow[] }>
+  >({});
+  const [detailError, setDetailError] = useState<string | null>(null);
+  const [action, setAction] = useState<{ offer: QueueOffer; kind: ReviewAction } | null>(null);
+  const [reason, setReason] = useState('');
+  const [oemChecked, setOemChecked] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [busyPhoto, setBusyPhoto] = useState<string | null>(null);
+  const [busyDealer, setBusyDealer] = useState<string | null>(null);
+
+  const typeName = useCallback(
+    (code: string) => {
+      const found = types.find((x) => x.code === code);
+      if (!found) return code;
+      return locale === 'ar' ? found.nameAr : found.nameEn;
+    },
+    [types, locale],
+  );
+
+  const load = useCallback(async () => {
+    setError(null);
+    const q = new URLSearchParams({ status });
+    if (trust) q.set('trust', trust);
+    try {
+      const [queueRes, dealersRes] = await Promise.all([
+        api(`part-offers/review-queue?${q}`),
+        api('part-offers/dealers/queue'),
+      ]);
+      if (queueRes.status === 403 || dealersRes.status === 403) return setError('forbidden');
+      if (!queueRes.ok) return setError('load');
+      setOffers((await queueRes.json()) as QueueOffer[]);
+      setDealers(dealersRes.ok ? ((await dealersRes.json()) as Dealer[]) : []);
+    } catch {
+      setError('load');
+    }
+  }, [status, trust]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const visible = useMemo(() => {
+    const needle = search.trim().toLowerCase();
+    return (offers ?? []).filter((o) => {
+      if (stricterOnly && !o.stricter_review) return false;
+      if (!needle) return true;
+      return [o.market_name, o.manufacturer, o.dealer_name, o.manufacturer_number, o.oem_number]
+        .filter(Boolean)
+        .some((v) => String(v).toLowerCase().includes(needle));
+    });
+  }, [offers, search, stricterOnly]);
+
+  async function toggleDetail(offer: QueueOffer) {
+    if (openId === offer.id) return setOpenId(null);
+    setOpenId(offer.id);
+    setDetailError(null);
+    if (details[offer.id]) return;
+    try {
+      const [detailRes, auditRes] = await Promise.all([
+        api(`part-offers/${offer.id}/detail`),
+        api(`part-offers/${offer.id}/audit`),
+      ]);
+      if (!detailRes.ok) throw new Error('detail');
+      const detail = (await detailRes.json()) as OfferDetail;
+      const audit = auditRes.ok ? ((await auditRes.json()) as AuditRow[]) : [];
+      setDetails((prev) => ({ ...prev, [offer.id]: { detail, audit } }));
+    } catch {
+      setDetailError(t('errors.detail' as never));
+    }
+  }
+
+  async function applyReview() {
+    if (!action) return;
+    if (action.kind !== 'approve' && reason.trim().length < 3) {
+      setActionError(t('errors.reason' as never));
+      return;
+    }
+    setBusy(true);
+    setActionError(null);
+    try {
+      const res = await api(`part-offers/${action.offer.id}/review`, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: action.kind,
+          note: reason.trim() || undefined,
+          oemChecked: action.kind === 'approve' ? oemChecked : undefined,
+        }),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { message?: string };
+        setActionError(
+          body.message?.includes('dealer is not approved')
+            ? t('errors.dealerNotApproved' as never)
+            : body.message?.includes('reason is required')
+              ? t('errors.reason' as never)
+              : t('errors.save' as never),
+        );
+        return;
+      }
+      setAction(null);
+      setReason('');
+      setOemChecked(false);
+      setDetails((prev) => {
+        const next = { ...prev };
+        delete next[action.offer.id];
+        return next;
+      });
+      setNotice(t('actionDone' as never));
+      await load();
+    } catch {
+      setActionError(t('errors.save' as never));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function reviewDealer(dealer: Dealer, kind: 'approve' | 'suspend') {
+    const confirmText =
+      kind === 'approve' ? t('dealerApproveConfirm' as never) : t('dealerSuspendConfirm' as never);
+    if (!window.confirm(confirmText)) return;
+    setBusyDealer(dealer.id);
+    setNotice(null);
+    try {
+      const res = await api(`part-offers/dealers/${dealer.id}/review`, {
+        method: 'POST',
+        body: JSON.stringify({ action: kind }),
+      });
+      if (!res.ok) throw new Error('dealer');
+      setNotice(t('actionDone' as never));
+      await load();
+    } catch {
+      setNotice(t('errors.save' as never));
+    } finally {
+      setBusyDealer(null);
+    }
+  }
+
+  async function deletePhoto(offerId: string, photo: OfferPhoto) {
+    const ref = uploadedPhotoRef(photo.url);
+    if (!ref || busyPhoto) return;
+    if (!window.confirm(t('deletePhotoConfirm' as never))) return;
+    setBusyPhoto(photo.url);
+    setNotice(null);
+    try {
+      const res = await fetch(ref.proxyUrl, {
+        method: 'DELETE',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      });
+      if (!res.ok) throw new Error('photo');
+      setDetails((prev) => {
+        const entry = prev[offerId];
+        if (!entry) return prev;
+        return {
+          ...prev,
+          [offerId]: {
+            ...entry,
+            detail: {
+              ...entry.detail,
+              photos: entry.detail.photos.filter((p) => p.url !== photo.url),
+            },
+          },
+        };
+      });
+      setNotice(t('photoDeleted' as never));
+      await load();
+    } catch {
+      setNotice(t('errors.photoDelete' as never));
+    } finally {
+      setBusyPhoto(null);
+    }
+  }
+
+  if (error === 'forbidden') return <Alert tone="error">{t('errors.forbidden' as never)}</Alert>;
+  if (error === 'load')
+    return (
+      <Alert tone="error">
+        {t('errors.load' as never)}{' '}
+        <Button variant="secondary" onClick={() => void load()}>
+          {t('retry' as never)}
+        </Button>
+      </Alert>
+    );
+  if (!offers) return <Skeleton lines={5} label={t('loading' as never)} />;
+
+  const statusBadge = (s: string) => (
+    <Badge tone={s === 'published' ? 'verified' : s === 'in_review' ? 'warning' : 'neutral'}>
+      {t(`status.${s}` as never)}
+    </Badge>
+  );
+  const trustBadge = (level: string) => (
+    <Badge tone={level === 'oem' ? 'verified' : level === 'reviewed' ? 'neutral' : 'warning'}>
+      {t(`trust.${level}` as never)}
+    </Badge>
+  );
+
+  return (
+    <>
+      <p>{t('lead' as never)}</p>
+      {notice ? (
+        <p role="status" aria-live="polite">
+          {notice}
+        </p>
+      ) : null}
+      <div className="admin-toolbar">
+        <label>
+          {t('filterStatus' as never)}{' '}
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="all">{t('allStatuses' as never)}</option>
+            {STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {t(`status.${s}` as never)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t('filterTrust' as never)}{' '}
+          <select value={trust} onChange={(e) => setTrust(e.target.value)}>
+            <option value="">{t('allTrust' as never)}</option>
+            {TRUSTS.map((level) => (
+              <option key={level} value={level}>
+                {t(`trust.${level}` as never)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t('filterSearch' as never)}{' '}
+          <input
+            type="search"
+            value={search}
+            placeholder={t('searchPlaceholder' as never)}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={stricterOnly}
+            onChange={(e) => setStricterOnly(e.target.checked)}
+          />{' '}
+          {t('stricterOnly' as never)}
+        </label>
+      </div>
+      <p>{t('count' as never, { count: visible.length } as never)}</p>
+      {visible.length === 0 ? (
+        <p>{t('empty' as never)}</p>
+      ) : (
+        <table className="admin-table">
+          <thead>
+            <tr>
+              <th>{t('colPart' as never)}</th>
+              <th>{t('colDealer' as never)}</th>
+              <th>{t('colAmount' as never)}</th>
+              <th>{t('colStatus' as never)}</th>
+              <th>{t('colTrust' as never)}</th>
+              <th>{t('colCreated' as never)}</th>
+              <th>{t('colActions' as never)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {visible.map((o) => {
+              const entry = details[o.id];
+              return (
+                <Fragment key={o.id}>
+                  <tr>
+                    <td>
+                      {o.photos[0] ? (
+                        <img
+                          src={photoDisplayUrl(o.photos[0].url)}
+                          alt=""
+                          width={48}
+                          height={48}
+                          loading="lazy"
+                        />
+                      ) : null}{' '}
+                      <strong>{o.market_name}</strong> · {typeName(o.part_type_code)} ·{' '}
+                      {o.manufacturer}
+                      {o.part_model ? ` ${o.part_model}` : ''}
+                      {o.manufacturer_number ? (
+                        <>
+                          {' · '}
+                          <span dir="ltr">{o.manufacturer_number}</span>
+                        </>
+                      ) : null}
+                      {o.no_visible_number ? (
+                        <>
+                          {' '}
+                          <Badge tone="warning">{t('noVisibleNumber' as never)}</Badge>
+                        </>
+                      ) : null}
+                      {o.stricter_review ? (
+                        <>
+                          {' '}
+                          <Badge tone="warning">{t('stricter' as never)}</Badge>
+                        </>
+                      ) : null}
+                      <br />
+                      {t('completeness' as never, { score: o.completeness } as never)} ·{' '}
+                      {t('photoCount' as never, { count: Number(o.photo_count) } as never)} ·{' '}
+                      {o.condition === 'used'
+                        ? t('conditionUsed' as never)
+                        : t('conditionNew' as never)}{' '}
+                      · {o.city}
+                    </td>
+                    <td>
+                      {o.dealer_name}
+                      <br />
+                      <Badge tone={o.dealer_status === 'approved' ? 'verified' : 'warning'}>
+                        {t(`dealerStatus.${o.dealer_status}` as never)}
+                      </Badge>
+                    </td>
+                    <td>
+                      {o.price_amount} {o.currency_code}
+                    </td>
+                    <td>{statusBadge(o.status)}</td>
+                    <td>{trustBadge(o.trustLevel)}</td>
+                    <td>{new Date(o.created_at).toLocaleDateString(locale)}</td>
+                    <td>
+                      <Button variant="secondary" onClick={() => void toggleDetail(o)}>
+                        {openId === o.id ? t('hideDetails' as never) : t('details' as never)}
+                      </Button>
+                      {actionsFor(o.status).map((kind) => (
+                        <Button
+                          key={kind}
+                          variant={kind === 'approve' ? 'primary' : 'secondary'}
+                          onClick={() => {
+                            setAction({ offer: o, kind });
+                            setReason('');
+                            setOemChecked(false);
+                            setActionError(null);
+                          }}
+                        >
+                          {t(`action.${kind}` as never)}
+                        </Button>
+                      ))}
+                    </td>
+                  </tr>
+                  {openId === o.id ? (
+                    <tr>
+                      <td colSpan={7}>
+                        {detailError ? <Alert tone="error">{detailError}</Alert> : null}
+                        {!entry && !detailError ? (
+                          <p role="status">{t('detailLoading' as never)}</p>
+                        ) : null}
+                        {entry ? (
+                          <div>
+                            <p>
+                              {t('manufacturer' as never)}: {o.manufacturer}
+                              {o.oem_number ? (
+                                <>
+                                  {' · '}
+                                  {t('oemNumber' as never)}: <span dir="ltr">{o.oem_number}</span>
+                                </>
+                              ) : null}
+                              {' · '}
+                              {t('quantity' as never)}: {o.quantity}
+                              {o.expires_at ? (
+                                <>
+                                  {' · '}
+                                  {t(
+                                    'expires' as never,
+                                    {
+                                      date: new Date(o.expires_at).toLocaleDateString(locale),
+                                    } as never,
+                                  )}
+                                </>
+                              ) : null}
+                              {o.review_note ? (
+                                <>
+                                  {' · '}
+                                  {t('reviewNote' as never)}: {o.review_note}
+                                </>
+                              ) : null}
+                            </p>
+                            <h3>{t('fitments' as never)}</h3>
+                            <ul>
+                              {entry.detail.fitments.map((f, i) => (
+                                <li key={i}>
+                                  {f.car_brand} {f.car_model}
+                                  {f.year_from || f.year_to
+                                    ? ` ${f.year_from ?? ''}–${f.year_to ?? ''}`
+                                    : ''}
+                                  {f.engine ? ` · ${f.engine}` : ''}
+                                  {f.trim ? ` · ${f.trim}` : ''}
+                                  {f.mounting_position ? ` · ${f.mounting_position}` : ''}{' '}
+                                  {trustBadge(f.trust_level)}
+                                  {f.is_exclusion ? (
+                                    <>
+                                      {' '}
+                                      <Badge tone="warning">{t('exclusion' as never)}</Badge>
+                                    </>
+                                  ) : null}
+                                </li>
+                              ))}
+                            </ul>
+                            <h3>{t('photos' as never)}</h3>
+                            <ul>
+                              {entry.detail.photos.map((photo) => (
+                                <li key={photo.url}>
+                                  <img
+                                    src={photoDisplayUrl(photo.url)}
+                                    alt={photo.kind}
+                                    width={96}
+                                    height={96}
+                                    loading="lazy"
+                                  />{' '}
+                                  {photo.kind}{' '}
+                                  {uploadedPhotoRef(photo.url) ? (
+                                    <Button
+                                      variant="secondary"
+                                      disabled={busyPhoto === photo.url}
+                                      onClick={() => void deletePhoto(o.id, photo)}
+                                    >
+                                      {t('deletePhoto' as never)}
+                                    </Button>
+                                  ) : null}
+                                </li>
+                              ))}
+                            </ul>
+                            <h3>{t('audit' as never)}</h3>
+                            {entry.audit.length === 0 ? (
+                              <p>{t('auditEmpty' as never)}</p>
+                            ) : (
+                              <ul>
+                                {entry.audit.map((row) => (
+                                  <li key={row.id}>
+                                    {t(`auditAction.${row.action}` as never) || row.action} ·{' '}
+                                    {new Date(row.created_at).toLocaleString(locale)}
+                                    {row.changes?.before && row.changes?.after
+                                      ? ` · ${row.changes.before} → ${row.changes.after}`
+                                      : ''}
+                                    {row.changes?.note ? ` · ${row.changes.note}` : ''}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        ) : null}
+                      </td>
+                    </tr>
+                  ) : null}
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+
+      <h2>{t('dealersTitle' as never)}</h2>
+      {!dealers || dealers.length === 0 ? (
+        <p>{t('dealersEmpty' as never)}</p>
+      ) : (
+        <table className="admin-table">
+          <thead>
+            <tr>
+              <th>{t('colDealer' as never)}</th>
+              <th>{t('city' as never)}</th>
+              <th>{t('colCreated' as never)}</th>
+              <th>{t('colActions' as never)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dealers.map((d) => (
+              <tr key={d.id}>
+                <td>
+                  {d.display_name}
+                  {d.phone ? (
+                    <>
+                      {' · '}
+                      <span dir="ltr">{d.phone}</span>
+                    </>
+                  ) : null}
+                </td>
+                <td>{d.city ?? ''}</td>
+                <td>{new Date(d.created_at).toLocaleDateString(locale)}</td>
+                <td>
+                  <Button
+                    disabled={busyDealer === d.id}
+                    onClick={() => void reviewDealer(d, 'approve')}
+                  >
+                    {t('dealerApprove' as never)}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    disabled={busyDealer === d.id}
+                    onClick={() => void reviewDealer(d, 'suspend')}
+                  >
+                    {t('dealerSuspend' as never)}
+                  </Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      <Modal
+        open={!!action}
+        title={action ? t(`action.${action.kind}` as never) : ''}
+        onClose={() => setAction(null)}
+      >
+        {action ? (
+          <div>
+            {actionError ? <Alert tone="error">{actionError}</Alert> : null}
+            <p>
+              <strong>{action.offer.market_name}</strong> · {typeName(action.offer.part_type_code)}{' '}
+              · {action.offer.dealer_name}
+            </p>
+            <p>
+              {action.kind === 'approve'
+                ? t('noteOptional' as never)
+                : t('reasonRequired' as never)}
+            </p>
+            <TextField
+              label={t('reason' as never)}
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              required={action.kind !== 'approve'}
+            />
+            {action.kind === 'approve' && action.offer.oem_number ? (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={oemChecked}
+                  onChange={(e) => setOemChecked(e.target.checked)}
+                />{' '}
+                {t('oemChecked' as never)} (<span dir="ltr">{action.offer.oem_number}</span>)
+              </label>
+            ) : null}
+            <div>
+              <Button
+                onClick={() => void applyReview()}
+                disabled={busy || (action.kind !== 'approve' && reason.trim().length < 3)}
+              >
+                {t('confirm' as never)}
+              </Button>{' '}
+              <Button variant="secondary" disabled={busy} onClick={() => setAction(null)}>
+                {t('cancel' as never)}
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
+    </>
+  );
+}

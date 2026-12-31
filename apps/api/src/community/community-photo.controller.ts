@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Controller,
+  Delete,
   Get,
   Param,
   Post,
@@ -15,6 +16,8 @@ import { ApiTags } from '@nestjs/swagger';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Db } from '../db/db.module';
+import { deleteOwnedPhoto } from '../media/photo-delete';
 import { LocalDiskDriver } from '../media/storage';
 
 const MAX = 10 * 1024 * 1024;
@@ -45,6 +48,8 @@ export function sniffImageExt(buffer: Buffer): 'jpg' | 'png' | 'webp' | null {
 @Controller('community/photos')
 export class CommunityPhotoController {
   private readonly store = new LocalDiskDriver(process.env.MEDIA_DIR ?? './.media');
+
+  constructor(private readonly db: Db) {}
 
   @Post('upload')
   @UseGuards(JwtAuthGuard)
@@ -81,5 +86,34 @@ export class CommunityPhotoController {
     } catch {
       res.status(404).json({ code: 'NOT_FOUND' });
     }
+  }
+
+  /** حذف صورة منشور: the uploading user (or an admin/moderator) deletes the
+   *  file from disk; posts that showed it keep their text with no photo
+   *  instead of a broken image. Post status/moderation is untouched. */
+  @Delete('community/:user/:name')
+  @UseGuards(JwtAuthGuard)
+  async remove(
+    @Req() req: AuthedRequest,
+    @Param('user') user: string,
+    @Param('name') name: string,
+  ) {
+    return deleteOwnedPhoto(
+      this.store,
+      'community',
+      user,
+      name,
+      req.user,
+      async (urls, isAdmin) => {
+        const rows = await this.db.query(
+          `UPDATE community_posts
+              SET image_url = NULL, image_alt = NULL, updated_at = now()
+            WHERE image_url IN ($1, $2) AND ($3::boolean OR user_id::text = $4)
+            RETURNING id`,
+          [urls[0], urls[1], isAdmin, user],
+        );
+        return rows.length;
+      },
+    );
   }
 }

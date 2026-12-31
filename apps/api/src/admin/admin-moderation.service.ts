@@ -17,6 +17,8 @@ export interface ModerationItem {
   body: string | null;
   image_url: string | null;
   report_count: number;
+  spam_score: number;
+  spam_reasons: string[];
   status: string;
   created_at: string;
   updated_at: string;
@@ -24,11 +26,14 @@ export interface ModerationItem {
 
 /**
  * Allowed transitions (mechanics only - no policy):
+ *   held -> published/hidden/removed (spam/warned pre-moderation release;
+ *   held is entered only by the spam gate, never by a moderator action),
  *   published <-> hidden, anything except removed -> removed (terminal).
  */
 function canTransition(from: string, to: ModerationStatus): boolean {
   if (from === to) return false;
-  if (from === 'removed') return false;
+  if (from === 'removed' || to === 'held') return false;
+  if (from === 'held') return to === 'published' || to === 'hidden' || to === 'removed';
   if (from === 'published' && (to === 'hidden' || to === 'removed')) return true;
   if (from === 'hidden' && (to === 'published' || to === 'removed')) return true;
   return false;
@@ -48,13 +53,13 @@ export class AdminModerationService {
         parts.push(
           `SELECT 'post' AS type, p.id, p.user_id AS author_id, p.title, p.body, p.image_url,
                   (SELECT count(*)::int FROM community_reports r WHERE r.post_id = p.id AND r.status = 'open') AS report_count,
-                  p.status, p.created_at, p.updated_at
+                  p.spam_score, p.spam_reasons, p.status, p.created_at, p.updated_at
            FROM community_posts p`,
         );
       } else {
         parts.push(
           `SELECT 'comment' AS type, c.id, c.user_id AS author_id, NULL AS title, c.body, NULL AS image_url,
-                  0 AS report_count, c.status, c.created_at, c.updated_at
+                  0 AS report_count, c.spam_score, c.spam_reasons, c.status, c.created_at, c.updated_at
            FROM comments c`,
         );
       }

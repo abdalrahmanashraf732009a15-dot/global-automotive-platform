@@ -49,6 +49,7 @@ import { features } from './common/features';
 import { MonitoringModule } from './monitoring/monitoring.module';
 import { LicensesModule } from './licenses/licenses.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
+import { ModerationModule } from './moderation/moderation.module';
 import { MediaModule } from './media/media.module';
 import { PartsModule } from './parts/parts.module';
 import { ServiceCentersModule } from './service-centers/service-centers.module';
@@ -125,6 +126,7 @@ export class AppModule implements NestModule {
         ServiceCentersModule,
         MarketplaceModule,
         CommunityModule,
+        ModerationModule,
         BuildsModule,
         StudioModule,
         SearchModule,

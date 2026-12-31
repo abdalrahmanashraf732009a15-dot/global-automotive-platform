@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 
 export type CommunityLabels = Record<string, string | undefined>;
 
@@ -37,7 +38,8 @@ const WRITE_HEADERS = {
  *
  * What is real here: the feed and comments are read from the API, and
  * publishing, liking, commenting, saving, reporting and deleting are writes
- * the API accepts or refuses. A signed-out write comes back 401 and shows a
+ * the API accepts or refuses. The owner of a post (or an admin) can also
+ * delete just its uploaded photo file (حذف ملفات): the post keeps its text. A signed-out write comes back 401 and shows a
  * sign-in prompt with the draft kept — it never claims the post went out.
  * Photos that arrive on a post are shown complete with object-fit: contain,
  * never cropped, text beside the photo on desktop and above it on mobile.
@@ -316,6 +318,39 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
       }
     } catch {
       setError(L.communityActionError ?? null);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  /** حذف صورة المنشور: deletes the uploaded file on the server (ownership
+   *  checked by the API, which also clears the post's image_url), then the
+   *  post renders as text only. Confirm first; failure is shown, not hidden. */
+  async function deletePhoto(post: ApiPost) {
+    const ref = uploadedPhotoRef(post.image_url);
+    if (!ref || busyId || !L.communityDeletePhoto) return;
+    if (L.communityDeletePhotoConfirm && !window.confirm(L.communityDeletePhotoConfirm)) return;
+    setBusyId(post.id);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch(ref.proxyUrl, {
+        method: 'DELETE',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      });
+      if (!res.ok) {
+        if (res.status === 401) setAuthNeeded(true);
+        setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null);
+        return;
+      }
+      setPosts((prev) =>
+        (prev ?? []).map((p) =>
+          p.id === post.id ? { ...p, image_url: null, image_alt: null } : p,
+        ),
+      );
+      if (L.communityPhotoDeleted) setNotice(L.communityPhotoDeleted);
+    } catch {
+      setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null);
     } finally {
       setBusyId(null);
     }
@@ -735,14 +770,28 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
                       </span>
                     </div>
                     {mine ? (
-                      <button
-                        type="button"
-                        className="cm-post-delete"
-                        disabled={busyId === post.id}
-                        onClick={() => void act(post, 'delete')}
-                      >
-                        {L.communityDelete}
-                      </button>
+                      <>
+                        {post.image_url &&
+                        uploadedPhotoRef(post.image_url) &&
+                        L.communityDeletePhoto ? (
+                          <button
+                            type="button"
+                            className="cm-post-delete"
+                            disabled={busyId === post.id}
+                            onClick={() => void deletePhoto(post)}
+                          >
+                            {L.communityDeletePhoto}
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          className="cm-post-delete"
+                          disabled={busyId === post.id}
+                          onClick={() => void act(post, 'delete')}
+                        >
+                          {L.communityDelete}
+                        </button>
+                      </>
                     ) : reportOffered ? (
                       <button
                         type="button"
@@ -764,7 +813,11 @@ export function CommunityFeed({ labels: L, locale }: { labels: CommunityLabels; 
                     {post.image_url ? (
                       <figure className="cm-post-photo">
                         {/* The post's photo, complete and uncropped (contain). */}
-                        <img src={post.image_url} alt={post.image_alt ?? ''} loading="lazy" />
+                        <img
+                          src={photoDisplayUrl(post.image_url)}
+                          alt={post.image_alt ?? ''}
+                          loading="lazy"
+                        />
                       </figure>
                     ) : null}
                   </div>

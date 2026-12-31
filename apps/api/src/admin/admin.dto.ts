@@ -39,10 +39,11 @@ export class ModerationListQuery {
 /**
  * Mechanics only - no policy. The schema stores post/comment status as varchar(15)
  * with no enum, so the allowed transition set is defined here as pure mechanics:
+ *   held -> published/hidden/removed (pre-moderation release),
  *   published <-> hidden, anything -> removed (terminal).
  * Thresholds, wording and auto-actions are the owner's decision.
  */
-export const MODERATION_STATUSES = ['published', 'hidden', 'removed'] as const;
+export const MODERATION_STATUSES = ['held', 'published', 'hidden', 'removed'] as const;
 export type ModerationStatus = (typeof MODERATION_STATUSES)[number];
 
 export class ModerationActionDto {
@@ -93,6 +94,9 @@ export class ModerationItemResponse {
   @ApiProperty({ type: String, nullable: true }) image_url!: string | null;
   /** Open community reports against this post (always 0 for comments). */
   @ApiProperty() report_count!: number;
+  /** Spam score/reasons that held this item for pre-moderation (0/[] when clean). */
+  @ApiProperty() spam_score!: number;
+  @ApiProperty({ type: [String] }) spam_reasons!: string[];
   @ApiProperty({ example: 'published' }) status!: string;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
   @ApiProperty({ format: 'date-time' }) updated_at!: string;
@@ -106,7 +110,7 @@ export class ModerationList {
 export class ModerationActionResponse {
   @ApiProperty({ enum: ['post', 'comment'] }) type!: 'post' | 'comment';
   @ApiProperty({ format: 'uuid' }) id!: string;
-  @ApiProperty({ enum: ['published', 'hidden', 'removed'] }) status!: string;
+  @ApiProperty({ enum: MODERATION_STATUSES }) status!: string;
   @ApiProperty() reason!: string;
 }
 

@@ -257,3 +257,79 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
   });
 });
+
+describe('admin parts queue (واجهة إدارة قطع): state/trust filters, detail, audit', () => {
+  it('defaults to the in-review queue and maps trust_rank to trustLevel', async () => {
+    const { db, calls } = fakeDb([
+      () => [
+        { id: 'offer-1', status: 'in_review', trust_rank: 1 },
+        { id: 'offer-2', status: 'in_review', trust_rank: 3 },
+      ],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    const out = (await svc.reviewQueue()) as { trustLevel: string }[];
+    expect(calls[0].params).toEqual(['in_review', null]);
+    expect(calls[0].sql).toContain('o.status');
+    expect(calls[0].sql).toContain('NOT f.is_reference_only');
+    expect(out.map((r) => r.trustLevel)).toEqual(['dealer_claim', 'oem']);
+  });
+
+  it('filters by any state (اتباعت = sold) and by trust', async () => {
+    const { db, calls } = fakeDb([() => [], () => [], () => []]);
+    const svc = new PartsMarketplaceService(db);
+    await svc.reviewQueue({ status: 'sold', trust: 'reviewed' });
+    expect(calls[0].params).toEqual(['sold', 2]);
+    await svc.reviewQueue({ status: 'all', trust: 'dealer_claim' });
+    expect(calls[1].params).toEqual([null, 1]);
+    await svc.reviewQueue({ status: 'published' });
+    expect(calls[2].params).toEqual(['published', null]);
+  });
+
+  it('admin detail reads an offer in any state, with fitments and photos', async () => {
+    const { db, calls } = fakeDb([
+      () => [{ id: 'offer-1', status: 'suspended', definition_id: 'def-1' }],
+      () => [{ car_brand: 'Hyundai', trust_level: 'dealer_claim' }],
+      () => [{ kind: 'full', url: '/part-offers/photos/parts/u1/a.jpg' }],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    const out = await svc.adminOfferDetail('offer-1');
+    expect(calls[0].sql).not.toContain("status = 'published'");
+    expect(out.offer.status).toBe('suspended');
+    expect(out.fitments).toHaveLength(1);
+    expect(out.photos).toHaveLength(1);
+  });
+
+  it('admin detail and audit 404 on a missing offer', async () => {
+    const { db } = fakeDb([() => [], () => []]);
+    const svc = new PartsMarketplaceService(db);
+    await expect(svc.adminOfferDetail('offer-x')).rejects.toThrow('offer not found');
+    await expect(svc.offerAudit('offer-x')).rejects.toThrow('offer not found');
+  });
+
+  it('audit reads the parts decisions from audit_logs, newest first', async () => {
+    const { db, calls } = fakeDb([
+      () => [{ id: 'offer-1' }],
+      () => [{ action: 'parts.offer.reject', changes: { note: 'blurry' } }],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    const out = (await svc.offerAudit('offer-1')) as { action: string }[];
+    expect(calls[1].sql).toContain('FROM audit_logs');
+    expect(calls[1].sql).toContain("entity_type = 'part_offers'");
+    expect(calls[1].params).toEqual(['offer-1']);
+    expect(out[0].action).toBe('parts.offer.reject');
+  });
+
+  it('reject/suspend without a reason are refused before any transaction', async () => {
+    const { db, calls } = fakeDb([]);
+    const svc = new PartsMarketplaceService(db);
+    for (const action of ['reject', 'suspend'] as const) {
+      await expect(svc.review('rev-1', 'offer-1', { action })).rejects.toThrow(
+        'a reason is required',
+      );
+      await expect(svc.review('rev-1', 'offer-1', { action, note: '  ' })).rejects.toThrow(
+        'a reason is required',
+      );
+    }
+    expect(calls).toEqual([]);
+  });
+});

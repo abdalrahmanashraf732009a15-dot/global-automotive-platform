@@ -3,9 +3,14 @@ import { CommunityService } from './community.service';
 
 describe('CommunityService', () => {
   const calls: unknown[][] = [];
+  let penaltyRows: unknown[] = [];
   const db = {
     query: jest.fn(async (sql: string, params: unknown[] = []) => {
       calls.push([sql, params]);
+      if (sql.includes('FROM user_penalties')) return penaltyRows;
+      if (sql.includes('UNION ALL')) return [];
+      if (sql.includes('INSERT INTO community_posts'))
+        return [{ id: 'p9', body: params[1], status: params[4] }];
       if (sql.includes('SELECT id, user_id')) return [{ id: 'p1', user_id: 'u1' }];
       if (sql.includes('count(*)::int AS n')) return [{ n: 3 }];
       if (sql.includes('AS total')) return [{ total: 41 }];
@@ -16,8 +21,47 @@ describe('CommunityService', () => {
   const svc = new CommunityService(db as never);
 
   it('creates a post with full photo beside text', async () => {
-    await svc.create('u1', 'عربيتي', 'https://x/y.jpg', 'صورة');
-    expect(calls.at(-1)?.[1]).toEqual(['u1', 'عربيتي', 'https://x/y.jpg', 'صورة']);
+    const out = (await svc.create('u1', 'عربيتي', 'https://x/y.jpg', 'صورة')) as unknown as {
+      status: string;
+      heldForReview: boolean;
+    };
+    expect(out).toMatchObject({ status: 'published', heldForReview: false });
+    expect(calls.at(-1)?.[1]).toEqual([
+      'u1',
+      'عربيتي',
+      'https://x/y.jpg',
+      'صورة',
+      'published',
+      0,
+      '[]',
+    ]);
+  });
+  it('holds a many-links post for pre-moderation instead of publishing it', async () => {
+    const out = (await svc.create('u1', 'اشتري www.a.com و www.b.com و www.c.com')) as unknown as {
+      status: string;
+      heldForReview: boolean;
+      spamReasons: string[];
+    };
+    expect(out.status).toBe('held');
+    expect(out.heldForReview).toBe(true);
+    expect(out.spamReasons).toContain('many_links');
+    expect(calls.at(-1)?.[0] as string).toContain("CASE WHEN $5 = 'held'");
+  });
+  it('refuses posting while suspended', async () => {
+    penaltyRows = [
+      {
+        id: 'pen-1',
+        level: 'suspend',
+        reason: 'spam',
+        starts_at: '2026-12-01T00:00:00Z',
+        expires_at: '2999-01-01T00:00:00Z',
+        revoked_at: null,
+      },
+    ];
+    await expect(svc.create('u1', 'بوست')).rejects.toMatchObject({
+      response: { code: 'USER_SUSPENDED' },
+    });
+    penaltyRows = [];
   });
   it('likes idempotently and returns count', async () => {
     await expect(svc.like('u2', 'p1')).resolves.toEqual({ liked: true, likeCount: 3 });

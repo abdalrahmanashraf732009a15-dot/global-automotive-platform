@@ -25,6 +25,9 @@ import { apiWithAuth, csrfOk } from '@/lib/server-auth';
  *   POST   /api/community/posts/:id/save       -> POST   /community/posts/:id/save
  *   POST   /api/community/posts/:id/report     -> POST   /community/posts/:id/report
  *   DELETE /api/community/posts/:id            -> DELETE /community/posts/:id
+ *   DELETE /api/community/photos/community/:user/:name
+ *                                              -> DELETE /community/photos/community/:user/:name
+ *                                                 (own uploaded photo file, or admin)
  *
  * The visitor's address is forwarded as a single x-forwarded-for value (see
  * lib/client-ip.ts, as the newsletter handler does) so the API's per-client
@@ -41,7 +44,7 @@ function apiPathFor(method: string, path: string[]): string | null {
       path[1] === 'community' &&
       /^[\w-]+$/.test(path[2]) &&
       /^[\w.-]+\.(jpg|png|webp)$/.test(path[3]) &&
-      method === 'GET'
+      (method === 'GET' || method === 'DELETE')
     )
       return `/community/photos/community/${path[2]}/${path[3]}`;
     return null;

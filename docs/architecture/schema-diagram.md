@@ -1,5 +1,14 @@
 # Schema diagram — tables and relations
 
+> **Stale — read with the register.** The diagrams below were generated
+> after migrations `0001`–`0012` (65 tables, 132 foreign keys) and have
+> not been regenerated since; the chain now runs to `0064`
+> ([migration register](../migrations-numbering.md)). Measured on
+> 2026-12-31 by applying all 49 migration files to PGlite (WASM Postgres,
+> no seed): **92 tables and 190 foreign keys** in `public`. Regenerating
+> the diagrams from a real PostgreSQL 16 remains an open schema item;
+> until then these diagrams describe the `0012` schema only.
+
 Generated from the same migrated database as [the data dictionary](data-dictionary.md):
 PostgreSQL 16.16, migrations `0001`–`0012`, no seed. **65 tables, 132 foreign keys**, plus one
 private table in `vdv_internal` that has no foreign key and is left out of the diagrams.

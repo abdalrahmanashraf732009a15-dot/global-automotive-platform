@@ -1,0 +1,105 @@
+# Acceptance gate and remaining schema items — 2026-12-31
+
+Branch base `fb38710` (`feat/vision-approved-design-parts`), worktree branch
+`tmp-schema-gate`. No merge, no publish, no push, no money, no secret. This
+file is the record the reviewer accepts against; it does not claim a green
+CI run, a production state, or a model count the repository cannot prove.
+
+Explicitly out of scope here, by the task that produced this file: no
+184-model batch, name matching stays with the reviewer («المطابقة عند
+المراجع»), and the 595-model export stays a documented blocker (below).
+
+## The acceptance gate (`scripts/ci/gate.mjs`)
+
+Before this change the gate mapped 12 CI jobs and silently omitted three
+workflows, and three local commands understated their CI job (`quality`
+ran 3 of ~35 steps, `dataset` 1 of 13, `database` 2 of 16). Now:
+
+- **15 push/pull-request jobs are mapped**: the 8 `ci.yml` jobs,
+  `a11y.yml`, the 3 `3d-ci.yml` jobs, plus `data-ci.yml` (`validate`),
+  `governance.yml` (prohibited-actions matrix) and
+  `visual-car-title.yml` (car page screenshots), which were missing.
+- **2 manual workflows are excluded by decision, in writing**
+  (`MANUAL_WORKFLOWS`): `preview-migrate.yml` and
+  `production-migrate.yml` are `workflow_dispatch`-only and mutate a
+  shared database; they are never acceptance gates. `--list` and the
+  `--certify` certificate both name the exclusion.
+- **Drift is tested, not remembered**: `gate.test.mjs` parses every
+  `.github/workflows/*.yml` and requires each job to be exactly one of a
+  gate entry or a manual exclusion. A new workflow job fails the test
+  until someone decides which it is.
+- **Local commands now match their CI job step for step** for `quality`,
+  `dataset` and `database` (install steps excluded; the advisory,
+  network-only `pnpm audit --prod` is named as the one omission, and it is
+  `continue-on-error` in CI). `web-build` also builds Storybook now, with
+  a note that CI's seeded-catalogue/API/bundle steps are not reproduced.
+- **Still without a local command (7)**, each with its reason in the gate:
+  `compose` (docker), `a11y-pages` (every-page sweep needs a server),
+  `data-ci` (throwaway postgres + live NHTSA/Wikimedia ingestion),
+  `visual` (seeded servers + browser, guarded PR/manual only) and the
+  three `3d-*` optimizer jobs. While any of these is unmapped the
+  certificate refuses to claim equivalence with CI — that refusal is the
+  acceptance rule, not a defect to paper over.
+- Verified locally in this worktree (node only, no `node_modules`):
+  `node --test scripts/ci/gate.test.mjs` 13/13,
+  `node scripts/ci/gate.mjs --only=governance` PASS,
+  `node scripts/ci/gate.mjs --only=wave-zero` PASS (36/36, including the
+  schema inventory tests below). The full gate was **not** run: it needs
+  installed dependencies, a local postgres 16, docker and browsers, none
+  of which this worktree has. CI on the branch remains the proof for
+  those jobs.
+
+## Schema inventory
+
+- The register (`docs/migrations-numbering.md`) now covers every file:
+  baseline rows `0001`–`0012` were added (they predated the register),
+  and `0022`, `0023`, `0026`, `0055` no longer read "approved" while
+  their files are in the chain — they read "in use" with the filename,
+  keeping their approval/production notes.
+- `scripts/ci/schema-inventory.test.mjs` (wired into the `wave-zero`
+  gate step and `pnpm test:wave-zero`) checks, from files only: every
+  migration file has a register row; no number is reused (the `0009`
+  duplicate is the one documented exception, exactly two files); a row
+  naming a file names an existing one, unless it says the number is held
+  elsewhere (`0043`); a file in the chain means the row says "in use";
+  every missing number `0001`–`0064` is a documented
+  reservation/held/dropped/released row; every migration has exactly one
+  `-- Up Migration` before exactly one `-- Down Migration`. 4/4 pass.
+- The whole chain applies: all 49 files (`0001`–`0064`) applied in
+  filename order to PGlite (WASM Postgres with `pg_trgm`/`unaccent`, no
+  seed) on 2026-12-31, giving **92 tables, 3 views, 190 foreign keys,
+  1095 columns, 269 indexes, 44 non-internal triggers, 14 enum types**
+  in `public`. This is a file-chain measurement only — not a real
+  PostgreSQL 16 `test:db` pass and not a production reading.
+- `docs/architecture/data-dictionary.md` (detail read after `0014`) and
+  `docs/architecture/schema-diagram.md` (generated after `0012`) now
+  carry a stale banner with the measured `0064` counts above, instead of
+  presenting the old counts as the schema. Regenerating both from a real
+  PostgreSQL 16 is still open (below).
+
+## Remaining schema items, and what each one waits on
+
+| Item                                                             | State                                                                                                                                                                                                                                                                                                                                                                                                                          | Waits on                                                                                                                          |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `0017`, `0020`, `0021`                                           | reserved, no file, no approved work package                                                                                                                                                                                                                                                                                                                                                                                    | owner approval (D12/D18)                                                                                                          |
+| `0029` (WP59), `0030` (WP61), `0031` (WP46), `0039`              | held by #246 / #243 / #235 / #250                                                                                                                                                                                                                                                                                                                                                                                              | those branches; renumber on arrival if the chain has passed them                                                                  |
+| `0032`                                                           | dropped on rebase                                                                                                                                                                                                                                                                                                                                                                                                              | nothing — number stays spent (rule 5)                                                                                             |
+| `0033`–`0037`                                                    | reserved: garage, favourites, notifications, preferences, variants                                                                                                                                                                                                                                                                                                                                                             | their work packages (WP66–WP69, WP82) being ordered                                                                               |
+| `0038`                                                           | released, unused                                                                                                                                                                                                                                                                                                                                                                                                               | nothing — number stays spent                                                                                                      |
+| `0043`                                                           | held elsewhere (`d9ab8a43`, not on main)                                                                                                                                                                                                                                                                                                                                                                                       | that work landing or being withdrawn                                                                                              |
+| `0049`                                                           | reserved, separate work, not on main                                                                                                                                                                                                                                                                                                                                                                                           | that work                                                                                                                         |
+| Production applied level of `0055`–`0064`                        | not proven from the repository; `production-migrate.yml` covers `0053`/`0054` only                                                                                                                                                                                                                                                                                                                                             | whoever holds production access reporting the applied level; no expanded `0064` field may be imported into production before that |
+| `0061` marking of 9,521 transferred fitment claims in production | mechanism proven locally, production row state not proven                                                                                                                                                                                                                                                                                                                                                                      | owner dry-run counts, per `docs/review/vision-reviewer-batch-2026-12-31.md`                                                       |
+| Data dictionary + schema diagram regeneration                    | stale banners added with measured counts                                                                                                                                                                                                                                                                                                                                                                                       | a real PostgreSQL 16 with the full chain applied                                                                                  |
+| Real-PostgreSQL `test:db` / rollback / seed                      | CI `database` job only; no local server in this environment                                                                                                                                                                                                                                                                                                                                                                    | the branch CI run                                                                                                                 |
+| 595-model export                                                 | **documented blocker**: 595 models / 3063 configurations appear in no repository file (repo files hold 139 distinct models in `cars-pass.json`, 159 in the union — `docs/data/models-filters-glb-db-2026-12-31.md`), so there is nothing in the repo to export 595 from; the deterministic-export gates (`test_export_deterministic.py`, `check_export_drift.py`, now both in the local gate) guard the committed dataset only | a count/export from the live database itself, by whoever holds it                                                                 |
+| Model-name matching                                              | with the reviewer, by instruction                                                                                                                                                                                                                                                                                                                                                                                              | reviewer decision; nothing here matches or imports names                                                                          |
+| 184-model batch                                                  | excluded from this task, by instruction                                                                                                                                                                                                                                                                                                                                                                                        | a separate order                                                                                                                  |
+
+## Acceptance rule
+
+A change is accepted against this gate when: the drift and schema
+inventory tests pass, every mapped local step that can run in the
+environment passes, and every step that cannot run is named with its
+reason — never silently skipped, and never upgraded to a claim about CI,
+production, or model counts that the evidence does not carry.

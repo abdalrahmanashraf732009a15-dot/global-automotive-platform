@@ -1,8 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   EXTRA_STEPS,
   GATE_STEPS,
+  MANUAL_WORKFLOWS,
+  parseWorkflowJobs,
   allSteps,
   formatCertificate,
   formatSummary,
@@ -11,7 +14,8 @@ import {
   selectSteps,
 } from './gate.mjs';
 
-/** The twelve jobs GitHub ran on 9a84d8bb, by workflow file. */
+/** Every push/pull-request job, by workflow file. Manual dispatch-only
+ * workflows are excluded by decision in MANUAL_WORKFLOWS, not here. */
 const CI_JOBS = [
   ['ci.yml', 'Lint, format, types'],
   ['ci.yml', 'Dataset invariants (schema, coverage, row counts, dedupe provenance)'],
@@ -25,6 +29,9 @@ const CI_JOBS = [
   ['3d-ci.yml', 'Optimizer smoke (coupe)'],
   ['3d-ci.yml', 'Optimize the four studio vehicles'],
   ['3d-ci.yml', 'Achievable-savings target (per model)'],
+  ['data-ci.yml', 'validate'],
+  ['governance.yml', 'Prohibited-actions matrix (META-010 §1)'],
+  ['visual-car-title.yml', 'Car page screenshots (ar + en)'],
 ];
 
 test('every CI job has exactly one gate entry that names it', () => {
@@ -173,4 +180,55 @@ test('parseArgs reads only, list, dry-run and certify', () => {
   assert.equal(parseArgs(['--dry-run']).dryRun, true);
   assert.equal(parseArgs(['--certify=/tmp/x.md']).certify, '/tmp/x.md');
   assert.throws(() => parseArgs(['--nope']), /unknown flag/);
+});
+
+test('no workflow job drifts outside the gate or the manual exclusion list', () => {
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.yml'))
+    .sort();
+  assert.ok(files.length > 0, 'no workflow files found');
+  const mapped = new Set(GATE_STEPS.map((s) => `${s.ci.workflow}::${s.ci.job}`));
+  const manual = new Set(MANUAL_WORKFLOWS.map((w) => `${w.workflow}::${w.jobId}`));
+  for (const file of files) {
+    const jobs = parseWorkflowJobs(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(jobs.length > 0, `${file}: parser found no jobs, so it cannot vouch for this file`);
+    for (const job of jobs) {
+      const asGate = mapped.has(`${file}::${job.name}`);
+      const asManual = manual.has(`${file}::${job.id}`);
+      assert.ok(
+        asGate !== asManual,
+        `${file} job ${job.id} (${job.name}) must be exactly one of a gate entry or a manual exclusion`,
+      );
+    }
+  }
+});
+
+test('parseWorkflowJobs falls back to the job id when a job has no name', () => {
+  const jobs = parseWorkflowJobs(
+    [
+      'name: X',
+      'jobs:',
+      '  validate:',
+      '    runs-on: ubuntu-latest',
+      '  named:',
+      '    name: Named job',
+      '',
+    ].join('\n'),
+  );
+  assert.deepEqual(jobs, [
+    { id: 'validate', name: 'validate' },
+    { id: 'named', name: 'Named job' },
+  ]);
+});
+
+test('the certificate names the manual workflows it excludes', () => {
+  const text = formatCertificate([], {
+    headSha: 'abc123',
+    startedAt: '2026-12-31T00:00:00Z',
+    ok: true,
+    unmappedTotal: 0,
+  });
+  assert.match(text, /manual workflows excluded by decision/);
+  assert.match(text, /production-migrate\.yml/);
 });

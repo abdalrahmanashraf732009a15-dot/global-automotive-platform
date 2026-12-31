@@ -19,6 +19,6 @@ import { LocalDiskDriver } from './storage';
       useFactory: (cfg: AppConfig) => new LocalDiskDriver(cfg.mediaDir),
     },
   ],
-  exports: [MediaService, MediaUploadService],
+  exports: [MediaService, MediaUploadService, STORAGE_DRIVER],
 })
 export class MediaModule {}

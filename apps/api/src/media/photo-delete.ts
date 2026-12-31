@@ -1,5 +1,5 @@
 import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
-import type { LocalDiskDriver } from './storage';
+import type { StorageDriver } from './storage';
 
 /**
  * Deleting an uploaded photo (حذف ملفات): the part-photo and community-photo
@@ -25,7 +25,7 @@ const OWNER_RE = /^[\w-]+$/;
 const NAME_RE = /^[\w-]+\.(jpg|png|webp)$/;
 
 export async function deleteOwnedPhoto(
-  store: LocalDiskDriver,
+  store: StorageDriver,
   kind: PhotoKind,
   owner: string,
   name: string,

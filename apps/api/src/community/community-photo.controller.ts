@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Controller,
+  Inject,
   Delete,
   Get,
   Param,
@@ -18,7 +19,8 @@ import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Db } from '../db/db.module';
 import { deleteOwnedPhoto } from '../media/photo-delete';
-import { LocalDiskDriver } from '../media/storage';
+import { STORAGE_DRIVER } from '../media/media-upload.service';
+import type { StorageDriver } from '../media/storage';
 
 const MAX = 10 * 1024 * 1024;
 
@@ -47,9 +49,10 @@ export function sniffImageExt(buffer: Buffer): 'jpg' | 'png' | 'webp' | null {
 @ApiTags('community')
 @Controller('community/photos')
 export class CommunityPhotoController {
-  private readonly store = new LocalDiskDriver(process.env.MEDIA_DIR ?? './.media');
-
-  constructor(private readonly db: Db) {}
+  constructor(
+    private readonly db: Db,
+    @Inject(STORAGE_DRIVER) private readonly store: StorageDriver,
+  ) {}
 
   @Post('upload')
   @UseGuards(JwtAuthGuard)

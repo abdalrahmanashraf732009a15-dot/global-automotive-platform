@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Controller,
+  Inject,
   Delete,
   Get,
   Param,
@@ -19,7 +20,8 @@ import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { sniffImageExt } from '../community/community-photo.controller';
 import { Db } from '../db/db.module';
 import { deleteOwnedPhoto } from '../media/photo-delete';
-import { LocalDiskDriver } from '../media/storage';
+import { STORAGE_DRIVER } from '../media/media-upload.service';
+import type { StorageDriver } from '../media/storage';
 const MAX = 8 * 1024 * 1024;
 
 /** Dealer part-photo upload: directed photos (full/label/mounting/defect)
@@ -27,9 +29,10 @@ const MAX = 8 * 1024 * 1024;
 @ApiTags('parts-marketplace')
 @Controller('part-offers/photos')
 export class PartPhotoController {
-  private readonly store = new LocalDiskDriver(process.env.MEDIA_DIR ?? './.media');
-
-  constructor(private readonly db: Db) {}
+  constructor(
+    private readonly db: Db,
+    @Inject(STORAGE_DRIVER) private readonly store: StorageDriver,
+  ) {}
 
   @Post('upload')
   @UseGuards(JwtAuthGuard)

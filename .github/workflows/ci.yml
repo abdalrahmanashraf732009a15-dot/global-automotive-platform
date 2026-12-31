@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, fix/stage-02-1, feat/vision-phase-a]
+    branches: [main, fix/stage-02-1, feat/vision-phase-a, feat/vision-approved-design-parts]
   pull_request:
 
 concurrency:

@@ -1,0 +1,32 @@
+Mazda 3 Hatchback 3D model — licence and attribution
+
+Work: "Mazda 3 Hatchback vector" (Mazda 3 Hatchback)
+Author: Antonis_zks (https://sketchfab.com/Antonis_zks)
+Source: https://sketchfab.com/3d-models/mazda-3-hatchback-vector-4a169a5dec9f4407a47aa9b74f6bf5e4
+Licence: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+Licence text: https://creativecommons.org/licenses/by/4.0/
+Commercial use is allowed; the author must be credited.
+
+Attribution: "Mazda 3 Hatchback vector" (https://sketchfab.com/3d-models/mazda-3-hatchback-vector-4a169a5dec9f4407a47aa9b74f6bf5e4) by Antonis_zks (https://sketchfab.com/Antonis_zks), licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+File: mazda-3-hatchback.high.glb (6,062,788 bytes)
+SHA-256: 045674fff700696502458de3fe2047136b57c0db87217f630f88a16a73ee1fd9
+Retrieved: 2026-12-31, without authentication, from the public TokyoRT
+assets-1 release archive (models/axela.glb):
+https://github.com/threert/TokyoRT/releases/download/assets-1/tokyort-assets-1.tar.xz
+Archive SHA-256: c4a465348ad74b38a75025273c117545e3ef2445f9cdfdf38d049888c065b113
+The archive's models/README.md records this model as CC BY 4.0 with the
+author, title and Sketchfab source above, and the licence was re-verified
+against the unauthenticated Sketchfab API model record on 2026-12-31
+(license slug "by", CC-BY-4.0, downloadable). The GLB's own asset.extras
+carries the same author, licence, source and title.
+
+Changes by VISION: none to the GLB bytes; the file was renamed from
+axela.glb to mazda-3-hatchback.high.glb. TokyoRT documents runtime changes
+in its own bake pipeline (scaling, turning, mirroring to right-hand drive,
+hidden faces dropped, textures turned into vertex colours, windows filled,
+Japanese number plates added); those are not applied to this file by VISION.
+
+Trademark note: CC-BY-4.0 covers copyright in the model, not Mazda's
+trademarks. The model is a named Mazda 3 and may carry marque badges; that
+question is for the reviewer before any public catalogue use.

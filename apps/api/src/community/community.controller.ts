@@ -34,7 +34,6 @@ import {
   DeletedPost,
   LikedPost,
   NewsletterSubscription,
-  NewsletterUnsubscribed,
   ReportedPost,
   SavedPost,
 } from './community.types';
@@ -162,8 +161,9 @@ export class NewsletterController {
   subscribe(@Body() dto: NewsletterDto) {
     return this.community.subscribe(dto.email, dto.locale);
   }
+  /* No success response exists yet: without a signed link there is no
+     ownership proof, so every call is refused 403 (see the service). */
   @Post('unsubscribe')
-  @ApiCreatedResponse({ type: NewsletterUnsubscribed })
   @ApiErrors(403)
   unsubscribe(@Body() dto: NewsletterDto) {
     return this.community.unsubscribe(dto.email);

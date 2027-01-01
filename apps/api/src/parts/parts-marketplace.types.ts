@@ -235,6 +235,7 @@ export class SiblingOffer {
   @ApiProperty() trust_rank!: number;
   @ApiProperty() trustLevel!: string;
   @ApiProperty() unreviewed_fitment_count!: string;
+  @ApiProperty({ type: String, nullable: true }) photo_url!: string | null;
 }
 
 export class OfferDetail {
@@ -263,7 +264,7 @@ export class DealerPageInfo {
   @ApiProperty({ type: String, nullable: true }) phone!: string | null;
   @ApiProperty({ type: String, nullable: true }) whatsapp!: string | null;
   @ApiProperty({ type: String, nullable: true }) description!: string | null;
-  @ApiProperty({ type: String, nullable: true }) rating_avg!: string | null;
+  @ApiProperty({ format: 'date-time' }) created_at!: string;
 }
 
 export class DealerPageOffer {

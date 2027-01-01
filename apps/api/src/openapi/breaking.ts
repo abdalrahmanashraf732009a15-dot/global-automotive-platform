@@ -838,6 +838,32 @@ export const ACCEPTED_BREAKING_BASELINE: readonly AcceptedBreakingBaselineEntry[
       'Reviewer decision: public offer detail documents only the fields it returns; ' +
       'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
   },
+  /* Documented responses/fields the API never produced: unsubscribe
+     always refuses 403 until a signed link exists, and the dealer page
+     returns created_at, never a rating average. Previous head only. */
+  {
+    baseCommits: ['753746dad1f7598a43433d11ad04b323714477b1'],
+    breaking: 'POST /api/v1/newsletter/unsubscribe: response 201 removed',
+    reason:
+      'Reviewer decision: the contract documents only what the API returns; ' +
+      'no unreachable success or unreturned field stays documented. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['753746dad1f7598a43433d11ad04b323714477b1'],
+    breaking:
+      'GET /api/v1/part-dealers/{slug} response 200 application/json.dealer: field rating_avg is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: the contract documents only what the API returns; ' +
+      'no unreachable success or unreturned field stays documented. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['753746dad1f7598a43433d11ad04b323714477b1'],
+    breaking:
+      'GET /api/v1/part-dealers/{slug} response 200 application/json.dealer: field rating_avg removed',
+    reason:
+      'Reviewer decision: the contract documents only what the API returns; ' +
+      'no unreachable success or unreturned field stays documented. API_VERSION stays 1.x.',
+  },
 ];
 
 /**

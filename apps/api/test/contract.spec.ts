@@ -735,14 +735,6 @@ describe('API contract vs apps/api/openapi.json', () => {
         })
         .expect(201);
       check('POST', '/admin/part-offers/{id}/review', 201, reviewed.body);
-      /* The uploaded-photo offer was approved while the branch-review upload
-         surface was explicitly open; restore the environment now. */
-      if (savedPartUploadEnv.upload === undefined) delete process.env.VISION_PART_PHOTO_UPLOAD;
-      else process.env.VISION_PART_PHOTO_UPLOAD = savedPartUploadEnv.upload;
-      if (savedPartUploadEnv.vercel === undefined) delete process.env.VERCEL_ENV;
-      else process.env.VERCEL_ENV = savedPartUploadEnv.vercel;
-      if (savedPartUploadEnv.phase === undefined) delete process.env.GAP_PHASE;
-      else process.env.GAP_PHASE = savedPartUploadEnv.phase;
       const audit = await request(http)
         .get(v1(`/admin/part-offers/${offerId}/audit`))
         .set(bearer(adminTok))
@@ -764,6 +756,15 @@ describe('API contract vs apps/api/openapi.json', () => {
         .set(bearer(userTok))
         .expect(201);
       check('POST', '/part-offers/{id}/confirm-availability', 201, confirmed.body);
+      /* Confirming availability continues publication of an offer with
+         locally stored photos, so the upload surface stayed open until
+         here; restore the environment now. */
+      if (savedPartUploadEnv.upload === undefined) delete process.env.VISION_PART_PHOTO_UPLOAD;
+      else process.env.VISION_PART_PHOTO_UPLOAD = savedPartUploadEnv.upload;
+      if (savedPartUploadEnv.vercel === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = savedPartUploadEnv.vercel;
+      if (savedPartUploadEnv.phase === undefined) delete process.env.GAP_PHASE;
+      else process.env.GAP_PHASE = savedPartUploadEnv.phase;
       const expired = await request(http)
         .post(v1('/admin/part-offers/expire-stale'))
         .set(bearer(adminTok))
@@ -811,13 +812,15 @@ describe('API contract vs apps/api/openapi.json', () => {
         .expect(200);
       check('PATCH', '/admin/moderation/offer-reports/{id}', 200, offerReportResolved.body);
 
+      /* The public photo route serves a live published offer's photo;
+         after the sale it answers 404, so read it while still live. */
+      await servePhoto('/part-offers/photos/parts/{dealer}/{name}', partPhoto.url);
       const sold = await request(http)
         .post(v1(`/part-offers/${offerId}/sold`))
         .set(bearer(userTok))
         .expect(201);
       check('POST', '/part-offers/{id}/sold', 201, sold.body);
 
-      await servePhoto('/part-offers/photos/parts/{dealer}/{name}', partPhoto.url);
       const [, partOwner, partName] = partPhoto.key.split('/');
       const partDeleted = await request(http)
         .delete(v1(`/part-offers/photos/parts/${partOwner}/${partName}`))
@@ -865,6 +868,10 @@ describe('API contract vs apps/api/openapi.json', () => {
       const newPostId = post.body.id as string;
       const feed = await request(http).get(v1('/community/posts')).expect(200);
       check('GET', '/community/posts', 200, feed.body);
+      const singlePost = await request(http)
+        .get(v1(`/community/posts/${newPostId}`))
+        .expect(200);
+      check('GET', '/community/posts/{id}', 200, singlePost.body);
       const liked = await request(http)
         .post(v1(`/community/posts/${newPostId}/like`))
         .set(bearer(userTok))

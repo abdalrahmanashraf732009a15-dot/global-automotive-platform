@@ -4254,16 +4254,6 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/NewsletterUnsubscribed"
-                }
-              }
-            }
-          },
           "403": {
             "description": "Authenticated but not allowed",
             "content": {
@@ -8256,11 +8246,9 @@
               "null"
             ]
           },
-          "rating_avg": {
-            "type": [
-              "string",
-              "null"
-            ]
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -8272,7 +8260,7 @@
           "phone",
           "whatsapp",
           "description",
-          "rating_avg"
+          "created_at"
         ]
       },
       "DealerPageOffer": {
@@ -9775,17 +9763,6 @@
           "id",
           "email",
           "status"
-        ]
-      },
-      "NewsletterUnsubscribed": {
-        "type": "object",
-        "properties": {
-          "unsubscribed": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "unsubscribed"
         ]
       },
       "NotificationPreferences": {
@@ -12563,6 +12540,12 @@
           },
           "unreviewed_fitment_count": {
             "type": "string"
+          },
+          "photo_url": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12577,7 +12560,8 @@
           "dealer_name",
           "trust_rank",
           "trustLevel",
-          "unreviewed_fitment_count"
+          "unreviewed_fitment_count",
+          "photo_url"
         ]
       },
       "SoldOffer": {

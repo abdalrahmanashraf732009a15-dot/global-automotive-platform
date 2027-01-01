@@ -604,17 +604,20 @@ export class PartsMarketplaceService implements OnModuleInit {
         ORDER BY COALESCE(o.last_confirmed_at, o.published_at) DESC`,
       [dealer.id],
     );
-    const offers = rows.map((r: Record<string, unknown>) => ({
-      ...r,
-      trustLevel:
-        r.trust_rank === 3
-          ? 'oem'
-          : r.trust_rank === 2
-            ? 'reviewed'
-            : r.trust_rank === 1
-              ? 'dealer_claim'
-              : 'none',
-    }));
+    const offers = rows.map((r: Record<string, unknown>) => {
+      const { trust_rank: _rank, ...rest } = r;
+      return {
+        ...rest,
+        trustLevel:
+          r.trust_rank === 3
+            ? 'oem'
+            : r.trust_rank === 2
+              ? 'reviewed'
+              : r.trust_rank === 1
+                ? 'dealer_claim'
+                : 'none',
+      };
+    });
     return { dealer, offers, offerCount: offers.length };
   }
 

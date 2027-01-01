@@ -70,8 +70,8 @@ export function fingerprint(messages) {
   if (constraint) parts.push(`constraint ${constraint[1]}`);
   /* The spec line that threw, from the stack: pinpoints a long aggregate
      test's failing step without quoting its message. */
-  const line = text.match(/\(test\/([A-Za-z0-9_.-]+\.spec\.ts):(\d+):\d+\)/);
-  if (line) parts.push(`at test/${line[1]}:${line[2]}`);
+  const line = text.match(/([A-Za-z0-9_.-]+\.spec\.ts):(\d+):\d+/);
+  if (line) parts.push(`at ${line[1]}:${line[2]}`);
   return parts.length ? ` [${parts.join('; ')}]` : '';
 }
 

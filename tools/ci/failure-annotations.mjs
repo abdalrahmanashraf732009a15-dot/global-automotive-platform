@@ -162,6 +162,7 @@ export function playwrightFailures(report) {
             ?.split('\n')
             .map((l) => l.trim())
             .find((l) => l.startsWith('Error') || l.startsWith('expect'));
+          const received = message?.match(/Received:\s*([^\n]{1,200})/)?.[1];
           const axeIds = message
             ? [...new Set([...message.matchAll(/"id":\s*"([a-z0-9-]+)"/g)].map((m) => m[1]))]
             : [];
@@ -171,6 +172,7 @@ export function playwrightFailures(report) {
               .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>')
               .slice(0, 160),
             axeIds.length ? `axe ${axeIds.join(',')}` : '',
+            received ? `received ${received}` : '',
             message
               ? [
                   ...new Set(

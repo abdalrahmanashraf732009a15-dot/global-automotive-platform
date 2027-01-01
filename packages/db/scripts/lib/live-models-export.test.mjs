@@ -259,6 +259,9 @@ test('export arguments are strict and provenance is recorded', () => {
     /duplicate option --out/,
   );
   assert.throws(() => parseLiveModelsExportArgs(['positional']), /unknown option positional/);
+  for (const bad of ['0x253', '5.95e2', '595.0', '-1']) {
+    assert.throws(() => parseLiveModelsExportArgs(['--expect-models', bad]), /whole number/, bad);
+  }
   assert.throws(
     () => parseLiveModelsExportArgs(['--out', 'data/internal/x.json', '--source-label', 'live']),
     /--expect-models is required/,

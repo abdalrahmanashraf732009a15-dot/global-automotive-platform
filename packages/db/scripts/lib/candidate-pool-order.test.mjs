@@ -128,6 +128,21 @@ test('full-name and accented spellings do not inflate the pool', () => {
     () => orderCandidatePool([candidate('Citroën C3', dims()), candidate('Citroen C3', dims())]),
     /duplicate candidate identity/,
   );
+  // A full-name alias is the same model as the branded bare name.
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Altis', dims(), { brand: 'Toyota', aliases: ['Toyota Corolla'] }),
+        candidate('Corolla', dims(), { brand: 'Toyota' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+  // Brand letters inside a model name are not a brand prefix: MG5 is not "5".
+  const mg = orderCandidatePool([
+    candidate('MG5', dims(), { brand: 'MG' }),
+    candidate('5', dims(), { brand: 'MG' }),
+  ]);
+  assert.equal(mg.poolSize, 2);
 });
 
 test('alias, slug and modelId collisions and id-only candidates are refused', () => {

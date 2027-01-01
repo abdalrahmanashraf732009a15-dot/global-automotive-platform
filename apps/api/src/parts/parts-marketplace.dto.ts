@@ -106,15 +106,15 @@ export class CreateOfferDto {
 }
 
 export class SearchOffersDto {
-  @IsOptional() @IsString() @MaxLength(200) q?: string;
-  @IsOptional() @IsString() @MaxLength(60) type?: string;
-  @IsOptional() @IsString() @MaxLength(120) carBrand?: string;
-  @IsOptional() @IsString() @MaxLength(160) carModel?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(200) q?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(60) type?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) carBrand?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) carModel?: string;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1950) @Max(2100) year?: number;
   @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) engine?: string;
   @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) trim?: string;
   @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) mountingPosition?: string;
-  @IsOptional() @IsString() @MaxLength(120) city?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) city?: string;
   @IsOptional() @IsIn(['new', 'used']) condition?: 'new' | 'used';
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) take?: number;
   @IsOptional() @Type(() => Number) @IsInt() @Min(0) skip?: number;
@@ -148,12 +148,12 @@ export class ReviewOfferDto {
 }
 
 export class DealerProfileDto {
-  @IsString() @MaxLength(160) displayName!: string;
-  @IsOptional() @IsString() @MaxLength(120) city?: string;
-  @IsOptional() @IsString() @MaxLength(500) address?: string;
-  @IsOptional() @IsString() @MaxLength(60) phone?: string;
-  @IsOptional() @IsString() @MaxLength(60) whatsapp?: string;
-  @IsOptional() @IsString() @MaxLength(2000) description?: string;
+  @Transform(trimString) @IsString() @MinLength(1) @MaxLength(160) displayName!: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) city?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(500) address?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(60) phone?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(60) whatsapp?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(2000) description?: string;
 }
 
 export class ReviewDealerDto {

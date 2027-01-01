@@ -210,6 +210,42 @@ export function MyPartOffers() {
       const bx = b.expires_at ? new Date(b.expires_at).getTime() : Number.POSITIVE_INFINITY;
       return ax - bx;
     });
+  function exportCsv() {
+    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      [
+        'id',
+        'market_name',
+        'manufacturer',
+        'part_model',
+        'status',
+        'price_amount',
+        'currency_code',
+        'completeness',
+        'expires_at',
+      ],
+      ...visibleOffers.map((o) => [
+        o.id,
+        o.market_name,
+        o.manufacturer,
+        o.part_model ?? '',
+        o.status,
+        o.price_amount,
+        o.currency_code,
+        o.completeness,
+        o.expires_at ?? '',
+      ]),
+    ];
+    const blob = new Blob(['\ufeff' + rows.map((r) => r.map(esc).join(',')).join('\n')], {
+      type: 'text/csv;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'my-offers.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
   return (
     <section className="market-card market-my-offers">
       <h2>{t('myOffers')}</h2>
@@ -256,6 +292,14 @@ export function MyPartOffers() {
           <option value="price-high">{t('sortPriceHigh')}</option>
         </select>
       </label>
+      <button
+        type="button"
+        className="btn"
+        onClick={exportCsv}
+        disabled={visibleOffers.length === 0}
+      >
+        {t('exportCsv')}
+      </button>
       {visibleOffers.length === 0 ? <p>{t('myOffersNoMatch')}</p> : null}
       <ul className="market-offer-list">
         {visibleOffers.map((offer) => {

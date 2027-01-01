@@ -70,6 +70,7 @@ export class ErrorFilter implements ExceptionFilter {
           details = o.message;
         }
         if (o.details !== undefined) details = o.details;
+        else if (o.errors !== undefined) details = o.errors;
       }
     } else {
       this.log.error(scrubStack(exception instanceof Error ? exception.stack : String(exception)));

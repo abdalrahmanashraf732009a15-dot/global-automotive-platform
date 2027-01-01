@@ -584,8 +584,8 @@ export function parseLiveModelsExportArgs(args) {
     const value = args[++i];
     if (value === undefined || value.startsWith('--')) throw new Error(`${arg} needs a value`);
     if (['models', 'brands', 'brandsWithModels', 'configurations'].includes(field)) {
-      const number = Number(value);
-      if (!Number.isInteger(number) || number < 0)
+      const number = /^[0-9]+$/.test(value) ? Number(value) : NaN;
+      if (!Number.isSafeInteger(number) || number < 0)
         throw new Error(`${arg} needs a whole number, 0 or more`);
       parsed.expected[field] = number;
     } else {

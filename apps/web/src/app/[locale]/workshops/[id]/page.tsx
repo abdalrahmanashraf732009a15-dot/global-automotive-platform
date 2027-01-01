@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { ShareButton } from '@/components/ShareButton';
 import { FEATURES } from '@/lib/features';
 import { WORKSHOPS, relatedWorkshops, workshopById } from '@/lib/workshops';
 
@@ -116,6 +117,7 @@ export default async function Page({
             <span>{workshop.brand}</span>
           </p>
           <h1 dir="auto">{workshop.name}</h1>
+          <ShareButton title={workshop.name} />
           {workshop.nameAr && workshop.nameAr !== workshop.name ? (
             <p className="lead" dir="auto">
               {workshop.nameAr}

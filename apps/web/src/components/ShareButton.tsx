@@ -1,0 +1,41 @@
+'use client';
+
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
+
+/** Share the current page: native share sheet where available, else copy
+ *  the link and say so. Never a decorative button. */
+export function ShareButton({ title }: { title?: string }) {
+  const t = useTranslations('ui');
+  const [copied, setCopied] = useState(false);
+  async function share() {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: title ?? 'VISION', url });
+        return;
+      }
+      throw new Error('no-share');
+    } catch {
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+      } catch {
+        setCopied(false);
+      }
+    }
+  }
+  return (
+    <>
+      <button type="button" className="btn" onClick={share}>
+        {t('share')}
+      </button>
+      {copied ? (
+        <span role="status" aria-live="polite">
+          {' '}
+          {t('shareCopied')}
+        </span>
+      ) : null}
+    </>
+  );
+}

@@ -125,7 +125,6 @@ export class AppModule implements NestModule {
         MonitoringModule,
         PartsModule,
         ServiceCentersModule,
-        MarketplaceModule,
         CommunityModule,
         ModerationModule,
         BuildsModule,

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { ShareButton } from '@/components/ShareButton';
 import { StateBlock } from '@/components/StateBlock';
 import { getPartDealer } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
@@ -87,7 +88,9 @@ export default async function PartDealerPage({
             </>
           ) : null}
         </p>
+        {s(d.rating_avg) ? <p>{t('dealerRating', { rating: String(d.rating_avg) })}</p> : null}
         {s(d.description) ? <p dir="auto">{s(d.description)}</p> : null}
+        <ShareButton title={s(d.display_name) ?? ''} />
       </section>
 
       <h2>

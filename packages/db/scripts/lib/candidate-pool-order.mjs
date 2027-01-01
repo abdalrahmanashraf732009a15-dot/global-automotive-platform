@@ -103,6 +103,42 @@ function normalizeCandidateIdentity(value) {
     .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
 }
 
+function normalizeCandidateTokens(value) {
+  return String(value ?? '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ً-ٰٟ]/g, '')
+    .replace(/ـ/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+    .replace(/ی/g, 'ي')
+    .replace(/ک/g, 'ك')
+    .toLowerCase()
+    .split(/[^a-z0-9\u0600-\u06ff]+/)
+    .filter(Boolean);
+}
+
+/* Strip a separately-carried brand only at a word boundary: "Toyota
+   Corolla" / "toyota-corolla" -> "corolla", but MG's model "MG5" keeps
+   its name instead of collapsing onto a model literally named "5". */
+function stripBrandPrefix(value, brandValue) {
+  const tokens = normalizeCandidateTokens(value);
+  const brandTokens = normalizeCandidateTokens(brandValue);
+  if (
+    brandTokens.length &&
+    tokens.length > brandTokens.length &&
+    brandTokens.every((token, i) => tokens[i] === token)
+  ) {
+    return tokens.slice(brandTokens.length).join('');
+  }
+  return tokens.join('');
+}
+
 export function candidateTier(candidate) {
   const r = candidate.dimensions;
   if (candidate.impossible) return 3;
@@ -144,7 +180,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     const brand = normalizeCandidateIdentity(candidate.brand);
     /* "Toyota Corolla" with no separate brand and brand Toyota + name
        Corolla are one model; register both spellings of the identity. */
-    const namePart = brand && name.startsWith(brand) ? name.slice(brand.length) : name;
+    const namePart = stripBrandPrefix(candidate.name, candidate.brand);
     const identity = name ? `${brand}/${namePart}` : '';
     const fullIdentity = name ? (brand ? `${brand}${namePart}` : name) : '';
     const id = String(candidate.id ?? '').trim();
@@ -175,7 +211,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       }
       return (
         values
-          .map((value) => normalizeCandidateIdentity(value))
+          .map((value) => stripBrandPrefix(value, candidate.brand))
           /* Alias identity is brand-scoped: the same alias under two brands
            is two models. A brandless candidate keeps the bare alias, which
            is how it can still collide with a branded full name. */
@@ -186,8 +222,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       );
     });
     const slugIdentity = normalizeCandidateIdentity(candidate.slug);
-    const slugPart =
-      brand && slugIdentity.startsWith(brand) ? slugIdentity.slice(brand.length) : slugIdentity;
+    const slugPart = stripBrandPrefix(candidate.slug, candidate.brand);
     const modelId = String(candidate.modelId ?? candidate.model_id ?? '').trim();
     const keys = [identity, fullIdentity, ...aliasNames];
     if (slugIdentity) {

@@ -2237,7 +2237,9 @@
     "spec_segment_full_size": "full-size",
     "spec_segment_supercar": "supercar",
     "spec_segment_off_road": "off-road",
-    "spec_segment_commercial": "commercial"
+    "spec_segment_commercial": "commercial",
+    "share": "Share",
+    "shareCopied": "Link copied"
   },
   "compare": {
     "title": "Compare Vehicles",
@@ -2700,6 +2702,8 @@
     "loginFirst": "Sign in first to sell.",
     "dealerPage": "Dealer page",
     "dealerOffers": "Published offers",
+    "dealerRating": "Dealer rating: {rating}",
+    "exportCsv": "Export CSV",
     "noDealerOffers": "This dealer has no published offers right now.",
     "offerNotFound": "This offer does not exist, expired, or was sold.",
     "myOffers": "My offers",

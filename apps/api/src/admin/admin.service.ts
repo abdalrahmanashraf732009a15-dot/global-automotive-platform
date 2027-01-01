@@ -361,14 +361,18 @@ export class AdminService {
           message: `The reason must name the licence family (${licence.family})`,
         });
       await this.setContext(client, actor, reason, null);
-      await client.query(
-        `UPDATE public.media_assets
+      try {
+        await client.query(
+          `UPDATE public.media_assets
             SET display_status = 'displayed', display_verified_by = $2,
                 display_verified_at = now(), display_reason = $3, display_note = $3,
                 updated_at = now()
-          WHERE id = $1`,
-        [id, actor.id, reason],
-      );
+            WHERE id = $1`,
+          [id, actor.id, reason],
+        );
+      } catch (err) {
+        throw mapDbError(err);
+      }
       return 'displayed';
     }
 
@@ -382,10 +386,14 @@ export class AdminService {
         message: 'Published content needs an approved licence (verified, commercial use, evidence)',
       });
     await this.setContext(client, actor, reason, null);
-    await client.query(
-      `UPDATE public.${spec.table} SET status = 'published', updated_at = now() WHERE id = $1`,
-      [id],
-    );
+    try {
+      await client.query(
+        `UPDATE public.${spec.table} SET status = 'published', updated_at = now() WHERE id = $1`,
+        [id],
+      );
+    } catch (err) {
+      throw mapDbError(err);
+    }
     return 'published';
   }
 

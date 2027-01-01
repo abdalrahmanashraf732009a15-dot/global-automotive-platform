@@ -736,3 +736,29 @@ designs 02/13 and the favorites half of 10, login-throttle account lockout,
 newsletter ownership proof, fitment staging provenance, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `c933c0bf`): the store module mounts only behind
+`FEATURE_STORE` (the unconditional import that would have mounted any
+future store controller in production is gone); generic admin
+display/publish updates map database guard refusals to named errors
+instead of a bare 500; `INCOMPLETE_OFFER` field errors reach the client
+as `details`; guided-field values must be text (an object no longer
+stores as "[object Object]" in the fingerprint), dealer display names
+are trimmed and non-empty, and parts search brand/model/city/query are
+trimmed. Candidate-pool identity strips a separately carried brand only
+at a word boundary, including full-name aliases ("Toyota Corolla" alias
+collides with Toyota + Corolla; MG's MG5 stays distinct from a model
+named "5"). The 595 export accepts decimal count expectations only
+(`0x253`/`5.95e2` refused). Approved designs: share buttons on part
+offer (05), workshop detail (06) and dealer page (07) with copy-link
+fallback, the dealer's stored `rating_avg` displays when present, and
+«عروضي» (03) exports the visible offers as CSV. Unreviewed
+compatibility still never displays as confirmed and never satisfies the
+buyer car filter, approval, or ranking. Still open: exact-head CI,
+publishing settings, production facts (including inactive
+brand/manufacturer rows), migrations 0055-0070, GLB disposition and
+direct `public/` files, visual/moderation preview, the actual 595
+export, absent designs 02/13 and the favorites half of 10, login-throttle
+account lockout, newsletter ownership proof, fitment staging provenance,
+and reviewer merge/publish approval. No batch 184, no pending-ten
+import, no merge/publish.

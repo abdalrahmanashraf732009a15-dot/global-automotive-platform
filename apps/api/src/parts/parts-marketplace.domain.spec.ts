@@ -243,6 +243,9 @@ describe('submission gate details', () => {
     expect(normalizeGuidedFields('spark-plug', { gap: 'x'.repeat(121) }).errors.join(' ')).toMatch(
       /too long/,
     );
+    expect(normalizeGuidedFields('spark-plug', { gap: { value: '0.8' } }).errors.join(' ')).toMatch(
+      /must be text/,
+    );
     expect(
       checkSubmission({
         ...baseOffer,

@@ -391,7 +391,11 @@ export function normalizeGuidedFields(
       errors.push(`unknown guided field for this part type: ${key}`);
       continue;
     }
-    const value = String(raw ?? '').trim();
+    if (raw != null && typeof raw !== 'string') {
+      errors.push(`guided field ${key} must be text`);
+      continue;
+    }
+    const value = (raw ?? '').trim();
     if (!value) continue;
     if (value.length > GUIDED_FIELD_VALUE_MAX) {
       errors.push(`guided field ${key} is too long`);

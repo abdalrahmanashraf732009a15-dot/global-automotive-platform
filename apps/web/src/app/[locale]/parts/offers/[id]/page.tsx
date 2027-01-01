@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { OfferReportButton } from '@/components/OfferReportButton';
+import { ShareButton } from '@/components/ShareButton';
 import { StateBlock } from '@/components/StateBlock';
 import { getPartOffer, listPartTypes } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
@@ -81,6 +82,7 @@ export default async function PartOfferPage({
     <PageShell>
       <article className="market-offer">
         <h1>{s(o.market_name)}</h1>
+        <ShareButton title={s(o.market_name) ?? ''} />
         <p>
           {s(o.manufacturer)} · {s(o.part_model)} · {o.condition === 'used' ? t('used') : t('new')}{' '}
           · {t('completeness', { score: Number(o.completeness ?? 0) })}

@@ -2230,7 +2230,9 @@
     "spec_segment_full_size": "كبيرة",
     "spec_segment_supercar": "سوبر كار",
     "spec_segment_off_road": "طرق وعرة",
-    "spec_segment_commercial": "تجارية"
+    "spec_segment_commercial": "تجارية",
+    "share": "مشاركة",
+    "shareCopied": "اتنسخ الرابط"
   },
   "compare": {
     "title": "قارن السيارات",
@@ -2693,6 +2695,8 @@
     "loginFirst": "لازم تسجل دخول الأول عشان تبيع.",
     "dealerPage": "صفحة التاجر",
     "dealerOffers": "عروض التاجر المنشورة",
+    "dealerRating": "تقييم التاجر: \u2066{rating}\u2069",
+    "exportCsv": "تصدير \u2066CSV\u2069",
     "noDealerOffers": "لا توجد عروض منشورة حاليًا لهذا التاجر.",
     "offerNotFound": "العرض غير موجود أو انتهى أو اتباع.",
     "myOffers": "عروضي",

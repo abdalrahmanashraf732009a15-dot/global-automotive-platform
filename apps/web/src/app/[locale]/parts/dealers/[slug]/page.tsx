@@ -118,8 +118,15 @@ export default async function PartDealerPage({
               ) : null}
               <Link href={`/${locale}/parts/offers/${s(offer.id)}`}>{s(offer.market_name)}</Link>
               <p>
-                {s(offer.manufacturer)} · {s(offer.part_model)} ·{' '}
-                {s(offer.manufacturer_number) ?? s(offer.oem_number)} · {s(offer.city)} ·{' '}
+                {[
+                  s(offer.manufacturer),
+                  s(offer.part_model),
+                  s(offer.manufacturer_number) ?? s(offer.oem_number),
+                  s(offer.city),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}{' '}
+                ·{' '}
                 <strong>
                   {formatPriceAmount(offer.price_amount, locale)}{' '}
                   {s(offer.currency_code) === 'EGP' ? t('currencyEgp') : s(offer.currency_code)}

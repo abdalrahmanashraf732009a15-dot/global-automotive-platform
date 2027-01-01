@@ -221,9 +221,21 @@ export function MyPartOffers() {
       } else if (statusFilter !== 'all' && !(offer.status === statusFilter && !isPastWindow(offer)))
         return false;
       if (!needle) return true;
-      return [offer.market_name, offer.manufacturer, offer.part_model, offer.city, offer.condition]
-        .filter(Boolean)
-        .some((v) => foldSearchText(String(v)).includes(needle));
+      /* Every word may live in a different field («بوجيهات بوش»), and the
+         condition is searched by its displayed label, not the raw enum. */
+      const haystack = foldSearchText(
+        [
+          offer.market_name,
+          offer.manufacturer,
+          offer.part_model,
+          offer.city,
+          offer.condition,
+          offer.condition === 'used' ? t('used') : offer.condition ? t('new') : '',
+        ]
+          .filter(Boolean)
+          .join(' '),
+      );
+      return needle.split(/\s+/).every((word) => haystack.includes(word));
     })
     .sort((a, b) => {
       if (sort === 'completeness') return b.completeness - a.completeness;

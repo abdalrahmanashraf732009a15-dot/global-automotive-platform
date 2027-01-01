@@ -86,7 +86,14 @@ export function ModerationAdmin() {
       const res = await api(`moderation/items?${q}`);
       if (res.status === 403) return setError('forbidden');
       if (!res.ok) return setError('load');
-      setData(await res.json());
+      const body = (await res.json()) as { total: number; items: Item[] };
+      /* Closing the last item on a later page steps back instead of
+         stranding the moderator on an empty page (same as offer reports). */
+      if (body.items.length === 0 && body.total > 0 && page > 1) {
+        setPage(page - 1);
+        return;
+      }
+      setData(body);
     } catch {
       /* A network failure is a load error with a retry, not a skeleton
          that spins forever on an unhandled rejection. */
@@ -103,6 +110,10 @@ export function ModerationAdmin() {
       );
       if (res.ok) {
         const body = (await res.json()) as { items: Report[]; total: number };
+        if (body.items.length === 0 && body.total > 0 && reportsPage > 1) {
+          setReportsPage(reportsPage - 1);
+          return;
+        }
         setReports(body.items);
         setReportsTotal(body.total);
         setReportsError(false);

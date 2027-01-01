@@ -2693,6 +2693,8 @@
     "dealerCity": "مدينة المحل",
     "dealerPhone": "تليفون التاجر",
     "dealerWhatsapp": "واتساب",
+    "dealerAddress": "عنوان التاجر",
+    "dealerDescription": "وصف التاجر",
     "basicFilters": "التصنيف الأساسي والعربيات",
     "addCar": "أضف عربية أخرى",
     "removeCar": "احذف العربية دي",

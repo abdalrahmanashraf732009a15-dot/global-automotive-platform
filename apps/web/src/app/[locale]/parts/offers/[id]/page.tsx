@@ -104,7 +104,9 @@ export default async function PartOfferPage({
         <h1>{s(o.market_name)}</h1>
         <ShareButton title={s(o.market_name) ?? ''} />
         <p>
-          {s(o.manufacturer)} · {s(o.part_model)} · {o.condition === 'used' ? t('used') : t('new')}{' '}
+          {[s(o.manufacturer), s(o.part_model), o.condition === 'used' ? t('used') : t('new')]
+            .filter(Boolean)
+            .join(' · ')}{' '}
           · {t('completeness', { score: Number(o.completeness ?? 0) })}
         </p>
         <p>
@@ -234,16 +236,14 @@ export default async function PartOfferPage({
               <dd>{s(o.manufacture_year)}</dd>
             </>
           ) : null}
-          {Object.entries(guided)
-            .filter(([key]) => guidedLabels.has(key))
-            .map(([key, value]) => (
-              <div key={key}>
-                <dt>
-                  {guidedLabels.get(key)} ({t('trustDealerClaim')})
-                </dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
+          {Object.entries(guided).map(([key, value]) => (
+            <div key={key}>
+              <dt>
+                {guidedLabels.get(key) ?? key} ({t('trustDealerClaim')})
+              </dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
         </dl>
         {s(o.description) ? (
           <p dir="auto">
@@ -298,21 +298,22 @@ export default async function PartOfferPage({
             )}
             {s(o.dealer_city) ? ` · ${s(o.dealer_city)}` : ''}
           </p>
-          {s(o.contact_phone) ? (
+          {s(o.contact_phone) || s(o.dealer_phone) ? (
             <p>
-              <a dir="ltr" href={`tel:${s(o.contact_phone)}`}>
-                {s(o.contact_phone)}
+              <a dir="ltr" href={`tel:${s(o.contact_phone) ?? s(o.dealer_phone)}`}>
+                {s(o.contact_phone) ?? s(o.dealer_phone)}
               </a>
             </p>
           ) : null}
-          {s(o.contact_whatsapp) ? (
+          {s(o.contact_whatsapp) || s(o.dealer_whatsapp) ? (
             <p>
               <a
-                href={`https://wa.me/${String(o.contact_whatsapp).replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+                href={`https://wa.me/${String(o.contact_whatsapp ?? o.dealer_whatsapp).replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
                   `${s(o.market_name) ?? ''} ${s(o.manufacturer) ?? ''} ${s(o.manufacturer_number) ?? s(o.oem_number) ?? ''}`.trim(),
                 )}`}
               >
-                {t('dealerWhatsapp')}: <span dir="ltr">{s(o.contact_whatsapp)}</span>
+                {t('dealerWhatsapp')}:{' '}
+                <span dir="ltr">{s(o.contact_whatsapp) ?? s(o.dealer_whatsapp)}</span>
               </a>
             </p>
           ) : null}

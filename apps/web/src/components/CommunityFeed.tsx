@@ -27,6 +27,8 @@ type ApiComment = {
   id: string;
   body: string;
   created_at: string;
+  status?: string;
+  heldForReview?: boolean;
   author_name?: string | null;
   author_handle?: string | null;
   viewer_mine?: boolean;
@@ -520,15 +522,22 @@ export function CommunityFeed({
       }
       const row = (await res.json()) as ApiComment;
       setAuthNeeded(false);
-      setComments((prev) => ({
-        ...prev,
-        [post.id]: [...(prev[post.id] ?? []), row],
-      }));
-      setPosts((prev) =>
-        (prev ?? []).map((p) =>
-          p.id === post.id ? { ...p, comment_count: p.comment_count + 1 } : p,
-        ),
-      );
+      /* A held comment is not published: appending it (and counting it)
+         showed it as live until refresh, when the published-only read
+         made it vanish. Show the held notice instead, like held posts. */
+      if (row.status === 'held' || row.heldForReview) {
+        if (L.communityHeldForReview) setNotice(L.communityHeldForReview);
+      } else {
+        setComments((prev) => ({
+          ...prev,
+          [post.id]: [...(prev[post.id] ?? []), row],
+        }));
+        setPosts((prev) =>
+          (prev ?? []).map((p) =>
+            p.id === post.id ? { ...p, comment_count: p.comment_count + 1 } : p,
+          ),
+        );
+      }
       setCommentTexts((prev) => ({ ...prev, [post.id]: '' }));
     } catch {
       setError(L.communityActionError ?? null);

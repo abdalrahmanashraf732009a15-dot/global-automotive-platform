@@ -477,3 +477,34 @@ test('the pending ten cannot be selected or counted toward the need', () => {
     assert.throws(() => orderCandidatePool([held], 1), /pending model candidate is held/);
   }
 });
+
+test('brand aliases, Arabic held names and na/test placeholders refuse', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Cruze', dims(), { brand: 'Chevrolet' }),
+          candidate('Cruze', dims(), { brand: 'Chevy' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [candidate('Lacetti', dims(), { brand: 'Chevrolet', nameAr: 'أوبترا' })],
+        1,
+      ),
+    /pending model candidate is held/,
+  );
+  assert.throws(
+    () => orderCandidatePool([candidate('Test Model', dims(), { brand: 'Toyota' })], 1),
+    /placeholder/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool([candidate('Corolla', dims(), { brand: 'Toyota', nameAr: 'مجهول' })], 1),
+    /placeholder/,
+  );
+});

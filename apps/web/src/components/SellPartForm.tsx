@@ -156,6 +156,8 @@ export function SellPartForm({
         'dealerCity',
         'dealerPhone',
         'dealerWhatsapp',
+        'dealerAddress',
+        'dealerDescription',
         'marketName',
         'manufacturer',
         'partModel',
@@ -238,6 +240,8 @@ export function SellPartForm({
           city: get('dealerCity') || undefined,
           phone: get('dealerPhone') || undefined,
           whatsapp: get('dealerWhatsapp') || undefined,
+          address: get('dealerAddress') || undefined,
+          description: get('dealerDescription') || undefined,
         }),
       });
       if (!dealer.ok) throw new Error('dealer');
@@ -315,6 +319,8 @@ export function SellPartForm({
         {field(t('dealerCity'), 'dealerCity')}
         {field(t('dealerPhone'), 'dealerPhone')}
         {field(t('dealerWhatsapp'), 'dealerWhatsapp')}
+        {field(t('dealerAddress'), 'dealerAddress')}
+        {field(t('dealerDescription'), 'dealerDescription')}
       </fieldset>
 
       <fieldset data-sell-step="0" hidden={step !== 0}>
@@ -358,6 +364,9 @@ export function SellPartForm({
               {t('yearFrom')}
               <input
                 type="number"
+                min={1950}
+                max={2100}
+                step={1}
                 value={fit.yearFrom}
                 onChange={(e) =>
                   setFitments(
@@ -370,6 +379,9 @@ export function SellPartForm({
               {t('yearTo')}
               <input
                 type="number"
+                min={1950}
+                max={2100}
+                step={1}
                 value={fit.yearTo}
                 onChange={(e) =>
                   setFitments(
@@ -689,6 +701,8 @@ export function SellPartForm({
               'dealerPhone',
               'dealerWhatsapp',
               'dealerCity',
+              'dealerAddress',
+              'dealerDescription',
               'marketName',
               'manufacturer',
               'partModel',

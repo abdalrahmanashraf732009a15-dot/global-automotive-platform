@@ -33,7 +33,7 @@
  * placing it would invent the very documentation the decision requires.
  */
 
-import { isPendingModel } from './pending-models.mjs';
+import { foldBrandAlias, isPendingModel } from './pending-models.mjs';
 
 export const POOL_NEED_2000 = 1405;
 
@@ -113,11 +113,17 @@ function validateCandidate(candidate, index) {
           'pending',
           'none',
           'unassigned',
+          'na',
+          'test',
           'مجهول',
           'معروف',
         ].includes(token),
       );
-  if (placeholder(candidate?.brand) || placeholder(candidate?.name)) {
+  if (
+    placeholder(candidate?.brand) ||
+    placeholder(candidate?.name) ||
+    placeholder(candidate?.nameAr)
+  ) {
     throw new Error(`candidate ${index}: placeholder brand/name is not a distinct model`);
   }
   for (const field of ['id', 'modelId', 'model_id']) {
@@ -277,7 +283,9 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     const brandTokens = normalizeCandidateTokens(candidate.brand).filter(
       (token) => !CORPORATE_SUFFIXES.has(token),
     );
-    const brand = brandTokens.join('') || normalizeCandidateIdentity(candidate.brand);
+    const brand = foldBrandAlias(
+      brandTokens.join('') || normalizeCandidateIdentity(candidate.brand),
+    );
     /* "Toyota Corolla" with no separate brand and brand Toyota + name
        Corolla are one model; register both spellings of the identity. */
     const namePart = stripBrandPrefix(candidate.name, brandTokens.join(' ') || candidate.brand);
@@ -291,12 +299,12 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       const tokens = normalizeCandidateTokens(value);
       const keys = [normalizeCandidateIdentity(value)];
       for (let i = 1; i < tokens.length; i++) {
-        keys.push(`${tokens.slice(0, i).join('')}/${tokens.slice(i).join('')}`);
+        keys.push(`${foldBrandAlias(tokens.slice(0, i).join(''))}/${tokens.slice(i).join('')}`);
         /* «Toyota Motor Corolla» brandless is Toyota + Corolla: the legal
            suffix inside the brand part is not a second brand either. */
         const brandPart = tokens.slice(0, i).filter((token) => !CORPORATE_SUFFIXES.has(token));
         if (brandPart.length && brandPart.length < i)
-          keys.push(`${brandPart.join('')}/${tokens.slice(i).join('')}`);
+          keys.push(`${foldBrandAlias(brandPart.join(''))}/${tokens.slice(i).join('')}`);
       }
       return keys;
     };
@@ -338,9 +346,11 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
           : null;
       const aliasBrand =
         aliasBrandRaw != null
-          ? normalizeCandidateTokens(aliasBrandRaw)
-              .filter((token) => !CORPORATE_SUFFIXES.has(token))
-              .join('') || normalizeCandidateIdentity(aliasBrandRaw)
+          ? foldBrandAlias(
+              normalizeCandidateTokens(aliasBrandRaw)
+                .filter((token) => !CORPORATE_SUFFIXES.has(token))
+                .join('') || normalizeCandidateIdentity(aliasBrandRaw),
+            )
           : null;
       if (
         alias &&
@@ -447,7 +457,36 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
             );
       for (const value of values) addPendingPair(aliasBrand, value);
     }
-    if (pendingPairs.some(([b, m]) => isPendingModel(b, m))) {
+    /* The held ten in Arabic spelling («شيفروليه/أوبترا», or a Latin name
+       carrying nameAr «أوبترا») are the same held models: the Latin token
+       gate cannot see them, so the Arabic identity fields are checked
+       against the held Arabic names directly. */
+    const PENDING_AR = [
+      'اوبترا',
+      'ايولوس',
+      'فوياجر',
+      'كونتيننتال',
+      'بون',
+      'ارجاجي',
+      'ايهاساكس',
+      'كولت',
+      'بيكاب',
+      'فان',
+    ];
+    const arabicFields = [candidate.nameAr, candidate.name, candidate.brand];
+    for (const alias of candidate.aliases ?? []) {
+      if (typeof alias === 'string') arabicFields.push(alias);
+      else if (alias && typeof alias === 'object')
+        arabicFields.push(alias.nameAr, alias.alias_name_ar, alias.name);
+    }
+    const arabicHeld = arabicFields.some((value) => {
+      if (typeof value !== 'string') return false;
+      const folded = normalizeCandidateIdentity(value);
+      return PENDING_AR.some(
+        (held) => folded === held || (held.length >= 5 && folded.endsWith(held)),
+      );
+    });
+    if (arabicHeld || pendingPairs.some(([b, m]) => isPendingModel(b, m))) {
       throw new Error(
         `pending model candidate is held until the live-595 export resolves it: ${candidate.name}`,
       );

@@ -8,7 +8,7 @@
  * on the importer's machine.
  */
 const SENSITIVE_NAME =
-  /(^key$|^sig$|^sign$|^pwd$|^bearer$|^private$|^hmac$|access[-_]?key|token|secret|password|passphrase|credential|signature|signing|encryption|api[-_]?key|private[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
+  /(^key$|^sig$|^sign$|^pwd$|^bearer$|^private$|^hmac$|^hdnea$|^hdacl$|^akamai[-_]?token$|access[-_]?key|token|secret|password|passphrase|credential|signature|signing|encryption|api[-_]?key|private[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
 const INTERNAL_TLDS = new Set([
   'localhost',
   'local',
@@ -158,6 +158,23 @@ export function isPublicHttpsSourceUrl(value) {
     paramValues.some((value) => /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value))
   )
     return false;
+  /* imgix/Akamai-style signatures ride under innocent names: ?s=<sha256>,
+     ?hash=<hex>, ?code=<hex>. A long hex value under those names is a
+     signature, not a document parameter. */
+  const paramPairs = rawParams.flatMap((raw) =>
+    raw
+      .split(/[&;]/)
+      .map((pair) => pair.split('='))
+      .filter((parts) => parts.length > 1)
+      .map(([name, ...rest]) => [name.toLowerCase(), rest.join('=')]),
+  );
+  if (
+    paramPairs.some(
+      ([name, value]) =>
+        ['s', 'hash', 'code'].includes(name) && /^[0-9a-f]{32,}$/i.test(value.trim()),
+    )
+  )
+    return false;
   /* A nested URL/path in a parameter value is the same leak one level
      down: ?redirect=https://127.0.0.1/admin, ?next=/sig/<value> and
      ?x=Bearer <JWT> must refuse like their top-level spellings. */
@@ -169,6 +186,14 @@ export function isPublicHttpsSourceUrl(value) {
     if (text.startsWith('/')) {
       const parts = text.split(/[/?#]/).filter(Boolean);
       if (parts.some((part) => SENSITIVE_NAME.test(part.split('=')[0]))) return true;
+    }
+    /* A relative nested value is the same leak without the slash:
+       ?next=127.0.0.1/admin and ?next=token/<value> refuse like their
+       absolute spellings. */
+    const relParts = text.split(/[/?#]/).filter(Boolean);
+    if (relParts.length > 1) {
+      if (isPrivateHost(relParts[0])) return true;
+      if (relParts.some((part) => SENSITIVE_NAME.test(part.split('=')[0]))) return true;
     }
     return false;
   };
@@ -233,11 +258,11 @@ export function evidenceUrlsArePublic(value) {
      evidence quote, not the shorthand address 10.1. */
   const shorthand =
     value.match(
-      /\b(?:0|10|127)\.\d{1,3}(?:\.\d{1,3})?(?:\/[^\s"'<>]*|:\d{2,5}(?:\/[^\s"'<>]*)?)/g,
+      /\b(?:0|10|127)\.\d{1,3}(?:\.\d{1,3})?(?:\/[^\s"'<>]*|\?[^\s"'<>]*|:\d{2,5}(?:\/[^\s"'<>]*)?)/g,
     ) ?? [];
   if (shorthand.length) return false;
   if (
-    /\b(?:192\.168|172\.(?:1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}(?:\/[^\s"'<>]*|:\d{2,5}(?:\/[^\s"'<>]*)?)/.test(
+    /\b(?:192\.168|172\.(?:1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}(?:\/[^\s"'<>]*|\?[^\s"'<>]*|:\d{2,5}(?:\/[^\s"'<>]*)?)/.test(
       value,
     )
   )
@@ -264,7 +289,7 @@ export function evidenceUrlsArePublic(value) {
   if (/%2f/i.test(value) && /%3f[^\s]*?(?:token|signature|secret|key)%3d/i.test(value))
     return false;
   if (/\b[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,}%(?:25)?[a-z0-9_-]+/i.test(value)) return false;
-  if (/\b(?:0x[0-9a-f]{6,8}|\d{9,10})(?:\/[^\s"'<>]*)?(?=$|[\s"'<>)\],.;])/i.test(value))
+  if (/\b(?:0x[0-9a-f]{6,8}|\d{9,10}|0[0-7]{8,})(?:\/[^\s"'<>]*)?(?=$|[\s"'<>)\],.;])/i.test(value))
     return false;
   if (/\b(?:postgres|postgresql|mysql|redis|mongodb|ftp|ssh):[^\s/]+\//i.test(value)) return false;
   if (/\b(?:intranet|metadata|localhost|postgres|mysql|redis)(?::\d+)?\//i.test(value))

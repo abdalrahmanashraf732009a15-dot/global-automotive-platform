@@ -1137,3 +1137,33 @@ visual/moderation preview, the actual 595 export, partial designs 09/10/15,
 absent designs 02/13, newsletter ownership proof, fitment staging
 provenance, and reviewer merge/publish approval. No batch 184, no
 pending-ten import, no merge/publish.
+
+Next batch (after `c6ab3365`): a dealer claim now moves the public trust
+badge and unreviewed count only when its author is an approved dealer with a
+live published offer on the same definition — a pending dealer's profile or
+anyone's draft writing the shared definition no longer flips another
+dealer's published offer to «غير مراجع» (the claim stays recorded and
+admin-visible; reviewed/OEM unchanged, and unreviewed compatibility still
+never displays as confirmed or passes the car filter, approval, completeness
+or ranking). The pending ten hold under any suffix («Optra LS» with a
+different stated trim, «Optra Magnum», body variant «Optra Sedan») and under
+brand aliases (Chevy=Chevrolet, VW=Volkswagen, Mercedes=Mercedes-Benz),
+which the candidate pool also folds; Arabic held names («أوبترا» in nameAr)
+hold in the pool. Placeholder lists are unified (na/test/tba/unassigned,
+Arabic مجهول checked in pool nameAr and export aliases). The source-URL gate
+refuses Akamai hdnea/hdacl and imgix-style hex signatures under s/hash/code,
+relative nested private/token values, and shorthand/octal evidence hosts.
+The catalogue importer's frozen counters are required, not optional.
+Approved designs: held comments are not shown as published (08/09), dealer
+address/description are enterable in the sell form and shown in its review
+summary (04/07), guided fields stay readable when labels fail and dealer
+phone/WhatsApp fall back to the profile (05), moderation lists step back
+from an emptied later page (16), my-offers search matches words across
+fields and the displayed condition label (03), compare options carry trim
+(10), fitment years carry the API bounds (04), and empty separators are gone
+from offer/dealer lines (05/07). Still open: exact-head CI, publishing
+settings and client-IP edge behaviour, production facts, migrations
+0055-0073, GLB disposition, visual/moderation preview, the actual 595
+export, partial designs 09/10/15, absent designs 02/13, newsletter ownership
+proof, fitment staging provenance, and reviewer merge/publish approval. No
+batch 184, no pending-ten import, no merge/publish.

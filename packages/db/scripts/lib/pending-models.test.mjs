@@ -19,11 +19,22 @@ test('trim or year folded into the model field still holds', () => {
   assert.equal(isPendingModel('Chevrolet', 'Optra LS', 'LS'), true);
   assert.equal(isPendingModel('Mitsubishi', 'ASX 2024'), true);
   assert.equal(isPendingModel('Bentley', 'Continental GT'), true);
-  assert.equal(isPendingModel('Chevrolet', 'Optra Sedan Deluxe', 'Sedan'), false);
+  /* Any suffix holds until the export resolves the model: a longer
+     folded name is not proof of a distinct model. */
+  assert.equal(isPendingModel('Chevrolet', 'Optra Sedan Deluxe', 'Sedan'), true);
 });
 
 test('Ram Trucks is Ram, not a second brand escaping the hold', () => {
   assert.equal(isPendingModel('Ram Trucks', 'Van'), true);
   assert.equal(isPendingModel('Ram Trucks', 'Ram Van'), true);
   assert.equal(isPendingModel('Ram Trucks', '1500'), false);
+});
+
+test('suffix, body variant and brand alias do not release a held model', () => {
+  assert.equal(isPendingModel('Chevrolet', 'Optra LS', 'LT'), true);
+  assert.equal(isPendingModel('Chevrolet', 'Optra Magnum'), true);
+  assert.equal(isPendingModel('Chevrolet', 'Optra Sedan'), true);
+  assert.equal(isPendingModel('Chevy', 'Optra'), true);
+  assert.equal(isPendingModel('VW', 'Golf'), false);
+  assert.equal(isPendingModel('Toyota', 'Corolla'), false);
 });

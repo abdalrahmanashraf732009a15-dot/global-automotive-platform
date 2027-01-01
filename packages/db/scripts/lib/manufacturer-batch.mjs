@@ -337,10 +337,25 @@ function convertRecord(record, batch) {
       .filter(Boolean);
     if (
       !folded ||
-      ['unknown', 'missing', 'na', 'none', 'tbd', 'pending', 'engine', 'model', 'make'].includes(
-        folded,
-      ) ||
-      tokens.some((token) => ['unknown', 'missing', 'tbd', 'pending', 'none'].includes(token))
+      [
+        'unknown',
+        'missing',
+        'na',
+        'none',
+        'tbd',
+        'tba',
+        'unassigned',
+        'test',
+        'pending',
+        'engine',
+        'model',
+        'make',
+      ].includes(folded) ||
+      tokens.some((token) =>
+        ['unknown', 'missing', 'tbd', 'tba', 'unassigned', 'test', 'pending', 'none'].includes(
+          token,
+        ),
+      )
     ) {
       throw new Error(
         `manufacturer batch: ready record ${record.make} ${record.model} states placeholder ${field} ` +

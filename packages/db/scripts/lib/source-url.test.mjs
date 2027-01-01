@@ -161,3 +161,18 @@ test('measured decimals in evidence are not shorthand addresses', () => {
   assert.equal(evidenceUrlsArePublic('Compression ratio 10.5:1'), true);
   assert.equal(evidenceUrlsArePublic('see 127.1:8080/admin'), false);
 });
+
+test('akamai/imgix signatures and relative nested leaks refuse', () => {
+  for (const url of [
+    'https://cdn.example.com/spec.pdf?hdnea=exp=1~hmac=abc',
+    `https://cdn.example.com/spec.pdf?s=${'a'.repeat(64)}`,
+    `https://cdn.example.com/spec.pdf?hash=${'b'.repeat(40)}`,
+    `https://cdn.example.com/spec.pdf?code=${'c'.repeat(32)}`,
+    'https://example.com/spec?next=127.0.0.1/admin',
+    'https://example.com/spec?next=token/abcdef',
+  ])
+    assert.equal(isPublicHttpsSourceUrl(url), false, url);
+  assert.equal(isPublicHttpsSourceUrl('https://example.com/spec?page=2'), true);
+  assert.equal(evidenceUrlsArePublic('see 127.1?token=abc'), false);
+  assert.equal(evidenceUrlsArePublic('host 017700000001/admin'), false);
+});

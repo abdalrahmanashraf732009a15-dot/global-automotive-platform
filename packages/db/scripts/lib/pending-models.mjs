@@ -47,6 +47,19 @@ function tokens(value) {
     .filter(Boolean);
 }
 
+/* Brand spellings that are the same maker, not a second brand: a held
+   Chevrolet Optra must not escape as «Chevy Optra», and the pool must not
+   count Chevy Cruze beside Chevrolet Cruze. */
+export const BRAND_ALIASES = new Map([
+  ['chevy', 'chevrolet'],
+  ['vw', 'volkswagen'],
+  ['mercedes', 'mercedesbenz'],
+]);
+
+export function foldBrandAlias(brandKey) {
+  return BRAND_ALIASES.get(brandKey) ?? brandKey;
+}
+
 function identityKey(make, model) {
   const makeTokens = tokens(make).filter((token) => !CORPORATE.has(token));
   let modelTokens = tokens(model);
@@ -60,31 +73,32 @@ function identityKey(make, model) {
       modelTokens = modelTokens.slice(1);
     }
   }
-  return `${makeTokens.join('')}/${modelTokens.join('')}`;
+  return `${foldBrandAlias(makeTokens.join(''))}/${modelTokens.join('')}`;
 }
 
 const PENDING_KEYS = new Set(PENDING_MODELS.map(([make, model]) => identityKey(make, model)));
 const PENDING_TOKEN_LISTS = PENDING_MODELS.map(([make, model]) => ({
-  make: tokens(make)
-    .filter((token) => !CORPORATE.has(token))
-    .join(''),
+  make: foldBrandAlias(
+    tokens(make)
+      .filter((token) => !CORPORATE.has(token))
+      .join(''),
+  ),
   model: tokens(model),
 }));
 
 /**
- * True when (make, model) is one of the held ten, however spelled. A trim
- * or model year folded into the model field («Optra LS», «ASX 2024») is the
- * same held model, not a distinct one: the model/trim split is spelling,
- * not identity, so the remainder being exactly the stated trim tokens
- * and/or a year token still holds. A single short suffix with no stated
- * trim («Continental GT») also holds: releasing a genuinely distinct
- * sub-model needs a reviewer-approved exception, not a silent pass.
+ * True when (make, model) is one of the held ten, however spelled. A trim,
+ * model year or body variant folded into the model field («Optra LS»,
+ * «ASX 2024», «Optra Sedan», «Continental GT») is the held model until the
+ * export resolves it, whatever trim the record states beside it.
  */
 export function isPendingModel(make, model, trim) {
   if (PENDING_KEYS.has(identityKey(make, model))) return true;
-  const makeKey = tokens(make)
-    .filter((token) => !CORPORATE.has(token))
-    .join('');
+  const makeKey = foldBrandAlias(
+    tokens(make)
+      .filter((token) => !CORPORATE.has(token))
+      .join(''),
+  );
   let modelTokens = tokens(model);
   const makeTokens = tokens(make).filter((token) => !CORPORATE.has(token));
   if (
@@ -103,20 +117,14 @@ export function isPendingModel(make, model, trim) {
     if (pending.make !== makeKey) continue;
     if (modelTokens.length <= pending.model.length) continue;
     if (!pending.model.every((token, i) => modelTokens[i] === token)) continue;
-    const rest = modelTokens.slice(pending.model.length);
-    const restNoYear = rest.filter((token) => !isYear(token));
-    if (restNoYear.length === 0) return true;
-    if (
-      trimTokens.length &&
-      restNoYear.length === trimTokens.length &&
-      trimTokens.every((token, i) => restNoYear[i] === token)
-    ) {
-      return true;
-    }
-    /* Without a stated trim to compare, a single short suffix token after
-       a held model is treated as a folded trim, not a new model: holding
-       is the fail-closed direction for the pending ten. */
-    if (!trimTokens.length && restNoYear.length === 1 && restNoYear[0].length <= 4) return true;
+    /* Any suffix after a held model holds, whatever the stated trim says:
+       «Optra LS» with trim LT, «Optra Magnum» and the body variant «Optra
+       Sedan» are the held model until the live-595 export resolves it.
+       Releasing a genuinely distinct sub-model needs a reviewer-approved
+       exception, not a suffix-length or trim-match guess. */
+    void trimTokens;
+    void isYear;
+    return true;
   }
   return false;
 }

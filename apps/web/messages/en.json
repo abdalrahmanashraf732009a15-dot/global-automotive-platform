@@ -2700,6 +2700,8 @@
     "dealerCity": "Shop city",
     "dealerPhone": "Dealer phone",
     "dealerWhatsapp": "WhatsApp",
+    "dealerAddress": "Dealer address",
+    "dealerDescription": "Dealer description",
     "basicFilters": "Basic classification and cars",
     "addCar": "Add another car",
     "removeCar": "Remove this car",

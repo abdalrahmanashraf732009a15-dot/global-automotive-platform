@@ -385,6 +385,8 @@ export function validateLiveModelsExport(document, expected = {}) {
             'pending',
             'none',
             'unassigned',
+            'na',
+            'test',
             'مجهول',
             'معروف',
           ].includes(token),
@@ -553,11 +555,29 @@ export function validateLiveModelsExport(document, expected = {}) {
       if (typeof alias.name !== 'string' || !alias.name.trim())
         throw new Error(`alias name missing or blank in live export: ${key}`);
       if (
-        alias.name
-          .trim()
-          .toLowerCase()
-          .split(/[^a-z]+/)
-          .some((token) => ['unknown', 'missing', 'tbd', 'pending', 'none'].includes(token))
+        [alias.name, alias.nameAr]
+          .filter((value) => typeof value === 'string')
+          .some((value) =>
+            value
+              .trim()
+              .toLowerCase()
+              .split(/[^\p{L}\p{N}]+/u)
+              .some((token) =>
+                [
+                  'unknown',
+                  'missing',
+                  'tbd',
+                  'tba',
+                  'unassigned',
+                  'na',
+                  'test',
+                  'pending',
+                  'none',
+                  'مجهول',
+                  'معروف',
+                ].includes(token),
+              ),
+          )
       )
         throw new Error(`alias placeholder identity in live export: ${key}`);
       if (!['market_name', 'export_name', 'former_name', 'spelling_variant'].includes(alias.type))

@@ -66,11 +66,33 @@ const noActiveSellerPenalty = (userIdExpr: string) => `NOT EXISTS (
    Unreviewed dealer claims keep badge/filter rank 1 for explicit labelling,
    but buyer ordering maps that rank to 0: an unreviewed claim must never
    outrank an offer with no qualifying claim merely for existing. */
-const trustRankExpr = (definitionExpr: string, extraConds = '', vetoExtra = '') => `COALESCE((
+/* A dealer claim moves public badge/count only when its author is an
+   approved dealer with a live published offer on the same definition.
+   A pending dealer's profile or anyone's draft writes the shared
+   definition before review; without this, that unreviewed write flipped
+   another dealer's published offer to «غير مراجع» with count 1. The
+   claim stays recorded and admin-visible; it simply is not public yet.
+   Reviewed/OEM fitments are reviewer-raised and need no qualification. */
+const qualifiedClaimExpr = (alias = 'f') => `(${alias}.trust_level <> 'dealer_claim'
+  OR EXISTS (SELECT 1 FROM part_offers co
+              JOIN sellers cs ON cs.id = co.seller_id
+             WHERE co.definition_id = ${alias}.definition_id
+               AND cs.user_id = ${alias}.created_by_user_id
+               AND cs.status = 'approved'
+               AND co.status = 'published' AND co.expires_at > now()
+               AND ${noActiveSellerPenalty('cs.user_id')}))`;
+
+const trustRankExpr = (
+  definitionExpr: string,
+  extraConds = '',
+  vetoExtra = '',
+  qualifyClaims = true,
+) => `COALESCE((
   SELECT max(CASE f.trust_level WHEN 'oem' THEN 3 WHEN 'reviewed' THEN 2 ELSE 1 END)
     FROM part_fitments f
    WHERE f.definition_id = ${definitionExpr}
      AND NOT f.is_reference_only AND NOT f.is_exclusion
+     ${qualifyClaims ? `AND ${qualifiedClaimExpr('f')}` : ''}
      ${extraConds}
      AND NOT EXISTS (
        SELECT 1 FROM part_fitments e
@@ -321,7 +343,8 @@ export class PartsMarketplaceService implements OnModuleInit {
               ${trustRankExpr('d.id', carConds.length ? `AND ${carConds.join(' AND ')} AND NOT EXISTS (SELECT 1 FROM part_fitments e WHERE e.definition_id = d.id AND e.is_exclusion AND NOT e.is_reference_only AND e.trust_level IN ('reviewed', 'oem') AND lower(e.car_brand) = lower(f.car_brand) AND lower(e.car_model) = lower(f.car_model) AND ${exclusionForCar})` : '', carConds.length ? `AND ${exclusionForCar}` : '')} AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                  AND f.trust_level = 'dealer_claim')
+                  AND f.trust_level = 'dealer_claim'
+                  AND ${qualifiedClaimExpr('f')})
                + CASE WHEN NULLIF(btrim(COALESCE(d.other_fitments, '')), '') IS NULL
                       THEN 0 ELSE 1 END)
                 AS unreviewed_fitment_count, /* +1: other_fitments text claim */
@@ -424,9 +447,10 @@ export class PartsMarketplaceService implements OnModuleInit {
         [offer.definition_id],
       ),
       this.db.query<{ unreviewed_count: string }>(
-        `SELECT count(*) AS unreviewed_count FROM part_fitments
-          WHERE definition_id = $1 AND NOT is_reference_only
-            AND trust_level = 'dealer_claim'`,
+        `SELECT count(*) AS unreviewed_count FROM part_fitments f
+          WHERE f.definition_id = $1 AND NOT f.is_reference_only
+            AND f.trust_level = 'dealer_claim'
+            AND ${qualifiedClaimExpr('f')}`,
         [offer.definition_id],
       ),
       this.db.query(
@@ -442,7 +466,8 @@ export class PartsMarketplaceService implements OnModuleInit {
                   WHERE ph.offer_id = o.id ORDER BY ph.sort_order LIMIT 1) AS photo_url,
                 ((SELECT count(*) FROM part_fitments f
                   WHERE f.definition_id = o.definition_id AND NOT f.is_reference_only
-                    AND f.trust_level = 'dealer_claim')
+                    AND f.trust_level = 'dealer_claim'
+                  AND ${qualifiedClaimExpr('f')})
                  + CASE WHEN NULLIF(btrim(COALESCE(
                           (SELECT other_fitments FROM part_definitions WHERE id = o.definition_id),
                           '')), '') IS NULL THEN 0 ELSE 1 END) AS unreviewed_fitment_count
@@ -493,7 +518,8 @@ export class PartsMarketplaceService implements OnModuleInit {
               ${trustRankExpr('d.id')} AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                  AND f.trust_level = 'dealer_claim')
+                  AND f.trust_level = 'dealer_claim'
+                  AND ${qualifiedClaimExpr('f')})
                + CASE WHEN NULLIF(btrim(COALESCE(d.other_fitments, '')), '') IS NULL
                       THEN 0 ELSE 1 END)
                 AS unreviewed_fitment_count,
@@ -1120,7 +1146,7 @@ export class PartsMarketplaceService implements OnModuleInit {
   async reviewQueue(q: ReviewQueueQueryDto = {}) {
     const status = q.status === 'all' ? null : (q.status ?? 'in_review');
     const trustRank = q.trust === 'oem' ? 3 : q.trust === 'reviewed' ? 2 : q.trust ? 1 : null;
-    const trustExpr = trustRankExpr('d.id');
+    const trustExpr = trustRankExpr('d.id', '', '', false);
     const rows = await this.db.query(
       `SELECT o.id, o.status, o.condition, o.quantity, o.price_amount, o.currency_code,
               o.city, o.completeness, o.stricter_review, o.spam_score, o.spam_reasons,

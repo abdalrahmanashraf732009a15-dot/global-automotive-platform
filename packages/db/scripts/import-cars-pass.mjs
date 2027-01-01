@@ -72,7 +72,9 @@ if (!Array.isArray(data.cars)) {
 }
 /* The frozen counters are part of the file's claim about itself: a truncated
    file announcing 3063 while carrying one eligible record must refuse
-   before connecting, not import successfully under a false count. */
+   before connecting, not import successfully under a false count. The
+   counters are required, not optional: a file whose counters were cut off
+   has not made the claim at all and imports nothing. */
 {
   const eligible = data.cars.filter((c) => c.catalogue_eligible === true).length;
   const expected = {
@@ -87,7 +89,7 @@ if (!Array.isArray(data.cars)) {
     ).length,
   };
   for (const [field, value] of Object.entries(expected)) {
-    if (data[field] !== undefined && data[field] !== value) {
+    if (data[field] !== value) {
       console.error(
         `IMPORT FAILED frozen counter ${field} is ${data[field]} but the file carries ${value}`,
       );

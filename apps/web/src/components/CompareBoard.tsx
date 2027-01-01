@@ -387,6 +387,7 @@ export function CompareBoard({
                 {rest.map((v) => (
                   <option key={v.id} value={v.id}>
                     {v.year} {v.make} {v.model}
+                    {v.trim ? ` ${v.trim}` : ''}
                   </option>
                 ))}
               </select>

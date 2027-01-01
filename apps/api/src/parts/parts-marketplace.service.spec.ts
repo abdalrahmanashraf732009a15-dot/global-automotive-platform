@@ -269,6 +269,12 @@ describe('expireStale (the scheduled sweep)', () => {
       '<@ string_to_array(regexp_replace(lower(btrim(f.mounting_position))',
     );
     expect(calls[0].sql).not.toContain('AND f.year_from IS NULL AND f.year_to IS NULL)');
+    /* A pending dealer's or a draft's claim cannot move the public badge
+       or count: dealer_claim qualifies only from an approved dealer with
+       a live published offer on the same definition. */
+    expect(calls[0].sql).toContain('cs.user_id = f.created_by_user_id');
+    expect(calls[0].sql).toContain("cs.status = 'approved'");
+    expect(calls[0].sql).toContain("co.status = 'published' AND co.expires_at > now()");
   });
 });
 

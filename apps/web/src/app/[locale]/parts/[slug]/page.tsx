@@ -44,7 +44,7 @@ export async function generateMetadata({
       languages: { ar: `/ar/parts/${slug}`, en: `/en/parts/${slug}` },
     },
     other: {
-      'parts-not-verified': part.verificationStatus === 'unverified' ? t('notVerified') : '',
+      'parts-not-verified': part.verificationStatus !== 'verified' ? t('notVerified') : '',
     },
   };
 }
@@ -89,7 +89,7 @@ export default async function PartPage({
     <PageShell>
       <article>
         <h1>{name}</h1>
-        {part.verificationStatus === 'unverified' ? (
+        {part.verificationStatus !== 'verified' ? (
           <PartStatusBadge label={t('notVerified')} />
         ) : null}
 

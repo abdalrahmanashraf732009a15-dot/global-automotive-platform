@@ -84,11 +84,24 @@ const STATED_ENGINE_CODES = Object.freeze({
 });
 
 function parsePower(text, id) {
+  /* One positive printed figure only: a sign, a range, a thousands comma
+     or zero must refuse rather than silently become another power. A
+     secondary net figure after a slash stays in power_note as printed. */
+  if (
+    /(?:^|[^\d])[-+]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
+    /\d+(?:[.,]\d+)?\s*[-\u2013]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
+    /\d,\d{3}\s*(?:horsepower|hp|ps|kw)\b/i.test(text)
+  ) {
+    throw new Error(`manufacturer batch: record ${id} power is not one positive figure: "${text}"`);
+  }
   const match = POWER.exec(text);
   if (!match) {
     throw new Error(`manufacturer batch: record ${id} states no readable power figure: "${text}"`);
   }
   const value = Number(match[1].replace(',', '.'));
+  if (!(value > 0)) {
+    throw new Error(`manufacturer batch: record ${id} power is not positive: "${text}"`);
+  }
   const printed = match[2].toLowerCase();
   const unit = printed === 'horsepower' ? 'hp' : printed;
   if (unit === 'kw') {
@@ -169,12 +182,24 @@ function convertRecord(record, batch) {
   try {
     sourceUrl = new URL(record.source_url);
   } catch {}
-  if (sourceUrl?.protocol !== 'https:' || !sourceUrl.hostname) {
+  const sensitiveParams = ['token', 'access_token', 'api_key', 'apikey', 'password', 'secret'];
+  if (
+    sourceUrl?.protocol !== 'https:' ||
+    !sourceUrl.hostname ||
+    sourceUrl.username ||
+    sourceUrl.password ||
+    sensitiveParams.some((param) => sourceUrl.searchParams.has(param))
+  ) {
     throw new Error(
       `manufacturer batch: ready record ${record.make} ${record.model} source is not an https manufacturer document: ${record.source_url}`,
     );
   }
 
+  if (!slug(record.make) || !slug(record.model)) {
+    throw new Error(
+      `manufacturer batch: ready record ${record.make} ${record.model} has no slug identity`,
+    );
+  }
   const trim = typeof record.trim === 'string' && record.trim ? record.trim : null;
   const id = slug([record.make, record.model, trim, record.year].filter(Boolean).join('-'));
   const power = parsePower(record.power, id);
@@ -256,6 +281,22 @@ export function convertManufacturerBatch(batch) {
   if (!batch || !Array.isArray(batch.ready)) {
     throw new Error('manufacturer batch: no ready array; nothing to convert');
   }
+  const knownArrays = new Set([
+    'ready',
+    'partial',
+    'pending_year_evidence',
+    'no_manufacturer_document_found',
+    'configurations_not_counted',
+    'name_unification',
+  ]);
+  for (const [key, value] of Object.entries(batch)) {
+    if (Array.isArray(value) && !knownArrays.has(key)) {
+      throw new Error(`manufacturer batch: unknown record array ${key}; refusing to hide it`);
+    }
+    if (knownArrays.has(key) && key !== 'ready' && value != null && !Array.isArray(value)) {
+      throw new Error(`manufacturer batch: ${key} must be an array when present`);
+    }
+  }
   const cars = batch.ready.map((record) => convertRecord(record, batch));
   const ids = new Set();
   for (const car of cars) {
@@ -280,6 +321,7 @@ export function convertManufacturerBatch(batch) {
         partial: batch.partial?.length ?? 0,
         pending_year_evidence: batch.pending_year_evidence?.length ?? 0,
         no_manufacturer_document_found: batch.no_manufacturer_document_found?.length ?? 0,
+        configurations_not_counted: batch.configurations_not_counted?.length ?? 0,
       },
       ids: cars.map((car) => car.id),
     },

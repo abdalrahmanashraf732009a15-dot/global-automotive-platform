@@ -123,8 +123,8 @@ jobs:
 
       - name: The parts pipeline's own tests
         run: pnpm test:parts
-      - name: The 595 export and candidate-pool contracts
-        run: pnpm --filter @gap/db test:candidate-pool
+      - name: The 595 export, candidate-pool and importer library contracts
+        run: pnpm --filter @gap/db test:candidate-pool && pnpm --filter @gap/db test:importer-lib
       - name: Generation validation refuses invalid rows
         run: pnpm test:generations && pnpm validate:generations
       - name: The service-centre rules

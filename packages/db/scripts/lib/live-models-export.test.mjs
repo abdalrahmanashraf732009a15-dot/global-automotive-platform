@@ -512,3 +512,10 @@ test('validation refuses a model row with missing identity fields', () => {
     assert.throws(() => validateLiveModelsExport(broken), /identity field/);
   }
 });
+
+test('validation refuses a model whose normalized identity is empty', () => {
+  const doc = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z');
+  doc.models[0].model = '---';
+  doc.models[0].modelSlug = '!!!';
+  assert.throws(() => validateLiveModelsExport(doc), /empty normalized identity/);
+});

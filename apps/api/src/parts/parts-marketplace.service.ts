@@ -155,17 +155,25 @@ export class PartsMarketplaceService implements OnModuleInit {
               AND f.year_from IS NULL AND f.year_to IS NULL)`,
       );
     }
-    if (dto.engine) carConds.push(`(f.engine IS NULL OR f.engine ILIKE ${push(like(dto.engine))})`);
-    if (dto.trim) carConds.push(`(f.trim IS NULL OR f.trim ILIKE ${push(like(dto.trim))})`);
+    if (dto.engine)
+      carConds.push(
+        `(f.engine IS NULL OR lower(btrim(f.engine)) = lower(btrim(${push(dto.engine)})))`,
+      );
+    if (dto.trim)
+      carConds.push(`(f.trim IS NULL OR lower(btrim(f.trim)) = lower(btrim(${push(dto.trim)})))`);
     /* A reviewed exclusion with no mounting position excludes the car
        generally, so it vetoes a mounting-filtered search too; only the
        positive proof needs the position itself. (Engine/trim already read
        that way through their IS NULL arms.) */
     const exclusionConds = [...carConds];
     if (dto.mountingPosition) {
-      const p = push(like(dto.mountingPosition));
-      carConds.push(`f.mounting_position ILIKE ${p}`);
-      exclusionConds.push(`(f.mounting_position IS NULL OR f.mounting_position ILIKE ${p})`);
+      const p = push(dto.mountingPosition);
+      /* Exact qualifier, not substring: a reviewed LX fitment must not
+         satisfy an LXS car (or the reverse) under a reviewed badge. */
+      carConds.push(`lower(btrim(f.mounting_position)) = lower(btrim(${p}))`);
+      exclusionConds.push(
+        `(f.mounting_position IS NULL OR lower(btrim(f.mounting_position)) = lower(btrim(${p})))`,
+      );
     }
     if (carConds.length) {
       where.push(

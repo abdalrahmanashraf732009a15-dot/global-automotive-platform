@@ -7,7 +7,15 @@ import { FEATURE_DEFAULTS, features } from './features';
  * back to the order's default instead of switching a hidden surface on by accident.
  */
 
-const KEYS = ['FEATURE_STORE', 'FEATURE_DEALERS', 'FEATURE_WORKSHOPS', 'FEATURE_CONTACT'] as const;
+const KEYS = [
+  'FEATURE_STORE',
+  'FEATURE_DEALERS',
+  'FEATURE_WORKSHOPS',
+  'FEATURE_CONTACT',
+  'NODE_ENV',
+  'VERCEL_ENV',
+  'GAP_PHASE',
+] as const;
 
 describe('features', () => {
   const saved: Record<string, string | undefined> = {};
@@ -56,5 +64,13 @@ describe('features', () => {
     process.env.FEATURE_CONTACT = 'nope';
     // A flag whose default is on stays on: the fallback is the default, not "off".
     expect(features().contact).toBe(true);
+  });
+
+  it('hard-closes store and dealers in production even when variables say true', () => {
+    process.env.FEATURE_STORE = 'true';
+    process.env.FEATURE_DEALERS = 'true';
+    process.env.NODE_ENV = 'production';
+    expect(features().store).toBe(false);
+    expect(features().dealers).toBe(false);
   });
 });

@@ -254,7 +254,11 @@ export function validateLiveModelsExport(document, expected = {}) {
       normalizeModelAlias(model.model),
       normalizeModelAlias(model.modelSlug),
     ]) {
-      if (!identity) continue;
+      if (!identity) {
+        throw new Error(
+          `live export model has an empty normalized identity: ${model.brandSlug}/${model.modelSlug}`,
+        );
+      }
       const key = `${model.brandSlug}/${identity}`;
       const owner = modelIdentityOwner.get(key);
       if (owner && owner !== model.modelSlug)

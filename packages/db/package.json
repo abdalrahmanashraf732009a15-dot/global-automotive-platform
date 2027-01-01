@@ -21,7 +21,8 @@
     "test:translation": "node --import tsx --test tests/translation_*.test.ts",
     "test:importer-kind": "node --test scripts/lib/image-kind.test.mjs",
     "export:live-models": "node scripts/export-live-models.mjs",
-    "test:candidate-pool": "node --test scripts/lib/candidate-pool-order.test.mjs scripts/lib/live-models-export.test.mjs"
+    "test:candidate-pool": "node --test scripts/lib/candidate-pool-order.test.mjs scripts/lib/live-models-export.test.mjs",
+    "test:importer-lib": "node --test scripts/lib/*.test.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

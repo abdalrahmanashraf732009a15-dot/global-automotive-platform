@@ -39,6 +39,20 @@ export function run(
   return result.stdout ?? '';
 }
 
+/** Query parameters libpq lets override the URI's own host/database/user. */
+const OVERRIDING_QUERY_PARAMS = [
+  'host',
+  'hostaddr',
+  'port',
+  'dbname',
+  'user',
+  'password',
+  'passfile',
+  'service',
+  'servicefile',
+  'options',
+];
+
 /**
  * Connection settings for libpq tools without putting credentials in argv
  * (visible in a shared host's process list). The password travels only in
@@ -48,7 +62,20 @@ export function pgConnection(url: string): { database: string; env: NodeJS.Proce
   const parsed = new URL(url);
   const database = decodeURIComponent(parsed.pathname.replace(/^\//, ''));
   if (!database) throw new Error('database URL has no database name');
-  const env: NodeJS.ProcessEnv = { ...process.env, PGDATABASE: database };
+  /* libpq override parameters would silently retarget the tools while the
+     log names this URL; refuse them instead of ignoring them. Inherited
+     PG* settings (PGSERVICE, PGPASSFILE, ...) are stripped for the same
+     reason: the URL alone decides the target. */
+  const overrides = OVERRIDING_QUERY_PARAMS.filter((param) => parsed.searchParams.has(param));
+  if (overrides.length) {
+    throw new Error(
+      `database URL carries libpq override parameter(s) ${overrides.join(', ')}; refusing to guess the target`,
+    );
+  }
+  const env: NodeJS.ProcessEnv = { PGDATABASE: database };
+  for (const [key, value] of Object.entries(process.env)) {
+    if (!key.startsWith('PG')) env[key] = value;
+  }
   const set = (key: string, value: string | null | undefined) => {
     if (value) env[key] = decodeURIComponent(value);
     else delete env[key];
@@ -64,7 +91,6 @@ export function pgConnection(url: string): { database: string; env: NodeJS.Proce
     sslrootcert: 'PGSSLROOTCERT',
     connect_timeout: 'PGCONNECT_TIMEOUT',
     application_name: 'PGAPPNAME',
-    options: 'PGOPTIONS',
   };
   for (const [param, key] of Object.entries(queryEnv)) set(key, parsed.searchParams.get(param));
   return { database, env };
@@ -184,20 +210,6 @@ export function migrationHead(url: string): string | null {
   ).trim();
   return name === '' ? null : name;
 }
-
-/** Query parameters libpq lets override the URI's own host/database/user. */
-const OVERRIDING_QUERY_PARAMS = [
-  'host',
-  'hostaddr',
-  'port',
-  'dbname',
-  'user',
-  'password',
-  'passfile',
-  'service',
-  'servicefile',
-  'options',
-];
 
 /**
  * The same server as `url`, addressing database `name`. Overriding query

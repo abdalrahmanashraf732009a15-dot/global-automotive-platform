@@ -56,7 +56,7 @@ export const GATE_STEPS = [
           'pnpm test:models',
           'pnpm validate:models',
           'pnpm test:parts',
-          'pnpm --filter @gap/db test:candidate-pool',
+          'pnpm --filter @gap/db test:candidate-pool && pnpm --filter @gap/db test:importer-lib',
           'pnpm test:generations',
           'pnpm validate:generations',
           'pnpm test:centers',

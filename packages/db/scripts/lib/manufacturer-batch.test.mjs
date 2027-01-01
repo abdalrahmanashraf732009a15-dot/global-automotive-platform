@@ -29,6 +29,7 @@ test('only the 10 ready records convert; partial and undocumented stay out', () 
     partial: 6,
     pending_year_evidence: 1,
     no_manufacturer_document_found: 4,
+    configurations_not_counted: 0,
   });
   assert.equal(new Set(summary.ids).size, 10);
 });
@@ -134,6 +135,7 @@ test('batch B: only the 2 ready records convert; 11 partial and 12 undocumented 
     partial: 11,
     pending_year_evidence: 0,
     no_manufacturer_document_found: 12,
+    configurations_not_counted: 0,
   });
   assert.deepEqual(convertedB.summary.ids, ['kia-rio-2018', 'hyundai-accent-2018']);
 });
@@ -191,4 +193,22 @@ test('comma figures parse as printed and unstated engine codes stay null', () =>
     mutate(broken.ready[0]);
     assert.throws(() => convertManufacturerBatch(broken));
   }
+});
+
+test('malformed power, slugless identity and credentialed source are refused', () => {
+  for (const power of ['-5 hp', '0 hp', '100-120 hp', '1,000 hp']) {
+    const broken = structuredClone(batch);
+    broken.ready[0].power = power;
+    assert.throws(() => convertManufacturerBatch(broken), /power/, power);
+  }
+  const slugless = structuredClone(batch);
+  slugless.ready[0].make = '!!!';
+  slugless.ready[0].model = '???';
+  assert.throws(() => convertManufacturerBatch(slugless), /no slug identity/);
+  const credentialed = structuredClone(batch);
+  credentialed.ready[0].source_url = 'https://example.com/doc?token=abc';
+  assert.throws(() => convertManufacturerBatch(credentialed), /https manufacturer document/);
+  const hidden = structuredClone(batch);
+  hidden.held_records = [{ make: 'X' }];
+  assert.throws(() => convertManufacturerBatch(hidden), /unknown record array/);
 });

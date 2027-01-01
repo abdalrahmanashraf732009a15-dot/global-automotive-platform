@@ -45,9 +45,13 @@ if (unknownFlags.length) {
   console.error(`unknown flag(s): ${unknownFlags.join(', ')} (only --convert-only is supported)`);
   process.exit(2);
 }
+const positional = args.filter((arg) => !arg.startsWith('--'));
+if (positional.length > 1 || new Set(args).size !== args.length) {
+  console.error('usage: import-manufacturer-batch.mjs [--convert-only] [batch.json]');
+  process.exit(2);
+}
 const CONVERT_ONLY = args.includes('--convert-only');
-const BATCH_FILE =
-  args.find((arg) => !arg.startsWith('--')) ?? 'data/models/manufacturer-batch-2026-12-31.json';
+const BATCH_FILE = positional[0] ?? 'data/models/manufacturer-batch-2026-12-31.json';
 const CONVERTED_FILE = BATCH_FILE.replace(/\.json$/, '.cars-pass.json');
 if (CONVERTED_FILE === BATCH_FILE) {
   console.error('batch file must end in .json so the converted file cannot overwrite it');

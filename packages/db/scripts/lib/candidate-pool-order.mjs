@@ -111,8 +111,18 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
   if (!Number.isInteger(need) || need < 0) {
     throw new Error('need must be a non-negative integer');
   }
+  const identities = new Set();
   const annotated = candidates.map((candidate, index) => {
     validateCandidate(candidate, index);
+    const identity = String(candidate.id ?? candidate.name ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+    if (!identity) throw new Error(`candidate ${index}: a stable id or name is required`);
+    if (identities.has(identity)) {
+      throw new Error(`duplicate candidate identity in pool: ${candidate.id ?? candidate.name}`);
+    }
+    identities.add(identity);
     const tier = candidateTier(candidate);
     return { ...candidate, tier, tierName: TIER_NAMES[tier], poolIndex: index };
   });

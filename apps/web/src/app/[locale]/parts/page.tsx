@@ -420,7 +420,7 @@ export default async function PartsPage({
                     {catKey && t.has(catKey as never) ? t(catKey as never) : part.categoryName} ·{' '}
                     {part.sku}
                   </p>
-                  {part.verificationStatus === 'unverified' ? (
+                  {part.verificationStatus !== 'verified' ? (
                     <PartStatusBadge label={t('notVerified')} />
                   ) : null}
                 </li>

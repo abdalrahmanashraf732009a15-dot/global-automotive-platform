@@ -81,3 +81,15 @@ test('undocumented impossible and unaccounted counts are refused, not invented',
     /dimensions resolution is required/,
   );
 });
+
+test('duplicate or identityless candidates cannot inflate the pool', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Toyota Corolla', dims()),
+        candidate('Toyota-Corolla', dims()),
+      ]),
+    /duplicate candidate identity/,
+  );
+  assert.throws(() => orderCandidatePool([{ dimensions: dims() }]), /stable id or name/);
+});

@@ -38,7 +38,18 @@ import { mapDrivetrainCode, mapFuelType, mapSegment } from './lib/car-spec-schem
 import { normalizeTransmission } from '../../../scripts/ingestion/normalize-transmission.ts';
 
 const args = process.argv.slice(2);
-const FILE = args.find((arg) => !arg.startsWith('--')) ?? 'apps/web/src/data/cars-pass.json';
+const unknownFlags = args.filter(
+  (arg) => arg.startsWith('--') && arg !== '--require-source-generation',
+);
+const positional = args.filter((arg) => !arg.startsWith('--'));
+if (unknownFlags.length || positional.length > 1 || new Set(args).size !== args.length) {
+  console.error(
+    'usage: import-cars-pass.mjs [--require-source-generation] [file.json] ' +
+      '(unknown, duplicate or extra arguments are refused, never ignored)',
+  );
+  process.exit(2);
+}
+const FILE = positional[0] ?? 'apps/web/src/data/cars-pass.json';
 /* The strict path: a row with no source generation refuses the import instead of being
    marked incomplete. Off by default (META-008 BR03), because the catalogue's rows are
    sourced for everything except their generation today, and a run that refuses every row

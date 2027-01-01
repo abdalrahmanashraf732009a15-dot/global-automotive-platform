@@ -234,6 +234,7 @@ export function CompareBoard({
           <input
             type="checkbox"
             checked={onlyDiff}
+            disabled={cars.length < 2}
             onChange={(e) => setOnlyDiff(e.target.checked)}
           />
           <span>{labels.highlight}</span>
@@ -267,10 +268,15 @@ export function CompareBoard({
               {labels.clear}
             </button>
           ) : null}
-          <button type="button" className="btn ghost" onClick={share}>
+          <button type="button" className="btn ghost" onClick={share} disabled={cars.length === 0}>
             {copied ? labels.copied : labels.share}
           </button>
-          <button type="button" className="btn ghost" onClick={() => window.print()}>
+          <button
+            type="button"
+            className="btn ghost"
+            onClick={() => window.print()}
+            disabled={cars.length === 0}
+          >
             {labels.print}
           </button>
         </div>

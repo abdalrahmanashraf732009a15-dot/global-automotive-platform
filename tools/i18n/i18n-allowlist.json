@@ -34,8 +34,20 @@
     {
       "file": "apps/web/src/components/StudioApproved.tsx",
       "rule": "jsx-text",
-      "text": "VISION 3D",
-      "reason": "The studio's brand lockup in the chooser bar: the VISION wordmark plus the 3D mark, identical in both locales and never translated."
+      "text": "VISION",
+      "reason": "The studio wordmark in both bars. The product name stays VISION in both locales and is never translated."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-text",
+      "text": "3D Studio",
+      "reason": "The studio brand lockup beside the VISION wordmark in both bars, identical in both locales and never translated."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-expression",
+      "text": " MB",
+      "reason": "The megabyte unit suffix beside a Latin-digit file size in a dir=ltr cell; the unit symbol is identical in both locales."
     },
     {
       "file": "apps/web/src/components/StudioApproved.tsx",

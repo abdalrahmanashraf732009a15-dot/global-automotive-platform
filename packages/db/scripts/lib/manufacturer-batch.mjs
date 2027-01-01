@@ -100,7 +100,7 @@ function parsePower(text, id) {
      "150 to 200 hp" and "not 200 hp" state a bound or a denial, and storing
      200 would invent the exact power the document declined to state. */
   if (
-    /\b(?:up to|over|under|approx\w*|about|around|circa|estimated?|nearly|more than|less than|at least|at most|between|not|no|without|anti)\b[^.]*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(
+    /\b(?:up to|over|under|approx\w*|about|around|circa|estimated?|nearly|more than|less than|at least|at most|between|not|no|without|anti(?!-lock\b))\b[^.]*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(
       text,
     ) ||
     /(?:^|[^\d])~\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
@@ -208,14 +208,19 @@ function parseEngine(record) {
           : null,
     cylinders: cylinders > 0 ? cylinders : null,
     layout: null,
-    /* "gasoline" is the same fuel named in the maker's other English. */
-    fuel_type: /petrol|gasoline/i.test(
-      text
-        .replace(/\b(?:non|not|anti|no)[-\s]?(?:petrol|gasoline)\b/gi, '')
-        .replace(/\b(?:petrol|gasoline)-free\b/gi, ''),
-    )
-      ? 'petrol'
-      : null,
+    /* Stated fuel only, negations stripped first: "non-hybrid petrol" is
+       petrol, "petrol-free electric" is electric, a bare "Diesel" is diesel
+       (it used to fall to null and be reported missing though stated). */
+    fuel_type: (() => {
+      const cleaned = text
+        .replace(/\b(?:non|not|anti|no)[-\s]?(?:petrol|gasoline|diesel|electric|hydrogen)\b/gi, '')
+        .replace(/\b(?:petrol|gasoline|diesel|electric|hydrogen)-free\b/gi, '');
+      if (/\bdiesel\b/i.test(cleaned)) return 'diesel';
+      if (/\bhydrogen\b/i.test(cleaned)) return 'hydrogen';
+      if (/\belectric\b/i.test(cleaned)) return 'electric';
+      if (/petrol|gasoline/i.test(cleaned)) return 'petrol';
+      return null;
+    })(),
     hybrid: /hybrid|e-motor/i.test(
       `${text} ${record.trim ?? ''}`
         .replace(/\b(?:non|not|anti|no)[-\s]?hybrid\b/gi, '')
@@ -259,6 +264,11 @@ function convertRecord(record, batch) {
   if (!slug(record.make) || !slug(record.model)) {
     throw new Error(
       `manufacturer batch: ready record ${record.make} ${record.model} has no slug identity`,
+    );
+  }
+  if (record.trim != null && typeof record.trim !== 'string') {
+    throw new Error(
+      `manufacturer batch: ready record ${record.make} ${record.model} trim is not text`,
     );
   }
   const trim = typeof record.trim === 'string' && record.trim.trim() ? record.trim.trim() : null;
@@ -350,9 +360,17 @@ export function convertManufacturerBatch(batch) {
     'configurations_not_counted',
     'name_unification',
   ]);
+  const knownMeta = new Set(['batch', 'gate', 'status', 'reading_date', 'name_unification_note']);
   for (const [key, value] of Object.entries(batch)) {
-    if (Array.isArray(value) && !knownArrays.has(key)) {
-      throw new Error(`manufacturer batch: unknown record array ${key}; refusing to hide it`);
+    if (
+      value != null &&
+      typeof value === 'object' &&
+      !knownArrays.has(key) &&
+      !knownMeta.has(key)
+    ) {
+      /* held_records: {records:[...]} hid a held twin from the gate exactly
+         like an unknown array did; any unknown container refuses. */
+      throw new Error(`manufacturer batch: unknown record container ${key}; refusing to hide it`);
     }
     if (knownArrays.has(key) && key !== 'ready' && value != null && !Array.isArray(value)) {
       throw new Error(`manufacturer batch: ${key} must be an array when present`);

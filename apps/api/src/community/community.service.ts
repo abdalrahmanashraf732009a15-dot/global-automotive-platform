@@ -303,11 +303,14 @@ export class CommunityService {
     return rows[0];
   }
 
-  async unsubscribe(email: string) {
-    await this.db.query(
-      `UPDATE newsletter_subscriptions SET status='unsubscribed', updated_at=now() WHERE email=$1`,
-      [email.toLowerCase()],
-    );
-    return { unsubscribed: true };
+  async unsubscribe(_email: string): Promise<never> {
+    /* No ownership proof exists for an address (no mailer, no signed link),
+       so accepting an email alone let anyone unsubscribe anyone else. The
+       route stays declared but refuses until a signed-token flow exists;
+       nothing in the web UI calls it. */
+    throw new ForbiddenException({
+      code: 'NEWSLETTER_UNSUBSCRIBE_UNVERIFIED',
+      message: 'unsubscribe requires a signed link sent to the subscriber',
+    });
   }
 }

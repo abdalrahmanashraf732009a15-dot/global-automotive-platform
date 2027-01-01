@@ -316,7 +316,6 @@ export function GarageBoard({
   const stats: [string, number][] = [
     [L.statVehicles, data.counts.vehicles],
     [L.statBuilds, data.counts.builds],
-    [L.statFavorites, data.counts.favorites],
     [L.statSaves, data.counts.communitySaves],
   ];
   const tabs: [Tab, string][] = [

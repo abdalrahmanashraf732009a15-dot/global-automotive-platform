@@ -70,7 +70,7 @@
  * surface or public registration is open in that deployment. The bump clears
  * any v3 copy that could otherwise answer offline with yesterday's flag state.
  */
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const PRECACHE = `vision-precache-${CACHE_VERSION}`;
 const RUNTIME = `vision-runtime-${CACHE_VERSION}`;
 const CURRENT_CACHES = new Set([PRECACHE, RUNTIME]);
@@ -281,6 +281,16 @@ async function staleWhileRevalidate(request, event) {
             const response = await fetch(request).catch(() => null);
             if (response && storable(response))
                 await put(RUNTIME, request, await complete(response));
+            else if (response &&
+                (response.status === 404 ||
+                    response.status === 410 ||
+                    /\b(?:private|no-store)\b/i.test(response.headers.get('cache-control') ?? ''))) {
+                /* A decisive refusal means the asset was removed or withheld;
+                   keeping the stale copy would serve it forever. Network failure
+                   (response === null) is the only case that keeps it for offline. */
+                const cache = await caches.open(RUNTIME);
+                await cache.delete(request, { ignoreVary: true });
+            }
             else
                 await touch(request);
         })().catch(() => undefined));

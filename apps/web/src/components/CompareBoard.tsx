@@ -525,23 +525,11 @@ export function CompareBoard({
                       <Link className="btn ghost" href={garageAddHref(locale, c)}>
                         {labels.garage}
                       </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        className="btn ghost"
-                        disabled
-                        title={labels.garageNote}
-                      >
-                        {labels.garage}
-                      </button>
-                    )}
+                    ) : null}
                     {/* Finance stays closed: no prices, rates or instalments
                         exist to compare until a verified source and a
                         separate decision open it. The reason is visible
                         text, not only a hover title. */}
-                    <button type="button" className="btn ghost" disabled title={labels.financeNote}>
-                      {labels.financed}
-                    </button>
                     <p className="cmp-action-note">
                       {garageOpen ? labels.garageOpenNote : labels.garageNote}
                     </p>

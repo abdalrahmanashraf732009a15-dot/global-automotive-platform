@@ -32,10 +32,10 @@ export class MetricsController {
        phase; production fails closed instead of exposing metrics because
        an operator forgot the token. Comparison is constant-time. */
     const expected = this.cfg.metricsScrapeToken;
-    if (!expected && this.cfg.phase === 'public') {
+    if (!expected && (this.cfg.phase === 'public' || this.cfg.phase === 'preview')) {
       throw new UnauthorizedException({
         code: 'METRICS_UNAUTHORIZED',
-        message: 'metrics scrape token required in production',
+        message: 'metrics scrape token required outside local development',
       });
     }
     if (expected) {

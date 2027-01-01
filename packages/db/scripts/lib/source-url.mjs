@@ -118,16 +118,38 @@ export function isPublicHttpsSourceUrl(value) {
   }
   if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) return false;
   if (!isPublicHostShape(url.hostname)) return false;
-  const fragmentParams = new URLSearchParams(url.hash.replace(/^#/, ''));
-  return ![...url.searchParams.keys(), ...fragmentParams.keys()].some((param) =>
-    SENSITIVE_NAME.test(param),
-  );
+  /* Some servers split parameters on ';' too, so a credential after one
+     must refuse exactly like one after '&'. */
+  const paramNames = (raw) =>
+    raw
+      .split(/[&;]/)
+      .map((pair) => pair.split('=')[0])
+      .filter(Boolean)
+      .map((name) => {
+        try {
+          return decodeURIComponent(name.replace(/\+/g, ' '));
+        } catch {
+          return name;
+        }
+      });
+  return ![
+    ...paramNames(url.search.replace(/^\?/, '')),
+    ...paramNames(url.hash.replace(/^#/, '')),
+  ].some((param) => SENSITIVE_NAME.test(param));
 }
 
 /** Every http(s) URL embedded in a free-text evidence quote must pass the same gate. */
 export function evidenceUrlsArePublic(value) {
   if (value == null) return true;
   if (typeof value !== 'string') return false;
-  const urls = value.match(/https?:\/\/[^\s"'<>]+/gi) ?? [];
-  return urls.every((url) => isPublicHttpsSourceUrl(url.replace(/[),.;]+$/, '')));
+  /* Any scheme, not only http(s): ftp://127.0.0.1/admin in an evidence
+     quote is the same internal address wearing another scheme, and a bare
+     private IP/host is not made public by lacking one. */
+  const urls = value.match(/[a-z][a-z0-9+.-]*:\/\/[^\s"'<>]+/gi) ?? [];
+  if (!urls.every((url) => isPublicHttpsSourceUrl(url.replace(/[),.;]+$/, '')))) return false;
+  const bare = value.match(/\b\d{1,3}(?:\.\d{1,3}){3}(?:\/[^\s"'<>]*)?/g) ?? [];
+  if (bare.some((ip) => isPrivateHost(ip.split('/')[0]))) return false;
+  if (/\b(?:localhost|[a-z0-9-]+\.(?:local|internal|intranet|corp|lan|home))\b/i.test(value))
+    return false;
+  return true;
 }

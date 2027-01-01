@@ -98,7 +98,7 @@
         "displacement_l": null,
         "cylinders": null,
         "layout": null,
-        "fuel_type": null,
+        "fuel_type": "electric",
         "hybrid": null
       },
       "power_hp": 429,
@@ -115,7 +115,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": null,
+      "fuel_type": "electric",
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -153,7 +153,6 @@
         "trim",
         "engine.displacement_cc",
         "engine.cylinders",
-        "fuel_type",
         "torque_nm"
       ],
       "catalogue_eligible": true

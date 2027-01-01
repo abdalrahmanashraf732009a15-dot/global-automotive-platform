@@ -255,3 +255,22 @@ test('non-array aliases fail closed instead of being ignored', () => {
     /aliases must be an array/,
   );
 });
+
+test('non-text identity refuses and id/modelId namespaces do not collide', () => {
+  assert.throws(
+    () => orderCandidatePool([candidate({}, dims(), { brand: 'Toyota' })]),
+    /name must be non-empty text/,
+  );
+  assert.throws(
+    () => orderCandidatePool([candidate('Corolla', dims(), { brand: 123 })]),
+    /brand must be non-empty text/,
+  );
+  const ordered = orderCandidatePool(
+    [
+      candidate('Corolla', dims(), { brand: 'Toyota', id: 'model:abc' }),
+      candidate('Camry', dims(), { brand: 'Toyota', modelId: 'abc' }),
+    ],
+    2,
+  );
+  assert.equal(ordered.poolSize, 2);
+});

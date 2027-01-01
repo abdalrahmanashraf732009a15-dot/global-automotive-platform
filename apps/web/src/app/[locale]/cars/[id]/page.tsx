@@ -630,12 +630,7 @@ export default async function Car({ params }: P) {
                 <p className="car-rail-line">{t('garageOpenNote')}</p>
               </>
             ) : (
-              <>
-                <span className="btn primary" aria-disabled="true" title={t('garageNote')}>
-                  {t('addGarage')}
-                </span>
-                <p className="car-rail-line">{t('garageNote')}</p>
-              </>
+              <p className="car-rail-line">{t('garageNote')}</p>
             )}
             <Link className="btn ghost" href={compareHref(locale, [car.id])}>
               {t('compare')}
@@ -646,6 +641,7 @@ export default async function Car({ params }: P) {
             >
               {t('customize')}
             </Link>
+            <p className="car-rail-line">{t('studioGenericNote')}</p>
           </div>
 
           <p className="car-rail-line">

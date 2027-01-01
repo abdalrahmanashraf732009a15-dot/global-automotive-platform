@@ -176,3 +176,19 @@ test('a signed or plain-http source and an impossible retrieved date are refused
     assert.equal(read.ok, false, JSON.stringify(generation));
   }
 });
+
+test('end year binds without a start year and future retrieval refuses', () => {
+  const ended = {
+    ...SOURCED,
+    start_year: null,
+    end_year: 2020,
+    in_production: false,
+  };
+  assert.equal(readGeneration(row({ generation: ended }), { currentYear: CURRENT_YEAR }).ok, false);
+  assert.equal(
+    readGeneration(row({ generation: { ...SOURCED, retrieved_at: '2999-01-01' } }), {
+      currentYear: CURRENT_YEAR,
+    }).ok,
+    false,
+  );
+});

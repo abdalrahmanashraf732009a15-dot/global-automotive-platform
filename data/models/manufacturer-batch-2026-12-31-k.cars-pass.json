@@ -326,7 +326,7 @@
         "displacement_l": 1.997,
         "cylinders": 4,
         "layout": null,
-        "fuel_type": null,
+        "fuel_type": "diesel",
         "hybrid": null
       },
       "power_hp": 163,
@@ -343,7 +343,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": null,
+      "fuel_type": "diesel",
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -379,7 +379,6 @@
         "market",
         "image",
         "trim",
-        "fuel_type",
         "torque_nm"
       ],
       "catalogue_eligible": true
@@ -400,7 +399,7 @@
         "displacement_l": 1.997,
         "cylinders": 4,
         "layout": null,
-        "fuel_type": null,
+        "fuel_type": "diesel",
         "hybrid": null
       },
       "power_hp": 163,
@@ -417,7 +416,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": null,
+      "fuel_type": "diesel",
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -453,7 +452,6 @@
         "market",
         "image",
         "trim",
-        "fuel_type",
         "torque_nm"
       ],
       "catalogue_eligible": true
@@ -474,7 +472,7 @@
         "displacement_l": null,
         "cylinders": null,
         "layout": null,
-        "fuel_type": null,
+        "fuel_type": "electric",
         "hybrid": null
       },
       "power_hp": 400,
@@ -491,7 +489,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": null,
+      "fuel_type": "electric",
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -529,7 +527,6 @@
         "trim",
         "engine.displacement_cc",
         "engine.cylinders",
-        "fuel_type",
         "torque_nm"
       ],
       "catalogue_eligible": true

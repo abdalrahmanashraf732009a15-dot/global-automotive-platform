@@ -758,3 +758,24 @@ test('same-model alias fields give one verdict in either order', () => {
     assert.doesNotThrow(() => validateLiveModelsExport(document));
   }
 });
+
+test('empty migration list and non-text identity fields refuse', () => {
+  const base = () =>
+    buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', {
+      sourceLabel: 'live-catalogue',
+      environment: 'production',
+      commit: 'a'.repeat(40),
+      migrationHead: '0064_example',
+      appliedMigrations: ['0064_example'],
+    });
+  const empty = base();
+  empty.appliedMigrations = [];
+  empty.migrationHead = null;
+  assert.throws(() => validateLiveModelsExport(empty), /appliedMigrations/);
+  const segment = base();
+  segment.models[0].segment = {};
+  assert.throws(() => validateLiveModelsExport(segment), /segment is not text/);
+  const body = base();
+  body.models[0].bodyStyle = ['suv'];
+  assert.throws(() => validateLiveModelsExport(body), /bodyStyle is not text/);
+});

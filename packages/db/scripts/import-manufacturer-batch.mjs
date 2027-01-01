@@ -33,7 +33,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { lstatSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { slug } from './lib/engine-identity.mjs';
@@ -55,7 +55,9 @@ if (positional.length > 1 || new Set(args).size !== args.length) {
   process.exit(2);
 }
 const CONVERT_ONLY = args.includes('--convert-only');
-const BATCH_FILE = positional[0] ?? 'data/models/manufacturer-batch-2026-12-31.json';
+/* Absolute, so the importer child (cwd=repo root) reads the file this run
+   converted, not a same-named relative path under the root. */
+const BATCH_FILE = resolve(positional[0] ?? 'data/models/manufacturer-batch-2026-12-31.json');
 const CONVERTED_FILE = BATCH_FILE.replace(/\.json$/, '.cars-pass.json');
 if (CONVERTED_FILE === BATCH_FILE) {
   console.error('batch file must end in .json so the converted file cannot overwrite it');

@@ -106,7 +106,23 @@ export default withNextIntl(
      */
     async rewrites() {
       return {
-        beforeFiles: [{ source: '/cars/:path*', destination: '/api/media/cars/:path*' }],
+        beforeFiles: [
+          { source: '/cars/:path*', destination: '/api/media/cars/:path*' },
+          /* The same direct-URL hole for the withheld public groups:
+             section cards, AI renders (and their manifest), world map. */
+          {
+            source: '/images/sections/:path*',
+            destination: '/api/media/public/images/sections/:path*',
+          },
+          {
+            source: '/images/vehicles/ai/:path*',
+            destination: '/api/media/public/images/vehicles/ai/:path*',
+          },
+          {
+            source: '/images/maps/world-ne-110m.svg',
+            destination: '/api/media/public/images/maps/world-ne-110m.svg',
+          },
+        ],
         afterFiles: [],
         fallback: [],
       };

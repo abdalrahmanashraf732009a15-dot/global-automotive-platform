@@ -17,6 +17,14 @@ describe('metrics scrape gate', () => {
     expect(controller(null).scrape({ headers: {} })).toBe('');
   });
 
+  it('fails closed in preview too: its URL is reachable from the internet', () => {
+    expect(() => controller(null, 'preview').scrape({ headers: {} })).toThrow(
+      expect.objectContaining({
+        response: expect.objectContaining({ code: 'METRICS_UNAUTHORIZED' }),
+      }),
+    );
+  });
+
   it('fails closed in the public phase when no token is configured', () => {
     expect(() => controller(null, 'public').scrape({ headers: {} })).toThrow(
       expect.objectContaining({

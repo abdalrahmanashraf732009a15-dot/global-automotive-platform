@@ -343,6 +343,10 @@ export function validateLiveModelsExport(document, expected = {}) {
   for (const model of document.models) {
     for (const alias of model.aliases ?? []) {
       const key = `${model.brandSlug}/${model.modelSlug}/${alias.name ?? ''}/${alias.nameAr ?? ''}/${alias.type ?? ''}/${alias.market ?? ''}`;
+      for (const field of ['nameAr', 'market', 'normalizedName', 'normalizedNameAr']) {
+        if (alias[field] != null && typeof alias[field] !== 'string')
+          throw new Error(`alias ${field} is not text or null in live export: ${key}`);
+      }
       if (typeof alias.name !== 'string' || !alias.name.trim())
         throw new Error(`alias name missing or blank in live export: ${key}`);
       if (!['market_name', 'export_name', 'former_name', 'spelling_variant'].includes(alias.type))
@@ -395,6 +399,12 @@ export function validateLiveModelsExport(document, expected = {}) {
             `Arabic alias collides with a model name/slug in live export: ${normalizedArKey}`,
           );
       }
+    }
+    for (const field of ['bodyStyle', 'segment']) {
+      if (model[field] != null && typeof model[field] !== 'string')
+        throw new Error(
+          `live export ${field} is not text or null for ${model.brandSlug}/${model.modelSlug}`,
+        );
     }
     if (
       !Number.isInteger(model.unknownYearConfigurations ?? 0) ||
@@ -468,6 +478,7 @@ export function validateLiveModelsExport(document, expected = {}) {
   if (applied !== null && applied !== undefined) {
     if (
       !Array.isArray(applied) ||
+      applied.length === 0 ||
       applied.some((name) => typeof name !== 'string' || !/^\d{4}_[a-z0-9_]+$/.test(name)) ||
       applied.some((name, i) => i > 0 && name <= applied[i - 1])
     )

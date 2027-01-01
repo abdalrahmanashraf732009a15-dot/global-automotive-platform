@@ -249,7 +249,7 @@ test('malformed power, slugless identity and credentialed source are refused', (
   assert.equal(converted.engine.displacement_cc, null);
   const hidden = structuredClone(batch);
   hidden.held_records = [{ make: 'X' }];
-  assert.throws(() => convertManufacturerBatch(hidden), /unknown record array/);
+  assert.throws(() => convertManufacturerBatch(hidden), /unknown record container/);
 });
 
 test('qualified or contradictory power and alternative engines state nothing invented', () => {
@@ -351,4 +351,19 @@ test('malformed held records fail closed instead of being ignored', () => {
     broken.partial = [held];
     assert.throws(() => convertManufacturerBatch(broken), /held record in partial/);
   }
+});
+
+test('stated diesel/electric fuel is kept, held containers and non-text trim refuse', () => {
+  const diesel = structuredClone(batch);
+  diesel.ready[0].engine = '2.0L Diesel';
+  assert.equal(convertManufacturerBatch(diesel).file.cars[0].fuel_type, 'diesel');
+  const electric = structuredClone(batch);
+  electric.ready[0].engine = 'petrol-free electric motor';
+  assert.equal(convertManufacturerBatch(electric).file.cars[0].fuel_type, 'electric');
+  const held = structuredClone(batch);
+  held.held_records = { records: [structuredClone(held.ready[0])] };
+  assert.throws(() => convertManufacturerBatch(held), /unknown record container held_records/);
+  const trim = structuredClone(batch);
+  trim.ready[0].trim = 123;
+  assert.throws(() => convertManufacturerBatch(trim), /trim is not text/);
 });

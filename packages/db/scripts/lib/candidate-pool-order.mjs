@@ -46,6 +46,18 @@ const COUNT_FIELDS = [
 
 function validateCandidate(candidate, index) {
   const label = candidate?.name ?? candidate?.id ?? `candidate ${index}`;
+  for (const field of ['name', 'brand', 'slug']) {
+    const value = candidate?.[field];
+    if (value != null && (typeof value !== 'string' || !value.trim())) {
+      throw new Error(`candidate ${index}: ${field} must be non-empty text when present`);
+    }
+  }
+  for (const field of ['id', 'modelId', 'model_id']) {
+    const value = candidate?.[field];
+    if (value != null && typeof value !== 'string' && typeof value !== 'number') {
+      throw new Error(`candidate ${index}: ${field} must be text when present`);
+    }
+  }
   const r = candidate?.dimensions;
   if (!r || typeof r !== 'object') {
     throw new Error(`${label}: dimensions resolution is required`);
@@ -235,12 +247,12 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     if (keys.some((key) => identities.has(key)) || (modelId && ids.has(`model:${modelId}`))) {
       throw new Error(`duplicate candidate identity in pool: ${candidate.name}`);
     }
-    if (id && ids.has(id)) {
+    if (id && ids.has(`id:${id}`)) {
       throw new Error(`duplicate candidate id in pool: ${id}`);
     }
     for (const key of keys) identities.add(key);
     if (modelId) ids.add(`model:${modelId}`);
-    if (id) ids.add(id);
+    if (id) ids.add(`id:${id}`);
     const tier = candidateTier(candidate);
     return { ...candidate, tier, tierName: TIER_NAMES[tier], poolIndex: index };
   });

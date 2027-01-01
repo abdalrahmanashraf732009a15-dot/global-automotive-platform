@@ -71,3 +71,11 @@ test('documentation, local NAT64, 6to4 and private-key params are refused', () =
     assert.equal(isPublicHttpsSourceUrl(url), false, url);
   }
 });
+
+test('semicolon credentials and non-https or bare internal evidence refuse', () => {
+  assert.equal(isPublicHttpsSourceUrl('https://www.example.com/spec?a=1;token=secret'), false);
+  assert.equal(isPublicHttpsSourceUrl('https://www.example.com/spec#a=1;token=secret'), false);
+  assert.equal(evidenceUrlsArePublic('see ftp://127.0.0.1/admin'), false);
+  assert.equal(evidenceUrlsArePublic('see 127.0.0.1/admin'), false);
+  assert.equal(evidenceUrlsArePublic('see https://www.example.com/spec'), true);
+});

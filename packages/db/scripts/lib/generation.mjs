@@ -109,13 +109,17 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
     new Date(`${retrievedAt}T00:00:00Z`).toISOString().slice(0, 10) !== retrievedAt
   )
     problems.push('retrieved_at is not a YYYY-MM-DD date');
+  else if (Number.isInteger(currentYear) && retrievedAt > `${currentYear + 1}-12-31`)
+    problems.push('retrieved_at is in the future');
 
   if (problems.length > 0) return { ok: false, problems, notes };
 
   if (typeof year !== 'number' || !Number.isInteger(year)) {
     notes.push('the row states no year, so the generation range is not checkable');
   } else if (startYear === null) {
-    notes.push('the generation states no start_year, so the range is not checkable');
+    if (endYear !== null && year > endYear)
+      problems.push(`year ${year} is after the generation ended (${endYear})`);
+    else notes.push('the generation states no start_year, so the lower range is not checkable');
   } else {
     const upper = endYear === null ? latest : endYear;
     if (year < startYear)

@@ -121,6 +121,7 @@
     "addGarage": "Add to My Garage",
     "compare": "Add to compare",
     "customize": "Customize in 3D Studio",
+    "studioGenericNote": "The studio opens a generic body close to its class, not this exact model yet.",
     "similar": "Similar vehicles",
     "year": "Year",
     "body": "Body style",

@@ -218,10 +218,12 @@ export class PartsMarketplaceService implements OnModuleInit {
                          WHERE f.definition_id = d.id AND NOT f.is_reference_only
                            AND NOT f.is_exclusion
                            ${carConds.length ? `AND ${carConds.join(' AND ')}` : ''}), 1) AS trust_rank,
-              (SELECT count(*) FROM part_fitments f
+              ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim')
-                AS unreviewed_fitment_count,
+               + CASE WHEN NULLIF(btrim(COALESCE(d.other_fitments, '')), '') IS NULL
+                      THEN 0 ELSE 1 END)
+                AS unreviewed_fitment_count, /* +1: other_fitments text claim */
               (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
               count(*) OVER () AS total_count
          FROM part_offers o
@@ -301,9 +303,12 @@ export class PartsMarketplaceService implements OnModuleInit {
                             FROM part_fitments f
                            WHERE f.definition_id = o.definition_id
                              AND NOT f.is_reference_only AND NOT f.is_exclusion), 1) AS trust_rank,
-                (SELECT count(*) FROM part_fitments f
+                ((SELECT count(*) FROM part_fitments f
                   WHERE f.definition_id = o.definition_id AND NOT f.is_reference_only
-                    AND f.trust_level = 'dealer_claim') AS unreviewed_fitment_count
+                    AND f.trust_level = 'dealer_claim')
+                 + CASE WHEN NULLIF(btrim(COALESCE(
+                          (SELECT other_fitments FROM part_definitions WHERE id = o.definition_id),
+                          '')), '') IS NULL THEN 0 ELSE 1 END) AS unreviewed_fitment_count
            FROM part_offers o JOIN sellers s ON s.id = o.seller_id
           WHERE o.definition_id = $1 AND o.id <> $2 AND o.status = 'published'
             AND o.expires_at > now() AND s.status = 'approved'
@@ -314,7 +319,9 @@ export class PartsMarketplaceService implements OnModuleInit {
     return {
       offer,
       fitments,
-      unreviewedFitmentCount: Number(unreviewed[0]?.unreviewed_count ?? 0),
+      unreviewedFitmentCount:
+        Number(unreviewed[0]?.unreviewed_count ?? 0) +
+        (typeof offer.other_fitments === 'string' && offer.other_fitments.trim() ? 1 : 0),
       photos,
       otherOffersForSamePart: siblings.map((r: Record<string, unknown>) => ({
         ...r,
@@ -326,7 +333,7 @@ export class PartsMarketplaceService implements OnModuleInit {
   /** Public dealer page: approved dealers only, with their live offers. */
   async dealerPage(slug: string) {
     const dealers = await this.db.query(
-      `SELECT id, slug, display_name, city, address, phone, whatsapp, description, rating_avg
+      `SELECT id, slug, display_name, city, address, phone, whatsapp, description
          FROM sellers WHERE slug = $1 AND status = 'approved'`,
       [slug],
     );
@@ -341,9 +348,11 @@ export class PartsMarketplaceService implements OnModuleInit {
                           FROM part_fitments f
                          WHERE f.definition_id = d.id AND NOT f.is_reference_only
                            AND NOT f.is_exclusion), 1) AS trust_rank,
-              (SELECT count(*) FROM part_fitments f
+              ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim')
+               + CASE WHEN NULLIF(btrim(COALESCE(d.other_fitments, '')), '') IS NULL
+                      THEN 0 ELSE 1 END)
                 AS unreviewed_fitment_count,
               (SELECT ph.url FROM part_offer_photos ph
                 WHERE ph.offer_id = o.id ORDER BY ph.sort_order LIMIT 1) AS photo_url
@@ -952,9 +961,11 @@ export class PartsMarketplaceService implements OnModuleInit {
               s.display_name AS dealer_name, s.status AS dealer_status,
               ${trustExpr} AS trust_rank,
               (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
-              (SELECT count(*) FROM part_fitments f
+              ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim')
+               + CASE WHEN NULLIF(btrim(COALESCE(d.other_fitments, '')), '') IS NULL
+                      THEN 0 ELSE 1 END)
                 AS unreviewed_fitment_count,
               (SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only

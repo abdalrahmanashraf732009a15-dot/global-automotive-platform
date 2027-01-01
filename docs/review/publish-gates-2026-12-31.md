@@ -762,3 +762,32 @@ export, absent designs 02/13 and the favorites half of 10, login-throttle
 account lockout, newsletter ownership proof, fitment staging provenance,
 and reviewer merge/publish approval. No batch 184, no pending-ten
 import, no merge/publish.
+
+Next batch (after `84e3c474`): withheld public image groups (section
+cards, AI renders and their manifest, world map) now pass a direct-URL
+gate like `/cars/*`, so `not_displayed` files are not downloadable at
+their own URL; the service worker evicts a cached asset on a decisive
+404/410/private/no-store refresh instead of serving it forever (cache
+v5). Metrics fail closed without a scrape token in preview as well as
+public. Newsletter unsubscribe refuses until a signed-link ownership
+proof exists (an email alone let anyone unsubscribe anyone). The
+unreviewed-fitment count now includes the `other_fitments` text claim
+on every list surface, so a reviewed badge never hides it. Stated
+diesel/electric/hydrogen fuel survives manufacturer-batch conversion
+(converted files regenerated for fuel only); unknown held containers,
+non-text trim/identity fields, future generation retrieval dates, an
+end year without a start year, semicolon credential parameters,
+non-https or bare internal evidence addresses, an empty applied-
+migration list, and non-text export identity fields all fail closed;
+the batch importer resolves its converted file absolutely. Approved
+designs: dead disabled finance/garage buttons removed (reason text
+stays), the unsourced dealer `rating_avg` no longer displays, the
+dead favorites counter leaves the garage until a favorites API exists,
+and the car page discloses the studio opens a generic body. Unreviewed
+compatibility still never displays as confirmed and never satisfies
+the buyer car filter, approval, or ranking. Still open: exact-head
+CI, publishing settings, production facts, migrations 0055-0070, GLB
+disposition, visual/moderation preview, the actual 595 export, absent
+designs 02/13 and the favorites half of 10, newsletter ownership
+proof, fitment staging provenance, and reviewer merge/publish
+approval. No batch 184, no pending-ten import, no merge/publish.

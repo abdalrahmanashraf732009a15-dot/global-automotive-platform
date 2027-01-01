@@ -21,6 +21,7 @@ import {
   MinLength,
 } from 'class-validator';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { ApiErrors } from '../common/error-response';
 import { MaybeAuthedRequest, OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
 import { requireSurfaceOpen } from '../config/surface-flags';
 import { CommunityService } from './community.service';
@@ -163,6 +164,7 @@ export class NewsletterController {
   }
   @Post('unsubscribe')
   @ApiCreatedResponse({ type: NewsletterUnsubscribed })
+  @ApiErrors(403)
   unsubscribe(@Body() dto: NewsletterDto) {
     return this.community.unsubscribe(dto.email);
   }

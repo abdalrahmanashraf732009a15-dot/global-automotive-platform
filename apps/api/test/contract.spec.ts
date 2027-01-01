@@ -1017,8 +1017,8 @@ describe('API contract vs apps/api/openapi.json', () => {
       const unsubscribed = await request(http)
         .post(v1('/newsletter/unsubscribe'))
         .send({ email: 'contract-newsletter@j7.test' })
-        .expect(201);
-      check('POST', '/newsletter/unsubscribe', 201, unsubscribed.body);
+        .expect(403);
+      check('POST', '/newsletter/unsubscribe', 403, unsubscribed.body);
 
       // Public registration is closed on the main contract app (its 403 is
       // exercised in the error suite). A second app with registration open

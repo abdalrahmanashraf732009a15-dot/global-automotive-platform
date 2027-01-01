@@ -218,15 +218,23 @@ export class PartsMarketplaceService implements OnModuleInit {
       );
     }
     if (carConds.length) {
+      /* The exclusion veto is tied to the same brand/model as a qualifying
+         positive fitment: a Camry exclusion must not hide a Corolla offer
+         in a brand-only search, and a Hyundai exclusion must not hide a
+         Toyota offer in a year-only search. Blank scope on that same car
+         still vetoes generally via exclusionConds. */
+      const exclusionForCar = exclusionConds.join(' AND ').replaceAll('f.', 'e.');
       where.push(
         `EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
            AND NOT f.is_exclusion AND NOT f.is_reference_only
-           AND f.trust_level IN ('reviewed', 'oem') AND ${carConds.join(' AND ')})`,
-      );
-      where.push(
-        `NOT EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
-           AND f.is_exclusion AND NOT f.is_reference_only
-           AND f.trust_level IN ('reviewed', 'oem') AND ${exclusionConds.join(' AND ')})`,
+           AND f.trust_level IN ('reviewed', 'oem') AND ${carConds.join(' AND ')}
+           AND NOT EXISTS (SELECT 1 FROM part_fitments e
+                            WHERE e.definition_id = d.id
+                              AND e.is_exclusion AND NOT e.is_reference_only
+                              AND e.trust_level IN ('reviewed', 'oem')
+                              AND lower(e.car_brand) = lower(f.car_brand)
+                              AND lower(e.car_model) = lower(f.car_model)
+                              AND ${exclusionForCar}))`,
       );
     }
     const numberParam = expanded.numberCandidates.length ? push(expanded.numberCandidates) : null;

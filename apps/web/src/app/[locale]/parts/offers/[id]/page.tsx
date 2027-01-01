@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { OfferReportButton } from '@/components/OfferReportButton';
 import { ShareButton } from '@/components/ShareButton';
+import { CopyTextButton } from '@/components/CopyTextButton';
 import { StateBlock } from '@/components/StateBlock';
 import { getPartOffer, listPartTypes } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
@@ -142,19 +143,39 @@ export default async function PartOfferPage({
           {s(o.manufacturer_number) ? (
             <>
               <dt>{t('manufacturerNumber')}</dt>
-              <dd dir="ltr">{s(o.manufacturer_number)}</dd>
+              <dd dir="ltr">
+                {s(o.manufacturer_number)}{' '}
+                <CopyTextButton
+                  text={s(o.manufacturer_number) ?? ''}
+                  label={t('copyNumber')}
+                  copiedLabel={t('copied')}
+                />
+              </dd>
             </>
           ) : null}
           {s(o.oem_number) ? (
             <>
               <dt>{t('oemNumber')}</dt>
-              <dd dir="ltr">{s(o.oem_number)}</dd>
+              <dd dir="ltr">
+                {s(o.oem_number)}{' '}
+                <CopyTextButton
+                  text={s(o.oem_number) ?? ''}
+                  label={t('copyNumber')}
+                  copiedLabel={t('copied')}
+                />
+              </dd>
             </>
           ) : null}
           {Array.isArray(o.alternate_numbers) && o.alternate_numbers.length ? (
             <>
               <dt>{t('alternateNumbers')}</dt>
               <dd dir="ltr">{(o.alternate_numbers as string[]).join(', ')}</dd>
+            </>
+          ) : null}
+          {o.no_visible_number ? (
+            <>
+              <dt>{t('manufacturerNumber')}</dt>
+              <dd>{t('noVisibleNumber')}</dd>
             </>
           ) : null}
           {s(o.country_of_origin) ? (
@@ -240,7 +261,11 @@ export default async function PartOfferPage({
           ) : null}
           {s(o.contact_whatsapp) ? (
             <p>
-              <a href={`https://wa.me/${String(o.contact_whatsapp).replace(/[^0-9]/g, '')}`}>
+              <a
+                href={`https://wa.me/${String(o.contact_whatsapp).replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+                  `${s(o.market_name) ?? ''} ${s(o.manufacturer) ?? ''} ${s(o.manufacturer_number) ?? s(o.oem_number) ?? ''}`.trim(),
+                )}`}
+              >
                 {t('dealerWhatsapp')}: <span dir="ltr">{s(o.contact_whatsapp)}</span>
               </a>
             </p>

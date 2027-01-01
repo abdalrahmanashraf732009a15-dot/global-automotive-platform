@@ -2664,6 +2664,8 @@
     "oemNumber": "رقم ⁦OEM⁩",
     "alternateNumbers": "أرقام بديلة (افصل بفاصلة)",
     "noVisibleNumber": "لا يوجد رقم ظاهر على القطعة (مراجعة أشد)",
+    "copyNumber": "نسخ الرقم",
+    "copied": "اتنسخ",
     "countryOfOrigin": "بلد الصنع",
     "manufactureYear": "سنة صنع القطعة",
     "otherFitments": "تركيبات أخرى",

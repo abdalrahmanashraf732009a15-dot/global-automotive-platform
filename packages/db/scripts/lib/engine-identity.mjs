@@ -55,17 +55,34 @@ export const shortCode = (text, max = 40) => {
  * Capacity, fuel and aspiration are deliberately absent: they describe an engine, they do
  * not identify one, and two engines that share them must never be merged on that basis.
  */
-const legacyEngineIdentity = (r) => `${r.make}|${r.model}|${r.engine?.name ?? r.trim ?? ''}`;
+const legacyEngineIdentity = (r) =>
+  `${r.make}|${r.model}|${r.engine?.name?.trim() ? r.engine.name : (r.trim ?? '')}`;
 /* Make/model spelling punctuation and case are not identity («500 X» =
    «500X», Citroën = Citroen); the engine name keeps its punctuation
    («1.6L» is not «16L») and folds only case/whitespace. */
-const foldIdentityPart = (value) => slug(value ?? '').replaceAll('-', '');
+/* Unicode letters/numbers are identity too: slug() deletes Arabic, so
+   تويوتا/كورولا and هوندا/سيفيك both folded to empty and merged, and its
+   60-char cut merged models differing only after it. Fold marks and the
+   Latin letters NFKD does not decompose, keep every letter/number. */
+const foldIdentityPart = (value) =>
+  String(value ?? '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/æ/gi, 'ae')
+    .replace(/ß/g, 'ss')
+    .replace(/ł/gi, 'l')
+    .replace(/ø/gi, 'o')
+    .replace(/đ/gi, 'd')
+    .replace(/þ/gi, 'th')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '');
+const engineNameOf = (r) => {
+  const name = typeof r.engine?.name === 'string' ? r.engine.name.trim() : '';
+  return name || (typeof r.trim === 'string' ? r.trim.trim() : '');
+};
 const engineIdentity = (r) =>
   `${foldIdentityPart(r.make)}|${foldIdentityPart(r.model)}|` +
-  `${String(r.engine?.name ?? r.trim ?? '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ')}`;
+  `${engineNameOf(r).toLowerCase().replace(/\s+/g, ' ')}`;
 
 /**
  * The stable, unique import identity of the engine row for a record (0051).
@@ -105,7 +122,35 @@ export function legacyEngineImportKey(record, sourceSystem) {
  * @returns {string}
  */
 export function legacyEngineCode(record) {
-  return shortCode(`${record.make}-${record.model}-${record.engine?.name ?? record.trim}`);
+  return shortCode(
+    `${record.make}-${record.model}-${record.engine?.name?.trim() ? record.engine.name : record.trim}`,
+  );
+}
+
+/**
+ * Every spelling of the fabricated code this record's folded identity may
+ * already carry: the old code hashed the literal spelling, so «500X» and
+ * «500 X» (or a case change) produced different codes for one engine.
+ * Candidates vary spacing/punctuation in make/model and case of the whole
+ * string; adoption still requires an exact stored-code match.
+ */
+export function legacyEngineCodes(record) {
+  const engine = record.engine?.name?.trim() ? record.engine.name : record.trim;
+  const variants = new Set();
+  const squash = (v) => String(v ?? '').replace(/[^\p{L}\p{N}]+/gu, '');
+  const title = (v) =>
+    String(v ?? '').replace(
+      /\p{L}[\p{L}\p{N}]*/gu,
+      (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(),
+    );
+  const cases = (v) => [v, String(v ?? '').toLowerCase(), String(v ?? '').toUpperCase(), title(v)];
+  for (const makeBase of [record.make, squash(record.make)])
+    for (const modelBase of [record.model, squash(record.model)])
+      for (const nameBase of [engine, squash(engine)])
+        for (const make of cases(makeBase))
+          for (const model of cases(modelBase))
+            for (const name of cases(nameBase)) variants.add(shortCode(`${make}-${model}-${name}`));
+  return [...variants];
 }
 
 /**

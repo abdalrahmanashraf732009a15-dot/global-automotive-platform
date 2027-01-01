@@ -66,3 +66,11 @@ test('the page wires the parsed state, not the raw query', () => {
   assert.ok(page.includes('hrefFor={(next) => href({ page: next })}'), 'pager keeps filters');
   assert.ok(!page.includes('Number.parseInt(pageParam'), 'no sliced-prefix page parsing');
 });
+
+test('offer search pages independently and resets on a search change', () => {
+  const filters = parsePartsFilters({ page: '2', offerPage: '3', q: 'بوجيهات' });
+  assert.equal(filters.offerPage, 3);
+  assert.ok(partsHref('ar', filters, { offerPage: 4 }).includes('offerPage=4'));
+  assert.ok(partsHref('ar', filters, { offerPage: 4 }).includes('page=2'));
+  assert.ok(!partsHref('ar', filters, { city: 'القاهرة' }).includes('offerPage='));
+});

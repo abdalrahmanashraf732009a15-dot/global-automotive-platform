@@ -282,7 +282,12 @@ function convertRecord(record, batch) {
       `manufacturer batch: ready record ${record.make} ${record.model} trim is not text`,
     );
   }
-  const trim = typeof record.trim === 'string' && record.trim.trim() ? record.trim.trim() : null;
+  const trim =
+    typeof record.trim === 'string' &&
+    record.trim.trim() &&
+    !['missing', 'unknown'].includes(record.trim.trim().toLowerCase())
+      ? record.trim.trim()
+      : null;
   const id = slug([record.make, record.model, trim, record.year].filter(Boolean).join('-'));
   const power = parsePower(record.power, id);
   const engine = parseEngine(record);
@@ -435,6 +440,29 @@ export function convertManufacturerBatch(batch) {
       held.push({ record, key });
     }
   }
+  /* A record-like object nested in metadata (gate.records, a
+     name_unification object) is a held record wherever it hides. */
+  const collectNested = (value, key) => {
+    if (!value || typeof value !== 'object') return;
+    if (
+      !Array.isArray(value) &&
+      typeof value.make === 'string' &&
+      value.make.trim() &&
+      typeof value.model === 'string' &&
+      value.model.trim()
+    ) {
+      held.push({ record: value, key });
+      return;
+    }
+    for (const child of Array.isArray(value) ? value : Object.values(value))
+      collectNested(child, key);
+  };
+  for (const [key, value] of Object.entries(batch)) {
+    if (key === 'ready' || knownArrays.has(key)) continue;
+    collectNested(value, key);
+  }
+  if (Array.isArray(batch.name_unification))
+    collectNested(batch.name_unification, 'name_unification');
   const tokensOf = (value) =>
     slug(String(value ?? '').trim())
       .split('-')
@@ -446,11 +474,12 @@ export function convertManufacturerBatch(batch) {
         /* A held year range («2022-2023») holds every year inside it. */
         const years =
           String(heldRecord.year)
-            .match(/\b(?:19|20)\d{2}\b/g)
+            .match(/(?<!\d)(?:19|20)\d{2}(?!\d)/g)
             ?.map(Number) ?? [];
         const readyYear = Number(record.year);
         const inRange =
-          years.length >= 2 && readyYear >= Math.min(...years) && readyYear <= Math.max(...years);
+          years.includes(readyYear) ||
+          (years.length >= 2 && readyYear >= Math.min(...years) && readyYear <= Math.max(...years));
         if (!inRange) continue;
       }
       /* Model/trim split is spelling, not identity: held "Tipo Hybrid"

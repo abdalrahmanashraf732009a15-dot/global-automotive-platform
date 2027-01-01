@@ -109,7 +109,8 @@ export default async function PartsPage({
   /* One parsed state for both sections: invalid values are dropped here,
      never forwarded to the API to fail the whole page. */
   const filters = parsePartsFilters(await searchParams);
-  const { brand, category, page, q, type, carBrand, carModel, year, city, condition } = filters;
+  const { brand, category, page, q, type, carBrand, carModel, year, city, condition, offerPage } =
+    filters;
   const market = await getTranslations({ locale, namespace: 'partsMarket' });
   const searching = hasOfferSearch(filters);
   const [partTypes, offers] = await Promise.all([
@@ -124,6 +125,7 @@ export default async function PartsPage({
           city: city || undefined,
           condition: condition || undefined,
           take: 24,
+          skip: (offerPage - 1) * 24,
         }).catch(() => null)
       : Promise.resolve(null),
   ]);
@@ -278,6 +280,11 @@ export default async function PartsPage({
                     <Link href={`/${locale}/parts/offers/${offer.id}`}>{offer.market_name}</Link>
                     <p>
                       {offer.manufacturer} · {offer.part_model} ·{' '}
+                      {offer.condition === 'used' ? market('used') : market('new')} ·{' '}
+                      {market('quantity')}: {offer.quantity}
+                      {offer.delivery_available ? ` · ${market('delivery')}` : ''}
+                      {offer.pickup_available ? ` · ${market('pickup')}` : ''}
+                      {offer.warranty ? ` · ${market('warranty')}: ${offer.warranty}` : ''} ·{' '}
                       {offer.manufacturer_number ?? offer.oem_number} · {offer.city} ·{' '}
                       <strong>
                         {offer.price_amount}{' '}
@@ -306,6 +313,14 @@ export default async function PartsPage({
                   </li>
                 ))}
               </ul>
+              {offers.total > 24 ? (
+                <Pager
+                  page={offerPage}
+                  pages={Math.ceil(offers.total / 24)}
+                  hrefFor={(next) => href({ offerPage: next })}
+                  t={t}
+                />
+              ) : null}
             </>
           ) : (
             <StateBlock

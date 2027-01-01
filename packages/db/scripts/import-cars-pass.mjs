@@ -23,7 +23,7 @@ import {
   shortCode,
   engineImportKey,
   legacyEngineImportKey,
-  legacyEngineCode,
+  legacyEngineCodes,
   statedEngineCode,
 } from './lib/engine-identity.mjs';
 import { readGeneration } from './lib/generation.mjs';
@@ -258,28 +258,53 @@ async function foldedIdentityRow(table, name) {
   }
   return rows[0] ?? null;
 }
+/* A slug conflict is not identity: two Arabic names both slugify to ''
+   and two long names can share the 60-char cut, so the row a conflict
+   returns must fold to the name asked for or the run refuses. */
+async function slugIdentityRow(table, name, insertSql, params) {
+  const s = slug(name);
+  if (!s) {
+    throw new Error(`${table}: "${name}" has no slug identity; refusing to merge it by empty slug`);
+  }
+  const { rows } = await client.query(insertSql, params);
+  const row = rows[0];
+  if (!row) throw new Error(`${table}: insert for "${name}" returned no row`);
+  if (
+    normalizeModelIdentity(row.name) !== normalizeModelIdentity(name) &&
+    normalizeModelIdentity(row.slug) !== normalizeModelIdentity(name)
+  ) {
+    throw new Error(
+      `${table}: slug ${s} already belongs to "${row.name}", not "${name}"; refusing to merge identities`,
+    );
+  }
+  return row.id;
+}
 async function manufacturer(name) {
   const existing = await foldedIdentityRow('manufacturers', name);
   if (existing) return existing.id;
-  const s = slug(name);
-  return id(
+  return slugIdentityRow(
+    'manufacturers',
+    name,
     `WITH ins AS (
        INSERT INTO manufacturers (name, slug) VALUES ($1, $2)
-       ON CONFLICT (slug) DO NOTHING RETURNING id)
-     SELECT id FROM ins UNION ALL SELECT id FROM manufacturers WHERE slug = $2 LIMIT 1`,
-    [name, s],
+       ON CONFLICT (slug) DO NOTHING RETURNING id, name, slug)
+     SELECT id, name, slug FROM ins
+     UNION ALL SELECT id, name, slug FROM manufacturers WHERE slug = $2 LIMIT 1`,
+    [name, slug(name)],
   );
 }
 async function brand(name, manufacturerId) {
   const existing = await foldedIdentityRow('brands', name);
   if (existing) return existing.id;
-  const s = slug(name);
-  return id(
+  return slugIdentityRow(
+    'brands',
+    name,
     `WITH ins AS (
        INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1, $2, $3)
-       ON CONFLICT (slug) DO NOTHING RETURNING id)
-     SELECT id FROM ins UNION ALL SELECT id FROM brands WHERE slug = $3 LIMIT 1`,
-    [manufacturerId, name, s],
+       ON CONFLICT (slug) DO NOTHING RETURNING id, name, slug)
+     SELECT id, name, slug FROM ins
+     UNION ALL SELECT id, name, slug FROM brands WHERE slug = $3 LIMIT 1`,
+    [manufacturerId, name, slug(name)],
   );
 }
 async function model(brandId, name, segment) {
@@ -415,31 +440,9 @@ function statesEngine(r) {
 async function engine(r) {
   if (!statesEngine(r)) return null;
   const key = engineImportKey(r, SOURCE_SYSTEM);
-
-  const legacyCode = legacyEngineCode(r);
-  const legacy = await client.query(
-    'SELECT id FROM engines WHERE import_key IS NULL AND engine_code = $1 ORDER BY created_at, id',
-    [legacyCode],
-  );
-  if (legacy.rows.length > 1) {
-    throw new Error(
-      `engines: ${legacy.rows.length} rows carry the pre-0051 code ${legacyCode} and no import key; choosing one for record ${r.id} is not the importer's decision`,
-    );
-  }
-  if (legacy.rows[0]) {
-    /* The fabricated code is cleared: it was never a factory code, and this is the point
-       at which the row stops claiming to carry one. */
-    await client.query('UPDATE engines SET import_key = $2, engine_code = NULL WHERE id = $1', [
-      legacy.rows[0].id,
-      key,
-    ]);
-    enginesAdopted.push({ record: r.id, engine: legacy.rows[0].id, cleared_code: legacyCode });
-    return legacy.rows[0].id;
-  }
-
   const stated = {
     engine_code: statedEngineCode(r),
-    name: r.engine?.name ?? null,
+    name: r.engine?.name?.trim() ? r.engine.name : null,
     layout: trunc(r.engine?.layout ?? null, 30),
     cylinders: r.engine?.cylinders ?? null,
     displacement_cc: r.engine?.displacement_cc ?? null,
@@ -452,25 +455,30 @@ async function engine(r) {
       return canonicalFuel;
     })(),
   };
-  /* Same import key, different stated facts is a different engine wearing
-     one name: refuse instead of silently dropping the second record's
-     displacement/cylinders/fuel/code. Unstated fields backfill, stated
-     fields never overwrite. */
+  /* Legacy keyless rows and keyed rows are one identity pool: adopting the
+     legacy row first used to leave a second keyed row for the same engine
+     and skip the stated-facts check entirely. */
+  const legacyCodes = legacyEngineCodes(r);
   const legacyKey = legacyEngineImportKey(r, SOURCE_SYSTEM);
   const existing = await client.query(
     `SELECT id, import_key, engine_code, name, layout, cylinders, displacement_cc, fuel_type
-       FROM engines WHERE import_key = ANY($1::text[]) ORDER BY import_key = $2 DESC`,
-    [[key, legacyKey], key],
+       FROM engines
+      WHERE import_key = ANY($1::text[])
+         OR (import_key IS NULL AND engine_code = ANY($2::text[]))
+      ORDER BY import_key = $3 DESC`,
+    [[key, legacyKey], legacyCodes, key],
   );
   if (existing.rows.length > 1) {
     throw new Error(
-      `engines: ${existing.rows.length} rows carry the folded/legacy import keys for record ${r.id}; ` +
+      `engines: ${existing.rows.length} rows carry the folded/legacy identity for record ${r.id}; ` +
         "choosing one is not the importer's decision",
     );
   }
   if (existing.rows[0]) {
     const row = existing.rows[0];
+    const fabricated = row.import_key == null && legacyCodes.includes(row.engine_code);
     for (const [field, value] of Object.entries(stated)) {
+      if (field === 'engine_code' && fabricated) continue;
       if (value != null && row[field] != null && String(row[field]) !== String(value)) {
         throw new Error(
           `engine identity conflict for record ${r.id}: ${field} states ${value} ` +
@@ -481,14 +489,14 @@ async function engine(r) {
     await client.query(
       `UPDATE engines SET
          import_key = $8,
-         engine_code = COALESCE(engine_code, $2), name = COALESCE(name, $3),
+         engine_code = $2, name = COALESCE(name, $3),
          layout = COALESCE(layout, $4), cylinders = COALESCE(cylinders, $5),
          displacement_cc = COALESCE(displacement_cc, $6),
          fuel_type = COALESCE(fuel_type, $7)
        WHERE id = $1`,
       [
         row.id,
-        stated.engine_code,
+        stated.engine_code ?? (fabricated ? null : row.engine_code),
         stated.name,
         stated.layout,
         stated.cylinders,
@@ -497,6 +505,9 @@ async function engine(r) {
         key,
       ],
     );
+    if (fabricated) {
+      enginesAdopted.push({ record: r.id, engine: row.id, cleared_code: row.engine_code });
+    }
     return row.id;
   }
   const row = await client.query(
@@ -554,10 +565,20 @@ async function engineConfig(engineId, r) {
 async function transmission(r) {
   const stated = typeof r.transmission === 'string' ? r.transmission.trim() : '';
   if (!stated) return null;
-  const code = shortCode(stated, 30);
-  const existing = await client.query('SELECT id FROM transmissions WHERE code = $1 LIMIT 1', [
-    code,
-  ]);
+  /* Case/whitespace are spelling, not identity: «Automatic» and
+     «automatic» are one gearbox. Lookup also accepts the literal-spelling
+     code an earlier import wrote, and refuses if both exist. */
+  const folded = stated.toLowerCase().replace(/\s+/g, ' ');
+  const code = shortCode(folded, 30);
+  const existing = await client.query(
+    'SELECT id FROM transmissions WHERE code = ANY($1::text[]) ORDER BY code = $2 DESC',
+    [[...new Set([code, shortCode(stated, 30)])], code],
+  );
+  if (existing.rows.length > 1) {
+    throw new Error(
+      'transmissions: folded and legacy codes for "' + stated + '" are two rows; refusing to guess',
+    );
+  }
   const type = normalizeTransmission(stated).type;
   const transmissionCode = ['manual', 'automatic', 'cvt', 'dct', 'amt', 'single_speed'].includes(
     type,
@@ -709,7 +730,11 @@ async function configuration(tr, ec, tx, dt, r) {
   const topSpeed = r.top_speed_kmh ?? null;
   if (existing.rows[0]) {
     const owner = existing.rows[0].source_record_id;
-    if (owner && owner !== r.id) {
+    const ownerSystem = existing.rows[0].source_system;
+    if (
+      (owner && !(ownerSystem === SOURCE_SYSTEM && owner === r.id)) ||
+      (!owner && ownerSystem && ownerSystem !== SOURCE_SYSTEM)
+    ) {
       /* Two records, one structural row: the first record keeps it. */
       duplicateStructure.push({
         record: r.id,
@@ -724,7 +749,8 @@ async function configuration(tr, ec, tx, dt, r) {
     await client.query(
       `UPDATE vehicle_configurations
           SET source_system = $2, source_record_id = $3
-        WHERE id = $1 AND source_record_id IS NULL`,
+        WHERE id = $1 AND source_record_id IS NULL
+          AND (source_system IS NULL OR source_system = $2)`,
       [existing.rows[0].id, SOURCE_SYSTEM, r.id],
     );
     /* A re-run fills a figure the row is missing and never overwrites one it has,

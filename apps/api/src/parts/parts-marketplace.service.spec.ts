@@ -234,7 +234,11 @@ describe('expireStale (the scheduled sweep)', () => {
     });
     expect(calls[0].sql).toContain("o.status = 'published'");
     expect(calls[0].sql).toContain('o.expires_at > now()');
-    expect(calls[0].sql).toContain('f.year_from IS NULL AND f.year_to IS NULL');
+    expect(calls[0].sql).toContain('e.year_from IS NULL AND e.year_to IS NULL');
+    /* Exclusion veto is tied to the qualifying car, not any car matching
+       the entered filter dimensions. */
+    expect(calls[0].sql).toContain('lower(e.car_brand) = lower(f.car_brand)');
+    expect(calls[0].sql).toContain('lower(e.car_model) = lower(f.car_model)');
     expect(calls[0].sql).toContain('(f.year_from IS NOT NULL OR f.year_to IS NOT NULL)');
     expect(calls[0].sql).toContain('lower(btrim(f.engine)) = lower(btrim($');
     expect(calls[0].sql).toContain('lower(btrim(f.trim)) = lower(btrim($');

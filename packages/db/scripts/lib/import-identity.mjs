@@ -31,17 +31,24 @@
 export async function upsertTrim(client, productionYearId, rawName) {
   /* " GT ", "GT", "" and NULL are two identities, not four: trim the name
      and fold blank to NULL so every caller shares the active-row index. */
-  const name =
-    typeof rawName === 'string' && rawName.trim() ? rawName.trim() : rawName == null ? null : null;
+  if (rawName != null && typeof rawName !== 'string') {
+    throw new Error(`trim name must be text or null, got ${typeof rawName}`);
+  }
+  const name = typeof rawName === 'string' && rawName.trim() ? rawName.trim() : null;
   const find = async () => {
     const { rows } = await client.query(
       `SELECT id FROM trims
         WHERE production_year_id = $1 AND lifecycle = 'active'
-          AND (($2::text IS NULL AND name IS NULL)
+          AND (($2::text IS NULL AND (name IS NULL OR btrim(name) = ''))
                OR lower(btrim(name)) = lower(btrim($2)))
-        ORDER BY created_at, id LIMIT 1`,
+        ORDER BY created_at, id`,
       [productionYearId, name],
     );
+    if (rows.length > 1) {
+      throw new Error(
+        `trims: ${rows.length} active rows fold to ${JSON.stringify(name)} for production year ${productionYearId}; refusing to guess`,
+      );
+    }
     return rows[0]?.id ?? null;
   };
 

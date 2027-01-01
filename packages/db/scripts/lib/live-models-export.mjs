@@ -314,7 +314,14 @@ export function validateLiveModelsExport(document, expected = {}) {
      match the 595/61/3063 totals on paper; normalized brand identity must
      have exactly one literal owner. */
   const brandIdentityOwner = new Map();
+  const brandSlugOwner = new Map();
   for (const model of document.models) {
+    const slugOwner = brandSlugOwner.get(model.brandSlug);
+    if (slugOwner && slugOwner !== normalizeIdentityKey(model.brand))
+      throw new Error(
+        `live export brandSlug ${model.brandSlug} carries two brands: ${slugOwner} and ${model.brand}`,
+      );
+    brandSlugOwner.set(model.brandSlug, normalizeIdentityKey(model.brand));
     for (const slugField of ['brandSlug', 'modelSlug']) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(model[slugField] ?? ''))
         throw new Error(
@@ -711,9 +718,13 @@ async function readLiveModelsExportInOwnTransaction(client, exportedAt, metadata
   /* The savepoint probe proved this transaction is ours. Verify read-only
      actually took effect before reading; if it did not, roll back only the
      transaction this function began. */
-  const readOnly = await client.query(
-    "SELECT current_setting('transaction_read_only') AS read_only",
-  );
+  let readOnly;
+  try {
+    readOnly = await client.query("SELECT current_setting('transaction_read_only') AS read_only");
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw error;
+  }
   if (readOnly.rows[0]?.read_only !== 'on') {
     await client.query('ROLLBACK').catch(() => {});
     throw new Error(

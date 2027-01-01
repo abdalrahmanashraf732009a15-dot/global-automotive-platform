@@ -858,3 +858,35 @@ visual/moderation preview, the actual 595 export, absent designs 02/13
 and the favorites half of 10, newsletter ownership proof, fitment staging
 provenance, and reviewer merge/publish approval. No batch 184, no
 pending-ten import, no merge/publish.
+
+Next batch (after `ef3138e5`): gated public image groups
+(`/images/sections/*`, `/images/vehicles/ai/*`, the world map, including
+through `/_next/image`) bypass the service worker like `/cars/`, cache v6,
+so a withheld picture cannot answer from the device. A reviewed exclusion
+vetoes only the same brand/model as a qualifying positive fitment, so a
+Camry/Hyundai exclusion no longer hides a Corolla/Toyota offer in a
+partial filter; blank scope on that same car still vetoes. Engine identity
+keeps Unicode letters (Arabic makes no longer merge), blank engine names
+fall back to trim, legacy fabricated-code adoption covers spelling/case
+variants and runs in the same identity pool as keyed rows with the
+stated-facts check; slug conflicts verify the returned manufacturer/brand
+identity and empty slugs refuse; trim lookup refuses non-text and folded
+ambiguity; structural configuration ownership is system+record, not the
+record id alone; transmission/drivetrain codes fold case. Held manufacturer
+records nested in metadata, stated held years (`MY2022`), and ready
+`trim: "missing"` no longer bypass or invent a trim; the 595 validator
+refuses one brandSlug carrying two brands and rolls back its own
+transaction if the read-only probe fails; candidate-pool legal brand
+suffixes («Toyota Motor») do not create a second brand. Approved designs:
+offer search pages independently (`offerPage`) with condition/quantity/
+delivery/pickup/warranty on cards, part numbers copy, «لا يوجد رقم ظاهر»
+shows, WhatsApp carries the part, the workshops map button lists real
+directions for visible rows with coordinates, and the dealers dead map
+button is gone (no coordinates in its data). Unreviewed compatibility
+still never displays as confirmed and never satisfies the buyer car
+filter, approval, or ranking. Still open: exact-head CI, publishing
+settings, production facts, migrations 0055-0070, GLB disposition,
+visual/moderation preview, the actual 595 export, absent designs 02/13
+and the favorites half of 10, newsletter ownership proof, fitment staging
+provenance, and reviewer merge/publish approval. No batch 184, no
+pending-ten import, no merge/publish.

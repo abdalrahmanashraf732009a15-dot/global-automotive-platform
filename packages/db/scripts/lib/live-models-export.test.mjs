@@ -835,3 +835,10 @@ test('brand-prefixed model identity collides and prototype body styles count', (
   assert.equal(proto.counts.modelsByBodyStyle['constructor'], 1);
   assert.equal(validateLiveModelsExport(proto), proto);
 });
+
+test('one brandSlug cannot carry two brands', () => {
+  const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z');
+  document.models[1].brand = 'Toyoda';
+  document.models[1].modelSlug = 'another-model';
+  assert.throws(() => validateLiveModelsExport(document), /brandSlug .* carries two brands/);
+});

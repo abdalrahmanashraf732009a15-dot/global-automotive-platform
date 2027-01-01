@@ -198,10 +198,32 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        is how the matched pool names candidates); id uniqueness is checked
        separately. Same model name under different brands stays distinct. */
     const name = normalizeCandidateIdentity(candidate.name);
-    const brand = normalizeCandidateIdentity(candidate.brand);
+    /* «Toyota Motor» is Toyota: corporate suffixes are not a second brand
+       whose duplicate hides a shortfall. */
+    const brandTokens = normalizeCandidateTokens(candidate.brand).filter(
+      (token) =>
+        ![
+          'motor',
+          'motors',
+          'automobile',
+          'automobiles',
+          'company',
+          'co',
+          'group',
+          'holdings',
+          'inc',
+          'ltd',
+          'llc',
+          'gmbh',
+          'sa',
+          'ag',
+          'bv',
+        ].includes(token),
+    );
+    const brand = brandTokens.join('') || normalizeCandidateIdentity(candidate.brand);
     /* "Toyota Corolla" with no separate brand and brand Toyota + name
        Corolla are one model; register both spellings of the identity. */
-    const namePart = stripBrandPrefix(candidate.name, candidate.brand);
+    const namePart = stripBrandPrefix(candidate.name, brandTokens.join(' ') || candidate.brand);
     const identity = name ? `${brand}/${namePart}` : '';
     /* A brandless full name ("Toyota Corolla") must collide with the
        branded spelling, but concatenating brand+model also collapses

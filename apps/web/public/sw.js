@@ -70,7 +70,7 @@
  * surface or public registration is open in that deployment. The bump clears
  * any v3 copy that could otherwise answer offline with yesterday's flag state.
  */
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const PRECACHE = `vision-precache-${CACHE_VERSION}`;
 const RUNTIME = `vision-runtime-${CACHE_VERSION}`;
 const CURRENT_CACHES = new Set([PRECACHE, RUNTIME]);
@@ -104,6 +104,12 @@ const IMMUTABLE_PREFIXES = ['/_next/static/'];
  * gate sends `max-age=0, must-revalidate`, so any later request revalidates and the
  * copy is replaced by the 404; but nothing can reach a device that never asks again.
  */
+/* Public image groups answered by the display gate, like /cars/: a stored
+   copy would draw a picture after its record withheld it. The optimizer
+   path is checked separately because its URL carries the gated source in
+   the query string. */
+const GATED_IMAGE_PREFIXES = ['/images/sections/', '/images/vehicles/ai/'];
+const GATED_IMAGE_PATHS = new Set(['/images/maps/world-ne-110m.svg']);
 const REVALIDATE_PREFIXES = [
     '/_next/image',
     '/icons/',
@@ -171,6 +177,13 @@ worker.addEventListener('fetch', (event) => {
     }
     if (IMMUTABLE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {
         event.respondWith(immutableFromCache(request, event));
+        return;
+    }
+    if (GATED_IMAGE_PATHS.has(url.pathname) ||
+        GATED_IMAGE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix)) ||
+        (url.pathname === '/_next/image' &&
+            GATED_IMAGE_PREFIXES.some((prefix) => (url.searchParams.get('url') ?? '').startsWith(prefix))) ||
+        (url.pathname === '/_next/image' && GATED_IMAGE_PATHS.has(url.searchParams.get('url') ?? ''))) {
         return;
     }
     if (REVALIDATE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {

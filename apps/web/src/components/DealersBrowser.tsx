@@ -38,7 +38,6 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
   const [kind, setKind] = useState<DealerKind | 'all'>('all');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
-  const [mapNote, setMapNote] = useState(false);
 
   const cities = useMemo(() => dealerCities(dealers), [dealers]);
   const brands = useMemo(() => dealerBrands(dealers), [dealers]);
@@ -143,16 +142,7 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
         <p className="ws-count" aria-live="polite">
           <b dir="ltr">{results.length}</b> <span>{t('countLabel')}</span>
         </p>
-        <button
-          className="btn ghost ws-map"
-          type="button"
-          aria-expanded={mapNote}
-          onClick={() => setMapNote((v) => !v)}
-        >
-          {t('viewOnMap')}
-        </button>
       </form>
-      {mapNote ? <p className="ws-note">{t('mapNote')}</p> : null}
 
       <div className="ws-layout">
         <aside className="ws-rail" aria-label={t('railTitle')}>

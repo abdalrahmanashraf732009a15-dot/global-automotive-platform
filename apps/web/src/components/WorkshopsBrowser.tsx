@@ -153,7 +153,24 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
           {t('viewOnMap')}
         </button>
       </form>
-      {mapNote ? <p className="ws-note">{t('mapNote')}</p> : null}
+      {mapNote ? (
+        <ul className="ws-note">
+          {visible
+            .filter((w) => w.lat !== null && w.lng !== null)
+            .map((w) => (
+              <li key={w.id}>
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${w.lat},${w.lng}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {locale === 'ar' && w.nameAr ? w.nameAr : w.name} — {t('directions')}
+                </a>
+              </li>
+            ))}
+          {visible.every((w) => w.lat === null || w.lng === null) ? <li>{t('mapNote')}</li> : null}
+        </ul>
+      ) : null}
 
       <div className="ws-layout">
         <aside className="ws-rail" aria-label={t('railTitle')}>

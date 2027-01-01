@@ -2671,6 +2671,8 @@
     "oemNumber": "OEM number",
     "alternateNumbers": "Alternate numbers (comma separated)",
     "noVisibleNumber": "No visible number on the part (stricter review)",
+    "copyNumber": "Copy number",
+    "copied": "Copied",
     "countryOfOrigin": "Country of origin",
     "manufactureYear": "Year of manufacture",
     "otherFitments": "Other fitments",

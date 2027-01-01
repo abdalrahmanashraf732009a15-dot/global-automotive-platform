@@ -313,3 +313,17 @@ test('brandless bare identity collides with the branded model in either order', 
     assert.throws(() => orderCandidatePool(candidates, 2), /duplicate candidate identity/);
   }
 });
+
+test('legal brand suffix does not create a second brand identity', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Toyota Corolla', dims(), { brand: 'Toyota Motor' }),
+          candidate('Corolla', dims(), { brand: 'Toyota' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+});

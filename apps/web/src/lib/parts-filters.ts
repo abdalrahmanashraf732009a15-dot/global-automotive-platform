@@ -25,6 +25,7 @@ export interface PartsFilters {
   year: string;
   city: string;
   condition: '' | 'new' | 'used';
+  offerPage: number;
 }
 
 export const EMPTY_PARTS_FILTERS: PartsFilters = {
@@ -38,6 +39,7 @@ export const EMPTY_PARTS_FILTERS: PartsFilters = {
   year: '',
   city: '',
   condition: '',
+  offerPage: 1,
 };
 
 /** The catalogue pager's ceiling, the same guard the cars catalogue uses. */
@@ -63,6 +65,8 @@ function text(value: string | string[] | undefined, max: number): string {
 export function parsePartsFilters(raw: Raw): PartsFilters {
   const pageValue = first(raw.page).trim();
   const page = /^\d+$/.test(pageValue) ? Number(pageValue) : Number.NaN;
+  const offerPageValue = first(raw.offerPage).trim();
+  const offerPage = /^\d+$/.test(offerPageValue) ? Number(offerPageValue) : Number.NaN;
   const yearValue = first(raw.year).trim();
   const yearNumber = /^\d+$/.test(yearValue) ? Number(yearValue) : Number.NaN;
   const condition = first(raw.condition).trim();
@@ -81,6 +85,8 @@ export function parsePartsFilters(raw: Raw): PartsFilters {
         : '',
     city: text(raw.city, 120),
     condition: condition === 'new' || condition === 'used' ? condition : '',
+    offerPage:
+      Number.isFinite(offerPage) && offerPage >= 1 ? Math.min(offerPage, MAX_PARTS_PAGE) : 1,
   };
 }
 
@@ -110,6 +116,14 @@ export function partsHref(
     ...patch,
     page:
       patch.page ?? (patch.brand !== undefined || patch.category !== undefined ? 1 : filters.page),
+    /* Changing any offer-search field returns to its first page. */
+    offerPage:
+      patch.offerPage ??
+      (['q', 'type', 'carBrand', 'carModel', 'year', 'city', 'condition'].some(
+        (key) => patch[key as keyof PartsFilters] !== undefined,
+      )
+        ? 1
+        : filters.offerPage),
   };
   const params = new URLSearchParams();
   if (next.q) params.set('q', next.q);
@@ -122,6 +136,7 @@ export function partsHref(
   if (next.brand) params.set('brand', next.brand);
   if (next.category) params.set('category', next.category);
   if (next.page > 1) params.set('page', String(next.page));
+  if (next.offerPage > 1) params.set('offerPage', String(next.offerPage));
   const qs = params.toString();
   return `/${locale}/parts${qs ? `?${qs}` : ''}`;
 }

@@ -440,3 +440,27 @@ test('ready folded duplicates and held ranges/splits cannot bypass identity', ()
   ];
   assert.throws(() => convertManufacturerBatch(heldSplit), /also appears in partial/);
 });
+
+test('nested held records, stated held years and missing trim cannot bypass', () => {
+  const nested = structuredClone(batch);
+  nested.ready = [structuredClone(nested.ready[0])];
+  nested.gate = {
+    records: [
+      { make: nested.ready[0].make, model: nested.ready[0].model, year: nested.ready[0].year },
+    ],
+  };
+  assert.throws(() => convertManufacturerBatch(nested), /also appears in gate/);
+
+  const statedYear = structuredClone(batch);
+  statedYear.ready = [structuredClone(statedYear.ready[0])];
+  statedYear.ready[0].year = 2022;
+  statedYear.partial = [
+    { make: statedYear.ready[0].make, model: statedYear.ready[0].model, year: 'MY2022' },
+  ];
+  assert.throws(() => convertManufacturerBatch(statedYear), /also appears in partial/);
+
+  const missingTrim = structuredClone(batch);
+  missingTrim.ready = [structuredClone(missingTrim.ready[0])];
+  missingTrim.ready[0].trim = 'missing';
+  assert.equal(convertManufacturerBatch(missingTrim).file.cars[0].trim, null);
+});

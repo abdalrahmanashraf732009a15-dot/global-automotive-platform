@@ -304,8 +304,8 @@ describe('diffContracts', () => {
 describe('applyAcceptedBreakingBaseline', () => {
   const line = 'GET /api/v1/users/me: response 404 removed';
 
-  it('records exactly the thirty-five reviewer-decided breaks', () => {
-    expect(ACCEPTED_BREAKING_BASELINE).toHaveLength(35);
+  it('records exactly the thirty-six reviewer-decided breaks', () => {
+    expect(ACCEPTED_BREAKING_BASELINE).toHaveLength(36);
     expect(ACCEPTED_BREAKING_BASELINE[0].breaking).toBe(line);
     for (const entry of ACCEPTED_BREAKING_BASELINE) {
       expect(entry.reason).toMatch(/Reviewer decision/);

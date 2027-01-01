@@ -882,6 +882,13 @@ export const ACCEPTED_BREAKING_BASELINE: readonly AcceptedBreakingBaselineEntry[
       'Reviewer decision: the contract documents the null an open report returns. ' +
       'API_VERSION stays 1.x.',
   },
+  {
+    baseCommits: ['3bea3f79874ac34603cae041c185fce332107f36'],
+    breaking: 'GET /api/v1/vdv/configurations/{id}: response 403 removed',
+    reason:
+      'Reviewer decision: the status read has no roles guard and never answers 403; ' +
+      'only the audit read does. API_VERSION stays 1.x.',
+  },
 ];
 
 /**

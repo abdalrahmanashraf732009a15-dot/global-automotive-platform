@@ -360,7 +360,8 @@ describe('GET /vehicles query contract', () => {
       expect(folded.items[0].make).toBe('Toyota');
     } finally {
       await db.query(`DELETE FROM translations WHERE entity_id = $1`, [brandId]);
-      await db.query(`DELETE FROM locales WHERE code = 'ar'`);
+      /* The 'ar' locale row stays: other suites' users may reference it
+       (users.locale_code FK), and a locale row is seed-shaped state. */
     }
   });
 

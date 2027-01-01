@@ -213,7 +213,8 @@ describe('search', () => {
     await db.query(`DELETE FROM manufacturers WHERE id = ANY($1::uuid[])`, [
       [ids.bmwManufacturer, ids.cheryManufacturer, ids.dashManufacturer, ids.spaceManufacturer],
     ]);
-    await db.query(`DELETE FROM locales WHERE code = 'ar'`);
+    /* The 'ar' locale row stays: other suites' users may reference it
+       (users.locale_code FK), and a locale row is seed-shaped state. */
     await db.end();
     await app.close();
   });

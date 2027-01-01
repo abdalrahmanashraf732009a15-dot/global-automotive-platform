@@ -20,12 +20,12 @@ import { VdvService } from './vdv.service';
 @ApiBearerAuth()
 @Controller('vdv')
 @UseGuards(JwtAuthGuard)
-@ApiErrors(400, 401, 403, 404)
 @ApiParam({ name: 'id', type: String, format: 'uuid' })
 export class VdvController {
   constructor(@Inject(VdvService) private readonly vdv: VdvService) {}
 
   @Get('configurations/:id')
+  @ApiErrors(400, 401, 404)
   @Header('Cache-Control', 'private, no-store')
   @ApiOkResponse({ type: VerificationStatusResponse })
   getStatus(@Param('id', ParseUUIDPipe) id: string, @Req() req: AuthedRequest) {
@@ -36,6 +36,7 @@ export class VdvController {
   }
 
   @Get('configurations/:id/audit')
+  @ApiErrors(400, 401, 403, 404)
   @UseGuards(RolesGuard)
   @Roles('admin', 'moderator')
   @Header('Cache-Control', 'private, no-store')

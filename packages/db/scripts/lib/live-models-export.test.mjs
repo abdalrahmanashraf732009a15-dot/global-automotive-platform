@@ -1373,3 +1373,39 @@ test('bodyStyle/segment impossible under 0064 are refused', () => {
     assert.throws(() => validateLiveModelsExport(document), /impossible under 0064/);
   }
 });
+
+test('brand contradicting its slug and gapped migration chain refuse', () => {
+  const meta = {
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
+    appliedMigrations: ['0064_car_spec_nine_schema'],
+    migrationHead: '0064_car_spec_nine_schema',
+  };
+  const contradicted = buildLiveModelsExport(
+    [
+      {
+        ...rows[0],
+        brand_name: 'Chevrolet',
+        brand_slug: 'toyota',
+        model_name: 'Optra',
+        model_slug: 'optra',
+      },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    { ...meta, brandSlugs: ['toyota'] },
+  );
+  assert.throws(() => validateLiveModelsExport(contradicted), /contradicts its brandSlug/);
+  /* A head at 0064 with a legacy counting mode: the list kept only 0064,
+     but that database necessarily passed 0053/0057. */
+  const gapped = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', {
+    ...meta,
+    countingMode: 'legacy_generations_all',
+  });
+  assert.throws(() => validateLiveModelsExport(gapped), /head is at or past 0057/);
+  const honest = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', meta);
+  assert.equal(honest.countingMode, 'direct_years_active');
+  assert.equal(validateLiveModelsExport(honest), honest);
+});

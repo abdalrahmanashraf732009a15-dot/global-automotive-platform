@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { PartTypeOption } from '@/lib/api';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
-import { offerErrorKey } from '@/lib/offer-errors';
+import { offerErrorKey, offerRefusalDetails } from '@/lib/offer-errors';
 
 /**
  * The dealer sell form, in the order the system thinks: dealer profile, a few
@@ -122,6 +122,16 @@ export function SellPartForm({
   );
 
   function validateStep(target: number): boolean {
+    /* A reversed fitment year range is refused by the API from the review
+       step, where the years are no longer on screen: catch it on step 0. */
+    if (
+      target === 0 &&
+      fitments.some((f) => f.yearFrom && f.yearTo && Number(f.yearFrom) > Number(f.yearTo))
+    ) {
+      setApiError(t('offerErrors.yearRange'));
+      setStep(0);
+      return false;
+    }
     const form = formRef.current;
     if (!form) return true;
     const controls = form.querySelectorAll<
@@ -316,13 +326,7 @@ export function SellPartForm({
       if (!offer.ok) {
         /* The API names the refusal (validation, duplicate, incomplete
            details); swallowing it into a sign-in message misleads. */
-        const body = (await offer.json().catch(() => null)) as {
-          details?: unknown;
-          message?: unknown;
-        } | null;
-        const details = Array.isArray(body?.details)
-          ? body.details.filter((d): d is string => typeof d === 'string')
-          : [];
+        const { reasons: details } = offerRefusalDetails(await offer.json().catch(() => null));
         /* API refusal details are English strings; translate each known
            one instead of leaking raw text into the Arabic form. */
         throw new Error(

@@ -5,6 +5,7 @@ import {
   isPendingBareModel,
   isPendingModel,
   PENDING_MODELS,
+  stripModelIdentityTokens,
 } from './pending-models.mjs';
 
 test('the held ten match however spelled', () => {
@@ -240,4 +241,45 @@ test('boundary shifted one token into the full held name stays held', () => {
   assert.equal(isPendingModel('Chevrolet Op', 'tra'), true);
   assert.equal(isPendingModel('Toyota', 'Optra'), false);
   assert.equal(isPendingModel('Daihatsu Erga', 'Something'), false);
+});
+
+test('leet digit spellings of the held ten stay held', () => {
+  assert.equal(isPendingModel('Mitsubishi', 'A5X'), true);
+  assert.equal(isPendingModel('Ram', 'V4n'), true);
+  assert.equal(isPendingModel('Chrysler', 'Voy4ger'), true);
+  assert.equal(isPendingModel('Bentley', 'Contin3ntal'), true);
+  assert.equal(isPendingModel('Dongfeng', 'Aeolu5'), true);
+  assert.equal(isPendingModel('Daihatsu', 'Erg4-J'), true);
+  /* Numeric names and other brands are untouched by the fold. */
+  assert.equal(isPendingModel('Ram', '1500'), false);
+  assert.equal(isPendingModel('BMW', 'X5'), false);
+  assert.equal(isPendingModel('Toyota', 'Optra'), false);
+});
+
+test('generation/facelift/cab/door configurations fold to the base model', () => {
+  const strip = (name) =>
+    stripModelIdentityTokens(
+      name
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean),
+    ).join(' ');
+  for (const name of [
+    'Corolla Generation 12',
+    'Generation 12 Corolla',
+    'Corolla 12th Generation',
+    '12th Generation Corolla',
+    'Corolla Facelift',
+    'Corolla Pre-Facelift',
+    'Pre-Facelift Corolla',
+    'Corolla 5dr',
+    '5dr Corolla',
+  ])
+    assert.equal(strip(name), 'corolla', name);
+  for (const name of ['Hilux Single Cab', 'Hilux Crew Cab', 'Single Cab Hilux'])
+    assert.equal(strip(name), 'hilux', name);
+  /* Distinct models and lone body words stay themselves. */
+  assert.equal(strip('Corolla Cross'), 'corolla cross');
+  assert.equal(strip('Pickup'), 'pickup');
+  assert.equal(strip('Van'), 'van');
 });

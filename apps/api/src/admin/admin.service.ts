@@ -436,6 +436,15 @@ export class AdminService {
             WHERE license_id = $1`,
           [id],
         );
+        /* The revocation guard also counts published 3D/product content:
+           leaving it published made the rejection itself fail and roll
+           back, so the licence stayed verified and the content live. */
+        for (const table of ['assets_3d', 'vehicle_3d_models', 'product_images']) {
+          await client.query(
+            `UPDATE public.${table} SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+            [id],
+          );
+        }
       }
       await client.query(
         `UPDATE public.${spec.table}

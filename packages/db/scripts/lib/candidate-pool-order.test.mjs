@@ -841,3 +841,33 @@ test('prefix generation/door/body configurations and Arabic alias brands count o
     assert.throws(() => orderCandidatePool(pool, 2), /duplicate candidate identity/);
   }
 });
+
+test('alternate identity fields cannot hide a held model or split identity', () => {
+  for (const extra of [
+    { brand: 'Toyota', brandAr: 'شيفروليه', name: 'Optra' },
+    { brand: 'Toyota', manufacturerSlug: 'chevrolet', name: 'Optra' },
+    { brand: 'Toyota', makeSlug: 'chevrolet', name: 'Optra' },
+    { brand: 'Chevrolet', name: 'Lacetti', alsoKnownAs: 'Optra' },
+    { brand: 'Chevrolet', name: 'Lacetti', formerName: 'Optra' },
+    { brand: 'Chevrolet', name: 'Lacetti', alias: 'Optra' },
+    { brand: 'Chevrolet', name: 'Lacetti', modelAr: 'أوبترا' },
+  ]) {
+    const { name, ...rest } = extra;
+    assert.throws(
+      () => orderCandidatePool([candidate(name, dims(), rest)], 1),
+      /pending model held/,
+      JSON.stringify(extra),
+    );
+  }
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), { brand: 'Toyota' }),
+          candidate('Camry', dims(), { brand: 'Toyota', nameEn: 'Corolla' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+});

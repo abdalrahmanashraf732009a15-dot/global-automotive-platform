@@ -47,6 +47,46 @@ import {
 
 export const POOL_NEED_2000 = 1405;
 
+/* Every alternate identity spelling a candidate may carry. A held model
+   arriving as {brand:'Toyota', brandAr:'شيفروليه', name:'Optra'} or
+   {brand:'Chevrolet', name:'Lacetti', alsoKnownAs:'Optra'} is the held
+   model by its other field; checking only brandSlug/model let it count
+   toward the need. One list, used by the hold, the conflict check and
+   the collision set alike. */
+const ALT_BRAND_FIELDS = [
+  'brandSlug',
+  'brand_slug',
+  'brandName',
+  'brand_name',
+  'brandAr',
+  'brand_ar',
+  'make',
+  'makeSlug',
+  'make_slug',
+  'manufacturer',
+  'manufacturerSlug',
+  'manufacturer_slug',
+  'marque',
+];
+const ALT_NAME_FIELDS = [
+  'model',
+  'modelName',
+  'model_name',
+  'modelAr',
+  'model_ar',
+  'alias',
+  'alsoKnownAs',
+  'also_known_as',
+  'formerName',
+  'former_name',
+  'marketName',
+  'market_name',
+  'nameEn',
+  'name_en',
+];
+const altBrandValuesOf = (obj) => ALT_BRAND_FIELDS.map((field) => obj?.[field]);
+const altNameValuesOf = (obj) => ALT_NAME_FIELDS.map((field) => obj?.[field]);
+
 /* The 0067 dimensions view resolves exactly these 8 fields. A candidate
    claiming any other total (1/1 «complete») would invent officially_complete
    and hide a real shortfall, so the total is not caller-chosen. */
@@ -293,14 +333,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     /* Alternate identity fields must not shadow the held ten or a second
        brand: {brand:'Toyota', brandSlug:'chevrolet', name:'Optra'} and
        {brand:'Chevrolet', name:'Lacetti', model:'Optra'} are held. */
-    for (const altBrand of [
-      candidate.brandSlug,
-      candidate.brand_slug,
-      candidate.brandName,
-      candidate.brand_name,
-      candidate.make,
-      candidate.manufacturer,
-    ]) {
+    for (const altBrand of altBrandValuesOf(candidate)) {
       if (altBrand == null || String(altBrand).trim() === '') continue;
       if (typeof altBrand !== 'string')
         throw new Error(`candidate ${index}: alternate brand identity must be a name`);
@@ -311,7 +344,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       if (altKey && mainKey && altKey !== mainKey)
         throw new Error(`candidate ${index}: conflicting brand identity fields`);
     }
-    for (const altName of [candidate.model, candidate.modelName, candidate.model_name]) {
+    for (const altName of altNameValuesOf(candidate)) {
       if (altName == null || String(altName).trim() === '') continue;
       if (typeof altName !== 'string')
         throw new Error(`candidate ${index}: alternate model identity must be a name`);
@@ -320,14 +353,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       /* The held pair can hide split across alternate fields:
          {brand:'Toyota', name:'Corolla', brandName:'Chevrolet',
          modelName:'Optra'} pairs neither field with the main identity. */
-      for (const altBrand of [
-        candidate.brandSlug,
-        candidate.brand_slug,
-        candidate.brandName,
-        candidate.brand_name,
-        candidate.make,
-        candidate.manufacturer,
-      ]) {
+      for (const altBrand of altBrandValuesOf(candidate)) {
         if (typeof altBrand === 'string' && altBrand.trim() && isPendingModel(altBrand, altName))
           throw new Error(`candidate ${index}: pending model held from the pool`);
       }
@@ -419,15 +445,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
          Chevrolet identity behind the first field. */
       const aliasBrandRaws =
         alias && typeof alias === 'object' && !Array.isArray(alias)
-          ? [
-              alias.brand,
-              alias.brandSlug,
-              alias.brand_slug,
-              alias.brandName,
-              alias.brand_name,
-              alias.make,
-              alias.manufacturer,
-            ].filter((value) => value != null)
+          ? [alias.brand, ...altBrandValuesOf(alias)].filter((value) => value != null)
           : [];
       const aliasBrands = aliasBrandRaws.map((aliasBrandRaw) => {
         if (typeof aliasBrandRaw !== 'string' || aliasBrandRaw.trim() === '')
@@ -460,6 +478,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
               alias.name_ar,
               alias.alias_name,
               alias.alias_name_ar,
+              ...altNameValuesOf(alias),
               alias.slug,
               alias.alias_slug,
             ].filter((value) => value != null);
@@ -516,15 +535,10 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        model:'Corolla'} beside Toyota Corolla, and {brand:'Fixture',
        make:'Toyota', name:'Corolla'} beside it, are the same distinct
        model and must not inflate the pool. */
-    const altBrandValues = [
-      candidate.brandSlug,
-      candidate.brand_slug,
-      candidate.brandName,
-      candidate.brand_name,
-      candidate.make,
-      candidate.manufacturer,
-    ].filter((value) => value != null && String(value).trim() !== '');
-    const altNameValues = [candidate.model, candidate.modelName, candidate.model_name].filter(
+    const altBrandValues = altBrandValuesOf(candidate).filter(
+      (value) => value != null && String(value).trim() !== '',
+    );
+    const altNameValues = altNameValuesOf(candidate).filter(
       (value) => value != null && String(value).trim() !== '',
     );
     const altBareParts = [];
@@ -588,15 +602,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     for (const alias of candidate.aliases ?? []) {
       const aliasBrands =
         alias && typeof alias === 'object' && !Array.isArray(alias)
-          ? [
-              alias.brand,
-              alias.brandSlug,
-              alias.brand_slug,
-              alias.brandName,
-              alias.brand_name,
-              alias.make,
-              alias.manufacturer,
-            ].filter((value) => value != null)
+          ? [alias.brand, ...altBrandValuesOf(alias)].filter((value) => value != null)
           : [];
       const values =
         typeof alias === 'string'
@@ -607,6 +613,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
               alias.name_ar,
               alias.alias_name,
               alias.alias_name_ar,
+              ...altNameValuesOf(alias),
               alias.slug,
               alias.alias_slug,
             ].filter((value) => value != null);

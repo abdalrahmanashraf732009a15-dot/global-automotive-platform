@@ -298,6 +298,15 @@ export class MediaUploadService {
         `UPDATE media_assets SET status = 'draft', display_status = 'not_displayed', updated_at = now() WHERE license_id = $1`,
         [licId],
       );
+      /* Same for the other published tables the revocation guard counts
+         (3D assets/models, product images): revoking a licence a live
+         3D model uses otherwise failed whole and changed nothing. */
+      for (const table of ['assets_3d', 'vehicle_3d_models', 'product_images']) {
+        await client.query(
+          `UPDATE ${table} SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+          [licId],
+        );
+      }
       await client.query(
         `UPDATE asset_licenses SET verification_status = 'deprecated', updated_at = now() WHERE id = $1`,
         [licId],

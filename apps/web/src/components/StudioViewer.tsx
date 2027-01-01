@@ -33,7 +33,7 @@ declare global {
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
 /** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
-type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
+type ModelId = 'coupe' | 'suv' | 'mazda-3-hatchback' | 'test_sport_001' | 'test_suv_001';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
@@ -88,12 +88,13 @@ type Props = {
    */
   chrome?: boolean;
   /** Body chosen in the studio chooser; the viewer must open on it. */
-  initialModel?: 'coupe' | 'suv';
+  initialModel?: 'coupe' | 'suv' | 'mazda-3-hatchback';
   labels: {
     model: string;
     lod: string;
     coupe: string;
     suv: string;
+    mazda3: string;
     testSport: string;
     testSuv: string;
     loading: string;
@@ -1234,7 +1235,8 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
     fontSize: '0.85rem',
     cursor: 'pointer',
   } as const;
-  const posterSrc = `/models/poster-${model}.webp`;
+  const posterSrc =
+    model === 'mazda-3-hatchback' ? '/models/poster-coupe.webp' : `/models/poster-${model}.webp`;
 
   return (
     <div className="studio-viewer">
@@ -1313,6 +1315,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
               >
                 <option value="coupe">{labels.coupe}</option>
                 <option value="suv">{labels.suv}</option>
+                <option value="mazda-3-hatchback">{labels.mazda3}</option>
                 <option value="test_sport_001">{labels.testSport}</option>
                 <option value="test_suv_001">{labels.testSuv}</option>
               </select>
@@ -1415,7 +1418,13 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
             third-party asset; localized message explains the fallback */}
           <img
             src={posterSrc}
-            alt={model === 'coupe' ? labels.coupe : labels.suv}
+            alt={
+              model === 'mazda-3-hatchback'
+                ? labels.mazda3
+                : model === 'coupe'
+                  ? labels.coupe
+                  : labels.suv
+            }
             style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 12 }}
           />
           <p role="status">{glState === 'lost' ? labels.contextLost : labels.webglUnavailable}</p>

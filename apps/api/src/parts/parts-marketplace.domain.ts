@@ -524,10 +524,18 @@ export function mountingComponents(value: string | null | undefined): {
       .split(/\s+/)
       .filter(Boolean),
   );
-  const front = tokens.has('امامي') || tokens.has('front');
-  const rear = tokens.has('خلفي') || tokens.has('rear');
-  const right = tokens.has('يمين') || tokens.has('right');
-  const left = tokens.has('شمال') || tokens.has('يسار') || tokens.has('left');
+  /* The conjunction rides on the next word («أمامي وخلفي» tokenises as
+     وخلفي), so the canonical composite this module itself writes must
+     read back as both components. */
+  const front = tokens.has('امامي') || tokens.has('وامامي') || tokens.has('front');
+  const rear = tokens.has('خلفي') || tokens.has('وخلفي') || tokens.has('rear');
+  const right = tokens.has('يمين') || tokens.has('ويمين') || tokens.has('right');
+  const left =
+    tokens.has('شمال') ||
+    tokens.has('وشمال') ||
+    tokens.has('يسار') ||
+    tokens.has('ويسار') ||
+    tokens.has('left');
   return {
     axle: front && rear ? 'أمامي وخلفي' : front ? 'أمامي' : rear ? 'خلفي' : null,
     side: right && left ? 'يمين وشمال' : right ? 'يمين' : left ? 'شمال' : null,

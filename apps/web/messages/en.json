@@ -209,11 +209,12 @@
   },
   "studio": {
     "title": "Studio (3D spike)",
-    "spike": "Technical test with generic CC-BY models. Not real catalogue cars.",
+    "spike": "CC-BY 3D models for visual customisation, not linked to catalogue specs.",
     "model": "Model",
     "lod": "Detail level",
     "coupe": "Generic coupe",
     "suv": "Generic SUV",
+    "mazda3": "Mazda 3 Hatchback",
     "loading": "Loading model…",
     "stats": "Stats",
     "credits": "3D model credits",
@@ -806,9 +807,13 @@
       "audit": "Decision log",
       "auditEmpty": "No decisions recorded for this offer yet.",
       "auditAction": {
-        "parts.offer.approve": "Approved & published",
-        "parts.offer.reject": "Rejected to draft",
-        "parts.offer.suspend": "Suspended"
+        "parts": {
+          "offer": {
+            "approve": "Approved & published",
+            "reject": "Rejected to draft",
+            "suspend": "Suspended"
+          }
+        }
       },
       "reviewNote": "Review note",
       "condition": "Condition",
@@ -2912,7 +2917,10 @@
       "guidedField": "a guided field is not valid for this part type",
       "tooLong": "a value is too long",
       "numberShape": "a number must contain a letter or digit",
-      "generic": "some offer data is missing or invalid"
+      "generic": "some offer data is missing or invalid",
+      "sellerPenalized": "The dealer account is currently suspended or banned",
+      "dealerNotApproved": "The dealer account is not approved yet",
+      "offerChanged": "The offer changed or expired before the action finished; refresh and try again"
     }
   },
   "vision": {
@@ -3047,6 +3055,8 @@
     "studioChangeCar": "Change car",
     "studioCoupe": "Sports coupe",
     "studioSuv": "Family SUV",
+    "studioMazda3": "Mazda 3 Hatchback",
+    "studioMazdaCredit": "3D model: Mazda 3 Hatchback vector by Antonis_zks, licensed CC-BY-4.0 — visual customisation, not linked to catalogue specs.",
     "studioReady": "Studio-ready",
     "studioCatalogNote": "Browse the catalogue for a specific model's specs; its customize button opens the studio directly.",
     "studioBrowseCatalog": "Browse catalogue",

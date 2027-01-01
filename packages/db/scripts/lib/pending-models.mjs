@@ -159,10 +159,21 @@ export function foldHomoglyphs(value) {
 }
 
 /* «Co1t»/«Chevro1et» is the held spelling with a digit standing in for l,
-   like «0ptra» for o. Folded only between letters and only for the pending
-   check, so a real model «X1» never merges with «XL» in general identity. */
+   like «0ptra» for o — and «A5X», «V4n», «Voy4ger», «Contin3ntal»,
+   «Aeolu5» do the same with 5/4/3. Folded only beside a letter and only
+   for the pending check, so a real model «X1» never merges with «XL» in
+   general identity and a numeric name («Ram 1500») stays numeric. */
+const DIGIT_LOOKALIKES = { 1: 'l', 3: 'e', 4: 'a', 5: 's', 7: 't', 8: 'b' };
 function foldDigitLookalike(value) {
-  return String(value ?? '').replace(/(?<=[a-z])1(?=[a-z])/gi, 'l');
+  const text = String(value ?? '');
+  return [...text]
+    .map((ch, i) => {
+      const folded = DIGIT_LOOKALIKES[ch];
+      if (!folded) return ch;
+      const besideLetter = /[a-z]/i.test(text[i - 1] ?? '') || /[a-z]/i.test(text[i + 1] ?? '');
+      return besideLetter ? folded : ch;
+    })
+    .join('');
 }
 
 function tokens(value) {
@@ -624,7 +635,13 @@ const MODEL_BODY_SUFFIXES = new Set([
   /* «Corolla Hatch» / «308 SW» are body configurations too. */
   'hatch',
   'sw',
+  /* A facelift is the same model refreshed, not a second distinct one. */
+  'facelift',
 ]);
+/* Cab configurations («Hilux Single/Crew/King/Extended/Double Cab») are
+   body configurations of the pickup, exactly like «Double Cab» already
+   folded; counting each cab apart inflates the distinct-model total. */
+const MODEL_CAB_PREFIXES = new Set(['single', 'crew', 'king', 'extended', 'double']);
 /* Trim words folded into the model field («Corolla LS») are a
    configuration, not a second model — the same reading the held gate
    gives «Optra LS». Only closed trim tokens strip; a word that can be
@@ -667,16 +684,19 @@ export function stripModelIdentityTokens(modelTokens) {
     if (
       /^(mk|mark|gen)\d+$/.test(first) ||
       /^my(19|20)\d{2}$/.test(first) ||
-      /^\d+doors?$/.test(first)
+      /^\d+(doors?|dr)$/.test(first)
     ) {
       rest = rest.slice(1);
       continue;
     }
     if (
       rest.length > 2 &&
-      ((['mark', 'mk', 'gen', 'my'].includes(first) && /^\d+$/.test(second)) ||
+      ((['mark', 'mk', 'gen', 'generation', 'my'].includes(first) && /^\d+$/.test(second)) ||
+        /* «12th Generation Corolla» is the generation in front. */
+        (/^\d+(st|nd|rd|th)$/.test(first) && second === 'generation') ||
         (first === 'pick' && second === 'up') ||
-        (first === 'double' && second === 'cab') ||
+        (MODEL_CAB_PREFIXES.has(first) && second === 'cab') ||
+        (first === 'pre' && second === 'facelift') ||
         (/^\d+$/.test(first) && /^doors?$/.test(second)))
     ) {
       rest = rest.slice(2);
@@ -692,25 +712,35 @@ export function stripModelIdentityTokens(modelTokens) {
     if (rest.length <= 1) break;
     const last = rest[rest.length - 1];
     const prev = rest[rest.length - 2];
+    /* «Corolla Pre-Facelift» strips as a pair; the single-token facelift
+       strip below would otherwise leave a stray «pre» as identity. */
+    if (rest.length > 2 && prev === 'pre' && last === 'facelift') {
+      rest = rest.slice(0, -2);
+      continue;
+    }
     if (
       MODEL_BODY_SUFFIXES.has(last) ||
       MODEL_TRIM_SUFFIXES.has(last) ||
       /^(19|20)\d{2}$/.test(last) ||
       /^(mk|mark|gen)\d+$/.test(last) ||
       /^my(19|20)\d{2}$/.test(last) ||
-      /^\d+doors?$/.test(last)
+      /^\d+(doors?|dr)$/.test(last)
     ) {
       rest = rest.slice(0, -1);
       continue;
     }
     if (
       rest.length > 2 &&
-      ((['mark', 'mk', 'gen', 'my'].includes(prev) && /^\d+$/.test(last)) ||
+      ((['mark', 'mk', 'gen', 'generation', 'my'].includes(prev) && /^\d+$/.test(last)) ||
+        /* «Corolla 12th Generation» / «Corolla Generation 12» name the
+           generation, not a second model. */
+        (/^\d+(st|nd|rd|th)$/.test(prev) && last === 'generation') ||
         /* «Hilux Pick-Up» / «Hilux Double Cab» tokenise the body into
            two words; the one-word «pickup» in the suffix set never
            matched them, so they counted as second models. */
         (prev === 'pick' && last === 'up') ||
-        (prev === 'double' && last === 'cab') ||
+        (MODEL_CAB_PREFIXES.has(prev) && last === 'cab') ||
+        (prev === 'pre' && last === 'facelift') ||
         (/^\d+$/.test(prev) && /^doors?$/.test(last)))
     ) {
       rest = rest.slice(0, -2);
@@ -722,8 +752,20 @@ export function stripModelIdentityTokens(modelTokens) {
 }
 function stripModelQualifiers(modelTokens) {
   let rest = modelTokens;
-  while (rest.length > 1 && (MODEL_QUALIFIERS.has(rest[0]) || /^(19|20)\d{2}$/.test(rest[0])))
-    rest = rest.slice(1);
+  for (;;) {
+    if (rest.length <= 1) break;
+    /* «Generation 12 Corolla» strips as a pair; removing the qualifier
+       alone would leave the generation number as model identity. */
+    if (rest.length > 2 && ['generation', 'gen'].includes(rest[0]) && /^\d+$/.test(rest[1])) {
+      rest = rest.slice(2);
+      continue;
+    }
+    if (MODEL_QUALIFIERS.has(rest[0]) || /^(19|20)\d{2}$/.test(rest[0])) {
+      rest = rest.slice(1);
+      continue;
+    }
+    break;
+  }
   return rest;
 }
 

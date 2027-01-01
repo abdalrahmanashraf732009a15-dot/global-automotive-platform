@@ -142,11 +142,49 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
     /* Identity fields beside make/model carry the held name too: a
        Chevrolet Lacetti aliasing «Optra» (or nameAr «أوبترا», slug
        «optra») is the held model arriving by its other name, exactly
-       as the candidate pool already holds it. */
-    const identityValues = [c.nameAr, c.name_ar, c.slug, c.modelSlug, c.model_slug].filter(
-      (value) => value != null && String(value).trim() !== '',
-    );
-    if (identityValues.some((value) => isPendingModel(c.make, value, c.trim))) return true;
+       as the candidate pool already holds it. Alternate brand fields
+       pair with the model the same way: {make:'Toyota',
+       brandSlug:'chevrolet', model:'Optra'} must not shadow the held
+       pairing behind the make the write path happens to use. */
+    const altBrands = [
+      c.brand,
+      c.brandSlug,
+      c.brand_slug,
+      c.brandName,
+      c.brand_name,
+      c.brandAr,
+      c.brand_ar,
+      c.makeSlug,
+      c.make_slug,
+      c.manufacturer,
+      c.manufacturerSlug,
+      c.manufacturer_slug,
+      c.marque,
+    ].filter((value) => value != null && String(value).trim() !== '');
+    const identityValues = [
+      c.nameAr,
+      c.name_ar,
+      c.slug,
+      c.modelSlug,
+      c.model_slug,
+      c.modelAr,
+      c.model_ar,
+      c.alias,
+      c.alsoKnownAs,
+      c.also_known_as,
+      c.formerName,
+      c.former_name,
+      c.marketName,
+      c.market_name,
+      c.nameEn,
+      c.name_en,
+    ].filter((value) => value != null && String(value).trim() !== '');
+    if (
+      [c.model, ...identityValues].some((value) =>
+        [c.make, ...altBrands].some((brand) => isPendingModel(brand, value, c.trim)),
+      )
+    )
+      return true;
     if (c.aliases != null && !Array.isArray(c.aliases)) return true;
     for (const alias of Array.isArray(c.aliases) ? c.aliases : []) {
       if (
@@ -165,8 +203,15 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
           alias.brand_slug,
           alias.brandName,
           alias.brand_name,
+          alias.brandAr,
+          alias.brand_ar,
           alias.make,
+          alias.makeSlug,
+          alias.make_slug,
           alias.manufacturer,
+          alias.manufacturerSlug,
+          alias.manufacturer_slug,
+          alias.marque,
         ].filter((value) => value != null && String(value).trim() !== '');
         const values = [
           alias.name,
@@ -176,6 +221,20 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
           alias.alias_name_ar,
           alias.slug,
           alias.alias_slug,
+          alias.model,
+          alias.modelName,
+          alias.model_name,
+          alias.modelAr,
+          alias.model_ar,
+          alias.alias,
+          alias.alsoKnownAs,
+          alias.also_known_as,
+          alias.formerName,
+          alias.former_name,
+          alias.marketName,
+          alias.market_name,
+          alias.nameEn,
+          alias.name_en,
         ].filter((value) => value != null && String(value).trim() !== '');
         if (
           values.some((value) =>

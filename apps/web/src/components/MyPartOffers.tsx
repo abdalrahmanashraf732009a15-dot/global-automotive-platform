@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
 import { foldSearchText } from '@/components/SearchAutocomplete';
-import { offerErrorKey } from '@/lib/offer-errors';
+import { offerErrorKey, offerRefusalDetails } from '@/lib/offer-errors';
 
 interface MyOffer {
   id: string;
@@ -97,18 +97,14 @@ export function MyPartOffers() {
       if (!res.ok) {
         /* The API names what is missing (INCOMPLETE_OFFER details); a
            generic sign-in message sends the dealer hunting blind. */
-        const body = (await res.json().catch(() => null)) as {
-          details?: unknown;
-          message?: unknown;
-        } | null;
-        const details = Array.isArray(body?.details)
-          ? body.details.filter((d): d is string => typeof d === 'string')
-          : [];
+        const { reasons: details, incomplete } = offerRefusalDetails(
+          await res.json().catch(() => null),
+        );
         setError(
           details.length
-            ? `${t('incompleteOffer')}: ${new Intl.ListFormat(locale).format([
-                ...new Set(details.map((d) => t(`offerErrors.${offerErrorKey(d)}` as never))),
-              ])}`
+            ? `${incomplete ? `${t('incompleteOffer')}: ` : ''}${new Intl.ListFormat(locale).format(
+                [...new Set(details.map((d) => t(`offerErrors.${offerErrorKey(d)}` as never)))],
+              )}`
             : t('actionError'),
         );
         return;

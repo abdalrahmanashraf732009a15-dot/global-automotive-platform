@@ -102,6 +102,48 @@ const otherFitmentsCountExpr = (definitionExpr: string, textExpr: string, creato
          WHEN ${qualifiedOtherFitmentsExpr(definitionExpr, creatorExpr)} THEN 1
          ELSE 0 END)`;
 
+/* Mounting veto, per axis. A reviewed exclusion vetoes a positive claim
+   when every axis the claim states is covered by the exclusion: «أمامي»
+   vetoes «أمامي يمين», and «أمامي وخلفي» (both axles) vetoes «أمامي» —
+   plain token containment missed the second, so an excluded claim kept
+   its reviewed badge and showed as confirmed. «أمامي يمين» still does
+   not veto «أمامي شمال»: the side axis does not overlap. Non-axis
+   mounting values («داخل التانك») keep containment, and a blank scope
+   on either side vetoes generally, as before. */
+/* The conjunction rides on the next word in Arabic («أمامي وخلفي»,
+   «يمين وشمال» tokenise as وخلفي/وشمال); canonicalise it away or the
+   composite exclusion never overlaps the claim it excludes. */
+const mountingTokensExpr = (expr: string) =>
+  `(SELECT ARRAY(SELECT CASE t
+                    WHEN 'وخلفي' THEN 'خلفي'
+                    WHEN 'وشمال' THEN 'شمال'
+                    WHEN 'ويمين' THEN 'يمين'
+                    WHEN 'ويسار' THEN 'يسار'
+                    WHEN 'وأمامي' THEN 'أمامي'
+                    WHEN 'وامامي' THEN 'امامي'
+                    ELSE t END
+                  FROM unnest(string_to_array(
+                    btrim(regexp_replace(lower(btrim(${expr})), '[^[:alnum:]]+', ' ', 'g')),
+                    ' ')) t))::text[]`;
+const MOUNTING_AXLE_TOKENS = `ARRAY['أمامي', 'امامي', 'خلفي', 'front', 'rear']`;
+const MOUNTING_SIDE_TOKENS = `ARRAY['يمين', 'شمال', 'يسار', 'right', 'left']`;
+const mountingAxisOverlapExpr = (eTokens: string, fTokens: string, axisTokens: string) =>
+  `(NOT (${eTokens} && ${axisTokens}) OR NOT (${fTokens} && ${axisTokens})
+    OR EXISTS (SELECT 1 FROM unnest(${eTokens}) t
+                WHERE t = ANY(${axisTokens}) AND t = ANY(${fTokens})))`;
+const mountingVetoExpr = (eAlias = 'e', fAlias = 'f') => {
+  const eTokens = mountingTokensExpr(`${eAlias}.mounting_position`);
+  const fTokens = mountingTokensExpr(`${fAlias}.mounting_position`);
+  return `(${eAlias}.mounting_position IS NULL OR btrim(${eAlias}.mounting_position) = ''
+               OR ${fAlias}.mounting_position IS NULL OR btrim(${fAlias}.mounting_position) = ''
+               OR (${mountingAxisOverlapExpr(eTokens, fTokens, MOUNTING_AXLE_TOKENS)}
+                   AND ${mountingAxisOverlapExpr(eTokens, fTokens, MOUNTING_SIDE_TOKENS)}
+                   AND NOT EXISTS (SELECT 1 FROM unnest(${eTokens}) t
+                                    WHERE t NOT IN ('و', 'and', 'أمامي', 'امامي', 'خلفي', 'front', 'rear',
+                                                    'يمين', 'شمال', 'يسار', 'right', 'left')
+                                      AND NOT (t = ANY(${fTokens})))))`;
+};
+
 const trustRankExpr = (
   definitionExpr: string,
   extraConds = '',
@@ -132,10 +174,7 @@ const trustRankExpr = (
           AND (e.trim IS NULL OR btrim(e.trim) = ''
                OR f.trim IS NULL OR btrim(f.trim) = ''
                OR lower(btrim(e.trim)) = lower(btrim(f.trim)))
-          AND (e.mounting_position IS NULL OR btrim(e.mounting_position) = ''
-               OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
-               OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
-                  <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' '))
+          AND ${mountingVetoExpr()}
           ${vetoExtra})), 0)`;
 
 @Injectable()
@@ -324,10 +363,7 @@ export class PartsMarketplaceService implements OnModuleInit {
           AND (e.trim IS NULL OR btrim(e.trim) = ''
                OR f.trim IS NULL OR btrim(f.trim) = ''
                OR lower(btrim(e.trim)) = lower(btrim(f.trim)))
-          AND (e.mounting_position IS NULL OR btrim(e.mounting_position) = ''
-               OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
-               OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
-                  <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' '))`;
+          AND ${mountingVetoExpr()}`;
     const exclusionForCar = [
       ...exclusionConds.map((c) => c.replaceAll('f.', 'e.')),
       scopeOverlap,
@@ -479,10 +515,7 @@ export class PartsMarketplaceService implements OnModuleInit {
                  AND (e.trim IS NULL OR btrim(e.trim) = ''
                       OR f.trim IS NULL OR btrim(f.trim) = ''
                       OR lower(btrim(e.trim)) = lower(btrim(f.trim)))
-                 AND (e.mounting_position IS NULL OR btrim(e.mounting_position) = ''
-                      OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
-                      OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
-                         <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' '))))
+                 AND ${mountingVetoExpr()}))
           ORDER BY f.is_exclusion, f.car_brand, f.car_model`,
         [offer.definition_id],
       ),
@@ -1391,11 +1424,14 @@ export class PartsMarketplaceService implements OnModuleInit {
     const { lastConfirmedAt, expiresAt } = confirmAvailability();
     /* Renewal is continued publication, so the final write serialises
        against a parallel dealer suspension/penalty like approval does:
-       penalty advisory lock first, then the seller row, then re-read
+       offer row first (the order approval locks in — penalty-first here
+       deadlocked against a parallel approval holding the offer row),
+       then the penalty advisory lock, then the seller row, then re-read
        eligibility. Checking once at the top let a suspension committed
        mid-confirm still renew the offer for 30 days, live again after
        reinstatement with no fresh review. */
     return this.inTransaction(async (client) => {
+      await client.query('SELECT id FROM part_offers WHERE id = $1 FOR UPDATE', [offerId]);
       await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
         `vision:user-penalty:${userId}`,
       ]);

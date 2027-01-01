@@ -9,6 +9,7 @@ import {
   expandSynonyms,
   guidedMountingPosition,
   isOfferExpired,
+  mountingComponents,
   normalizeGuidedFields,
   normalizePartNumber,
   offerExpiresAt,
@@ -514,5 +515,16 @@ describe('guided mounting values state components only', () => {
         mountingSide: 'right',
       }).values,
     ).toEqual({ mountingAxle: 'أمامي', mountingSide: 'يمين' });
+  });
+});
+
+describe('composite mounting read-back', () => {
+  it('reads the Arabic conjunction forms as both components', () => {
+    expect(mountingComponents('أمامي وخلفي')).toEqual({ axle: 'أمامي وخلفي', side: null });
+    expect(mountingComponents('يمين وشمال')).toEqual({ axle: null, side: 'يمين وشمال' });
+    expect(mountingComponents('أمامي وخلفي يمين وشمال')).toEqual({
+      axle: 'أمامي وخلفي',
+      side: 'يمين وشمال',
+    });
   });
 });

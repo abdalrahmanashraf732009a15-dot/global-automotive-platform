@@ -39,6 +39,7 @@ export default async function StudioBuildPage({ params }: { params: Promise<{ lo
     lod: t('lod'),
     coupe: t('coupe'),
     suv: t('suv'),
+    mazda3: t('mazda3'),
     testSport: t('testSport'),
     testSuv: t('testSuv'),
     loading: t('loading'),

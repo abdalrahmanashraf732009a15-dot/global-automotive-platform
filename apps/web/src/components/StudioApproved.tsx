@@ -65,6 +65,8 @@ export function StudioApproved({
   const ar = locale === 'ar';
   const catalog = catalogLabels[ar ? 'ar' : 'en'];
   const catTitle = (c: StudioCategory) => catalog[c.id]?.title ?? c.id;
+  const modelName = (id: string | null) =>
+    id === 'suv' ? L.studioSuv : id === 'mazda-3-hatchback' ? L.studioMazda3 : L.studioCoupe;
   const optionLabel = (c: StudioCategory, o: StudioOption) => catalog[c.id]?.options[o.id] ?? o.id;
   /* Arabic-folded like community/market search: «الكانتارا» finds
      «ألكانتارا», and ة/ه or ى/ي spellings match either way. */
@@ -242,6 +244,7 @@ export function StudioApproved({
             {[
               { id: 'coupe', name: L.studioCoupe },
               { id: 'suv', name: L.studioSuv },
+              { id: 'mazda-3-hatchback', name: L.studioMazda3 },
             ].map((m) => (
               <button
                 key={m.id}
@@ -284,7 +287,7 @@ export function StudioApproved({
           {ar ? '→' : '←'} {L.studioExit}
         </Link>
         <div className="studio-approved-title">
-          <b>{model === 'suv' ? L.studioSuv : L.studioCoupe}</b>
+          <b>{modelName(model)}</b>
           <button type="button" className="studio-linklike" onClick={() => setModel(null)}>
             {L.studioChangeCar}
           </button>
@@ -355,7 +358,10 @@ export function StudioApproved({
       >
         {viewer ? (
           <div data-studio-viewer="1" className="studio-approved-viewer">
-            <StudioViewer labels={viewerLabels} initialModel={model === 'suv' ? 'suv' : 'coupe'} />
+            <StudioViewer
+              labels={viewerLabels}
+              initialModel={model === 'suv' || model === 'mazda-3-hatchback' ? model : 'coupe'}
+            />
           </div>
         ) : cabinStage ? (
           <CabinArt chosen={chosen} customColors={customColors} />
@@ -364,6 +370,17 @@ export function StudioApproved({
         )}
         <span className="home-studio-badge studio-stage-badge">3D</span>
       </div>
+      {model === 'mazda-3-hatchback' ? (
+        <p className="studio-model-credit" data-model-credit="mazda-3-hatchback">
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            rel="license noopener noreferrer"
+            target="_blank"
+          >
+            {L.studioMazdaCredit}
+          </a>
+        </p>
+      ) : null}
 
       {!viewer && panelOpen && cat ? (
         <aside className="studio-panel" aria-label={catTitle(cat)}>
@@ -554,7 +571,7 @@ export function StudioApproved({
                 {saved.map((entry, i) => (
                   <li key={`${entry.savedAt}-${i}`}>
                     <span>
-                      {entry.model === 'suv' ? L.studioSuv : L.studioCoupe}
+                      {modelName(entry.model)}
                       {entry.savedAt ? ` · ${new Date(entry.savedAt).toLocaleString(locale)}` : ''}
                     </span>
                     <button
@@ -667,12 +684,17 @@ function CarArt({
   const exhaustCount = Math.round(chosen.exhaust.value ?? 1);
   const light = chosen.lighting.value ?? 1;
   const suv = model === 'suv';
-  const body = suv
-    ? 'M40 190 C60 178 84 172 112 168 L150 104 C162 84 186 72 224 70 L392 70 C436 70 468 92 496 126 L536 146 C556 156 564 168 560 190 L552 208 L486 208 A48 48 0 0 0 390 208 L206 208 A48 48 0 0 0 110 208 L52 208 C40 208 34 198 40 190 Z'
-    : 'M30 192 C72 182 116 176 158 168 L216 112 C238 92 272 82 320 82 L402 82 C446 82 480 102 510 132 L548 150 C566 160 570 176 564 192 L556 208 L488 208 A48 48 0 0 0 392 208 L208 208 A48 48 0 0 0 112 208 L44 208 C32 208 24 198 30 192 Z';
-  const glass = suv
-    ? 'M168 110 L196 84 L300 84 L300 128 L156 136 Z M314 84 L394 84 C428 84 452 100 472 124 L314 128 Z'
-    : 'M228 116 L268 94 L330 94 L330 128 L212 136 Z M344 94 L404 94 C436 94 462 108 484 128 L344 128 Z';
+  const hatch = model === 'mazda-3-hatchback';
+  const body = hatch
+    ? 'M34 192 C70 184 112 178 152 170 L206 116 C230 94 268 82 322 82 L428 82 C472 82 502 104 528 134 L552 152 C566 162 570 176 564 192 L556 208 L488 208 A48 48 0 0 0 392 208 L208 208 A48 48 0 0 0 112 208 L46 208 C34 208 26 198 34 192 Z'
+    : suv
+      ? 'M40 190 C60 178 84 172 112 168 L150 104 C162 84 186 72 224 70 L392 70 C436 70 468 92 496 126 L536 146 C556 156 564 168 560 190 L552 208 L486 208 A48 48 0 0 0 390 208 L206 208 A48 48 0 0 0 110 208 L52 208 C40 208 34 198 40 190 Z'
+      : 'M30 192 C72 182 116 176 158 168 L216 112 C238 92 272 82 320 82 L402 82 C446 82 480 102 510 132 L548 150 C566 160 570 176 564 192 L556 208 L488 208 A48 48 0 0 0 392 208 L208 208 A48 48 0 0 0 112 208 L44 208 C32 208 24 198 30 192 Z';
+  const glass = hatch
+    ? 'M222 118 L262 94 L330 94 L330 130 L206 138 Z M344 94 L424 94 C458 94 486 110 508 130 L344 130 Z'
+    : suv
+      ? 'M168 110 L196 84 L300 84 L300 128 L156 136 Z M314 84 L394 84 C428 84 452 100 472 124 L314 128 Z'
+      : 'M228 116 L268 94 L330 94 L330 128 L212 136 Z M344 94 L404 94 C436 94 462 108 484 128 L344 128 Z';
 
   return (
     <svg
@@ -702,7 +724,7 @@ function CarArt({
       <path d={glass} fill="none" stroke="#0b1b33" strokeOpacity="0.25" strokeWidth="2" />
       {/* roof */}
       <path
-        d={suv ? 'M196 76 L420 76' : 'M262 88 L420 88'}
+        d={suv ? 'M196 76 L420 76' : hatch ? 'M252 88 L442 88' : 'M262 88 L420 88'}
         stroke={chosen.roof.color}
         strokeWidth="9"
         strokeLinecap="round"

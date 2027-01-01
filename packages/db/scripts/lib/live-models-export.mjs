@@ -356,8 +356,23 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
     appliedMigrations: metadata.appliedMigrations ?? null,
     /* Which chain counted configurations: legacy/direct years x all/active
        lifecycle rows. Recorded so the reviewer can prove the count was
-       active-only when 0057 is applied, not merely trust the total. */
-    countingMode: metadata.countingMode ?? 'legacy_generations_all',
+       active-only when 0057 is applied, not merely trust the total. When
+       the caller records applied migrations but no mode, the head decides:
+       a database at 0064 necessarily passed 0053/0057, so defaulting to
+       the legacy chain would write a document its own record refutes. */
+    countingMode:
+      metadata.countingMode ??
+      (() => {
+        const head = Math.max(
+          0,
+          ...(Array.isArray(metadata.appliedMigrations)
+            ? metadata.appliedMigrations.map((name) => Number.parseInt(name, 10) || 0)
+            : []),
+        );
+        if (head >= 57) return 'direct_years_active';
+        if (head >= 53) return 'direct_years_all';
+        return 'legacy_generations_all';
+      })(),
     counts: {
       brands: brandSlugs.length,
       brandsWithModels: new Set(models.map((m) => m.brandSlug)).size,
@@ -635,6 +650,17 @@ export function validateLiveModelsExport(document, expected = {}) {
   const brandIdentityOwner = new Map();
   const brandSlugOwner = new Map();
   for (const model of document.models) {
+    /* The row must agree with itself: brand «Chevrolet» under slug
+       «toyota» hides the held Optra from matching and breaks the brand
+       count semantically while every total still adds up. Only a pair
+       of known brands can be judged this way — an unknown brand's slug
+       spelling is the database's own. */
+    const brandKey = knownBrandKey(model.brand);
+    const slugKey = knownBrandKey(model.brandSlug);
+    if (brandKey && slugKey && brandKey !== slugKey)
+      throw new Error(
+        `live export brand ${model.brand} contradicts its brandSlug ${model.brandSlug}`,
+      );
     const slugOwner = brandSlugOwner.get(model.brandSlug);
     if (slugOwner && slugOwner !== normalizeBrandIdentity(model.brand))
       throw new Error(
@@ -1031,10 +1057,31 @@ export function validateLiveModelsExport(document, expected = {}) {
         'live export appliedMigrations includes 0053 but countingMode is not direct-years; ' +
           'model years may be misattributed through generations',
       );
-    if (!has('0057_') && document.countingMode.endsWith('_active'))
+    /* A gapped list does not repeal the chain: a database whose head is
+       0064 necessarily passed 0053/0057, so a legacy/all counting mode
+       beside that head counted retired configurations and misattributed
+       years however the totals read. The head, not the entries a
+       fabricated list chose to keep, decides — in both directions. */
+    const head = Math.max(...applied.map((name) => Number.parseInt(name, 10) || 0));
+    if (head < 57 && document.countingMode.endsWith('_active'))
       throw new Error('live export countingMode claims active-only without 0057 applied');
-    if (!has('0053_') && document.countingMode.startsWith('direct_years'))
+    if (head < 53 && document.countingMode.startsWith('direct_years'))
       throw new Error('live export countingMode claims direct-years without 0053 applied');
+    if (head >= 57 && !document.countingMode.endsWith('_active'))
+      throw new Error(
+        'live export migration head is at or past 0057 but countingMode is not active-only; ' +
+          'retired configurations may be inside the total',
+      );
+    if (head >= 53 && !document.countingMode.startsWith('direct_years'))
+      throw new Error(
+        'live export migration head is at or past 0053 but countingMode is not direct-years; ' +
+          'model years may be misattributed through generations',
+      );
+    if (head >= 64 && document.counts.aliases === null)
+      throw new Error(
+        'live export migration head is at or past 0064 but aliases are absent; ' +
+          'schema and migration record disagree',
+      );
   }
   if (
     expected.brandsWithModels !== undefined &&

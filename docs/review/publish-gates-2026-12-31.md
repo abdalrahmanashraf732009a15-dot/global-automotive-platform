@@ -1686,3 +1686,60 @@ hero image direct-link gate, access-token revocation lag (15 min),
 unbounded comments/review-queue lists, web-proxy request-body caps,
 studio duplicate exterior options, and reviewer merge/publish
 approval. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `cfaa3aac`) — priority changed by the owner (2027-01-01):
+finish VISION to a high-quality first publish; closing publish gates with
+evidence outranks accumulating small fixes, and exact-identity cases enter
+only when P1 or blocking publish/import. Reviewer decisions recorded and
+executed where they are ours to execute: (1) the Mazda 3 Hatchback GLB in
+`public/models` is now connected to the studio (chooser card, `?car=`
+entry, viewer model option) with its CC-BY-4.0 attribution beside the
+model and no catalogue-specs claim; locally proven loading and rendering
+at laptop and mobile widths (ready, 186,811 triangles, no load error,
+credit line present; software-GL fps is not claimed). It returns to
+closed if it breaks performance or shape on the preview pass. (2) "Live"
+means the production publishing database at 595 models / 61 brands /
+3063 configurations, never files or snapshots; the authentic read-only
+export (source/environment/time/commit when known, name/slug/aliases/
+years/configurations, no pg_dump, no accounts) is the production owner's
+to run, and public-page scraping does not settle identity. (3) The ten
+pending models stay held until that export; no identity merge, deletion,
+redirect or import before aliases/slugs, and approved deletions retire
+and redirect to the survivor, never hard-delete. (4) CI alone is not
+backup proof: production (or equivalent documented) backup **and restore**
+evidence is required before production migrations, otherwise no
+migrations and no publish. (5) Community/part photo upload stays
+hard-closed in production until free durable storage with moderation,
+deletion and backup is proven; external links only after verification/
+approval; this does not block a first publish when the lock is proven and
+the remaining gates close. Also fixed in this batch: the reviewed
+composite mounting exclusion («أمامي وخلفي» / «يمين وشمال») now vetoes
+per axis in trust rank, buyer search and offer detail (proven against
+PGlite SQL cases), so unreviewed compatibility still never displays as
+confirmed and passes no gate; licence reject/revoke also drafts
+`assets_3d`, `vehicle_3d_models` and `product_images` so revocation
+cannot fail whole and leave content live; availability renewal locks in
+approval's order (offer row, then penalty) so the two cannot deadlock;
+dealer forms read the API refusal `code`/`message` (reversed year range,
+penalised/unapproved dealer) instead of blaming sign-in/photos, with a
+client year-range check on the fitment step; dotted i18n keys that made
+next-intl raise INVALID_KEY on every page are nested properly; the
+community page no longer overflows/clips at 390px. Identity P1s only:
+alternate brand/name fields cannot hide a held model in the pool or the
+cars-pass importer (fixture-proven refusal before any connection), leet
+spellings of held names stay held, generation/facelift/cab/door forms
+count once, and the 595 export validator refuses brand/slug
+contradictions and gapped-migration counting claims. Still open, in
+closing order: (a) green CI **read** on the exact fixed head — not yet
+read by any free route available here, never claimed; (b) production
+owner facts: authentic 595 export, publishing source/live commit and
+whether merge auto-publishes (web and API), applied migration level and
+0061 state over the 9,521 claims, backup+restore proof; (c) migrations
+0055–0073 one per dispatch only after (b); (d) laptop/mobile visual and
+moderation pass on the exact-head preview (local dev pass done for
+studio/home/login/parts/community; home needs the API, so preview is
+still the closing evidence); (e) partial designs 09/10/15 and absent
+02/13 pending their backend decisions; (f) reviewer merge/publish
+decision after notification. No batch 184, no pending-ten import, no
+merge/publish, no money, no secret; sensitive surfaces stay hard-closed
+in production.

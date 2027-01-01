@@ -59,6 +59,8 @@ export default async function Studio({
     'studioChangeCar',
     'studioCoupe',
     'studioSuv',
+    'studioMazda3',
+    'studioMazdaCredit',
     'studioReady',
     'studioCatalogNote',
     'studioBrowseCatalog',
@@ -80,7 +82,13 @@ export default async function Studio({
   const labels = Object.fromEntries(keys.map((k) => [k, v(k)]));
   const arStudio = await getTranslations({ locale: 'ar', namespace: 'studio' });
   const enStudio = await getTranslations({ locale: 'en', namespace: 'studio' });
-  const car = sp.car === 'suv' || sp.model === 'suv' ? 'suv' : sp.car || sp.model ? 'coupe' : null;
+  const requested = sp.car ?? sp.model;
+  const car =
+    requested === 'suv' || requested === 'mazda-3-hatchback'
+      ? requested
+      : requested
+        ? 'coupe'
+        : null;
 
   /* The Arabic chooser heading is the largest text on this route. Preloading
      its faces here (as on the car page) gives the browser them before first
@@ -113,6 +121,7 @@ export default async function Studio({
         lod: t('lod'),
         coupe: t('coupe'),
         suv: t('suv'),
+        mazda3: t('mazda3'),
         testSport: t('testSport'),
         testSuv: t('testSuv'),
         loading: t('loading'),

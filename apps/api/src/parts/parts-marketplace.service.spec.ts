@@ -23,6 +23,10 @@ function fakeDb(handlers: ((sql: string, params: unknown[]) => unknown[])[]) {
         },
       ];
     if (sql.includes('reviewed_by = $2::uuid LIMIT 1')) return [];
+    /* Renewal locks the offer row before the penalty lock (approval's
+       order); the lock itself stages no rows for the test. */
+    if (sql.includes('SELECT id FROM part_offers WHERE id = $1 FOR UPDATE'))
+      return [{ id: params[0] }];
     const handler = handlers[next++];
     if (!handler) throw new Error(`unexpected query: ${sql}`);
     const rows = handler(sql, params) as { seller_status?: string; seller_penalized?: boolean }[];
@@ -106,6 +110,12 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
     expect(renewal?.sql).toContain('completeness = $4');
     // Renewal re-reads eligibility under the penalty lock.
     expect(calls.some((c) => c.params[0] === 'vision:user-penalty:user-1')).toBe(true);
+    const offerLock = calls.findIndex((c) =>
+      c.sql.includes('FROM part_offers WHERE id = $1 FOR UPDATE'),
+    );
+    const penaltyLock = calls.findIndex((c) => c.params[0] === 'vision:user-penalty:user-1');
+    expect(offerLock).toBeGreaterThan(-1);
+    expect(offerLock).toBeLessThan(penaltyLock);
   });
 
   it('refuses renewal when a penalty lands before the gated re-read', async () => {
@@ -348,9 +358,10 @@ describe('expireStale (the scheduled sweep)', () => {
        generation-only exclusion vetoes a same-generation claim; the badge
        veto is likewise scoped to the buyer's requested year. */
     expect(calls[0].sql).toContain('lower(btrim(e.generation)) = lower(btrim(f.generation))');
-    expect(calls[0].sql).toContain(
-      '<@ string_to_array(regexp_replace(lower(btrim(f.mounting_position))',
-    );
+    /* Mounting veto is per axis: «أمامي وخلفي» vetoes «أمامي» and
+       «يمين وشمال» vetoes «يمين», which plain token containment missed. */
+    expect(calls[0].sql).toContain("'وخلفي'");
+    expect(calls[0].sql).toContain("'وشمال'");
     expect(calls[0].sql).not.toContain('AND f.year_from IS NULL AND f.year_to IS NULL)');
     /* A pending dealer's or a draft's claim cannot move the public badge
        or count: dealer_claim qualifies only from an approved dealer with
@@ -806,7 +817,8 @@ describe('admin parts queue (واجهة إدارة قطع): state/trust filters,
     expect(calls[0].sql).toContain('o.status');
     expect(calls[0].sql).toContain('NOT f.is_reference_only');
     expect(out.map((r) => r.trustLevel)).toEqual(['dealer_claim', 'oem', 'none']);
-    expect(calls[0].sql).toContain('<@ string_to_array');
+    expect(calls[0].sql).toContain("'وخلفي'");
+    expect(calls[0].sql).toContain("'وشمال'");
   });
 
   it('filters by any state (اتباعت = sold) and by trust', async () => {

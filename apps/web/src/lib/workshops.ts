@@ -33,6 +33,9 @@ export type Workshop = {
   street: string | null;
   phone: string | null;
   website: string | null;
+  postalCode: string | null;
+  lat: number | null;
+  lng: number | null;
   services: ServiceKey[];
   servicesStated: string[];
   hours: string | null;
@@ -52,6 +55,9 @@ type RawRow = {
   street: string | null;
   phone: string | null;
   website: string | null;
+  postal_code: string | null;
+  lat: number | null;
+  lng: number | null;
   services: Record<string, boolean> | null;
   services_stated: string[] | null;
   hours: { summary?: string } | null;
@@ -61,12 +67,23 @@ type RawRow = {
   extra?: { slug?: string } | null;
 };
 
+/** A stable, readable detail-page slug from the row's own stated identity. */
+function slugOf(row: RawRow, i: number): string {
+  const base = [row.brand, row.name_en ?? row.name_ar, row.city]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return base || `ws-${i}`;
+}
+
 function toWorkshop(row: RawRow, i: number): Workshop {
   const services = Object.entries(row.services ?? {})
     .filter(([, on]) => on)
     .map(([k]) => k as ServiceKey);
   return {
-    id: row.extra?.slug ?? `ws-${i}`,
+    id: row.extra?.slug ?? slugOf(row, i),
     name: row.name_en ?? row.name_ar ?? '',
     nameAr: row.name_ar,
     brand: row.brand ?? '',
@@ -77,6 +94,9 @@ function toWorkshop(row: RawRow, i: number): Workshop {
     street: row.street,
     phone: row.phone,
     website: row.website,
+    postalCode: row.postal_code,
+    lat: typeof row.lat === 'number' ? row.lat : null,
+    lng: typeof row.lng === 'number' ? row.lng : null,
     services,
     servicesStated: row.services_stated ?? [],
     hours: row.hours?.summary ?? null,
@@ -86,9 +106,30 @@ function toWorkshop(row: RawRow, i: number): Workshop {
   };
 }
 
-export const WORKSHOPS: Workshop[] = (raw as RawRow[])
-  .map(toWorkshop)
-  .filter((w) => w.name && w.sourceUrl);
+export const WORKSHOPS: Workshop[] = (() => {
+  const seen = new Map<string, number>();
+  return (raw as RawRow[])
+    .map(toWorkshop)
+    .filter((w) => w.name && w.sourceUrl)
+    .map((w) => {
+      const n = (seen.get(w.id) ?? 0) + 1;
+      seen.set(w.id, n);
+      return n === 1 ? w : { ...w, id: `${w.id}-${n}` };
+    });
+})();
+
+export function workshopById(id: string): Workshop | null {
+  return WORKSHOPS.find((w) => w.id === id) ?? null;
+}
+
+/** Other workshops of the same brand first, then the same city; never itself. */
+export function relatedWorkshops(workshop: Workshop, limit = 3): Workshop[] {
+  const sameBrand = WORKSHOPS.filter((w) => w.id !== workshop.id && w.brand === workshop.brand);
+  const sameCity = WORKSHOPS.filter(
+    (w) => w.id !== workshop.id && w.brand !== workshop.brand && w.city && w.city === workshop.city,
+  );
+  return [...sameBrand, ...sameCity].slice(0, limit);
+}
 
 export const SERVICE_CATEGORIES: ServiceKey[] = [
   'mechanical_maintenance',

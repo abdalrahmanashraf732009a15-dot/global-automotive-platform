@@ -75,6 +75,17 @@ describe('assertPhaseAllowed: private (the internal demo, unchanged)', () => {
     );
   });
 
+  it('refuses a Vercel production deployment in private phase', () => {
+    expect(() =>
+      assertPhaseAllowed({
+        nodeEnv: 'production',
+        phase: 'private',
+        vercelEnv: 'production',
+        webOrigins: [LOCAL],
+      }),
+    ).toThrow(/VERCEL_ENV=production requires GAP_PHASE=public/);
+  });
+
   it('allows NODE_ENV=production once the phase is stated as private', () => {
     expect(
       assertPhaseAllowed({ nodeEnv: 'production', phase: 'private', webOrigins: [LOCAL] }),
@@ -100,7 +111,7 @@ describe('assertPhaseAllowed: preview (the restricted third mode)', () => {
 
   it('refuses preview on a production deployment', () => {
     expect(() => assertPhaseAllowed(preview({ vercelEnv: 'production' }))).toThrow(
-      /GAP_PHASE=preview is refused here/,
+      /VERCEL_ENV=production requires GAP_PHASE=public/,
     );
   });
 

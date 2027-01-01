@@ -242,3 +242,32 @@ manual-excluded workflows to stay dispatch-only, and the 595 export now
 refuses destinations outside gitignored data/internal/, non-name metadata,
 alias brand mismatches and invalid model years, with pg_catalog first in
 search_path.
+
+Next batch (after `e9f20a89`): the `/cars/*` picture gate now requires every
+`vehicle_images` row to be `published` **and** `displayed` — a published
+`not_displayed` row (the column default) is refused at its direct URL like a
+withheld one. The 595 export destination is exactly `data/internal/<file>.json`
+relative to the repository root: prefixed paths into `apps/web/public/`,
+absolute paths, and symlinked parents are refused, and a failed write leaves
+no partial export. A Vercel production deployment must state
+`GAP_PHASE=public` in both the web phase gate and the API mirror; private or
+preview labelling no longer serves the public site. The performance-budget
+gate refuses a partial measurement unless `--allow-partial` is explicit (CI
+passes it, naming the bundle and Lighthouse jobs as the measurers of the
+other surfaces), and the OpenAPI breaking check falls back to the merge-base
+with main (then the parent commit) on workflow_dispatch/first push instead
+of failing deterministically or comparing the contract with itself; the
+local gate refuses a base that resolves to HEAD. Approved design 06 landed:
+workshop detail pages at `/[locale]/workshops/[id]` from the 158 collected
+official-locator rows (stable slugs, stated services/hours/phone/address/
+source/verified-at, maps link only with coordinates, related workshops; no
+rating/photo/booking invented), linked from the directory cards. Approved
+design 01 tablet zone fixed: at 901–1024px the catalogue rail stays beside
+the results instead of stacking below them. Remaining design priority:
+parts visual batch (05/07/03/04), search autocomplete (11), compare tray
+(10a), moderation detail (16), studio chooser dark theme (14), community
+post detail (08); notifications (02), account recovery (13), favorites API
+(10b) and studio interior (15) still need backend/GLB decisions. Exact-head
+CI, publishing settings, production facts, migrations, GLB disposition,
+visual/moderation preview, the actual 595 export, and the reviewer
+merge/publish decision remain open as listed above.

@@ -270,10 +270,11 @@ export function parseLiveModelsExportArgs(args) {
   // gitignored data/internal/ directory; anywhere else (public/, repo root,
   // a tracked path) risks committing or publishing the live catalogue list.
   const normalisedOut = parsed.out.replace(/\\/g, '/');
-  if (
-    normalisedOut.split('/').includes('..') ||
-    !/(^|\/)data\/internal\/[^/]+\.json$/.test(normalisedOut)
-  ) {
+  // Exactly data/internal/<file>.json, relative to the repository root (the CLI
+  // resolves it there and refuses symlinked parents). Any prefix — apps/web/public/,
+  // an absolute path, a home directory — would put the internal list somewhere
+  // publishable, and the unanchored gitignore would hide the evidence.
+  if (!/^(?:\.\/)?data\/internal\/[^/]+\.json$/.test(normalisedOut)) {
     throw new Error(
       '--out must be a .json file under data/internal/ (the gitignored internal-export ' +
         'directory); refusing to write the internal export anywhere publishable or trackable',

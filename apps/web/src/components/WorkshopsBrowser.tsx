@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import {
   BRANDS,
@@ -29,6 +30,7 @@ function pageWindow(current: number, pages: number): number[] {
 
 export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
   const t = useTranslations('pages.workshops');
+  const locale = useLocale();
   /* A country's name is a message, not a column: the rows carry the ISO code the
      source states, and the label beside it is written in the visitor's language.
      There is no country filter: the site publishes Egypt only (order 060 WP55), so
@@ -221,6 +223,9 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
                         </p>
                       ) : null}
                       <div className="ws-card-actions">
+                        <Link className="btn primary" href={`/${locale}/workshops/${w.id}`}>
+                          {t('viewProfile')}
+                        </Link>
                         <a
                           className="btn ghost"
                           href={w.sourceUrl}

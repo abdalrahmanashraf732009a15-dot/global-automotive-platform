@@ -126,6 +126,14 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
     );
   }
 
+  if ((input.vercelEnv ?? '').trim() === 'production' && phase !== 'public') {
+    throw new Error(
+      `phase gate: VERCEL_ENV=production requires GAP_PHASE=public (got GAP_PHASE=${phase}). ` +
+        'A production deployment is the public site; private/preview labelling must not ' +
+        'serve it without the licensed-assets flag.',
+    );
+  }
+
   if ((input.vercelEnv ?? '').trim() === 'preview' && phase !== 'preview') {
     throw new Error(
       `phase gate: VERCEL_ENV=preview requires GAP_PHASE=preview (got GAP_PHASE=${phase}). ` +

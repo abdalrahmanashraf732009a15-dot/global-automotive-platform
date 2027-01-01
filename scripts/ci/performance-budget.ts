@@ -14,9 +14,10 @@
  *      against the metric thresholds in `apps/web/lighthouse.config.json`.
  *
  * Surfaces 2 and 3 need an artefact (a build log, a Lighthouse run). When the artefact is
- * absent the surface is reported as NOT MEASURED and the run says so in its own words: a
- * budget that silently skipped the part that would have failed is not a budget. Only when no
- * surface could be measured at all does the gate refuse to pass.
+ * absent or stale the surface is NOT MEASURED and the gate refuses to pass: a budget that
+ * skipped the part that would have failed is not a budget. The one exception is an explicit
+ * --allow-partial, for callers whose other jobs measure the missing surfaces themselves
+ * (CI's bundle and Lighthouse jobs); the partial verdict then names what it did not measure.
  *
  * Usage:
  *   tsx scripts/ci/performance-budget.ts                          measure what is on disk
@@ -75,6 +76,7 @@ function option(name: string): string | null {
 }
 
 const json = args.includes('--json');
+const allowPartial = args.includes('--allow-partial');
 /**
  * A Lighthouse report older than this is not evidence of how the site performs now: the code
  * that produced it has changed since. Such a report is reported as stale and the Core Web
@@ -488,11 +490,23 @@ function main(): number {
     console.error('\nperformance budget: nothing could be measured, which is not a pass');
     return 1;
   }
+  if (measuredSurfaces.length < 3 && !allowPartial) {
+    console.error(
+      '\nperformance budget: not every surface was measured, which is not a pass ' +
+        '(pass --allow-partial only when another gate measures the missing surfaces)',
+    );
+    return 1;
+  }
   if (breaches.length > 0) {
     if (!json) console.error(`\nperformance budget: ${breaches.length} breach(es)`);
     return 1;
   }
-  if (!json) console.log('\nperformance budget: every measured surface is within its ceiling');
+  if (!json)
+    console.log(
+      measuredSurfaces.length < 3
+        ? '\nperformance budget: PARTIAL (--allow-partial): every measured surface is within its ceiling; the surfaces named above were not measured here'
+        : '\nperformance budget: every measured surface is within its ceiling',
+    );
   return 0;
 }
 

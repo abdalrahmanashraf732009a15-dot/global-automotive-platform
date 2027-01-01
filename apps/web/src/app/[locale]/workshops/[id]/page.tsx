@@ -1,0 +1,209 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import PageShell from '@/components/PageShell';
+import { WORKSHOPS, relatedWorkshops, workshopById } from '@/lib/workshops';
+
+/**
+ * Workshop detail (approved design 06).
+ *
+ * Every line comes from the collected official-locator row: services, hours,
+ * phone, address and the source it was read from. The collection carries no
+ * rating, review, photograph or booking slot, so the page draws none of them;
+ * a field the source does not state says so instead of showing a placeholder
+ * value. A maps link appears only when the row carries coordinates.
+ */
+
+export function generateStaticParams() {
+  return ['ar', 'en'].flatMap((locale) => WORKSHOPS.map((w) => ({ locale, id: w.id })));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}): Promise<Metadata> {
+  const { locale, id } = await params;
+  const workshop = workshopById(id);
+  const t = await getTranslations({ locale, namespace: 'pages.workshops' });
+  return {
+    title: workshop ? workshop.name : t('detailTitle'),
+    description: t('lead'),
+    robots: { index: false, follow: true },
+  };
+}
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const workshop = workshopById(id);
+  if (!workshop) notFound();
+  const t = await getTranslations('pages.workshops');
+  const countryNames = await getTranslations('country');
+  const country = workshop.countryCode
+    ? countryNames.has(workshop.countryCode)
+      ? countryNames(workshop.countryCode)
+      : workshop.countryCode
+    : '';
+  const address = [workshop.street, workshop.district, workshop.city, workshop.postalCode, country]
+    .filter(Boolean)
+    .join(', ');
+  const related = relatedWorkshops(workshop);
+  const mapsHref =
+    workshop.lat !== null && workshop.lng !== null
+      ? `https://www.google.com/maps/search/?api=1&query=${workshop.lat},${workshop.lng}`
+      : null;
+
+  const rows: { label: string; value: React.ReactNode }[] = [
+    { label: t('brand'), value: workshop.brand || t('notStated') },
+    { label: t('operator'), value: workshop.operator ?? t('notStated') },
+    { label: t('address'), value: address || t('notStated') },
+    {
+      label: t('phone'),
+      value: workshop.phone ? (
+        <a href={`tel:${workshop.phone}`} dir="ltr">
+          {workshop.phone}
+        </a>
+      ) : (
+        t('notStated')
+      ),
+    },
+    {
+      label: t('website'),
+      value: workshop.website ? (
+        <a href={workshop.website} target="_blank" rel="nofollow noopener noreferrer">
+          {workshop.website}
+        </a>
+      ) : (
+        t('notStated')
+      ),
+    },
+    { label: t('hoursLabel'), value: workshop.hours ?? t('notStated') },
+    {
+      label: t('source'),
+      value: (
+        <a href={workshop.sourceUrl} target="_blank" rel="nofollow noopener noreferrer">
+          {workshop.sourceName}
+        </a>
+      ),
+    },
+    { label: t('verifiedAt'), value: workshop.verifiedAt ?? t('notStated') },
+  ];
+
+  return (
+    <PageShell>
+      <nav className="crumbs" aria-label={t('crumb')}>
+        <Link href={`/${locale}`}>{t('crumbHome')}</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={`/${locale}/workshops`}>{t('crumb')}</Link>
+        <span aria-hidden="true">/</span>
+        <span dir="auto">{workshop.name}</span>
+      </nav>
+
+      <div className="ws-detail">
+        <section className="ws-detail-main">
+          <p className="ws-card-badge">
+            <span>{workshop.brand}</span>
+          </p>
+          <h1 dir="auto">{workshop.name}</h1>
+          {workshop.nameAr && workshop.nameAr !== workshop.name ? (
+            <p className="lead" dir="auto">
+              {workshop.nameAr}
+            </p>
+          ) : null}
+          {address ? (
+            <p className="ws-card-place" dir="auto">
+              {address}
+            </p>
+          ) : null}
+
+          <h2>{t('servicesLabel')}</h2>
+          {workshop.services.length ? (
+            <p className="ws-card-tags">
+              {workshop.services.map((s) => (
+                <span key={s}>{t(`service.${s}`)}</span>
+              ))}
+            </p>
+          ) : (
+            <p className="ws-note">{t('notStated')}</p>
+          )}
+          {workshop.servicesStated.length ? (
+            <>
+              <h3>{t('servicesStated')}</h3>
+              <ul className="ws-detail-list" dir="auto">
+                {workshop.servicesStated.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          <p className="ws-note">{t('railNote')}</p>
+        </section>
+
+        <aside className="ws-detail-side">
+          <dl className="ws-detail-facts">
+            {rows.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd dir="auto">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="ws-detail-actions">
+            {workshop.phone ? (
+              <a className="btn primary" href={`tel:${workshop.phone}`}>
+                {t('phone')}
+              </a>
+            ) : null}
+            {mapsHref ? (
+              <a
+                className="btn ghost"
+                href={mapsHref}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+              >
+                {t('openMap')}
+              </a>
+            ) : null}
+            <Link className="btn ghost" href={`/${locale}/workshops`}>
+              {t('backToWorkshops')}
+            </Link>
+          </div>
+        </aside>
+      </div>
+
+      {related.length ? (
+        <section className="ws-related">
+          <h2>{t('related')}</h2>
+          <ul className="ws-grid">
+            {related.map((w) => (
+              <li key={w.id}>
+                <article className="ws-card">
+                  <div className="ws-card-body">
+                    <p className="ws-card-badge">
+                      <span>{w.brand}</span>
+                    </p>
+                    <h3 dir="auto">{w.name}</h3>
+                    <p className="ws-card-place" dir="auto">
+                      {[w.district, w.city].filter(Boolean).join(', ')}
+                    </p>
+                    <div className="ws-card-actions">
+                      <Link className="btn ghost" href={`/${locale}/workshops/${w.id}`}>
+                        {t('viewProfile')}
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </PageShell>
+  );
+}

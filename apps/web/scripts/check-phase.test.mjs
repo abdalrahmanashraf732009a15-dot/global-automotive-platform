@@ -69,6 +69,17 @@ test('refusal 4: NODE_ENV=production with no GAP_PHASE is refused', () => {
   assert.match(r.stderr, /NODE_ENV=production with no GAP_PHASE set/);
 });
 
+test('refusal 5: a Vercel production deployment in private phase is refused', () => {
+  const r = run({
+    NODE_ENV: 'production',
+    VERCEL_ENV: 'production',
+    GAP_PHASE: 'private',
+    WEB_ORIGIN: 'http://localhost:3000',
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /VERCEL_ENV=production requires GAP_PHASE=public/);
+});
+
 test('production passes once the phase is stated as private', () => {
   const r = run({
     NODE_ENV: 'production',
@@ -163,8 +174,7 @@ test('preview: refused on a production deployment', () => {
     WEB_ORIGIN: 'https://gap.example',
   });
   assert.equal(r.code, 1);
-  assert.match(r.stderr, /GAP_PHASE=preview is refused here/);
-  assert.match(r.stderr, /VERCEL_ENV=preview \(got "production"\)/);
+  assert.match(r.stderr, /VERCEL_ENV=production requires GAP_PHASE=public \(got "preview"\)/);
 });
 
 test('preview: refused with no VERCEL_ENV at all (a laptop, or a misconfigured deploy)', () => {

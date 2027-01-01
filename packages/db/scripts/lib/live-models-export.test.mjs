@@ -255,6 +255,9 @@ test('export destination and metadata cannot leak the internal file', () => {
   ];
   for (const out of [
     'apps/web/public/live.json',
+    'apps/web/public/data/internal/live.json',
+    '/tmp/x/data/internal/live.json',
+    'x/data/internal/live.json',
     'live.json',
     'data/internal/../live.json',
     'data/internal/live.txt',

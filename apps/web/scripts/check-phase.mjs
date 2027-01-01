@@ -60,6 +60,17 @@ if (!PHASES.includes(phase)) {
 // must declare GAP_PHASE=preview. Accepting private/public there would skip the preview
 // restrictions (single verified origin, no public registration, noindex) while the
 // deployment is still reachable on its preview host.
+// Mirror of the API rule: a Vercel production deployment is the public site, so it
+// must state GAP_PHASE=public (with the licensed-assets flag checked below). Running
+// it as private would serve the placeholder-asset site publicly by env labelling.
+if ((process.env.VERCEL_ENV ?? '').trim() === 'production' && phase !== 'public') {
+  console.error(
+    `phase gate: VERCEL_ENV=production requires GAP_PHASE=public (got "${phase}"). ` +
+      'A production deployment must not run under private or preview rules.',
+  );
+  process.exit(1);
+}
+
 if ((process.env.VERCEL_ENV ?? '').trim() === 'preview' && phase !== 'preview') {
   console.error(
     `phase gate: VERCEL_ENV=preview requires GAP_PHASE=preview (got "${phase}"). ` +

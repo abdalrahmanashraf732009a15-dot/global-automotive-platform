@@ -89,7 +89,7 @@ export const GATE_STEPS = [
           'PYTHONPATH=$PWD/.py-deps python3 tools/dataset/export.py',
           'PYTHONPATH=$PWD/.py-deps python3 tools/dataset/check_export_drift.py',
           'pnpm validate:all-data:check',
-          'pnpm check:performance-budget',
+          'pnpm check:performance-budget -- --allow-partial',
           'pnpm validate:parts',
         ].join(' && '),
       ],
@@ -149,7 +149,7 @@ export const GATE_STEPS = [
         // break passes. CI compares against the PR base / push-before; the
         // local mirror compares against the merge-base with main (override
         // with OPENAPI_BASE). No resolvable base fails the step, like CI.
-        'BASE="${OPENAPI_BASE:-$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null)}" && test -n "$BASE" && pnpm --filter @gap/api openapi:breaking -- --base "$BASE" && pnpm --filter @gap/api test',
+        'BASE="${OPENAPI_BASE:-$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null)}"; if [ -n "$BASE" ] && [ "$(git rev-parse "$BASE" 2>/dev/null)" = "$(git rev-parse HEAD)" ]; then BASE="$(git rev-parse HEAD^1 2>/dev/null)"; fi; test -n "$BASE" && test "$(git rev-parse "$BASE")" != "$(git rev-parse HEAD)" && pnpm --filter @gap/api openapi:breaking -- --base "$BASE" && pnpm --filter @gap/api test',
       ],
     },
   },

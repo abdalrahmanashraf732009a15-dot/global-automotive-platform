@@ -13,8 +13,18 @@
  * Refuses to overwrite an existing export without --force, so a previous
  * matching input is never silently replaced.
  */
-import { existsSync, linkSync, mkdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+import {
+  existsSync,
+  linkSync,
+  lstatSync,
+  mkdirSync,
+  realpathSync,
+  renameSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import {
   parseLiveModelsExportArgs,
@@ -34,7 +44,23 @@ try {
   );
   process.exit(2);
 }
-const { out, force, expected } = parsed;
+const { force, expected } = parsed;
+// --out is exactly data/internal/<file>.json relative to the repository root,
+// wherever the operator runs this from. A symlinked data/ or data/internal/
+// could still redirect the write into a publishable tree, so the parent is
+// checked after creation and before anything is written.
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const out = join(repoRoot, parsed.out.replace(/^\.\//, ''));
+const internalDir = dirname(out);
+if (existsSync(internalDir)) {
+  const stat = lstatSync(internalDir);
+  if (stat.isSymbolicLink() || realpathSync(internalDir) !== internalDir) {
+    console.error(
+      `${internalDir} is a symlink or resolves elsewhere; refusing to write through it`,
+    );
+    process.exit(2);
+  }
+}
 
 if (!process.env.DATABASE_URL) {
   console.error(
@@ -56,12 +82,23 @@ try {
     expected,
   );
   mkdirSync(dirname(out), { recursive: true });
+  if (realpathSync(dirname(out)) !== dirname(out)) {
+    console.error(`${dirname(out)} resolves elsewhere; refusing to write through it`);
+    process.exit(2);
+  }
   const temporary = join(dirname(out), `.${basename(out)}.${process.pid}.tmp`);
-  writeFileSync(temporary, `${JSON.stringify(document, null, 2)}\n`, {
-    encoding: 'utf8',
-    mode: 0o600,
-    flag: 'wx',
-  });
+  try {
+    writeFileSync(temporary, `${JSON.stringify(document, null, 2)}\n`, {
+      encoding: 'utf8',
+      mode: 0o600,
+      flag: 'wx',
+    });
+  } catch (error) {
+    try {
+      unlinkSync(temporary);
+    } catch {}
+    throw error;
+  }
   try {
     if (force) renameSync(temporary, out);
     else {

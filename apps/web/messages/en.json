@@ -1751,7 +1751,21 @@
       "anyBrand": "Any brand",
       "hours": "Open {hours}",
       "viewSource": "Official page",
-      "railNote": "Only the service functions a workshop's own page states are shown here."
+      "railNote": "Only the service functions a workshop's own page states are shown here.",
+      "detailTitle": "Workshop details",
+      "backToWorkshops": "All workshops",
+      "operator": "Operator",
+      "address": "Address",
+      "phone": "Phone",
+      "website": "Website",
+      "hoursLabel": "Opening hours",
+      "servicesLabel": "Stated services",
+      "servicesStated": "As the official page states them",
+      "source": "Source",
+      "verifiedAt": "Last verified",
+      "openMap": "Open in maps",
+      "related": "Related workshops",
+      "notStated": "Not stated by the source"
     },
     "dealers": {
       "title": "Dealers and showrooms",

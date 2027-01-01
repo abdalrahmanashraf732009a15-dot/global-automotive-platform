@@ -864,6 +864,24 @@ export const ACCEPTED_BREAKING_BASELINE: readonly AcceptedBreakingBaselineEntry[
       'Reviewer decision: the contract documents only what the API returns; ' +
       'no unreachable success or unreturned field stays documented. API_VERSION stays 1.x.',
   },
+  /* An open report's resolution_reason is null; OpenAPI 3.1 needs null
+     inside the enum, not only nullable. Previous head only. */
+  {
+    baseCommits: ['e46932f2938cff4a3615fc643e362bda894c9f61'],
+    breaking:
+      'GET /api/v1/admin/moderation/offer-reports response 200 application/json.items[].resolution_reason: response enum now includes null',
+    reason:
+      'Reviewer decision: the contract documents the null an open report returns. ' +
+      'API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['e46932f2938cff4a3615fc643e362bda894c9f61'],
+    breaking:
+      'GET /api/v1/admin/moderation/reports response 200 application/json.items[].resolution_reason: response enum now includes null',
+    reason:
+      'Reviewer decision: the contract documents the null an open report returns. ' +
+      'API_VERSION stays 1.x.',
+  },
 ];
 
 /**

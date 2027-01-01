@@ -425,3 +425,27 @@ Exact-head CI, publishing settings, production facts, migrations, GLB
 disposition, visual/moderation preview, the actual 595 export, and reviewer
 merge/publish approval remain open. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `cb0dbfeb`): compatibility records can no longer be
+bulk-approved, and their individual review label carries scope, source and
+reference-only state, so transferred unreviewed claims cannot pass the
+general admin gate unseen. Dealer-submitted fitments earn no completeness
+or ranking points (photo evidence carries that weight instead); dealer
+description/notes are labelled unreviewed dealer claims; sibling offers
+show trust plus unreviewed count; «بوجيهات <number>» searches the number
+columns (including Arabic-digit alternate numbers) instead of excluding the
+exact part as free text; and the sell form blocks review submission without
+the directed full/label/mounting photos (plus defect for used). Migration
+readiness compares shipped names even when MIGRATIONS_EXPECTED is set and
+fails closed when the shipped set is unreadable; public-phase `/metrics`
+fails closed without a scrape token. Backup retention counts only
+manifest-verified dumps (partial dumps cannot displace documented backups),
+dry-run works before the output directory exists, libpq credentials travel
+in the child environment rather than argv, and restore replay is a single
+transaction. The 595 export validator refuses null-alias documents with
+attached aliases, false status/body distributions, unknown-year counts above
+the model's configurations, normalized model-identity collisions, and
+alias presence/status disagreement. Exact-head CI, publishing settings,
+production facts, migrations, GLB disposition, visual/moderation preview,
+the actual 595 export, and reviewer merge/publish approval remain open.
+No batch 184, no pending-ten import, no merge/publish.

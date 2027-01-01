@@ -131,7 +131,7 @@ test('the web registration proxy applies the production lock before the API call
     'utf8',
   );
   const guard = route.indexOf('if (!publicRegistrationOpen())');
-  const apiCall = route.indexOf('fetch(`${base()}/auth/register`');
+  const apiCall = route.indexOf('authorizedApiFetch(`${base()}/auth/register`');
   assert.ok(guard >= 0, 'registration guard is present');
   assert.ok(apiCall > guard, 'registration guard runs before the API call');
   assert.match(route, /code: 'REGISTRATION_CLOSED'/);

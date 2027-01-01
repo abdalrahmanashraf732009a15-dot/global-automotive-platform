@@ -117,7 +117,17 @@ export const REVIEW_TABLE_SPECS: readonly ReviewTableSpec[] = [
   ),
   verification(
     'compatibility_records',
-    `(SELECT p.name FROM products p WHERE p.id = t.product_id)`,
+    `(SELECT p.name FROM products p WHERE p.id = t.product_id)
+     || ' · scope:' || CASE
+          WHEN t.generation_id IS NOT NULL THEN 'generation/' || t.generation_id::text
+          WHEN t.production_year_id IS NOT NULL THEN 'year/' || t.production_year_id::text
+          WHEN t.trim_id IS NOT NULL THEN 'trim/' || t.trim_id::text
+          WHEN t.vehicle_configuration_id IS NOT NULL
+            THEN 'configuration/' || t.vehicle_configuration_id::text
+          ELSE 'missing'
+        END
+     || ' · source:' || coalesce(t.source_url, t.source_id::text, 'none')
+     || CASE WHEN t.is_reference_only THEN ' · REFERENCE-ONLY UNREVIEWED' ELSE '' END`,
   ),
   {
     table: 'media_assets',

@@ -43,6 +43,7 @@ import {
 } from './lib.js';
 import {
   migrationHead,
+  pgConnection,
   pgDumpBin,
   psql,
   requireMatchingMajor,
@@ -85,22 +86,26 @@ function positiveInteger(value: string | undefined, fallback: number, name: stri
   return parsed;
 }
 
-/** Every dump in the directory, with the time its manifest says it finished. */
+/** Verified backups only: a partial dump or unreadable manifest never
+ * occupies a keep-last slot and can never cause a documented backup to be
+ * pruned. Such files are left for an operator, not silently deleted. */
 function existingBackups(out: string): RetentionEntry[] {
+  if (!existsSync(out)) return [];
   const entries: RetentionEntry[] = [];
   for (const name of readdirSync(out)) {
     if (!name.endsWith('.dump')) continue;
     const file = join(out, name);
     const manifestPath = `${file}.manifest.json`;
-    let createdAt = statSync(file).mtime;
-    if (existsSync(manifestPath)) {
-      try {
-        createdAt = new Date(readManifest(manifestPath).finished_at);
-      } catch {
-        // A manifest this version cannot read is still a file to age out by its mtime.
-      }
+    if (!existsSync(manifestPath)) continue;
+    try {
+      const manifest = readManifest(manifestPath);
+      const finishedAt = new Date(manifest.finished_at);
+      if (!Number.isFinite(finishedAt.getTime())) continue;
+      if (statSync(file).size !== manifest.bytes) continue;
+      entries.push({ file, created_at: finishedAt });
+    } catch {
+      continue;
     }
-    entries.push({ file, created_at: createdAt });
   }
   return entries;
 }
@@ -183,10 +188,12 @@ async function main(argv: readonly string[]): Promise<number> {
     throw new Error(`${file} already exists; two backups in the same second would overwrite one`);
   }
 
+  const connection = pgConnection(url);
   run(
     pgDumpBin(),
-    ['--format=custom', '--no-owner', '--compress=6', `--file=${file}`, url],
+    ['--format=custom', '--no-owner', '--compress=6', `--file=${file}`, connection.database],
     `pg_dump of ${redactUrl(url)}`,
+    connection.env,
   );
   chmodSync(file, 0o600);
   const finishedAt = new Date();

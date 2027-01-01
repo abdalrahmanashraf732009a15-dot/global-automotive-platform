@@ -2,15 +2,27 @@ import { MetricsController } from './metrics.controller';
 import { MetricsRegistry } from './metrics.registry';
 import type { AppConfig } from '../config/env';
 
-function controller(token: string | null): MetricsController {
+function controller(
+  token: string | null,
+  phase: AppConfig['phase'] = 'private',
+): MetricsController {
   return new MetricsController(new MetricsRegistry(), {
     metricsScrapeToken: token,
+    phase,
   } as AppConfig);
 }
 
 describe('metrics scrape gate', () => {
   it('stays open when no token is configured (documented scrape path)', () => {
     expect(controller(null).scrape({ headers: {} })).toBe('');
+  });
+
+  it('fails closed in the public phase when no token is configured', () => {
+    expect(() => controller(null, 'public').scrape({ headers: {} })).toThrow(
+      expect.objectContaining({
+        response: expect.objectContaining({ code: 'METRICS_UNAUTHORIZED' }),
+      }),
+    );
   });
 
   it('requires the configured bearer token', () => {

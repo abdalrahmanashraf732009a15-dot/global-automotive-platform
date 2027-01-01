@@ -2738,6 +2738,7 @@
     "myOffersFilter": "تصفية عروضي بالحالة",
     "allOffers": "كل العروض",
     "defectPhotoRequired": "الحالة مستعملة: أضف صورة عيب واضحة قبل الإرسال للمراجعة.",
+    "requiredPhotosMissing": "لازم صورة القطعة كاملة وصورة الملصق/الرقم وصورة مكان التركيب، وصورة عيب لو مستعملة، قبل الإرسال للمراجعة.",
     "myOffersSummary": "⁦{total}⁩ عرض · ⁦{published}⁩ منشور · ⁦{inReview}⁩ قيد المراجعة · ⁦{draft}⁩ مسودة",
     "fitmentSource": "مصدر التوافق للمراجعة",
     "fitmentSourceHint": "كتالوج/رقم/مرجع يقدر المراجع يتحقق منه؛ من غيره يفضل التوافق غير مراجع",
@@ -2755,7 +2756,7 @@
     "statDraft": "مسودة",
     "statSold": "اتباعت",
     "statExpiringSoon": "ينتهي خلال أسبوع",
-    "daysLeft": "باقي {days} يوم",
+    "daysLeft": "باقي ⁦{days}⁩ يوم",
     "myOffersNoMatch": "لا عروض تطابق البحث والتصفية."
   },
   "vision": {

@@ -41,6 +41,7 @@ import {
   dropDatabase,
   hasTables,
   migrationHead,
+  pgConnection,
   pgRestoreBin,
   psql,
   run,
@@ -220,18 +221,23 @@ async function main(argv: readonly string[]): Promise<number> {
   let failed = false;
   try {
     const startedAt = Date.now();
+    const connection = pgConnection(target);
     run(
       pgRestoreBin(),
       [
         '--no-owner',
         '--exit-on-error',
+        /* Atomic replay: a failed --force restore rolls back instead of
+           leaving a half-cleaned, half-restored database. */
+        '--single-transaction',
         /* --force means the restore replaces what is there; without
            --clean/--if-exists pg_restore fails on the first CREATE TABLE. */
         ...(options.force && !options.scratch ? ['--clean', '--if-exists'] : []),
-        `--dbname=${target}`,
+        `--dbname=${connection.database}`,
         dumpPath,
       ],
       `pg_restore of ${dumpPath}`,
+      connection.env,
     );
     const elapsed = Date.now() - startedAt;
     console.log(`restore: pg_restore finished in ${elapsed} ms`);

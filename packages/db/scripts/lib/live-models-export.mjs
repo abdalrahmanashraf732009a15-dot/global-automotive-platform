@@ -239,11 +239,24 @@ export function validateLiveModelsExport(document, expected = {}) {
   const normalizedAliasSeen = new Map();
   const normalizedAliasArSeen = new Map();
   const modelIdentityByBrand = new Map();
+  const modelIdentityOwner = new Map();
   for (const model of document.models) {
     if (!modelIdentityByBrand.has(model.brandSlug))
       modelIdentityByBrand.set(model.brandSlug, new Set());
-    modelIdentityByBrand.get(model.brandSlug).add(normalizeModelAlias(model.model));
-    modelIdentityByBrand.get(model.brandSlug).add(normalizeModelAlias(model.modelSlug));
+    for (const identity of [
+      normalizeModelAlias(model.model),
+      normalizeModelAlias(model.modelSlug),
+    ]) {
+      if (!identity) continue;
+      const key = `${model.brandSlug}/${identity}`;
+      const owner = modelIdentityOwner.get(key);
+      if (owner && owner !== model.modelSlug)
+        throw new Error(
+          `normalized model identity collision in live export: ${key} on ${owner} and ${model.modelSlug}`,
+        );
+      modelIdentityOwner.set(key, model.modelSlug);
+      modelIdentityByBrand.get(model.brandSlug).add(identity);
+    }
   }
   for (const model of document.models) {
     for (const alias of model.aliases ?? []) {
@@ -281,7 +294,8 @@ export function validateLiveModelsExport(document, expected = {}) {
     }
     if (
       !Number.isInteger(model.unknownYearConfigurations ?? 0) ||
-      (model.unknownYearConfigurations ?? 0) < 0
+      (model.unknownYearConfigurations ?? 0) < 0 ||
+      (model.unknownYearConfigurations ?? 0) > model.configurations
     )
       throw new Error(
         `live export unknown-year count invalid for ${model.brandSlug}/${model.modelSlug}`,
@@ -291,10 +305,42 @@ export function validateLiveModelsExport(document, expected = {}) {
     (sum, model) => sum + (model.aliases?.length ?? 0),
     0,
   );
+  if (document.counts.aliases === null && attachedAliases > 0) {
+    throw new Error(
+      `live export aliases count is null but ${attachedAliases} alias(es) are attached to models`,
+    );
+  }
   if (document.counts.aliases !== null && attachedAliases !== document.counts.aliases) {
     throw new Error(
       `live export aliases count ${document.counts.aliases} does not match ${attachedAliases} alias(es) attached to models; refusing orphan aliases`,
     );
+  }
+  if (
+    document.aliasesTablePresent !== undefined &&
+    document.aliasesTablePresent !== (document.counts.aliases !== null)
+  )
+    throw new Error('live export aliasesTablePresent does not match counts.aliases');
+  if (
+    document.aliasesStatus !== undefined &&
+    document.aliasesStatus !== (document.counts.aliases === null ? 'absent' : 'present')
+  )
+    throw new Error('live export aliasesStatus does not match counts.aliases');
+  for (const [field, keyOf] of [
+    ['modelsByStatus', (model) => model.status],
+    ['modelsByBodyStyle', (model) => model.bodyStyle ?? 'not_recorded'],
+  ]) {
+    if (document.counts[field] === undefined) continue;
+    const recomputedCounts = {};
+    for (const model of document.models)
+      recomputedCounts[keyOf(model)] = (recomputedCounts[keyOf(model)] ?? 0) + 1;
+    const recorded = document.counts[field];
+    const keys = new Set([...Object.keys(recomputedCounts), ...Object.keys(recorded ?? {})]);
+    for (const key of keys) {
+      if (recorded?.[key] !== recomputedCounts[key])
+        throw new Error(
+          `live export counts.${field}.${key} ${recorded?.[key]} does not match ${recomputedCounts[key]} recomputed from rows`,
+        );
+    }
   }
   for (const [field, label] of [
     ['models', 'models'],

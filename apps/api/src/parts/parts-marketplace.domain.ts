@@ -531,9 +531,11 @@ export function completenessScore(offer: OfferDraft): number {
     score += Math.round((filled / type.guidedFields.length) * 10);
   }
   const photos = offer.photos ?? [];
-  score += Math.min(photos.length, 6) * 2; // up to 12
-  if (photos.some((p) => p.kind === 'label')) score += 3;
-  if ((offer.fitments ?? []).length > 0) score += 8;
+  score += Math.min(photos.length, 6) * 3; // up to 18
+  if (photos.some((p) => p.kind === 'label')) score += 6;
+  /* Dealer-submitted fitments are unreviewed at creation. They earn no
+     completeness/ranking points; only reviewed compatibility may affect
+     trust, and it does so through the separate trust rank. */
   if (offer.priceAmount !== undefined && offer.priceAmount !== null) score += 4;
   if (has(offer.city)) score += 2;
   if (has(offer.warranty)) score += 2;

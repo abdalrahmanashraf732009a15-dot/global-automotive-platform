@@ -132,35 +132,39 @@ describe('HealthService', () => {
     expect(migrations).toMatchObject({ status: 'up', detail: 'migrations: 3 applied, 3 expected' });
   });
 
-  it('takes MIGRATIONS_EXPECTED over the files on disk when it is set', async () => {
+  it('does not let MIGRATIONS_EXPECTED bypass the shipped migration names', async () => {
     const mediaDir = mkdtempSync(join(tmpdir(), 'gap-health-'));
-    const fake = fakeDb(5);
+    const fake = fakeDb(['0001_migration', '9999_other']);
     const health = new HealthService(
       fake.db,
-      cfg(mediaDir, { migrationsDir: migrationsDirWith(2), expectedMigrations: 5 }),
+      cfg(mediaDir, { migrationsDir: migrationsDirWith(2), expectedMigrations: 2 }),
       new MetricsRegistry(),
       null,
     );
     const migrations = (await health.run()).checks.find((c) => c.name === 'migrations');
-    expect(migrations).toMatchObject({ status: 'up', detail: 'migrations: 5 applied, 5 expected' });
+    expect(migrations?.status).toBe('down');
+    expect(migrations?.detail).toContain('missing 0002_migration');
+    expect(migrations?.detail).toContain('unexpected 9999_other');
   });
 
-  it('skips the migrations check when there is nothing to compare against', async () => {
+  it('fails closed when the shipped migration set cannot be read', async () => {
     const mediaDir = mkdtempSync(join(tmpdir(), 'gap-health-'));
     const fake = fakeDb(4);
     const health = new HealthService(
       fake.db,
-      cfg(mediaDir, { migrationsDir: join(tmpdir(), 'gap-no-such-migrations-dir') }),
+      cfg(mediaDir, {
+        migrationsDir: join(tmpdir(), 'gap-no-such-migrations-dir'),
+        expectedMigrations: 4,
+      }),
       new MetricsRegistry(),
       null,
     );
     const report = await health.run();
     expect(report.checks.find((c) => c.name === 'migrations')).toMatchObject({
-      status: 'skipped',
-      detail: 'migrations: 4 applied, no expected count (set MIGRATIONS_EXPECTED)',
+      status: 'down',
+      detail: 'migrations: 4 applied, shipped migration set unreadable; readiness unknown',
     });
-    // Skipped is not degraded: the API can still answer everything it promises.
-    expect(report.status).toBe('ok');
+    expect(report.status).toBe('degraded');
   });
 
   it('marks the database down and nothing else as the failure', async () => {

@@ -2745,6 +2745,7 @@
     "myOffersFilter": "Filter my offers by status",
     "allOffers": "All offers",
     "defectPhotoRequired": "Used condition: add a clear defect photo before submitting for review.",
+    "requiredPhotosMissing": "A full-part photo, label/number photo and mounting photo are required before review, plus a defect photo for a used part.",
     "myOffersSummary": "{total} offers · {published} published · {inReview} in review · {draft} drafts",
     "fitmentSource": "Fitment source for review",
     "fitmentSourceHint": "Catalogue/number/reference the reviewer can verify; without it the fitment stays unreviewed",

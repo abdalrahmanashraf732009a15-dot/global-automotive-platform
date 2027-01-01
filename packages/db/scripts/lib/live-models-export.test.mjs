@@ -403,3 +403,42 @@ test('normalized alias collisions and missing provenance hard-fail', () => {
     /--environment is required/,
   );
 });
+
+test('validation refuses inconsistent alias, distribution and unknown-year counts', () => {
+  const doc = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z');
+  assert.throws(
+    () =>
+      validateLiveModelsExport({
+        ...doc,
+        counts: { ...doc.counts, aliases: null },
+        aliasesTablePresent: false,
+        aliasesStatus: 'absent',
+        models: doc.models.map((model, index) =>
+          index === 0 ? { ...model, aliases: [{ name: 'Uno', normalizedName: 'uno' }] } : model,
+        ),
+      }),
+    /aliases count is null/,
+  );
+  assert.throws(
+    () =>
+      validateLiveModelsExport({
+        ...doc,
+        counts: { ...doc.counts, modelsByStatus: { published: 999 } },
+      }),
+    /modelsByStatus/,
+  );
+  assert.throws(
+    () =>
+      validateLiveModelsExport({
+        ...doc,
+        counts: {
+          ...doc.counts,
+          unknownYearConfigurations: doc.models[0].configurations + 1,
+        },
+        models: doc.models.map((model, index) =>
+          index === 0 ? { ...model, unknownYearConfigurations: model.configurations + 1 } : model,
+        ),
+      }),
+    /unknown-year count invalid/,
+  );
+});

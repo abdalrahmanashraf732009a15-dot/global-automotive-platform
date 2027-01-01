@@ -138,18 +138,20 @@ export class HealthService {
     const appliedNames = rows.map((r) => r.name.replace(/\.sql$/, ''));
     const applied = appliedNames.length;
     const configured = this.cfg.expectedMigrations;
-    if (typeof configured === 'number' && configured > 0) {
-      if (applied !== configured)
-        throw new Error(`migrations: ${applied} applied, ${configured} expected`);
-      return `migrations: ${applied} applied, ${configured} expected`;
-    }
+    if (typeof configured === 'number' && configured > 0 && applied !== configured)
+      throw new Error(`migrations: ${applied} applied, ${configured} expected`);
     /* A count alone can match while the set differs (a missing required
-       migration plus an unrelated one). Compare names with the files this
-       build ships whenever they are readable. */
+       migration plus an unrelated one), including when MIGRATIONS_EXPECTED
+       is set. Compare names with the files this build ships; if they cannot
+       be read, readiness is unknown and must fail closed, not skip. */
     const shipped = this.shippedMigrations();
     if (shipped === null)
-      throw new SkippedCheck(
-        `migrations: ${applied} applied, no expected count (set MIGRATIONS_EXPECTED)`,
+      throw new Error(
+        `migrations: ${applied} applied, shipped migration set unreadable; readiness unknown`,
+      );
+    if (typeof configured === 'number' && configured > 0 && configured !== shipped.length)
+      throw new Error(
+        `migrations: ${applied} applied, ${configured} configured, ${shipped.length} shipped`,
       );
     const appliedSet = new Set(appliedNames);
     const shippedSet = new Set(shipped);

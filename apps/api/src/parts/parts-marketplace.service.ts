@@ -128,7 +128,13 @@ export class PartsMarketplaceService implements OnModuleInit {
     if (typeCodes.length) where.push(`d.part_type_code = ANY(${push(typeCodes)}::text[])`);
     if (dto.condition) where.push(`o.condition = ${push(dto.condition)}`);
     const like = (value: string) => `%${value.replace(/[\\%_]/g, '\\$&')}%`;
-    for (const term of expanded.terms) {
+    /* A number token in «بوجيهات 12345» is matched against the number
+       columns below, not as free text in name/manufacturer/model, where it
+       would exclude the very part carrying that exact number. */
+    const textTerms = expanded.terms.filter(
+      (term) => !expanded.numberCandidate || normalizePartNumber(term) !== expanded.numberCandidate,
+    );
+    for (const term of textTerms) {
       const p = push(like(term));
       where.push(
         `(d.market_name ILIKE ${p} OR d.manufacturer ILIKE ${p} OR d.part_model ILIKE ${p})`,
@@ -171,10 +177,16 @@ export class PartsMarketplaceService implements OnModuleInit {
     const exactExpr = numberParam
       ? `(d.manufacturer_number_norm = ${numberParam} OR d.oem_number_norm = ${numberParam}
           OR EXISTS (SELECT 1 FROM unnest(d.alternate_numbers) n
-                      WHERE regexp_replace(upper(n), '[^A-Z0-9]', '', 'g') = ${numberParam}))`
+                      WHERE regexp_replace(
+                              upper(translate(n, '٠١٢٣٤٥٦٧٨٩', '0123456789')),
+                              '[^A-Z0-9]', '', 'g') = ${numberParam}))`
       : 'false';
-    if (numberParam && expanded.terms.length === 0 && typeCodes.length === 0) {
-      // A bare number query is a number search.
+    if (
+      numberParam &&
+      (expanded.terms.length === 0 ||
+        expanded.terms.some((term) => normalizePartNumber(term) === expanded.numberCandidate))
+    ) {
+      // A bare number, or a type/name plus a number token, is a number search.
       where.push(exactExpr);
     }
     const cityParam = dto.city ? push(dto.city) : null;
@@ -269,11 +281,19 @@ export class PartsMarketplaceService implements OnModuleInit {
       ),
       this.db.query(
         `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
-                o.expires_at, s.slug AS dealer_slug, s.display_name AS dealer_name
+                o.expires_at, s.slug AS dealer_slug, s.display_name AS dealer_name,
+                COALESCE((SELECT max(CASE f.trust_level WHEN 'oem' THEN 3
+                                          WHEN 'reviewed' THEN 2 ELSE 1 END)
+                            FROM part_fitments f
+                           WHERE f.definition_id = o.definition_id
+                             AND NOT f.is_reference_only AND NOT f.is_exclusion), 1) AS trust_rank,
+                (SELECT count(*) FROM part_fitments f
+                  WHERE f.definition_id = o.definition_id AND NOT f.is_reference_only
+                    AND f.trust_level = 'dealer_claim') AS unreviewed_fitment_count
            FROM part_offers o JOIN sellers s ON s.id = o.seller_id
           WHERE o.definition_id = $1 AND o.id <> $2 AND o.status = 'published'
             AND o.expires_at > now() AND s.status = 'approved'
-          ORDER BY o.completeness DESC, o.price_amount ASC`,
+          ORDER BY trust_rank DESC, o.completeness DESC, o.price_amount ASC`,
         [offer.definition_id, id],
       ),
     ]);
@@ -282,7 +302,10 @@ export class PartsMarketplaceService implements OnModuleInit {
       fitments,
       unreviewedFitmentCount: Number(unreviewed[0]?.unreviewed_count ?? 0),
       photos,
-      otherOffersForSamePart: siblings,
+      otherOffersForSamePart: siblings.map((r: Record<string, unknown>) => ({
+        ...r,
+        trustLevel: r.trust_rank === 3 ? 'oem' : r.trust_rank === 2 ? 'reviewed' : 'dealer_claim',
+      })),
     };
   }
 

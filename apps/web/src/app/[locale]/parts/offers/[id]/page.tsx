@@ -107,7 +107,21 @@ export default async function PartOfferPage({
               {detail.photos.map((photo, i) => (
                 <li key={i}>
                   {/* Dealer-supplied photo URL; plain img because the host is the dealer's. */}
-                  <img src={photoDisplayUrl(photo.url)} alt={photo.kind} loading="lazy" />
+                  <img
+                    src={photoDisplayUrl(photo.url)}
+                    alt={
+                      photo.kind === 'full'
+                        ? t('photoFull')
+                        : photo.kind === 'label'
+                          ? t('photoLabel')
+                          : photo.kind === 'mounting'
+                            ? t('photoMounting')
+                            : photo.kind === 'defect'
+                              ? t('photoDefect')
+                              : t('photoOther')
+                    }
+                    loading="lazy"
+                  />
                 </li>
               ))}
             </ul>
@@ -152,10 +166,14 @@ export default async function PartOfferPage({
             </div>
           ))}
         </dl>
-        {s(o.description) ? <p dir="auto">{s(o.description)}</p> : null}
+        {s(o.description) ? (
+          <p dir="auto">
+            {t('description')} ({t('trustDealerClaim')}): {s(o.description)}
+          </p>
+        ) : null}
         {s(o.notes) ? (
           <p dir="auto">
-            {t('notes')}: {s(o.notes)}
+            {t('notes')} ({t('trustDealerClaim')}): {s(o.notes)}
           </p>
         ) : null}
         {s(o.other_fitments) ? (
@@ -262,7 +280,11 @@ export default async function PartOfferPage({
                   <Link href={`/${locale}/parts/offers/${s(other.id)}`}>
                     {s(other.dealer_name)} · {s(other.city)} · {s(other.price_amount)}{' '}
                     {s(other.currency_code)} ·{' '}
-                    {t('completeness', { score: Number(other.completeness ?? 0) })}
+                    {t('completeness', { score: Number(other.completeness ?? 0) })} ·{' '}
+                    {trustLabel(other.trustLevel)}
+                    {Number(other.unreviewed_fitment_count ?? 0) > 0
+                      ? ` · ${t('unreviewedFitmentsShort')} (${Number(other.unreviewed_fitment_count)})`
+                      : ''}
                   </Link>
                 </li>
               ))}

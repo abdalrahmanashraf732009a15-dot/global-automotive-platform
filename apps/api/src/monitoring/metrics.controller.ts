@@ -28,9 +28,16 @@ export class MetricsController {
   @Header('Cache-Control', 'no-store')
   scrape(@Req() req: { headers: Record<string, string | string[] | undefined> }): string {
     /* When METRICS_SCRAPE_TOKEN is set the scrape requires it as a bearer
-       token; unset keeps the documented open scrape path. Comparison is
-       constant-time so the token cannot be probed byte by byte. */
+       token. Unset keeps the open scrape path only outside the public
+       phase; production fails closed instead of exposing metrics because
+       an operator forgot the token. Comparison is constant-time. */
     const expected = this.cfg.metricsScrapeToken;
+    if (!expected && this.cfg.phase === 'public') {
+      throw new UnauthorizedException({
+        code: 'METRICS_UNAUTHORIZED',
+        message: 'metrics scrape token required in production',
+      });
+    }
     if (expected) {
       const header = req.headers.authorization;
       const presented =

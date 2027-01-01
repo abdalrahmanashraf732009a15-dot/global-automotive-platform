@@ -12165,6 +12165,15 @@
           },
           "dealer_name": {
             "type": "string"
+          },
+          "trust_rank": {
+            "type": "number"
+          },
+          "trustLevel": {
+            "type": "string"
+          },
+          "unreviewed_fitment_count": {
+            "type": "string"
           }
         },
         "required": [
@@ -12176,7 +12185,10 @@
           "completeness",
           "expires_at",
           "dealer_slug",
-          "dealer_name"
+          "dealer_name",
+          "trust_rank",
+          "trustLevel",
+          "unreviewed_fitment_count"
         ]
       },
       "SoldOffer": {

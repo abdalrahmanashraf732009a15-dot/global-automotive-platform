@@ -108,9 +108,30 @@ export function SellPartForm({
 
   async function submit(event: React.FormEvent<HTMLFormElement>, saveAsDraft: boolean) {
     event.preventDefault();
-    setState('sending');
     const form = new FormData(event.currentTarget);
     const get = (k: string) => String(form.get(k) ?? '').trim();
+    if (!get('dealerName') || !get('marketName') || !get('manufacturer')) {
+      setState('error');
+      return;
+    }
+    if (!saveAsDraft) {
+      const requiredKinds = [
+        'full',
+        'label',
+        'mounting',
+        ...(condition === 'used' ? ['defect'] : []),
+      ];
+      const missing = requiredKinds.filter(
+        (kind) => !photos.some((photo) => photo.kind === kind && photo.url.trim()),
+      );
+      if (missing.length > 0) {
+        setPhotoError(t('requiredPhotosMissing'));
+        setState('error');
+        return;
+      }
+    }
+    setPhotoError(null);
+    setState('sending');
     const headers = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
     try {
       const dealer = await fetch('/api/part-offers/dealer', {

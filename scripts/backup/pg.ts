@@ -16,10 +16,16 @@ export const pgRestoreBin = (): string => process.env.PG_RESTORE?.trim() || 'pg_
 export const psqlBin = (): string => process.env.PSQL?.trim() || 'psql';
 
 /** Run a command to completion and return stdout. A non-zero exit is an error, with stderr. */
-export function run(command: string, args: readonly string[], what: string): string {
+export function run(
+  command: string,
+  args: readonly string[],
+  what: string,
+  env: NodeJS.ProcessEnv = process.env,
+): string {
   const result = spawnSync(command, [...args], {
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
+    env,
   });
   if (result.error !== undefined) {
     throw new Error(`${what}: cannot run ${command}: ${result.error.message}`);
@@ -33,12 +39,58 @@ export function run(command: string, args: readonly string[], what: string): str
   return result.stdout ?? '';
 }
 
+/**
+ * Connection settings for libpq tools without putting credentials in argv
+ * (visible in a shared host's process list). The password travels only in
+ * the child environment; arguments carry the database name alone.
+ */
+export function pgConnection(url: string): { database: string; env: NodeJS.ProcessEnv } {
+  const parsed = new URL(url);
+  const database = decodeURIComponent(parsed.pathname.replace(/^\//, ''));
+  if (!database) throw new Error('database URL has no database name');
+  const env: NodeJS.ProcessEnv = { ...process.env, PGDATABASE: database };
+  const set = (key: string, value: string | null | undefined) => {
+    if (value) env[key] = decodeURIComponent(value);
+    else delete env[key];
+  };
+  set('PGHOST', parsed.hostname);
+  set('PGPORT', parsed.port);
+  set('PGUSER', parsed.username);
+  set('PGPASSWORD', parsed.password);
+  const queryEnv: Record<string, string> = {
+    sslmode: 'PGSSLMODE',
+    sslcert: 'PGSSLCERT',
+    sslkey: 'PGSSLKEY',
+    sslrootcert: 'PGSSLROOTCERT',
+    connect_timeout: 'PGCONNECT_TIMEOUT',
+    application_name: 'PGAPPNAME',
+    options: 'PGOPTIONS',
+  };
+  for (const [param, key] of Object.entries(queryEnv)) set(key, parsed.searchParams.get(param));
+  return { database, env };
+}
+
 /** One statement, tab-separated, no header, no psql noise. */
 export function psql(url: string, sql: string, what = 'query'): string {
+  const connection = pgConnection(url);
   return run(
     psqlBin(),
-    ['-X', '-q', '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-F', '\t', '-d', url, '-c', sql],
+    [
+      '-X',
+      '-q',
+      '-v',
+      'ON_ERROR_STOP=1',
+      '-t',
+      '-A',
+      '-F',
+      '\t',
+      '-d',
+      connection.database,
+      '-c',
+      sql,
+    ],
     `${what} on ${redactUrl(url)}`,
+    connection.env,
   );
 }
 

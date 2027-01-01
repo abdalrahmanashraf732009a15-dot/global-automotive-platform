@@ -135,6 +135,15 @@ describe('completeness', () => {
     const without = completenessScore({ ...baseOffer, photos: [] });
     expect(completenessScore(baseOffer)).toBeGreaterThan(without);
   });
+  it('gives unreviewed dealer fitments no completeness or ranking points', () => {
+    expect(completenessScore({ ...baseOffer, fitments: [] })).toBe(completenessScore(baseOffer));
+    expect(
+      completenessScore({
+        ...baseOffer,
+        fitments: [{ carBrand: 'Hyundai', carModel: 'Elantra', isExclusion: true }],
+      }),
+    ).toBe(completenessScore({ ...baseOffer, fitments: [] }));
+  });
 });
 
 describe('submission check', () => {

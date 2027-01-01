@@ -181,6 +181,9 @@ export class SiblingOffer {
   @ApiProperty({ type: String, format: 'date-time', nullable: true }) expires_at!: string | null;
   @ApiProperty() dealer_slug!: string;
   @ApiProperty() dealer_name!: string;
+  @ApiProperty() trust_rank!: number;
+  @ApiProperty() trustLevel!: string;
+  @ApiProperty() unreviewed_fitment_count!: string;
 }
 
 export class OfferDetail {

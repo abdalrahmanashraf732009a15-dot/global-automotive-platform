@@ -102,7 +102,7 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
 });
 
 test('expected counts and duplicate slugs hard-fail', () => {
-  const document = buildLiveModelsExport(rows, null, '2026-12-31T00:00:00.000Z', {
+  const document = buildLiveModelsExport(rows, [], '2026-12-31T00:00:00.000Z', {
     brandsTotal: 2,
     migrationHead: '0067_example',
     appliedMigrations: ['0064_car_spec_nine_schema', '0067_example'],
@@ -479,6 +479,15 @@ test('validation refuses missing provenance and inconsistent migrations', () => 
   aliasesNoProvenance.appliedMigrations = null;
   aliasesNoProvenance.migrationHead = null;
   assert.throws(() => validateLiveModelsExport(aliasesNoProvenance), /no 0064/);
+  const absentBut0064 = structuredClone(good);
+  absentBut0064.counts.aliases = null;
+  absentBut0064.aliasesTablePresent = false;
+  absentBut0064.aliasesStatus = 'absent';
+  absentBut0064.aliasesReport = 'model_aliases table absent; nothing exported';
+  assert.throws(
+    () => validateLiveModelsExport(absentBut0064),
+    /schema and migration record disagree/,
+  );
   const lyingReport = structuredClone(good);
   lyingReport.aliasesReport = 'model_aliases table absent; nothing exported';
   assert.throws(() => validateLiveModelsExport(lyingReport), /aliasesReport contradicts/);

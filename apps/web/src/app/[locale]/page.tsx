@@ -152,10 +152,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
      is not a car. */
   let heroCars = 0;
   let heroBrands = 0;
+  let searchSuggestions: string[] = [];
   try {
     const facets = await listCatalogueFacets();
     heroCars = facets.models.length;
     heroBrands = facets.makes.length;
+    searchSuggestions = [
+      ...facets.makes.map((make) => make.name),
+      ...facets.models.map((model) => `${model.makeName} ${model.name}`),
+    ];
   } catch {
     heroCars = 0;
     heroBrands = 0;
@@ -260,7 +265,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     strokeLinecap="round"
                   />
                 </svg>
-                <input type="search" name="q" placeholder={ui('searchPlaceholder')} />
+                <input
+                  type="search"
+                  name="q"
+                  placeholder={ui('searchPlaceholder')}
+                  list="vision-hero-search-suggestions"
+                  autoComplete="off"
+                />
+                <datalist id="vision-hero-search-suggestions">
+                  {searchSuggestions.map((suggestion) => (
+                    <option key={suggestion} value={suggestion} />
+                  ))}
+                </datalist>
               </label>
               <div className="hs-row">
                 <label className="hs-field">

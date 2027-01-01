@@ -23,6 +23,12 @@ describe('VDV API and PostgreSQL approval guard', () => {
     actor = (
       await db.query(`INSERT INTO users (email) VALUES ('vdv-reviewer@example.test') RETURNING id`)
     ).rows[0].id;
+    await db.query(
+      `INSERT INTO user_roles (user_id, role_id)
+       SELECT $1, id FROM roles WHERE code = 'admin'
+       ON CONFLICT DO NOTHING`,
+      [actor],
+    );
     config = (await db.query(`SELECT id FROM vehicle_configurations ORDER BY id LIMIT 1`)).rows[0]
       .id;
     token = app.get(JwtService).sign({ sub: actor, roles: [] });

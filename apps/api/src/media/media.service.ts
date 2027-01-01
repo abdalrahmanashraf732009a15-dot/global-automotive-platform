@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { LicensesService, PublicLicense } from '../licenses/licenses.service';
+import { isGeneratedLicenseType } from '../vehicles/image-display';
 import type { MediaAssets, Selectable, VehicleImages } from '@gap/db/src/db-types';
 
 export interface PublicImage {
@@ -42,7 +43,7 @@ export class MediaService {
     const out: PublicImage[] = [];
     for (const r of rows) {
       const license = r.license_id ? await this.licenses.publicInfo(r.license_id) : null;
-      if (!license) continue;
+      if (!license || isGeneratedLicenseType(license.licenseType)) continue;
       out.push({
         id: r.id,
         viewType: r.view_type,

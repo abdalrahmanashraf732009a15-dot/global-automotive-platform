@@ -18,6 +18,6 @@ import { UsersService } from '../users/users.service';
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtAuthGuard, UsersService],
-  exports: [JwtModule, JwtAuthGuard, AuthService],
+  exports: [JwtModule, JwtAuthGuard, AuthService, UsersService],
 })
 export class AuthModule {}

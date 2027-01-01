@@ -569,7 +569,7 @@ export class PartsMarketplaceService implements OnModuleInit {
              UPDATE part_fitments f
                 SET source_note = $11, updated_at = now()
                FROM existing e
-              WHERE f.id = e.id AND e.trust_level = 'dealer_claim'
+              WHERE f.id = e.id AND e.trust_level = 'dealer_claim' AND $12::boolean
                 AND (f.source_note IS NULL OR btrim(f.source_note) = '')
                 AND $11::text IS NOT NULL AND btrim($11::text) <> ''
              RETURNING f.id
@@ -592,6 +592,7 @@ export class PartsMarketplaceService implements OnModuleInit {
             fit.mountingPosition ?? dto.guidedFields?.mountingPosition ?? null,
             Boolean(fit.isExclusion),
             fit.sourceNote?.trim() || null,
+            seller.status === 'approved',
           ],
         );
       }
@@ -777,9 +778,16 @@ export class PartsMarketplaceService implements OnModuleInit {
               stricter_review = stricter_review OR $2,
               spam_score = GREATEST(spam_score, $3),
               spam_reasons = CASE WHEN $3 >= spam_score THEN $4::jsonb ELSE spam_reasons END
-        WHERE id = $1 RETURNING id, status, stricter_review`,
-      [offerId, Boolean(spam?.held), spam?.score ?? 0, JSON.stringify(spam?.reasons ?? [])],
+        WHERE id = $1 AND status = $5 RETURNING id, status, stricter_review`,
+      [
+        offerId,
+        Boolean(spam?.held),
+        spam?.score ?? 0,
+        JSON.stringify(spam?.reasons ?? []),
+        offer.status,
+      ],
     );
+    if (!rows[0]) throw new BadRequestException('offer changed before it could be submitted');
     return { ...rows[0], heldForReview: Boolean(spam?.held), spamReasons: spam?.reasons ?? [] };
   }
 
@@ -804,9 +812,10 @@ export class PartsMarketplaceService implements OnModuleInit {
       // An expired offer is reviewed again before it can live another 30 days.
       const rows = await this.db.query(
         `UPDATE part_offers SET status = 'in_review', updated_at = now()
-          WHERE id = $1 RETURNING id, status`,
-        [offerId],
+          WHERE id = $1 AND status = $2 RETURNING id, status`,
+        [offerId, offer.status],
       );
+      if (!rows[0]) throw new BadRequestException('offer changed before availability confirmation');
       return { ...rows[0], note: 'expired offer sent back to review' };
     }
     if (offer.status !== 'published')
@@ -846,9 +855,10 @@ export class PartsMarketplaceService implements OnModuleInit {
       throw new BadRequestException(`cannot mark sold from ${offer.status}`);
     const rows = await this.db.query(
       `UPDATE part_offers SET status = 'sold', sold_at = now(), quantity = 0, updated_at = now()
-        WHERE id = $1 RETURNING id, status, sold_at`,
-      [offerId],
+        WHERE id = $1 AND status = $2 RETURNING id, status, sold_at`,
+      [offerId, offer.status],
     );
+    if (!rows[0]) throw new BadRequestException('offer changed before it could be marked sold');
     return rows[0];
   }
 

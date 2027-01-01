@@ -144,7 +144,7 @@ export class AdminModerationService {
          audit log has never been public, whichever state it sits in now.
          Re-publishing a post that was public before is unaffected. */
       let firstPublication = row.status === 'held';
-      if (status === 'published' && row.status === 'hidden' && row.held_at) {
+      if (status === 'published' && row.status === 'hidden') {
         const prior = await client.query(
           `SELECT 1 FROM audit_logs
             WHERE entity_type = $1 AND entity_id = $2

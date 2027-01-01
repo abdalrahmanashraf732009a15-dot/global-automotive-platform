@@ -121,10 +121,10 @@ export async function bulkApproveAction(form: FormData): Promise<void> {
 export async function companyStatusAction(form: FormData): Promise<void> {
   const locale = localeOf(form);
   const id = idOf(form);
-  if (!id) redirect(back(locale, 'companies', { error: 'INVALID_TARGET' }));
+  if (!id) redirect(back(locale, 'manufacturers', { error: 'INVALID_TARGET' }));
   const active = text(form, 'is_active') === 'true';
-  const error = await call(`/admin/companies/${id}`, 'PATCH', { is_active: active });
-  redirect(back(locale, 'companies', error ? { error } : { ok: 'companies' }));
+  const error = await call(`/admin/manufacturers/${id}`, 'PATCH', { is_active: active });
+  redirect(back(locale, 'manufacturers', error ? { error } : { ok: 'manufacturers' }));
 }
 
 export async function imageDisplayAction(form: FormData): Promise<void> {

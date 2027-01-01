@@ -2,6 +2,7 @@ import { CanActivate, ExecutionContext, Inject, Injectable } from '@nestjs/commo
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
 import type { AccessClaims } from './jwt-auth.guard';
+import { UsersService } from '../users/users.service';
 
 export type MaybeAuthedRequest = Request & { user?: AccessClaims };
 
@@ -14,14 +15,19 @@ export type MaybeAuthedRequest = Request & { user?: AccessClaims };
  */
 @Injectable()
 export class OptionalJwtAuthGuard implements CanActivate {
-  constructor(@Inject(JwtService) private readonly jwt: JwtService) {}
+  constructor(
+    @Inject(JwtService) private readonly jwt: JwtService,
+    private readonly users: UsersService,
+  ) {}
 
-  canActivate(ctx: ExecutionContext): boolean {
+  async canActivate(ctx: ExecutionContext): Promise<boolean> {
     const req = ctx.switchToHttp().getRequest<MaybeAuthedRequest>();
     const [scheme, token] = (req.headers.authorization ?? '').split(' ');
     if (scheme === 'Bearer' && token) {
       try {
-        req.user = this.jwt.verify<AccessClaims>(token, { algorithms: ['HS256'] });
+        const claims = this.jwt.verify<AccessClaims>(token, { algorithms: ['HS256'] });
+        const roles = await this.users.activeRolesOf(claims.sub);
+        req.user = roles ? { sub: claims.sub, roles } : undefined;
       } catch {
         req.user = undefined;
       }

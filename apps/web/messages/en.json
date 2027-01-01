@@ -2777,7 +2777,14 @@
     "statSold": "Sold",
     "statExpiringSoon": "Expiring within a week",
     "daysLeft": "{days} days left",
-    "myOffersNoMatch": "No offers match the search and filter."
+    "myOffersNoMatch": "No offers match the search and filter.",
+    "stepInfo": "Information",
+    "stepPhotosPrice": "Photos and price",
+    "stepReview": "Review and publish",
+    "nextStep": "Next",
+    "backStep": "Back",
+    "reviewSummary": "Review the details before sending. Fitment you entered stays unreviewed until a reviewer checks it.",
+    "draftIncomplete": "A draft needs dealer name, part name, manufacturer, price, city, contact phone and at least one car."
   },
   "vision": {
     "navParts": "Spare Parts",

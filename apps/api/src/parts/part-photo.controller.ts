@@ -141,12 +141,13 @@ export class PartPhotoController {
     return deleteOwnedPhoto(this.store, 'parts', dealer, name, req.user, async (_urls, isAdmin) => {
       const candidates = await this.db.query<{
         id: string;
+        offer_id: string;
         url: string;
         kind: string;
         status: string;
         seller_user_id: string;
       }>(
-        `SELECT ph.id, ph.url, ph.kind, o.status, s.user_id::text AS seller_user_id
+        `SELECT ph.id, ph.offer_id, ph.url, ph.kind, o.status, s.user_id::text AS seller_user_id
            FROM part_offer_photos ph
            JOIN part_offers o ON o.id = ph.offer_id
            JOIN sellers s ON s.id = o.seller_id
@@ -175,6 +176,17 @@ export class PartPhotoController {
           message: 'a mandatory photo of a published offer cannot be deleted',
         });
       if (!matched.length) return 0;
+      const mandatoryPublished = matched.filter(
+        (row) =>
+          row.status === 'published' && ['full', 'label', 'mounting', 'defect'].includes(row.kind),
+      );
+      if (mandatoryPublished.length) {
+        await this.db.query(
+          `UPDATE part_offers SET status = 'suspended', updated_at = now()
+            WHERE id = ANY($1::uuid[]) AND status = 'published'`,
+          [[...new Set(mandatoryPublished.map((row) => row.offer_id))]],
+        );
+      }
       const rows = await this.db.query(
         `DELETE FROM part_offer_photos WHERE id = ANY($1::uuid[]) RETURNING id`,
         [matched.map((row) => row.id)],

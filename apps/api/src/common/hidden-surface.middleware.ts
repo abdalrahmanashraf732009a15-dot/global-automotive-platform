@@ -16,12 +16,20 @@ import { features } from './features';
  * FEATURE_STORE=true (or FEATURE_DEALERS=true) lets every one of them through to
  * the module that owns it.
  */
-const HIDDEN_SURFACES: readonly { prefix: string; surface: 'store' | 'dealers' }[] = [
+const HIDDEN_SURFACES: readonly {
+  prefix: string;
+  surface: 'store' | 'dealers' | 'workshops' | 'contact';
+  method?: string;
+  exact?: boolean;
+}[] = [
   { prefix: '/cart', surface: 'store' },
   { prefix: '/checkout', surface: 'store' },
   { prefix: '/orders', surface: 'store' },
   { prefix: '/payments', surface: 'store' },
   { prefix: '/dealers', surface: 'dealers' },
+  { prefix: '/service-centers', surface: 'workshops' },
+  // Only the public form closes; staff read/status routes stay available.
+  { prefix: '/contact', surface: 'contact', method: 'POST', exact: true },
 ];
 
 /** The request path without its query string and without a trailing slash. */
@@ -41,8 +49,9 @@ export function hiddenSurfaceMiddleware() {
     const versioned = unversionedPath(requestPath(req));
     const path = versioned.startsWith('/api/') ? versioned.slice('/api'.length) : versioned;
     const flags = features();
-    for (const { prefix, surface } of HIDDEN_SURFACES) {
-      if (!isUnder(path, prefix)) continue;
+    for (const { prefix, surface, method, exact } of HIDDEN_SURFACES) {
+      if (method && req.method !== method) continue;
+      if (exact ? path !== prefix : !isUnder(path, prefix)) continue;
       if (flags[surface]) return next();
       res.status(410).json({
         code: 'FEATURE_HIDDEN',

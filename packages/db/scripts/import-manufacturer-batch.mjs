@@ -59,6 +59,48 @@ if (CONVERTED_FILE === BATCH_FILE) {
 }
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
+let url = null;
+if (!CONVERT_ONLY) {
+  url = process.env.DATABASE_URL;
+  if (!url) {
+    console.error('DATABASE_URL is required (or pass --convert-only)');
+    process.exit(1);
+  }
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(url);
+  } catch {
+    console.error('REFUSED: DATABASE_URL is not a valid URL');
+    process.exit(2);
+  }
+  const overrideParams = [
+    'host',
+    'hostaddr',
+    'port',
+    'user',
+    'password',
+    'dbname',
+    'options',
+    'service',
+    'servicefile',
+  ].filter((name) => parsedUrl.searchParams.has(name));
+  if (overrideParams.length) {
+    console.error(
+      `REFUSED: DATABASE_URL carries connection override parameter(s) ${overrideParams.join(', ')}; ` +
+        'this batch import writes only to the loopback database named in the URL authority.',
+    );
+    process.exit(2);
+  }
+  const host = parsedUrl.hostname;
+  if (!['127.0.0.1', 'localhost', '::1'].includes(host)) {
+    console.error(
+      `REFUSED: this batch import writes only to a loopback database; got host "${host}". ` +
+        'Importing it into a shared or production database is a reviewer decision.',
+    );
+    process.exit(2);
+  }
+}
+
 const batch = JSON.parse(readFileSync(BATCH_FILE, 'utf8'));
 const { file, summary } = convertManufacturerBatch(batch);
 writeFileSync(CONVERTED_FILE, `${JSON.stringify(file, null, 2)}\n`);
@@ -75,42 +117,6 @@ for (const car of file.cars) {
 if (CONVERT_ONLY) {
   console.log('convert-only: no database written');
   process.exit(0);
-}
-
-const url = process.env.DATABASE_URL;
-if (!url) {
-  console.error('DATABASE_URL is required (or pass --convert-only)');
-  process.exit(1);
-}
-const parsedUrl = new URL(url);
-/* pg takes host/port/user/password/dbname from the query string over the
-   URL authority, so ?host=prod would pass a hostname check on localhost
-   and still write to prod. Refuse every libpq override parameter. */
-const overrideParams = [
-  'host',
-  'hostaddr',
-  'port',
-  'user',
-  'password',
-  'dbname',
-  'options',
-  'service',
-  'servicefile',
-].filter((name) => parsedUrl.searchParams.has(name));
-if (overrideParams.length) {
-  console.error(
-    `REFUSED: DATABASE_URL carries connection override parameter(s) ${overrideParams.join(', ')}; ` +
-      'this batch import writes only to the loopback database named in the URL authority.',
-  );
-  process.exit(2);
-}
-const host = parsedUrl.hostname;
-if (!['127.0.0.1', 'localhost', '::1'].includes(host)) {
-  console.error(
-    `REFUSED: this batch import writes only to a loopback database; got host "${host}". ` +
-      'Importing it into a shared or production database is a reviewer decision.',
-  );
-  process.exit(2);
 }
 
 /* Step 2: the model keys, and nothing else. One transaction; an existing

@@ -549,3 +549,30 @@ revocation, absent designs 02/08/13, exact-head CI, publishing settings,
 production facts, migrations 0055-0069, GLB disposition, visual/moderation
 preview, the actual 595 export, and reviewer merge/publish approval. No
 batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `94a7eb5b`): access-token roles are no longer trusted as a
+snapshot — strict and optional JWT guards reload current roles and require an
+active account, so demotion/suspension applies immediately. Generated-image
+licence spellings are normalized (`PROJECT-GENERATED`, `project generated`)
+before the catalogue/media gates. Generic and bulk admin approval only move
+pending rows, so archived/rejected/deprecated rows cannot be resurrected;
+legacy hidden community posts get first-publication photo checks even without
+`held_at`. Part submit/confirm/sold updates are conditional on the read state,
+only an approved dealer can fill an existing fitment source note, and deleting
+a mandatory published-offer photo suspends that offer. Workshops/contact
+feature flags now close their public API routes, VDV audit/reviewer identity is
+admin/moderator-only, and the manufacturers admin section calls
+`/admin/manufacturers`. Approved design 04 is now three mounted steps
+(information, photos/price, review) with numeric bounds, fitment/photo caps,
+draft-minimum validation and no resubmit after success; design 11 hero search
+reuses catalogue facets as suggestions with no new request. The 595 validator
+refuses absent aliases beside a 0064 migration record; manufacturer import
+validates its loopback target before writing the converted file, signed source
+URLs and invented power/cc figures are refused, and engine-configuration
+reimport treats unstated power/torque as unstated rather than changed.
+Unreviewed compatibility still never displays as confirmed and never satisfies
+the buyer car filter. Still open: exact-head CI, publishing settings,
+production facts, migrations 0055-0069, GLB disposition and direct
+`public/` not-displayed files, visual/moderation preview, the actual 595
+export, absent designs 02/08/13, fitment staging provenance, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no merge/publish.

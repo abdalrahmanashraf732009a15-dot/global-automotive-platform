@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { PartTypeOption } from '@/lib/api';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
@@ -71,6 +71,9 @@ export function SellPartForm({
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [photoNotice, setPhotoNotice] = useState<string | null>(null);
   const [condition, setCondition] = useState<'new' | 'used'>('new');
+  const [step, setStep] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const done = state === 'review' || state === 'draft';
 
   /** حذف صورة: an uploaded file is deleted from the server (owner-checked by
    *  the API) and its row cleared; an external URL is only cleared here. */
@@ -99,18 +102,70 @@ export function SellPartForm({
     }
   }
 
-  const field = (label: string, name: string, required = false, typeAttr = 'text') => (
+  const field = (
+    label: string,
+    name: string,
+    required = false,
+    typeAttr = 'text',
+    attrs: React.InputHTMLAttributes<HTMLInputElement> = {},
+  ) => (
     <label>
       {label}
-      <input name={name} required={required} type={typeAttr} />
+      <input name={name} required={required} type={typeAttr} {...attrs} />
     </label>
   );
+
+  function validateStep(target: number): boolean {
+    const form = formRef.current;
+    if (!form) return true;
+    const controls = form.querySelectorAll<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >(
+      `[data-sell-step="${target}"] input, [data-sell-step="${target}"] select, [data-sell-step="${target}"] textarea`,
+    );
+    for (const control of controls) {
+      if (!control.checkValidity()) {
+        control.focus();
+        control.reportValidity();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function goNext() {
+    if (!validateStep(step)) return;
+    if (
+      step === 1 &&
+      condition === 'used' &&
+      !photos.some((p) => p.kind === 'defect' && p.url.trim())
+    ) {
+      setPhotoError(t('requiredPhotosMissing'));
+      return;
+    }
+    setPhotoError(null);
+    setStep(Math.min(2, step + 1));
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>, saveAsDraft: boolean) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const get = (k: string) => String(form.get(k) ?? '').trim();
-    if (!get('dealerName') || !get('marketName') || !get('manufacturer')) {
+    if (
+      !get('dealerName') ||
+      !get('marketName') ||
+      !get('manufacturer') ||
+      !(Number(get('priceAmount')) >= 0.01) ||
+      !get('saleCity') ||
+      !get('contactPhone') ||
+      fitments.some((f) => !f.carBrand.trim() || !f.carModel.trim())
+    ) {
+      setPhotoError(t('draftIncomplete'));
+      setState('error');
+      setStep(!get('dealerName') || !get('marketName') || !get('manufacturer') ? 0 : 1);
+      return;
+    }
+    if (!validateStep(0) || !validateStep(1)) {
       setState('error');
       return;
     }
@@ -200,8 +255,15 @@ export function SellPartForm({
   }
 
   return (
-    <form className="market-sell-form" onSubmit={(e) => submit(e, false)}>
-      <fieldset>
+    <form ref={formRef} noValidate className="market-sell-form" onSubmit={(e) => submit(e, false)}>
+      <ol aria-label={t('sellTitle')}>
+        {[t('stepInfo'), t('stepPhotosPrice'), t('stepReview')].map((label, i) => (
+          <li key={label} aria-current={step === i ? 'step' : undefined}>
+            {i + 1}. {label}
+          </li>
+        ))}
+      </ol>
+      <fieldset data-sell-step="0" hidden={step !== 0}>
         <legend>{t('dealerProfile')}</legend>
         {field(t('dealerName'), 'dealerName', true)}
         {field(t('dealerCity'), 'dealerCity')}
@@ -209,7 +271,7 @@ export function SellPartForm({
         {field(t('dealerWhatsapp'), 'dealerWhatsapp')}
       </fieldset>
 
-      <fieldset>
+      <fieldset data-sell-step="0" hidden={step !== 0}>
         <legend>{t('basicFilters')}</legend>
         <label>
           {t('type')}
@@ -297,12 +359,16 @@ export function SellPartForm({
             </label>
           </div>
         ))}
-        <button type="button" onClick={() => setFitments([...fitments, emptyFitment()])}>
+        <button
+          type="button"
+          disabled={fitments.length >= 30}
+          onClick={() => setFitments([...fitments, emptyFitment()])}
+        >
           {t('addCar')}
         </button>
       </fieldset>
 
-      <fieldset>
+      <fieldset data-sell-step="0" hidden={step !== 0}>
         <legend>{t('exactFields')}</legend>
         {field(t('marketName'), 'marketName', true)}
         {field(t('manufacturer'), 'manufacturer', true)}
@@ -314,7 +380,11 @@ export function SellPartForm({
           <input type="checkbox" name="noVisibleNumber" /> {t('noVisibleNumber')}
         </label>
         {field(t('countryOfOrigin'), 'countryOfOrigin')}
-        {field(t('manufactureYear'), 'manufactureYear', false, 'number')}
+        {field(t('manufactureYear'), 'manufactureYear', false, 'number', {
+          min: 1950,
+          max: 2100,
+          step: 1,
+        })}
         {field(t('otherFitments'), 'otherFitments')}
         {field(t('notes'), 'notes')}
         <label>
@@ -324,7 +394,7 @@ export function SellPartForm({
       </fieldset>
 
       {type ? (
-        <fieldset>
+        <fieldset data-sell-step="0" hidden={step !== 0}>
           <legend>
             {t('guidedFields')} — {t('chooseOrWrite')}
           </legend>
@@ -346,7 +416,7 @@ export function SellPartForm({
         </fieldset>
       ) : null}
 
-      <fieldset>
+      <fieldset data-sell-step="1" hidden={step !== 1}>
         <legend>{t('photosTitle')}</legend>
         {photos.map((photo, i) => (
           <div key={i}>
@@ -444,12 +514,16 @@ export function SellPartForm({
             {photoError}
           </p>
         ) : null}
-        <button type="button" onClick={() => setPhotos([...photos, { kind: 'other', url: '' }])}>
+        <button
+          type="button"
+          disabled={photos.length >= 12}
+          onClick={() => setPhotos([...photos, { kind: 'other', url: '' }])}
+        >
           {t('addPhoto')}
         </button>
       </fieldset>
 
-      <fieldset>
+      <fieldset data-sell-step="1" hidden={step !== 1}>
         <legend>{t('saleData')}</legend>
         <label>
           {t('condition')}
@@ -471,8 +545,8 @@ export function SellPartForm({
             <option value="used">{t('used')}</option>
           </select>
         </label>
-        {field(t('quantity'), 'quantity', false, 'number')}
-        {field(t('priceAmount'), 'priceAmount', true, 'number')}
+        {field(t('quantity'), 'quantity', false, 'number', { min: 1, max: 100000, step: 1 })}
+        {field(t('priceAmount'), 'priceAmount', true, 'number', { min: 0.01, step: 0.01 })}
         {field(t('saleCity'), 'saleCity', true)}
         <label>
           <input type="checkbox" name="pickupAvailable" defaultChecked /> {t('pickup')}
@@ -486,16 +560,40 @@ export function SellPartForm({
         {field(t('contactWhatsapp'), 'contactWhatsapp')}
       </fieldset>
 
+      <section data-sell-step="2" hidden={step !== 2}>
+        <h2>{t('stepReview')}</h2>
+        <p>{t('reviewSummary')}</p>
+        <dl>
+          <dt>{t('type')}</dt>
+          <dd>{type ? (locale === 'ar' ? type.nameAr : type.nameEn) : typeCode}</dd>
+          <dt>{t('fitments')}</dt>
+          <dd>{fitments.map((f) => `${f.carBrand} ${f.carModel}`).join('، ')}</dd>
+          <dt>{t('photosTitle')}</dt>
+          <dd>{photos.filter((p) => p.url.trim()).length}</dd>
+          <dt>{t('condition')}</dt>
+          <dd>{t(condition)}</dd>
+        </dl>
+      </section>
+      {step > 0 ? (
+        <button type="button" onClick={() => setStep(step - 1)}>
+          {t('backStep')}
+        </button>
+      ) : null}
+      {step < 2 ? (
+        <button type="button" onClick={goNext}>
+          {t('nextStep')}
+        </button>
+      ) : null}
       {condition === 'used' &&
       !photos.some((photo) => photo.kind === 'defect' && photo.url.trim()) ? (
         <p role="status">{t('defectPhotoRequired')}</p>
       ) : null}
-      <button type="submit" disabled={state === 'sending'}>
+      <button type="submit" hidden={step !== 2} disabled={state === 'sending' || done}>
         {t('submitReview')}
       </button>
       <button
         type="button"
-        disabled={state === 'sending'}
+        disabled={state === 'sending' || done}
         onClick={(e) => {
           const form = (e.currentTarget as HTMLButtonElement).form;
           if (form) void submit({ preventDefault: () => {}, currentTarget: form } as never, true);

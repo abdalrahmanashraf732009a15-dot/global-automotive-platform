@@ -65,7 +65,7 @@ const ALWAYS_MISSING = [
 /* "horsepower" is hp spelled out (batch B's Kia Rio: "130 horsepower"); it is
    the same printed unit, not a conversion. */
 const POWER = /(\d+(?:[.,]\d+)?)\s*(horsepower|hp|ps|kw)\b/i;
-const CC = /(\d{1,3}(?:,\d{3})+|\d{3,5})\s*cc\b/i;
+const CC = /(?<![\d,])(\d{1,3}(?:,\d{3})+|\d{3,5})(?![\d,])\s*cc\b/i;
 /* "1.6-liter" states the same litres as "1.6L"; a bare "1.6" with no unit
    (batch B's Hyundai Accent "1.6 MPi") states no displacement unit and
    stays null. */
@@ -88,7 +88,8 @@ function parsePower(text, id) {
      or zero must refuse rather than silently become another power. A
      secondary net figure after a slash stays in power_note as printed. */
   if (
-    /(?:^|[^\d])[-+]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
+    /(?:^|[^\d])[-+\u2212\u2013\u2014]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
+    /\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
     /\d+(?:[.,]\d+)?\s*[-\u2013]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
     /\d,\d{3}\s*(?:horsepower|hp|ps|kw)\b/i.test(text)
   ) {
@@ -134,7 +135,8 @@ function parseEngine(record) {
     const word = /\b(three|four|five|six|eight|twelve)-cylinder\b/i.exec(text);
     if (word) cylinders = CYLINDER_WORDS[word[1].toLowerCase()];
   }
-  const displacementCc = cc ? Number(cc[1].replaceAll(',', '')) : null;
+  const parsedCc = cc ? Number(cc[1].replaceAll(',', '')) : null;
+  const displacementCc = parsedCc > 0 ? parsedCc : null;
   return {
     /* The engine identity exactly as the batch records the document stating
        it. Shortening it would be an editorial act on a sourced string. */
@@ -182,25 +184,36 @@ function convertRecord(record, batch) {
   try {
     sourceUrl = new URL(record.source_url);
   } catch {}
-  const sensitiveParams = ['token', 'access_token', 'api_key', 'apikey', 'password', 'secret'];
+  const sensitiveName = /(token|secret|password|credential|signature|api[-_]?key|auth)/i;
+  const fragmentParams = new URLSearchParams(sourceUrl?.hash.replace(/^#/, '') ?? '');
+  const hasSensitiveParam = [
+    ...(sourceUrl?.searchParams.keys() ?? []),
+    ...fragmentParams.keys(),
+  ].some((param) => sensitiveName.test(param));
   if (
     sourceUrl?.protocol !== 'https:' ||
     !sourceUrl.hostname ||
     sourceUrl.username ||
     sourceUrl.password ||
-    sensitiveParams.some((param) => sourceUrl.searchParams.has(param))
+    hasSensitiveParam
   ) {
     throw new Error(
       `manufacturer batch: ready record ${record.make} ${record.model} source is not an https manufacturer document: ${record.source_url}`,
     );
   }
 
+  record = {
+    ...record,
+    make: record.make.trim(),
+    model: record.model.trim(),
+    source_url: record.source_url.trim(),
+  };
   if (!slug(record.make) || !slug(record.model)) {
     throw new Error(
       `manufacturer batch: ready record ${record.make} ${record.model} has no slug identity`,
     );
   }
-  const trim = typeof record.trim === 'string' && record.trim ? record.trim : null;
+  const trim = typeof record.trim === 'string' && record.trim.trim() ? record.trim.trim() : null;
   const id = slug([record.make, record.model, trim, record.year].filter(Boolean).join('-'));
   const power = parsePower(record.power, id);
   const engine = parseEngine(record);

@@ -22,8 +22,11 @@ const AUDIT = `SELECT id, table_name, record_id, old_status, new_status, confide
 export class VdvService {
   constructor(@Inject(Db) private readonly db: Db) {}
 
-  async getStatus(id: string) {
+  async getStatus(id: string, includeAudit = false) {
     const [configuration] = await this.configuration(id);
+    if (!includeAudit) {
+      return { ...configuration, verified_by: null, latest_audit: null };
+    }
     const [latestAudit] = await this.db.query<VerificationAuditEntry>(AUDIT, [id, 1]);
     return { ...configuration, latest_audit: latestAudit ?? null };
   }

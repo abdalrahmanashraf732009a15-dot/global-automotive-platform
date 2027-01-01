@@ -528,7 +528,7 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
   const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
   if (q) query.set('search', q);
   if (status) query.set('status', status);
-  const res = await apiWithAuth(`/admin/companies?${query}`);
+  const res = await apiWithAuth(`/admin/manufacturers?${query}`);
   const data = res.ok ? ((await res.json()) as { total: number; items: Manufacturer[] }) : null;
 
   return (
@@ -536,7 +536,7 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
       <h1>{t('manufacturers.title' as never)}</h1>
       <p className="admin-lede">{t('manufacturers.lede' as never)}</p>
       <form method="get" className="admin-toolbar">
-        <input type="hidden" name="tab" value="companies" />
+        <input type="hidden" name="tab" value="manufacturers" />
         <label>
           {t('manufacturers.search' as never)}{' '}
           <input className="gap-input" name="q" type="search" defaultValue={q} />

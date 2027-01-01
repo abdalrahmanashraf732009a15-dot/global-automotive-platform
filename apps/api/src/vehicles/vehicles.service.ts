@@ -3,6 +3,7 @@ import { Db } from '../db/db.module';
 import { MediaService } from '../media/media.service';
 import { ArabicNormalizer } from '../search/arabic-normalizer';
 import { ListVehiclesDto } from './list-vehicles.dto';
+import { isGeneratedLicenseType } from './image-display';
 import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 
 import type {
@@ -42,11 +43,11 @@ const FICTIONAL_BRAND_IDS: readonly string[] = [];
  * FICTIONAL_BRAND_IDS; every other licence type is served as before.
  */
 function servablePictureSql(licenseAlias: string): string {
-  if (FICTIONAL_BRAND_IDS.length === 0) {
-    return `${licenseAlias}.license_type IS DISTINCT FROM 'project_generated'`;
-  }
+  const normalised = `trim(both '_' from regexp_replace(lower(coalesce(${licenseAlias}.license_type, '')), '[^a-z0-9]+', '_', 'g'))`;
+  const notGenerated = `${normalised} NOT IN ('project_generated', 'generated_image')`;
+  if (FICTIONAL_BRAND_IDS.length === 0) return notGenerated;
   const ids = FICTIONAL_BRAND_IDS.map((id) => `'${id}'::uuid`).join(', ');
-  return `(${licenseAlias}.license_type IS DISTINCT FROM 'project_generated' OR b.id IN (${ids}))`;
+  return `(${notGenerated} OR b.id IN (${ids}))`;
 }
 
 /**
@@ -333,7 +334,7 @@ function toSummary(r: SummaryRow): VehicleSummary {
     wheelbaseMm: r.wheelbase_mm,
     imageKey: r.image_key,
     imageAlt: r.image_alt,
-    imageIllustrative: r.image_license_type === 'project_generated',
+    imageIllustrative: isGeneratedLicenseType(r.image_license_type),
   };
 }
 

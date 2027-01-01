@@ -32,7 +32,7 @@ export type ImageDisplayStatus = (typeof IMAGE_DISPLAY_STATUSES)[number];
  * spellings are recognised, so a row cannot slip past the badge rule by being
  * spelled the other way.
  */
-export const GENERATED_LICENSE_TYPES = ['project_generated', 'generated-image'] as const;
+export const GENERATED_LICENSE_TYPES = ['project_generated', 'generated_image'] as const;
 
 /** The label a generated picture carries wherever it is shown. */
 export const AI_IMAGE_BADGE = 'AI-generated';
@@ -62,7 +62,11 @@ export interface ServableImage {
 
 export function isGeneratedLicenseType(licenseType: string | null | undefined): boolean {
   if (typeof licenseType !== 'string') return false;
-  const normalised = licenseType.trim().toLowerCase();
+  const normalised = licenseType
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
   return (GENERATED_LICENSE_TYPES as readonly string[]).includes(normalised);
 }
 
@@ -102,10 +106,11 @@ export function resolveServableImage(record: ImageDisplayRecord): ServableImage 
  */
 export function servableImageSql(imageAlias = 'i', licenseAlias = 'l'): string {
   const generated = GENERATED_LICENSE_TYPES.map((type) => `'${type}'`).join(', ');
+  const normalisedLicense = `trim(both '_' from regexp_replace(lower(coalesce(${licenseAlias}.license_type, '')), '[^a-z0-9]+', '_', 'g'))`;
   return [
     `(${imageAlias}.display_status = 'displayed'`,
     ` AND (${licenseAlias}.license_type IS NULL`,
-    ` OR ${licenseAlias}.license_type NOT IN (${generated})`,
+    ` OR ${normalisedLicense} NOT IN (${generated})`,
     ` OR coalesce(${imageAlias}.display_status_reason, '') ~* '\\m(ai|generated)'))`,
   ].join('');
 }

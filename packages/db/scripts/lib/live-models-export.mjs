@@ -394,6 +394,14 @@ export function validateLiveModelsExport(document, expected = {}) {
     throw new Error(
       'live export carries aliases but appliedMigrations is absent or has no 0064 migration',
     );
+  if (
+    document.counts.aliases === null &&
+    Array.isArray(applied) &&
+    applied.some((name) => name.startsWith('0064_'))
+  )
+    throw new Error(
+      'live export says aliases are absent but appliedMigrations includes 0064; schema and migration record disagree',
+    );
   if (typeof document.aliasesReport !== 'string' || !document.aliasesReport.trim())
     throw new Error('live export aliasesReport missing');
   /* The report line is printed to the operator as fact; it must agree with

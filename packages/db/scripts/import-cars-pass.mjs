@@ -357,9 +357,9 @@ async function engineConfig(engineId, r) {
     `SELECT id FROM engine_configurations
       WHERE engine_id = $1
         AND power_hp IS NOT DISTINCT FROM $2
-        AND (power_kw IS NOT DISTINCT FROM $3 OR power_kw IS NULL)
-        AND (torque_nm IS NOT DISTINCT FROM $4 OR torque_nm IS NULL)
-      ORDER BY (power_kw IS NULL), (torque_nm IS NULL)
+        AND (power_kw IS NOT DISTINCT FROM $3 OR power_kw IS NULL OR $3 IS NULL)
+        AND (torque_nm IS NOT DISTINCT FROM $4 OR torque_nm IS NULL OR $4 IS NULL)
+      ORDER BY (power_kw IS DISTINCT FROM $3), (torque_nm IS DISTINCT FROM $4)
       LIMIT 1`,
     [engineId, r.power_hp ?? null, r.power_kw ?? null, r.torque_nm ?? null],
   );

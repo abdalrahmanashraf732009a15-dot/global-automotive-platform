@@ -196,7 +196,7 @@ test('comma figures parse as printed and unstated engine codes stay null', () =>
 });
 
 test('malformed power, slugless identity and credentialed source are refused', () => {
-  for (const power of ['-5 hp', '0 hp', '100-120 hp', '1,000 hp']) {
+  for (const power of ['-5 hp', '\u22125 hp', '0 hp', '100-120 hp', '100/120 hp', '1,000 hp']) {
     const broken = structuredClone(batch);
     broken.ready[0].power = power;
     assert.throws(() => convertManufacturerBatch(broken), /power/, power);
@@ -208,6 +208,20 @@ test('malformed power, slugless identity and credentialed source are refused', (
   const credentialed = structuredClone(batch);
   credentialed.ready[0].source_url = 'https://example.com/doc?token=abc';
   assert.throws(() => convertManufacturerBatch(credentialed), /https manufacturer document/);
+  for (const source_url of [
+    'https://example.com/doc?X-Amz-Signature=abc',
+    'https://example.com/doc#access_token=abc',
+  ]) {
+    const signed = structuredClone(batch);
+    signed.ready[0].source_url = source_url;
+    assert.throws(() => convertManufacturerBatch(signed), /https manufacturer document/);
+  }
+  const blankTrim = structuredClone(batch);
+  blankTrim.ready[0].trim = '   ';
+  blankTrim.ready[0].engine = '100000 cc petrol';
+  const converted = convertManufacturerBatch(blankTrim).file.cars[0];
+  assert.equal(converted.trim, null);
+  assert.equal(converted.engine.displacement_cc, null);
   const hidden = structuredClone(batch);
   hidden.held_records = [{ make: 'X' }];
   assert.throws(() => convertManufacturerBatch(hidden), /unknown record array/);

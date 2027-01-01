@@ -57,6 +57,23 @@ export class UsersService {
     return this.find('id = $1', id);
   }
 
+  /** Current roles for an active account, or null when the account is no
+   * longer active. Access tokens carry a role snapshot; guards use this so
+   * demotion/suspension takes effect immediately, not at token expiry. */
+  async activeRolesOf(userId: string): Promise<string[] | null> {
+    const rows = await this.db.query<{ code: string | null }>(
+      `SELECT r.code
+         FROM users u
+         LEFT JOIN user_roles ur ON ur.user_id = u.id
+         LEFT JOIN roles r ON r.id = ur.role_id
+        WHERE u.id = $1 AND u.status = 'active'
+        ORDER BY r.code`,
+      [userId],
+    );
+    if (!rows.length) return null;
+    return rows.map((r) => r.code).filter((code): code is string => Boolean(code));
+  }
+
   async rolesOf(userId: string): Promise<string[]> {
     const rows = await this.db.query<{ code: string }>(
       'SELECT r.code FROM user_roles ur JOIN roles r ON r.id = ur.role_id WHERE ur.user_id = $1 ORDER BY r.code',

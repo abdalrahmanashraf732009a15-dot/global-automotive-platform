@@ -317,6 +317,15 @@ export class AdminService {
     reason: string,
     actor: Actor,
   ): Promise<string> {
+    /* Approval is a pending-state transition only. Archived/published and
+       rejected/deprecated rows are terminal here; the generic and bulk
+       routes must not resurrect them around a dedicated console gate. */
+    if (!spec.pendingStatuses.includes(before.status)) {
+      throw new ConflictException({
+        code: before.status === 'verified' ? 'ALREADY_VERIFIED' : 'INVALID_TRANSITION',
+        message: `Cannot approve a ${spec.table} row from ${before.status}`,
+      });
+    }
     if (spec.kind === 'verification') {
       if (before.status === 'verified')
         throw new ConflictException({

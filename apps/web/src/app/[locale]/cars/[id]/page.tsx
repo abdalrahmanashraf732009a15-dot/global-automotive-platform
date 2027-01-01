@@ -545,7 +545,15 @@ export default async function Car({ params }: P) {
 
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(ld).replace(
+            /[<>&\u2028\u2029]/g,
+            (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
+          ),
+        }}
+      />
 
       <nav className="car-crumbs" aria-label={t('crumbLabel')}>
         <Link href={`/${locale}`}>{t('crumbHome')}</Link>

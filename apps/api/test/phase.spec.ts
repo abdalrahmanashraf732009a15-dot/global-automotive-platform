@@ -57,7 +57,10 @@ describe('assertPhaseAllowed: private (the internal demo, unchanged)', () => {
     );
     expect(() =>
       assertPhaseAllowed({ webOrigins: [PREVIEW_ORIGIN], vercelEnv: 'preview' }),
-    ).toThrow(/refuses a production origin/);
+    ).toThrow(/VERCEL_ENV=preview requires GAP_PHASE=preview/);
+    expect(() =>
+      assertPhaseAllowed({ phase: 'private', webOrigins: [LOCAL], vercelEnv: 'preview' }),
+    ).toThrow(/VERCEL_ENV=preview requires GAP_PHASE=preview/);
   });
 
   it('refuses an origin it cannot parse', () => {
@@ -164,7 +167,7 @@ describe('assertPhaseAllowed: public (unchanged rules, plus the preview refusal)
         vercelEnv: 'preview',
         webOrigins: [PREVIEW_ORIGIN],
       }),
-    ).toThrow(/GAP_PHASE=public is refused on a Vercel preview deployment/);
+    ).toThrow(/VERCEL_ENV=preview requires GAP_PHASE=preview/);
   });
 
   it('refuses public mode without the licensed-assets flag', () => {

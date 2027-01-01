@@ -126,6 +126,12 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
     );
   }
 
+  if ((input.vercelEnv ?? '').trim() === 'preview' && phase !== 'preview') {
+    throw new Error(
+      `phase gate: VERCEL_ENV=preview requires GAP_PHASE=preview (got GAP_PHASE=${phase}). ` +
+        'A preview deployment must use its isolated preview database and session secret, never production variables.',
+    );
+  }
   const origins = input.webOrigins.filter((o) => o && o.trim().length > 0);
   const nonLocal = origins.filter((o) => {
     const host = hostOf(o);

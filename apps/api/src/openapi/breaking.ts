@@ -19,6 +19,7 @@ export interface ContractDiff {
   /** New paths and operations. Additive, so they need no version bump. */
   additive: string[];
   versionChanged: boolean;
+  versionMajorBumped: boolean;
 }
 
 const METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'] as const;
@@ -118,6 +119,24 @@ function compareSchema(
     out.push(`${where}: type ${beforeTypes.join('|')} -> ${afterTypes.join('|')}`);
   }
 
+  if (mode === 'response') {
+    const beforeEnum = Array.isArray(before.enum) ? before.enum : null;
+    const afterEnum = Array.isArray(after.enum) ? after.enum : null;
+    if (beforeEnum && afterEnum) {
+      for (const value of afterEnum) {
+        if (!beforeEnum.some((candidate) => JSON.stringify(candidate) === JSON.stringify(value))) {
+          out.push(`${where}: response enum now includes ${JSON.stringify(value)}`);
+        }
+      }
+      for (const value of beforeEnum) {
+        if (!afterEnum.some((candidate) => JSON.stringify(candidate) === JSON.stringify(value))) {
+          out.push(`${where}: response enum no longer includes ${JSON.stringify(value)}`);
+        }
+      }
+    } else if (beforeEnum && !afterEnum) {
+      out.push(`${where}: response enum removed`);
+    }
+  }
   // A request is the half where narrowing hurts: the client is the one sending the values.
   if (mode === 'request') {
     const beforeEnum = Array.isArray(before.enum) ? before.enum : null;
@@ -196,6 +215,11 @@ function compareOperation(
     );
   }
 
+  for (const [key, parameter] of afterParams) {
+    if (!beforeParams.has(key) && parameter.required === true) {
+      out.push(`${label}: parameter ${key} is now required`);
+    }
+  }
   const beforeBody = isObject(before.requestBody) ? before.requestBody : null;
   const afterBody = isObject(after.requestBody) ? after.requestBody : null;
   if (beforeBody && !afterBody) out.push(`${label}: request body removed`);
@@ -287,5 +311,16 @@ export function diffContracts(previous: OpenAPIObject, next: OpenAPIObject): Con
     }
   }
 
-  return { breaking, additive, versionChanged: versionOf(previous) !== versionOf(next) };
+  const major = (version: string) => {
+    const match = /^(\d+)\./.exec(version.trim());
+    return match ? Number(match[1]) : null;
+  };
+  const beforeMajor = major(versionOf(previous));
+  const afterMajor = major(versionOf(next));
+  return {
+    breaking,
+    additive,
+    versionChanged: versionOf(previous) !== versionOf(next),
+    versionMajorBumped: beforeMajor !== null && afterMajor !== null && afterMajor > beforeMajor,
+  };
 }

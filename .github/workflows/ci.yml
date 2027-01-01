@@ -306,11 +306,20 @@ jobs:
       TEST_REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @gap/api openapi:breaking
+      - name: OpenAPI breaking check against the base commit
+        env:
+          OPENAPI_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$OPENAPI_BASE" ] || [ "$OPENAPI_BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "No base commit is available for the OpenAPI breaking check" >&2
+            exit 2
+          fi
+          pnpm --filter @gap/api openapi:breaking -- --base "$OPENAPI_BASE"
       - run: pnpm --filter @gap/api test
       - uses: actions/upload-artifact@v4
         if: always()

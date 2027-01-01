@@ -92,7 +92,7 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
   };
   const document = await readLiveModelsExport(client, '2026-12-31T00:00:00.000Z');
   assert.equal(document.counts.models, 2);
-  assert.equal(queries[0], 'BEGIN READ ONLY');
+  assert.equal(queries[0], 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   assert.equal(queries.at(-1), 'COMMIT');
   assert.ok(
     queries.every((sql) => !/^\s*(INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\b/i.test(sql)),
@@ -122,6 +122,16 @@ test('expected counts and duplicate slugs hard-fail', () => {
 
 test('only active aliases enter current matching', () => {
   assert.match(LIVE_ALIASES_QUERY, /WHERE a\.status = 'active'/);
+  assert.match(LIVE_ALIASES_QUERY, /JOIN public\.brands b ON b\.id = m\.brand_id/);
+});
+
+test('orphan aliases hard-fail validation', () => {
+  const document = buildLiveModelsExport(
+    rows,
+    [{ brand_slug: 'missing', model_slug: 'missing', alias_name: 'Orphan' }],
+    '2027-01-01T00:00:00.000Z',
+  );
+  assert.throws(() => validateLiveModelsExport(document), /refusing orphan aliases/);
 });
 
 test('distinct years are read through baseline and direct production-year links', () => {
@@ -154,8 +164,8 @@ test('read uses direct years and exports aliases when both tables/columns exist'
             },
           ],
         };
-      if (sql.includes('FROM brands')) return { rows: [{ brands: 1 }] };
-      if (sql.includes('FROM pgmigrations')) return { rows: [{ name: '0064_example' }] };
+      if (sql.includes('FROM public.brands')) return { rows: [{ brands: 1 }] };
+      if (sql.includes('FROM public.pgmigrations')) return { rows: [{ name: '0064_example' }] };
       return { rows: [] };
     },
   };

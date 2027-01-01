@@ -48,10 +48,8 @@ export async function deleteOwnedPhoto(
   }
   // The URL upload returned (what rows store) and the web-proxy spelling of
   // the same file, so either reference is detached.
-  const urls =
-    kind === 'parts'
-      ? [`/part-offers/photos/${key}`, `/api/part-offers/photos/${key}`]
-      : [`/community/photos/${key}`, `/api/community/photos/${key}`];
+  const base = kind === 'parts' ? `/part-offers/photos/${key}` : `/community/photos/${key}`;
+  const urls = [base, `/api${base}`, `/api/v1${base}`];
   const detached = detach ? await detach(urls, admin) : 0;
   await store.delete(key);
   return { deleted: true, key, detached };

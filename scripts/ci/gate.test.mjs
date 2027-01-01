@@ -179,7 +179,10 @@ test('parseArgs reads only, list, dry-run and certify', () => {
   assert.equal(parseArgs(['--list']).list, true);
   assert.equal(parseArgs(['--dry-run']).dryRun, true);
   assert.equal(parseArgs(['--certify=/tmp/x.md']).certify, '/tmp/x.md');
-  assert.throws(() => parseArgs(['--nope']), /unknown flag/);
+  assert.throws(() => parseArgs(['--nope']), /unknown argument/);
+  assert.throws(() => parseArgs(['quality']), /unknown argument: quality/);
+  assert.throws(() => parseArgs(['--only=']), /--only needs/);
+  assert.throws(() => parseArgs(['--certify=']), /--certify needs/);
 });
 
 test('no workflow job drifts outside the gate or the manual exclusion list', () => {

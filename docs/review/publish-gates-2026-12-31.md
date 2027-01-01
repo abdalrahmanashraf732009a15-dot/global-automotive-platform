@@ -157,6 +157,20 @@ already see. The staged order below closes them in the fastest safe order.
   internals; logout deletes both session cookies at their real paths.
   Exact-head CI is still not claimed green from local runs.
 
+- **Gate-hardening batch (after `b67f5796`):** a Vercel preview deployment
+  now refuses every phase except `GAP_PHASE=preview`, so private/public
+  labels cannot make it read production database/session variables; the
+  OpenAPI breaking check requires an explicit base commit (CI supplies the
+  PR/push base), fails closed on an invalid ref or malformed contract, and
+  detects response-enum changes and newly required parameters, allowing a
+  break only on a major version increase; the 595 export reads one
+  repeatable-read snapshot from schema-qualified public tables, joins aliases
+  through the model's current brand, and refuses orphan aliases; the local
+  gate rejects positional/empty arguments instead of running everything;
+  car JSON-LD escapes script-breaking characters; photo deletion detaches
+  the `/api/v1` spelling as well. Exact-head CI is still not claimed green
+  from local runs.
+
 ## Fastest safe staged order
 
 1. **CI verdict on the exact head** (gate 1). Fix reds on the branch only.

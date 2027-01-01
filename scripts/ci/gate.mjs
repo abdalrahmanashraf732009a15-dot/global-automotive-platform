@@ -142,7 +142,10 @@ export const GATE_STEPS = [
     ci: { workflow: 'ci.yml', job: 'API tests with coverage gate (80%)' },
     local: {
       command: 'sh',
-      args: ['-c', 'pnpm --filter @gap/api openapi:breaking && pnpm --filter @gap/api test'],
+      args: [
+        '-c',
+        'pnpm --filter @gap/api openapi:breaking -- --base HEAD && pnpm --filter @gap/api test',
+      ],
     },
   },
   {
@@ -341,8 +344,11 @@ export function parseArgs(argv) {
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
-    } else if (arg.startsWith('--certify=')) options.certify = arg.slice('--certify='.length);
-    else if (arg.startsWith('--')) throw new Error(`unknown flag: ${arg}`);
+      if (options.only.length === 0) throw new Error('--only needs at least one gate step');
+    } else if (arg.startsWith('--certify=')) {
+      options.certify = arg.slice('--certify='.length).trim();
+      if (!options.certify) throw new Error('--certify needs a file path');
+    } else throw new Error(`unknown argument: ${arg}`);
   }
   return options;
 }

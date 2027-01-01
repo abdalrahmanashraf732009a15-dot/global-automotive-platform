@@ -32,6 +32,7 @@ describe('diffContracts', () => {
       breaking: [],
       additive: [],
       versionChanged: false,
+      versionMajorBumped: false,
     });
   });
 
@@ -245,5 +246,31 @@ describe('diffContracts', () => {
     const diff = diffContracts(before, after);
     expect(diff.breaking).toEqual(['removed path /a']);
     expect(diff.versionChanged).toBe(true);
+    expect(diff.versionMajorBumped).toBe(false);
+  });
+
+  it('calls response enum additions and new required parameters breaking', () => {
+    const before = doc({
+      '/a': { get: op(objectSchema({ state: { type: 'string', enum: ['a'] } })) },
+    });
+    const after = doc({
+      '/a': {
+        get: op(objectSchema({ state: { type: 'string', enum: ['a', 'b'] } }), {
+          parameters: [
+            { name: 'tenant', in: 'header', required: true, schema: { type: 'string' } },
+          ],
+        }),
+      },
+    });
+    expect(diffContracts(before, after).breaking).toEqual([
+      'GET /a: parameter header:tenant is now required',
+      'GET /a response 200.state: response enum now includes "b"',
+    ]);
+  });
+
+  it('only a major version increase allows a breaking change', () => {
+    const before = doc({ '/a': { get: op() } }, '1.2.3');
+    expect(diffContracts(before, doc({}, '1.2.4')).versionMajorBumped).toBe(false);
+    expect(diffContracts(before, doc({}, '2.0.0')).versionMajorBumped).toBe(true);
   });
 });

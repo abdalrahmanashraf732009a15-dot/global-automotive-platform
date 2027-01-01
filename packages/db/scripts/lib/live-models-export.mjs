@@ -29,8 +29,8 @@ const MODEL_COLUMNS = `
            ARRAY[]::integer[]
          ) AS years,
          count(DISTINCT vc.id)::int AS configurations
-    FROM vehicle_models m
-    JOIN brands b ON b.id = m.brand_id`;
+    FROM public.vehicle_models m
+    JOIN public.brands b ON b.id = m.brand_id`;
 const MODEL_GROUP_ORDER = `
    GROUP BY b.name, b.slug, m.id, m.name, m.slug, m.body_style, m.segment,
             m.status
@@ -38,10 +38,10 @@ const MODEL_GROUP_ORDER = `
 
 /** Baseline chain, for a database before 0053 added production_years.model_id. */
 export const LIVE_MODELS_QUERY = `${MODEL_COLUMNS}
-    LEFT JOIN generations g ON g.model_id = m.id
-    LEFT JOIN production_years py ON py.generation_id = g.id
-    LEFT JOIN trims t ON t.production_year_id = py.id
-    LEFT JOIN vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
+    LEFT JOIN public.generations g ON g.model_id = m.id
+    LEFT JOIN public.production_years py ON py.generation_id = g.id
+    LEFT JOIN public.trims t ON t.production_year_id = py.id
+    LEFT JOIN public.vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
 
 /**
  * 0053+ chain: production years link to the model directly, including rows
@@ -49,16 +49,16 @@ export const LIVE_MODELS_QUERY = `${MODEL_COLUMNS}
  * would lose those years and their configurations.
  */
 export const LIVE_MODELS_DIRECT_YEARS_QUERY = `${MODEL_COLUMNS}
-    LEFT JOIN production_years py ON py.model_id = m.id
-    LEFT JOIN trims t ON t.production_year_id = py.id
-    LEFT JOIN vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
+    LEFT JOIN public.production_years py ON py.model_id = m.id
+    LEFT JOIN public.trims t ON t.production_year_id = py.id
+    LEFT JOIN public.vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
 
 export const LIVE_ALIASES_QUERY = `
   SELECT m.slug AS model_slug, b.slug AS brand_slug,
          a.alias_name, a.alias_name_ar, a.alias_type, a.market
-    FROM model_aliases a
-    JOIN vehicle_models m ON m.id = a.model_id
-    JOIN brands b ON b.id = a.brand_id
+    FROM public.model_aliases a
+    JOIN public.vehicle_models m ON m.id = a.model_id
+    JOIN public.brands b ON b.id = m.brand_id
    WHERE a.status = 'active'
    ORDER BY b.slug, m.slug, a.alias_name`;
 
@@ -158,6 +158,15 @@ export function validateLiveModelsExport(document, expected = {}) {
       `duplicate brand/model slugs in live export: ${[...new Set(duplicates)].join(', ')}`,
     );
   }
+  const attachedAliases = document.models.reduce(
+    (sum, model) => sum + (model.aliases?.length ?? 0),
+    0,
+  );
+  if (document.counts.aliases !== null && attachedAliases !== document.counts.aliases) {
+    throw new Error(
+      `live export aliases count ${document.counts.aliases} does not match ${attachedAliases} alias(es) attached to models; refusing orphan aliases`,
+    );
+  }
   for (const [field, label] of [
     ['models', 'models'],
     ['brands', 'brands'],
@@ -224,9 +233,10 @@ export function parseLiveModelsExportArgs(args) {
 }
 
 export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
-  await client.query('BEGIN READ ONLY');
+  await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   try {
     await client.query("SET LOCAL statement_timeout = '60s'");
+    await client.query('SET LOCAL search_path = public, pg_catalog');
     const directYears = await client.query(
       `SELECT EXISTS (
          SELECT 1 FROM information_schema.columns
@@ -238,12 +248,14 @@ export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
     const models = await client.query(
       directYears.rows[0]?.present ? LIVE_MODELS_DIRECT_YEARS_QUERY : LIVE_MODELS_QUERY,
     );
-    const brands = await client.query('SELECT count(*)::int AS brands FROM brands');
+    const brands = await client.query('SELECT count(*)::int AS brands FROM public.brands');
     const migrationsPresent = await client.query(
       `SELECT to_regclass('public.pgmigrations') IS NOT NULL AS present`,
     );
     const appliedMigrations = migrationsPresent.rows[0]?.present
-      ? (await client.query('SELECT name FROM pgmigrations ORDER BY name')).rows.map((r) => r.name)
+      ? (await client.query('SELECT name FROM public.pgmigrations ORDER BY name')).rows.map(
+          (r) => r.name,
+        )
       : null;
     const migrationHead = appliedMigrations?.at(-1) ?? null;
     const aliasesPresent = await client.query(

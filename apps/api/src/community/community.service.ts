@@ -72,6 +72,39 @@ export class CommunityService {
     };
   }
 
+  /** One post for the approved design-08 detail page: exactly the feed row
+   * shape and visibility — published public for everyone, the owner may
+   * also open their own held/hidden post; author/viewer columns only while
+   * the community-viewer surface is open, never user_id. */
+  async post(id: string, viewerId?: string) {
+    await this.mustPost(id, viewerId, true);
+    const viewer = surfaceOpen('communityViewer') ? (viewerId ?? null) : null;
+    const viewerColumns = surfaceOpen('communityViewer')
+      ? `,
+              CASE WHEN pr.is_public OR p.user_id = $2 THEN pr.display_name END AS author_name,
+              CASE WHEN pr.is_public OR p.user_id = $2 THEN pr.handle END AS author_handle,
+              ($2::uuid IS NOT NULL AND p.user_id = $2) AS viewer_mine,
+              EXISTS (SELECT 1 FROM likes vl WHERE vl.post_id = p.id AND vl.user_id = $2) AS viewer_liked,
+              EXISTS (SELECT 1 FROM community_saves vs WHERE vs.post_id = p.id AND vs.user_id = $2) AS viewer_saved,
+              EXISTS (SELECT 1 FROM community_reports vr WHERE vr.post_id = p.id AND vr.reporter_id = $2) AS viewer_reported`
+      : '';
+    const viewerJoin = surfaceOpen('communityViewer')
+      ? 'LEFT JOIN user_profiles pr ON pr.user_id = p.user_id'
+      : '';
+    const rows = await this.db.query(
+      `SELECT p.id, p.body, p.image_url, p.image_alt, p.created_at,
+              (SELECT count(*)::int FROM likes l WHERE l.post_id = p.id) AS like_count,
+              (SELECT count(*)::int FROM comments c WHERE c.post_id = p.id AND c.status='published') AS comment_count
+              ${viewerColumns}
+         FROM community_posts p
+         ${viewerJoin}
+        WHERE p.id = $1`,
+      surfaceOpen('communityViewer') ? [id, viewer] : [id],
+    );
+    if (!rows[0]) throw new NotFoundException('post not found');
+    return rows[0];
+  }
+
   async create(userId: string, body: string, imageUrl?: string, imageAlt?: string) {
     /* A new post may not attach one of our uploaded community photos while
        upload is closed (production, until durable storage is proven): that

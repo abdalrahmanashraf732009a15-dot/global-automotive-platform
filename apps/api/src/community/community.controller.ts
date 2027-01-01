@@ -27,6 +27,7 @@ import { CommunityService } from './community.service';
 import {
   CommunityComment,
   CommunityFeed,
+  CommunityPost,
   CreatedComment,
   CreatedPost,
   DeletedPost,
@@ -75,6 +76,12 @@ export class CommunityController {
       Number(offset ?? 0),
       req.user?.sub,
     );
+  }
+  @Get('posts/:id')
+  @UseGuards(OptionalJwtAuthGuard)
+  @ApiOkResponse({ type: CommunityPost })
+  post(@Req() req: MaybeAuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
+    return this.community.post(id, req.user?.sub);
   }
   @Post('posts')
   @UseGuards(JwtAuthGuard)

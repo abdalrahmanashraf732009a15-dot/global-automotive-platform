@@ -197,3 +197,14 @@ test('alias Arabic name and Arabic digits are identity, not decoration', () => {
     /duplicate candidate identity/,
   );
 });
+
+test('same slug or alias under different brands stays distinct', () => {
+  const ordered = orderCandidatePool(
+    [
+      candidate('Duster', dims(), { brand: 'Renault', slug: 'duster', aliases: ['دوستر'] }),
+      candidate('Duster', dims(), { brand: 'Dacia', slug: 'duster', aliases: ['دوستر'] }),
+    ],
+    2,
+  );
+  assert.equal(ordered.selected.length, 2);
+});

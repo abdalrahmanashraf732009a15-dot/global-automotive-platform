@@ -357,19 +357,36 @@ export function convertManufacturerBatch(batch) {
   /* A record held in any other array must not ride in through `ready`:
      the same identity in ready and pending/partial/undocumented means the
      batch itself has not decided the record is documented. */
-  const identityOf = (record) =>
-    [record?.make, record?.model, record?.year, record?.trim ?? '']
-      .map((part) => slug(String(part ?? '').trim()))
-      .join('|');
-  const held = new Map();
+  const partOf = (value) => slug(String(value ?? '').trim());
+  /* A held record often lacks the very fact that is unproven — its year
+     (pending_year_evidence) or trim. Those missing parts are wildcards:
+     Fiat Tipo Hybrid held with year "missing" must still block a ready
+     Fiat Tipo Hybrid 2022, or the held record rides in through ready. */
+  const missingPart = (value) => {
+    const part = partOf(value);
+    return part === '' || part === 'missing' || part === 'unknown';
+  };
+  const held = [];
   for (const key of knownArrays) {
     if (key === 'ready' || key === 'name_unification' || !Array.isArray(batch[key])) continue;
     for (const record of batch[key]) {
-      if (record && typeof record === 'object') held.set(identityOf(record), key);
+      if (record && typeof record === 'object') held.push({ record, key });
     }
   }
+  const heldKeyFor = (record) => {
+    for (const { record: heldRecord, key } of held) {
+      if (partOf(heldRecord.make) !== partOf(record.make)) continue;
+      if (partOf(heldRecord.model) !== partOf(record.model)) continue;
+      if (!missingPart(heldRecord.year) && partOf(heldRecord.year) !== partOf(record.year))
+        continue;
+      if (!missingPart(heldRecord.trim) && partOf(heldRecord.trim) !== partOf(record.trim))
+        continue;
+      return key;
+    }
+    return null;
+  };
   for (const record of batch.ready) {
-    const heldIn = held.get(identityOf(record));
+    const heldIn = heldKeyFor(record);
     if (heldIn) {
       throw new Error(
         `manufacturer batch: ready record ${record.make} ${record.model} ${record.year} ` +

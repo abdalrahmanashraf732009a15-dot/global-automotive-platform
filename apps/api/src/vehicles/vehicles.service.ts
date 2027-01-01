@@ -616,7 +616,7 @@ export class VehiclesService {
        WHERE ds.id IN (SELECT source_id FROM vehicle_configurations WHERE id = $1
                        UNION SELECT ec.source_id FROM vehicle_configurations vc JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id AND ec.verification_status NOT IN ('rejected', 'deprecated') WHERE vc.id = $1
                        UNION SELECT source_id FROM dimensions WHERE vehicle_configuration_id = $1 AND verification_status NOT IN ('rejected', 'deprecated')
-                       UNION SELECT source_id FROM vehicle_specifications WHERE vehicle_configuration_id = $1)
+                       UNION SELECT source_id FROM vehicle_specifications WHERE vehicle_configuration_id = $1 AND verification_status NOT IN ('rejected', 'deprecated'))
        ORDER BY ds.name`,
       [id],
     );
@@ -629,12 +629,15 @@ export class VehiclesService {
               p.measurement_definition, p.raw_value_text, p.raw_unit,
               p.official_check_kind, p.official_check_scope
          FROM field_provenance p
-        WHERE p.is_active AND (
+        WHERE p.is_active AND p.verification_status NOT IN ('rejected', 'deprecated') AND (
           (p.entity_type = 'vehicle_configuration' AND p.entity_id = $1)
           OR (p.entity_type = 'dimensions' AND p.entity_id IN
-                (SELECT id FROM dimensions WHERE vehicle_configuration_id = $1))
+                (SELECT id FROM dimensions WHERE vehicle_configuration_id = $1 AND verification_status NOT IN ('rejected', 'deprecated')))
           OR (p.entity_type = 'engine_configuration' AND p.entity_id IN
-                (SELECT engine_configuration_id FROM vehicle_configurations WHERE id = $1))
+                (SELECT vc.engine_configuration_id FROM vehicle_configurations vc
+                   JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+                    AND ec.verification_status NOT IN ('rejected', 'deprecated')
+                  WHERE vc.id = $1))
           OR (p.entity_type = 'vehicle_model' AND p.entity_id IN
                 (SELECT COALESCE(g2.model_id, py2.model_id)
                    FROM vehicle_configurations vc2

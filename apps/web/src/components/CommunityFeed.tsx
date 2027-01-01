@@ -83,15 +83,20 @@ export function CommunityFeed({
   viewerEnabled = false,
   photoUploadEnabled = false,
   registrationOpen = false,
+  postId,
 }: {
   labels: CommunityLabels;
   locale: string;
   viewerEnabled?: boolean;
   photoUploadEnabled?: boolean;
   registrationOpen?: boolean;
+  /* Approved design 08: render this one post with comments open instead
+     of the feed/composer. Share links point at its detail page. */
+  postId?: string;
 }) {
   const [posts, setPosts] = useState<ApiPost[] | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [postNotFound, setPostNotFound] = useState(false);
   const [loading, setLoading] = useState(true);
   const [text, setText] = useState('');
   const [image, setImage] = useState<string | null>(null);
@@ -132,26 +137,48 @@ export function CommunityFeed({
   const reportOffered = Boolean(L.communityReport);
 
   const PAGE = 30;
-  const load = useCallback(async (nextSort: 'new' | 'top') => {
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/community/posts?sort=${nextSort}&limit=${PAGE}&offset=0`, {
-        cache: 'no-store',
-      });
-      if (!res.ok) throw new Error(`feed ${res.status}`);
-      const data = (await res.json()) as { items?: ApiPost[]; hasMore?: boolean } | ApiPost[];
-      const rows = Array.isArray(data) ? data : (data.items ?? []);
-      setPosts(rows);
-      setHasMore(!Array.isArray(data) && Boolean(data.hasMore));
-      setLoadError(false);
-    } catch {
-      // Keep whatever is already on screen; only a first load has nothing.
-      setLoadError(true);
-      setPosts((prev) => prev ?? []);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const load = useCallback(
+    async (nextSort: 'new' | 'top') => {
+      setLoading(true);
+      try {
+        if (postId) {
+          const res = await fetch(`/api/community/posts/${postId}`, { cache: 'no-store' });
+          if (res.status === 404) {
+            setPosts([]);
+            setPostNotFound(true);
+            setLoadError(false);
+            return;
+          }
+          if (!res.ok) throw new Error(`post ${res.status}`);
+          const row = (await res.json()) as ApiPost;
+          setPosts([row]);
+          setHasMore(false);
+          setPostNotFound(false);
+          setLoadError(false);
+          setOpenComments(postId);
+          void fetchComments(row);
+          return;
+        }
+        const res = await fetch(`/api/community/posts?sort=${nextSort}&limit=${PAGE}&offset=0`, {
+          cache: 'no-store',
+        });
+        if (!res.ok) throw new Error(`feed ${res.status}`);
+        const data = (await res.json()) as { items?: ApiPost[]; hasMore?: boolean } | ApiPost[];
+        const rows = Array.isArray(data) ? data : (data.items ?? []);
+        setPosts(rows);
+        setHasMore(!Array.isArray(data) && Boolean(data.hasMore));
+        setLoadError(false);
+      } catch {
+        // Keep whatever is already on screen; only a first load has nothing.
+        setLoadError(true);
+        setPosts((prev) => prev ?? []);
+      } finally {
+        setLoading(false);
+      }
+    },
+    // fetchComments is a hoisted declaration; postId is the load input.
+    [postId],
+  );
 
   async function loadMore() {
     if (loadingMore || !hasMore) return;
@@ -520,7 +547,7 @@ export function CommunityFeed({
   }
 
   async function share(post: ApiPost) {
-    const url = `${window.location.origin}${window.location.pathname}#post-${post.id}`;
+    const url = `${window.location.origin}/${locale}/community/${post.id}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: 'VISION', text: post.body.slice(0, 120), url });
@@ -579,211 +606,229 @@ export function CommunityFeed({
         </p>
       ) : null}
 
-      <div className="cm-toolbar">
-        <div className="cm-chips" role="group" aria-label={L.communitySortNew}>
-          <button
-            type="button"
-            className={sort === 'new' ? 'is-on' : ''}
-            onClick={() => setSort('new')}
-          >
-            {L.communitySortNew}
-          </button>
-          <button
-            type="button"
-            className={sort === 'top' ? 'is-on' : ''}
-            onClick={() => setSort('top')}
-          >
-            {L.communitySortTop}
-          </button>
-          <button
-            type="button"
-            className={filter === 'all' ? 'is-on' : ''}
-            onClick={() => setFilter('all')}
-          >
-            {L.communityFilterAll}
-          </button>
-          <button
-            type="button"
-            className={filter === 'photos' ? 'is-on' : ''}
-            onClick={() => setFilter('photos')}
-          >
-            {L.communityFilterPhotos}
-          </button>
-          <button
-            type="button"
-            className={filter === 'text' ? 'is-on' : ''}
-            onClick={() => setFilter('text')}
-          >
-            {L.communityFilterText}
-          </button>
-        </div>
-        <label className="cm-searchbox">
-          <span className="sr-only">{L.communitySearch}</span>
-          <input
-            type="search"
-            placeholder={L.communitySearch}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-      </div>
-
-      <section
-        className={`cm-composer${dragging ? ' is-dragging' : ''}`}
-        aria-label={L.communityPublish}
-        onDragOver={(e) => {
-          if (!photoPreviewOffered) return;
-          e.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          if (!photoPreviewOffered) return;
-          e.preventDefault();
-          setDragging(false);
-          acceptFile(e.dataTransfer.files?.[0]);
-        }}
-      >
-        {dragging ? <p className="cm-drop">{L.communityDrop}</p> : null}
-        <div className="cm-composer-row">
-          <span className="cm-avatar" aria-hidden="true">
-            V
-          </span>
-          <textarea
-            ref={textRef}
-            value={text}
-            maxLength={MAX_CHARS}
-            placeholder={L.communityComposerPlaceholder}
-            aria-label={L.communityComposerPlaceholder}
-            onChange={(e) => {
-              setText(e.target.value);
-              saveDraft(e.target.value, alt);
-              e.target.style.height = 'auto';
-              e.target.style.height = `${Math.min(e.target.scrollHeight, 240)}px`;
-            }}
-            onPaste={(e) => {
-              const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
-              if (file && photoPreviewOffered) {
-                e.preventDefault();
-                acceptFile(file);
-              }
-            }}
-          />
-        </div>
-
-        {image ? (
-          <figure className="cm-preview">
-            {/* Local preview of the user's own file: shown complete, never cropped.
-                It is not uploaded — the note below says so before publishing. */}
-            <img src={image} alt={alt} />
-            <div className="cm-preview-tools">
-              <button type="button" onClick={() => fileRef.current?.click()}>
-                {L.communityReplaceImage}
+      {postId ? null : (
+        <>
+          <div className="cm-toolbar">
+            <div className="cm-chips" role="group" aria-label={L.communitySortNew}>
+              <button
+                type="button"
+                className={sort === 'new' ? 'is-on' : ''}
+                onClick={() => setSort('new')}
+              >
+                {L.communitySortNew}
               </button>
               <button
                 type="button"
-                aria-label={L.communityRemoveImage}
-                onClick={() => {
-                  setImage(null);
-                  setImageFile(null);
-                }}
+                className={sort === 'top' ? 'is-on' : ''}
+                onClick={() => setSort('top')}
               >
-                ×
+                {L.communitySortTop}
+              </button>
+              <button
+                type="button"
+                className={filter === 'all' ? 'is-on' : ''}
+                onClick={() => setFilter('all')}
+              >
+                {L.communityFilterAll}
+              </button>
+              <button
+                type="button"
+                className={filter === 'photos' ? 'is-on' : ''}
+                onClick={() => setFilter('photos')}
+              >
+                {L.communityFilterPhotos}
+              </button>
+              <button
+                type="button"
+                className={filter === 'text' ? 'is-on' : ''}
+                onClick={() => setFilter('text')}
+              >
+                {L.communityFilterText}
               </button>
             </div>
-          </figure>
-        ) : null}
-
-        {image && L.communityImagePreviewNote ? (
-          <p className="cm-local-note" role="note">
-            {L.communityImagePreviewNote}
-          </p>
-        ) : null}
-
-        {image ? (
-          <div className="cm-alt">
-            <button type="button" className="cm-alt-toggle" onClick={() => setAltOpen((o) => !o)}>
-              {L.communityAltLabel}
-            </button>
-            {altOpen ? (
+            <label className="cm-searchbox">
+              <span className="sr-only">{L.communitySearch}</span>
               <input
-                type="text"
-                maxLength={200}
-                placeholder={L.communityAltPlaceholder}
-                value={alt}
-                onChange={(e) => {
-                  setAlt(e.target.value);
-                  saveDraft(text, e.target.value);
-                }}
+                type="search"
+                placeholder={L.communitySearch}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
               />
-            ) : null}
+            </label>
           </div>
-        ) : null}
 
-        {error ? (
-          <p className="cm-error" role="alert">
-            {error}
-          </p>
-        ) : null}
-        {notice ? (
-          <p className="cm-notice" role="status">
-            {notice}
-          </p>
-        ) : null}
-
-        <div className="cm-composer-bar">
-          {photoPreviewOffered ? (
-            <>
-              <input
-                ref={fileRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                className="sr-only"
-                aria-label={L.communityAddImage}
+          <section
+            className={`cm-composer${dragging ? ' is-dragging' : ''}`}
+            aria-label={L.communityPublish}
+            onDragOver={(e) => {
+              if (!photoPreviewOffered) return;
+              e.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(e) => {
+              if (!photoPreviewOffered) return;
+              e.preventDefault();
+              setDragging(false);
+              acceptFile(e.dataTransfer.files?.[0]);
+            }}
+          >
+            {dragging ? <p className="cm-drop">{L.communityDrop}</p> : null}
+            <div className="cm-composer-row">
+              <span className="cm-avatar" aria-hidden="true">
+                V
+              </span>
+              <textarea
+                ref={textRef}
+                value={text}
+                maxLength={MAX_CHARS}
+                placeholder={L.communityComposerPlaceholder}
+                aria-label={L.communityComposerPlaceholder}
                 onChange={(e) => {
-                  acceptFile(e.target.files?.[0]);
-                  e.target.value = '';
+                  setText(e.target.value);
+                  saveDraft(e.target.value, alt);
+                  e.target.style.height = 'auto';
+                  e.target.style.height = `${Math.min(e.target.scrollHeight, 240)}px`;
+                }}
+                onPaste={(e) => {
+                  const file = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
+                  if (file && photoPreviewOffered) {
+                    e.preventDefault();
+                    acceptFile(file);
+                  }
                 }}
               />
+            </div>
+
+            {image ? (
+              <figure className="cm-preview">
+                {/* Local preview of the user's own file: shown complete, never cropped.
+                It is not uploaded — the note below says so before publishing. */}
+                <img src={image} alt={alt} />
+                <div className="cm-preview-tools">
+                  <button type="button" onClick={() => fileRef.current?.click()}>
+                    {L.communityReplaceImage}
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={L.communityRemoveImage}
+                    onClick={() => {
+                      setImage(null);
+                      setImageFile(null);
+                    }}
+                  >
+                    ×
+                  </button>
+                </div>
+              </figure>
+            ) : null}
+
+            {image && L.communityImagePreviewNote ? (
+              <p className="cm-local-note" role="note">
+                {L.communityImagePreviewNote}
+              </p>
+            ) : null}
+
+            {image ? (
+              <div className="cm-alt">
+                <button
+                  type="button"
+                  className="cm-alt-toggle"
+                  onClick={() => setAltOpen((o) => !o)}
+                >
+                  {L.communityAltLabel}
+                </button>
+                {altOpen ? (
+                  <input
+                    type="text"
+                    maxLength={200}
+                    placeholder={L.communityAltPlaceholder}
+                    value={alt}
+                    onChange={(e) => {
+                      setAlt(e.target.value);
+                      saveDraft(text, e.target.value);
+                    }}
+                  />
+                ) : null}
+              </div>
+            ) : null}
+
+            {error ? (
+              <p className="cm-error" role="alert">
+                {error}
+              </p>
+            ) : null}
+            {notice ? (
+              <p className="cm-notice" role="status">
+                {notice}
+              </p>
+            ) : null}
+
+            <div className="cm-composer-bar">
+              {photoPreviewOffered ? (
+                <>
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="sr-only"
+                    aria-label={L.communityAddImage}
+                    onChange={(e) => {
+                      acceptFile(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="cm-add-photo"
+                    onClick={() => fileRef.current?.click()}
+                  >
+                    <svg
+                      className="ico"
+                      viewBox="0 0 24 24"
+                      width={20}
+                      height={20}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.7}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <circle cx="9" cy="10" r="1.6" />
+                      <path d="m5 17 5-5 3 3 3-3 3 3" />
+                    </svg>
+                    {L.communityAddImage}
+                  </button>
+                </>
+              ) : null}
+              <span className="cm-counter" dir="ltr">
+                {text.length}/{MAX_CHARS}
+              </span>
               <button
                 type="button"
-                className="cm-add-photo"
-                onClick={() => fileRef.current?.click()}
+                className="btn primary cm-publish"
+                disabled={!text.trim() || publishing}
+                onClick={() => void publish()}
               >
-                <svg
-                  className="ico"
-                  viewBox="0 0 24 24"
-                  width={20}
-                  height={20}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.7}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <circle cx="9" cy="10" r="1.6" />
-                  <path d="m5 17 5-5 3 3 3-3 3 3" />
-                </svg>
-                {L.communityAddImage}
+                {L.communityPublish}
               </button>
-            </>
-          ) : null}
-          <span className="cm-counter" dir="ltr">
-            {text.length}/{MAX_CHARS}
-          </span>
-          <button
-            type="button"
-            className="btn primary cm-publish"
-            disabled={!text.trim() || publishing}
-            onClick={() => void publish()}
-          >
-            {L.communityPublish}
-          </button>
-        </div>
-      </section>
+            </div>
+          </section>
+        </>
+      )}
+      {postId && error ? (
+        <p className="cm-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {postId && notice ? (
+        <p className="cm-notice" role="status">
+          {notice}
+        </p>
+      ) : null}
 
       <div className="cm-feed-approved" aria-busy={loading}>
         {firstLoad && loading ? (
@@ -800,9 +845,15 @@ export function CommunityFeed({
           </div>
         ) : visible.length === 0 ? (
           <div className="cm-empty-state">
-            <h2>{(posts ?? []).length === 0 ? L.communityEmpty : L.communityNoResults}</h2>
-            <p>{L.communityEmptyLead}</p>
-            {(posts ?? []).length === 0 ? (
+            <h2>
+              {postNotFound
+                ? L.communityPostNotFound
+                : (posts ?? []).length === 0
+                  ? L.communityEmpty
+                  : L.communityNoResults}
+            </h2>
+            {postNotFound ? null : <p>{L.communityEmptyLead}</p>}
+            {postNotFound ? null : (posts ?? []).length === 0 ? (
               <button
                 type="button"
                 className="btn primary"

@@ -678,3 +678,33 @@ actual 595 export, absent designs 02/08/13, login-throttle account lockout,
 newsletter ownership proof, fitment staging provenance, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `8c3d8893`): approved design 08 exists — a community
+post detail page (`/[locale]/community/[id]`) over a new
+`GET /community/posts/:id` read with exactly the feed row shape and
+visibility (published public, or the owner's own held/hidden post;
+author/viewer columns only while the community-viewer surface is open,
+never `user_id`), proxied by explicit shape, comments open, and feed
+share links now point at the detail page instead of a `#post-` hash no
+page handled, so a post outside the first feed page opens. Vehicle detail
+no longer cites rejected/deprecated specification or field-provenance
+sources, including rejected parent dimensions/engine rows. The catalogue
+importer's loopback gate treats reserved-market spellings (`Missing`,
+`missing `) as the declared absence they are. A held manufacturer record
+with missing year or trim blocks its ready twin (missing parts are
+wildcards). Candidate-pool slug/alias identity is brand-scoped, so
+Renault and Dacia Duster stay distinct. The shared source-URL gate parses
+IPv6 literals properly (URL.hostname keeps the brackets, so `[::1]`
+previously passed): loopback, unspecified, unique-local, link-local,
+multicast, documentation, IPv4-mapped and NAT64-embedded private
+addresses are refused. Unreviewed compatibility still never displays as
+confirmed and never satisfies the buyer car filter, approval, or ranking;
+the pre-review shared-definition staging/provenance risk from audit stays
+documented for a reviewer decision, not silently redesigned. Still open:
+exact-head CI, publishing settings, production facts (including inactive
+brand/manufacturer rows), migrations 0055-0070, GLB disposition and
+direct `public/` files, visual/moderation preview, the actual 595
+export, absent designs 02/13 and the favorites half of 10, login-throttle
+account lockout, newsletter ownership proof, fitment staging provenance,
+and reviewer merge/publish approval. No batch 184, no pending-ten
+import, no merge/publish.

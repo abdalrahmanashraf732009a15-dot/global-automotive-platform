@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { CommunityFeed } from '@/components/CommunityFeed';
+import { communityLabels } from '@/components/community-labels';
 import { publicRegistrationOpen, surfaceOpen } from '@/lib/surface-flags';
 
 export function generateStaticParams() {
@@ -44,77 +45,7 @@ export default async function Community({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pages.community' });
-  const v = await getTranslations({ locale, namespace: 'vision' });
-  const states = await getTranslations({ locale, namespace: 'states' });
-  const partsMarket = await getTranslations({ locale, namespace: 'partsMarket' });
-  const keys = [
-    'communityComposerPlaceholder',
-    'communityAddImage',
-    'communityPublish',
-    'communityRemoveImage',
-    'communityReplaceImage',
-    'communityAltLabel',
-    'communityAltPlaceholder',
-    'communityDrop',
-    'communityImageError',
-    'communityEmpty',
-    'communityEmptyLead',
-    'communityWriteFirst',
-    'communityLike',
-    'communityComment',
-    'communityShare',
-    'communitySave',
-    'communitySaved',
-    'communityCopied',
-    'communityDelete',
-    'communityYou',
-    'communityCommentPlaceholder',
-    'communitySend',
-    'communitySortNew',
-    'communitySortTop',
-    'communityFilterAll',
-    'communityFilterPhotos',
-    'communityFilterText',
-    'communitySearch',
-    'communityNoResults',
-    'communityShowAll',
-    'authLogin',
-    'authNoAccount',
-    'authCreateAccount',
-    'communityOpenPhoto',
-    'communityViewerClose',
-    'communityViewerPrev',
-    'communityViewerNext',
-  ] as const;
-  const labels: Record<string, string | undefined> = Object.fromEntries(keys.map((k) => [k, v(k)]));
-  // Generic states the vision namespace has no community wording for yet:
-  // reuse the site's existing loading / unavailable / retry strings, and the
-  // parts market's generic action-failure line, instead of inventing copy.
-  labels.communityLoading = states('loading');
-  labels.communityLoadErrorTitle = states('unavailableTitle');
-  labels.communityLoadErrorBody = states('unavailableBody');
-  labels.communityRetry = states('retry');
-  labels.communityActionError = partsMarket('actionError');
-  // Community-specific strings still to be added to messages/*.json by the
-  // i18n owner. Passed only when they exist; CommunityFeed hides the
-  // controls that need them (photo preview, report) until then.
-  const optionalKeys = [
-    'communityLoginRequired',
-    'communityPublishedServer',
-    'communityHeldForReview',
-    'communityImagePreviewNote',
-    'communityLoadMore',
-    'communityReport',
-    'communityReportPlaceholder',
-    'communityReported',
-    'communityDeletePhoto',
-    'communityDeletePhotoConfirm',
-    'communityPhotoDeleted',
-    'communityPhotoDeleteError',
-  ] as const;
-  for (const k of optionalKeys) {
-    if (v.has(k as never)) labels[k] = v(k as never);
-  }
+  const labels = await communityLabels(locale);
 
   return (
     <PageShell>

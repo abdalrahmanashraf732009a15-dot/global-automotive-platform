@@ -15,6 +15,7 @@ describe('CommunityService', () => {
       if (sql.includes('count(*)::int AS n')) return [{ n: 3 }];
       if (sql.includes('AS total')) return [{ total: 41 }];
       if (sql.includes('LIMIT $1 OFFSET $2')) return [{ id: 'a' }, { id: 'b' }];
+      if (sql.includes('WHERE p.id = $1')) return [{ id: 'p1', body: 'بوست' }];
       return [{ id: 'x', email: params[0], status: 'subscribed' }];
     }),
   };
@@ -72,7 +73,7 @@ describe('CommunityService', () => {
     await expect(svc.like('u2', 'p1')).resolves.toEqual({ liked: true, likeCount: 3 });
     const [sql, params] = calls.at(-3) as [string, unknown[]];
     expect(sql).toContain("visibility='public'");
-    expect(params).toEqual(['p1', null]);
+    expect(params).toEqual(['p1', null, false]);
   });
   it('pages the feed with limit/offset and reports hasMore', async () => {
     await expect(svc.feed('new', 2, 0)).resolves.toMatchObject({
@@ -83,6 +84,13 @@ describe('CommunityService', () => {
     });
     expect(calls.at(-2)?.[1]).toEqual([2, 0]);
     await expect(svc.feed('top', 500, -3)).resolves.toMatchObject({ limit: 100, offset: 0 });
+  });
+  it('reads one post for the detail page without leaking user_id', async () => {
+    await expect(svc.post('p1')).resolves.toMatchObject({ id: 'p1' });
+    const [sql, params] = calls.at(-1) as [string, unknown[]];
+    expect(sql).toContain('WHERE p.id = $1');
+    expect(sql).not.toContain('p.user_id,');
+    expect(params).toEqual(['p1']);
   });
   it('sniffs photo type from magic bytes, not the declared type', () => {
     expect(sniffImageExt(Buffer.from([0xff, 0xd8, 0xff, 0xe0]))).toBe('jpg');

@@ -20,6 +20,7 @@ import { closedSurfaceBody } from '@/lib/surface-flags';
  * this handler can never be used to reach another API resource:
  *   GET    /api/community/posts?sort=new|top   -> GET    /community/posts
  *   POST   /api/community/posts                -> POST   /community/posts
+ *   GET    /api/community/posts/:id            -> GET    /community/posts/:id
  *   GET    /api/community/posts/:id/comments   -> GET    /community/posts/:id/comments
  *   POST   /api/community/posts/:id/comments   -> POST   /community/posts/:id/comments
  *   POST   /api/community/posts/:id/like       -> POST   /community/posts/:id/like
@@ -59,7 +60,8 @@ function apiPathFor(method: string, path: string[]): string | null {
   if (path[0] !== 'posts') return null;
   if (path.length === 1) return method === 'GET' || method === 'POST' ? '/community/posts' : null;
   if (!UUID.test(path[1])) return null;
-  if (path.length === 2) return method === 'DELETE' ? `/community/posts/${path[1]}` : null;
+  if (path.length === 2)
+    return method === 'DELETE' || method === 'GET' ? `/community/posts/${path[1]}` : null;
   if (path.length !== 3) return null;
   const action = path[2];
   if (action === 'comments' && (method === 'GET' || method === 'POST'))

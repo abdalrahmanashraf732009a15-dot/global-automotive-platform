@@ -114,7 +114,9 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
 {
   const manufacturerBatch =
     typeof data.generated_from === 'string' && data.generated_from.startsWith('manufacturer batch');
-  const missingMarket = rows.some((c) => c.market === 'missing');
+  const missingMarket = rows.some(
+    (c) => typeof c.market === 'string' && c.market.trim().toLowerCase() === 'missing',
+  );
   if (manufacturerBatch || missingMarket) {
     let parsedUrl;
     try {

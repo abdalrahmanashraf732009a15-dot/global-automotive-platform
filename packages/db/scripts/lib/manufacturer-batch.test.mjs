@@ -310,3 +310,16 @@ test('accented and unaccented spellings of one make/model are one identity', () 
   dup.ready = [a, b];
   assert.throws(() => convertManufacturerBatch(dup), /same id citroen-c3-2026/);
 });
+
+test('a held record with missing year or trim still blocks the ready twin', () => {
+  const heldYear = structuredClone(batch);
+  const twin = structuredClone(heldYear.ready[0]);
+  twin.year = 'missing';
+  heldYear.pending_year_evidence = [twin];
+  assert.throws(() => convertManufacturerBatch(heldYear), /also appears in pending_year_evidence/);
+  const heldTrim = structuredClone(batch);
+  const twin2 = structuredClone(heldTrim.ready[0]);
+  delete twin2.trim;
+  heldTrim.partial = [twin2];
+  assert.throws(() => convertManufacturerBatch(heldTrim), /also appears in partial/);
+});

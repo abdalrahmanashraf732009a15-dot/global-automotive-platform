@@ -10,16 +10,7 @@
 const SENSITIVE_NAME =
   /(^key$|^sig$|token|secret|password|credential|signature|api[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
 
-function isPrivateHost(hostname) {
-  const host = hostname.toLowerCase().replace(/\.$/, '');
-  if (host === 'localhost' || host.endsWith('.localhost')) return true;
-  if (host.endsWith('.local') || host.endsWith('.internal') || host.endsWith('.home.arpa'))
-    return true;
-  if (host === '::1' || host.startsWith('fe80:') || host.startsWith('fc') || host.startsWith('fd'))
-    return host.includes(':');
-  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
-  if (!v4) return false;
-  const [a, b] = [Number(v4[1]), Number(v4[2])];
+function isPrivateV4(a, b, c) {
   return (
     a === 0 ||
     a === 10 ||
@@ -27,8 +18,61 @@ function isPrivateHost(hostname) {
     (a === 169 && b === 254) ||
     (a === 172 && b >= 16 && b <= 31) ||
     (a === 192 && b === 168) ||
-    (a === 100 && b >= 64 && b <= 127)
+    (a === 192 && b === 0 && c === 0) ||
+    (a === 198 && (b === 18 || b === 19)) ||
+    (a === 100 && b >= 64 && b <= 127) ||
+    a >= 240
   );
+}
+
+/** Expand an IPv6 literal (brackets as URL.hostname keeps them) to 8 groups. */
+function ipv6Groups(host) {
+  let text = host.replace(/^\[|\]$/g, '');
+  const v4Tail = /(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(text);
+  if (v4Tail) {
+    const [a, b, c, d] = v4Tail.slice(1).map(Number);
+    if ([a, b, c, d].some((n) => n > 255)) return null;
+    text =
+      text.slice(0, v4Tail.index) + ((a << 8) | b).toString(16) + ':' + ((c << 8) | d).toString(16);
+  }
+  const halves = text.split('::');
+  if (halves.length > 2) return null;
+  const parse = (part) =>
+    part === ''
+      ? []
+      : part.split(':').map((g) => (/^[0-9a-f]{1,4}$/.test(g) ? parseInt(g, 16) : NaN));
+  const left = parse(halves[0]);
+  const right = halves.length === 2 ? parse(halves[1]) : [];
+  if ([...left, ...right].some((g) => Number.isNaN(g))) return null;
+  if (halves.length === 1) return left.length === 8 ? left : null;
+  if (left.length + right.length > 7) return null;
+  return [...left, ...Array(8 - left.length - right.length).fill(0), ...right];
+}
+
+function isPrivateHost(hostname) {
+  const host = hostname.toLowerCase().replace(/\.$/, '');
+  if (host === 'localhost' || host.endsWith('.localhost')) return true;
+  if (host.endsWith('.local') || host.endsWith('.internal') || host.endsWith('.home.arpa'))
+    return true;
+  if (host.includes(':')) {
+    const g = ipv6Groups(host);
+    if (!g) return true; // unparseable literal: fail closed
+    const embeddedV4 = () => isPrivateV4(g[6] >> 8, g[6] & 0xff, g[7] >> 8);
+    return (
+      g.every((n) => n === 0) || // :: unspecified
+      (g.slice(0, 7).every((n) => n === 0) && g[7] === 1) || // ::1 loopback
+      (g[0] & 0xfe00) === 0xfc00 || // fc00::/7 unique-local
+      (g[0] & 0xffc0) === 0xfe80 || // fe80::/10 link-local
+      (g[0] & 0xff00) === 0xff00 || // ff00::/8 multicast
+      (g[0] === 0x2001 && g[1] === 0x0db8) || // documentation
+      (g.slice(0, 5).every((n) => n === 0) && g[5] === 0xffff && embeddedV4()) || // mapped v4
+      (g[0] === 0x0064 && g[1] === 0xff9b && g.slice(2, 6).every((n) => n === 0) && embeddedV4()) // NAT64
+    );
+  }
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+  if (!v4) return false;
+  const [a, b, c] = [Number(v4[1]), Number(v4[2]), Number(v4[3])];
+  return isPrivateV4(a, b, c);
 }
 
 /** True only for a public https URL carrying no credential-shaped parameter. */

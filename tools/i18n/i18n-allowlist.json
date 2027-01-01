@@ -14,6 +14,12 @@
       "reason": "The same product name inside a sentence on the community page: a brand word, not prose."
     },
     {
+      "file": "apps/web/src/app/[locale]/community/[id]/page.tsx",
+      "rule": "jsx-text",
+      "text": "VISION",
+      "reason": "The same product name inside a sentence on the community post detail page: a brand word, not prose."
+    },
+    {
       "file": "apps/web/src/app/[locale]/page.tsx",
       "rule": "jsx-text",
       "text": "3D",

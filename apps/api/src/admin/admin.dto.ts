@@ -167,7 +167,7 @@ export class ReportItemResponse {
   @ApiProperty({ type: String, nullable: true, format: 'date-time' })
   resolved_at!: string | null;
   /** The decision type that closed the report, recorded as its reason. */
-  @ApiProperty({ enum: REPORT_RESOLUTIONS, nullable: true })
+  @ApiProperty({ enum: [...REPORT_RESOLUTIONS, null], nullable: true })
   resolution_reason!: ReportResolution | null;
   /** Optional moderator comment, shown in admin when written. */
   @ApiProperty({ type: String, nullable: true }) resolution_comment!: string | null;

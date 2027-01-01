@@ -176,7 +176,7 @@ export class OfferReportResponse {
   @ApiProperty({ type: String, nullable: true, format: 'date-time' })
   resolved_at!: string | null;
   /** The decision type that closed the report, recorded as its reason. */
-  @ApiProperty({ enum: ['resolved', 'dismissed'], nullable: true })
+  @ApiProperty({ enum: ['resolved', 'dismissed', null], nullable: true })
   resolution_reason!: 'resolved' | 'dismissed' | null;
   /** Optional moderator comment, shown in admin when written. */
   @ApiProperty({ type: String, nullable: true }) resolution_comment!: string | null;

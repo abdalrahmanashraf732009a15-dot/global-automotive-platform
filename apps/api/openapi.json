@@ -10121,7 +10121,8 @@
             ],
             "enum": [
               "resolved",
-              "dismissed"
+              "dismissed",
+              null
             ]
           },
           "resolution_comment": {
@@ -11430,7 +11431,8 @@
             ],
             "enum": [
               "resolved",
-              "dismissed"
+              "dismissed",
+              null
             ]
           },
           "resolution_comment": {

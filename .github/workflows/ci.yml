@@ -354,7 +354,15 @@ jobs:
           # (unlike npm). The script accepts that form too, but the canonical
           # invocation keeps the doubled separator from coming back.
           pnpm --filter @gap/api openapi:breaking --base "$OPENAPI_BASE"
-      - run: pnpm --filter @gap/api test
+      # Same command as the package's test script, plus the JSON report the
+      # annotation step below reads. Logs and artifacts need admin rights;
+      # annotations do not, so the failing test names travel with the check.
+      - name: API tests with coverage gate
+        id: api-test
+        run: pnpm --filter @gap/api exec jest --runInBand --coverage --json --outputFile=/tmp/api-jest.json
+      - name: Name the failing API tests in annotations (titles only, no messages)
+        if: failure() && steps.api-test.outcome == 'failure'
+        run: node tools/ci/failure-annotations.mjs jest /tmp/api-jest.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: api-coverage, path: apps/api/coverage/lcov-report, retention-days: 30 }
@@ -535,7 +543,11 @@ jobs:
           }
         run: node apps/web/scripts/axe.mjs
       - name: Lighthouse CI (mobile, five runs per URL, median of 5, every run counted, thresholds in apps/web/lighthouse.config.json)
+        id: lighthouse
         run: node apps/web/scripts/lighthouse-ci.mjs
+      - name: Name the failing Lighthouse measurements in annotations (numbers only)
+        if: failure() && steps.lighthouse.outcome == 'failure'
+        run: node tools/ci/failure-annotations.mjs lighthouse docs/evidence/lighthouse/gate-summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -610,7 +622,13 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_NAME: /tmp/playwright-chromium-${{ github.run_id }}-${{ github.run_attempt }}.json
           SEARCH_TRACE_LINK: /tmp/search-trace-link-${{ github.run_id }}-${{ github.run_attempt }}.json
         run: pnpm --filter @gap/web exec playwright test --project=chromium --reporter=list,json
-      # The only thing this job may publish about a Chromium failure: a small summary built
+      # Failing spec titles as annotations: readable without admin rights,
+      # unlike the log and artifacts. Titles, file and line only - no error
+      # messages, which can carry page content.
+      - name: Name the failing Chromium specs in annotations (titles only)
+        if: always() && steps.chromium.outcome == 'failure'
+        run: node tools/ci/failure-annotations.mjs playwright /tmp/playwright-chromium-${{ github.run_id }}-${{ github.run_attempt }}.json
+      # The only file this job may publish about a Chromium failure: a small summary built
       # from allowlisted fields. No test-results, no trace, no screenshot and no
       # error-context - the repository is public, and a trace of the admin or login spec
       # carries a session cookie. The script fails closed: anything unexpected means it
@@ -638,8 +656,14 @@ jobs:
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
       - name: e2e WebKit (the same specs, Safari engine)
+        id: webkit
         if: always()
-        run: pnpm --filter @gap/web exec playwright test --project=webkit
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: /tmp/playwright-webkit-${{ github.run_id }}-${{ github.run_attempt }}.json
+        run: pnpm --filter @gap/web exec playwright test --project=webkit --reporter=list,json
+      - name: Name the failing WebKit specs in annotations (titles only)
+        if: always() && steps.webkit.outcome == 'failure'
+        run: node tools/ci/failure-annotations.mjs playwright /tmp/playwright-webkit-${{ github.run_id }}-${{ github.run_attempt }}.json
       # The studio mounts its viewer only after its launch control is pressed, so the
       # Lighthouse URL set never measures activation: the three.js chunk, the GLB and the
       # HDRI are all fetched after the click. This runs the 3D timing script against the

@@ -732,12 +732,10 @@ export function photoIdentityKey(url: string): string {
     );
   if (uploaded) return `uploaded:${uploaded[2].toLowerCase()}/${uploaded[3]}/${uploaded[4]}`;
   const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  const query = parsed
-    ? [...parsed.searchParams.entries()]
-        .sort(([a, av], [b, bv]) => a.localeCompare(b) || av.localeCompare(bv))
-        .map(([k, v]) => `${k}=${v}`)
-        .join('&')
-    : '';
+  /* The query string is not photo identity: the same external file
+     spelled ?x=1 / ?x=2 / ?x=3 passed the three-photo gate and earned
+     completeness per spelling. Signed URLs are refused elsewhere, so
+     no legitimate distinct photo hides in the query. */
   /* The same file spelled with the protocol's default port or a
      trailing-dot host is still the same photo: it must not satisfy
      the three-photo gate or earn completeness three times. */
@@ -751,11 +749,12 @@ export function photoIdentityKey(url: string): string {
     )
       ? `:${parsed.port}`
       : '';
+  /* http and https spellings of one host file are one photo too. */
   const origin =
     parsed && /^https?:$/.test(parsed.protocol) && parsed.hostname !== 'vision.invalid'
-      ? `${parsed.protocol}//${originHost}${originPort}`
+      ? `https://${originHost}${originPort}`
       : '';
-  return `${origin}${cleanPath}${query ? `?${query}` : ''}`;
+  return `${origin}${cleanPath}`;
 }
 
 /** First occurrence wins; later spellings/kinds of the same file are ignored. */

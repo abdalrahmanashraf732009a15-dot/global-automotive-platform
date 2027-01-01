@@ -767,3 +767,33 @@ test('alternate identity fields collide instead of inflating the pool', () => {
     /duplicate candidate identity/,
   );
 });
+
+test('brandName alternate field cannot hide a held pair', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), {
+            brand: 'Toyota',
+            brandName: 'Chevrolet',
+            modelName: 'Optra',
+          }),
+        ],
+        1,
+      ),
+    /pending model held|conflicting brand identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), {
+            brand: 'Toyota',
+            aliases: [{ name: 'Optra', brandName: 'Chevrolet' }],
+          }),
+        ],
+        1,
+      ),
+    /held/,
+  );
+});

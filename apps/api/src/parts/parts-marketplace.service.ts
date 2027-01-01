@@ -1610,12 +1610,56 @@ export class PartsMarketplaceService implements OnModuleInit {
       if (dto.action === 'approve') {
         if (!canTransition(offer.status, 'published'))
           throw new BadRequestException(`cannot publish from ${offer.status}`);
+        /* Serialise approval against a parallel dealer suspension and
+           penalty: lock the seller row reviewDealer locks, take the
+           penalty advisory lock createPenalty takes, and lock the
+           definition so a parallel fitment raise cannot slip past the
+           seller-raised check below. Then re-read the gated state —
+           the first read raced those writes and could publish an
+           offer that only becomes live after reinstatement/expiry,
+           with no fresh approval. */
+        await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+          `vision:user-penalty:${offer.seller_user_id}`,
+        ]);
+        const gated = (
+          await client.query<{ seller_status: string; seller_penalized: boolean }>(
+            `SELECT s.status AS seller_status,
+                    NOT ${noActiveSellerPenalty('s.user_id')} AS seller_penalized
+               FROM sellers s
+               JOIN part_definitions d ON d.id = $2
+              WHERE s.user_id = $1::uuid
+              FOR UPDATE OF s, d`,
+            [offer.seller_user_id, offer.definition_id],
+          )
+        ).rows[0];
+        if (gated) {
+          offer.seller_status = gated.seller_status;
+          offer.seller_penalized = gated.seller_penalized;
+        }
         if (offer.seller_status !== 'approved')
           throw new ForbiddenException('dealer is not approved yet');
         if (offer.seller_penalized)
           throw new ForbiddenException({
             code: 'SELLER_PENALIZED',
             message: 'dealer is suspended or banned; the offer cannot be approved',
+          });
+        /* Separation of duties at publication: fitments this seller
+           raised to reviewed/OEM while acting as reviewer must not
+           badge their own offer, however the raise and the offer were
+           sequenced. Another reviewer approving does not cure it. */
+        const selfRaised = (
+          await client.query(
+            `SELECT 1 FROM part_fitments
+              WHERE definition_id = $1 AND trust_level IN ('reviewed', 'oem')
+                AND reviewed_by = $2::uuid LIMIT 1`,
+            [offer.definition_id, offer.seller_user_id],
+          )
+        ).rows;
+        if (selfRaised.length > 0)
+          throw new ForbiddenException({
+            code: 'SELF_REVIEW',
+            message:
+              'the seller raised this part’s fitment trust as a reviewer; it cannot badge their own offer',
           });
         const incomplete = await this.storedSubmissionErrors(
           async (sql, params) => (await client.query(sql, params)).rows,

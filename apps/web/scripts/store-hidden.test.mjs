@@ -157,6 +157,9 @@ test('no page and no component draws a price or a cost, not only the components'
     // Formats a dealer's stated asking amount on the allowed parts surfaces
     // above; it invents no platform price, finance or installment figure.
     'lib/money.ts',
+    // Maps the API's English offer-refusal details to translated keys;
+    // it draws no price, it only recognises the refusal wording.
+    'lib/offer-errors.ts',
   ]);
   const offenders = FILES.filter((path) => /price|cost/i.test(code(path)))
     .map(relative)

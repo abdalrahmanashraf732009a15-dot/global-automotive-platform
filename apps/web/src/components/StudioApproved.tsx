@@ -132,6 +132,9 @@ export function StudioApproved({
     if (!coalesce) setPast((p) => [...p.slice(-49), design]);
     setFuture([]);
     setDesign(next);
+    /* A stale «saved»/copied notice must not claim the edited design
+       is the saved one. */
+    setNotice(null);
   }
 
   function pick(catId: string, optionId: string) {
@@ -158,6 +161,7 @@ export function StudioApproved({
     setFuture((f) => [design, ...f]);
     setPast(past.slice(0, -1));
     setDesign(prev);
+    setNotice(null);
   }
   function redo() {
     lastCustomColour.current = null;
@@ -166,6 +170,7 @@ export function StudioApproved({
     setPast((p) => [...p, design]);
     setFuture(future.slice(1));
     setDesign(next);
+    setNotice(null);
   }
 
   async function share() {

@@ -1615,3 +1615,36 @@ direct-link gate, access-token revocation lag (15 min), unbounded
 comments/review-queue lists, web-proxy request-body caps, studio
 duplicate exterior options, and reviewer merge/publish approval. No
 batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `ff8291bc`): offer approval serialises against a
+parallel dealer suspension/penalty (seller-row lock + the penalty
+advisory lock createPenalty now takes, gated state re-read) and against
+a parallel fitment raise (definition lock); fitments the seller raised
+as reviewer can never badge their own offer at publication, however
+sequenced. One external photo file spelled with query/scheme variants
+is one photo for the three-photo gate and completeness. Identity:
+Coptic/Greek lookalikes («Ⲥolt», «Oⲣtra», «Aeoluς»), Mitsu/Merc and
+BMW's legal name, Arabic long-vowel spellings («بوون», «كوولت»,
+«ارجا جاي», «دونغفينغ») stay held/one brand; pool reads
+brandName/brand_name alternate fields including the split held pair;
+manufacturer held-twin identity strips body/year/generation/trim folded
+into the model; «Hilux Pick-Up»/«Double Cab», «Corolla Hatch», «308
+SW», «Golf Mk 8»/«Gen8», «Corolla MY2024» are configurations, not
+second models. Approved designs: offer refusal details are translated
+(03/04, quantity required in the form), moderation resolution/spam
+codes carry labels (16), the shared Modal traps focus with Escape and
+focus restore, community viewer arrows follow RTL (08), offer-report
+loads are sequence-guarded (16), out-of-range parts pages recover the
+last page instead of a false empty state, and the studio saved notice
+clears on any design change (14/15). Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export (its validator proves internal consistency, not
+origin — live-definition/origin remains a reviewer decision), partial
+designs 09/10/15, absent designs 02/13, fitment staging provenance,
+stale guided-field completeness after creator eligibility loss,
+session-refresh single-flight across web replicas, hero image
+direct-link gate, access-token revocation lag (15 min), unbounded
+comments/review-queue lists, web-proxy request-body caps, studio
+duplicate exterior options, and reviewer merge/publish approval. No
+batch 184, no pending-ten import, no merge/publish.

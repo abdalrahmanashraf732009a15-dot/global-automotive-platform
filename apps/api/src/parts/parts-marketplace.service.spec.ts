@@ -9,12 +9,25 @@ import type { Db } from '../db/db.module';
 function fakeDb(handlers: ((sql: string, params: unknown[]) => unknown[])[]) {
   const calls: { sql: string; params: unknown[] }[] = [];
   let next = 0;
+  let lastOfferRow: { seller_status?: string; seller_penalized?: boolean } | undefined;
   const query = jest.fn(async (sql: string, params: unknown[] = []) => {
     calls.push({ sql, params });
     if (/^(BEGIN|COMMIT|ROLLBACK)/.test(sql) || sql.includes('pg_advisory_xact_lock')) return [];
+    /* Approval re-reads the gated seller state under lock and checks
+       seller-raised fitments; echo the offer row the test staged. */
+    if (sql.includes('FOR UPDATE OF s, d'))
+      return [
+        {
+          seller_status: lastOfferRow?.seller_status ?? 'approved',
+          seller_penalized: lastOfferRow?.seller_penalized ?? false,
+        },
+      ];
+    if (sql.includes('reviewed_by = $2::uuid LIMIT 1')) return [];
     const handler = handlers[next++];
     if (!handler) throw new Error(`unexpected query: ${sql}`);
-    return handler(sql, params);
+    const rows = handler(sql, params) as { seller_status?: string; seller_penalized?: boolean }[];
+    if (rows[0]?.seller_status) lastOfferRow = rows[0];
+    return rows;
   });
   const client = {
     query: jest.fn(async (sql: string, params: unknown[] = []) => {
@@ -393,6 +406,9 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'SELECT',
       'SELECT',
       'SELECT',
+      'SELECT',
+      'SELECT',
+      'SELECT',
       'UPDATE',
       'UPDATE',
       'SELECT',
@@ -403,37 +419,37 @@ describe('review decisions write audit_logs in the same transaction', () => {
     /* The stored completeness gate counts only reviewed/OEM, the
        seller's own claim, or a qualified claim: another dealer's
        unqualified «غير مراجع» write completes nobody's approval. */
-    expect(calls[2].sql).toContain('JOIN sellers s ON s.id = o.seller_id');
-    expect(calls[2].sql).toContain('f.created_by_user_id = s.user_id');
-    expect(calls[2].sql).toContain('f.source_note_by_user_id = s.user_id');
-    expect(calls[2].sql).toContain('cs.user_id = f.created_by_user_id');
-    expect(calls[3].sql).toContain('SELECT url FROM part_offer_photos');
+    expect(calls[5].sql).toContain('JOIN sellers s ON s.id = o.seller_id');
+    expect(calls[5].sql).toContain('f.created_by_user_id = s.user_id');
+    expect(calls[5].sql).toContain('f.source_note_by_user_id = s.user_id');
+    expect(calls[5].sql).toContain('cs.user_id = f.created_by_user_id');
+    expect(calls[6].sql).toContain('SELECT url FROM part_offer_photos');
     /* Conflict check covers the reviewer's own offer in ANY status:
        a draft/expired one submitted after the raise would inherit it. */
-    expect(calls[4].sql).toContain('o.definition_id = $1 AND s.user_id = $2::uuid');
-    expect(calls[4].sql).not.toContain('o.status IN');
-    expect(calls[8].sql).toContain('UPDATE part_fitments');
+    expect(calls[7].sql).toContain('o.definition_id = $1 AND s.user_id = $2::uuid');
+    expect(calls[7].sql).not.toContain('o.status IN');
+    expect(calls[11].sql).toContain('UPDATE part_fitments');
     /* Only the exact selected sourced fitment is raised; the rest stay «غير مراجع». */
-    expect(calls[5].sql).toContain('id = ANY($2::uuid[])');
-    expect(calls[5].sql).toContain('NOT is_exclusion OR NOT (id = ANY($3::uuid[]))');
+    expect(calls[8].sql).toContain('id = ANY($2::uuid[])');
+    expect(calls[8].sql).toContain('NOT is_exclusion OR NOT (id = ANY($3::uuid[]))');
     /* Separation of duties on the shared definition: a reviewer-dealer
        cannot raise their own claim through another dealer's offer, and
        unattributed legacy claims are not eligible. */
-    expect(calls[5].sql).toContain('created_by_user_id IS NOT NULL');
-    expect(calls[5].sql).toContain('created_by_user_id <> $4::uuid');
-    expect(calls[5].sql).toContain('source_note_by_user_id <> $4::uuid');
-    expect(calls[5].params[3]).toBe('rev-1');
-    expect(calls[8].sql).toContain("trust_level = 'oem'");
-    expect(calls[8].sql).toContain('source_note IS NOT NULL');
-    expect(calls[8].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);
-    expect(calls[10].sql).toContain('INSERT INTO audit_logs');
-    expect(calls[10].params.slice(0, 4)).toEqual([
+    expect(calls[8].sql).toContain('created_by_user_id IS NOT NULL');
+    expect(calls[8].sql).toContain('created_by_user_id <> $4::uuid');
+    expect(calls[8].sql).toContain('source_note_by_user_id <> $4::uuid');
+    expect(calls[8].params[3]).toBe('rev-1');
+    expect(calls[11].sql).toContain("trust_level = 'oem'");
+    expect(calls[11].sql).toContain('source_note IS NOT NULL');
+    expect(calls[11].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);
+    expect(calls[13].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[13].params.slice(0, 4)).toEqual([
       'rev-1',
       'parts.offer.approve',
       'part_offers',
       'offer-1',
     ]);
-    expect(JSON.parse(calls[10].params[4] as string)).toMatchObject({
+    expect(JSON.parse(calls[13].params[4] as string)).toMatchObject({
       before: 'in_review',
       after: 'published',
       trust_level: 'oem',
@@ -472,6 +488,9 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'SELECT',
       'SELECT',
       'SELECT',
+      'SELECT',
+      'SELECT',
+      'SELECT',
       'ROLLBACK',
     ]);
   });
@@ -493,6 +512,9 @@ describe('review decisions write audit_logs in the same transaction', () => {
     ).rejects.toMatchObject({ response: { code: 'SELF_REVIEW' } });
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
+      'SELECT',
+      'SELECT',
+      'SELECT',
       'SELECT',
       'SELECT',
       'SELECT',
@@ -527,6 +549,9 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'SELECT',
       'SELECT',
       'SELECT',
+      'SELECT',
+      'SELECT',
+      'SELECT',
       'ROLLBACK',
     ]);
   });
@@ -545,6 +570,9 @@ describe('review decisions write audit_logs in the same transaction', () => {
     });
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
+      'SELECT',
+      'SELECT',
+      'SELECT',
       'SELECT',
       'SELECT',
       'SELECT',
@@ -580,7 +608,13 @@ describe('review decisions write audit_logs in the same transaction', () => {
     await expect(svc.review('rev-1', 'offer-1', { action: 'approve' })).rejects.toThrow(
       'dealer is not approved yet',
     );
-    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'SELECT',
+      'SELECT',
+      'ROLLBACK',
+    ]);
   });
 
   it('refuses self-review of an offer and of a dealer profile', async () => {

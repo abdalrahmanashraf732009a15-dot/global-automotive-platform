@@ -1023,7 +1023,17 @@
       "reportCommentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type.",
       "reportsLoading": "Loading reports…",
       "reportsError": "Could not load the reports. This is not an empty queue — try again.",
-      "reporter": "Reporter"
+      "reporter": "Reporter",
+      "spamReason": {
+        "many_links": "many links",
+        "links": "links",
+        "link": "link",
+        "rapid_posting": "rapid posting",
+        "frequent_posting": "frequent posting",
+        "duplicate_content": "duplicate content",
+        "repeated_text": "repeated text",
+        "warned_user": "warned user"
+      }
     },
     "penalties": {
       "title": "Penalties",
@@ -2868,7 +2878,32 @@
     "reviewSummary": "Review the details before sending. Fitment you entered stays unreviewed until a reviewer checks it.",
     "draftIncomplete": "A draft needs dealer name, part name, manufacturer, price, city, contact phone and at least one car.",
     "photoCount": "{count} photos",
-    "expiresOn": "Expires {date}"
+    "expiresOn": "Expires {date}",
+    "offerErrors": {
+      "quantity": "a positive quantity is required",
+      "price": "a positive price is required",
+      "photos": "at least 3 photos are required",
+      "photoFull": "a full-part photo is required",
+      "photoLabel": "a label/number photo is required",
+      "photoMounting": "a mounting-side photo is required",
+      "photoDefect": "a used part needs a defect photo",
+      "photoDuplicate": "the same photo cannot be submitted more than once",
+      "marketName": "market name is required",
+      "manufacturer": "manufacturer is required",
+      "modelOrNumber": "part model or a number is required",
+      "numberRequired": "at least one number is required, or declare no visible number",
+      "partType": "unknown part type",
+      "fitment": "at least one car fitment is required",
+      "mounting": "mounting position is required for this part type",
+      "mountingContradiction": "mounting position contradicts another field",
+      "yearRange": "fitment year range is reversed",
+      "city": "city / pickup place is required",
+      "phone": "dealer contact phone is required",
+      "guidedField": "a guided field is not valid for this part type",
+      "tooLong": "a value is too long",
+      "numberShape": "a number must contain a letter or digit",
+      "generic": "some offer data is missing or invalid"
+    }
   },
   "vision": {
     "navParts": "Spare Parts",

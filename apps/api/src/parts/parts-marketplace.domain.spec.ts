@@ -206,6 +206,14 @@ describe('completeness', () => {
       { kind: 'mounting', url: 'https://cdn.example.test./a.jpg' },
     ]);
     expect(sameFile).toHaveLength(1);
+    /* Query/scheme spellings of one external file are one photo: they
+       must not pass the three-photo gate or earn completeness thrice. */
+    const querySpellings = distinctOfferPhotos([
+      { kind: 'full', url: 'https://cdn.example.test/part.jpg?x=1' },
+      { kind: 'label', url: 'https://cdn.example.test/part.jpg?x=2' },
+      { kind: 'mounting', url: 'http://cdn.example.test/part.jpg?x=3' },
+    ]);
+    expect(querySpellings).toHaveLength(1);
   });
   it('gives unreviewed dealer fitments no completeness or ranking points', () => {
     expect(completenessScore({ ...baseOffer, fitments: [] })).toBe(completenessScore(baseOffer));

@@ -10,7 +10,7 @@ function fakeDb(handlers: ((sql: string, params: unknown[]) => unknown[])[]) {
   const calls: { sql: string; params: unknown[] }[] = [];
   const run = async (sql: string, params: unknown[] = []) => {
     calls.push({ sql, params });
-    if (/^(BEGIN|COMMIT|ROLLBACK)/.test(sql)) return [];
+    if (/^(BEGIN|COMMIT|ROLLBACK)/.test(sql) || sql.includes('pg_advisory_xact_lock')) return [];
     const handler = handlers.shift();
     if (!handler) throw new Error(`unexpected query: ${sql}`);
     return handler(sql, params);
@@ -113,13 +113,14 @@ describe('createPenalty / revokePenalty', () => {
       'BEGIN',
       'SELECT',
       'SELECT',
+      'SELECT',
       'INSERT',
       'INSERT',
       'COMMIT',
     ]);
-    expect(calls[4].sql).toContain('INSERT INTO audit_logs');
-    expect(calls[4].params[1]).toBe('admin.moderation.penalty_suspend');
-    expect(JSON.parse(calls[4].params[4] as string).ip_sha256).not.toContain('1.2.3.4');
+    expect(calls[5].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[5].params[1]).toBe('admin.moderation.penalty_suspend');
+    expect(JSON.parse(calls[5].params[4] as string).ip_sha256).not.toContain('1.2.3.4');
   });
 
   it('refuses self-penalty and unknown users', async () => {
@@ -136,7 +137,12 @@ describe('createPenalty / revokePenalty', () => {
         '',
       ),
     ).rejects.toMatchObject({ response: { code: 'USER_NOT_FOUND' } });
-    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'SELECT',
+      'ROLLBACK',
+    ]);
   });
 
   it('revokes a live penalty with audit; a revoked one refuses', async () => {

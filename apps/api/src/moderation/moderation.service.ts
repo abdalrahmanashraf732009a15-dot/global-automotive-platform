@@ -157,6 +157,12 @@ export class ModerationService {
       });
     const expiresAt = penaltyExpiry(dto.level, dto.durationDays);
     return this.inTransaction(async (client) => {
+      /* Serialise against offer approval, which takes the same lock
+         before re-reading the seller's penalty state: a penalty that
+         commits mid-approval must not be read as absent. */
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+        `vision:user-penalty:${dto.userId}`,
+      ]);
       const user = (
         await client.query(
           `SELECT u.id,

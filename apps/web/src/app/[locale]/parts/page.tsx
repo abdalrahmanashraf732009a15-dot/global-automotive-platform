@@ -116,7 +116,7 @@ export default async function PartsPage({
   const market = await getTranslations({ locale, namespace: 'partsMarket' });
   const ui = await getTranslations({ locale, namespace: 'ui' });
   const searching = hasOfferSearch(filters);
-  const [partTypes, offers] = await Promise.all([
+  const [partTypes, offersLoaded] = await Promise.all([
     listPartTypes().catch(() => null),
     searching
       ? searchPartOffers({
@@ -132,14 +132,46 @@ export default async function PartsPage({
         }).catch(() => null)
       : Promise.resolve(null),
   ]);
+  /* An out-of-range page with real results is not «no offers»: recover
+     the last page like the catalogue/search pages do. */
+  let offers = offersLoaded;
+  let effectiveOfferPage = offerPage;
+  if (offers && offers.items.length === 0 && offers.total > 0 && offerPage > 1) {
+    effectiveOfferPage = Math.max(1, Math.ceil(offers.total / 24));
+    offers = await searchPartOffers({
+      q: q || undefined,
+      type: type || undefined,
+      carBrand: carBrand || undefined,
+      carModel: carModel || undefined,
+      year: year ? Number(year) : undefined,
+      city: city || undefined,
+      condition: condition || undefined,
+      take: 24,
+      skip: (effectiveOfferPage - 1) * 24,
+    }).catch(() => offers);
+  }
   const t = await getTranslations({ locale, namespace: 'parts' });
   const states = await getTranslations({ locale, namespace: 'states' });
-  const loaded = await loadParts({
+  let loaded = await loadParts({
     brand: brand || undefined,
     category: category || undefined,
     take: PAGE_SIZE,
     skip: (page - 1) * PAGE_SIZE,
   });
+  if (
+    loaded.state !== 'unavailable' &&
+    loaded.parts.items.length === 0 &&
+    loaded.parts.total > 0 &&
+    page > 1
+  ) {
+    const lastPage = Math.max(1, Math.ceil(loaded.parts.total / PAGE_SIZE));
+    loaded = await loadParts({
+      brand: brand || undefined,
+      category: category || undefined,
+      take: PAGE_SIZE,
+      skip: (lastPage - 1) * PAGE_SIZE,
+    });
+  }
 
   /* Every link keeps both sections' state; a brand/category change resets
      the catalogue page, the pager keeps the filters it pages through. */
@@ -174,6 +206,7 @@ export default async function PartsPage({
     return key && t.has(key as never) ? t(key as never) : name;
   };
   const total = parts.total;
+  const effectivePage = Math.floor(parts.skip / PAGE_SIZE) + 1;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const from = total === 0 ? 0 : parts.skip + 1;
   const to = parts.skip + parts.items.length;
@@ -359,7 +392,7 @@ export default async function PartsPage({
               </ul>
               {offers.total > 24 ? (
                 <Pager
-                  page={offerPage}
+                  page={effectiveOfferPage}
                   pages={Math.ceil(offers.total / 24)}
                   hrefFor={(next) => href({ offerPage: next })}
                   t={t}
@@ -466,7 +499,12 @@ export default async function PartsPage({
             })}
           </p>
           {pages > 1 ? (
-            <Pager page={page} pages={pages} hrefFor={(next) => href({ page: next })} t={t} />
+            <Pager
+              page={effectivePage}
+              pages={pages}
+              hrefFor={(next) => href({ page: next })}
+              t={t}
+            />
           ) : null}
           <ul>
             {parts.items.map((part) => {
@@ -487,7 +525,12 @@ export default async function PartsPage({
             })}
           </ul>
           {pages > 1 ? (
-            <Pager page={page} pages={pages} hrefFor={(next) => href({ page: next })} t={t} />
+            <Pager
+              page={effectivePage}
+              pages={pages}
+              hrefFor={(next) => href({ page: next })}
+              t={t}
+            />
           ) : null}
         </>
       )}

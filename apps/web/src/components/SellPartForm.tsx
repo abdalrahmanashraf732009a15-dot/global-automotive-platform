@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { PartTypeOption } from '@/lib/api';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
+import { offerErrorKey } from '@/lib/offer-errors';
 
 /**
  * The dealer sell form, in the order the system thinks: dealer profile, a few
@@ -259,12 +260,7 @@ export function SellPartForm({
           description: get('dealerDescription') || undefined,
         }),
       });
-      if (!dealer.ok) {
-        const body = (await dealer.json().catch(() => null)) as { message?: unknown } | null;
-        throw new Error(
-          typeof body?.message === 'string' && body.message ? body.message : 'dealer',
-        );
-      }
+      if (!dealer.ok) throw new Error('dealer');
       const offer = await fetch('/api/part-offers/offer', {
         method: 'POST',
         headers,
@@ -327,12 +323,14 @@ export function SellPartForm({
         const details = Array.isArray(body?.details)
           ? body.details.filter((d): d is string => typeof d === 'string')
           : [];
+        /* API refusal details are English strings; translate each known
+           one instead of leaking raw text into the Arabic form. */
         throw new Error(
           details.length
-            ? new Intl.ListFormat(locale, { style: 'narrow', type: 'conjunction' }).format(details)
-            : typeof body?.message === 'string' && body.message
-              ? body.message
-              : 'offer',
+            ? new Intl.ListFormat(locale, { style: 'narrow', type: 'conjunction' }).format([
+                ...new Set(details.map((d) => t(`offerErrors.${offerErrorKey(d)}` as never))),
+              ])
+            : 'offer',
         );
       }
       setState(saveAsDraft ? 'draft' : 'review');
@@ -684,7 +682,7 @@ export function SellPartForm({
             <option value="used">{t('used')}</option>
           </select>
         </label>
-        {field(t('quantity'), 'quantity', false, 'number', { min: 1, max: 100000, step: 1 })}
+        {field(t('quantity'), 'quantity', true, 'number', { min: 1, max: 100000, step: 1 })}
         {field(t('priceAmount'), 'priceAmount', true, 'number', { min: 0.01, step: 0.01 })}
         {field(t('saleCity'), 'saleCity', true)}
         <label>

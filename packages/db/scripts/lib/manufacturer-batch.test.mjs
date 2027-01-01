@@ -695,3 +695,13 @@ test('held twin blocks glued model with extended trim', () => {
   held.partial = [twin];
   assert.throws(() => convertManufacturerBatch(held), /also appears in partial/);
 });
+
+test('held twin with body/year folded into the model blocks ready, no trim stated', () => {
+  for (const readyModel of ['Corolla Sedan', 'Corolla 2024', 'LS Corolla', 'Corolla Mk8']) {
+    const held = structuredClone(batch);
+    held.ready = [{ ...structuredClone(batch.ready[0]), make: 'Toyota', model: readyModel }];
+    delete held.ready[0].trim;
+    held.partial = [{ make: 'Toyota', model: 'Corolla', year: held.ready[0].year }];
+    assert.throws(() => convertManufacturerBatch(held), /also appears in partial/, readyModel);
+  }
+});

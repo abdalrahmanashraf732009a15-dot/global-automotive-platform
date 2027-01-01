@@ -42,6 +42,7 @@ import {
   gluedBrandRest,
   knownBrandKey,
   stripBrandPrefixTokens,
+  stripModelIdentityTokens,
 } from './pending-models.mjs';
 
 /* The fields a ready row must carry, all of them: the gate, restated as a
@@ -571,8 +572,13 @@ export function convertManufacturerBatch(batch) {
   };
   const modelTokensOf = (record) =>
     /* Every make spelling strips: a held Chevrolet record blocks a
-       ready «Chevy Optra», and the two spellings are one identity. */
-    stripBrandPrefixTokens(tokensOfValue(record.model), record.make, tokensOfValue);
+       ready «Chevy Optra», and the two spellings are one identity.
+       Body/year/generation/trim folded into the model field strip too:
+       held «Corolla» must block ready «Corolla Sedan» / «Corolla 2024»
+       / «LS Corolla» even with no trim stated on either side. */
+    stripModelIdentityTokens(
+      stripBrandPrefixTokens(tokensOfValue(record.model), record.make, tokensOfValue),
+    );
   const modelPartOf = (record) => {
     const joined = modelTokensOf(record).join('');
     return gluedBrandRest(joined, record.make) || joined || partOf(record.model);

@@ -670,13 +670,17 @@ export function CommunityFeed({
     if (!viewerPost) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setViewerPostId(null);
-      if (e.key === 'ArrowLeft' && viewerIndex > 0) setViewerPostId(photoPosts[viewerIndex - 1].id);
-      if (e.key === 'ArrowRight' && viewerIndex < photoPosts.length - 1)
+      /* In RTL the previous button sits on the right: arrows follow the
+         visual direction, not a fixed LTR mapping. */
+      const prevKey = locale === 'ar' ? 'ArrowRight' : 'ArrowLeft';
+      const nextKey = locale === 'ar' ? 'ArrowLeft' : 'ArrowRight';
+      if (e.key === prevKey && viewerIndex > 0) setViewerPostId(photoPosts[viewerIndex - 1].id);
+      if (e.key === nextKey && viewerIndex < photoPosts.length - 1)
         setViewerPostId(photoPosts[viewerIndex + 1].id);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [viewerPost, viewerIndex, photoPosts]);
+  }, [viewerPost, viewerIndex, photoPosts, locale]);
 
   const firstLoad = posts === null;
 

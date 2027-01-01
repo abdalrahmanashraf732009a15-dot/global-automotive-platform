@@ -220,3 +220,16 @@ test('full held name after a qualifier in either field stays held', () => {
   assert.equal(isPendingModel('Toyota', 'New Chevrolet Cruze'), false);
   assert.equal(isPendingModel('Toyota', 'Optra'), false);
 });
+
+test('Coptic/Greek lookalikes, Mitsu/Merc and Arabic long-vowel spellings stay held', () => {
+  assert.equal(isPendingModel('Mitsubishi', 'Ⲥolt'), true);
+  assert.equal(isPendingModel('Chevrolet', 'Oⲣtra'), true);
+  assert.equal(isPendingModel('Dongfeng', 'Aeoluς'), true);
+  assert.equal(isPendingModel('Mitsubishi', 'ⲀSX'), true);
+  assert.equal(isPendingModel('Mitsu', 'Colt'), true);
+  assert.equal(isPendingModel('Daihatsu', 'بوون'), true);
+  assert.equal(isPendingModel('Daihatsu', 'ارجا جاي'), true);
+  assert.equal(isPendingModel('ميتسوبيشي', 'كوولت'), true);
+  assert.equal(isPendingModel('دونغفينغ', 'Aeolus'), true);
+  assert.equal(isPendingModel('Toyota', 'Ⲥorolla'), false);
+});

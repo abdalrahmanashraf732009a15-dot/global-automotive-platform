@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton } from '@gap/ui';
@@ -78,7 +78,12 @@ export function OfferReportsAdmin() {
   const [actionError, setActionError] = useState<ResolveOfferReportErrorKey | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const loadSeq = useRef(0);
   const load = useCallback(async () => {
+    /* Sequence guard like the neighbouring moderation queue: a slow
+       earlier response must not paint open reports under the resolved
+       filter with resolve/dismiss actions on them. */
+    const seq = ++loadSeq.current;
     setError(null);
     try {
       const q = new URLSearchParams({
@@ -87,9 +92,11 @@ export function OfferReportsAdmin() {
         pageSize: String(PAGE_SIZE),
       });
       const res = await api(`moderation/offer-reports?${q}`);
+      if (seq !== loadSeq.current) return;
       if (res.status === 403 || res.status === 401) return setError('forbidden');
       if (!res.ok) return setError('load');
       const body = (await res.json()) as { total: number; items: OfferReport[] };
+      if (seq !== loadSeq.current) return;
       /* Closing the last report on a later page steps back instead of
          stranding the moderator on an empty page. */
       if (body.items.length === 0 && body.total > 0 && page > 1) {
@@ -98,7 +105,7 @@ export function OfferReportsAdmin() {
       }
       setData(body);
     } catch {
-      setError('load');
+      if (seq === loadSeq.current) setError('load');
     }
   }, [page, status]);
 

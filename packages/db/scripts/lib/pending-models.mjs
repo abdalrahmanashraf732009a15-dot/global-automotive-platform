@@ -122,6 +122,37 @@ const HOMOGLYPHS = {
   ꮯ: 'c',
   ꮙ: 'v',
   ꭺ: 'a',
+  /* The rest of the Coptic alphabet reads as Latin too («Ⲥolt»,
+     «Oⲣtra», «ⲀSX»): covering only ⲟ dropped the lookalike letter as
+     a separator and the held model escaped as «olt»/«otra»/«sx». */
+  ⲁ: 'a',
+  ⲃ: 'b',
+  ⲅ: 'g',
+  ⲇ: 'd',
+  ⲉ: 'e',
+  ⲍ: 'z',
+  ⲏ: 'h',
+  ⲑ: 'th',
+  ⲓ: 'i',
+  ⲕ: 'k',
+  ⲗ: 'l',
+  ⲙ: 'm',
+  ⲛ: 'n',
+  ⲝ: 'x',
+  ⲡ: 'p',
+  ⲣ: 'p',
+  ⲥ: 'c',
+  ⲧ: 't',
+  ⲩ: 'y',
+  ⲫ: 'ph',
+  ⲭ: 'x',
+  ⲯ: 'ps',
+  ⲱ: 'o',
+  /* Greek final sigma and lunate sigma («Aeoluς», «ϲolt») are s/c to a
+     reader; dropping them split the held spelling. */
+  ς: 's',
+  ϲ: 'c',
+  ϳ: 'j',
 };
 export function foldHomoglyphs(value) {
   return [...String(value ?? '')].map((ch) => HOMOGLYPHS[ch.toLowerCase()] ?? ch).join('');
@@ -178,6 +209,11 @@ function arabicKey(value) {
       .replace(/ى/g, 'ي')
       .replace(/ؤ/g, 'و')
       .replace(/ئ/g, 'ي')
+      /* A doubled long-vowel letter is the same spelling («بوون» is
+         Boon, «كوولت» is Colt); without folding, the held Arabic name
+         escaped and counted beside its twin. */
+      .replace(/وو+/g, 'و')
+      .replace(/يي+/g, 'ي')
       .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
       .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
       .toLowerCase()
@@ -203,6 +239,10 @@ export const BRAND_ALIASES = new Map([
   ['gwm', 'greatwall'],
   ['dfm', 'dongfeng'],
   ['mmc', 'mitsubishi'],
+  /* «Mitsu Colt» and «Merc C-Class» are the same makers, not second
+     brands a held model escapes under or a duplicate counts beside. */
+  ['mitsu', 'mitsubishi'],
+  ['merc', 'mercedesbenz'],
 ]);
 
 export function foldBrandAlias(brandKey) {
@@ -214,7 +254,7 @@ export function foldBrandAlias(brandKey) {
    is Chevrolet Cruze, not a second brand whose duplicate hides a
    shortfall, and «شيفروليه Optra» is the held model. */
 const BRAND_AR_NAMES = new Map([
-  ['dongfeng', ['دونج فينج', 'دونغ فنغ']],
+  ['dongfeng', ['دونج فينج', 'دونغ فنغ', 'دونغفينغ', 'دونجفينج', 'دونغ فينج', 'دونج فنغ']],
   ['ram', ['رام']],
   ['chrysler', ['كرايسلر', 'كرايزلر', 'كرايسلير']],
   ['bentley', ['بنتلي', 'بينتلي', 'بينتلى']],
@@ -283,6 +323,9 @@ const KNOWN_BRAND_KEYS = new Set([
  */
 export function knownBrandKey(brand) {
   const brandTokens = tokens(brand).filter((token) => !CORPORATE.has(token));
+  /* BMW's legal name is the same maker: «Bayerische Motoren Werke AG
+     X3» beside «BMW X3» is one model, not two brands. */
+  if (brandTokens.join('') === 'bayerischemotorenwerke') return 'bmw';
   const latin = foldBrandAlias(brandTokens.join(''));
   if (latin && KNOWN_BRAND_KEYS.has(latin)) return latin;
   /* A parent-company spelling («GM Chevrolet», «Chevrolet GM»,
@@ -401,14 +444,14 @@ function identityKey(make, model) {
    Chevrolet/شيفروليه is held, a Toyota named «فان» is not. Brand may be
    stated in either script; the model name is the Arabic one. */
 const PENDING_AR = [
-  ['Dongfeng', ['دونج فينج', 'دونغ فنغ'], ['ايولوس', 'ايولس']],
+  ['Dongfeng', ['دونج فينج', 'دونغ فنغ', 'دونغفينغ', 'دونجفينج'], ['ايولوس', 'ايولس']],
   ['Ram', ['رام'], ['فان']],
   ['Chrysler', ['كرايسلر', 'كرايزلر'], ['فوياجر', 'فويجر', 'فوياجير', 'فوياجار']],
   ['Bentley', ['بنتلي', 'بينتلي'], ['كونتيننتال', 'كونتننتال', 'كونتينينتال', 'كونتنتال']],
-  ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['بون']],
-  ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['ارجاجي', 'ارجا جي', 'ايرجا جي']],
+  ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['بون', 'بوون']],
+  ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['ارجاجي', 'ارجا جي', 'ايرجا جي', 'ارجا جاي', 'ارجاجاي']],
   ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['ايه اس اكس', 'ايهاساكس', 'اي اس اكس', 'اياساكس']],
-  ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['كولت']],
+  ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['كولت', 'كوولت']],
   ['Chevrolet', ['شيفروليه', 'شيفرولية', 'شفروليه', 'شيفروليت'], ['اوبترا', 'اوبتيرا', 'اوبتره']],
   ['Isuzu', ['ايسوزو', 'اسوزو'], ['بيك اب', 'بيكاب']],
 ];
@@ -571,6 +614,9 @@ const MODEL_BODY_SUFFIXES = new Set([
   'targa',
   'spyder',
   'spider',
+  /* «Corolla Hatch» / «308 SW» are body configurations too. */
+  'hatch',
+  'sw',
 ]);
 /* Trim words folded into the model field («Corolla LS») are a
    configuration, not a second model — the same reading the held gate
@@ -615,7 +661,8 @@ export function stripModelIdentityTokens(modelTokens) {
       MODEL_BODY_SUFFIXES.has(last) ||
       MODEL_TRIM_SUFFIXES.has(last) ||
       /^(19|20)\d{2}$/.test(last) ||
-      /^(mk|mark)\d+$/.test(last) ||
+      /^(mk|mark|gen)\d+$/.test(last) ||
+      /^my(19|20)\d{2}$/.test(last) ||
       /^\d+doors?$/.test(last)
     ) {
       rest = rest.slice(0, -1);
@@ -623,7 +670,13 @@ export function stripModelIdentityTokens(modelTokens) {
     }
     if (
       rest.length > 2 &&
-      ((prev === 'mark' && /^\d+$/.test(last)) || (/^\d+$/.test(prev) && /^doors?$/.test(last)))
+      ((['mark', 'mk', 'gen', 'my'].includes(prev) && /^\d+$/.test(last)) ||
+        /* «Hilux Pick-Up» / «Hilux Double Cab» tokenise the body into
+           two words; the one-word «pickup» in the suffix set never
+           matched them, so they counted as second models. */
+        (prev === 'pick' && last === 'up') ||
+        (prev === 'double' && last === 'cab') ||
+        (/^\d+$/.test(prev) && /^doors?$/.test(last)))
     ) {
       rest = rest.slice(0, -2);
       continue;

@@ -551,8 +551,11 @@ export function ModerationAdmin() {
             reportDetail.resolved_by ? (
               <p>
                 {t('resolution' as never)}:{' '}
-                {reportDetail.resolution_reason ??
-                  t(`reportStatus.${reportDetail.status}` as never)}
+                {reportDetail.resolution_reason &&
+                ['resolved', 'dismissed', 'open'].includes(reportDetail.resolution_reason)
+                  ? t(`reportStatus.${reportDetail.resolution_reason}` as never)
+                  : (reportDetail.resolution_reason ??
+                    t(`reportStatus.${reportDetail.status}` as never))}
                 {reportDetail.resolved_by ? (
                   <>
                     {' · '}
@@ -644,7 +647,15 @@ export function ModerationAdmin() {
             {detail.spam_score != null || detail.spam_reasons?.length ? (
               <p>
                 {t('spamHold' as never)}: {detail.spam_score ?? '—'}
-                {detail.spam_reasons?.length ? ` · ${detail.spam_reasons.join('، ')}` : ''}
+                {detail.spam_reasons?.length
+                  ? ` · ${detail.spam_reasons
+                      .map((reason) =>
+                        t.has(`spamReason.${reason}` as never)
+                          ? t(`spamReason.${reason}` as never)
+                          : reason,
+                      )
+                      .join('، ')}`
+                  : ''}
               </p>
             ) : null}
           </div>

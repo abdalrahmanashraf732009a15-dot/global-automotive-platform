@@ -296,6 +296,8 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     for (const altBrand of [
       candidate.brandSlug,
       candidate.brand_slug,
+      candidate.brandName,
+      candidate.brand_name,
       candidate.make,
       candidate.manufacturer,
     ]) {
@@ -315,6 +317,20 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         throw new Error(`candidate ${index}: alternate model identity must be a name`);
       if (isPendingModel(candidate.brand, altName))
         throw new Error(`candidate ${index}: pending model held from the pool`);
+      /* The held pair can hide split across alternate fields:
+         {brand:'Toyota', name:'Corolla', brandName:'Chevrolet',
+         modelName:'Optra'} pairs neither field with the main identity. */
+      for (const altBrand of [
+        candidate.brandSlug,
+        candidate.brand_slug,
+        candidate.brandName,
+        candidate.brand_name,
+        candidate.make,
+        candidate.manufacturer,
+      ]) {
+        if (typeof altBrand === 'string' && altBrand.trim() && isPendingModel(altBrand, altName))
+          throw new Error(`candidate ${index}: pending model held from the pool`);
+      }
     }
     /* An opaque id is not model identity: two rows for Toyota Corolla with
        different ids are still one distinct model and must not inflate the
@@ -402,7 +418,13 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
          Chevrolet identity behind the first field. */
       const aliasBrandRaws =
         alias && typeof alias === 'object' && !Array.isArray(alias)
-          ? [alias.brand, alias.brandSlug, alias.brand_slug].filter((value) => value != null)
+          ? [
+              alias.brand,
+              alias.brandSlug,
+              alias.brand_slug,
+              alias.brandName,
+              alias.brand_name,
+            ].filter((value) => value != null)
           : [];
       const aliasBrands = aliasBrandRaws.map((aliasBrandRaw) => {
         if (typeof aliasBrandRaw !== 'string' || aliasBrandRaw.trim() === '')
@@ -493,6 +515,8 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     const altBrandValues = [
       candidate.brandSlug,
       candidate.brand_slug,
+      candidate.brandName,
+      candidate.brand_name,
       candidate.make,
       candidate.manufacturer,
     ].filter((value) => value != null && String(value).trim() !== '');
@@ -560,7 +584,13 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     for (const alias of candidate.aliases ?? []) {
       const aliasBrands =
         alias && typeof alias === 'object' && !Array.isArray(alias)
-          ? [alias.brand, alias.brandSlug, alias.brand_slug].filter((value) => value != null)
+          ? [
+              alias.brand,
+              alias.brandSlug,
+              alias.brand_slug,
+              alias.brandName,
+              alias.brand_name,
+            ].filter((value) => value != null)
           : [];
       const values =
         typeof alias === 'string'
@@ -587,9 +617,13 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     for (const alias of candidate.aliases ?? []) {
       if (typeof alias === 'string') arabicPairs.push([candidate.brand, alias]);
       else if (alias && typeof alias === 'object') {
-        const aliasBrands = [alias.brand, alias.brandSlug, alias.brand_slug].filter(
-          (value) => value != null,
-        );
+        const aliasBrands = [
+          alias.brand,
+          alias.brandSlug,
+          alias.brand_slug,
+          alias.brandName,
+          alias.brand_name,
+        ].filter((value) => value != null);
         for (const aliasBrand of aliasBrands.length ? aliasBrands : [candidate.brand])
           arabicPairs.push(
             [aliasBrand, alias.nameAr],
@@ -612,7 +646,14 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         ...(candidate.aliases ?? []).flatMap((alias) => {
           if (typeof alias === 'string') return [alias];
           if (!alias || typeof alias !== 'object' || Array.isArray(alias)) return [];
-          if (alias.brand ?? alias.brandSlug ?? alias.brand_slug) return [];
+          if (
+            alias.brand ??
+            alias.brandSlug ??
+            alias.brand_slug ??
+            alias.brandName ??
+            alias.brand_name
+          )
+            return [];
           return [
             alias.name,
             alias.nameAr,

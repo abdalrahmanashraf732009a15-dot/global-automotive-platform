@@ -10206,6 +10206,9 @@
           },
           "trustLevel": {
             "type": "string"
+          },
+          "unreviewed_fitment_count": {
+            "type": "string"
           }
         },
         "required": [
@@ -10236,7 +10239,8 @@
           "trust_rank",
           "photo_count",
           "total_count",
-          "trustLevel"
+          "trustLevel",
+          "unreviewed_fitment_count"
         ]
       },
       "OfferSearchResult": {

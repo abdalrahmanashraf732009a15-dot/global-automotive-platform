@@ -281,6 +281,7 @@ test('export destination and metadata cannot leak the internal file', () => {
     'live.json',
     'data/internal/../live.json',
     'data/internal/live.txt',
+    'data\\internal\\live.json',
   ]) {
     assert.throws(() => parseLiveModelsExportArgs(['--out', out, ...base]), /data\/internal/, out);
   }

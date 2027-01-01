@@ -181,6 +181,10 @@ export class PartsMarketplaceService implements OnModuleInit {
                           FROM part_fitments f
                          WHERE f.definition_id = d.id AND NOT f.is_reference_only
                            AND NOT f.is_exclusion), 1) AS trust_rank,
+              (SELECT count(*) FROM part_fitments f
+                WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                  AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim')
+                AS unreviewed_fitment_count,
               (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
               count(*) OVER () AS total_count
          FROM part_offers o
@@ -449,7 +453,10 @@ export class PartsMarketplaceService implements OnModuleInit {
                WHERE definition_id = $1 AND car_brand = $2 AND car_model = $3
                  AND year_from IS NOT DISTINCT FROM $4 AND year_to IS NOT DISTINCT FROM $5
                  AND engine IS NOT DISTINCT FROM $7 AND trim IS NOT DISTINCT FROM $8
-                 AND is_exclusion = $10)`,
+                 AND generation IS NOT DISTINCT FROM $6
+                 AND mounting_position IS NOT DISTINCT FROM $9
+                 AND is_exclusion = $10 AND NOT is_reference_only
+                 AND trust_level = 'dealer_claim')`,
           [
             definitionId,
             fit.carBrand,
@@ -569,7 +576,8 @@ export class PartsMarketplaceService implements OnModuleInit {
               d.no_visible_number,
               (SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                  AND NOT f.is_exclusion) AS fitment_count,
+                  AND NOT f.is_exclusion
+                  AND btrim(f.car_brand) <> '' AND btrim(f.car_model) <> '') AS fitment_count,
               COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
                                         ORDER BY ph.sort_order)
                           FROM part_offer_photos ph WHERE ph.offer_id = o.id),

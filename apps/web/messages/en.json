@@ -897,6 +897,7 @@
       "penalizeAuthor": "Penalize author",
       "empty": "The queue is empty for these filters.",
       "loading": "Loading the queue",
+      "retry": "Retry",
       "prev": "Previous",
       "next": "Next",
       "reason": "Reason",
@@ -2723,6 +2724,7 @@
       }
     },
     "unreviewedFitmentsNote": "Unreviewed fitment claims are recorded for this part and are not shown as confirmed compatibility until reviewed with a documented source.",
+    "unreviewedFitmentsShort": "plus unreviewed fitment claims",
     "offerStatusDraft": "Draft",
     "offerStatusInReview": "In review",
     "offerStatusPublished": "Published",

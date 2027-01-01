@@ -97,7 +97,11 @@ export async function apiWithAuth(path: string, init: RequestInit = {}): Promise
     const token = await getAccessToken();
     const headers = new Headers(init.headers);
     if (token) headers.set('Authorization', `Bearer ${token}`);
-    if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+    /* FormData must keep fetch's generated multipart boundary; an explicit
+       JSON content type here breaks every proxied photo upload even when
+       the upload surface is open for branch review. */
+    if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type'))
+      headers.set('Content-Type', 'application/json');
     const url = `${base()}${path}`;
     for (const [name, value] of Object.entries(await trustedSourceHeaders(url)))
       headers.set(name, value);

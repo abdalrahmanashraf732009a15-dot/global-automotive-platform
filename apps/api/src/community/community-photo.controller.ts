@@ -17,7 +17,7 @@ import { ApiCreatedResponse, ApiOkResponse, ApiResponse, ApiTags } from '@nestjs
 import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { requireSurfaceOpen } from '../config/surface-flags';
+import { requireSurfaceOpen, surfaceGuard } from '../config/surface-flags';
 import { Db } from '../db/db.module';
 import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
 import { deleteOwnedPhoto } from '../media/photo-delete';
@@ -61,7 +61,7 @@ export class CommunityPhotoController {
   ) {}
 
   @Post('upload')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, surfaceGuard('communityPhotoUpload'))
   @ApiCreatedResponse({ type: UploadedPhoto })
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX } }))
   async upload(

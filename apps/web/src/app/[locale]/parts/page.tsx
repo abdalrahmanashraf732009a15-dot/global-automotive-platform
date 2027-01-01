@@ -273,6 +273,9 @@ export default async function PartsPage({
                         : offer.trustLevel === 'reviewed'
                           ? market('trustReviewed')
                           : market('trustDealerClaim')}
+                      {Number(offer.unreviewed_fitment_count ?? 0) > 0
+                        ? ` · ${market('unreviewedFitmentsShort')}`
+                        : ''}
                       {offer.exact_number_match ? ` · ${market('exactNumber')}` : ''} ·{' '}
                       {offer.dealer_slug ? (
                         <Link href={`/${locale}/parts/dealers/${offer.dealer_slug}`}>

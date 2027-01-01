@@ -305,7 +305,12 @@ export function parseLiveModelsExportArgs(args) {
   // The export is internal matching input. Its only sanctioned home is the
   // gitignored data/internal/ directory; anywhere else (public/, repo root,
   // a tracked path) risks committing or publishing the live catalogue list.
-  const normalisedOut = parsed.out.replace(/\\/g, '/');
+  /* A backslash path passes a normalised check but the CLI joins the raw
+     value, landing one literal-named file in the repo root where it is
+     trackable. Reject it outright instead of normalising for the check. */
+  if (parsed.out.includes('\\'))
+    throw new Error('--out must use forward slashes (data/internal/<file>.json)');
+  const normalisedOut = parsed.out;
   // Exactly data/internal/<file>.json, relative to the repository root (the CLI
   // resolves it there and refuses symlinked parents). Any prefix — apps/web/public/,
   // an absolute path, a home directory — would put the internal list somewhere

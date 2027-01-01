@@ -3,6 +3,7 @@ import {
   openApiDocsShouldMount,
   publicRegistrationOpen,
   requireSurfaceOpen,
+  surfaceGuard,
   surfaceOpen,
 } from './surface-flags';
 
@@ -134,5 +135,21 @@ describe('public registration production lock', () => {
     expect(publicRegistrationOpen({ PUBLIC_REGISTRATION: 'open', NODE_ENV: 'production' })).toBe(
       false,
     );
+  });
+
+  it('guard form refuses before interceptors when closed, passes when open', () => {
+    const Guard = surfaceGuard('partPhotoUpload');
+    const prev = process.env.VISION_PART_PHOTO_UPLOAD;
+    try {
+      delete process.env.VISION_PART_PHOTO_UPLOAD;
+      expect(() => new Guard().canActivate()).toThrow(
+        expect.objectContaining({ response: expect.objectContaining({ code: 'FEATURE_CLOSED' }) }),
+      );
+      process.env.VISION_PART_PHOTO_UPLOAD = 'open';
+      expect(new Guard().canActivate()).toBe(true);
+    } finally {
+      if (prev === undefined) delete process.env.VISION_PART_PHOTO_UPLOAD;
+      else process.env.VISION_PART_PHOTO_UPLOAD = prev;
+    }
   });
 });

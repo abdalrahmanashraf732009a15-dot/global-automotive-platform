@@ -449,6 +449,7 @@ export interface PartOfferSummary {
   dealer_name: string;
   exact_number_match: boolean;
   trustLevel: 'oem' | 'reviewed' | 'dealer_claim';
+  unreviewed_fitment_count?: string;
   photo_count: string;
 }
 export interface PartOfferSearchResult {

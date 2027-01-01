@@ -897,6 +897,7 @@
       "penalizeAuthor": "معاقبة المؤلف",
       "empty": "القائمة فارغة لهذه المرشحات.",
       "loading": "جارٍ تحميل القائمة",
+      "retry": "إعادة المحاولة",
       "prev": "السابق",
       "next": "التالي",
       "reason": "السبب",
@@ -2716,6 +2717,7 @@
       }
     },
     "unreviewedFitmentsNote": "فيه توافق غير مراجع مسجل على القطعة دي ولسه ما اتراجعش بمصدر موثق، فمش معروض كتوافق مؤكد.",
+    "unreviewedFitmentsShort": "وفيه توافق غير مراجع",
     "offerStatusDraft": "مسودة",
     "offerStatusInReview": "قيد المراجعة",
     "offerStatusPublished": "منشور",

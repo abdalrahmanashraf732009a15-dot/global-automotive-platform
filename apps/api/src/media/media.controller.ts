@@ -30,7 +30,7 @@ import { Roles } from '../common/roles.decorator';
 import { RolesGuard } from '../common/roles.guard';
 import { MEDIA_MAX_BYTES_DEFAULT } from '../config/env';
 import { MediaUploadService } from './media-upload.service';
-import { requireSurfaceOpen } from '../config/surface-flags';
+import { requireSurfaceOpen, surfaceGuard } from '../config/surface-flags';
 
 /** Minimal shape of a multer memory-storage file (avoids the global Express.Multer namespace). */
 interface UploadedFile {
@@ -78,6 +78,7 @@ export class MediaController {
 
   @ApiCreatedResponse({ type: MediaUploadResponse })
   @ApiErrors(400, 401, 403, 404)
+  @UseGuards(surfaceGuard('adminMediaUpload'))
   @Post()
   @ApiConsumes('multipart/form-data')
   @ApiBody({ description: 'image + evidence files plus licence fields' })

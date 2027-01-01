@@ -297,3 +297,25 @@ shows quantity/delivery note and the unreviewed-fitment note (05). Exact-head
 CI, publishing settings, production facts, migrations, GLB disposition,
 visual/moderation preview, the actual 595 export, and the reviewer
 merge/publish decision remain open as listed above.
+
+Next batch (after `bb14946a`): unreviewed compatibility stays unreviewed on
+every surface — free-text `other_fitments` is labelled «غير مراجع — ادعاء
+تاجر» on the public offer page and triggers the unreviewed note, search
+results carry `unreviewed_fitment_count` beside the strongest-reviewed trust
+badge so the badge never implies every claim is confirmed, fitment dedupe
+keys on generation/mounting/reference/trust so a distinct claim is not
+silently dropped and a reference row cannot block a dealer claim, and a
+blank-named fitment no longer satisfies the one-fitment submission gate
+(DTO trim/min-length, domain check, stored-row count). Upload surfaces
+refuse before Multer buffers the body (surface guard ahead of the
+interceptor on community/part/admin-media uploads), and the web proxy no
+longer stamps `Content-Type: application/json` on FormData, which broke
+proxied uploads even while a surface was open for branch review. The 595
+export refuses backslash `--out` paths that would land a trackable
+literal-named file in the repo root, Data CI re-runs when its own workflow
+file changes, the maintenance retry goes home instead of looping to itself
+(design 12), and moderation loading failures surface with a retry instead
+of a permanent skeleton (design 16). Exact-head CI, publishing settings,
+production facts, migrations, GLB disposition, visual/moderation preview,
+the actual 595 export, and the reviewer merge/publish decision remain open
+as listed above.

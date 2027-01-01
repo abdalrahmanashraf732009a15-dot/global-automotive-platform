@@ -571,8 +571,16 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
   }
   if (offer.condition === 'used' && !photos.some((p) => p.kind === 'defect'))
     errors.push('a used part needs a defect photo');
-  if (!offer.fitments || offer.fitments.length === 0)
-    errors.push('at least one car fitment is required');
+  const namedFitments = (offer.fitments ?? []).filter((f) => {
+    const fit = f as { carBrand?: unknown; carModel?: unknown } | null;
+    /* Stored rows re-checked here carry no names (count-only placeholders);
+       a submitted fitment with blank brand/model names no car at all and
+       must not satisfy the one-fitment gate. */
+    return !fit || (fit.carBrand === undefined && fit.carModel === undefined)
+      ? true
+      : has(fit.carBrand) && has(fit.carModel);
+  });
+  if (namedFitments.length === 0) errors.push('at least one car fitment is required');
   if (offer.priceAmount === undefined || offer.priceAmount === null || offer.priceAmount < 0)
     errors.push('price is required');
   if (!has(offer.city)) errors.push('city / pickup place is required');

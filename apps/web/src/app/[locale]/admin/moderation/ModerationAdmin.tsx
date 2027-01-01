@@ -65,15 +65,26 @@ export function ModerationAdmin() {
     const q = new URLSearchParams({ page: String(page), pageSize: '25' });
     if (type) q.set('type', type);
     if (status) q.set('status', status);
-    const res = await api(`moderation/items?${q}`);
-    if (res.status === 403) return setError('forbidden');
-    if (!res.ok) return setError('load');
-    setData(await res.json());
+    try {
+      const res = await api(`moderation/items?${q}`);
+      if (res.status === 403) return setError('forbidden');
+      if (!res.ok) return setError('load');
+      setData(await res.json());
+    } catch {
+      /* A network failure is a load error with a retry, not a skeleton
+         that spins forever on an unhandled rejection. */
+      setError('load');
+    }
   }, [page, type, status]);
 
   const loadReports = useCallback(async () => {
-    const res = await api('moderation/reports?status=open&pageSize=25');
-    if (res.ok) setReports(((await res.json()) as { items: Report[] }).items);
+    try {
+      const res = await api('moderation/reports?status=open&pageSize=25');
+      if (res.ok) setReports(((await res.json()) as { items: Report[] }).items);
+      else setReports([]);
+    } catch {
+      setReports([]);
+    }
   }, []);
 
   useEffect(() => {
@@ -114,13 +125,23 @@ export function ModerationAdmin() {
       setReason('');
       await load();
       await loadReports();
+    } catch {
+      setActionError(t('errors.save' as never));
     } finally {
       setBusy(false);
     }
   };
 
   if (error === 'forbidden') return <Alert tone="error">{t('errors.forbidden' as never)}</Alert>;
-  if (error === 'load') return <Alert tone="error">{t('errors.load' as never)}</Alert>;
+  if (error === 'load')
+    return (
+      <Alert tone="error">
+        {t('errors.load' as never)}{' '}
+        <Button variant="secondary" onClick={() => void load()}>
+          {t('retry' as never)}
+        </Button>
+      </Alert>
+    );
   if (!data) return <Skeleton lines={5} label={t('loading' as never)} />;
 
   const nextStates = (current: string) =>

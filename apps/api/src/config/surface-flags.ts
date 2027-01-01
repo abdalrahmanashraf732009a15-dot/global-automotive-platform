@@ -1,4 +1,4 @@
-import { ForbiddenException } from '@nestjs/common';
+import { CanActivate, ForbiddenException, Injectable } from '@nestjs/common';
 
 /**
  * Branch-review surface flags (reviewer decision, 2026-12-31) — the API half
@@ -95,6 +95,23 @@ export function publicRegistrationOpen(env: FlagEnv = process.env): boolean {
 export function surfaceOpen(surface: SurfaceName, env: FlagEnv = process.env): boolean {
   if (isProductionDeployment(env)) return false;
   return (env[ENV_OF[surface]] ?? '').trim().toLowerCase() === 'open';
+}
+
+/**
+ * Guard form of requireSurfaceOpen. Guards run before interceptors, so an
+ * upload route behind this guard refuses a closed surface before Multer
+ * buffers the file into memory — the handler check alone only refused
+ * after the whole body had been read.
+ */
+export function surfaceGuard(surface: SurfaceName) {
+  @Injectable()
+  class SurfaceGuard implements CanActivate {
+    canActivate(): boolean {
+      requireSurfaceOpen(surface);
+      return true;
+    }
+  }
+  return SurfaceGuard;
 }
 
 /** Refuse with a named code when the surface is closed in this deployment. */

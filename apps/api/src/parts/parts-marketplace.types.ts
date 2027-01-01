@@ -74,6 +74,10 @@ export class OfferSearchItem {
   @ApiProperty() photo_count!: string;
   @ApiProperty() total_count!: string;
   @ApiProperty() trustLevel!: string;
+  /** Dealer-claim fitments on the same definition. trustLevel is the
+   *  strongest reviewed fitment only; this count keeps the badge from
+   *  implying every claimed fitment is confirmed. */
+  @ApiProperty() unreviewed_fitment_count!: string;
 }
 
 export class OfferSearchResult {

@@ -159,6 +159,14 @@ describe('submission check', () => {
     expect(r.ok).toBe(true);
     expect(r.stricterReview).toBe(true);
   });
+  it('a blank-named fitment names no car and does not pass the gate', () => {
+    const r = checkSubmission({
+      ...baseOffer,
+      fitments: [{ carBrand: '', carModel: ' ' }],
+    } as Parameters<typeof checkSubmission>[0]);
+    expect(r.ok).toBe(false);
+    expect(r.errors.join(' ')).toMatch(/at least one car fitment/);
+  });
   it('requires 3 directed photos, and a defect photo for used parts', () => {
     expect(checkSubmission({ ...baseOffer, photos: photos.slice(0, 2) }).ok).toBe(false);
     expect(

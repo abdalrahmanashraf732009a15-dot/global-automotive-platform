@@ -21,7 +21,7 @@ import { sniffImageExt } from '../community/community-photo.controller';
 import { Db } from '../db/db.module';
 import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
 import { deleteOwnedPhoto } from '../media/photo-delete';
-import { requireSurfaceOpen } from '../config/surface-flags';
+import { requireSurfaceOpen, surfaceGuard } from '../config/surface-flags';
 import { STORAGE_DRIVER } from '../media/media-upload.service';
 import type { StorageDriver } from '../media/storage';
 const MAX = 8 * 1024 * 1024;
@@ -37,7 +37,7 @@ export class PartPhotoController {
   ) {}
 
   @Post('upload')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, surfaceGuard('partPhotoUpload'))
   @ApiCreatedResponse({ type: UploadedPhoto })
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX } }))
   async upload(

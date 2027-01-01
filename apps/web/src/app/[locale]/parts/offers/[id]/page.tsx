@@ -151,14 +151,19 @@ export default async function PartOfferPage({
           </p>
         ) : null}
         {s(o.other_fitments) ? (
+          /* Free-text fitment is a dealer claim like any unreviewed
+             structured fitment: labelled as such, never presented as
+             confirmed compatibility. */
           <p dir="auto">
-            {t('otherFitments')}: {s(o.other_fitments)}
+            {t('otherFitments')} ({t('trustDealerClaim')}): {s(o.other_fitments)}
           </p>
         ) : null}
 
         <section>
           <h2>{t('fitments')}</h2>
-          {(detail.unreviewedFitmentCount ?? 0) > 0 ? <p>{t('unreviewedFitmentsNote')}</p> : null}
+          {(detail.unreviewedFitmentCount ?? 0) > 0 || s(o.other_fitments) ? (
+            <p>{t('unreviewedFitmentsNote')}</p>
+          ) : null}
           <ul>
             {detail.fitments.map((fit, i) => (
               <li key={i}>

@@ -1,4 +1,4 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   IsArray,
@@ -12,12 +12,21 @@ import {
   Max,
   MaxLength,
   Min,
+  MinLength,
   ValidateNested,
 } from 'class-validator';
 
 export class FitmentDto {
-  @IsString() @MaxLength(120) carBrand!: string;
-  @IsString() @MaxLength(160) carModel!: string;
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @MinLength(1)
+  @MaxLength(120)
+  carBrand!: string;
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @MinLength(1)
+  @MaxLength(160)
+  carModel!: string;
   @IsOptional() @IsInt() @Min(1950) @Max(2100) yearFrom?: number;
   @IsOptional() @IsInt() @Min(1950) @Max(2100) yearTo?: number;
   @IsOptional() @IsString() @MaxLength(120) generation?: string;

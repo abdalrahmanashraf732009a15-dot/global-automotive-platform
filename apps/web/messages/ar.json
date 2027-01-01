@@ -882,6 +882,7 @@
       "filterStatus": "الحالة",
       "allStatuses": "كل الحالات",
       "status": {
+        "held": "محتجَز للمراجعة",
         "published": "منشور",
         "hidden": "مخفي",
         "removed": "محذوف"
@@ -906,6 +907,8 @@
         "dismissed": "رفض البلاغ"
       },
       "penalizeAuthor": "معاقبة المؤلف",
+      "details": "التفاصيل",
+      "author": "المؤلف",
       "empty": "القائمة فارغة لهذه المرشحات.",
       "loading": "جارٍ تحميل القائمة",
       "retry": "إعادة المحاولة",

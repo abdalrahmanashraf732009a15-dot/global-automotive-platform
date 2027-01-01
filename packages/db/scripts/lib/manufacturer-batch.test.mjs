@@ -170,3 +170,25 @@ test('batch B: stated words convert, unstated facts stay declared missing', () =
     }
   }
 });
+
+test('comma figures parse as printed and unstated engine codes stay null', () => {
+  const comma = structuredClone(batch);
+  comma.ready = [structuredClone(batch.ready.find((r) => r.model === 'X3'))];
+  comma.ready[0].power = '147,5 kW';
+  comma.ready[0].engine = '1,6L petrol, 1,998 cc';
+  const [car] = convertManufacturerBatch(comma).file.cars;
+  assert.equal(car.power_kw, 147.5);
+  assert.equal(car.engine.displacement_l, 1.6);
+  assert.equal(car.engine.displacement_cc, 1998);
+  assert.equal(car.engine.code, null);
+  for (const mutate of [
+    (r) => (r.make = '   '),
+    (r) => (r.year = 9999),
+    (r) => (r.source_url = 'https://'),
+    (r) => (r.power = 200),
+  ]) {
+    const broken = structuredClone(batch);
+    mutate(broken.ready[0]);
+    assert.throws(() => convertManufacturerBatch(broken));
+  }
+});

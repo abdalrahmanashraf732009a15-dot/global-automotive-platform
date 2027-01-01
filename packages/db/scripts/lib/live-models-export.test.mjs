@@ -503,3 +503,12 @@ test('alias identity collides across the latin and arabic fields', () => {
   );
   assert.throws(() => validateLiveModelsExport(colliding), /alias collision/);
 });
+
+test('validation refuses a model row with missing identity fields', () => {
+  const doc = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z');
+  for (const field of ['modelId', 'brand', 'model', 'brandSlug', 'modelSlug', 'status']) {
+    const broken = structuredClone(doc);
+    delete broken.models[0][field];
+    assert.throws(() => validateLiveModelsExport(broken), /identity field/);
+  }
+});

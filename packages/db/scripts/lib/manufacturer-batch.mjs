@@ -64,12 +64,12 @@ const ALWAYS_MISSING = [
 
 /* "horsepower" is hp spelled out (batch B's Kia Rio: "130 horsepower"); it is
    the same printed unit, not a conversion. */
-const POWER = /(\d+(?:\.\d+)?)\s*(horsepower|hp|ps|kw)\b/i;
-const CC = /(\d{3,5})\s*cc\b/i;
+const POWER = /(\d+(?:[.,]\d+)?)\s*(horsepower|hp|ps|kw)\b/i;
+const CC = /(\d{1,3}(?:,\d{3})+|\d{3,5})\s*cc\b/i;
 /* "1.6-liter" states the same litres as "1.6L"; a bare "1.6" with no unit
    (batch B's Hyundai Accent "1.6 MPi") states no displacement unit and
    stays null. */
-const LITRES = /(\d+(?:\.\d+)?)[-\s]?(?:liters?|litres?|L)\b/i;
+const LITRES = /(\d+(?:[.,]\d+)?)[-\s]?(?:liters?|litres?|L)\b/i;
 const CYLINDERS = [/(\d+)-cylinder/i, /inline-(\d+)/i, /\bV(\d+)\b/];
 /* A cylinder count spelled out ("four-cylinder", batch B's Kia Rio) is the
    same stated figure as "4-cylinder". */
@@ -88,7 +88,7 @@ function parsePower(text, id) {
   if (!match) {
     throw new Error(`manufacturer batch: record ${id} states no readable power figure: "${text}"`);
   }
-  const value = Number(match[1]);
+  const value = Number(match[1].replace(',', '.'));
   const printed = match[2].toLowerCase();
   const unit = printed === 'horsepower' ? 'hp' : printed;
   if (unit === 'kw') {
@@ -121,18 +121,21 @@ function parseEngine(record) {
     const word = /\b(three|four|five|six|eight|twelve)-cylinder\b/i.exec(text);
     if (word) cylinders = CYLINDER_WORDS[word[1].toLowerCase()];
   }
-  const displacementCc = cc ? Number(cc[1]) : null;
+  const displacementCc = cc ? Number(cc[1].replaceAll(',', '')) : null;
   return {
     /* The engine identity exactly as the batch records the document stating
        it. Shortening it would be an editorial act on a sourced string. */
     name: text,
-    code: STATED_ENGINE_CODES[`${record.make}|${record.model}`] ?? null,
+    code: (() => {
+      const stated = STATED_ENGINE_CODES[`${record.make}|${record.model}`];
+      return stated && new RegExp(`\\b${stated}\\b`, 'i').test(text) ? stated : null;
+    })(),
     displacement_cc: displacementCc,
     /* Litres only when printed, or exact arithmetic on a printed cc figure.
        A printed "3.6L" never becomes 3600 cc: the real capacity is not a
        round number and the document did not state it. */
     displacement_l: litres
-      ? Number(litres[1])
+      ? Number(litres[1].replace(',', '.'))
       : displacementCc != null
         ? displacementCc / 1000
         : null,
@@ -146,19 +149,27 @@ function parseEngine(record) {
 
 function convertRecord(record, batch) {
   for (const field of READY_FIELDS) {
-    if (record[field] == null || record[field] === '') {
+    if (
+      record[field] == null ||
+      (typeof record[field] === 'string' && !record[field].trim()) ||
+      (field !== 'year' && typeof record[field] !== 'string')
+    ) {
       throw new Error(
         `manufacturer batch: ready record ${record.make ?? '?'} ${record.model ?? '?'} ` +
           `states no ${field}; the gate refuses it`,
       );
     }
   }
-  if (!Number.isInteger(record.year)) {
+  if (!Number.isInteger(record.year) || record.year < 1900 || record.year > 2100) {
     throw new Error(
       `manufacturer batch: ready record ${record.make} ${record.model} year is not a model year: ${record.year}`,
     );
   }
-  if (!/^https:\/\//.test(record.source_url)) {
+  let sourceUrl = null;
+  try {
+    sourceUrl = new URL(record.source_url);
+  } catch {}
+  if (sourceUrl?.protocol !== 'https:' || !sourceUrl.hostname) {
     throw new Error(
       `manufacturer batch: ready record ${record.make} ${record.model} source is not an https manufacturer document: ${record.source_url}`,
     );

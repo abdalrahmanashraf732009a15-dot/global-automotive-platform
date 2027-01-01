@@ -58,6 +58,7 @@ export function ModerationAdmin() {
   const [data, setData] = useState<{ total: number; items: Item[] } | null>(null);
   const [error, setError] = useState<'load' | 'forbidden' | null>(null);
   const [action, setAction] = useState<Action | null>(null);
+  const [detail, setDetail] = useState<Item | null>(null);
   const [reports, setReports] = useState<Report[] | null>(null);
   const [reportsError, setReportsError] = useState(false);
   const [reason, setReason] = useState('');
@@ -232,6 +233,9 @@ export function ModerationAdmin() {
                 </td>
                 <td>{new Date(i.created_at).toLocaleDateString()}</td>
                 <td>
+                  <Button variant="secondary" onClick={() => setDetail(i)}>
+                    {t('details' as never)}
+                  </Button>{' '}
                   <a
                     className="gap-btn"
                     data-variant="secondary"
@@ -329,6 +333,24 @@ export function ModerationAdmin() {
         </table>
       )}
 
+      <Modal open={!!detail} title={t('details' as never)} onClose={() => setDetail(null)}>
+        {detail ? (
+          <div>
+            {detail.image_url ? (
+              <img src={photoDisplayUrl(detail.image_url)} alt="" style={{ maxWidth: '100%' }} />
+            ) : null}
+            {detail.title ? <h3>{detail.title}</h3> : null}
+            {detail.body ? <p style={{ whiteSpace: 'pre-wrap' }}>{detail.body}</p> : null}
+            <p>
+              {t('author' as never)}: {detail.author_id}
+            </p>
+            <p>
+              {t('colReports' as never)}: {detail.report_count} ·{' '}
+              {new Date(detail.created_at).toLocaleString()}
+            </p>
+          </div>
+        ) : null}
+      </Modal>
       <Modal
         open={!!action}
         title={

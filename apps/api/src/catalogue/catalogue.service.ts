@@ -42,6 +42,7 @@ export class CatalogueService {
         LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
         LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
         WHERE vc.lifecycle = 'active' AND t.lifecycle = 'active'
+          AND vc.verification_status NOT IN ('rejected', 'deprecated')
       )
       SELECT 'make' AS kind, brand_slug AS a, brand_name AS b, NULL::text AS c, NULL::text AS d
       FROM catalogue GROUP BY brand_slug, brand_name

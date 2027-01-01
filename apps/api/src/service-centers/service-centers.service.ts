@@ -5,7 +5,10 @@ export class ServiceCentersService {
   constructor(private readonly db: Db) {}
   async list(q: { market?: string; city?: string }) {
     const params: string[] = [];
-    const where = ['is_placeholder = false'];
+    const where = [
+      'is_placeholder = false',
+      "verification_status NOT IN ('rejected', 'deprecated')",
+    ];
     if (q.market) {
       params.push(q.market);
       where.push(`market_code = $${params.length}`);

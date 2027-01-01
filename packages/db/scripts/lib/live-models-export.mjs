@@ -204,6 +204,10 @@ export function validateLiveModelsExport(document, expected = {}) {
      pass the matching gate. */
   const seenIds = new Set();
   for (const model of document.models) {
+    for (const field of ['modelId', 'brand', 'model', 'brandSlug', 'modelSlug', 'status']) {
+      if (typeof model[field] !== 'string' || !model[field].trim())
+        throw new Error(`live export model identity field ${field} missing or blank`);
+    }
     if (model.modelId !== undefined && model.modelId !== null) {
       if (seenIds.has(model.modelId))
         throw new Error(`duplicate modelId in live export: ${model.modelId}`);

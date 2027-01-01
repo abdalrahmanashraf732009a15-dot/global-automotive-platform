@@ -276,10 +276,13 @@ describe('API contract vs apps/api/openapi.json', () => {
     for (const suffix of ['', '/audit']) {
       const vdvPath = `/vdv/configurations/{id}${suffix}`;
       const read = (id: string) => request(http).get(v1(`/vdv/configurations/${id}${suffix}`));
-      check('GET', vdvPath, 200, (await read(vid).set(bearer(userTok)).expect(200)).body);
+      const token = suffix === '/audit' ? adminTok : userTok;
+      check('GET', vdvPath, 200, (await read(vid).set(bearer(token)).expect(200)).body);
       check('GET', vdvPath, 401, (await read(vid).expect(401)).body);
-      check('GET', vdvPath, 400, (await read('not-a-uuid').set(bearer(userTok)).expect(400)).body);
-      check('GET', vdvPath, 404, (await read(absent).set(bearer(userTok)).expect(404)).body);
+      if (suffix === '/audit')
+        check('GET', vdvPath, 403, (await read(vid).set(bearer(userTok)).expect(403)).body);
+      check('GET', vdvPath, 400, (await read('not-a-uuid').set(bearer(token)).expect(400)).body);
+      check('GET', vdvPath, 404, (await read(absent).set(bearer(token)).expect(404)).body);
     }
 
     // Stage 04 criterion 3: the studio's named camera views, interior included.

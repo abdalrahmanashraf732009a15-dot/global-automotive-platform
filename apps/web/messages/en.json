@@ -882,6 +882,7 @@
       "filterStatus": "Status",
       "allStatuses": "All statuses",
       "status": {
+        "held": "Held for review",
         "published": "Published",
         "hidden": "Hidden",
         "removed": "Removed"
@@ -906,6 +907,8 @@
         "dismissed": "Dismiss"
       },
       "penalizeAuthor": "Penalize author",
+      "details": "Details",
+      "author": "Author",
       "empty": "The queue is empty for these filters.",
       "loading": "Loading the queue",
       "retry": "Retry",

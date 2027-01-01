@@ -52,6 +52,20 @@ if (!url) {
 
 const data = JSON.parse(readFileSync(FILE, 'utf8'));
 const rows = data.cars.filter((c) => c.catalogue_eligible === true);
+{
+  const seenIds = new Set();
+  for (const row of rows) {
+    if (typeof row.id !== 'string' || !row.id.trim()) {
+      console.error('IMPORT FAILED eligible record has a blank or non-string id');
+      process.exit(1);
+    }
+    if (seenIds.has(row.id)) {
+      console.error(`IMPORT FAILED duplicate eligible record id: ${row.id}`);
+      process.exit(1);
+    }
+    seenIds.add(row.id);
+  }
+}
 /* The catalogue this importer writes. It is half the record identity (0045) and half the
    engine identity (0051), which is why it is declared before either is used. */
 const SOURCE_SYSTEM = 'cars-pass';

@@ -52,6 +52,14 @@ const { force, expected } = parsed;
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const out = join(repoRoot, parsed.out.replace(/^\.\//, ''));
 const internalDir = dirname(out);
+const dataDir = dirname(internalDir);
+if (existsSync(dataDir)) {
+  const stat = lstatSync(dataDir);
+  if (stat.isSymbolicLink() || realpathSync(dataDir) !== dataDir) {
+    console.error(`${dataDir} is a symlink or resolves elsewhere; refusing to write through it`);
+    process.exit(2);
+  }
+}
 if (existsSync(internalDir)) {
   const stat = lstatSync(internalDir);
   if (stat.isSymbolicLink() || realpathSync(internalDir) !== internalDir) {

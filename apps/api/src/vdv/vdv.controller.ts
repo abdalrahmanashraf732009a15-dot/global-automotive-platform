@@ -1,6 +1,8 @@
 import { Controller, Get, Header, Inject, Param, ParseUUIDPipe, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiParam, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Roles } from '../common/roles.decorator';
+import { RolesGuard } from '../common/roles.guard';
 import { ApiErrors } from '../common/error-response';
 import { VerificationAuditEntry, VerificationStatusResponse } from './vdv.dto';
 import { VdvService } from './vdv.service';
@@ -9,7 +11,7 @@ import { VdvService } from './vdv.service';
 @ApiBearerAuth()
 @Controller('vdv')
 @UseGuards(JwtAuthGuard)
-@ApiErrors(400, 401, 404)
+@ApiErrors(400, 401, 403, 404)
 @ApiParam({ name: 'id', type: String, format: 'uuid' })
 export class VdvController {
   constructor(@Inject(VdvService) private readonly vdv: VdvService) {}
@@ -22,6 +24,8 @@ export class VdvController {
   }
 
   @Get('configurations/:id/audit')
+  @UseGuards(RolesGuard)
+  @Roles('admin', 'moderator')
   @Header('Cache-Control', 'private, no-store')
   @ApiOkResponse({ type: [VerificationAuditEntry] })
   getAudit(@Param('id', ParseUUIDPipe) id: string) {

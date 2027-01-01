@@ -906,8 +906,21 @@
       "colCreated": "Created",
       "colActions": "Actions",
       "colReports": "Open reports",
-      "reportsTitle": "Open community reports",
-      "reportsEmpty": "No open reports.",
+      "reportsTitle": "Community reports",
+      "reportsEmpty": "No reports with this status.",
+      "reportFilterStatus": "Report status",
+      "reportStatus": {
+        "open": "Open",
+        "resolved": "Resolved",
+        "dismissed": "Dismissed"
+      },
+      "reportNumber": "Report number",
+      "copyReportNumber": "Copy number",
+      "copied": "Copied",
+      "resolution": "Resolution",
+      "resolvedBy": "Resolved by",
+      "resolvedAt": "Resolved at",
+      "openPost": "Open post",
       "colReportReason": "Report reason",
       "colReportedPost": "Reported post",
       "reportAction": {
@@ -1791,6 +1804,9 @@
       "source": "Source",
       "verifiedAt": "Last verified",
       "openMap": "Open in maps",
+      "directions": "Directions",
+      "copyAddress": "Copy address",
+      "copied": "Copied",
       "related": "Related workshops",
       "notStated": "Not stated by the source"
     },

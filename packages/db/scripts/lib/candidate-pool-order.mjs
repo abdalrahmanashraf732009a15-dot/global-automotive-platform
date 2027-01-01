@@ -188,6 +188,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
   }
   const ids = new Set();
   const identities = new Set();
+  const bareOwners = new Map();
   const annotated = candidates.map((candidate, index) => {
     validateCandidate(candidate, index);
     /* An opaque id is not model identity: two rows for Toyota Corolla with
@@ -247,6 +248,17 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         brand ? [`${brand}/${stripBrandPrefix(value, candidate.brand)}`] : splitIdentities(value),
       );
     });
+    const aliasBareNames = (candidate.aliases ?? []).flatMap((alias) => {
+      const values =
+        typeof alias === 'string'
+          ? [alias]
+          : [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
+              (value) => value != null,
+            );
+      return values.map((value) =>
+        brand ? stripBrandPrefix(value, candidate.brand) : normalizeCandidateIdentity(value),
+      );
+    });
     const slugIdentity = normalizeCandidateIdentity(candidate.slug);
     const slugPart = stripBrandPrefix(candidate.slug, candidate.brand);
     const modelId = String(candidate.modelId ?? candidate.model_id ?? '').trim();
@@ -257,13 +269,31 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         ...(brand ? [`${brand}/${slugPart}`] : splitIdentities(candidate.slug)),
       );
     }
-    if (keys.some((key) => identities.has(key)) || (modelId && ids.has(`model:${modelId}`))) {
+    const bareKeys = [...new Set([namePart, ...aliasBareNames, slugPart].filter(Boolean))];
+    /* A brandless one-word candidate («Corolla») is the same pool identity
+       as Toyota + Corolla, however it arrives (name, alias or slug). The
+       same bare name under two explicit brands (Renault/Dacia Duster)
+       remains two models, so bare owners are tracked by brand. */
+    const bareCollision = bareKeys.some((key) => {
+      const owners = bareOwners.get(key);
+      if (!owners) return false;
+      return brand ? owners.has('') : owners.size > 0;
+    });
+    if (
+      bareCollision ||
+      keys.some((key) => identities.has(key)) ||
+      (modelId && ids.has(`model:${modelId}`))
+    ) {
       throw new Error(`duplicate candidate identity in pool: ${candidate.name}`);
     }
     if (id && ids.has(`id:${id}`)) {
       throw new Error(`duplicate candidate id in pool: ${id}`);
     }
     for (const key of keys) identities.add(key);
+    for (const key of bareKeys) {
+      if (!bareOwners.has(key)) bareOwners.set(key, new Set());
+      bareOwners.get(key).add(brand);
+    }
     if (modelId) ids.add(`model:${modelId}`);
     if (id) ids.add(`id:${id}`);
     const tier = candidateTier(candidate);

@@ -24,6 +24,8 @@ interface Report {
   status: string;
   resolution_reason: string | null;
   resolution_comment: string | null;
+  resolved_by: string | null;
+  resolved_at: string | null;
   post_title: string | null;
   post_body: string | null;
   post_image_url: string | null;
@@ -41,6 +43,7 @@ const STATUSES = ['published', 'hidden', 'removed'] as const;
    moderator moves an item into, so it is not part of STATUSES. */
 const FILTER_STATUSES = ['held', ...STATUSES] as const;
 const KNOWN_STATUSES: readonly string[] = FILTER_STATUSES;
+const REPORT_STATUSES = ['open', 'resolved', 'dismissed'] as const;
 
 async function api(path: string, init: RequestInit = {}): Promise<Response> {
   return fetch(`/api/admin/${path}`, {
@@ -65,6 +68,8 @@ export function ModerationAdmin() {
   const [detail, setDetail] = useState<Item | null>(null);
   const [reports, setReports] = useState<Report[] | null>(null);
   const [reportsPage, setReportsPage] = useState(1);
+  const [reportsStatus, setReportsStatus] = useState<(typeof REPORT_STATUSES)[number]>('open');
+  const [copiedReportId, setCopiedReportId] = useState<string | null>(null);
   const [reportsTotal, setReportsTotal] = useState(0);
   const [reportDetail, setReportDetail] = useState<Report | null>(null);
   const [reportsError, setReportsError] = useState(false);
@@ -93,7 +98,9 @@ export function ModerationAdmin() {
     try {
       /* Reports past the first 25 must stay reachable: the API already
          pages and returns total, the queue just has to ask. */
-      const res = await api(`moderation/reports?status=open&page=${reportsPage}&pageSize=25`);
+      const res = await api(
+        `moderation/reports?status=${reportsStatus}&page=${reportsPage}&pageSize=25`,
+      );
       if (res.ok) {
         const body = (await res.json()) as { items: Report[]; total: number };
         setReports(body.items);
@@ -109,7 +116,7 @@ export function ModerationAdmin() {
       setReports(null);
       setReportsError(true);
     }
-  }, [reportsPage]);
+  }, [reportsPage, reportsStatus]);
 
   useEffect(() => {
     void load();
@@ -292,6 +299,25 @@ export function ModerationAdmin() {
       </div>
 
       <h2>{t('reportsTitle' as never)}</h2>
+      <div className="admin-toolbar">
+        <label>
+          {t('reportFilterStatus' as never)}{' '}
+          <select
+            value={reportsStatus}
+            onChange={(e) => {
+              setReportsPage(1);
+              setReportDetail(null);
+              setReportsStatus(e.target.value as (typeof REPORT_STATUSES)[number]);
+            }}
+          >
+            {REPORT_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {t(`reportStatus.${s}` as never)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       {reportsError ? (
         <p role="alert">
           {t('reportsError' as never)}{' '}
@@ -320,11 +346,16 @@ export function ModerationAdmin() {
                 <td>{r.reason}</td>
                 <td>{r.post_title ?? r.post_id}</td>
                 <td>
-                  <Badge tone={r.post_status === 'published' ? 'verified' : 'warning'}>
+                  <Badge tone={r.status === 'open' ? 'warning' : 'verified'}>
+                    {REPORT_STATUSES.includes(r.status as (typeof REPORT_STATUSES)[number])
+                      ? t(`reportStatus.${r.status}` as never)
+                      : r.status}
+                  </Badge>{' '}
+                  <span>
                     {KNOWN_STATUSES.includes(r.post_status)
                       ? t(`status.${r.post_status}` as never)
                       : r.post_status}
-                  </Badge>
+                  </span>
                 </td>
                 <td>
                   {new Date(r.created_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
@@ -333,19 +364,21 @@ export function ModerationAdmin() {
                   <Button variant="secondary" onClick={() => setReportDetail(r)}>
                     {t('details' as never)}
                   </Button>{' '}
-                  {(['resolved', 'dismissed'] as const).map((next) => (
-                    <Button
-                      key={next}
-                      variant="secondary"
-                      onClick={() => {
-                        setAction({ kind: 'report', report: r, next });
-                        setReason('');
-                        setActionError(null);
-                      }}
-                    >
-                      {t(`reportAction.${next}` as never)}
-                    </Button>
-                  ))}
+                  {r.status === 'open'
+                    ? (['resolved', 'dismissed'] as const).map((next) => (
+                        <Button
+                          key={next}
+                          variant="secondary"
+                          onClick={() => {
+                            setAction({ kind: 'report', report: r, next });
+                            setReason('');
+                            setActionError(null);
+                          }}
+                        >
+                          {t(`reportAction.${next}` as never)}
+                        </Button>
+                      ))
+                    : null}
                 </td>
               </tr>
             ))}
@@ -382,6 +415,28 @@ export function ModerationAdmin() {
         {reportDetail ? (
           <div>
             <p>
+              {t('reportNumber' as never)}: <span dir="ltr">{reportDetail.id}</span>{' '}
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  void navigator.clipboard
+                    ?.writeText(reportDetail.id)
+                    .then(() => setCopiedReportId(reportDetail.id))
+                    .catch(() => setCopiedReportId(null));
+                }}
+              >
+                {copiedReportId === reportDetail.id
+                  ? t('copied' as never)
+                  : t('copyReportNumber' as never)}
+              </Button>
+            </p>
+            <p>
+              {t('reportFilterStatus' as never)}:{' '}
+              {REPORT_STATUSES.includes(reportDetail.status as (typeof REPORT_STATUSES)[number])
+                ? t(`reportStatus.${reportDetail.status}` as never)
+                : reportDetail.status}
+            </p>
+            <p>
               {t('colReportReason' as never)}: {reportDetail.reason}
             </p>
             <p>
@@ -417,20 +472,66 @@ export function ModerationAdmin() {
                 locale === 'ar' ? 'ar-EG' : 'en-GB',
               )}
             </p>
-            {(['resolved', 'dismissed'] as const).map((next) => (
-              <Button
-                key={next}
-                variant="secondary"
-                onClick={() => {
-                  setAction({ kind: 'report', report: reportDetail, next });
-                  setReason('');
-                  setActionError(null);
-                  setReportDetail(null);
-                }}
+            {reportDetail.resolved_at || reportDetail.resolution_reason ? (
+              <p>
+                {t('resolution' as never)}:{' '}
+                {reportDetail.resolution_reason ??
+                  t(`reportStatus.${reportDetail.status}` as never)}
+                {reportDetail.resolved_by ? (
+                  <>
+                    {' · '}
+                    {t('resolvedBy' as never)}: <span dir="ltr">{reportDetail.resolved_by}</span>
+                  </>
+                ) : null}
+                {reportDetail.resolved_at ? (
+                  <>
+                    {' · '}
+                    {t('resolvedAt' as never)}:{' '}
+                    {new Date(reportDetail.resolved_at).toLocaleString(
+                      locale === 'ar' ? 'ar-EG' : 'en-GB',
+                    )}
+                  </>
+                ) : null}
+                {reportDetail.resolution_comment ? (
+                  <>
+                    <br />
+                    {t('reportComment' as never)}: {reportDetail.resolution_comment}
+                  </>
+                ) : null}
+              </p>
+            ) : null}
+            <p>
+              <a
+                className="gap-btn"
+                data-variant="secondary"
+                href={`/${locale}/community/${reportDetail.post_id}`}
               >
-                {t(`reportAction.${next}` as never)}
-              </Button>
-            ))}
+                {t('openPost' as never)}
+              </a>{' '}
+              <a
+                className="gap-btn"
+                data-variant="secondary"
+                href={`/${locale}/admin/penalties?userId=${reportDetail.post_author_id}`}
+              >
+                {t('penalizeAuthor' as never)}
+              </a>
+            </p>
+            {reportDetail.status === 'open'
+              ? (['resolved', 'dismissed'] as const).map((next) => (
+                  <Button
+                    key={next}
+                    variant="secondary"
+                    onClick={() => {
+                      setAction({ kind: 'report', report: reportDetail, next });
+                      setReason('');
+                      setActionError(null);
+                      setReportDetail(null);
+                    }}
+                  >
+                    {t(`reportAction.${next}` as never)}
+                  </Button>
+                ))
+              : null}
           </div>
         ) : null}
       </Modal>

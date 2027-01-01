@@ -3,6 +3,8 @@ import test from 'node:test';
 import {
   buildLiveModelsExport,
   LIVE_ALIASES_QUERY,
+  LIVE_MODELS_ACTIVE_QUERY,
+  LIVE_MODELS_DIRECT_YEARS_ACTIVE_QUERY,
   LIVE_MODELS_DIRECT_YEARS_QUERY,
   LIVE_MODELS_QUERY,
   parseLiveModelsExportArgs,
@@ -166,10 +168,19 @@ test('orphan aliases hard-fail validation', () => {
 test('distinct years are read through baseline and direct production-year links', () => {
   for (const query of [LIVE_MODELS_QUERY, LIVE_MODELS_DIRECT_YEARS_QUERY]) {
     assert.match(query, /array_agg\(DISTINCT py\.model_year ORDER BY py\.model_year\)/);
-    assert.match(query, /FILTER \(WHERE py\.model_year IS NOT NULL\)/);
+    assert.match(query, /FILTER \(WHERE py\.model_year IS NOT NULL AND vc\.id IS NOT NULL/);
   }
   assert.match(LIVE_MODELS_QUERY, /py\.generation_id = g\.id/);
   assert.match(LIVE_MODELS_DIRECT_YEARS_QUERY, /py\.model_id = m\.id/);
+});
+
+test('active export years require an active counted configuration', () => {
+  for (const query of [LIVE_MODELS_ACTIVE_QUERY, LIVE_MODELS_DIRECT_YEARS_ACTIVE_QUERY]) {
+    assert.match(
+      query,
+      /array_agg\(DISTINCT py\.model_year[\s\S]*vc\.lifecycle = 'active' AND t\.lifecycle = 'active'/,
+    );
+  }
 });
 
 test('read uses direct years and exports aliases when both tables/columns exist', async () => {

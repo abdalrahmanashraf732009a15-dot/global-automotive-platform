@@ -263,7 +263,12 @@ export function SellPartForm({
             generation: f.generation || undefined,
             engine: f.engine || undefined,
             trim: f.trim || undefined,
-            mountingPosition: f.mountingPosition || guided.mountingPosition || undefined,
+            mountingPosition:
+              f.mountingPosition ||
+              [guided.mountingPosition, guided.mountingAxle, guided.mountingSide]
+                .filter(Boolean)
+                .join(' ') ||
+              undefined,
             isExclusion: f.isExclusion,
             sourceNote: f.sourceNote.trim() || undefined,
           })),

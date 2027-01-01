@@ -1,9 +1,22 @@
 import { execSync } from 'node:child_process';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { assertPhaseGate } from './scripts/phase-gate.mjs';
 import { PREVIEW_ROBOTS_HEADER, isPreviewDeployment } from './scripts/preview-mode.mjs';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+/* A platform build command may call `next build` directly instead of the
+   package script. On a Vercel production/preview deployment (or an explicit
+   public/preview phase anywhere) the phase gate therefore runs while the
+   config loads, before any page is built. Local/private builds keep using
+   the package-script gate and are not forced to declare a phase. */
+if (
+  ['production', 'preview'].includes((process.env.VERCEL_ENV ?? '').trim()) ||
+  ['public', 'preview'].includes((process.env.GAP_PHASE ?? '').trim())
+) {
+  assertPhaseGate();
+}
 
 /**
  * The commit this build was made from. It is exposed twice: as the x-gap-build-sha

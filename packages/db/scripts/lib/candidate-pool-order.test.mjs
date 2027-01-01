@@ -296,3 +296,20 @@ test('brand split, unicode names and non-text impossible docs are handled honest
     /documented resolution/,
   );
 });
+
+test('brandless bare identity collides with the branded model in either order', () => {
+  for (const candidates of [
+    [candidate('Corolla', dims()), candidate('Corolla', dims(), { brand: 'Toyota' })],
+    [candidate('Corolla', dims(), { brand: 'Toyota' }), candidate('Corolla', dims())],
+    [
+      candidate('Altis', dims(), { aliases: ['corolla'] }),
+      candidate('Corolla', dims(), { brand: 'Toyota' }),
+    ],
+    [
+      candidate('Altis', dims(), { slug: 'corolla' }),
+      candidate('Corolla', dims(), { brand: 'Toyota' }),
+    ],
+  ]) {
+    assert.throws(() => orderCandidatePool(candidates, 2), /duplicate candidate identity/);
+  }
+});

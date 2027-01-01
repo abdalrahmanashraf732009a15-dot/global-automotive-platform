@@ -280,3 +280,15 @@ test('build and start run the phase gate explicitly (pnpm skips pre/post scripts
   assert.equal(pkg.scripts.prebuild, undefined);
   assert.equal(pkg.scripts.prestart, undefined);
 });
+
+test('direct next build/start paths also run the phase gate', () => {
+  const config = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
+  const instrumentation = readFileSync(
+    new URL('../src/instrumentation.ts', import.meta.url),
+    'utf8',
+  );
+  assert.match(config, /assertPhaseGate\(\)/);
+  assert.match(config, /VERCEL_ENV/);
+  assert.match(instrumentation, /assertPhaseGate\(\)/);
+  assert.match(instrumentation, /NODE_ENV !== 'production'/);
+});

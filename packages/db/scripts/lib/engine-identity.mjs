@@ -55,7 +55,17 @@ export const shortCode = (text, max = 40) => {
  * Capacity, fuel and aspiration are deliberately absent: they describe an engine, they do
  * not identify one, and two engines that share them must never be merged on that basis.
  */
-const engineIdentity = (r) => `${r.make}|${r.model}|${r.engine?.name ?? r.trim ?? ''}`;
+const legacyEngineIdentity = (r) => `${r.make}|${r.model}|${r.engine?.name ?? r.trim ?? ''}`;
+/* Make/model spelling punctuation and case are not identity («500 X» =
+   «500X», Citroën = Citroen); the engine name keeps its punctuation
+   («1.6L» is not «16L») and folds only case/whitespace. */
+const foldIdentityPart = (value) => slug(value ?? '').replaceAll('-', '');
+const engineIdentity = (r) =>
+  `${foldIdentityPart(r.make)}|${foldIdentityPart(r.model)}|` +
+  `${String(r.engine?.name ?? r.trim ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')}`;
 
 /**
  * The stable, unique import identity of the engine row for a record (0051).
@@ -71,6 +81,14 @@ const engineIdentity = (r) => `${r.make}|${r.model}|${r.engine?.name ?? r.trim ?
  */
 export function engineImportKey(record, sourceSystem) {
   const identity = engineIdentity(record);
+  const stem = legacySlug(identity).slice(0, 40) || 'engine';
+  const hash = createHash('sha256').update(identity).digest('hex').slice(0, 16);
+  return `${sourceSystem}:${stem}-${hash}`;
+}
+
+/** The pre-fold import key, used only to adopt a row an earlier import wrote. */
+export function legacyEngineImportKey(record, sourceSystem) {
+  const identity = legacyEngineIdentity(record);
   const stem = legacySlug(identity).slice(0, 40) || 'engine';
   const hash = createHash('sha256').update(identity).digest('hex').slice(0, 16);
   return `${sourceSystem}:${stem}-${hash}`;

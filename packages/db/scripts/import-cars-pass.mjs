@@ -22,6 +22,7 @@ import {
   slug,
   shortCode,
   engineImportKey,
+  legacyEngineImportKey,
   legacyEngineCode,
   statedEngineCode,
 } from './lib/engine-identity.mjs';
@@ -455,11 +456,18 @@ async function engine(r) {
      one name: refuse instead of silently dropping the second record's
      displacement/cylinders/fuel/code. Unstated fields backfill, stated
      fields never overwrite. */
+  const legacyKey = legacyEngineImportKey(r, SOURCE_SYSTEM);
   const existing = await client.query(
-    `SELECT id, engine_code, name, layout, cylinders, displacement_cc, fuel_type
-       FROM engines WHERE import_key = $1`,
-    [key],
+    `SELECT id, import_key, engine_code, name, layout, cylinders, displacement_cc, fuel_type
+       FROM engines WHERE import_key = ANY($1::text[]) ORDER BY import_key = $2 DESC`,
+    [[key, legacyKey], key],
   );
+  if (existing.rows.length > 1) {
+    throw new Error(
+      `engines: ${existing.rows.length} rows carry the folded/legacy import keys for record ${r.id}; ` +
+        "choosing one is not the importer's decision",
+    );
+  }
   if (existing.rows[0]) {
     const row = existing.rows[0];
     for (const [field, value] of Object.entries(stated)) {
@@ -472,6 +480,7 @@ async function engine(r) {
     }
     await client.query(
       `UPDATE engines SET
+         import_key = $8,
          engine_code = COALESCE(engine_code, $2), name = COALESCE(name, $3),
          layout = COALESCE(layout, $4), cylinders = COALESCE(cylinders, $5),
          displacement_cc = COALESCE(displacement_cc, $6),
@@ -485,6 +494,7 @@ async function engine(r) {
         stated.cylinders,
         stated.displacement_cc,
         stated.fuel_type,
+        key,
       ],
     );
     return row.id;

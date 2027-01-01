@@ -4881,6 +4881,7 @@
             "required": false,
             "in": "query",
             "schema": {
+              "maximum": 1000000,
               "default": 0,
               "type": "number"
             }
@@ -5905,6 +5906,7 @@
             "in": "query",
             "schema": {
               "minimum": 0,
+              "maximum": 1000000,
               "default": 0,
               "type": "number"
             }

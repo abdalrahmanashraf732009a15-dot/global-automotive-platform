@@ -17,7 +17,7 @@ export class ReviewListQuery {
   @IsOptional() @IsString() @MaxLength(40) status?: string;
   /** Substring of the row's label. Case-insensitive. */
   @IsOptional() @IsString() @MaxLength(120) q?: string;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = PAGE.page;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = PAGE.page;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = PAGE.pageSize;
 }
 
@@ -27,35 +27,35 @@ export class AuditQuery {
   /** Reviewer id as the trigger recorded it (the actor's user id). */
   @IsOptional() @IsUUID() reviewer?: string;
   @IsOptional() @IsUUID() recordId?: string;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = PAGE.page;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = PAGE.page;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = PAGE.pageSize;
 }
 
 export class AuditActionsQuery {
   @IsOptional() @IsString() @MaxLength(60) action?: string;
   @IsOptional() @IsUUID() actor?: string;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = PAGE.page;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = PAGE.page;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = PAGE.pageSize;
 }
 
 export class CompaniesQuery {
   @IsOptional() @IsString() @MaxLength(120) search?: string;
   @IsOptional() @IsIn(['active', 'inactive']) status?: 'active' | 'inactive';
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = PAGE.page;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = PAGE.page;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = PAGE.pageSize;
 }
 
 export class ImagesQuery {
   @IsOptional() @IsIn(['displayed', 'not_displayed']) display?: 'displayed' | 'not_displayed';
   @IsOptional() @IsString() @MaxLength(120) search?: string;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = PAGE.page;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = PAGE.page;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = PAGE.pageSize;
 }
 
 export class Models3dQuery {
   @IsOptional() @IsIn(['draft', 'in_review', 'published', 'archived']) status?: string;
   @IsOptional() @IsString() @MaxLength(120) search?: string;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = PAGE.page;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = PAGE.page;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = PAGE.pageSize;
 }
 

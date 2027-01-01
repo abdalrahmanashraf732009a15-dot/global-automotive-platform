@@ -906,8 +906,21 @@
       "colCreated": "تاريخ الإنشاء",
       "colActions": "إجراءات",
       "colReports": "بلاغات مفتوحة",
-      "reportsTitle": "بلاغات المجتمع المفتوحة",
-      "reportsEmpty": "لا توجد بلاغات مفتوحة.",
+      "reportsTitle": "بلاغات المجتمع",
+      "reportsEmpty": "لا توجد بلاغات بهذه الحالة.",
+      "reportFilterStatus": "حالة البلاغ",
+      "reportStatus": {
+        "open": "مفتوح",
+        "resolved": "تم التعامل",
+        "dismissed": "مرفوض"
+      },
+      "reportNumber": "رقم البلاغ",
+      "copyReportNumber": "نسخ الرقم",
+      "copied": "اتنسخ",
+      "resolution": "الحسم",
+      "resolvedBy": "حسمه",
+      "resolvedAt": "وقت الحسم",
+      "openPost": "فتح المنشور",
       "colReportReason": "سبب البلاغ",
       "colReportedPost": "المنشور المُبلَّغ عنه",
       "reportAction": {
@@ -1791,6 +1804,9 @@
       "source": "المصدر",
       "verifiedAt": "آخر تحقق",
       "openMap": "فتح على الخريطة",
+      "directions": "الاتجاهات",
+      "copyAddress": "نسخ العنوان",
+      "copied": "اتنسخ",
       "related": "ورش ذات صلة",
       "notStated": "غير مذكور في المصدر"
     },

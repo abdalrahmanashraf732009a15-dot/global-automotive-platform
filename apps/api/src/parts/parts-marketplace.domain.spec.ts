@@ -6,6 +6,7 @@ import {
   completenessScore,
   confirmAvailability,
   expandSynonyms,
+  guidedMountingPosition,
   isOfferExpired,
   normalizeGuidedFields,
   normalizePartNumber,
@@ -148,6 +149,13 @@ describe('completeness', () => {
     const without = completenessScore({ ...baseOffer, photos: [] });
     expect(completenessScore(baseOffer)).toBeGreaterThan(without);
   });
+  it('gives unreviewed dealer text no completeness or ranking points', () => {
+    const bare = { ...baseOffer, description: null, notes: null };
+    expect(completenessScore({ ...bare, description: 'يركب على كورولا أكيد' })).toBe(
+      completenessScore(bare),
+    );
+    expect(completenessScore({ ...bare, notes: 'توافق مؤكد OEM' })).toBe(completenessScore(bare));
+  });
   it('gives unreviewed dealer fitments no completeness or ranking points', () => {
     expect(completenessScore({ ...baseOffer, fitments: [] })).toBe(completenessScore(baseOffer));
     expect(
@@ -230,6 +238,31 @@ describe('submission gate details', () => {
         fitments: [{ carBrand: 'Honda', carModel: 'Accord', mountingPosition: 'خلفي' }],
       }).errors.join(' '),
     ).toMatch(/contradicts/);
+  });
+  it('two-axis mounting types keep axle and side as separate fields', () => {
+    const shock = {
+      ...baseOffer,
+      partTypeCode: 'shock-absorber',
+      guidedFields: { mountingAxle: 'أمامي', mountingSide: 'يمين' },
+    };
+    expect(checkSubmission(shock).ok).toBe(true);
+    expect(guidedMountingPosition('shock-absorber', shock.guidedFields)).toBe('أمامي يمين');
+    expect(
+      checkSubmission({ ...shock, guidedFields: { mountingAxle: 'أمامي' } }).errors.join(' '),
+    ).toMatch(/mounting position/);
+    expect(
+      checkSubmission({
+        ...shock,
+        fitments: [{ carBrand: 'Honda', carModel: 'Accord', mountingPosition: 'خلفي يمين' }],
+      }).errors.join(' '),
+    ).toMatch(/contradicts/);
+    /* A stored legacy composite reads back into the two declared axes. */
+    expect(
+      normalizeGuidedFields('shock-absorber', { mountingPosition: 'أمامي يمين' }).values,
+    ).toEqual({ mountingAxle: 'أمامي', mountingSide: 'يمين' });
+    expect(
+      checkSubmission({ ...shock, guidedFields: { mountingPosition: 'front right' } }).ok,
+    ).toBe(true);
   });
   it('refuses invented guided fields and a zero quantity', () => {
     const invented = {

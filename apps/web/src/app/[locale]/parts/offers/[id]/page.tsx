@@ -292,8 +292,16 @@ export default async function PartOfferPage({
               {detail.otherOffersForSamePart.map((other, i) => (
                 <li key={i}>
                   <Link href={`/${locale}/parts/offers/${s(other.id)}`}>
-                    {s(other.dealer_name)} · {s(other.city)} · {s(other.price_amount)}{' '}
+                    {s(other.dealer_name)} · {s(other.city)} ·{' '}
+                    {s(other.condition) === 'used' ? t('used') : t('new')} · {s(other.price_amount)}{' '}
                     {s(other.currency_code) === 'EGP' ? t('currencyEgp') : s(other.currency_code)} ·{' '}
+                    {s(other.expires_at)
+                      ? `${t('expires', {
+                          date: new Date(String(other.expires_at)).toLocaleDateString(
+                            locale === 'ar' ? 'ar-EG' : 'en-GB',
+                          ),
+                        })} · `
+                      : ''}
                     {t('completeness', { score: Number(other.completeness ?? 0) })} ·{' '}
                     {trustLabel(other.trustLevel)}
                     {Number(other.unreviewed_fitment_count ?? 0) > 0

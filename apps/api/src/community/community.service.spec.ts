@@ -84,6 +84,9 @@ describe('CommunityService', () => {
     });
     expect(calls.at(-2)?.[1]).toEqual([2, 0]);
     await expect(svc.feed('top', 500, -3)).resolves.toMatchObject({ limit: 100, offset: 0 });
+    await expect(svc.feed('new', 30, Number.MAX_SAFE_INTEGER)).resolves.toMatchObject({
+      offset: 1_000_000,
+    });
   });
   it('reads one post for the detail page without leaking user_id', async () => {
     await expect(svc.post('p1')).resolves.toMatchObject({ id: 'p1' });

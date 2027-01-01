@@ -14,7 +14,7 @@ import {
 } from 'class-validator';
 
 export class ListUsersQuery {
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = 1;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = 25;
   @IsOptional() @IsString() @MaxLength(320) search?: string;
   @IsOptional() @IsString() @MaxLength(30) role?: string;
@@ -32,7 +32,7 @@ export class SetRolesDto {
 export class ModerationListQuery {
   @IsOptional() @IsIn(['post', 'comment']) type?: 'post' | 'comment';
   @IsOptional() @IsString() @MaxLength(20) status?: string;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = 1;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = 25;
 }
 
@@ -124,7 +124,7 @@ export type ReportResolution = (typeof REPORT_RESOLUTIONS)[number];
 
 export class ReportListQuery {
   @IsOptional() @IsIn(['open', ...REPORT_RESOLUTIONS]) status?: 'open' | ReportResolution;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = 1;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = 25;
 }
 

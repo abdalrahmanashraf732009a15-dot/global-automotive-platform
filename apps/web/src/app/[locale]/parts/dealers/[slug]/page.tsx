@@ -112,7 +112,15 @@ export default async function PartDealerPage({
                   {s(offer.price_amount)}{' '}
                   {s(offer.currency_code) === 'EGP' ? t('currencyEgp') : s(offer.currency_code)}
                 </strong>{' '}
-                · {t('completeness', { score: Number(offer.completeness ?? 0) })} ·{' '}
+                · {s(offer.condition) === 'used' ? t('used') : t('new')} ·{' '}
+                {s(offer.expires_at)
+                  ? `${t('expires', {
+                      date: new Date(String(offer.expires_at)).toLocaleDateString(
+                        locale === 'ar' ? 'ar-EG' : 'en-GB',
+                      ),
+                    })} · `
+                  : ''}
+                {t('completeness', { score: Number(offer.completeness ?? 0) })} ·{' '}
                 {trustLabel(offer.trustLevel)}
                 {Number(offer.unreviewed_fitment_count ?? 0) > 0
                   ? ` · ${t('unreviewedFitmentsShort')}`

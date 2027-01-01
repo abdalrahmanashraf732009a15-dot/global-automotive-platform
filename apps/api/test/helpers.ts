@@ -26,6 +26,7 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
   return {
     port: 0,
     phase: 'private',
+    productionRuntime: false,
     publicRegistrationOpen: false,
     databaseUrl: process.env.TEST_DATABASE_URL as string,
     databasePoolMax: 10,

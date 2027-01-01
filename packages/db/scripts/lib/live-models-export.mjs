@@ -25,7 +25,7 @@ const modelColumns = (activeOnly) => `
          m.body_style, m.segment, m.status::text AS status,
          COALESCE(
            array_agg(DISTINCT py.model_year ORDER BY py.model_year)
-             FILTER (WHERE py.model_year IS NOT NULL),
+             FILTER (WHERE py.model_year IS NOT NULL AND vc.id IS NOT NULL${activeOnly ? " AND vc.lifecycle = 'active' AND t.lifecycle = 'active'" : ''}),
            ARRAY[]::integer[]
          ) AS years,
          count(DISTINCT vc.id)${activeOnly ? " FILTER (WHERE vc.lifecycle = 'active' AND t.lifecycle = 'active')" : ''}::int AS configurations,

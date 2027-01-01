@@ -46,7 +46,7 @@ export class PenaltyListQuery {
   @IsOptional() @IsUUID() userId?: string;
   @IsOptional() @IsIn(['active', 'expired', 'revoked', 'all']) status?:
     'active' | 'expired' | 'revoked' | 'all';
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = 1;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = 25;
 }
 
@@ -125,7 +125,7 @@ export class CreateOfferReportDto {
 export class OfferReportListQuery {
   @IsOptional() @IsIn(['open', 'resolved', 'dismissed']) status?: 'open' | 'resolved' | 'dismissed';
   @IsOptional() @IsUUID() offerId?: string;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = 1;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = 25;
 }
 

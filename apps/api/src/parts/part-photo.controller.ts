@@ -95,7 +95,14 @@ export class PartPhotoController {
       const candidates = await this.db.query<{ url: string; live: boolean }>(
         `SELECT ph.url,
                 (o.status = 'published' AND o.expires_at > now()
-                 AND s.status = 'approved') AS live
+                 AND s.status = 'approved'
+                 AND NOT EXISTS (
+                   SELECT 1 FROM user_penalties up
+                    WHERE up.user_id = s.user_id
+                      AND up.level IN ('suspend', 'ban')
+                      AND up.revoked_at IS NULL
+                      AND up.starts_at <= now()
+                      AND (up.expires_at IS NULL OR up.expires_at > now()))) AS live
            FROM part_offer_photos ph
            JOIN part_offers o ON o.id = ph.offer_id
            JOIN sellers s ON s.id = o.seller_id

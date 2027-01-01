@@ -139,7 +139,7 @@ export class SearchOffersDto {
   @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) city?: string;
   @IsOptional() @IsIn(['new', 'used']) condition?: 'new' | 'used';
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) take?: number;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(0) skip?: number;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(0) @Max(1_000_000) skip?: number;
 }
 
 export class ReviewOfferDto {

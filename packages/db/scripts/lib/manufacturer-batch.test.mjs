@@ -265,6 +265,8 @@ test('qualified or contradictory power and alternative engines state nothing inv
     '~200 hp',
     '200 hp minimum',
     '200 hp or so',
+    '≥200 hp',
+    '≈200 hp',
     '200 hp, 100 kW',
   ]) {
     const broken = structuredClone(batch);
@@ -315,7 +317,7 @@ test('accented and unaccented spellings of one make/model are one identity', () 
   b.make = 'Citroen';
   b.model = 'C3';
   dup.ready = [a, b];
-  assert.throws(() => convertManufacturerBatch(dup), /same id citroen-c3-2026/);
+  assert.throws(() => convertManufacturerBatch(dup), /one folded identity Citroen C3 2026/);
 });
 
 test('a held record with missing year or trim still blocks the ready twin', () => {
@@ -389,4 +391,52 @@ test('held model/trim split and unstated ready trim cannot bypass the gate', () 
   const malformed = structuredClone(ready);
   malformed.partial = [{ make: {}, model: 'Tipo', year: ready.ready[0].year }];
   assert.throws(() => convertManufacturerBatch(malformed), /held record in partial/);
+});
+
+test('negated fuel/hybrid and trim names state no invented fact', () => {
+  const cases = [
+    ['without diesel, petrol', 'petrol', null],
+    ['petrol without hybrid', 'petrol', null],
+    ['petrol engine with electric motor', 'petrol', true],
+    ['1.6L petrol', 'petrol', null],
+  ];
+  for (const [engine, fuel, hybrid] of cases) {
+    const broken = structuredClone(batch);
+    broken.ready = [structuredClone(broken.ready[0])];
+    broken.ready[0].engine = engine;
+    broken.ready[0].trim = 'Hybrid';
+    const car = convertManufacturerBatch(broken).file.cars[0];
+    assert.equal(car.engine.fuel_type, fuel, engine);
+    assert.equal(car.engine.hybrid, hybrid, engine);
+  }
+});
+
+test('ready folded duplicates and held ranges/splits cannot bypass identity', () => {
+  const dup = structuredClone(batch);
+  const a = structuredClone(dup.ready[0]);
+  a.make = 'Fiat';
+  a.model = '500 X';
+  a.trim = 'Life';
+  const b = structuredClone(a);
+  b.model = '500X';
+  dup.ready = [a, b];
+  assert.throws(() => convertManufacturerBatch(dup), /one folded identity/);
+
+  const heldRange = structuredClone(batch);
+  heldRange.ready = [structuredClone(heldRange.ready[0])];
+  heldRange.ready[0].year = 2022;
+  heldRange.partial = [
+    { make: heldRange.ready[0].make, model: heldRange.ready[0].model, year: '2022-2023' },
+  ];
+  assert.throws(() => convertManufacturerBatch(heldRange), /also appears in partial/);
+
+  const heldSplit = structuredClone(batch);
+  heldSplit.ready = [structuredClone(heldSplit.ready[0])];
+  heldSplit.ready[0].make = 'Fiat';
+  heldSplit.ready[0].model = 'Tipo Hybrid';
+  heldSplit.ready[0].trim = 'Life';
+  heldSplit.partial = [
+    { make: 'Fiat', model: 'Tipo', trim: 'Hybrid', year: heldSplit.ready[0].year },
+  ];
+  assert.throws(() => convertManufacturerBatch(heldSplit), /also appears in partial/);
 });

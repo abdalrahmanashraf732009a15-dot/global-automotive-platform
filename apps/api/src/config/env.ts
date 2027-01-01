@@ -35,6 +35,8 @@ export interface AppConfig {
    * assertPhaseAllowed is what refuses a phase; this field is what the process reports.
    */
   phase: Phase;
+  /** True for a production runtime/deployment, whatever phase label it carries. */
+  productionRuntime: boolean;
   /**
    * Whether public registration is switched on (META-011 preview mode). Closed unless
    * PUBLIC_REGISTRATION=open on a non-production deployment; production is
@@ -125,9 +127,9 @@ export interface AppConfig {
   /**
    * Bearer token a scraper must present to read `/metrics` (META-011 item 8).
    *
-   * Null is a supported state, not a misconfiguration: it keeps the documented open scrape
-   * path in ops/monitoring/prometheus.yml working. Setting it turns the gate on for the API
-   * and requires the scraper to be configured with the same value.
+   * Null keeps the documented open scrape path only for local development.
+   * Production/preview/public runtimes fail closed without it; setting it
+   * requires the scraper to be configured with the same value.
    */
   metricsScrapeToken: string | null;
   /**
@@ -179,8 +181,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     );
   }
   return {
-    port: Number(env.API_PORT ?? 4000),
+    port: intRange('API_PORT', env.API_PORT, 4000, 1, 65535),
     phase,
+    productionRuntime:
+      (env.NODE_ENV ?? '').trim().toLowerCase() === 'production' ||
+      (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production',
     publicRegistrationOpen: publicRegistrationOpen(env),
     databaseUrl: databaseUrl || 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
     databasePoolMax: intRange('DATABASE_POOL_MAX', env.DATABASE_POOL_MAX, 10, 1, 100),
@@ -192,7 +197,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     cookieSecure: env.COOKIE_SECURE !== 'false',
     accessTtlSeconds: 15 * 60,
     refreshTtlDays: 30,
-    rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE ?? 60),
+    rateLimitPerMinute: intAtLeast('RATE_LIMIT_PER_MINUTE', env.RATE_LIMIT_PER_MINUTE, 60, 1),
     securityRateLimitPerMinute: intAtLeast(
       'SECURITY_RATE_LIMIT_PER_MINUTE',
       env.SECURITY_RATE_LIMIT_PER_MINUTE,

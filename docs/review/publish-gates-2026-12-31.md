@@ -822,3 +822,39 @@ the actual 595 export, absent designs 02/13 and the favorites half of
 10, newsletter ownership proof, fitment staging provenance, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `539fbfed`): a known part-photo URL now follows the
+seller-penalty gate, so a suspended/banned dealer's previously published
+photo is no longer publicly servable while the offer itself is hidden
+(owner/admin preview remains). Metrics fail closed without a scrape token
+in every production runtime, including one declared private; `API_PORT`
+and `RATE_LIMIT_PER_MINUTE` are validated at boot instead of becoming
+`NaN`; community/catalogue/parts offsets and admin/moderation pages are
+bounded before PostgreSQL sees them. The web phase gate is shared by the package script, `next.config.ts` on Vercel/public/preview builds, and production server startup, so a direct `next build`/`next start` cannot bypass it. Two-axis mounting types (shock
+absorbers, control arms) keep axle and side as separate directed fields,
+the fitment stores the composite («أمامي يمين»), buyer mounting filters
+match token-exact components, and stored legacy composites read back into
+the two axes. Unreviewed dealer description/notes text earns no
+completeness or ranking points, so a compatibility claim written there
+cannot outrank an equal-trust offer. Approved designs: moderation (16)
+gains a report-status filter, report number/copy, resolution
+by/at/reason/comment, post and penalize-author links, and open-only
+actions; workshop detail (06) preserves multiline hours, links
+directions instead of a maps search, and copies the address; the offline
+bar (12) retries by reloading the requested page; dealer page (07) and
+sibling offers (05) show condition and expiry the API already returned.
+Manufacturer batches refuse qualified power symbols (`≥`/`≈`), negated
+fuel/hybrid forms and trim-name hybrid claims, ready folded duplicates,
+and held year-range/model-trim-split bypasses; engine import identity
+folds make/model spelling with legacy-key adoption and trim lookup folds
+case. Candidate-pool brandless bare identity collides with the branded
+model in either order while Renault/Dacia Duster stay distinct, and the
+595 export lists a model year only where a counted (active, when the
+lifecycle chain applies) configuration exists. Unreviewed compatibility
+still never displays as confirmed and never satisfies the buyer car
+filter, approval, or ranking. Still open: exact-head CI, publishing
+settings, production facts, migrations 0055-0070, GLB disposition,
+visual/moderation preview, the actual 595 export, absent designs 02/13
+and the favorites half of 10, newsletter ownership proof, fitment staging
+provenance, and reviewer merge/publish approval. No batch 184, no
+pending-ten import, no merge/publish.

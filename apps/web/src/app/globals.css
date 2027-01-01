@@ -7591,6 +7591,7 @@ body:has(.car-provenance) .site-foot {
 .ws-detail-facts dd {
   margin: 2px 0 0;
   overflow-wrap: anywhere;
+  white-space: pre-line;
   color: var(--gap-navy-800);
 }
 .ws-detail-actions {

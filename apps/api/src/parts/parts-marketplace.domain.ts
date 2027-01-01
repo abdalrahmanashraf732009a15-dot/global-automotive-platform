@@ -57,8 +57,26 @@ const f = (
 
 const position = (suggestions: string[]) =>
   f('mountingPosition', 'مكان التركيب', 'Mounting position', suggestions, true);
-const axle = () => position(['أمامي', 'خلفي', 'أمامي وخلفي']);
-const side = () => position(['يمين', 'شمال', 'يمين وشمال']);
+/* Two-axis types (shock absorbers, control arms) carry axle and side as
+   separate directed fields. Sharing one key made the sell form overwrite
+   «أمامي» with «يمين» (and vice versa), so a front-right part could not be
+   entered at all. The fitment row still stores one composite position. */
+const axle = () =>
+  f(
+    'mountingAxle',
+    'مكان التركيب — أمامي/خلفي',
+    'Mounting axle',
+    ['أمامي', 'خلفي', 'أمامي وخلفي'],
+    true,
+  );
+const side = () =>
+  f(
+    'mountingSide',
+    'مكان التركيب — يمين/شمال',
+    'Mounting side',
+    ['يمين', 'شمال', 'يمين وشمال'],
+    true,
+  );
 
 /** 24 part types — the basic filter list (spec: 17+). */
 export const PART_TYPES: PartType[] = [
@@ -386,7 +404,26 @@ export function normalizeGuidedFields(
   const allowed = new Set((type?.guidedFields ?? []).map((field) => field.key));
   const values: Record<string, string> = {};
   const errors: string[] = [];
+  let legacyMounting: string | null = null;
   for (const [key, raw] of Object.entries(input ?? {})) {
+    if (key === 'mountingPosition' && !allowed.has(key) && type) {
+      /* Stored definitions from before the two-axis split carry one
+         composite mountingPosition. It is read back into the declared
+         axle/side fields instead of becoming an unknown-field refusal on
+         every stored-offer recheck. */
+      if (raw != null && typeof raw !== 'string') {
+        errors.push('guided field mountingPosition must be text');
+        continue;
+      }
+      const value = (raw ?? '').trim();
+      if (!value) continue;
+      if (value.length > GUIDED_FIELD_VALUE_MAX) {
+        errors.push('guided field mountingPosition is too long');
+        continue;
+      }
+      legacyMounting = value;
+      continue;
+    }
     if (!allowed.has(key)) {
       errors.push(`unknown guided field for this part type: ${key}`);
       continue;
@@ -403,7 +440,58 @@ export function normalizeGuidedFields(
     }
     values[key] = value;
   }
+  if (legacyMounting && type) {
+    const components = mountingComponents(legacyMounting);
+    for (const field of type.guidedFields.filter((g) => g.mounting)) {
+      const derived =
+        field.key === 'mountingAxle'
+          ? components.axle
+          : field.key === 'mountingSide'
+            ? components.side
+            : null;
+      if (!derived) {
+        errors.push(`legacy mounting position does not state ${field.key}: ${legacyMounting}`);
+      } else if (values[field.key] && normalizeText(values[field.key]) !== normalizeText(derived)) {
+        errors.push(`guided ${field.key} contradicts the legacy mounting position`);
+      } else {
+        values[field.key] = derived;
+      }
+    }
+  }
   return { values, errors };
+}
+
+/** Canonical axle/side components stated by a mounting-position value. */
+export function mountingComponents(value: string | null | undefined): {
+  axle: string | null;
+  side: string | null;
+} {
+  const tokens = new Set(
+    normalizeText(value ?? '')
+      .split(/\s+/)
+      .filter(Boolean),
+  );
+  const front = tokens.has('امامي') || tokens.has('front');
+  const rear = tokens.has('خلفي') || tokens.has('rear');
+  const right = tokens.has('يمين') || tokens.has('right');
+  const left = tokens.has('شمال') || tokens.has('يسار') || tokens.has('left');
+  return {
+    axle: front && rear ? 'أمامي وخلفي' : front ? 'أمامي' : rear ? 'خلفي' : null,
+    side: right && left ? 'يمين وشمال' : right ? 'يمين' : left ? 'شمال' : null,
+  };
+}
+
+/** The one composite mounting position a fitment row stores. */
+export function guidedMountingPosition(
+  partTypeCode: string,
+  guidedFields: Record<string, unknown> | null | undefined,
+): string | undefined {
+  const { values } = normalizeGuidedFields(partTypeCode, guidedFields);
+  const composite = [values.mountingPosition, values.mountingAxle, values.mountingSide]
+    .filter(Boolean)
+    .join(' ')
+    .trim();
+  return composite || undefined;
 }
 
 /** Fold Arabic/Latin text for matching: alefs, ta marbuta, diacritics, case. */
@@ -587,16 +675,19 @@ export function completenessScore(offer: OfferDraft): number {
   if (has(offer.marketName)) score += 8;
   if (has(offer.manufacturer)) score += 8;
   if (has(offer.partModel)) score += 6;
-  if (normalizePartNumber(offer.manufacturerNumber ?? '')) score += 10;
-  if (normalizePartNumber(offer.oemNumber ?? '')) score += 8;
-  if ((offer.alternateNumbers ?? []).some((n) => normalizePartNumber(n ?? ''))) score += 4;
-  if (has(offer.countryOfOrigin)) score += 3;
-  if (offer.manufactureYear) score += 3;
-  if (has(offer.description)) score += 5;
-  if (has(offer.notes)) score += 2;
+  if (normalizePartNumber(offer.manufacturerNumber ?? '')) score += 12;
+  if (normalizePartNumber(offer.oemNumber ?? '')) score += 10;
+  if ((offer.alternateNumbers ?? []).some((n) => normalizePartNumber(n ?? ''))) score += 5;
+  if (has(offer.countryOfOrigin)) score += 4;
+  if (offer.manufactureYear) score += 4;
+  /* Description/notes/other-fitments are unreviewed dealer text. A
+     compatibility claim written there («يركب على كورولا») must not buy
+     completeness or search ranking; only reviewed compatibility affects
+     trust, through the separate trust rank. */
   const type = partTypeByCode(offer.partTypeCode);
   if (type && type.guidedFields.length) {
-    const filled = type.guidedFields.filter((g) => has(offer.guidedFields?.[g.key])).length;
+    const guided = normalizeGuidedFields(offer.partTypeCode, offer.guidedFields).values;
+    const filled = type.guidedFields.filter((g) => has(guided[g.key])).length;
     score += Math.round((filled / type.guidedFields.length) * 10);
   }
   const photos = offer.photos ?? [];
@@ -689,26 +780,57 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
      never satisfy that filter and shows no position, so it may not enter
      review. The guided field or every named fitment may carry it. */
   const type = partTypeByCode(offer.partTypeCode);
-  if (type?.guidedFields.some((g) => g.mounting)) {
-    const guided = has(offer.guidedFields?.mountingPosition);
+  const guidedNormalization = normalizeGuidedFields(offer.partTypeCode, offer.guidedFields);
+  const mountingFields = type?.guidedFields.filter((g) => g.mounting) ?? [];
+  if (mountingFields.length) {
+    const guidedValues = guidedNormalization.values;
+    const guidedComplete = mountingFields.every((g) => has(guidedValues[g.key]));
     const fitments = (offer.fitments ?? []) as {
       mountingPosition?: unknown;
       isExclusion?: unknown;
     }[];
     const named = fitments.filter((fit) => fit && !fit.isExclusion);
-    const everyFitment = named.length > 0 && named.every((fit) => has(fit.mountingPosition));
-    if (!guided && !everyFitment) errors.push('mounting position is required for this part type');
-    if (
-      guided &&
-      named.some(
-        (fit) =>
-          has(fit.mountingPosition) &&
-          normalizeText(String(fit.mountingPosition)) !==
-            normalizeText(String(offer.guidedFields?.mountingPosition)),
+    /* A fitment composite covers an axis only when it states that axis:
+       «أمامي» alone does not prove the side of a shock absorber. */
+    const covers = (value: unknown) =>
+      has(value) &&
+      mountingFields.every((g) => {
+        if (g.key === 'mountingAxle') return Boolean(mountingComponents(String(value)).axle);
+        if (g.key === 'mountingSide') return Boolean(mountingComponents(String(value)).side);
+        return true;
+      });
+    const everyFitment = named.length > 0 && named.every((fit) => covers(fit.mountingPosition));
+    if (!guidedComplete && !everyFitment)
+      errors.push('mounting position is required for this part type');
+    const guidedComponents = mountingComponents(
+      guidedMountingPosition(offer.partTypeCode, offer.guidedFields),
+    );
+    const contradicts = named.some((fit) => {
+      if (!has(fit.mountingPosition)) return false;
+      const fitComponents = mountingComponents(String(fit.mountingPosition));
+      if (
+        guidedComponents.axle &&
+        fitComponents.axle &&
+        normalizeText(guidedComponents.axle) !== normalizeText(fitComponents.axle)
       )
-    ) {
+        return true;
+      if (
+        guidedComponents.side &&
+        fitComponents.side &&
+        normalizeText(guidedComponents.side) !== normalizeText(fitComponents.side)
+      )
+        return true;
+      /* One-axis types keep the exact-position contradiction rule. */
+      return (
+        mountingFields.length === 1 &&
+        mountingFields[0].key === 'mountingPosition' &&
+        has(guidedValues.mountingPosition) &&
+        normalizeText(String(fit.mountingPosition)) !==
+          normalizeText(String(guidedValues.mountingPosition))
+      );
+    });
+    if (contradicts)
       errors.push('guided mounting position contradicts a fitment mounting position');
-    }
   }
   for (const fit of (offer.fitments ?? []) as { yearFrom?: unknown; yearTo?: unknown }[]) {
     const from = Number(fit?.yearFrom);
@@ -724,7 +846,7 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
     )
       errors.push('fitment year range is reversed');
   }
-  errors.push(...normalizeGuidedFields(offer.partTypeCode, offer.guidedFields).errors);
+  errors.push(...guidedNormalization.errors);
   if (
     offer.quantity === undefined ||
     offer.quantity === null ||

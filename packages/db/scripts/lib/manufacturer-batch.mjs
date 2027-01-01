@@ -107,7 +107,7 @@ function parsePower(text, id) {
     /\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b\s*(?:approx\w*|around|circa|estimated?|minimum|maximum|or so)\b/i.test(
       text,
     ) ||
-    /[<>]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
+    /[<>≤≥≈~]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
     /\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)?\s+(?:to|or)\s+\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(
       text,
     )
@@ -213,17 +213,28 @@ function parseEngine(record) {
        (it used to fall to null and be reported missing though stated). */
     fuel_type: (() => {
       const cleaned = text
-        .replace(/\b(?:non|not|anti|no)[-\s]?(?:petrol|gasoline|diesel|electric|hydrogen)\b/gi, '')
+        .replace(
+          /\b(?:non|not|anti|no|without)[-\s]?(?:petrol|gasoline|diesel|electric|hydrogen)\b/gi,
+          '',
+        )
         .replace(/\b(?:petrol|gasoline|diesel|electric|hydrogen)-free\b/gi, '');
-      if (/\bdiesel\b/i.test(cleaned)) return 'diesel';
-      if (/\bhydrogen\b/i.test(cleaned)) return 'hydrogen';
-      if (/\belectric\b/i.test(cleaned)) return 'electric';
-      if (/petrol|gasoline/i.test(cleaned)) return 'petrol';
-      return null;
+      const stated = [
+        /\bdiesel\b/i.test(cleaned) ? 'diesel' : null,
+        /\bhydrogen\b/i.test(cleaned) ? 'hydrogen' : null,
+        /\belectric\b/i.test(cleaned) ? 'electric' : null,
+        /petrol|gasoline/i.test(cleaned) ? 'petrol' : null,
+      ].filter(Boolean);
+      /* A petrol engine with an electric motor is a petrol hybrid, not an
+         electric car. Any other mixture states no single fuel. */
+      if (stated.includes('petrol') && /electric motor|e-motor|hybrid/i.test(cleaned))
+        return 'petrol';
+      return stated.length === 1 ? stated[0] : null;
     })(),
-    hybrid: /hybrid|e-motor/i.test(
-      `${text} ${record.trim ?? ''}`
-        .replace(/\b(?:non|not|anti|no)[-\s]?hybrid\b/gi, '')
+    /* The engine text states hybrid; a trim merely named Hybrid is a name,
+       not a drivetrain fact (the same rule as xDrive in the header). */
+    hybrid: /hybrid|e-motor|electric motor/i.test(
+      text
+        .replace(/\b(?:non|not|anti|no|without)[-\s]?hybrid\b/gi, '')
         .replace(/\bhybrid-free\b/gi, ''),
     )
       ? true
@@ -424,11 +435,24 @@ export function convertManufacturerBatch(batch) {
       held.push({ record, key });
     }
   }
+  const tokensOf = (value) =>
+    slug(String(value ?? '').trim())
+      .split('-')
+      .filter(Boolean);
   const heldKeyFor = (record) => {
     for (const { record: heldRecord, key } of held) {
       if (partOf(heldRecord.make) !== partOf(record.make)) continue;
-      if (!missingPart(heldRecord.year) && partOf(heldRecord.year) !== partOf(record.year))
-        continue;
+      if (!missingPart(heldRecord.year) && partOf(heldRecord.year) !== partOf(record.year)) {
+        /* A held year range («2022-2023») holds every year inside it. */
+        const years =
+          String(heldRecord.year)
+            .match(/\b(?:19|20)\d{2}\b/g)
+            ?.map(Number) ?? [];
+        const readyYear = Number(record.year);
+        const inRange =
+          years.length >= 2 && readyYear >= Math.min(...years) && readyYear <= Math.max(...years);
+        if (!inRange) continue;
+      }
       /* Model/trim split is spelling, not identity: held "Tipo Hybrid"
          (no trim) blocks ready Tipo + Hybrid, and held Tipo + Hybrid
          blocks a ready Tipo whose trim is unstated (it may be that trim). */
@@ -436,11 +460,26 @@ export function convertManufacturerBatch(batch) {
       const readyModel = partOf(record.model);
       const heldTrim = missingPart(heldRecord.trim) ? '' : partOf(heldRecord.trim);
       const readyTrim = missingPart(record.trim) ? '' : partOf(record.trim);
-      const sameIdentity = !heldTrim
-        ? heldModel === readyModel || heldModel === readyModel + readyTrim
-        : !readyTrim
-          ? heldModel === readyModel || heldModel + heldTrim === readyModel
-          : heldModel + heldTrim === readyModel + readyTrim;
+      const heldTokens = [
+        ...tokensOf(heldRecord.model),
+        ...(missingPart(heldRecord.trim) ? [] : tokensOf(heldRecord.trim)),
+      ];
+      const readyTokens = [
+        ...tokensOf(record.model),
+        ...(missingPart(record.trim) ? [] : tokensOf(record.trim)),
+      ];
+      const prefix = (a, b) => a.length <= b.length && a.every((token, i) => token === b[i]);
+      /* Model/trim split is spelling: held Tipo + Hybrid also blocks ready
+         Tipo Hybrid + Life, and a held configuration blocks its ready
+         extension. Prefix overlap is held, never silently converted. */
+      const sameIdentity =
+        heldModel + heldTrim === readyModel + readyTrim ||
+        /* Prefix overlap only where a trim is stated on some side: held
+           Accent RB (a different generation, no trim) must not block the
+           documented Accent, while held Tipo + Hybrid blocks Tipo Hybrid
+           + Life. */
+        ((prefix(heldTokens, readyTokens) || prefix(readyTokens, heldTokens)) &&
+          Boolean(heldTrim || readyTrim));
       if (!sameIdentity) continue;
       return key;
     }
@@ -456,6 +495,16 @@ export function convertManufacturerBatch(batch) {
     }
   }
   const cars = batch.ready.map((record) => convertRecord(record, batch));
+  const foldedIdentities = new Set();
+  for (const record of batch.ready) {
+    const identity = `${partOf(record.make)}/${partOf(record.model)}${partOf(record.trim)}/${record.year}`;
+    if (foldedIdentities.has(identity)) {
+      throw new Error(
+        `manufacturer batch: two ready records are one folded identity ${record.make} ${record.model} ${record.year}`,
+      );
+    }
+    foldedIdentities.add(identity);
+  }
   const ids = new Set();
   for (const car of cars) {
     if (ids.has(car.id)) {

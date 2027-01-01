@@ -13,7 +13,7 @@ import { useEffect, useState } from 'react';
  * It starts hidden and only reads navigator.onLine after mount, so the server
  * HTML and the first client render agree.
  */
-export function OfflineNotice({ message }: { message: string }) {
+export function OfflineNotice({ message, retryLabel }: { message: string; retryLabel: string }) {
   const [offline, setOffline] = useState(false);
 
   useEffect(() => {
@@ -48,6 +48,9 @@ export function OfflineNotice({ message }: { message: string }) {
         <path d="M3 3l18 18" />
       </svg>
       <span>{message}</span>
+      <button type="button" onClick={() => window.location.reload()}>
+        {retryLabel}
+      </button>
     </div>
   );
 }

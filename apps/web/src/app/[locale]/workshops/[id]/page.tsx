@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { CopyTextButton } from '@/components/CopyTextButton';
 import { ShareButton } from '@/components/ShareButton';
 import { FEATURES } from '@/lib/features';
 import { WORKSHOPS, relatedWorkshops, workshopById } from '@/lib/workshops';
@@ -62,7 +63,7 @@ export default async function Page({
   const related = relatedWorkshops(workshop);
   const mapsHref =
     workshop.lat !== null && workshop.lng !== null
-      ? `https://www.google.com/maps/search/?api=1&query=${workshop.lat},${workshop.lng}`
+      ? `https://www.google.com/maps/dir/?api=1&destination=${workshop.lat},${workshop.lng}`
       : null;
 
   const rows: { label: string; value: React.ReactNode }[] = [
@@ -188,8 +189,11 @@ export default async function Page({
                 target="_blank"
                 rel="nofollow noopener noreferrer"
               >
-                {t('openMap')}
+                {t('directions')}
               </a>
+            ) : null}
+            {address ? (
+              <CopyTextButton text={address} label={t('copyAddress')} copiedLabel={t('copied')} />
             ) : null}
             <Link className="btn ghost" href={`/${locale}/workshops`}>
               {t('backToWorkshops')}

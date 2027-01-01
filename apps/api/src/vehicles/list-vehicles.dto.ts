@@ -204,11 +204,12 @@ export class ListVehiclesDto {
   @Max(100)
   take: number = 20;
 
-  @ApiPropertyOptional({ minimum: 0, default: 0 })
+  @ApiPropertyOptional({ minimum: 0, maximum: 1_000_000, default: 0 })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(0)
+  @Max(1_000_000)
   skip: number = 0;
 
   /* ---- Catalogue server search (decisions D1-D15) ------------------------- */

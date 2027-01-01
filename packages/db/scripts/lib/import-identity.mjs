@@ -35,7 +35,11 @@ export async function upsertTrim(client, productionYearId, rawName) {
     typeof rawName === 'string' && rawName.trim() ? rawName.trim() : rawName == null ? null : null;
   const find = async () => {
     const { rows } = await client.query(
-      "SELECT id FROM trims WHERE production_year_id = $1 AND name IS NOT DISTINCT FROM $2 AND lifecycle = 'active' LIMIT 1",
+      `SELECT id FROM trims
+        WHERE production_year_id = $1 AND lifecycle = 'active'
+          AND (($2::text IS NULL AND name IS NULL)
+               OR lower(btrim(name)) = lower(btrim($2)))
+        ORDER BY created_at, id LIMIT 1`,
       [productionYearId, name],
     );
     return rows[0]?.id ?? null;

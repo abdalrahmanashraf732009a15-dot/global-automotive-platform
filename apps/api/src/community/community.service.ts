@@ -33,7 +33,7 @@ export class CommunityService {
         ? 'like_count DESC, p.created_at DESC, p.id DESC'
         : 'p.created_at DESC, p.id DESC';
     const pageSize = Math.min(Math.max(Math.trunc(limit) || 30, 1), 100);
-    const pageOffset = Math.max(Math.trunc(offset) || 0, 0);
+    const pageOffset = Math.min(Math.max(Math.trunc(offset) || 0, 0), 1_000_000);
     const viewer = surfaceOpen('communityViewer') ? (viewerId ?? null) : null;
     const viewerColumns = surfaceOpen('communityViewer')
       ? `,

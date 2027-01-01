@@ -25,6 +25,7 @@ import {
   completenessScore,
   confirmAvailability,
   expandSynonyms,
+  guidedMountingPosition,
   normalizeGuidedFields,
   normalizePartNumber,
   offerExpiresAt,
@@ -203,11 +204,17 @@ export class PartsMarketplaceService implements OnModuleInit {
        positive proof needs the position itself. */
     if (dto.mountingPosition) {
       const p = push(dto.mountingPosition);
-      /* Exact qualifier, not substring: a reviewed LX fitment must not
-         satisfy an LXS car (or the reverse) under a reviewed badge. */
-      carConds.push(`lower(btrim(f.mounting_position)) = lower(btrim(${p}))`);
+      /* Token-exact, not substring: a reviewed LX fitment must not satisfy
+         an LXS car under a reviewed badge, while a composite two-axis
+         position («أمامي يمين») satisfies either component filter and a
+         composite filter requires every stated component. A reviewed
+         exclusion vetoes when its stated position is contained in the
+         filter («أمامي» excludes a front-right search too). */
+      const tokens = (expr: string) =>
+        `string_to_array(regexp_replace(lower(btrim(${expr})), '[^[:alnum:]]+', ' ', 'g'), ' ')`;
+      carConds.push(`${tokens('f.mounting_position')} @> ${tokens(p)}`);
       exclusionConds.push(
-        `(f.mounting_position IS NULL OR lower(btrim(f.mounting_position)) = lower(btrim(${p})))`,
+        `(f.mounting_position IS NULL OR btrim(f.mounting_position) = '' OR ${tokens(p)} @> ${tokens('f.mounting_position')})`,
       );
     }
     if (carConds.length) {
@@ -305,6 +312,10 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
     const offer = offers[0] as Record<string, unknown> | undefined;
     if (!offer) throw new NotFoundException('offer not found');
+    offer.guided_fields = normalizeGuidedFields(
+      String(offer.part_type_code ?? ''),
+      (offer.guided_fields as Record<string, string> | null) ?? {},
+    ).values;
     const [fitments, unreviewed, photos, siblings] = await Promise.all([
       /* Public detail shows reviewed compatibility only. Unreviewed claims
          stay recorded as «غير مراجع» and are reported as a count, never as
@@ -695,7 +706,9 @@ export class PartsMarketplaceService implements OnModuleInit {
             fit.generation ?? null,
             fit.engine ?? null,
             fit.trim ?? null,
-            fit.mountingPosition ?? dto.guidedFields?.mountingPosition ?? null,
+            fit.mountingPosition ??
+              guidedMountingPosition(dto.partTypeCode, dto.guidedFields) ??
+              null,
             Boolean(fit.isExclusion),
             fit.sourceNote?.trim() || null,
             seller.status === 'approved',
@@ -1053,6 +1066,10 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
     const offer = offers[0] as Record<string, unknown> | undefined;
     if (!offer) throw new NotFoundException('offer not found');
+    offer.guided_fields = normalizeGuidedFields(
+      String(offer.part_type_code ?? ''),
+      (offer.guided_fields as Record<string, string> | null) ?? {},
+    ).values;
     const [fitments, photos] = await Promise.all([
       this.db.query(
         `SELECT id, car_brand, car_model, year_from, year_to, generation, engine, trim,

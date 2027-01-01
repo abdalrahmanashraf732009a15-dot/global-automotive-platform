@@ -74,6 +74,19 @@ test('production is hard-closed whatever the variables say', () => {
     surfaceOpen('garage', { ...open, NODE_ENV: 'production', GAP_PHASE: 'private' }),
     true,
   );
+  /* VERCEL_ENV=development is not a review declaration. */
+  assert.equal(
+    surfaceOpen('garage', { ...open, NODE_ENV: 'production', VERCEL_ENV: 'development' }),
+    false,
+  );
+  assert.equal(
+    publicRegistrationOpen({
+      PUBLIC_REGISTRATION: 'open',
+      NODE_ENV: 'production',
+      VERCEL_ENV: 'development',
+    }),
+    false,
+  );
   assert.equal(
     surfaceOpen('garage', { ...open, NODE_ENV: 'production', VERCEL_ENV: 'prodution' }),
     false,

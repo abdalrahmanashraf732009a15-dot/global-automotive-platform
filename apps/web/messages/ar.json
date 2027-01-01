@@ -761,7 +761,7 @@
       "trust": {
         "oem": "موثّق برقم ⁦OEM⁩",
         "reviewed": "تمت مراجعته",
-        "dealer_claim": "ادعاء تاجر"
+        "dealer_claim": "غير مراجع — ادعاء تاجر"
       },
       "dealerStatus": {
         "pending": "تاجر بانتظار الاعتماد",
@@ -966,7 +966,8 @@
         "commentOptional": "التعليق اختياري. لو كتبته هيتحفظ مع البلاغ ويتعرض هنا، وسبب الحسم المسجل هو نوع القرار."
       },
       "reportComment": "تعليق الحسم (اختياري)",
-      "reportCommentOptional": "التعليق اختياري. لو كتبته هيتحفظ مع البلاغ ويتعرض هنا، وسبب الحسم المسجل هو نوع القرار."
+      "reportCommentOptional": "التعليق اختياري. لو كتبته هيتحفظ مع البلاغ ويتعرض هنا، وسبب الحسم المسجل هو نوع القرار.",
+      "reportsLoading": "جارٍ تحميل البلاغات…"
     },
     "penalties": {
       "title": "العقوبات",
@@ -1509,7 +1510,8 @@
     "unavailableHint": "لم يُفقد أي شيء محفوظ. هذه الصفحة تقرأ من الخادم فقط.",
     "maintenanceTitle": "الموقع في صيانة مجدولة",
     "maintenanceBody": "بنعمل صيانة دلوقتي عشان نحسّن الموقع. ارجع بعد شوية، وكل بياناتك المحفوظة زي ما هي.",
-    "maintenanceHint": "الصيانة مؤقتة، ومفيش حاجة مطلوبة منك."
+    "maintenanceHint": "الصيانة مؤقتة، ومفيش حاجة مطلوبة منك.",
+    "contact": "تواصل معنا"
   },
   "pages": {
     "signUp": {
@@ -1854,7 +1856,7 @@
       "crumb": "مرآبي",
       "addVehicle": "أضف سيارة",
       "toCatalogue": "تصفح الكتالوج",
-      "toStudio": "افتح استوديو \u20663D\u2069",
+      "toStudio": "افتح استوديو ⁦3D⁩",
       "stats": [
         {
           "label": "سيارات محفوظة",
@@ -1963,7 +1965,7 @@
       "myOffers": "عروضي في قطع الغيار",
       "sessionLoadError": "تعذر التحقق من جلستك دلوقتي.",
       "retry": "إعادة المحاولة",
-      "toStudio": "افتح استوديو \u20663D\u2069",
+      "toStudio": "افتح استوديو ⁦3D⁩",
       "toGarage": "مرآبي",
       "closedTitle": "تعديل الملف الشخصي مقفول حاليًا",
       "closedBody": "بيانات ملفك الشخصي لسه ما اتفتحتش للتعديل على النسخة دي. جلستك وعروضك وعقوباتك شغالة من هنا.",
@@ -2588,7 +2590,7 @@
     "completeness": "اكتمال البيانات ⁦{score}%⁩",
     "trustOem": "توافق مؤكد برقم ⁦OEM⁩",
     "trustReviewed": "توافق مراجَع",
-    "trustDealerClaim": "توافق حسب إفادة التاجر",
+    "trustDealerClaim": "غير مراجع — ادعاء تاجر",
     "exactNumber": "رقم مطابق تمامًا",
     "price": "السعر",
     "dealer": "التاجر",
@@ -2712,7 +2714,15 @@
         "offerGone": "العرض ده مبقاش منشور (انتهى أو اتباع أو اتوقف)، فمش محتاج بلاغ.",
         "generic": "البلاغ ما اتبعتش. حاول تاني بعد شوية."
       }
-    }
+    },
+    "unreviewedFitmentsNote": "فيه توافق غير مراجع مسجل على القطعة دي ولسه ما اتراجعش بمصدر موثق، فمش معروض كتوافق مؤكد.",
+    "offerStatusDraft": "مسودة",
+    "offerStatusInReview": "قيد المراجعة",
+    "offerStatusPublished": "منشور",
+    "offerStatusSold": "اتباعت",
+    "offerStatusSuspended": "موقوف",
+    "offerStatusExpired": "منتهي",
+    "myOffersSummary": "⁦{total}⁩ عرض · ⁦{published}⁩ منشور · ⁦{inReview}⁩ قيد المراجعة · ⁦{draft}⁩ مسودة"
   },
   "vision": {
     "navParts": "قطع الغيار",
@@ -2846,7 +2856,8 @@
     "studioLoadDesign": "افتح",
     "studioDeleteDesign": "احذف",
     "studioSavedLoaded": "تم فتح التصميم المحفوظ",
-    "studioDesignLinkInvalid": "رابط التصميم ده مش صالح، ففتحنا الاستوديو بالاختيارات الافتراضية."
+    "studioDesignLinkInvalid": "رابط التصميم ده مش صالح، ففتحنا الاستوديو بالاختيارات الافتراضية.",
+    "communityHeldForReview": "منشورك قيد المراجعة قبل النشر"
   },
   "penalties": {
     "title": "عقوباتي",

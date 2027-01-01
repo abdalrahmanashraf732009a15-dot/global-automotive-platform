@@ -179,6 +179,9 @@ export class SiblingOffer {
 export class OfferDetail {
   @ApiProperty({ type: OfferDetailRow }) offer!: OfferDetailRow;
   @ApiProperty({ type: OfferFitment, isArray: true }) fitments!: OfferFitment[];
+  /** Unreviewed («غير مراجع») claims on the definition: counted, never
+   *  presented as confirmed compatibility for a named car. */
+  @ApiProperty() unreviewedFitmentCount!: number;
   @ApiProperty({ type: OfferPhoto, isArray: true }) photos!: OfferPhoto[];
   @ApiProperty({ type: SiblingOffer, isArray: true })
   otherOffersForSamePart!: SiblingOffer[];

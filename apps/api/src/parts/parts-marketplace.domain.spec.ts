@@ -63,6 +63,12 @@ describe('synonym expansion', () => {
     expect(expandSynonyms('عاوز تيل فرامل').typeCodes).toEqual(['brake-pad']);
     expect(expandSynonyms('تيل').typeCodes).toEqual(['brake-pad']);
   });
+  it('reads market forms with the definite article and punctuation', () => {
+    expect(expandSynonyms('تيل الفرامل').typeCodes).toEqual(['brake-pad']);
+    expect(expandSynonyms('تيل الفرامل').terms).toEqual([]);
+    expect(expandSynonyms('بوجيهات،').typeCodes).toEqual(['spark-plug']);
+    expect(expandSynonyms('البوجيهات').typeCodes).toEqual(['spark-plug']);
+  });
   it('folds Arabic spelling variants', () => {
     expect(expandSynonyms('بطاريه').typeCodes).toEqual(['battery']);
     expect(expandSynonyms('شمعة احتراق').typeCodes).toEqual(['spark-plug']);

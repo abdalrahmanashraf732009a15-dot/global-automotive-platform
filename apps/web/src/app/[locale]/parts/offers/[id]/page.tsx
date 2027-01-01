@@ -84,7 +84,9 @@ export default async function PartOfferPage({
           · {s(o.city)}
           {o.pickup_available ? ` · ${t('pickup')}` : ''}
           {o.delivery_available ? ` · ${t('delivery')}` : ''}
+          {s(o.quantity) ? ` · ${t('quantity')}: ${s(o.quantity)}` : ''}
           {s(o.warranty) ? ` · ${t('warranty')}: ${s(o.warranty)}` : ''}
+          {s(o.delivery_note) ? ` · ${t('deliveryNote')}: ${s(o.delivery_note)}` : ''}
         </p>
         {s(o.expires_at) ? (
           <p>{t('expires', { date: new Date(String(o.expires_at)).toLocaleDateString(locale) })}</p>
@@ -156,6 +158,7 @@ export default async function PartOfferPage({
 
         <section>
           <h2>{t('fitments')}</h2>
+          {(detail.unreviewedFitmentCount ?? 0) > 0 ? <p>{t('unreviewedFitmentsNote')}</p> : null}
           <ul>
             {detail.fitments.map((fit, i) => (
               <li key={i}>

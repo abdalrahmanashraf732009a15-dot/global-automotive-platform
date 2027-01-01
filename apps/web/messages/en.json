@@ -761,7 +761,7 @@
       "trust": {
         "oem": "OEM-backed",
         "reviewed": "Reviewed",
-        "dealer_claim": "Dealer claim"
+        "dealer_claim": "Unreviewed — dealer claim"
       },
       "dealerStatus": {
         "pending": "Dealer awaiting approval",
@@ -966,7 +966,8 @@
         "commentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type."
       },
       "reportComment": "Resolution comment (optional)",
-      "reportCommentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type."
+      "reportCommentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type.",
+      "reportsLoading": "Loading reports…"
     },
     "penalties": {
       "title": "Penalties",
@@ -1509,7 +1510,8 @@
     "unavailableHint": "Nothing saved has been lost. This page only reads from the server.",
     "maintenanceTitle": "Scheduled maintenance",
     "maintenanceBody": "We are doing maintenance right now to improve the site. Please come back shortly; everything you saved is untouched.",
-    "maintenanceHint": "Maintenance is temporary and nothing is needed from you."
+    "maintenanceHint": "Maintenance is temporary and nothing is needed from you.",
+    "contact": "Contact us"
   },
   "pages": {
     "signUp": {
@@ -2595,7 +2597,7 @@
     "completeness": "{score}% complete",
     "trustOem": "OEM-confirmed fitment",
     "trustReviewed": "Reviewed fitment",
-    "trustDealerClaim": "Dealer-claimed fitment",
+    "trustDealerClaim": "Unreviewed — dealer claim",
     "exactNumber": "Exact number match",
     "price": "Price",
     "dealer": "Dealer",
@@ -2719,7 +2721,15 @@
         "offerGone": "This offer is no longer published (expired, sold or suspended), so it needs no report.",
         "generic": "The report was not sent. Try again in a moment."
       }
-    }
+    },
+    "unreviewedFitmentsNote": "Unreviewed fitment claims are recorded for this part and are not shown as confirmed compatibility until reviewed with a documented source.",
+    "offerStatusDraft": "Draft",
+    "offerStatusInReview": "In review",
+    "offerStatusPublished": "Published",
+    "offerStatusSold": "Sold",
+    "offerStatusSuspended": "Suspended",
+    "offerStatusExpired": "Expired",
+    "myOffersSummary": "{total} offers · {published} published · {inReview} in review · {draft} drafts"
   },
   "vision": {
     "navParts": "Spare Parts",
@@ -2853,7 +2863,8 @@
     "studioLoadDesign": "Open",
     "studioDeleteDesign": "Delete",
     "studioSavedLoaded": "Saved design opened",
-    "studioDesignLinkInvalid": "That design link is not valid, so the studio opened with the default choices."
+    "studioDesignLinkInvalid": "That design link is not valid, so the studio opened with the default choices.",
+    "communityHeldForReview": "Your post is held for review before publishing"
   },
   "penalties": {
     "title": "My penalties",

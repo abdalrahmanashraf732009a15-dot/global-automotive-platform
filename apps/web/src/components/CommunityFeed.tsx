@@ -11,7 +11,6 @@ type ApiPost = {
   image_url: string | null;
   image_alt: string | null;
   created_at: string;
-  user_id: string;
   like_count: number;
   comment_count: number;
   /* Community-viewer surface only: absent while it is closed. */
@@ -26,7 +25,6 @@ type ApiPost = {
 /** One row of GET /community/posts/:id/comments. */
 type ApiComment = {
   id: string;
-  user_id: string;
   body: string;
   created_at: string;
   author_name?: string | null;
@@ -279,9 +277,12 @@ export function CommunityFeed({
         writeFailed(res.status);
         return;
       }
-      const row = (await res.json()) as Partial<ApiPost>;
+      const row = (await res.json()) as Partial<ApiPost> & {
+        status?: string;
+        heldForReview?: boolean;
+      };
       setAuthNeeded(false);
-      if (row.id) {
+      if (row.id && row.status !== 'held' && !row.heldForReview) {
         setMyPostIds((prev) => new Set(prev).add(row.id as string));
         const created: ApiPost = {
           id: row.id,
@@ -289,7 +290,6 @@ export function CommunityFeed({
           image_url: row.image_url ?? null,
           image_alt: row.image_alt ?? null,
           created_at: row.created_at ?? new Date().toISOString(),
-          user_id: row.user_id ?? '',
           like_count: row.like_count ?? 0,
           comment_count: row.comment_count ?? 0,
           viewer_mine: viewerEnabled ? true : undefined,
@@ -306,7 +306,9 @@ export function CommunityFeed({
       setImageFile(null);
       setAlt('');
       setAltOpen(false);
-      if (L.communityPublishedServer) setNotice(L.communityPublishedServer);
+      if (row.status === 'held' || row.heldForReview) {
+        if (L.communityHeldForReview) setNotice(L.communityHeldForReview);
+      } else if (L.communityPublishedServer) setNotice(L.communityPublishedServer);
       try {
         localStorage.removeItem(DRAFT_KEY);
       } catch {

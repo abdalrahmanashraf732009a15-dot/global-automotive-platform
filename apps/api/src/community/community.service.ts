@@ -43,7 +43,7 @@ export class CommunityService {
       ? 'LEFT JOIN user_profiles pr ON pr.user_id = p.user_id'
       : '';
     const items = await this.db.query(
-      `SELECT p.id, p.body, p.image_url, p.image_alt, p.created_at, p.user_id,
+      `SELECT p.id, p.body, p.image_url, p.image_alt, p.created_at,
               (SELECT count(*)::int FROM likes l WHERE l.post_id = p.id) AS like_count,
               (SELECT count(*)::int FROM comments c WHERE c.post_id = p.id AND c.status='published') AS comment_count
               ${viewerColumns}
@@ -92,7 +92,13 @@ export class CommunityService {
     // pre-moderation (`held` is invisible to the feed until released).
     const gate = await this.moderation.gate(userId, 'post');
     const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
-    const status = spam.held ? 'held' : 'published';
+    /* An external image link is unverified content from another host: like
+       external part photos it is checked before display, so the post is
+       held for moderation instead of publishing on a clean text alone. */
+    const externalImage = Boolean(imageUrl) && !uploaded;
+    const held = spam.held || externalImage;
+    const reasons = externalImage ? [...spam.reasons, 'external_image_review'] : spam.reasons;
+    const status = held ? 'held' : 'published';
     const rows = await this.db.query(
       `INSERT INTO community_posts
          (user_id, post_type, body, image_url, image_alt, status, spam_score, spam_reasons, held_at)
@@ -105,10 +111,10 @@ export class CommunityService {
         imageAlt ?? null,
         status,
         spam.score,
-        JSON.stringify(spam.reasons),
+        JSON.stringify(reasons),
       ],
     );
-    return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
+    return { ...rows[0], heldForReview: held, spamReasons: reasons };
   }
 
   private async mustPost(id: string, ownerId?: string) {
@@ -153,12 +159,12 @@ export class CommunityService {
     await this.mustPost(postId, viewerId);
     if (!surfaceOpen('communityViewer')) {
       return this.db.query(
-        `SELECT id, user_id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at`,
+        `SELECT id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at`,
         [postId],
       );
     }
     return this.db.query(
-      `SELECT c.id, c.user_id, c.body, c.created_at,
+      `SELECT c.id, c.body, c.created_at,
               CASE WHEN pr.is_public OR c.user_id = $2 THEN pr.display_name END AS author_name,
               CASE WHEN pr.is_public OR c.user_id = $2 THEN pr.handle END AS author_handle,
               ($2::uuid IS NOT NULL AND c.user_id = $2) AS viewer_mine

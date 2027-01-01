@@ -69,6 +69,14 @@ export function normaliseClaim(claim: FitmentClaim): NormalisedClaim {
   const where = claim.sku ? `claim for ${claim.sku}` : 'claim with no sku';
   if (!claim.sku?.trim()) throw new Error('a fitment claim without a sku cannot be resolved');
   if (!claim.brand?.trim() || !claim.model?.trim()) throw new Error(`${where}: no brand or model`);
+  if (claim.trim?.trim()) {
+    /* The builder resolves generation scope only; dropping a trim would
+       widen an unreviewed claim to the whole generation. Refuse it until
+       trim scope resolution exists — never invent broader compatibility. */
+    throw new Error(
+      `${where}: trim-specific claim cannot be stored at generation scope without widening it`,
+    );
+  }
   if (!claim.generation && claim.modelYear === undefined) {
     throw new Error(
       `${where}: name a generation or a model year, or the claim fits nothing in particular`,
@@ -176,11 +184,31 @@ export async function buildCompatibility(
            JOIN vehicle_models m ON m.brand_id = b.id
            JOIN generations g ON g.model_id = m.id
           WHERE b.slug = $1 AND m.slug = $2 AND ($3::text IS NULL OR g.code = $3)
-          ORDER BY g.start_year DESC
-          LIMIT 1`,
+          ORDER BY g.start_year DESC`,
         [slugify(claim.brand), slugify(claim.model), claim.generation],
       );
-      const row = vehicle.rows[0];
+      /* Never guess the newest generation: candidates are narrowed by the
+         claimed model year, and anything still ambiguous is unresolved. */
+      const covering =
+        claim.modelYear === null
+          ? vehicle.rows
+          : vehicle.rows.filter(
+              (g) =>
+                claim.modelYear !== null &&
+                claim.modelYear >= g.start_year &&
+                (g.end_year === null || claim.modelYear <= g.end_year),
+            );
+      if (vehicle.rows.length > 0 && covering.length !== 1) {
+        unresolved.push({
+          sku: claim.sku,
+          reason:
+            covering.length === 0
+              ? `${claim.brand} ${claim.model} has no generation covering model year ${claim.modelYear}`
+              : `${claim.brand} ${claim.model} model year ${claim.modelYear} matches ${covering.length} generations; refusing to guess`,
+        });
+        continue;
+      }
+      const row = covering[0];
       if (!row) {
         unresolved.push({
           sku: claim.sku,
@@ -289,6 +317,7 @@ async function main(): Promise<void> {
   const check = validateClaims(claims);
   for (const row of check.refused) console.error(`refused ${row.sku}: ${row.reason}`);
   console.log(`claims: ${check.accepted.length} accepted, ${check.refused.length} refused`);
+  if (check.refused.length) process.exitCode = 1;
   if (process.argv.includes('--dry-run') || !check.accepted.length) return;
   const client = await connect();
   try {
@@ -297,6 +326,8 @@ async function main(): Promise<void> {
       `wrote ${report.written} compatibility records (${report.duplicates} already there)`,
     );
     for (const row of report.unresolved) console.error(`unresolved ${row.sku}: ${row.reason}`);
+    for (const row of report.refused) console.error(`refused ${row.sku}: ${row.reason}`);
+    if (report.unresolved.length || report.refused.length) process.exitCode = 1;
   } finally {
     await client.end();
   }

@@ -5278,7 +5278,7 @@
             }
           }
         },
-        "summary": "List approved service centres with hours, services and badges",
+        "summary": "List non-placeholder service centres with hours, services, badges and explicit verification status",
         "tags": [
           "service-centers"
         ]
@@ -6928,10 +6928,6 @@
             "type": "string",
             "format": "uuid"
           },
-          "user_id": {
-            "type": "string",
-            "format": "uuid"
-          },
           "body": {
             "type": "string"
           },
@@ -6957,7 +6953,6 @@
         },
         "required": [
           "id",
-          "user_id",
           "body",
           "created_at"
         ]
@@ -7021,10 +7016,6 @@
             "type": "string",
             "format": "date-time"
           },
-          "user_id": {
-            "type": "string",
-            "format": "uuid"
-          },
           "like_count": {
             "type": "number"
           },
@@ -7062,7 +7053,6 @@
           "image_url",
           "image_alt",
           "created_at",
-          "user_id",
           "like_count",
           "comment_count"
         ]
@@ -9482,6 +9472,9 @@
               "$ref": "#/components/schemas/OfferFitment"
             }
           },
+          "unreviewedFitmentCount": {
+            "type": "number"
+          },
           "photos": {
             "type": "array",
             "items": {
@@ -9498,6 +9491,7 @@
         "required": [
           "offer",
           "fitments",
+          "unreviewedFitmentCount",
           "photos",
           "otherOffersForSamePart"
         ]

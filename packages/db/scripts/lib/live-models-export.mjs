@@ -181,6 +181,42 @@ export function validateLiveModelsExport(document, expected = {}) {
       `duplicate brand/model slugs in live export: ${[...new Set(duplicates)].join(', ')}`,
     );
   }
+  /* Counts are recomputed from the rows, never trusted: a document whose
+     counts merely claim 595/61/3063 over fewer or duplicated rows must not
+     pass the matching gate. */
+  const seenIds = new Set();
+  for (const model of document.models) {
+    if (model.modelId !== undefined && model.modelId !== null) {
+      if (seenIds.has(model.modelId))
+        throw new Error(`duplicate modelId in live export: ${model.modelId}`);
+      seenIds.add(model.modelId);
+    }
+    if (!Number.isInteger(model.configurations) || model.configurations < 0)
+      throw new Error(
+        `live export configurations invalid for ${model.brandSlug}/${model.modelSlug}`,
+      );
+  }
+  const recomputed = {
+    models: document.models.length,
+    brandsWithModels: new Set(document.models.map((m) => m.brandSlug)).size,
+    configurations: document.models.reduce((sum, m) => sum + m.configurations, 0),
+    modelYears: document.models.reduce((sum, m) => sum + (m.years?.length ?? 0), 0),
+    modelsWithYears: document.models.filter((m) => (m.years?.length ?? 0) > 0).length,
+    unknownYearConfigurations: document.models.reduce(
+      (sum, m) => sum + (m.unknownYearConfigurations ?? 0),
+      0,
+    ),
+  };
+  for (const [field, value] of Object.entries(recomputed)) {
+    if (document.counts[field] !== undefined && document.counts[field] !== value)
+      throw new Error(
+        `live export counts.${field} ${document.counts[field]} does not match ${value} recomputed from rows`,
+      );
+  }
+  if (document.counts.brands !== undefined && document.counts.brands < recomputed.brandsWithModels)
+    throw new Error(
+      `live export counts.brands ${document.counts.brands} is below ${recomputed.brandsWithModels} brands with models`,
+    );
   const aliasSeen = new Set();
   for (const model of document.models) {
     for (const alias of model.aliases ?? []) {

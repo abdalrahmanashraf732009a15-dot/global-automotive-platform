@@ -116,15 +116,29 @@ function compareContent(
   nextDoc: OpenAPIObject,
   out: string[],
 ): void {
-  const beforeJson = isObject(before) ? before['application/json'] : undefined;
-  const afterJson = isObject(after) ? after['application/json'] : undefined;
-  if (isObject(beforeJson) && !isObject(afterJson)) {
-    out.push(`${where}: application/json removed`);
-    return;
+  /* Every media type is contract, not just JSON: upload (multipart) and
+     photo (image/*) bodies break clients exactly like a JSON field does. */
+  const beforeMedia = isObject(before) ? before : {};
+  const afterMedia = isObject(after) ? after : {};
+  for (const mediaType of Object.keys(beforeMedia).sort()) {
+    const beforeEntry = beforeMedia[mediaType];
+    const afterEntry = afterMedia[mediaType];
+    if (isObject(beforeEntry) && !isObject(afterEntry)) {
+      out.push(`${where}: ${mediaType} removed`);
+      continue;
+    }
+    if (!isObject(beforeEntry) || !isObject(afterEntry)) continue;
+    compareSchema(
+      beforeEntry.schema,
+      afterEntry.schema,
+      `${where} ${mediaType}`,
+      mode,
+      prevDoc,
+      nextDoc,
+      out,
+      0,
+    );
   }
-  if (!isObject(beforeJson) && isObject(afterJson) && mode === 'request') return;
-  if (!isObject(beforeJson) || !isObject(afterJson)) return;
-  compareSchema(beforeJson.schema, afterJson.schema, where, mode, prevDoc, nextDoc, out, 0);
 }
 
 function compareSchema(
@@ -243,6 +257,8 @@ function compareSchema(
           out.push(`${where}: no longer accepts ${JSON.stringify(value)}`);
         }
       }
+    } else if (!beforeEnum && afterEnum) {
+      out.push(`${where}: request enum added, narrowing accepted values`);
     }
     const wasRequired = new Set(Array.isArray(before.required) ? before.required : []);
     const nowRequired = Array.isArray(after.required) ? after.required : [];
@@ -274,6 +290,21 @@ function compareSchema(
   }
 }
 
+/** Security requirements the next contract demands that the previous did not. */
+function newSecurityRequirements(
+  before: unknown,
+  after: unknown,
+  prevDoc: OpenAPIObject,
+  nextDoc: OpenAPIObject,
+): string[] {
+  const beforeSet = new Set(
+    (Array.isArray(before) ? before : []).map((entry) => canonical(prevDoc, entry)),
+  );
+  return (Array.isArray(after) ? after : [])
+    .map((entry) => canonical(nextDoc, entry))
+    .filter((entry) => entry !== '{}' && !beforeSet.has(entry));
+}
+
 function compareOperation(
   before: JsonObject,
   after: JsonObject,
@@ -284,9 +315,7 @@ function compareOperation(
   beforePathParameters?: unknown,
   afterPathParameters?: unknown,
 ): void {
-  const beforeSecurity = Array.isArray(before.security) ? before.security : [];
-  const afterSecurity = Array.isArray(after.security) ? after.security : [];
-  if (beforeSecurity.length === 0 && afterSecurity.length > 0) {
+  if (newSecurityRequirements(before.security, after.security, prevDoc, nextDoc).length > 0) {
     out.push(`${label}: now requires authentication`);
   }
 
@@ -420,9 +449,7 @@ export function diffContracts(previous: OpenAPIObject, next: OpenAPIObject): Con
 
   // A document-level security requirement applies to every operation that does
   // not override it; adding one is adding authentication to those operations.
-  const prevSecurity = Array.isArray(previous.security) ? previous.security : [];
-  const nextSecurity = Array.isArray(next.security) ? next.security : [];
-  if (prevSecurity.length === 0 && nextSecurity.length > 0) {
+  if (newSecurityRequirements(previous.security, next.security, previous, next).length > 0) {
     let inherits = false;
     for (const pathItem of Object.values(nextPaths)) {
       if (!isObject(pathItem)) continue;

@@ -173,6 +173,41 @@ describe('diffContracts', () => {
     expect(breaking).toMatch(/deeper than the comparison limit/);
   });
 
+  it('flags non-JSON media removal, request enum narrowing and security swaps', () => {
+    const upload = (media: Record<string, unknown>) =>
+      doc({
+        '/x': {
+          post: {
+            requestBody: { content: media },
+            responses: { '200': { description: 'ok' } },
+          },
+        },
+      });
+    const before = upload({
+      'multipart/form-data': {
+        schema: { type: 'object', properties: { file: { type: 'string', format: 'binary' } } },
+      },
+    });
+    const after = upload({
+      'application/json': { schema: { type: 'object', properties: {} } },
+    });
+    expect(diffContracts(before, after).breaking.join(' ')).toMatch(/multipart\/form-data removed/);
+
+    const body = (schema: Record<string, unknown>) => upload({ 'application/json': { schema } });
+    expect(
+      diffContracts(
+        body({ type: 'object', properties: { s: { type: 'string' } } }),
+        body({ type: 'object', properties: { s: { type: 'string', enum: ['a'] } } }),
+      ).breaking.join(' '),
+    ).toMatch(/request enum added/);
+
+    const secured = (scheme: string) => doc({ '/x': getOp({ security: [{ [scheme]: [] }] }) });
+    expect(diffContracts(secured('bearer'), secured('apiKey')).breaking.join(' ')).toMatch(
+      /now requires authentication/,
+    );
+    expect(diffContracts(secured('bearer'), secured('bearer')).breaking).toEqual([]);
+  });
+
   it('still passes an unchanged contract', () => {
     expect(diffContracts(doc({ '/x': getOp() }), doc({ '/x': getOp() })).breaking).toEqual([]);
   });

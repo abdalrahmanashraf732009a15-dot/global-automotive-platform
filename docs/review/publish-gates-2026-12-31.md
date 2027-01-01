@@ -271,3 +271,29 @@ post detail (08); notifications (02), account recovery (13), favorites API
 CI, publishing settings, production facts, migrations, GLB disposition,
 visual/moderation preview, the actual 595 export, and the reviewer
 merge/publish decision remain open as listed above.
+
+Next batch (after `f4760c76`): reviewer compatibility decision implemented —
+unreviewed fitments («غير مراجع», `dealer_claim`) no longer satisfy or veto
+the buyer car filter, are not shown as confirmed compatibility on the public
+offer page (counted and labelled unreviewed instead), and approving an offer
+no longer upgrades every fitment on the shared definition: only fitments with
+a documented `source_note` are raised, the rest stay explicitly unreviewed,
+with counts in the audit row. Draft completeness is rechecked from stored
+data at submit and at approval, self-review of dealer/offer is refused, a
+published offer's mandatory photos cannot be deleted by its owner, external
+community images are held for moderation, public community reads no longer
+carry `user_id`, `VERCEL_ENV=development` no longer unlocks surfaces or
+registration in a production runtime, the OpenAPI breaking gate compares
+every media type plus request-enum narrowing and security-requirement swaps,
+the 595 export validation recomputes counts from rows and refuses duplicate
+model ids, parts re-import refuses to edit published/verified products,
+trim-specific compatibility claims are refused instead of widened to the
+generation and generation resolution never guesses the newest, and both
+parts CLIs exit non-zero on refused/unresolved rows. Approved-design batch:
+moderation reports show loading instead of false-empty (16), maintenance
+page gains retry/contact actions without a duplicated title (12), dealer
+«عروضي» shows Arabic status labels and a summary line (03), offer detail
+shows quantity/delivery note and the unreviewed-fitment note (05). Exact-head
+CI, publishing settings, production facts, migrations, GLB disposition,
+visual/moderation preview, the actual 595 export, and the reviewer
+merge/publish decision remain open as listed above.

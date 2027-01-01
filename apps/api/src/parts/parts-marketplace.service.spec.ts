@@ -181,15 +181,45 @@ describe('review decisions write audit_logs in the same transaction', () => {
   const inReview =
     (sellerStatus = 'approved', oem: string | null = '12345') =>
     () => [
-      { status: 'in_review', definition_id: 'def-1', seller_status: sellerStatus, oem_number: oem },
+      {
+        status: 'in_review',
+        definition_id: 'def-1',
+        seller_status: sellerStatus,
+        seller_user_id: 'dealer-1',
+        oem_number: oem,
+      },
     ];
+  const storedComplete = () => [
+    {
+      condition: 'new',
+      price_amount: '100',
+      city: 'Cairo',
+      contact_phone: '0100',
+      part_type_code: 'spark-plug',
+      market_name: 'بوجيهات',
+      manufacturer: 'NGK',
+      part_model: null,
+      manufacturer_number: '12345',
+      oem_number: '12345',
+      alternate_numbers: [],
+      no_visible_number: false,
+      fitment_count: '1',
+      photos: [
+        { kind: 'full', url: 'https://example.test/a.jpg' },
+        { kind: 'label', url: 'https://example.test/b.jpg' },
+        { kind: 'mounting', url: 'https://example.test/c.jpg' },
+      ],
+    },
+  ];
 
   it('approve publishes, raises trust and audits parts.offer.approve', async () => {
     const { db, calls } = fakeDb([
       inReview(),
+      storedComplete,
       () => [{ url: '/part-offers/photos/parts/u1/front.webp' }],
       () => [{ id: 'offer-1', status: 'published' }],
       () => [],
+      () => [{ n: '1' }],
       () => [],
     ]);
     const svc = new PartsMarketplaceService(db);
@@ -213,26 +243,31 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'BEGIN',
       'SELECT',
       'SELECT',
+      'SELECT',
       'UPDATE',
       'UPDATE',
+      'SELECT',
       'INSERT',
       'COMMIT',
     ]);
     expect(calls[1].sql).toContain('FOR UPDATE OF o');
-    expect(calls[2].sql).toContain('SELECT url FROM part_offer_photos');
-    expect(calls[4].sql).toContain('UPDATE part_fitments');
-    expect(calls[4].params[1]).toBe('oem');
-    expect(calls[5].sql).toContain('INSERT INTO audit_logs');
-    expect(calls[5].params.slice(0, 4)).toEqual([
+    expect(calls[3].sql).toContain('SELECT url FROM part_offer_photos');
+    expect(calls[5].sql).toContain('UPDATE part_fitments');
+    /* Only sourced fitments are raised; the rest stay «غير مراجع». */
+    expect(calls[5].sql).toContain('source_note IS NOT NULL');
+    expect(calls[5].params[1]).toBe('oem');
+    expect(calls[7].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[7].params.slice(0, 4)).toEqual([
       'rev-1',
       'parts.offer.approve',
       'part_offers',
       'offer-1',
     ]);
-    expect(JSON.parse(calls[5].params[4] as string)).toMatchObject({
+    expect(JSON.parse(calls[7].params[4] as string)).toMatchObject({
       before: 'in_review',
       after: 'published',
       trust_level: 'oem',
+      fitments_left_unreviewed: 1,
       oem_checked: true,
       external_photos_checked: false,
       external_photo_count: 0,
@@ -248,7 +283,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
     const savedEnv = { ...process.env };
     delete process.env.VISION_PART_PHOTO_UPLOAD;
     delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
-    const { db, calls } = fakeDb([inReview(), () => [{ url }]]);
+    const { db, calls } = fakeDb([inReview(), storedComplete, () => [{ url }]]);
     const svc = new PartsMarketplaceService(db);
     try {
       await expect(
@@ -265,12 +300,17 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'BEGIN',
       'SELECT',
       'SELECT',
+      'SELECT',
       'ROLLBACK',
     ]);
   });
 
   it('approve refuses unverified external photo links before publishing', async () => {
-    const { db, calls } = fakeDb([inReview(), () => [{ url: 'https://example.test/part.webp' }]]);
+    const { db, calls } = fakeDb([
+      inReview(),
+      storedComplete,
+      () => [{ url: 'https://example.test/part.webp' }],
+    ]);
     const svc = new PartsMarketplaceService(db);
     await expect(
       svc.review('rev-1', 'offer-1', { action: 'approve', oemChecked: true }),
@@ -279,6 +319,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
     });
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
+      'SELECT',
       'SELECT',
       'SELECT',
       'ROLLBACK',
@@ -314,6 +355,17 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'dealer is not approved yet',
     );
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
+  });
+
+  it('refuses self-review of an offer and of a dealer profile', async () => {
+    const { db } = fakeDb([inReview()]);
+    await expect(
+      new PartsMarketplaceService(db).review('dealer-1', 'offer-1', { action: 'approve' }),
+    ).rejects.toMatchObject({ response: { code: 'SELF_REVIEW' } });
+    const dealerDb = fakeDb([() => [{ status: 'pending', user_id: 'rev-1' }]]).db;
+    await expect(
+      new PartsMarketplaceService(dealerDb).reviewDealer('rev-1', 'seller-1', 'approve'),
+    ).rejects.toMatchObject({ response: { code: 'SELF_REVIEW' } });
   });
 
   it('dealer approve/suspend audit with before and after status', async () => {
@@ -459,10 +511,15 @@ describe('public parts reads', () => {
     const { db, calls } = fakeDb([
       () => [{ id: 'offer-1', definition_id: 'def-1' }],
       () => [],
+      () => [{ unreviewed_count: '2' }],
       () => [],
       () => [],
     ]);
-    await new PartsMarketplaceService(db).offerDetail('offer-1');
+    const detail = await new PartsMarketplaceService(db).offerDetail('offer-1');
+    /* Unreviewed compatibility is counted and labelled, never listed. */
+    expect(detail.unreviewedFitmentCount).toBe(2);
+    expect(calls[1].sql).toContain("trust_level IN ('reviewed', 'oem')");
+    expect(calls[2].sql).toContain("trust_level = 'dealer_claim'");
     expect(calls[0].sql).not.toContain('o.*');
     expect(calls[0].sql).not.toContain('review_note');
     expect(calls[0].sql).not.toContain('spam');

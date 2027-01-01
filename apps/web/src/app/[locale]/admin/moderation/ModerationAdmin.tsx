@@ -242,7 +242,9 @@ export function ModerationAdmin() {
       </div>
 
       <h2>{t('reportsTitle' as never)}</h2>
-      {reports === null || reports.length === 0 ? (
+      {reports === null ? (
+        <p>{t('reportsLoading' as never)}</p>
+      ) : reports.length === 0 ? (
         <p>{t('reportsEmpty' as never)}</p>
       ) : (
         <table className="admin-table">

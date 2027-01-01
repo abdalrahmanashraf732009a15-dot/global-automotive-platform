@@ -483,6 +483,7 @@ export async function searchPartOffers(
 export interface PartOfferDetail {
   offer: Record<string, unknown>;
   fitments: Record<string, unknown>[];
+  unreviewedFitmentCount?: number;
   photos: { kind: string; url: string; sort_order: number }[];
   otherOffersForSamePart: Record<string, unknown>[];
 }

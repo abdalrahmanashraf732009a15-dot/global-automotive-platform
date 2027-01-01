@@ -36,6 +36,10 @@ import {
  * Dealer offers over shared part definitions. Buyer reads only ever see
  * published, unexpired offers from approved dealers; reference-only fitments
  * (the transferred claims) never satisfy a car filter and never raise trust.
+ * Reviewer decision (2027-01-01): an unreviewed fitment (`dealer_claim`,
+ * «غير مراجع») is never shown as confirmed compatibility and never passes
+ * the car-filter/display gate; it stays recorded in that explicit state
+ * until a reviewer reviews it with a documented source.
  * There is no payment or commission here: the offer carries the dealer's
  * contact and the buyer deals with the dealer directly.
  */
@@ -119,14 +123,16 @@ export class PartsMarketplaceService implements OnModuleInit {
     const push = (v: unknown) => `$${params.push(v)}`;
     if (typeCodes.length) where.push(`d.part_type_code = ANY(${push(typeCodes)}::text[])`);
     if (dto.condition) where.push(`o.condition = ${push(dto.condition)}`);
+    const like = (value: string) => `%${value.replace(/[\\%_]/g, '\\$&')}%`;
     for (const term of expanded.terms) {
-      const p = push(`%${term}%`);
+      const p = push(like(term));
       where.push(
         `(d.market_name ILIKE ${p} OR d.manufacturer ILIKE ${p} OR d.part_model ILIKE ${p})`,
       );
     }
-    // Car filters are satisfied by a real (non-reference, non-exclusion)
-    // fitment, and vetoed by a matching exclusion row.
+    // Car filters are satisfied only by a reviewed fitment (reviewed/oem,
+    // non-reference, non-exclusion) and vetoed only by a reviewed exclusion.
+    // An unreviewed dealer claim neither satisfies nor vetoes the filter.
     const carConds: string[] = [];
     if (dto.carBrand) carConds.push(`lower(f.car_brand) = lower(${push(dto.carBrand)})`);
     if (dto.carModel) carConds.push(`lower(f.car_model) = lower(${push(dto.carModel)})`);
@@ -135,19 +141,20 @@ export class PartsMarketplaceService implements OnModuleInit {
       carConds.push(`(f.year_from IS NULL OR f.year_from <= ${p})`);
       carConds.push(`(f.year_to IS NULL OR f.year_to >= ${p})`);
     }
-    if (dto.engine)
-      carConds.push(`(f.engine IS NULL OR f.engine ILIKE ${push(`%${dto.engine}%`)})`);
-    if (dto.trim) carConds.push(`(f.trim IS NULL OR f.trim ILIKE ${push(`%${dto.trim}%`)})`);
+    if (dto.engine) carConds.push(`(f.engine IS NULL OR f.engine ILIKE ${push(like(dto.engine))})`);
+    if (dto.trim) carConds.push(`(f.trim IS NULL OR f.trim ILIKE ${push(like(dto.trim))})`);
     if (dto.mountingPosition)
-      carConds.push(`f.mounting_position ILIKE ${push(`%${dto.mountingPosition}%`)}`);
+      carConds.push(`f.mounting_position ILIKE ${push(like(dto.mountingPosition))}`);
     if (carConds.length) {
       where.push(
         `EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
-           AND NOT f.is_exclusion AND NOT f.is_reference_only AND ${carConds.join(' AND ')})`,
+           AND NOT f.is_exclusion AND NOT f.is_reference_only
+           AND f.trust_level IN ('reviewed', 'oem') AND ${carConds.join(' AND ')})`,
       );
       where.push(
         `NOT EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
-           AND f.is_exclusion AND NOT f.is_reference_only AND ${carConds.join(' AND ')})`,
+           AND f.is_exclusion AND NOT f.is_reference_only
+           AND f.trust_level IN ('reviewed', 'oem') AND ${carConds.join(' AND ')})`,
       );
     }
     const numberParam = expanded.numberCandidate ? push(expanded.numberCandidate) : null;
@@ -221,13 +228,23 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
     const offer = offers[0] as Record<string, unknown> | undefined;
     if (!offer) throw new NotFoundException('offer not found');
-    const [fitments, photos, siblings] = await Promise.all([
+    const [fitments, unreviewed, photos, siblings] = await Promise.all([
+      /* Public detail shows reviewed compatibility only. Unreviewed claims
+         stay recorded as «غير مراجع» and are reported as a count, never as
+         a confirmed fitment for a named car. */
       this.db.query(
         `SELECT car_brand, car_model, year_from, year_to, generation, engine, trim,
                 mounting_position, is_exclusion, trust_level
            FROM part_fitments
           WHERE definition_id = $1 AND NOT is_reference_only
+            AND trust_level IN ('reviewed', 'oem')
           ORDER BY is_exclusion, car_brand, car_model`,
+        [offer.definition_id],
+      ),
+      this.db.query<{ unreviewed_count: string }>(
+        `SELECT count(*) AS unreviewed_count FROM part_fitments
+          WHERE definition_id = $1 AND NOT is_reference_only
+            AND trust_level = 'dealer_claim' AND NOT is_exclusion`,
         [offer.definition_id],
       ),
       this.db.query(
@@ -245,7 +262,13 @@ export class PartsMarketplaceService implements OnModuleInit {
         [offer.definition_id, id],
       ),
     ]);
-    return { offer, fitments, photos, otherOffersForSamePart: siblings };
+    return {
+      offer,
+      fitments,
+      unreviewedFitmentCount: Number(unreviewed[0]?.unreviewed_count ?? 0),
+      photos,
+      otherOffersForSamePart: siblings,
+    };
   }
 
   /** Public dealer page: approved dealers only, with their live offers. */
@@ -529,22 +552,63 @@ export class PartsMarketplaceService implements OnModuleInit {
     return rows[0];
   }
 
+  /**
+   * Re-run the full submission completeness check on stored data. A draft
+   * may be incomplete by design; entering review and publishing may not.
+   * Fitments count as declared here whatever their trust state — the
+   * display gate for unreviewed compatibility is separate.
+   */
+  private async storedSubmissionErrors(
+    run: (sql: string, params: unknown[]) => Promise<Record<string, unknown>[]>,
+    offerId: string,
+  ): Promise<string[]> {
+    const rows = await run(
+      `SELECT o.condition, o.price_amount, o.city, o.contact_phone,
+              d.part_type_code, d.market_name, d.manufacturer, d.part_model,
+              d.manufacturer_number, d.oem_number, d.alternate_numbers,
+              d.no_visible_number,
+              (SELECT count(*) FROM part_fitments f
+                WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                  AND NOT f.is_exclusion) AS fitment_count,
+              COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
+                                        ORDER BY ph.sort_order)
+                          FROM part_offer_photos ph WHERE ph.offer_id = o.id),
+                       '[]'::json) AS photos
+         FROM part_offers o JOIN part_definitions d ON d.id = o.definition_id
+        WHERE o.id = $1`,
+      [offerId],
+    );
+    const r = rows[0];
+    if (!r) return ['offer not found'];
+    const check = checkSubmission({
+      partTypeCode: String(r.part_type_code ?? ''),
+      marketName: r.market_name as string,
+      manufacturer: r.manufacturer as string,
+      partModel: r.part_model as string | null,
+      manufacturerNumber: r.manufacturer_number as string | null,
+      oemNumber: r.oem_number as string | null,
+      alternateNumbers: (r.alternate_numbers as string[] | null) ?? [],
+      noVisibleNumber: Boolean(r.no_visible_number),
+      condition: r.condition as 'new' | 'used',
+      priceAmount: r.price_amount === null ? null : Number(r.price_amount),
+      city: r.city as string,
+      contactPhone: r.contact_phone as string,
+      fitments: Array.from({ length: Number(r.fitment_count ?? 0) }),
+      photos: (r.photos as { kind: string; url: string }[]) ?? [],
+    } as Parameters<typeof checkSubmission>[0]);
+    return check.errors;
+  }
+
   async submitForReview(userId: string, offerId: string) {
     const gate = await this.moderation.gate(userId, 'offer');
     const offer = await this.ownOffer(userId, offerId);
     if (!canTransition(offer.status, 'in_review'))
       throw new BadRequestException(`cannot submit from ${offer.status}`);
-    const photos = await this.db.query<{ kind: string }>(
-      `SELECT kind FROM part_offer_photos WHERE offer_id = $1`,
-      [offerId],
+    const errors = await this.storedSubmissionErrors(
+      (sql, params) => this.db.query(sql, params),
+      offerId,
     );
-    const kinds = new Set(photos.map((p) => p.kind));
-    const missing = ['full', 'label', 'mounting'].filter((k) => !kinds.has(k));
-    if (photos.length < 3 || missing.length)
-      throw new BadRequestException({
-        code: 'INCOMPLETE_OFFER',
-        errors: [`at least 3 photos including full/label/mounting; missing: ${missing.join(', ')}`],
-      });
+    if (errors.length) throw new BadRequestException({ code: 'INCOMPLETE_OFFER', errors });
     const def = await this.db.query<{ fingerprint: string; text: string }>(
       `SELECT fingerprint,
               market_name || ' ' || manufacturer || ' ' ||
@@ -770,9 +834,11 @@ export class PartsMarketplaceService implements OnModuleInit {
           status: OfferStatus;
           definition_id: string;
           seller_status: string;
+          seller_user_id: string;
           oem_number: string | null;
         }>(
-          `SELECT o.status, o.definition_id, s.status AS seller_status, d.oem_number
+          `SELECT o.status, o.definition_id, s.status AS seller_status,
+                  s.user_id AS seller_user_id, d.oem_number
              FROM part_offers o
              JOIN sellers s ON s.id = o.seller_id
              JOIN part_definitions d ON d.id = o.definition_id
@@ -783,11 +849,23 @@ export class PartsMarketplaceService implements OnModuleInit {
       ).rows;
       const offer = rows[0];
       if (!offer) throw new NotFoundException('offer not found');
+      /* Separation of duties: nobody reviews their own dealer offer. */
+      if (offer.seller_user_id === reviewerId)
+        throw new ForbiddenException({
+          code: 'SELF_REVIEW',
+          message: 'a reviewer cannot review their own offer',
+        });
       if (dto.action === 'approve') {
         if (!canTransition(offer.status, 'published'))
           throw new BadRequestException(`cannot publish from ${offer.status}`);
         if (offer.seller_status !== 'approved')
           throw new ForbiddenException('dealer is not approved yet');
+        const incomplete = await this.storedSubmissionErrors(
+          async (sql, params) => (await client.query(sql, params)).rows,
+          offerId,
+        );
+        if (incomplete.length)
+          throw new BadRequestException({ code: 'INCOMPLETE_OFFER', errors: incomplete });
         /* External photo links are verified before display: approving an
            offer that carries external (non-uploaded) photo URLs requires
            the reviewer to confirm they checked every link. Uploaded local
@@ -830,20 +908,36 @@ export class PartsMarketplaceService implements OnModuleInit {
             [offerId, now, offerExpiresAt(now), reviewerId, dto.note ?? null],
           )
         ).rows;
-        // Trust is raised only by review, and to OEM only when the OEM number
-        // was actually checked.
+        /* Reviewer decision: approving an offer does not bless every
+           fitment on the shared definition. Only a fitment with a
+           documented source (`source_note`) is raised by this review —
+           to OEM only when the OEM number was actually checked. Every
+           other claim stays «غير مراجع» (`dealer_claim`) until it is
+           reviewed with its own source; nothing is invented or deleted. */
         const trustLevel = dto.oemChecked && offer.oem_number ? 'oem' : 'reviewed';
-        await client.query(
+        const upgraded = await client.query(
           `UPDATE part_fitments
               SET trust_level = $2, reviewed_by = $3, reviewed_at = now(), updated_at = now()
-            WHERE definition_id = $1 AND NOT is_reference_only AND NOT is_exclusion`,
+            WHERE definition_id = $1 AND NOT is_reference_only AND NOT is_exclusion
+              AND trust_level = 'dealer_claim'
+              AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
           [offer.definition_id, trustLevel, reviewerId],
         );
+        const leftUnreviewed = (
+          await client.query<{ n: string }>(
+            `SELECT count(*) AS n FROM part_fitments
+              WHERE definition_id = $1 AND NOT is_reference_only AND NOT is_exclusion
+                AND trust_level = 'dealer_claim'`,
+            [offer.definition_id],
+          )
+        ).rows[0];
         await this.audit(client, reviewerId, 'parts.offer.approve', 'part_offers', offerId, {
           before: offer.status,
           after: 'published',
           definition_id: offer.definition_id,
           trust_level: trustLevel,
+          fitments_upgraded: upgraded.rowCount ?? 0,
+          fitments_left_unreviewed: Number(leftUnreviewed?.n ?? 0),
           oem_checked: Boolean(dto.oemChecked),
           external_photos_checked: Boolean(dto.externalPhotosChecked),
           external_photo_count: externalPhotoCount,
@@ -890,12 +984,17 @@ export class PartsMarketplaceService implements OnModuleInit {
   async reviewDealer(reviewerId: string, dealerId: string, action: 'approve' | 'suspend') {
     return this.inTransaction(async (client) => {
       const cur = (
-        await client.query<{ status: string }>(
-          `SELECT status FROM sellers WHERE id = $1 FOR UPDATE`,
+        await client.query<{ status: string; user_id: string }>(
+          `SELECT status, user_id FROM sellers WHERE id = $1 FOR UPDATE`,
           [dealerId],
         )
       ).rows;
       if (!cur[0]) throw new NotFoundException('dealer not found');
+      if (cur[0].user_id === reviewerId)
+        throw new ForbiddenException({
+          code: 'SELF_REVIEW',
+          message: 'a reviewer cannot review their own dealer profile',
+        });
       const next = action === 'approve' ? 'approved' : 'suspended';
       const rows = (
         await client.query(

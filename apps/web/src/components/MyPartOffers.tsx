@@ -156,9 +156,31 @@ export function MyPartOffers() {
       </section>
     );
   }
+  const statusLabel = (offer: MyOffer, expired: boolean) =>
+    expired
+      ? t('expiredLabel')
+      : offer.status === 'draft'
+        ? t('offerStatusDraft')
+        : offer.status === 'in_review'
+          ? t('offerStatusInReview')
+          : offer.status === 'published'
+            ? t('offerStatusPublished')
+            : offer.status === 'sold'
+              ? t('offerStatusSold')
+              : offer.status === 'suspended'
+                ? t('offerStatusSuspended')
+                : offer.status;
   return (
     <section>
       <h2>{t('myOffers')}</h2>
+      <p>
+        {t('myOffersSummary', {
+          total: offers.length,
+          published: offers.filter((o) => o.status === 'published' && !isPastWindow(o)).length,
+          inReview: offers.filter((o) => o.status === 'in_review').length,
+          draft: offers.filter((o) => o.status === 'draft').length,
+        })}
+      </p>
       {notice ? (
         <p role="status" aria-live="polite">
           {notice}
@@ -177,7 +199,7 @@ export function MyPartOffers() {
           return (
             <li key={offer.id}>
               <strong>{offer.market_name}</strong> · {offer.manufacturer} · {offer.price_amount}{' '}
-              {offer.currency_code} · {expired ? t('expiredLabel') : offer.status} ·{' '}
+              {offer.currency_code} · {statusLabel(offer, expired)} ·{' '}
               {t('completeness', { score: offer.completeness })}
               {offer.expires_at && !expired
                 ? ` · ${t('expires', { date: new Date(offer.expires_at).toLocaleDateString() })}`
@@ -194,7 +216,7 @@ export function MyPartOffers() {
                         height={48}
                         loading="lazy"
                       />
-                      {uploadedPhotoRef(photo.url) ? (
+                      {uploadedPhotoRef(photo.url) && offer.status !== 'published' ? (
                         <button
                           type="button"
                           disabled={busyPhoto === photo.url}

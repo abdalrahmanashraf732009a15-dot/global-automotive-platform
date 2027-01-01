@@ -105,6 +105,23 @@ export class PartPhotoController {
     @Param('name') name: string,
   ) {
     return deleteOwnedPhoto(this.store, 'parts', dealer, name, req.user, async (urls, isAdmin) => {
+      /* A published offer must keep its mandatory photos: the owner cannot
+         strip full/label/mounting (or a used part's defect photo) out from
+         under a live listing. Moderation removal stays possible. */
+      if (!isAdmin) {
+        const live = await this.db.query(
+          `SELECT ph.id FROM part_offer_photos ph
+             JOIN part_offers o ON o.id = ph.offer_id
+            WHERE ph.url = ANY($1::text[]) AND o.status = 'published'
+              AND ph.kind IN ('full', 'label', 'mounting', 'defect')`,
+          [urls],
+        );
+        if (live.length)
+          throw new BadRequestException({
+            code: 'PHOTO_REQUIRED_BY_PUBLISHED_OFFER',
+            message: 'a mandatory photo of a published offer cannot be deleted',
+          });
+      }
       const rows = await this.db.query(
         `DELETE FROM part_offer_photos ph
            USING part_offers o JOIN sellers s ON s.id = o.seller_id

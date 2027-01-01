@@ -30,18 +30,20 @@ export default async function Maintenance({ params }: { params: Promise<{ locale
   const currentLocale = await getLocale();
   return (
     <PageShell>
-      <h1>{t('maintenanceTitle')}</h1>
       <StateBlock
         kind="unavailable"
         title={t('maintenanceTitle')}
         body={t('maintenanceBody')}
         actions={
           <>
-            <Link className="btn primary" href={`/${currentLocale}`}>
-              {t('home')}
+            <Link className="btn primary" href={`/${currentLocale}/maintenance`}>
+              {t('retry')}
             </Link>
-            <Link className="btn ghost" href={`/${currentLocale}/cars`}>
-              {t('clearFilters')}
+            <Link className="btn ghost" href={`/${currentLocale}/contact`}>
+              {t('contact')}
+            </Link>
+            <Link className="btn ghost" href={`/${currentLocale}`}>
+              {t('home')}
             </Link>
           </>
         }

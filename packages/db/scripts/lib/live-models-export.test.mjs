@@ -121,6 +121,26 @@ test('expected counts and duplicate slugs hard-fail', () => {
   assert.throws(() => validateLiveModelsExport(duplicate), /duplicate brand\/model slugs/);
 });
 
+test('counts are recomputed from rows, never trusted', () => {
+  const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z', {
+    brandsTotal: 61,
+  });
+  const lying = structuredClone(document);
+  lying.counts.models = 595;
+  lying.counts.configurations = 3063;
+  assert.throws(
+    () => validateLiveModelsExport(lying, { models: 595, brands: 61, configurations: 3063 }),
+    /counts\.models 595 does not match 2 recomputed/,
+  );
+  const dupId = structuredClone(document);
+  dupId.models[1].modelId = dupId.models[0].modelId;
+  dupId.models[1].modelSlug = 'another-slug';
+  assert.throws(() => validateLiveModelsExport(dupId), /duplicate modelId/);
+  const badConfigs = structuredClone(document);
+  badConfigs.models[0].configurations = -1;
+  assert.throws(() => validateLiveModelsExport(badConfigs), /configurations invalid/);
+});
+
 test('only active aliases enter current matching', () => {
   assert.match(LIVE_ALIASES_QUERY, /WHERE a\.status = 'active'/);
   assert.match(LIVE_ALIASES_QUERY, /JOIN public\.brands b ON b\.id = m\.brand_id/);

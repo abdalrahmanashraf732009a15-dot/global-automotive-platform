@@ -8,7 +8,6 @@ export class CommunityPost {
   @ApiProperty({ type: String, nullable: true }) image_url!: string | null;
   @ApiProperty({ type: String, nullable: true }) image_alt!: string | null;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
-  @ApiProperty({ format: 'uuid' }) user_id!: string;
   @ApiProperty() like_count!: number;
   @ApiProperty() comment_count!: number;
   /* Community-viewer surface only (branch review): absent while it is closed. */
@@ -46,7 +45,6 @@ export class LikedPost {
 
 export class CommunityComment {
   @ApiProperty({ format: 'uuid' }) id!: string;
-  @ApiProperty({ format: 'uuid' }) user_id!: string;
   @ApiProperty() body!: string;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
   @ApiPropertyOptional({ type: String, nullable: true }) author_name?: string | null;

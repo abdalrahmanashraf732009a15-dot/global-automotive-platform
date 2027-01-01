@@ -381,6 +381,7 @@ export function normalizeText(input: string): string {
     .replace(/ئ/g, 'ي')
     .toLowerCase()
     .replace(/[-_/]+/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -416,9 +417,17 @@ export function expandSynonyms(query: string): SynonymExpansion {
   ).sort((a, b) => b.term.length - a.term.length);
   for (const { code, term } of synonyms) {
     if (!term) continue;
-    if (rest.includes(` ${term} `) || rest.trim() === term) {
+    /* Market spelling carries the definite article and punctuation:
+       «تيل الفرامل» and «بوجيهات،» name the same types as the bare forms. */
+    const pattern = new RegExp(
+      `(^|\\s)${term
+        .split(' ')
+        .map((word) => `(?:ال)?${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)
+        .join('\\s+')}(?=\\s|$)`,
+    );
+    if (pattern.test(rest)) {
       if (!typeCodes.includes(code)) typeCodes.push(code);
-      rest = rest.replace(` ${term} `, ' ');
+      rest = rest.replace(pattern, ' ');
     }
   }
   const terms = rest.split(/\s+/).filter(Boolean);

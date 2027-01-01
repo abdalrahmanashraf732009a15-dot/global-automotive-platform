@@ -45,6 +45,10 @@ describe('the compatibility builder', () => {
     );
   });
 
+  it('refuses a trim claim instead of widening it to the generation', () => {
+    assert.throws(() => normaliseClaim({ ...claim, trim: 'Sport' }), /trim-specific/);
+  });
+
   it('refuses a claim with no source page', () => {
     assert.throws(() => normaliseClaim({ ...claim, sourceUrl: '' }), /no source url/);
   });

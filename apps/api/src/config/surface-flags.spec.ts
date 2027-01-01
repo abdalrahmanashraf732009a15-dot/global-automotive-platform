@@ -68,6 +68,19 @@ describe('surface flags (branch review, production closed)', () => {
     expect(surfaceOpen('garage', { ...open, NODE_ENV: 'production', GAP_PHASE: 'private' })).toBe(
       true,
     );
+    /* VERCEL_ENV=development is not a review declaration: copied into a
+       production runtime it must not unlock surfaces or registration. */
+    expect(
+      surfaceOpen('garage', { ...open, NODE_ENV: 'production', VERCEL_ENV: 'development' }),
+    ).toBe(false);
+    expect(
+      publicRegistrationOpen({
+        PUBLIC_REGISTRATION: 'open',
+        NODE_ENV: 'production',
+        VERCEL_ENV: 'development',
+      }),
+    ).toBe(false);
+    expect(isDeclaredReviewDeployment({ VERCEL_ENV: 'development' })).toBe(false);
     /* Unknown declarations fail closed instead of impersonating preview. */
     expect(
       surfaceOpen('garage', { ...open, NODE_ENV: 'production', VERCEL_ENV: 'prodution' }),

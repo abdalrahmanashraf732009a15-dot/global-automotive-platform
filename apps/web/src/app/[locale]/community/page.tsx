@@ -101,6 +101,7 @@ export default async function Community({ params }: { params: Promise<{ locale: 
   const optionalKeys = [
     'communityLoginRequired',
     'communityPublishedServer',
+    'communityHeldForReview',
     'communityImagePreviewNote',
     'communityLoadMore',
     'communityReport',

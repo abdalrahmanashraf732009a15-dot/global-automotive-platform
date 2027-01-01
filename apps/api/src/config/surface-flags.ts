@@ -64,7 +64,10 @@ export function isProductionDeployment(env: FlagEnv): boolean {
      branch-review declaration. Only the exact preview/private values above
      can keep a production runtime reviewable. */
   if (!knownVercel || !knownPhase) return true;
-  if (vercelEnv !== '' || phase !== '') return false;
+  /* Only a declared preview/private review deployment keeps a production
+     runtime reviewable. `VERCEL_ENV=development` copied into a production
+     process is not such a declaration and must not unlock surfaces. */
+  if (vercelEnv === 'preview' || phase === 'private' || phase === 'preview') return false;
   return (env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 }
 

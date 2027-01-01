@@ -20,7 +20,7 @@ describe('CommunityService', () => {
   };
   const svc = new CommunityService(db as never);
 
-  it('creates a post with full photo beside text', async () => {
+  it('holds an external-image post for moderation instead of publishing it', async () => {
     const out = (await svc.create(
       'u1',
       'عربيتي',
@@ -30,15 +30,15 @@ describe('CommunityService', () => {
       status: string;
       heldForReview: boolean;
     };
-    expect(out).toMatchObject({ status: 'published', heldForReview: false });
+    expect(out).toMatchObject({ status: 'held', heldForReview: true });
     expect(calls.at(-1)?.[1]).toEqual([
       'u1',
       'عربيتي',
       'https://x.example.test/y.jpg',
       'صورة',
-      'published',
+      'held',
       0,
-      '[]',
+      '["external_image_review"]',
     ]);
   });
   it('holds a many-links post for pre-moderation instead of publishing it', async () => {

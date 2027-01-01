@@ -8,7 +8,10 @@ export class ServiceCentersController {
   constructor(private readonly service: ServiceCentersService) {}
   @Get()
   @ApiOkResponse({ type: ServiceCenterList })
-  @ApiOperation({ summary: 'List approved service centres with hours, services and badges' })
+  @ApiOperation({
+    summary:
+      'List non-placeholder service centres with hours, services, badges and explicit verification status',
+  })
   @ApiQuery({ name: 'market', required: false })
   @ApiQuery({ name: 'city', required: false })
   list(@Query('market') market?: string, @Query('city') city?: string) {

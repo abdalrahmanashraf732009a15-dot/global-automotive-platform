@@ -52,6 +52,22 @@ export function fingerprint(messages) {
   }
   const length = text.match(/Expected length: (\d+)\n\s*Received length: (\d+)/);
   if (length) parts.push(`expected length ${length[1]}, received length ${length[2]}`);
+  /* Documented route shapes only (method + path template): names which
+     operation a contract failure is about, never a concrete id or body. */
+  const routes = [
+    ...new Set(
+      [...text.matchAll(/\b(GET|POST|PUT|PATCH|DELETE) (\/[A-Za-z0-9/{}_-]+)/g)].map(
+        (m) => `${m[1]} ${m[2]}`,
+      ),
+    ),
+  ].slice(0, 6);
+  if (routes.length) parts.push(`routes ${routes.join(', ')}`);
+  /* A database error's code and constraint name are schema identifiers,
+     not data: they name the broken fixture without quoting its rows. */
+  const pg = text.match(/\b(23\d{3})\b/);
+  if (pg) parts.push(`pg ${pg[1]}`);
+  const constraint = text.match(/constraint "([A-Za-z0-9_]+)"/);
+  if (constraint) parts.push(`constraint ${constraint[1]}`);
   return parts.length ? ` [${parts.join('; ')}]` : '';
 }
 
@@ -87,8 +103,12 @@ export function lighthouseFailures(gate) {
   for (const url of gate.urls ?? []) {
     for (const rec of [...(url.metrics ?? []), ...(url.categories ?? [])]) {
       if (!rec.pass) {
+        const lcp =
+          rec.id === 'largest-contentful-paint' && url.lcpSelectors?.length
+            ? `; LCP element ${url.lcpSelectors.join(' | ')}`
+            : '';
         out.push(
-          `${url.url} ${rec.id}: median ${rec.median} (limit ${rec.limit}); ${rec.passing}/${rec.totalRuns} readings meet the threshold`,
+          `${url.url} ${rec.id}: median ${rec.median} (limit ${rec.limit}); ${rec.passing}/${rec.totalRuns} readings meet the threshold${lcp}`,
         );
       }
     }

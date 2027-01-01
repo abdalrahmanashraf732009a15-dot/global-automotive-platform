@@ -267,7 +267,19 @@ try {
         `${path} audits below 1 in at least one of the five readings: ${[...bad.values()].join(' | ')}`,
       );
     }
-    gate.urls.push({ url: path, reports: files, metrics, categories });
+    /* Which element LCP measured, as a selector only (no text): a failing
+       LCP number without its element cannot be fixed from the summary. */
+    const lcpSelectors = [
+      ...new Set(
+        lhrs
+          .map(
+            (l) =>
+              l.audits?.['largest-contentful-paint-element']?.details?.items?.[0]?.node?.selector,
+          )
+          .filter((s) => typeof s === 'string'),
+      ),
+    ];
+    gate.urls.push({ url: path, reports: files, metrics, categories, lcpSelectors });
   }
 } finally {
   proc.kill('SIGKILL');

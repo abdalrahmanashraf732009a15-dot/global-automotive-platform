@@ -84,11 +84,17 @@ export default async function Cars({
   /* Read before the requests: if they fail, the retry below carries this exact
      query back instead of dropping the visitor into the unfiltered catalogue. */
   const rawParams = await searchParams;
+  /* Without a make in the URL the filter parse needs nothing from the facets,
+     so the vehicles request starts beside them instead of after them: three
+     independent round trips were serialised in front of the first paint. */
+  const early = rawParams.make ? null : parseCatalogueFilters(rawParams, []);
+  const vehiclesPromise = early ? queryVehicles(apiQueryFor(early.filters)) : null;
   let display = NO_DISPLAY_STATE;
   try {
-    const [displayStateValue, facetsAnswer] = await Promise.all([
+    const [displayStateValue, facetsAnswer, earlyAnswer] = await Promise.all([
       displayPromise,
       getCatalogueFacets(),
+      vehiclesPromise ?? Promise.resolve(null),
     ]);
     display = displayStateValue;
     facets = facetsFromApi(facetsAnswer);
@@ -99,7 +105,7 @@ export default async function Cars({
        is made without the filter, because that would widen the answer, and the
        URL is left exactly as the visitor wrote it. */
     if (!make.asked || make.resolved) {
-      const answer = await queryVehicles(apiQueryFor(filters));
+      const answer = earlyAnswer ?? (await queryVehicles(apiQueryFor(filters)));
       items = answer.items.map((vehicle) => toCatalogueItem(vehicle, display));
       total = answer.total;
       /* A page past the end is recovered rather than reported as an empty

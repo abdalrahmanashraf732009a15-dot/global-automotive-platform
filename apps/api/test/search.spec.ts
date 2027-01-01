@@ -104,6 +104,10 @@ describe('search', () => {
       [ids.dashBrand, ids.dashManufacturer],
     );
     await db.query(
+      `INSERT INTO vehicle_models (id, brand_id, name, slug, status) VALUES ($1,$2,'DashModel','wp4-dash-model','published')`,
+      [ids.dashModel, ids.dashBrand],
+    );
+    await db.query(
       `INSERT INTO translations (entity_type, entity_id, field, locale_code, value)
        VALUES ('brand',$1,'name','ar','داش-ستور')`,
       [ids.dashBrand],
@@ -117,6 +121,10 @@ describe('search', () => {
       `INSERT INTO brands (id, manufacturer_id, name, slug)
        VALUES ($1,$2,'SpaceStore','wp4-space-store')`,
       [ids.spaceBrand, ids.spaceManufacturer],
+    );
+    await db.query(
+      `INSERT INTO vehicle_models (id, brand_id, name, slug, status) VALUES ($1,$2,'SpaceModel','wp4-space-model','published')`,
+      [ids.spaceModel, ids.spaceBrand],
     );
     await db.query(
       `INSERT INTO translations (entity_type, entity_id, field, locale_code, value)

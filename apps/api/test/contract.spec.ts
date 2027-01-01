@@ -645,6 +645,8 @@ describe('API contract vs apps/api/openapi.json', () => {
       delete process.env.VERCEL_ENV;
       process.env.GAP_PHASE = 'private';
       const partPhoto = await uploadPhoto('/part-offers/photos/upload', userTok);
+      /* Three distinct photos: the same file twice is refused at submit. */
+      const partPhotoMounting = await uploadPhoto('/part-offers/photos/upload', userTok);
       const created = await request(http)
         .post(v1('/part-offers'))
         .set(bearer(userTok))
@@ -675,7 +677,7 @@ describe('API contract vs apps/api/openapi.json', () => {
           photos: [
             { kind: 'full', url: partPhoto.url },
             { kind: 'label', url: 'https://example.com/contract-label.jpg' },
-            { kind: 'mounting', url: partPhoto.url },
+            { kind: 'mounting', url: partPhotoMounting.url },
           ],
           condition: 'new',
           quantity: 4,

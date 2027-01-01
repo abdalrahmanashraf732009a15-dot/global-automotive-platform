@@ -140,7 +140,7 @@ already see. The staged order below closes them in the fastest safe order.
   admin server actions allowlist locale/table/UUID targets; web responses
   deny framing and sniffing; Data CI also runs on `main`; the local quality
   gate includes `test:wave-zero` in CI order; and the 595 export includes
-  active aliases only. Exact-head CI, publishing settings, production facts,
+  active aliases only, distinct sorted model years per model (through the baseline generation chain or the 0053 direct production-year link), and an explicit aliases absent/present report so a pre-0064 export is never read as zero aliases. Exact-head CI, publishing settings, production facts,
   migrations, GLB disposition, visual/moderation preview, and reviewer
   merge/publish decision remain open as listed below.
 

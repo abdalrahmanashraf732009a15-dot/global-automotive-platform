@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   buildLiveModelsExport,
   LIVE_ALIASES_QUERY,
+  LIVE_MODELS_DIRECT_YEARS_QUERY,
   LIVE_MODELS_QUERY,
   readLiveModelsExport,
   validateLiveModelsExport,
@@ -18,6 +19,7 @@ const rows = [
     body_style: 'suv',
     segment: 'compact',
     status: 'published',
+    years: [2024, 2022, 2024, null],
     configurations: 3,
   },
   {
@@ -29,6 +31,7 @@ const rows = [
     body_style: null,
     segment: null,
     status: 'draft',
+    years: [],
     configurations: 0,
   },
 ];
@@ -55,9 +58,15 @@ test('export counts distinct models separately from configurations', () => {
     models: 2,
     configurations: 3,
     aliases: 1,
+    modelYears: 2,
+    modelsWithYears: 1,
     modelsByStatus: { published: 1, draft: 1 },
     modelsByBodyStyle: { suv: 1, not_recorded: 1 },
   });
+  assert.deepEqual(document.models[0].years, [2022, 2024]);
+  assert.deepEqual(document.models[1].years, []);
+  assert.equal(document.aliasesStatus, 'present');
+  assert.match(document.aliasesReport, /table present; 1 active/);
   assert.equal(document.models[0].aliases[0].name, 'Fixture Uno');
   assert.deepEqual(document.models[1].aliases, []);
 });
@@ -65,6 +74,8 @@ test('export counts distinct models separately from configurations', () => {
 test('absent aliases table is reported, never guessed', () => {
   const document = buildLiveModelsExport(rows, null, '2026-12-31T00:00:00.000Z');
   assert.equal(document.aliasesTablePresent, false);
+  assert.equal(document.aliasesStatus, 'absent');
+  assert.match(document.aliasesReport, /0064 not applied.*must not be treated as empty/);
   assert.equal(document.counts.aliases, null);
 });
 
@@ -110,4 +121,53 @@ test('expected counts and duplicate slugs hard-fail', () => {
 
 test('only active aliases enter current matching', () => {
   assert.match(LIVE_ALIASES_QUERY, /WHERE a\.status = 'active'/);
+});
+
+test('distinct years are read through baseline and direct production-year links', () => {
+  for (const query of [LIVE_MODELS_QUERY, LIVE_MODELS_DIRECT_YEARS_QUERY]) {
+    assert.match(query, /array_agg\(DISTINCT py\.model_year ORDER BY py\.model_year\)/);
+    assert.match(query, /FILTER \(WHERE py\.model_year IS NOT NULL\)/);
+  }
+  assert.match(LIVE_MODELS_QUERY, /py\.generation_id = g\.id/);
+  assert.match(LIVE_MODELS_DIRECT_YEARS_QUERY, /py\.model_id = m\.id/);
+});
+
+test('read uses direct years and exports aliases when both tables/columns exist', async () => {
+  const queries = [];
+  const client = {
+    async query(sql) {
+      queries.push(sql);
+      if (sql.includes('information_schema.columns')) return { rows: [{ present: true }] };
+      if (sql.includes('to_regclass')) return { rows: [{ present: true }] };
+      if (sql === LIVE_MODELS_DIRECT_YEARS_QUERY) return { rows };
+      if (sql === LIVE_ALIASES_QUERY)
+        return {
+          rows: [
+            {
+              brand_slug: 'fixture',
+              model_slug: 'fixture-one',
+              alias_name: 'Fixture Uno',
+              alias_name_ar: null,
+              alias_type: 'market_name',
+              market: 'EG',
+            },
+          ],
+        };
+      if (sql.includes('FROM brands')) return { rows: [{ brands: 1 }] };
+      if (sql.includes('FROM pgmigrations')) return { rows: [{ name: '0064_example' }] };
+      return { rows: [] };
+    },
+  };
+  const document = await readLiveModelsExport(client, '2027-01-01T00:00:00.000Z');
+  assert.ok(queries.includes(LIVE_MODELS_DIRECT_YEARS_QUERY));
+  assert.ok(queries.includes(LIVE_ALIASES_QUERY));
+  assert.deepEqual(document.models[0].years, [2022, 2024]);
+  assert.equal(document.aliasesStatus, 'present');
+  assert.equal(document.counts.aliases, 1);
+});
+
+test('validation refuses duplicate or unsorted years', () => {
+  const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z');
+  document.models[0].years = [2024, 2024];
+  assert.throws(() => validateLiveModelsExport(document), /not distinct sorted model years/);
 });

@@ -4,7 +4,7 @@
  * The counted catalogue — 595 distinct models / 3063 configurations /
  * 61 brands — exists in no repository file, so matching the candidate pool
  * against it needs an export from the live database itself: every brand,
- * model and slug, grouped with body style and configuration count, so a
+ * model and slug, grouped with body style, distinct model years and configuration count, so a
  * candidate is never duplicated under a second name. This module is that
  * export's read half. It is internal tooling: it reads through a read-only
  * transaction, writes nothing to the database, prints no connection string,
@@ -19,20 +19,39 @@
  * guessed.
  */
 
-export const LIVE_MODELS_QUERY = `
+const MODEL_COLUMNS = `
   SELECT b.name AS brand_name, b.slug AS brand_slug,
          m.id::text AS model_id, m.name AS model_name, m.slug AS model_slug,
          m.body_style, m.segment, m.status::text AS status,
+         COALESCE(
+           array_agg(DISTINCT py.model_year ORDER BY py.model_year)
+             FILTER (WHERE py.model_year IS NOT NULL),
+           ARRAY[]::integer[]
+         ) AS years,
          count(DISTINCT vc.id)::int AS configurations
     FROM vehicle_models m
-    JOIN brands b ON b.id = m.brand_id
-    LEFT JOIN generations g ON g.model_id = m.id
-    LEFT JOIN production_years py ON py.generation_id = g.id
-    LEFT JOIN trims t ON t.production_year_id = py.id
-    LEFT JOIN vehicle_configurations vc ON vc.trim_id = t.id
+    JOIN brands b ON b.id = m.brand_id`;
+const MODEL_GROUP_ORDER = `
    GROUP BY b.name, b.slug, m.id, m.name, m.slug, m.body_style, m.segment,
             m.status
    ORDER BY b.slug, m.slug`;
+
+/** Baseline chain, for a database before 0053 added production_years.model_id. */
+export const LIVE_MODELS_QUERY = `${MODEL_COLUMNS}
+    LEFT JOIN generations g ON g.model_id = m.id
+    LEFT JOIN production_years py ON py.generation_id = g.id
+    LEFT JOIN trims t ON t.production_year_id = py.id
+    LEFT JOIN vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
+
+/**
+ * 0053+ chain: production years link to the model directly, including rows
+ * whose generation is honestly unrecorded. Reading only through generations
+ * would lose those years and their configurations.
+ */
+export const LIVE_MODELS_DIRECT_YEARS_QUERY = `${MODEL_COLUMNS}
+    LEFT JOIN production_years py ON py.model_id = m.id
+    LEFT JOIN trims t ON t.production_year_id = py.id
+    LEFT JOIN vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
 
 export const LIVE_ALIASES_QUERY = `
   SELECT m.slug AS model_slug, b.slug AS brand_slug,
@@ -65,6 +84,13 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
     bodyStyle: row.body_style ?? null,
     segment: row.segment ?? null,
     status: row.status,
+    years: [
+      ...new Set(
+        (row.years ?? [])
+          .map((year) => Number(year))
+          .filter((year) => Number.isInteger(year) && year > 0),
+      ),
+    ].sort((a, b) => a - b),
     configurations: row.configurations,
     aliases: aliasesByModel.get(`${row.brand_slug}/${row.model_slug}`) ?? [],
   }));
@@ -86,10 +112,17 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       models: models.length,
       configurations: models.reduce((sum, m) => sum + m.configurations, 0),
       aliases: aliasRows === null ? null : aliasRows.length,
+      modelYears: models.reduce((sum, m) => sum + m.years.length, 0),
+      modelsWithYears: models.filter((m) => m.years.length > 0).length,
       modelsByStatus: byStatus,
       modelsByBodyStyle: byBodyStyle,
     },
     aliasesTablePresent: aliasRows !== null,
+    aliasesStatus: aliasRows === null ? 'absent' : 'present',
+    aliasesReport:
+      aliasRows === null
+        ? 'model_aliases table absent (0064 not applied); aliases were not exported and must not be treated as empty'
+        : `model_aliases table present; ${aliasRows.length} active alias(es) exported`,
     models,
   };
 }
@@ -102,6 +135,17 @@ export function validateLiveModelsExport(document, expected = {}) {
     const key = `${model.brandSlug}/${model.modelSlug}`;
     if (seen.has(key)) duplicates.push(key);
     seen.add(key);
+  }
+  for (const model of document.models) {
+    const years = model.years ?? [];
+    const valid =
+      Array.isArray(years) &&
+      years.every((year) => Number.isInteger(year) && year > 0) &&
+      years.every((year, index) => index === 0 || year > years[index - 1]);
+    if (!valid)
+      throw new Error(
+        `live export years for ${model.brandSlug}/${model.modelSlug} are not distinct sorted model years`,
+      );
   }
   if (duplicates.length > 0) {
     throw new Error(
@@ -131,7 +175,17 @@ export async function readLiveModelsExport(client, exportedAt) {
   await client.query('BEGIN READ ONLY');
   try {
     await client.query("SET LOCAL statement_timeout = '60s'");
-    const models = await client.query(LIVE_MODELS_QUERY);
+    const directYears = await client.query(
+      `SELECT EXISTS (
+         SELECT 1 FROM information_schema.columns
+          WHERE table_schema = 'public'
+            AND table_name = 'production_years'
+            AND column_name = 'model_id'
+       ) AS present`,
+    );
+    const models = await client.query(
+      directYears.rows[0]?.present ? LIVE_MODELS_DIRECT_YEARS_QUERY : LIVE_MODELS_QUERY,
+    );
     const brands = await client.query('SELECT count(*)::int AS brands FROM brands');
     const migrationsPresent = await client.query(
       `SELECT to_regclass('public.pgmigrations') IS NOT NULL AS present`,

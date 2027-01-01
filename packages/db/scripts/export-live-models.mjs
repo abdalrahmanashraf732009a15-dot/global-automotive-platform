@@ -9,7 +9,7 @@
  * Read-only: a READ ONLY transaction, baseline columns only, no write to
  * the database, and the connection string is never printed or written into
  * the export. The output is the matching input for the 2000 candidate pool
- * (brand/model/slug/body/configurations/aliases), not a publication file.
+ * (brand/model/slug/body/years/configurations/aliases), not a publication file.
  * Refuses to overwrite an existing export without --force, so a previous
  * matching input is never silently replaced.
  */
@@ -102,11 +102,11 @@ try {
     } catch {}
     throw error;
   }
-  const { brands, models, configurations, aliases } = document.counts;
+  const { brands, models, configurations, modelYears } = document.counts;
   console.log(
     `live models export: ${models} model(s), ${brands} brand(s), ` +
-      `${configurations} configuration(s), ` +
-      `${aliases === null ? 'aliases table absent' : `${aliases} alias(es)`} -> ${out}`,
+      `${configurations} configuration(s), ${modelYears} distinct model year(s); ` +
+      `${document.aliasesReport} -> ${out}`,
   );
 } finally {
   await client.end();

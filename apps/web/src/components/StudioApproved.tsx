@@ -330,7 +330,10 @@ export function StudioApproved({
         </p>
       ) : null}
 
-      <div className="studio-approved-stage" style={{ background: chosen.environment.color }}>
+      <div
+        className={`studio-approved-stage${!viewer && panelOpen ? ' is-panel-open' : ''}`}
+        style={{ background: chosen.environment.color }}
+      >
         {viewer ? (
           <div data-studio-viewer="1" className="studio-approved-viewer">
             <StudioViewer labels={viewerLabels} />

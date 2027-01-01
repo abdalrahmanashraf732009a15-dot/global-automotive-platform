@@ -76,6 +76,63 @@ function identityKey(make, model) {
   return `${foldBrandAlias(makeTokens.join(''))}/${modelTokens.join('')}`;
 }
 
+/* The held ten in Arabic spelling, paired with their brand: «أوبترا» under
+   Chevrolet/شيفروليه is held, a Toyota named «فان» is not. Brand may be
+   stated in either script; the model name is the Arabic one. */
+const PENDING_AR = [
+  ['Dongfeng', ['دونج فينج', 'دونغ فنغ'], ['ايولوس', 'ايولس']],
+  ['Ram', ['رام'], ['فان']],
+  ['Chrysler', ['كرايسلر'], ['فوياجر', 'فويجر']],
+  ['Bentley', ['بنتلي'], ['كونتيننتال', 'كونتننتال']],
+  ['Daihatsu', ['دايهاتسو'], ['بون']],
+  ['Daihatsu', ['دايهاتسو'], ['ارجاجي', 'ارجا جي', 'ايرجا جي']],
+  ['Mitsubishi', ['ميتسوبيشي'], ['ايه اس اكس', 'ايهاساكس']],
+  ['Mitsubishi', ['ميتسوبيشي'], ['كولت']],
+  ['Chevrolet', ['شيفروليه', 'شيفرولية', 'شفروليه'], ['اوبترا']],
+  ['Isuzu', ['ايسوزو', 'اسوزو'], ['بيك اب', 'بيكاب']],
+];
+
+function arabicKey(value) {
+  return String(value ?? '')
+    .normalize('NFKD')
+    .replace(/[ً-ٰٟـ]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+    .toLowerCase()
+    .split(/[^a-z0-9؀-ۿ]+/)
+    .filter(Boolean)
+    .join('');
+}
+
+/**
+ * True when (brand, Arabic model name) is one of the held ten. Any suffix
+ * after the held Arabic name («أوبترا LS», «بون 2024», «فان 1500») holds,
+ * exactly like the Latin gate.
+ */
+export function isPendingModelAr(brand, modelAr) {
+  const modelKey = arabicKey(modelAr);
+  if (!modelKey) return false;
+  const brandLatin = foldBrandAlias(
+    tokens(brand)
+      .filter((token) => !CORPORATE.has(token))
+      .join(''),
+  );
+  const brandAr = arabicKey(brand);
+  for (const [make, brandNames, modelNames] of PENDING_AR) {
+    const makeKey = foldBrandAlias(tokens(make).join(''));
+    const brandMatches =
+      brandLatin === makeKey || brandNames.some((name) => arabicKey(name) === brandAr);
+    if (!brandMatches) continue;
+    if (modelNames.some((name) => modelKey.startsWith(arabicKey(name)))) return true;
+  }
+  return false;
+}
+
 const PENDING_KEYS = new Set(PENDING_MODELS.map(([make, model]) => identityKey(make, model)));
 const PENDING_TOKEN_LISTS = PENDING_MODELS.map(([make, model]) => ({
   make: foldBrandAlias(
@@ -93,6 +150,7 @@ const PENDING_TOKEN_LISTS = PENDING_MODELS.map(([make, model]) => ({
  * export resolves it, whatever trim the record states beside it.
  */
 export function isPendingModel(make, model, trim) {
+  if (isPendingModelAr(make, model)) return true;
   if (PENDING_KEYS.has(identityKey(make, model))) return true;
   const makeKey = foldBrandAlias(
     tokens(make)
@@ -115,6 +173,11 @@ export function isPendingModel(make, model, trim) {
   const isYear = (token) => /^(19|20)\d{2}$/.test(token);
   for (const pending of PENDING_TOKEN_LISTS) {
     if (pending.make !== makeKey) continue;
+    /* A suffix glued on without a separator («OptraLS», «ASX2024»,
+       «ContinentalGT») is the same held model as the spaced spelling. */
+    const joined = modelTokens.join('');
+    const pendingJoined = pending.model.join('');
+    if (joined.length > pendingJoined.length && joined.startsWith(pendingJoined)) return true;
     if (modelTokens.length <= pending.model.length) continue;
     if (!pending.model.every((token, i) => modelTokens[i] === token)) continue;
     /* Any suffix after a held model holds, whatever the stated trim says:

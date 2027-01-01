@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsBoolean,
   IsIn,
@@ -12,6 +12,10 @@ import {
   MinLength,
 } from 'class-validator';
 import { DISPLAY_STATUSES, PUBLISH_STATUSES } from '../allowed-tables';
+
+/* A reason of spaces only is no reason: trim before MinLength judges it. */
+const trimmed = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
 
 /**
  * Bodies for the review console's write routes (WP12).
@@ -43,6 +47,7 @@ export class ApproveDto {
   @IsString()
   @MinLength(REASON.minLength)
   @MaxLength(REASON.maxLength)
+  @Transform(trimmed)
   reason!: string;
 }
 
@@ -51,6 +56,7 @@ export class RejectDto {
   @IsString()
   @MinLength(REASON.minLength)
   @MaxLength(REASON.maxLength)
+  @Transform(trimmed)
   reason!: string;
 }
 
@@ -74,6 +80,7 @@ export class ImageDisplayDto {
   @IsString()
   @MinLength(REASON.minLength)
   @MaxLength(REASON.maxLength)
+  @Transform(trimmed)
   reason?: string;
 }
 

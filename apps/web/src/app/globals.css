@@ -6416,10 +6416,17 @@ body:has(.cat) .wrap.page {
 }
 .vc-buy {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin-top: 6px;
+}
+/* Three actions in a ~222px tablet card: wrap instead of clipping, and
+   the card buttons do not need the full 28px page-button padding. */
+.vc-buy .btn,
+.vc-buy .gap-btn {
+  padding-inline: 14px;
 }
 .vc-price {
   margin: 0;
@@ -9972,8 +9979,13 @@ body:has(.studio-approved) {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 24px 24px 380px;
+  padding: 24px;
   transition: padding 200ms ease;
+}
+/* The 380px offset makes room for the open category panel only: a closed
+   panel or the 3D viewer must not leave the car squeezed to one side. */
+.studio-approved-stage.is-panel-open {
+  padding-left: 380px;
 }
 .studio-car-art {
   width: min(880px, 100%);
@@ -10288,7 +10300,7 @@ body:has(.studio-approved) {
   .home-studio {
     grid-template-columns: 1fr;
   }
-  .studio-approved-stage {
+  .studio-approved-stage.is-panel-open {
     padding-left: 364px;
   }
 }

@@ -87,7 +87,22 @@ export function MyPartOffers() {
         headers: { 'X-Requested-With': 'XMLHttpRequest' },
       });
       if (!res.ok) {
-        setError(t('actionError'));
+        /* The API names what is missing (INCOMPLETE_OFFER details); a
+           generic sign-in message sends the dealer hunting blind. */
+        const body = (await res.json().catch(() => null)) as {
+          details?: unknown;
+          message?: unknown;
+        } | null;
+        const details = Array.isArray(body?.details)
+          ? body.details.filter((d): d is string => typeof d === 'string')
+          : [];
+        setError(
+          details.length
+            ? `${t('incompleteOffer')}: ${details.join('، ')}`
+            : typeof body?.message === 'string' && body.message
+              ? body.message
+              : t('actionError'),
+        );
         return;
       }
       if (action === 'submit') setNotice(t('submitted'));

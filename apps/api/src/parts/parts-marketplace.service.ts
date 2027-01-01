@@ -82,6 +82,25 @@ const qualifiedClaimExpr = (alias = 'f') => `(${alias}.trust_level <> 'dealer_cl
                AND co.status = 'published' AND co.expires_at > now()
                AND ${noActiveSellerPenalty('cs.user_id')}))`;
 
+/* The free-text other_fitments claim is a dealer claim too: it counts and
+   shows publicly only when the definition's creator is an approved dealer
+   with a live published offer on that definition. A pending dealer's draft
+   text must not ride onto another dealer's published offer. Admin reads
+   keep the raw text. */
+const qualifiedOtherFitmentsExpr = (definitionExpr: string, creatorExpr: string) =>
+  `EXISTS (SELECT 1 FROM part_offers co
+            JOIN sellers cs ON cs.id = co.seller_id
+           WHERE co.definition_id = ${definitionExpr}
+             AND cs.id = ${creatorExpr}
+             AND cs.status = 'approved'
+             AND co.status = 'published' AND co.expires_at > now()
+             AND ${noActiveSellerPenalty('cs.user_id')})`;
+
+const otherFitmentsCountExpr = (definitionExpr: string, textExpr: string, creatorExpr: string) =>
+  `(CASE WHEN NULLIF(btrim(COALESCE(${textExpr}, '')), '') IS NULL THEN 0
+         WHEN ${qualifiedOtherFitmentsExpr(definitionExpr, creatorExpr)} THEN 1
+         ELSE 0 END)`;
+
 const trustRankExpr = (
   definitionExpr: string,
   extraConds = '',
@@ -345,8 +364,7 @@ export class PartsMarketplaceService implements OnModuleInit {
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim'
                   AND ${qualifiedClaimExpr('f')})
-               + CASE WHEN NULLIF(btrim(COALESCE(d.other_fitments, '')), '') IS NULL
-                      THEN 0 ELSE 1 END)
+               + ${otherFitmentsCountExpr('d.id', 'd.other_fitments', 'd.created_by_seller_id')})
                 AS unreviewed_fitment_count, /* +1: other_fitments text claim */
               (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
               count(*) OVER () AS total_count
@@ -392,7 +410,9 @@ export class PartsMarketplaceService implements OnModuleInit {
               d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
               d.country_of_origin, d.manufacture_year, d.description, d.notes,
-              d.other_fitments, d.guided_fields, d.no_visible_number, d.fingerprint,
+              CASE WHEN ${qualifiedOtherFitmentsExpr('d.id', 'd.created_by_seller_id')}
+                   THEN d.other_fitments END AS other_fitments,
+              d.guided_fields, d.no_visible_number, d.fingerprint,
               s.slug AS dealer_slug, s.display_name AS dealer_name, s.city AS dealer_city,
               s.phone AS dealer_phone, s.whatsapp AS dealer_whatsapp
          FROM part_offers o
@@ -468,9 +488,11 @@ export class PartsMarketplaceService implements OnModuleInit {
                   WHERE f.definition_id = o.definition_id AND NOT f.is_reference_only
                     AND f.trust_level = 'dealer_claim'
                   AND ${qualifiedClaimExpr('f')})
-                 + CASE WHEN NULLIF(btrim(COALESCE(
-                          (SELECT other_fitments FROM part_definitions WHERE id = o.definition_id),
-                          '')), '') IS NULL THEN 0 ELSE 1 END) AS unreviewed_fitment_count
+                 + ${otherFitmentsCountExpr(
+                   'o.definition_id',
+                   '(SELECT other_fitments FROM part_definitions WHERE id = o.definition_id)',
+                   '(SELECT created_by_seller_id FROM part_definitions WHERE id = o.definition_id)',
+                 )}) AS unreviewed_fitment_count
            FROM part_offers o JOIN sellers s ON s.id = o.seller_id
           WHERE o.definition_id = $1 AND o.id <> $2 AND o.status = 'published'
             AND o.expires_at > now() AND s.status = 'approved'
@@ -520,8 +542,7 @@ export class PartsMarketplaceService implements OnModuleInit {
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim'
                   AND ${qualifiedClaimExpr('f')})
-               + CASE WHEN NULLIF(btrim(COALESCE(d.other_fitments, '')), '') IS NULL
-                      THEN 0 ELSE 1 END)
+               + ${otherFitmentsCountExpr('d.id', 'd.other_fitments', 'd.created_by_seller_id')})
                 AS unreviewed_fitment_count,
               (SELECT ph.url FROM part_offer_photos ph
                 WHERE ph.offer_id = o.id ORDER BY ph.sort_order LIMIT 1) AS photo_url

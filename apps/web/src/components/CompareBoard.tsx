@@ -12,6 +12,7 @@ export type CompareKey =
   | 'year'
   | 'trim'
   | 'bodyStyle'
+  | 'bodySubtype'
   | 'segment'
   | 'engineName'
   | 'powerHp'
@@ -20,6 +21,7 @@ export type CompareKey =
   | 'displacementCc'
   | 'cylinders'
   | 'fuelType'
+  | 'electrification'
   | 'transmission'
   | 'transmissionGears'
   | 'drivetrain'
@@ -37,6 +39,7 @@ const SECTION_OF: Record<CompareKey, 'identity' | 'engine' | 'dimensions'> = {
   year: 'identity',
   trim: 'identity',
   bodyStyle: 'identity',
+  bodySubtype: 'identity',
   segment: 'identity',
   engineName: 'engine',
   powerHp: 'engine',
@@ -45,6 +48,7 @@ const SECTION_OF: Record<CompareKey, 'identity' | 'engine' | 'dimensions'> = {
   displacementCc: 'engine',
   cylinders: 'engine',
   fuelType: 'engine',
+  electrification: 'engine',
   transmission: 'engine',
   transmissionGears: 'engine',
   drivetrain: 'engine',

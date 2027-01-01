@@ -38,3 +38,23 @@ test('suffix, body variant and brand alias do not release a held model', () => {
   assert.equal(isPendingModel('VW', 'Golf'), false);
   assert.equal(isPendingModel('Toyota', 'Corolla'), false);
 });
+
+test('a suffix glued on without a separator still holds', () => {
+  assert.equal(isPendingModel('Chevrolet', 'OptraLS'), true);
+  assert.equal(isPendingModel('Mitsubishi', 'ASX2024'), true);
+  assert.equal(isPendingModel('Bentley', 'ContinentalGT'), true);
+  assert.equal(isPendingModel('Daihatsu', 'BoonX'), true);
+  assert.equal(isPendingModel('Mitsubishi', 'ColtPlus'), true);
+});
+
+test('Arabic spelling holds, paired with its brand', () => {
+  assert.equal(isPendingModel('Chevrolet', 'أوبترا'), true);
+  assert.equal(isPendingModel('شيفروليه', 'أوبترا LS'), true);
+  assert.equal(isPendingModel('Chevrolet', 'أوبترا 2024'), true);
+  assert.equal(isPendingModel('Daihatsu', 'بون 2024'), true);
+  assert.equal(isPendingModel('Ram', 'فان 1500'), true);
+  /* Another brand carrying the same Arabic word is not the held model. */
+  assert.equal(isPendingModel('Toyota', 'فان'), false);
+  assert.equal(isPendingModel('Hyundai', 'بون'), false);
+  assert.equal(isPendingModel('Hyundai', 'كولت'), false);
+});

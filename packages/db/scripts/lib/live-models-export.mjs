@@ -18,6 +18,7 @@
  * 0064 table is present and reported as absent when it is not — never
  * guessed.
  */
+import { foldBrandAlias } from './pending-models.mjs';
 
 const modelColumns = (activeOnly) => `
   SELECT b.name AS brand_name, b.slug AS brand_slug,
@@ -145,7 +146,9 @@ function identityTokens(value) {
    a legal suffix is not a second brand splitting the live 595. */
 function normalizeBrandIdentity(value) {
   const tokens = identityTokens(value).filter((token) => !CORPORATE_SUFFIXES.has(token));
-  return tokens.join('') || normalizeIdentityKey(value);
+  /* «Chevy» beside «Chevrolet» (likewise VW, Mercedes) is one brand, not a
+     second row inflating the 61 or splitting a held model's identity. */
+  return foldBrandAlias(tokens.join('')) || normalizeIdentityKey(value);
 }
 
 /* "Toyota Corolla" and "Corolla" under Toyota are one matching identity,

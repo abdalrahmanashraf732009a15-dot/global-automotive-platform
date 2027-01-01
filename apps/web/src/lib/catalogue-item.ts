@@ -21,6 +21,8 @@ export type CatalogueItem = {
   bodyStyle: string | null;
   segment?: string | null;
   fuelType?: string | null;
+  electrification?: string | null;
+  bodySubtype?: string | null;
   transmission?: string | null;
   image?: string | null;
   photo?: CarPhotoInfo | null;
@@ -63,6 +65,8 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
        luxury tabs matched nothing, which is the bug order 062's follow-up named. */
     segment: v.segment ?? null,
     fuelType: v.fuelType ?? null,
+    electrification: v.electrification ?? null,
+    bodySubtype: v.bodySubtype ?? null,
     transmission: v.transmissionType ?? null,
     image: v.imageKey ?? null,
     photo: carPhoto(v.imageKey ?? null, display),

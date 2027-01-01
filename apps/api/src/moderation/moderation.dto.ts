@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsBoolean,
   IsIn,
@@ -13,6 +13,10 @@ import {
   MinLength,
 } from 'class-validator';
 import { PENALTY_LEVELS, PenaltyLevel } from './moderation.domain';
+
+/* A reason of spaces only is no reason: trim before MinLength judges it. */
+const trimmed = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
 
 /**
  * Penalties (warn / suspend / ban) and part-offer reports (بلاغات عروض).
@@ -28,6 +32,7 @@ export class CreatePenaltyDto {
   @IsString()
   @MinLength(3)
   @MaxLength(500)
+  @Transform(trimmed)
   reason!: string;
   /**
    * Days until expiry. Omit for the level default (warn 30, suspend 7, ban
@@ -55,6 +60,7 @@ export class RevokePenaltyDto {
   @IsString()
   @MinLength(3)
   @MaxLength(500)
+  @Transform(trimmed)
   reason!: string;
 }
 
@@ -119,6 +125,7 @@ export class CreateOfferReportDto {
   @IsString()
   @MinLength(3)
   @MaxLength(500)
+  @Transform(trimmed)
   reason!: string;
 }
 
@@ -142,12 +149,14 @@ export class ResolveOfferReportDto {
   @IsOptional()
   @IsString()
   @MaxLength(500)
+  @Transform(trimmed)
   comment?: string;
   /** Deprecated alias of `comment`, accepted so older clients keep working. */
   @ApiProperty({ required: false, maxLength: 500, deprecated: true })
   @IsOptional()
   @IsString()
   @MaxLength(500)
+  @Transform(trimmed)
   reason?: string;
   /** With `resolved`: also suspend the reported offer in the same transaction. */
   @ApiProperty({ required: false })

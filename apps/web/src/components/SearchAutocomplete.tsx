@@ -84,26 +84,37 @@ export function SearchAutocomplete({
   const [hydrated, setHydrated] = useState(false);
   /* Design 11 recent searches: local only, the visitor's own past queries,
      shown on an empty field with a clear action. Nothing leaves the device. */
-  const [recent, setRecent] = useState<string[]>([]);
+  const [recent, setRecent] = useState<{ value: string; href?: string }[]>([]);
 
   useEffect(() => {
     setHydrated(true);
     try {
       const stored = JSON.parse(localStorage.getItem('vision-recent-searches') ?? '[]');
       if (Array.isArray(stored))
-        setRecent(stored.filter((v) => typeof v === 'string' && v.trim()).slice(0, 6));
+        setRecent(
+          stored
+            .map((v) =>
+              typeof v === 'string'
+                ? { value: v }
+                : v && typeof v === 'object' && typeof v.value === 'string'
+                  ? { value: v.value, href: typeof v.href === 'string' ? v.href : undefined }
+                  : null,
+            )
+            .filter((v): v is { value: string; href?: string } => !!v && !!v.value.trim())
+            .slice(0, 6),
+        );
     } catch {
       /* storage unavailable: no recent list, search still works */
     }
   }, []);
 
-  function remember(query: string) {
+  function remember(query: string, href?: string) {
     const clean = query.trim().slice(0, 64);
     if (!clean) return;
     setRecent((prev) => {
       const next = [
-        clean,
-        ...prev.filter((v) => foldSearchText(v) !== foldSearchText(clean)),
+        { value: clean, href },
+        ...prev.filter((v) => foldSearchText(v.value) !== foldSearchText(clean)),
       ].slice(0, 6);
       try {
         localStorage.setItem('vision-recent-searches', JSON.stringify(next));
@@ -135,7 +146,12 @@ export function SearchAutocomplete({
   const matches = useMemo(() => {
     const needle = foldSearchText(value);
     if (!needle)
-      return recent.map((query) => ({ value: query, label: query, group: 'recent' as const }));
+      return recent.map((entry) => ({
+        value: entry.value,
+        label: entry.value,
+        group: 'recent' as const,
+        href: entry.href,
+      }));
     const words = needle.split(' ').filter(Boolean);
     const ranked = suggestions
       .map((suggestion, index) => {
@@ -167,7 +183,7 @@ export function SearchAutocomplete({
   const visible = open && matches.length > 0;
 
   function choose(suggestion: SearchSuggestion) {
-    remember(suggestion.value);
+    remember(suggestion.value, suggestion.href);
     if (suggestion.href) {
       window.location.assign(suggestion.href);
       return;

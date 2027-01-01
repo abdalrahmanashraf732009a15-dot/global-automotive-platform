@@ -14,6 +14,9 @@ interface Item {
   report_count: number;
   status: string;
   created_at: string;
+  spam_score?: number | null;
+  spam_reasons?: string[] | null;
+  updated_at?: string | null;
 }
 
 interface Report {
@@ -577,6 +580,14 @@ export function ModerationAdmin() {
               {t('colReports' as never)}: {detail.report_count} ·{' '}
               {new Date(detail.created_at).toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
             </p>
+            {/* Why pre-moderation held it: the recorded score/reasons, so the
+                moderator does not decide blind on a held item. */}
+            {detail.spam_score != null || detail.spam_reasons?.length ? (
+              <p>
+                {t('spamHold' as never)}: {detail.spam_score ?? '—'}
+                {detail.spam_reasons?.length ? ` · ${detail.spam_reasons.join('، ')}` : ''}
+              </p>
+            ) : null}
           </div>
         ) : null}
       </Modal>

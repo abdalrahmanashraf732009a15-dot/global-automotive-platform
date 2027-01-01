@@ -33,7 +33,7 @@
  * placing it would invent the very documentation the decision requires.
  */
 
-import { foldBrandAlias, isPendingModel } from './pending-models.mjs';
+import { foldBrandAlias, isPendingModel, isPendingModelAr } from './pending-models.mjs';
 
 export const POOL_NEED_2000 = 1405;
 
@@ -457,35 +457,25 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
             );
       for (const value of values) addPendingPair(aliasBrand, value);
     }
-    /* The held ten in Arabic spelling («شيفروليه/أوبترا», or a Latin name
-       carrying nameAr «أوبترا») are the same held models: the Latin token
-       gate cannot see them, so the Arabic identity fields are checked
-       against the held Arabic names directly. */
-    const PENDING_AR = [
-      'اوبترا',
-      'ايولوس',
-      'فوياجر',
-      'كونتيننتال',
-      'بون',
-      'ارجاجي',
-      'ايهاساكس',
-      'كولت',
-      'بيكاب',
-      'فان',
+    /* The held ten in Arabic spelling («شيفروليه/أوبترا», or a Latin brand
+       carrying nameAr «أوبترا LS») are the same held models, paired with
+       their brand so a Toyota «فان» is not held by Ram's name. */
+    const arabicPairs = [
+      [candidate.brand, candidate.nameAr],
+      [candidate.brand, candidate.name],
     ];
-    const arabicFields = [candidate.nameAr, candidate.name, candidate.brand];
     for (const alias of candidate.aliases ?? []) {
-      if (typeof alias === 'string') arabicFields.push(alias);
-      else if (alias && typeof alias === 'object')
-        arabicFields.push(alias.nameAr, alias.alias_name_ar, alias.name);
+      if (typeof alias === 'string') arabicPairs.push([candidate.brand, alias]);
+      else if (alias && typeof alias === 'object') {
+        const aliasBrand = alias.brand ?? alias.brandSlug ?? alias.brand_slug ?? candidate.brand;
+        arabicPairs.push(
+          [aliasBrand, alias.nameAr],
+          [aliasBrand, alias.alias_name_ar],
+          [aliasBrand, alias.name],
+        );
+      }
     }
-    const arabicHeld = arabicFields.some((value) => {
-      if (typeof value !== 'string') return false;
-      const folded = normalizeCandidateIdentity(value);
-      return PENDING_AR.some(
-        (held) => folded === held || (held.length >= 5 && folded.endsWith(held)),
-      );
-    });
+    const arabicHeld = arabicPairs.some(([b, m]) => isPendingModelAr(b, m));
     if (arabicHeld || pendingPairs.some(([b, m]) => isPendingModel(b, m))) {
       throw new Error(
         `pending model candidate is held until the live-595 export resolves it: ${candidate.name}`,

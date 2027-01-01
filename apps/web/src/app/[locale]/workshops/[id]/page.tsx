@@ -159,6 +159,13 @@ export default async function Page({
           ) : (
             <p className="ws-note">{t('notStated')}</p>
           )}
+          {workshop.dealerServices.length ? (
+            <p className="ws-card-tags">
+              {workshop.dealerServices.map((s) => (
+                <span key={s}>{t(`service.dealer_${s}` as never)}</span>
+              ))}
+            </p>
+          ) : null}
           {workshop.servicesStated.length ? (
             <>
               <h3>{t('servicesStated')}</h3>

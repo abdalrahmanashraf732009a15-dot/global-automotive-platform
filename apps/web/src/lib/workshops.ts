@@ -37,6 +37,9 @@ export type Workshop = {
   lat: number | null;
   lng: number | null;
   services: ServiceKey[];
+  /* Dealer functions the locator row itself states (parts counter, new-car
+     sales, servicing): real row data, drawn only when stated true. */
+  dealerServices: ('parts' | 'new_cars' | 'servicing')[];
   servicesStated: string[];
   hours: string | null;
   sourceUrl: string;
@@ -64,7 +67,7 @@ type RawRow = {
   source_url: string;
   source_name: string;
   verified_at: string | null;
-  extra?: { slug?: string } | null;
+  extra?: { slug?: string; dealer_services?: Record<string, boolean> } | null;
 };
 
 /** A stable, readable detail-page slug from the row's own stated identity. */
@@ -98,6 +101,9 @@ function toWorkshop(row: RawRow, i: number): Workshop {
     lat: typeof row.lat === 'number' ? row.lat : null,
     lng: typeof row.lng === 'number' ? row.lng : null,
     services,
+    dealerServices: (['parts', 'new_cars', 'servicing'] as const).filter(
+      (k) => row.extra?.dealer_services?.[k] === true,
+    ),
     servicesStated: row.services_stated ?? [],
     hours: row.hours?.summary ?? null,
     sourceUrl: row.source_url,
@@ -108,7 +114,7 @@ function toWorkshop(row: RawRow, i: number): Workshop {
 
 export const WORKSHOPS: Workshop[] = (() => {
   const seen = new Map<string, number>();
-  return (raw as RawRow[])
+  return (raw as unknown as RawRow[])
     .map(toWorkshop)
     .filter((w) => w.name && w.sourceUrl)
     .map((w) => {

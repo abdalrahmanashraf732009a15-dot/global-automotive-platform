@@ -388,6 +388,14 @@ export default async function PartOfferPage({
                       ? ` · ${t('unreviewedFitmentsShort')} (${Number(other.unreviewed_fitment_count)})`
                       : ''}
                   </Link>
+                  {s(other.dealer_slug) ? (
+                    <>
+                      {' · '}
+                      <Link href={`/${locale}/parts/dealers/${s(other.dealer_slug)}`}>
+                        {s(other.dealer_name)}
+                      </Link>
+                    </>
+                  ) : null}
                 </li>
               ))}
             </ul>

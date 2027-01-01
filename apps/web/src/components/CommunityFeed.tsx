@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
+import { foldSearchText } from '@/components/SearchAutocomplete';
 
 export type CommunityLabels = Record<string, string | undefined>;
 
@@ -599,8 +600,13 @@ export function CommunityFeed({
     let list = [...(posts ?? [])];
     if (filter === 'photos') list = list.filter((p) => p.image_url);
     if (filter === 'text') list = list.filter((p) => !p.image_url);
-    const q = query.trim().toLowerCase();
-    if (q) list = list.filter((p) => p.body.toLowerCase().includes(q));
+    /* Arabic folding («مدرسه» finds «مدرسة») and the displayed author are
+       searchable, not only the raw body text. */
+    const q = foldSearchText(query);
+    if (q)
+      list = list.filter((p) =>
+        foldSearchText(`${p.body} ${p.author_name ?? ''} ${p.author_handle ?? ''}`).includes(q),
+      );
     return list;
   }, [posts, filter, query]);
 

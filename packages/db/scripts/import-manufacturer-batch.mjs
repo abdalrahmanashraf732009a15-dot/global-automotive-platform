@@ -38,7 +38,7 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { slug } from './lib/engine-identity.mjs';
 import { convertManufacturerBatch } from './lib/manufacturer-batch.mjs';
-import { isPendingModel } from './lib/pending-models.mjs';
+import { foldBrandAlias, isPendingModel } from './lib/pending-models.mjs';
 import {
   normalizeModelIdentity,
   resolveModelLookup,
@@ -188,11 +188,12 @@ try {
   ).rows[0]?.present;
   for (const car of file.cars) {
     let brandSlug = slug(car.make);
-    const wantedBrand = normalizeModelIdentity(car.make);
+    /* «Chevy» seeds onto the existing Chevrolet brand, never a second one. */
+    const wantedBrand = foldBrandAlias(normalizeModelIdentity(car.make));
     const existingBrands = (await client.query('SELECT id, name, slug FROM brands')).rows.filter(
       (row) =>
-        normalizeModelIdentity(row.name) === wantedBrand ||
-        normalizeModelIdentity(row.slug) === wantedBrand,
+        foldBrandAlias(normalizeModelIdentity(row.name)) === wantedBrand ||
+        foldBrandAlias(normalizeModelIdentity(row.slug)) === wantedBrand,
     );
     if (existingBrands.length > 1) {
       throw new Error(
@@ -206,8 +207,8 @@ try {
         await client.query('SELECT id, name, slug FROM manufacturers')
       ).rows.filter(
         (row) =>
-          normalizeModelIdentity(row.name) === wantedBrand ||
-          normalizeModelIdentity(row.slug) === wantedBrand,
+          foldBrandAlias(normalizeModelIdentity(row.name)) === wantedBrand ||
+          foldBrandAlias(normalizeModelIdentity(row.slug)) === wantedBrand,
       );
       if (existingManufacturers.length > 1) {
         throw new Error(

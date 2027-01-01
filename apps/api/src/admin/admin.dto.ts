@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMinSize,
   IsArray,
@@ -12,6 +12,10 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
+
+/* A reason of spaces only is no reason: trim before MinLength judges it. */
+const trimmed = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
 
 export class ListUsersQuery {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100_000) page?: number = 1;
@@ -53,6 +57,7 @@ export class ModerationActionDto {
   @IsString()
   @MinLength(3)
   @MaxLength(500)
+  @Transform(trimmed)
   reason!: string;
 }
 
@@ -141,12 +146,14 @@ export class ResolveReportDto {
   @IsOptional()
   @IsString()
   @MaxLength(500)
+  @Transform(trimmed)
   comment?: string;
   /** Deprecated alias of `comment`, accepted so older clients keep working. */
   @ApiProperty({ required: false, maxLength: 500, deprecated: true })
   @IsOptional()
   @IsString()
   @MaxLength(500)
+  @Transform(trimmed)
   reason?: string;
 }
 

@@ -149,6 +149,7 @@ export default async function Compare({
             { label: t2('displacement'), key: 'displacementCc' },
             { label: t2('cylinders'), key: 'cylinders' },
             { label: t2('fuel'), key: 'fuelType' },
+            { label: t2('electrification'), key: 'electrification' },
             { label: t2('transmission'), key: 'transmission' },
             { label: t2('gears'), key: 'transmissionGears' },
             { label: t2('drivetrain'), key: 'drivetrain' },
@@ -164,6 +165,7 @@ export default async function Compare({
             { label: t2('year'), key: 'year' },
             { label: t2('trim'), key: 'trim' },
             { label: t2('body'), key: 'bodyStyle' },
+            { label: t2('bodySubtype'), key: 'bodySubtype' },
             { label: t2('segment'), key: 'segment' },
           ],
         }}

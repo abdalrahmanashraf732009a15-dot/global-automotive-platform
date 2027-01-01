@@ -37,6 +37,7 @@
  */
 import { slug } from './engine-identity.mjs';
 import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './source-url.mjs';
+import { foldBrandAlias } from './pending-models.mjs';
 
 /* The fields a ready row must carry, all of them: the gate, restated as a
    refusal so a half-documented row can never ride in with the ready ones. */
@@ -554,7 +555,9 @@ export function convertManufacturerBatch(batch) {
      stated as the full «Toyota Motor Corolla» is Corolla under Toyota. */
   const makePartOf = (value) => {
     const tokens = tokensOfValue(value).filter((token) => !CORPORATE.has(token));
-    return tokens.join('') || partOf(value);
+    /* «Chevy» is Chevrolet: a held Chevrolet record blocks its Chevy
+       spelling, and the two spellings are not two ready identities. */
+    return foldBrandAlias(tokens.join('')) || partOf(value);
   };
   const modelTokensOf = (record) => {
     const tokens = tokensOfValue(record.model);

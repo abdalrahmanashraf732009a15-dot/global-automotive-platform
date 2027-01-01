@@ -2116,6 +2116,7 @@
     "heroLede": "Discover, Compare, Customize and Experience the Future of Automotive.",
     "searchLabel": "Find a car",
     "searchMake": "Make",
+    "searchPart": "Spare parts",
     "recentSearches": "Recent searches",
     "clearRecentSearches": "Clear",
     "searchModel": "Model",
@@ -2635,6 +2636,7 @@
   },
   "partsMarket": {
     "searchTitle": "Dealer offers",
+    "memberSince": "Member since {year}",
     "currencyEgp": "EGP",
     "searchLead": "Search by part number, market name (spark plugs, brake pads…) or car. Order: exact number, compatibility trust, completeness, proximity, freshness, price. No in-site payment — contact the dealer directly.",
     "sellCta": "Sell a part",

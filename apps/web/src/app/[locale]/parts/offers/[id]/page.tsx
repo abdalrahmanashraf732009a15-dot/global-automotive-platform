@@ -42,6 +42,7 @@ export default async function PartOfferPage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'partsMarket' });
   const states = await getTranslations({ locale, namespace: 'states' });
+  const nav = await getTranslations({ locale, namespace: 'nav' });
   let detail;
   try {
     detail = await getPartOffer(id);
@@ -74,8 +75,10 @@ export default async function PartOfferPage({
           : t('noReviewedFitments');
   const guided = (o.guided_fields ?? {}) as Record<string, string>;
   const guidedLabels = new Map<string, string>();
+  let partTypeName: string | null = null;
   try {
     const type = (await listPartTypes()).find((x) => x.code === o.part_type_code);
+    partTypeName = type ? (locale === 'ar' ? type.nameAr : type.nameEn) : null;
     for (const field of type?.guidedFields ?? [])
       guidedLabels.set(field.key, locale === 'ar' ? field.labelAr : field.labelEn);
   } catch {
@@ -85,6 +88,19 @@ export default async function PartOfferPage({
   return (
     <PageShell>
       <article className="market-offer">
+        <nav aria-label="breadcrumb">
+          <Link href={`/${locale}`}>{nav('home')}</Link> {'›'}{' '}
+          <Link href={`/${locale}/parts`}>{t('searchTitle')}</Link>
+          {partTypeName ? (
+            <>
+              {' › '}
+              <Link href={`/${locale}/parts?q=${encodeURIComponent(partTypeName)}`}>
+                {partTypeName}
+              </Link>
+            </>
+          ) : null}{' '}
+          {'›'} <span aria-current="page">{s(o.market_name)}</span>
+        </nav>
         <h1>{s(o.market_name)}</h1>
         <ShareButton title={s(o.market_name) ?? ''} />
         <p>
@@ -121,7 +137,10 @@ export default async function PartOfferPage({
               {[...detail.photos]
                 .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0))
                 .map((photo, i) => (
-                  <li key={i}>
+                  <li key={i} id={`offer-photo-${i}`}>
+                    <span dir="ltr">
+                      {i + 1}/{detail.photos.length}
+                    </span>
                     {/* Dealer-supplied photo URL; plain img because the host is
                         the dealer's. Wrapped in a link so the label/defect
                         photo can be opened full-size. */}
@@ -141,6 +160,17 @@ export default async function PartOfferPage({
                         }
                         loading="lazy"
                       />
+                    </a>
+                  </li>
+                ))}
+            </ul>
+            <ul className="market-photo-thumbs">
+              {[...detail.photos]
+                .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0))
+                .map((photo, i) => (
+                  <li key={i}>
+                    <a href={`#offer-photo-${i}`} aria-label={`${i + 1}/${detail.photos.length}`}>
+                      <img src={photoDisplayUrl(photo.url)} alt="" loading="lazy" />
                     </a>
                   </li>
                 ))}
@@ -332,6 +362,13 @@ export default async function PartOfferPage({
             <ul className="market-offer-list">
               {detail.otherOffersForSamePart.map((other, i) => (
                 <li key={i}>
+                  {s(other.photo_url) ? (
+                    <img
+                      src={photoDisplayUrl(String(other.photo_url))}
+                      alt={s(o.market_name) ?? ''}
+                      loading="lazy"
+                    />
+                  ) : null}
                   <Link href={`/${locale}/parts/offers/${s(other.id)}`}>
                     {s(other.dealer_name)} · {s(other.city)} ·{' '}
                     {s(other.condition) === 'used' ? t('used') : t('new')} ·{' '}

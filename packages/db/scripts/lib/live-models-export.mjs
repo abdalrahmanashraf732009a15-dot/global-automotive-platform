@@ -21,6 +21,7 @@
 
 const modelColumns = (activeOnly) => `
   SELECT b.name AS brand_name, b.slug AS brand_slug,
+         b.is_active AS brand_active, mf.is_active AS manufacturer_active,
          m.id::text AS model_id, m.name AS model_name, m.slug AS model_slug,
          m.body_style, m.segment, m.status::text AS status,
          COALESCE(
@@ -29,12 +30,14 @@ const modelColumns = (activeOnly) => `
            ARRAY[]::integer[]
          ) AS years,
          count(DISTINCT vc.id)${activeOnly ? " FILTER (WHERE vc.lifecycle = 'active' AND t.lifecycle = 'active')" : ''}::int AS configurations,
-         count(DISTINCT vc.id) FILTER (WHERE py.id IS NOT NULL AND py.model_year IS NULL${activeOnly ? " AND vc.lifecycle = 'active' AND t.lifecycle = 'active'" : ''})::int AS unknown_year_configurations
+         count(DISTINCT vc.id) FILTER (WHERE py.id IS NOT NULL AND py.model_year IS NULL${activeOnly ? " AND vc.lifecycle = 'active' AND t.lifecycle = 'active'" : ''})::int AS unknown_year_configurations,
+         count(DISTINCT vc.id) FILTER (WHERE vc.verification_status IN ('rejected', 'deprecated')${activeOnly ? " AND vc.lifecycle = 'active' AND t.lifecycle = 'active'" : ''})::int AS rejected_deprecated_configurations
     FROM public.vehicle_models m
-    JOIN public.brands b ON b.id = m.brand_id`;
+    JOIN public.brands b ON b.id = m.brand_id
+    JOIN public.manufacturers mf ON mf.id = b.manufacturer_id`;
 const MODEL_GROUP_ORDER = `
-   GROUP BY b.name, b.slug, m.id, m.name, m.slug, m.body_style, m.segment,
-            m.status
+   GROUP BY b.name, b.slug, b.is_active, mf.is_active, m.id, m.name, m.slug,
+            m.body_style, m.segment, m.status
    ORDER BY b.slug, m.slug`;
 
 /** Baseline chain, for a database before 0053 added production_years.model_id. */
@@ -214,6 +217,10 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
     model: row.model_name,
     modelSlug: row.model_slug,
     modelId: row.model_id,
+    brandActive: row.brand_active ?? row.brandActive ?? true,
+    manufacturerActive: row.manufacturer_active ?? row.manufacturerActive ?? true,
+    rejectedDeprecatedConfigurations:
+      row.rejected_deprecated_configurations ?? row.rejectedDeprecatedConfigurations ?? 0,
     bodyStyle: row.body_style ?? null,
     segment: row.segment ?? null,
     status: row.status,
@@ -281,6 +288,16 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       modelYears: models.reduce((sum, m) => sum + m.years.length, 0),
       modelsWithYears: models.filter((m) => m.years.length > 0).length,
       unknownYearConfigurations: models.reduce((sum, m) => sum + m.unknownYearConfigurations, 0),
+      /* Visibility breakdown: models under an inactive brand/manufacturer
+         and rejected/deprecated configurations are excluded from public
+         search, so a total reached only with them must be visible in the
+         document, never silently counted as live. */
+      modelsUnderInactiveBrand: models.filter((m) => m.brandActive === false).length,
+      modelsUnderInactiveManufacturer: models.filter((m) => m.manufacturerActive === false).length,
+      rejectedDeprecatedConfigurations: models.reduce(
+        (sum, m) => sum + m.rejectedDeprecatedConfigurations,
+        0,
+      ),
       modelsByStatus: byStatus,
       modelsByBodyStyle: byBodyStyle,
     },
@@ -390,6 +407,13 @@ export function validateLiveModelsExport(document, expected = {}) {
     modelsWithYears: document.models.filter((m) => (m.years?.length ?? 0) > 0).length,
     unknownYearConfigurations: document.models.reduce(
       (sum, m) => sum + (m.unknownYearConfigurations ?? 0),
+      0,
+    ),
+    modelsUnderInactiveBrand: document.models.filter((m) => m.brandActive === false).length,
+    modelsUnderInactiveManufacturer: document.models.filter((m) => m.manufacturerActive === false)
+      .length,
+    rejectedDeprecatedConfigurations: document.models.reduce(
+      (sum, m) => sum + (m.rejectedDeprecatedConfigurations ?? 0),
       0,
     ),
   };

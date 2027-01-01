@@ -93,6 +93,9 @@ export default async function PartDealerPage({
             </>
           ) : null}
         </p>
+        {s(d.created_at) ? (
+          <p>{t('memberSince', { year: new Date(String(d.created_at)).getFullYear() })}</p>
+        ) : null}
         {s(d.description) ? <p dir="auto">{s(d.description)}</p> : null}
         <ShareButton title={s(d.display_name) ?? ''} />
       </section>

@@ -166,7 +166,7 @@ if (CONVERT_ONLY) {
 /* The held ten never seed: identity resolution against the live 595 comes
    first, even when a batch file lists one as ready. */
 {
-  const pending = file.cars.find((car) => isPendingModel(car.make, car.model));
+  const pending = file.cars.find((car) => isPendingModel(car.make, car.model, car.trim));
   if (pending) {
     console.error(
       `IMPORT FAILED ${pending.make} ${pending.model} is one of the ten pending ` +

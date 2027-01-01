@@ -1090,3 +1090,33 @@ migrations 0055-0073, GLB disposition, visual/moderation preview, the actual
 595 export, partial designs 09/10/15, absent designs 02/13, newsletter
 ownership proof, fitment staging provenance, and reviewer merge/publish
 approval. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `c733ad3d`): the buyer car-filter exclusion veto now
+compares the exclusion's scope with the positive claim's own scope, exactly
+as the trust badge does — a front-only reviewed exclusion vetoes a
+front-right claim even in a right-only search, and a generation-only
+exclusion vetoes a same-generation claim in a year search; an exclusion for
+another engine/trim/generation no longer hides the claim in a brand-only
+search. The badge veto in a car-filtered search is scoped to the buyer's
+requested scope, so a partial-year exclusion no longer strips the reviewed
+badge from a year it does not touch. Unreviewed compatibility still never
+displays as confirmed and never passes the car filter, approval, completeness
+or ranking. Sibling offers carry their first photo and the dealer page shows
+member-since from the stored creation date (no invented rating). The pending
+ten also hold when a trim or year is folded into the model field («Optra
+LS», «ASX 2024»). Candidate-pool identity registers nameAr, modelSlug, alias
+brandSlug and both modelId spellings (disagreement refuses). Ready
+manufacturer records are allowlisted to the nine documented fields plus the
+known state fields; unknown fields refuse. The 595 export records its
+visibility breakdown — models under inactive brands/manufacturers and
+rejected/deprecated configurations — recomputed by the validator, so a
+total reached only with publicly invisible rows is visible in the document.
+Approved designs: offer breadcrumb, photo counter and thumbnail strip, and
+sibling-offer photos (05); dealer member-since (07); instant-search spare
+parts group from real part types with market synonyms, opening the parts
+market (11). Still open: exact-head CI, publishing settings and client-IP
+edge behaviour, production facts, migrations 0055-0073, GLB disposition,
+visual/moderation preview, the actual 595 export, partial designs 09/10/15,
+absent designs 02/13, newsletter ownership proof, fitment staging
+provenance, and reviewer merge/publish approval. No batch 184, no
+pending-ten import, no merge/publish.

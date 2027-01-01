@@ -234,7 +234,7 @@ describe('expireStale (the scheduled sweep)', () => {
     });
     expect(calls[0].sql).toContain("o.status = 'published'");
     expect(calls[0].sql).toContain('o.expires_at > now()');
-    expect(calls[0].sql).toContain('e.year_from IS NULL AND e.year_to IS NULL');
+    expect(calls[0].sql).not.toContain('NOT (e.generation IS NOT NULL');
     /* Exclusion veto is tied to the qualifying car, not any car matching
        the entered filter dimensions. */
     expect(calls[0].sql).toContain('lower(e.car_brand) = lower(f.car_brand)');
@@ -260,6 +260,15 @@ describe('expireStale (the scheduled sweep)', () => {
     /* An unreviewed dealer claim keeps its explicit badge rank but buys no
        buyer ordering: rank 1 maps to 0 in ORDER BY. */
     expect(calls[0].sql).toContain('CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END');
+    /* Veto scope is compared with the positive claim itself: a front-only
+       exclusion vetoes a front-right claim in a right-only search, and a
+       generation-only exclusion vetoes a same-generation claim; the badge
+       veto is likewise scoped to the buyer's requested year. */
+    expect(calls[0].sql).toContain('lower(btrim(e.generation)) = lower(btrim(f.generation))');
+    expect(calls[0].sql).toContain(
+      '<@ string_to_array(regexp_replace(lower(btrim(f.mounting_position))',
+    );
+    expect(calls[0].sql).not.toContain('AND f.year_from IS NULL AND f.year_to IS NULL)');
   });
 });
 

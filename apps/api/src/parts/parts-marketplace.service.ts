@@ -66,7 +66,7 @@ const noActiveSellerPenalty = (userIdExpr: string) => `NOT EXISTS (
    Unreviewed dealer claims keep badge/filter rank 1 for explicit labelling,
    but buyer ordering maps that rank to 0: an unreviewed claim must never
    outrank an offer with no qualifying claim merely for existing. */
-const trustRankExpr = (definitionExpr: string, extraConds = '') => `COALESCE((
+const trustRankExpr = (definitionExpr: string, extraConds = '', vetoExtra = '') => `COALESCE((
   SELECT max(CASE f.trust_level WHEN 'oem' THEN 3 WHEN 'reviewed' THEN 2 ELSE 1 END)
     FROM part_fitments f
    WHERE f.definition_id = ${definitionExpr}
@@ -93,7 +93,8 @@ const trustRankExpr = (definitionExpr: string, extraConds = '') => `COALESCE((
           AND (e.mounting_position IS NULL OR btrim(e.mounting_position) = ''
                OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
                OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
-                  <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')))), 0)`;
+                  <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' '))
+          ${vetoExtra})), 0)`;
 
 @Injectable()
 export class PartsMarketplaceService implements OnModuleInit {
@@ -218,10 +219,6 @@ export class PartsMarketplaceService implements OnModuleInit {
       carConds.push(`(f.year_to IS NULL OR f.year_to >= ${p})`);
       exclusionConds.push(`(f.year_from IS NULL OR f.year_from <= ${p})`);
       exclusionConds.push(`(f.year_to IS NULL OR f.year_to >= ${p})`);
-      exclusionConds.push(
-        `NOT (f.generation IS NOT NULL AND btrim(f.generation) <> ''
-              AND f.year_from IS NULL AND f.year_to IS NULL)`,
-      );
     }
     if (dto.engine) {
       const p = push(dto.engine);
@@ -261,7 +258,28 @@ export class PartsMarketplaceService implements OnModuleInit {
        still vetoes generally via exclusionConds. The trust badge/rank below
        applies the same veto, so an excluded OEM claim cannot lend its badge
        to an offer that qualified only through another reviewed fitment. */
-    const exclusionForCar = exclusionConds.join(' AND ').replaceAll('f.', 'e.');
+    /* The veto also compares the exclusion's scope with the positive
+       claim's own scope, exactly as trustRankExpr does: a front-only
+       exclusion vetoes a front-right claim even in a right-only search,
+       a generation-only exclusion vetoes a same-generation claim, and an
+       exclusion for another engine/trim/generation does not hide this
+       claim in a brand-only search. */
+    const scopeOverlap = `(e.year_from IS NULL OR f.year_to IS NULL OR e.year_from <= f.year_to)
+          AND (e.year_to IS NULL OR f.year_from IS NULL OR e.year_to >= f.year_from)
+          AND (e.generation IS NULL OR btrim(e.generation) = ''
+               OR f.generation IS NULL OR btrim(f.generation) = ''
+               OR lower(btrim(e.generation)) = lower(btrim(f.generation)))
+          AND (e.engine IS NULL OR btrim(e.engine) = ''
+               OR f.engine IS NULL OR btrim(f.engine) = ''
+               OR lower(btrim(e.engine)) = lower(btrim(f.engine)))
+          AND (e.trim IS NULL OR btrim(e.trim) = ''
+               OR f.trim IS NULL OR btrim(f.trim) = ''
+               OR lower(btrim(e.trim)) = lower(btrim(f.trim)))
+          AND (e.mounting_position IS NULL OR btrim(e.mounting_position) = ''
+               OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
+               OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
+                  <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' '))`;
+    const exclusionForCar = `${exclusionConds.join(' AND ').replaceAll('f.', 'e.')} AND ${scopeOverlap}`;
     if (carConds.length) {
       where.push(
         `EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
@@ -300,7 +318,7 @@ export class PartsMarketplaceService implements OnModuleInit {
               d.part_model, d.manufacturer_number, d.oem_number, d.no_visible_number,
               s.slug AS dealer_slug, s.display_name AS dealer_name,
               ${exactExpr} AS exact_number_match,
-              ${trustRankExpr('d.id', carConds.length ? `AND ${carConds.join(' AND ')} AND NOT EXISTS (SELECT 1 FROM part_fitments e WHERE e.definition_id = d.id AND e.is_exclusion AND NOT e.is_reference_only AND e.trust_level IN ('reviewed', 'oem') AND lower(e.car_brand) = lower(f.car_brand) AND lower(e.car_model) = lower(f.car_model) AND ${exclusionForCar})` : '')} AS trust_rank,
+              ${trustRankExpr('d.id', carConds.length ? `AND ${carConds.join(' AND ')} AND NOT EXISTS (SELECT 1 FROM part_fitments e WHERE e.definition_id = d.id AND e.is_exclusion AND NOT e.is_reference_only AND e.trust_level IN ('reviewed', 'oem') AND lower(e.car_brand) = lower(f.car_brand) AND lower(e.car_model) = lower(f.car_model) AND ${exclusionForCar})` : '', carConds.length ? `AND ${exclusionForCar}` : '')} AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim')
@@ -420,6 +438,8 @@ export class PartsMarketplaceService implements OnModuleInit {
         `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
                 o.expires_at, s.slug AS dealer_slug, s.display_name AS dealer_name,
                 ${trustRankExpr('o.definition_id')} AS trust_rank,
+                (SELECT ph.url FROM part_offer_photos ph
+                  WHERE ph.offer_id = o.id ORDER BY ph.sort_order LIMIT 1) AS photo_url,
                 ((SELECT count(*) FROM part_fitments f
                   WHERE f.definition_id = o.definition_id AND NOT f.is_reference_only
                     AND f.trust_level = 'dealer_claim')
@@ -459,7 +479,7 @@ export class PartsMarketplaceService implements OnModuleInit {
   /** Public dealer page: approved dealers only, with their live offers. */
   async dealerPage(slug: string) {
     const dealers = await this.db.query(
-      `SELECT id, slug, display_name, city, address, phone, whatsapp, description
+      `SELECT id, slug, display_name, city, address, phone, whatsapp, description, created_at
          FROM sellers WHERE slug = $1 AND status = 'approved'
            AND ${noActiveSellerPenalty('sellers.user_id')}`,
       [slug],

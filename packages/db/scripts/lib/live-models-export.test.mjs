@@ -64,6 +64,9 @@ test('export counts distinct models separately from configurations', () => {
     modelYears: 2,
     modelsWithYears: 1,
     unknownYearConfigurations: 0,
+    modelsUnderInactiveBrand: 0,
+    modelsUnderInactiveManufacturer: 0,
+    rejectedDeprecatedConfigurations: 0,
     modelsByStatus: { published: 1, draft: 1 },
     modelsByBodyStyle: { suv: 1, not_recorded: 1 },
   });

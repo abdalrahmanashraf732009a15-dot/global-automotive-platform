@@ -5,7 +5,11 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 export interface SearchSuggestion {
   value: string;
   label: string;
-  group: 'make' | 'model' | 'recent';
+  group: 'make' | 'model' | 'recent' | 'part';
+  /* Parts suggestions leave the car search: choosing one opens the parts
+     market with that market name instead of submitting the car form. */
+  href?: string;
+  keywords?: string;
 }
 
 export function foldSearchText(value: string): string {
@@ -52,6 +56,7 @@ export function SearchAutocomplete({
   modelLabel,
   recentLabel,
   clearLabel,
+  partLabel = '',
 }: {
   id: string;
   name?: string;
@@ -64,6 +69,7 @@ export function SearchAutocomplete({
   modelLabel: string;
   recentLabel: string;
   clearLabel: string;
+  partLabel?: string;
 }) {
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const listId = `${id}-listbox-${reactId}`;
@@ -133,7 +139,9 @@ export function SearchAutocomplete({
     const words = needle.split(' ').filter(Boolean);
     const ranked = suggestions
       .map((suggestion, index) => {
-        const haystack = foldSearchText(`${suggestion.value} ${suggestion.label}`);
+        const haystack = foldSearchText(
+          `${suggestion.value} ${suggestion.label} ${suggestion.keywords ?? ''}`,
+        );
         /* Word order must not matter («كورولا تويوتا» finds Toyota Corolla):
            every query word must appear, ranked by the first word's place. */
         const at = words.every((word) => haystack.includes(word)) ? haystack.indexOf(words[0]) : -1;
@@ -152,13 +160,18 @@ export function SearchAutocomplete({
       .map((row) => row.suggestion);
     const makes = ranked.filter((s) => s.group === 'make').slice(0, 4);
     const models = ranked.filter((s) => s.group === 'model').slice(0, 6);
-    return [...makes, ...models];
+    const parts = ranked.filter((s) => s.group === 'part').slice(0, 4);
+    return [...makes, ...models, ...parts];
   }, [suggestions, value, recent]);
 
   const visible = open && matches.length > 0;
 
   function choose(suggestion: SearchSuggestion) {
     remember(suggestion.value);
+    if (suggestion.href) {
+      window.location.assign(suggestion.href);
+      return;
+    }
     setValue(suggestion.value);
     setOpen(false);
     setActive(-1);
@@ -223,14 +236,16 @@ export function SearchAutocomplete({
       />
       {!hydrated ? (
         <datalist id={`${id}-datalist`}>
-          {suggestions.map((suggestion) => (
-            <option key={`${suggestion.group}-${suggestion.value}`} value={suggestion.value} />
-          ))}
+          {suggestions
+            .filter((suggestion) => suggestion.group !== 'part')
+            .map((suggestion) => (
+              <option key={`${suggestion.group}-${suggestion.value}`} value={suggestion.value} />
+            ))}
         </datalist>
       ) : null}
       {visible ? (
         <span className="search-suggestions" id={listId} role="listbox">
-          {(['recent', 'make', 'model'] as const).map((group) => {
+          {(['recent', 'make', 'model', 'part'] as const).map((group) => {
             const rows = matches
               .map((suggestion, index) => ({ suggestion, index }))
               .filter((row) => row.suggestion.group === group);
@@ -241,11 +256,23 @@ export function SearchAutocomplete({
                 key={group}
                 role="group"
                 aria-label={
-                  group === 'make' ? makeLabel : group === 'model' ? modelLabel : recentLabel
+                  group === 'make'
+                    ? makeLabel
+                    : group === 'model'
+                      ? modelLabel
+                      : group === 'part'
+                        ? partLabel
+                        : recentLabel
                 }
               >
                 <span className="search-suggestion-heading" aria-hidden="true">
-                  {group === 'make' ? makeLabel : group === 'model' ? modelLabel : recentLabel}
+                  {group === 'make'
+                    ? makeLabel
+                    : group === 'model'
+                      ? modelLabel
+                      : group === 'part'
+                        ? partLabel
+                        : recentLabel}
                 </span>
                 {group === 'recent' ? (
                   <button

@@ -628,7 +628,7 @@ test('Arabic-Indic digits, placeholder phrases and contradictory states refuse',
     b.ready = [{ ...structuredClone(batch.ready[0]), ...patch }];
     assert.throws(
       () => convertManufacturerBatch(b),
-      /placeholder|contradictory|nested held/,
+      /placeholder|contradictory|nested held|unknown field/,
       JSON.stringify(patch),
     );
   }
@@ -654,4 +654,12 @@ test('explicit rejection states in ready refuse, string false included', () => {
   const gateFalse = structuredClone(batch);
   gateFalse.gate = { documented: 'false' };
   assert.throws(() => convertManufacturerBatch(gateFalse), /documented:false/);
+});
+
+test('unknown ready fields refuse instead of converting around a stated hold', () => {
+  for (const patch of [{ held: true }, { eligible: false }, { aliases: ['Optra'] }]) {
+    const b = structuredClone(batch);
+    b.ready = [{ ...structuredClone(batch.ready[0]), ...patch }];
+    assert.throws(() => convertManufacturerBatch(b), /unknown field/, JSON.stringify(patch));
+  }
 });

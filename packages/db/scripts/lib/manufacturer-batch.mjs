@@ -660,6 +660,31 @@ export function convertManufacturerBatch(batch) {
     if (!record || typeof record !== 'object' || Array.isArray(record)) {
       throw new Error('manufacturer batch: every ready record must be an object');
     }
+    /* Allowlist, not denylist: a ready record carrying held:true,
+       eligible:false or an aliases identity the converter ignores would
+       convert as eligible around its own stated hold. Real ready records
+       carry exactly the nine documented fields; the three known state
+       fields are checked below, anything else refuses. */
+    const READY_FIELDS = new Set([
+      'make',
+      'model',
+      'trim',
+      'year',
+      'power',
+      'engine',
+      'source_url',
+      'evidence',
+      'rank',
+      'status',
+      'catalogue_eligible',
+      'documented',
+    ]);
+    const unknownField = Object.keys(record).find((field) => !READY_FIELDS.has(field));
+    if (unknownField) {
+      throw new Error(
+        `manufacturer batch: ready record ${record.make} ${record.model} carries unknown field ${unknownField}; refusing to convert around it`,
+      );
+    }
     if (
       (typeof record.status === 'string' &&
         heldStates.includes(

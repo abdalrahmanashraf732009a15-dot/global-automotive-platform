@@ -88,7 +88,7 @@ function validateImpossible(doc, label = 'candidate') {
 
 function validateCandidate(candidate, index) {
   const label = candidate?.name ?? candidate?.id ?? `candidate ${index}`;
-  for (const field of ['name', 'brand', 'slug']) {
+  for (const field of ['name', 'brand', 'slug', 'nameAr', 'modelSlug', 'model_slug']) {
     const value = candidate?.[field];
     if (value != null && (typeof value !== 'string' || !value.trim())) {
       throw new Error(`candidate ${index}: ${field} must be non-empty text when present`);
@@ -329,23 +329,27 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       /* An alias that declares its own brand registers under THAT brand:
          {name:'Civic', brand:'Honda'} under a Toyota candidate is Honda's
          Civic identity, not a Toyota alias, and must collide with it. */
+      const aliasBrandRaw =
+        alias && typeof alias === 'object' && !Array.isArray(alias)
+          ? (alias.brand ?? alias.brandSlug ?? alias.brand_slug)
+          : null;
       const aliasBrand =
-        alias && typeof alias === 'object' && !Array.isArray(alias) && alias.brand != null
-          ? normalizeCandidateTokens(alias.brand)
+        aliasBrandRaw != null
+          ? normalizeCandidateTokens(aliasBrandRaw)
               .filter((token) => !CORPORATE_SUFFIXES.has(token))
-              .join('') || normalizeCandidateIdentity(alias.brand)
+              .join('') || normalizeCandidateIdentity(aliasBrandRaw)
           : null;
       if (
         alias &&
         typeof alias === 'object' &&
         !Array.isArray(alias) &&
-        alias.brand != null &&
+        aliasBrandRaw != null &&
         !aliasBrand
       )
         throw new Error(`candidate ${index}: alias brand must be a non-empty name`);
       return values.flatMap((value) =>
         aliasBrand
-          ? [`${aliasBrand}/${stripBrandPrefix(value, alias.brand)}`]
+          ? [`${aliasBrand}/${stripBrandPrefix(value, aliasBrandRaw)}`]
           : brand
             ? [`${brand}/${stripBrandPrefix(value, candidate.brand)}`]
             : splitIdentities(value),
@@ -364,19 +368,46 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     });
     const slugIdentity = normalizeCandidateIdentity(candidate.slug);
     const slugPart = stripBrandPrefix(candidate.slug, candidate.brand);
+    const modelSlugIdentity = normalizeCandidateIdentity(
+      candidate.modelSlug ?? candidate.model_slug,
+    );
+    const modelSlugPart = stripBrandPrefix(
+      candidate.modelSlug ?? candidate.model_slug,
+      candidate.brand,
+    );
+    /* The Arabic name is identity too: Toyota Corolla carrying
+       nameAr «كورولا» and Toyota «كورولا» are one model. */
+    const nameArPart = candidate.nameAr ? stripBrandPrefix(candidate.nameAr, candidate.brand) : '';
     /* UUID case is spelling: the same modelId upper- and lower-case is one
-       model, never two pool entries. */
-    const modelId = String(candidate.modelId ?? candidate.model_id ?? '')
-      .trim()
-      .toLowerCase();
+       model, never two pool entries. Both spellings of the field register;
+       carrying two different values is a contradiction, not a choice. */
+    const modelIds = [candidate.modelId, candidate.model_id]
+      .filter((value) => value != null && String(value).trim() !== '')
+      .map((value) => String(value).trim().toLowerCase());
+    if (new Set(modelIds).size > 1)
+      throw new Error(`candidate ${index}: modelId and model_id disagree`);
+    const modelId = modelIds[0] ?? '';
     const keys = [identity, ...(brand ? [] : splitIdentities(candidate.name)), ...aliasNames];
+    if (nameArPart) keys.push(brand ? `${brand}/${nameArPart}` : nameArPart);
     if (slugIdentity) {
       keys.push(
         brand ? `slug:${brand}/${slugIdentity}` : `slug:${slugIdentity}`,
         ...(brand ? [`${brand}/${slugPart}`] : splitIdentities(candidate.slug)),
       );
     }
-    const bareKeys = [...new Set([namePart, ...aliasBareNames, slugPart].filter(Boolean))];
+    if (modelSlugIdentity) {
+      keys.push(
+        brand ? `slug:${brand}/${modelSlugIdentity}` : `slug:${modelSlugIdentity}`,
+        ...(brand
+          ? [`${brand}/${modelSlugPart}`]
+          : splitIdentities(candidate.modelSlug ?? candidate.model_slug)),
+      );
+    }
+    const bareKeys = [
+      ...new Set(
+        [namePart, nameArPart, ...aliasBareNames, slugPart, modelSlugPart].filter(Boolean),
+      ),
+    ];
     /* A brandless one-word candidate («Corolla») is the same pool identity
        as Toyota + Corolla, however it arrives (name, alias or slug). The
        same bare name under two explicit brands (Renault/Dacia Duster)

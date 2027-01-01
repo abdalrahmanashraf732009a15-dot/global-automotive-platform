@@ -424,3 +424,44 @@ test('placeholder identity and UUID case do not inflate the pool', () => {
     /duplicate candidate identity/,
   );
 });
+
+test('nameAr, modelSlug, alias brandSlug and both modelId spellings are identity', () => {
+  const base = candidate('Corolla', dims(), { brand: 'Toyota', nameAr: 'كورولا' });
+  assert.throws(
+    () => orderCandidatePool([base, candidate('كورولا', dims(), { brand: 'Toyota' })], 2),
+    /duplicate/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), { brand: 'Toyota', modelSlug: 'toyota-corolla' }),
+          candidate('Corolla', dims(), { brand: 'Toyota', slug: 'toyota-corolla' }),
+        ],
+        2,
+      ),
+    /duplicate/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), {
+            brand: 'Toyota',
+            aliases: [{ name: 'Civic', brandSlug: 'honda' }],
+          }),
+          candidate('Civic', dims(), { brand: 'Honda' }),
+        ],
+        2,
+      ),
+    /duplicate/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [candidate('Corolla', dims(), { brand: 'Toyota', modelId: 'aaa', model_id: 'bbb' })],
+        1,
+      ),
+    /disagree/,
+  );
+});

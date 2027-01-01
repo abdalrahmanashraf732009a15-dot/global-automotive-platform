@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
-import { listCatalogueFacets } from '@/lib/api';
+import { listCatalogueFacets, listPartTypes } from '@/lib/api';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
@@ -175,6 +175,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     heroCars = 0;
     heroBrands = 0;
   }
+  /* Design 11 parts group: real part types with their market names and
+     synonyms, from the same types endpoint the market itself uses. */
+  try {
+    const partTypes = await listPartTypes();
+    searchSuggestions = [
+      ...searchSuggestions,
+      ...partTypes.map((type) => {
+        const name = locale === 'ar' ? type.nameAr : type.nameEn;
+        return {
+          value: name,
+          label: name,
+          keywords: (type.synonyms ?? []).join(' '),
+          group: 'part' as const,
+          href: `/${locale}/parts?q=${encodeURIComponent(name)}`,
+        };
+      }),
+    ];
+  } catch {
+    /* no parts group without the types list; car search still works */
+  }
 
   const brands = topMarques(vehicles, 8);
   const bodies = [...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))] as string[];
@@ -286,6 +306,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   modelLabel={ui('searchModel')}
                   recentLabel={ui('recentSearches')}
                   clearLabel={ui('clearRecentSearches')}
+                  partLabel={ui('searchPart')}
                 />
               </label>
               <div className="hs-row">

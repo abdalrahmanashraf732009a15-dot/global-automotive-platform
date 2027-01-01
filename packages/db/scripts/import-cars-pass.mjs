@@ -135,7 +135,7 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
    "missing". */
 {
   /* The held ten never import, whichever file carries them. */
-  const pending = rows.find((c) => isPendingModel(c.make, c.model));
+  const pending = rows.find((c) => isPendingModel(c.make, c.model, c.trim));
   if (pending) {
     console.error(
       `IMPORT FAILED record ${pending.id} is ${pending.make} ${pending.model}, ` +

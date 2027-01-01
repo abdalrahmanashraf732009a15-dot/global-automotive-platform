@@ -109,7 +109,7 @@ export function ModerationAdmin() {
     try {
       const res = await api(`moderation/items?${q}`);
       if (seq !== loadSeq.current) return;
-      if (res.status === 403) return setError('forbidden');
+      if (res.status === 401 || res.status === 403) return setError('forbidden');
       if (!res.ok) return setError('load');
       const body = (await res.json()) as { total: number; items: Item[] };
       /* Closing the last item on a later page steps back instead of
@@ -203,146 +203,155 @@ export function ModerationAdmin() {
     }
   };
 
-  if (error === 'forbidden') return <Alert tone="error">{t('errors.forbidden' as never)}</Alert>;
-  if (error === 'load')
-    return (
-      <Alert tone="error">
-        {t('errors.load' as never)}{' '}
-        <Button variant="secondary" onClick={() => void load()}>
-          {t('retry' as never)}
-        </Button>
-      </Alert>
-    );
-  if (!data) return <Skeleton lines={5} label={t('loading' as never)} />;
-
   const nextStates = (current: string) =>
     STATUSES.filter((s) => s !== current && current !== 'removed');
 
+  /* The content queue failing (or the session expiring) must not hide
+     the reports queue below it: each section carries its own state. */
   return (
     <>
-      <div className="admin-toolbar">
-        <label>
-          {t('filterType' as never)}{' '}
-          <select
-            value={type}
-            onChange={(e) => {
-              setPage(1);
-              setType(e.target.value);
-            }}
-          >
-            <option value="">{t('allTypes' as never)}</option>
-            <option value="post">{t('typePost' as never)}</option>
-            <option value="comment">{t('typeComment' as never)}</option>
-          </select>
-        </label>
-        <label>
-          {t('filterStatus' as never)}{' '}
-          <select
-            value={status}
-            onChange={(e) => {
-              setPage(1);
-              setStatus(e.target.value);
-            }}
-          >
-            <option value="">{t('allStatuses' as never)}</option>
-            {FILTER_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {t(`status.${s}` as never)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      {data.items.length === 0 ? (
-        <p>{t('empty' as never)}</p>
+      {error === 'forbidden' ? (
+        <Alert tone="error">{t('errors.forbidden' as never)}</Alert>
+      ) : error === 'load' ? (
+        <Alert tone="error">
+          {t('errors.load' as never)}{' '}
+          <Button variant="secondary" onClick={() => void load()}>
+            {t('retry' as never)}
+          </Button>
+        </Alert>
+      ) : !data ? (
+        <Skeleton lines={5} label={t('loading' as never)} />
       ) : (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>{t('colType' as never)}</th>
-              <th>{t('colContent' as never)}</th>
-              <th>{t('colStatus' as never)}</th>
-              <th>{t('colReports' as never)}</th>
-              <th>{t('colCreated' as never)}</th>
-              <th>{t('colActions' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map((i) => (
-              <tr key={`${i.type}-${i.id}`}>
-                <td>{i.type === 'post' ? t('typePost' as never) : t('typeComment' as never)}</td>
-                <td>
-                  {i.image_url ? (
-                    <img src={photoDisplayUrl(i.image_url)} alt="" width={48} height={48} />
-                  ) : null}{' '}
-                  {i.title ?? i.body?.slice(0, 80)}
-                </td>
-                <td>
-                  <Badge tone={i.status === 'published' ? 'verified' : 'warning'}>
-                    {KNOWN_STATUSES.includes(i.status)
-                      ? t(`status.${i.status}` as never)
-                      : i.status}
-                  </Badge>
-                </td>
-                <td>
-                  {i.report_count > 0 ? (
-                    <Badge tone="warning">{i.report_count}</Badge>
-                  ) : (
-                    i.report_count
-                  )}
-                </td>
-                <td>
-                  {new Date(i.created_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
-                </td>
-                <td>
-                  <Button
-                    variant="secondary"
-                    aria-label={`${t('details' as never)}: ${i.title ?? i.body?.slice(0, 60) ?? i.id}`}
-                    onClick={() => setDetail(i)}
-                  >
-                    {t('details' as never)}
-                  </Button>{' '}
-                  <a
-                    className="gap-btn"
-                    data-variant="secondary"
-                    href={`/${locale}/admin/penalties?userId=${i.author_id}`}
-                  >
-                    {t('penalizeAuthor' as never)}
-                  </a>
-                  {nextStates(i.status).map((next) => (
-                    <Button
-                      key={next}
-                      variant="secondary"
-                      onClick={() => {
-                        setAction({ kind: 'item', item: i, next });
-                        setReason('');
-                        setActionError(null);
-                      }}
-                    >
-                      {t(`action.${next}` as never)}
-                    </Button>
-                  ))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <>
+          <div className="admin-toolbar">
+            <label>
+              {t('filterType' as never)}{' '}
+              <select
+                value={type}
+                onChange={(e) => {
+                  setPage(1);
+                  setType(e.target.value);
+                }}
+              >
+                <option value="">{t('allTypes' as never)}</option>
+                <option value="post">{t('typePost' as never)}</option>
+                <option value="comment">{t('typeComment' as never)}</option>
+              </select>
+            </label>
+            <label>
+              {t('filterStatus' as never)}{' '}
+              <select
+                value={status}
+                onChange={(e) => {
+                  setPage(1);
+                  setStatus(e.target.value);
+                }}
+              >
+                <option value="">{t('allStatuses' as never)}</option>
+                {FILTER_STATUSES.map((s) => (
+                  <option key={s} value={s}>
+                    {t(`status.${s}` as never)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {data.items.length === 0 ? (
+            <p>{t('empty' as never)}</p>
+          ) : (
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>{t('colType' as never)}</th>
+                  <th>{t('colContent' as never)}</th>
+                  <th>{t('colStatus' as never)}</th>
+                  <th>{t('colReports' as never)}</th>
+                  <th>{t('colCreated' as never)}</th>
+                  <th>{t('colActions' as never)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.items.map((i) => (
+                  <tr key={`${i.type}-${i.id}`}>
+                    <td>
+                      {i.type === 'post' ? t('typePost' as never) : t('typeComment' as never)}
+                    </td>
+                    <td>
+                      {i.image_url ? (
+                        <img src={photoDisplayUrl(i.image_url)} alt="" width={48} height={48} />
+                      ) : null}{' '}
+                      {i.title ?? i.body?.slice(0, 80)}
+                    </td>
+                    <td>
+                      <Badge tone={i.status === 'published' ? 'verified' : 'warning'}>
+                        {KNOWN_STATUSES.includes(i.status)
+                          ? t(`status.${i.status}` as never)
+                          : i.status}
+                      </Badge>
+                    </td>
+                    <td>
+                      {i.report_count > 0 ? (
+                        <Badge tone="warning">{i.report_count}</Badge>
+                      ) : (
+                        i.report_count
+                      )}
+                    </td>
+                    <td>
+                      {new Date(i.created_at).toLocaleDateString(
+                        locale === 'ar' ? 'ar-EG' : 'en-GB',
+                      )}
+                    </td>
+                    <td>
+                      <Button
+                        variant="secondary"
+                        aria-label={`${t('details' as never)}: ${i.title ?? i.body?.slice(0, 60) ?? i.id}`}
+                        onClick={() => setDetail(i)}
+                      >
+                        {t('details' as never)}
+                      </Button>{' '}
+                      <a
+                        className="gap-btn"
+                        data-variant="secondary"
+                        href={`/${locale}/admin/penalties?userId=${i.author_id}`}
+                      >
+                        {t('penalizeAuthor' as never)}
+                      </a>
+                      {nextStates(i.status).map((next) => (
+                        <Button
+                          key={next}
+                          variant="secondary"
+                          onClick={() => {
+                            setAction({ kind: 'item', item: i, next });
+                            setReason('');
+                            setActionError(null);
+                          }}
+                        >
+                          {t(`action.${next}` as never)}
+                        </Button>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          <div className="admin-pager">
+            <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+              {t('prev' as never)}
+            </Button>
+            <span>
+              {page} / {Math.max(1, Math.ceil(data.total / 25))}
+            </span>
+            <Button
+              variant="secondary"
+              disabled={page * 25 >= data.total}
+              onClick={() => setPage(page + 1)}
+            >
+              {t('next' as never)}
+            </Button>
+          </div>
+        </>
       )}
-      <div className="admin-pager">
-        <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-          {t('prev' as never)}
-        </Button>
-        <span>
-          {page} / {Math.max(1, Math.ceil(data.total / 25))}
-        </span>
-        <Button
-          variant="secondary"
-          disabled={page * 25 >= data.total}
-          onClick={() => setPage(page + 1)}
-        >
-          {t('next' as never)}
-        </Button>
-      </div>
 
       <h2>{t('reportsTitle' as never)}</h2>
       <div className="admin-toolbar">
@@ -536,7 +545,10 @@ export function ModerationAdmin() {
                 locale === 'ar' ? 'ar-EG' : 'en-GB',
               )}
             </p>
-            {reportDetail.resolved_at || reportDetail.resolution_reason ? (
+            {reportDetail.resolved_at ||
+            reportDetail.resolution_reason ||
+            reportDetail.resolution_comment ||
+            reportDetail.resolved_by ? (
               <p>
                 {t('resolution' as never)}:{' '}
                 {reportDetail.resolution_reason ??

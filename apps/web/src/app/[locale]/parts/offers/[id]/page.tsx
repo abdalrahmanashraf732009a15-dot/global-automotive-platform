@@ -278,7 +278,7 @@ export default async function PartOfferPage({
             </div>
           ) : null}
           {Object.entries(guided)
-            .filter(([key]) => guidedLabels.has(key))
+            .filter(([key, value]) => guidedLabels.has(key) && String(value ?? '').trim())
             .map(([key, value]) => (
               <div key={key}>
                 <dt>

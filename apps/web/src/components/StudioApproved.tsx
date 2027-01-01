@@ -528,6 +528,10 @@ export function StudioApproved({
                           setActiveCat(c.id);
                           setPanelOpen(true);
                           setSummaryOpen(false);
+                          /* The dock switch clears the option search; the
+                             summary edit must too, or the previous
+                             category's query hides this one's options. */
+                          setQuery('');
                         }}
                       >
                         {L.studioEdit}

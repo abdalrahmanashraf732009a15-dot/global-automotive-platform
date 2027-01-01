@@ -133,7 +133,11 @@ export function OfferReportButton({
             <p role="alert" aria-live="assertive">
               {labels.errors[error]}{' '}
               {error === 'login' ? (
-                <Link href={`/${locale}/sign-in`}>{labels.loginCta}</Link>
+                <Link
+                  href={`/${locale}/sign-in?next=${encodeURIComponent(`/${locale}/parts/offers/${offerId}`)}`}
+                >
+                  {labels.loginCta}
+                </Link>
               ) : null}
             </p>
           ) : null}

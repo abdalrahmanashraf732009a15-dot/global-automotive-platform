@@ -139,6 +139,10 @@ export function SearchAutocomplete({
   }
 
   function removeRecent(entryValue: string) {
+    /* The list shrinks under the keyboard cursor: a stale active index
+       would point aria-activedescendant at nothing and Enter at
+       undefined. */
+    setActive(-1);
     setRecent((prev) => {
       const next = prev.filter((v) => foldSearchText(v.value) !== foldSearchText(entryValue));
       try {
@@ -151,6 +155,7 @@ export function SearchAutocomplete({
   }
 
   function clearRecent() {
+    setActive(-1);
     setRecent([]);
     try {
       localStorage.removeItem(recentKey);
@@ -256,7 +261,9 @@ export function SearchAutocomplete({
         aria-autocomplete="list"
         aria-expanded={visible}
         aria-controls={listId}
-        aria-activedescendant={visible && active >= 0 ? `${listId}-${active}` : undefined}
+        aria-activedescendant={
+          visible && active >= 0 && active < matches.length ? `${listId}-${active}` : undefined
+        }
         list={hydrated ? undefined : `${id}-datalist`}
         onChange={(event) => {
           setValue(event.target.value);
@@ -290,7 +297,7 @@ export function SearchAutocomplete({
           } else if (event.key === 'Escape') {
             setOpen(false);
             setActive(-1);
-          } else if (event.key === 'Enter' && visible && active >= 0) {
+          } else if (event.key === 'Enter' && visible && active >= 0 && matches[active]) {
             event.preventDefault();
             choose(matches[active]);
           }

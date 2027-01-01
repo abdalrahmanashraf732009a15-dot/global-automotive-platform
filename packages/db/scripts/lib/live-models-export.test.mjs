@@ -1328,6 +1328,18 @@ test('Arabic identity and alias fields cannot be stripped or contradicted', () =
       d.models[0].model = '!!!';
     },
     (d) => {
+      d.models[0].nameAr = 'ـ';
+      d.models[0].nameArValues = ['ـ'];
+    },
+    (d) => {
+      d.models[0].nameAr = '١٢٣';
+      d.models[0].nameArValues = ['١٢٣'];
+    },
+    (d) => {
+      d.models[0].nameAr = 'مجهول';
+      d.models[0].nameArValues = ['مجهول'];
+    },
+    (d) => {
       d.brandSlugs = ['fixture', 'unknown'];
       d.counts.brands = 2;
     },

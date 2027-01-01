@@ -437,7 +437,19 @@ export function validateLiveModelsExport(document, expected = {}) {
     if (
       !Array.isArray(model.nameArValues) ||
       model.nameArValues.some(
-        (value) => typeof value !== 'string' || !value.trim() || !/[\u0600-\u06FF]/.test(value),
+        (value) =>
+          typeof value !== 'string' ||
+          !value.trim() ||
+          /* A real Arabic letter, not tatweel/digits alone («ـ», «١٢٣»),
+             a placeholder («مجهول»), or a value with no identity keys:
+             the Arabic name is a matching input and a hollow one must
+             not pass as present. */
+          !/[\u0621-\u063A\u0641-\u064A\u066E-\u06D3]/.test(value) ||
+          value
+            .trim()
+            .split(/[^\p{L}\p{N}]+/u)
+            .some((token) => ['مجهول', 'معروف'].includes(token)) ||
+          identityKeys(value, model.brand, model.brandSlug).length === 0,
       ) ||
       new Set(model.nameArValues).size !== model.nameArValues.length
     )
@@ -749,6 +761,15 @@ export function validateLiveModelsExport(document, expected = {}) {
         throw new Error(`alias market is a placeholder in live export: ${key}`);
       if (!alias.nameAr && alias.normalizedNameAr)
         throw new Error(`alias normalizedNameAr without nameAr in live export: ${key}`);
+      /* alias_name_ar can legitimately carry a Latin alternate name, so
+         only hollowness is refused here: blank or identity-free
+         (tatweel/punctuation only). */
+      if (
+        alias.nameAr != null &&
+        (!alias.nameAr.trim() ||
+          identityKeys(alias.nameAr, model.brand, model.brandSlug).length === 0)
+      )
+        throw new Error(`alias nameAr carries no identity in live export: ${key}`);
       if (aliasSeen.has(key)) throw new Error(`duplicate alias in live export: ${key}`);
       aliasSeen.add(key);
       const normalized = alias.normalizedName;

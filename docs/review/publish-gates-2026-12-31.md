@@ -1581,3 +1581,37 @@ revocation lag (15 min), unbounded comments/review-queue lists,
 web-proxy request-body caps, studio duplicate exterior options, and
 reviewer merge/publish approval. No batch 184, no pending-ten
 import, no merge/publish.
+
+Next batch (after `6301a9ba`): offer spam assessment is serialised per
+seller with an advisory lock held across assessment + insert on both
+creation and submit-for-review, so parallel identical offers cannot all
+assess against an empty history; a suspended/banned account cannot
+write a dealer profile; a reversed fitment year range is refused even
+for a draft instead of failing the insert, and the price DTO caps at
+the `numeric(12,2)` ceiling; external photo links refuse non-default
+ports. Identity: Armenian/Coptic/Cherokee lookalikes («ԱSX», «Ⲟptra»,
+«Ꮯolt», «Ꮙan») stay held, legal suffixes `sa/ag/bv` fold in the shared
+pending module like the export/pool/lookup lists, and an Arabic model
+or alias name that is tatweel/digits/placeholder only («ـ», «١٢٣»,
+«مجهول») no longer passes the export validator as a present matching
+input. Approved designs: instant-search cursor resets when a recent
+search is removed (11), sell-part cannot advance/submit/save during a
+photo upload (04), a deleted community photo cannot resurrect from a
+replacement still being read and community search matches words in any
+order (08/09), the moderation reports queue stays visible when the
+content queue fails and resolution comment/resolver alone still show
+(16), studio summary edit clears the inherited option search (15),
+compare share link/copied mark retire on selection change (10), the
+catalogue model chip names the model from the facets (01), offer-report
+sign-in returns to the offer (05), and empty guided fields no longer
+render as blank dealer-claim rows (05). Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export, partial designs 09/10/15, absent designs 02/13,
+fitment staging provenance, stale guided-field completeness after
+creator eligibility loss, export live-definition/relations decisions,
+session-refresh single-flight across web replicas, hero image
+direct-link gate, access-token revocation lag (15 min), unbounded
+comments/review-queue lists, web-proxy request-body caps, studio
+duplicate exterior options, and reviewer merge/publish approval. No
+batch 184, no pending-ten import, no merge/publish.

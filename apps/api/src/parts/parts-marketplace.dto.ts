@@ -112,7 +112,9 @@ export class CreateOfferDto {
   // Sale data, separate from the definition. No payment/commission this phase.
   @IsIn(['new', 'used']) condition!: 'new' | 'used';
   @IsOptional() @IsInt() @Min(1) @Max(100000) quantity?: number;
-  @IsNumber() @Min(0.01) priceAmount!: number;
+  /* numeric(12,2) in the database: above this the insert overflows as a
+     500 instead of a validation refusal. */
+  @IsNumber() @Min(0.01) @Max(9_999_999_999.99) priceAmount!: number;
   /* Egypt is the one published market; a second currency would make the
      price ranking compare unlike amounts with no conversion behind it. */
   @IsOptional() @IsIn(['EGP']) currencyCode?: string;

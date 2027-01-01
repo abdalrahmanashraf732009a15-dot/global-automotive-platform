@@ -11,7 +11,7 @@ function fakeDb(handlers: ((sql: string, params: unknown[]) => unknown[])[]) {
   let next = 0;
   const query = jest.fn(async (sql: string, params: unknown[] = []) => {
     calls.push({ sql, params });
-    if (/^(BEGIN|COMMIT|ROLLBACK)/.test(sql)) return [];
+    if (/^(BEGIN|COMMIT|ROLLBACK)/.test(sql) || sql.includes('pg_advisory_xact_lock')) return [];
     const handler = handlers[next++];
     if (!handler) throw new Error(`unexpected query: ${sql}`);
     return handler(sql, params);
@@ -789,19 +789,42 @@ describe('admin parts queue (واجهة إدارة قطع): state/trust filters,
 describe('dealer profile trust', () => {
   it('returns an approved dealer to pending when identity/contact fields change', async () => {
     const { db, calls } = fakeDb([
+      () => [], // no active penalty: the profile gate passes
       () => [{ id: 'seller-1', slug: 's', display_name: 'S', status: 'pending' }],
     ]);
     const svc = new PartsMarketplaceService(db);
     await svc.upsertDealerProfile('user-1', { displayName: 'S', phone: '0100' } as never);
-    expect(calls[0].sql).toContain("THEN 'pending'");
-    expect(calls[0].sql).toContain(
+    expect(calls[0].sql).toContain('FROM user_penalties');
+    expect(calls[1].sql).toContain("THEN 'pending'");
+    expect(calls[1].sql).toContain(
       'sellers.phone IS DISTINCT FROM COALESCE(EXCLUDED.phone, sellers.phone)',
     );
-    expect(calls[0].sql).toContain('address = COALESCE(EXCLUDED.address, sellers.address)');
-    expect(calls[0].sql).toContain(
+    expect(calls[1].sql).toContain('address = COALESCE(EXCLUDED.address, sellers.address)');
+    expect(calls[1].sql).toContain(
       'description = COALESCE(EXCLUDED.description, sellers.description)',
     );
-    expect(calls[0].sql).toContain('approved_at = CASE');
+    expect(calls[1].sql).toContain('approved_at = CASE');
+  });
+
+  it('a suspended account cannot write a dealer profile', async () => {
+    const { db, calls } = fakeDb([
+      () => [
+        {
+          id: 'pen-1',
+          level: 'suspend',
+          reason: 'spam',
+          starts_at: new Date().toISOString(),
+          expires_at: null,
+          revoked_at: null,
+        },
+      ],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    await expect(
+      svc.upsertDealerProfile('user-1', { displayName: 'S', phone: '0100' } as never),
+    ).rejects.toThrow();
+    expect(calls).toHaveLength(1);
+    expect(calls[0].sql).toContain('FROM user_penalties');
   });
 });
 

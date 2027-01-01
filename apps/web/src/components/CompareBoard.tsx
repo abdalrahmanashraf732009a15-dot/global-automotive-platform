@@ -213,14 +213,23 @@ export function CompareBoard({
   );
   const rest = items.filter((i) => !picked.includes(i.id));
 
+  /* A shown share link (or copied mark) describes the selection it was
+     made from; any change retires it instead of offering a stale link. */
+  const retireShare = () => {
+    setShareUrl(null);
+    setCopied(false);
+  };
+
   const add = (id: string) => {
     if (!id) return;
+    retireShare();
     setPicked((p) => (p.includes(id) || p.length >= MAX_CARS ? p : [...p, id]));
   };
 
   /* A popular pair fills as many of its two slots as there is room for, and never
      replaces a car the visitor already chose. */
   const addPair = (ids: string[]) => {
+    retireShare();
     setPicked((p) => {
       const next = [...p];
       for (const id of ids) {
@@ -230,7 +239,10 @@ export function CompareBoard({
       return next;
     });
   };
-  const remove = (id: string) => setPicked((p) => p.filter((x) => x !== id));
+  const remove = (id: string) => {
+    retireShare();
+    setPicked((p) => p.filter((x) => x !== id));
+  };
 
   /* The clear label travelled to this board and was never drawn, so emptying
      the board meant removing cars one by one. Clearing also drops the
@@ -239,7 +251,7 @@ export function CompareBoard({
   const clear = () => {
     setPicked([]);
     setOnlyDiff(false);
-    setCopied(false);
+    retireShare();
   };
 
   const share = async () => {

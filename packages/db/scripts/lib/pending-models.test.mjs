@@ -177,6 +177,16 @@ test('ligature and extended-Arabic spellings stay held', () => {
   assert.equal(isPendingModel('Toyota', 'ڤان'), false);
 });
 
+test('Armenian/Coptic/Cherokee lookalikes stay held', () => {
+  assert.equal(isPendingModel('Mitsubishi', 'ԱSX'), true);
+  assert.equal(isPendingModel('Dongfeng', 'Աeolus'), true);
+  assert.equal(isPendingModel('Chevrolet', 'Ⲟptra'), true);
+  assert.equal(isPendingModel('Mitsubishi', 'Ꮯolt'), true);
+  assert.equal(isPendingModel('Ram', 'Ꮙan'), true);
+  assert.equal(isPendingModel('Ꮯhevrolet', 'Optra'), true);
+  assert.equal(isPendingModel('Toyota', 'ԱSX'), false);
+});
+
 test('short brand abbreviations stay held / one brand', () => {
   assert.equal(isPendingModel('Chev', 'Optra'), true);
   assert.equal(isPendingModel('Chev', 'Cruze'), false);

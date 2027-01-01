@@ -20,6 +20,10 @@ export function assertPublicExternalPhotoUrl(raw: string): void {
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') throw bad();
   if (url.username || url.password) throw bad();
+  /* Default ports normalise away in URL parsing, so any surviving port
+     is non-standard: a photo link must not aim a buyer's or reviewer's
+     browser at some other service on a public host. */
+  if (url.port) throw bad();
   const host = url.hostname.toLowerCase().replace(/\.$/, '');
   if (
     !host ||

@@ -41,6 +41,12 @@ const CORPORATE = new Set([
   'holdings',
   'gmbh',
   'trucks',
+  /* Legal suffixes the export/pool/lookup lists already fold: without
+     them here «Toyota SA Corolla» passed as a second model while
+     «Toyota Motor Corolla» collided. */
+  'sa',
+  'ag',
+  'bv',
 ]);
 
 /* Cyrillic/Greek letters that look exactly like Latin ones («Оptra» with
@@ -107,6 +113,15 @@ const HOMOGLYPHS = {
   ᴡ: 'w',
   ʏ: 'y',
   ᴢ: 'z',
+  /* Armenian/Coptic/Cherokee lookalikes («ԱSX», «Ⲟptra», «Ꮯolt»,
+     «Ꮙan»): dropping the uncovered letter let the held model escape
+     and seed a second model. Keys are the lowercased forms, which is
+     what foldHomoglyphs looks up. */
+  ա: 'a',
+  ⲟ: 'o',
+  ꮯ: 'c',
+  ꮙ: 'v',
+  ꭺ: 'a',
 };
 export function foldHomoglyphs(value) {
   return [...String(value ?? '')].map((ch) => HOMOGLYPHS[ch.toLowerCase()] ?? ch).join('');

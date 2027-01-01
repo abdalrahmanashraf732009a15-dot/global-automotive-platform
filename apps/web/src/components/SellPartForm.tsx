@@ -139,6 +139,9 @@ export function SellPartForm({
   }
 
   function goNext() {
+    /* Advancing mid-upload would carry the photo's old URL into the
+       review summary and the submission. */
+    if (photoBusy !== null) return;
     if (!validateStep(step)) return;
     if (
       step === 1 &&
@@ -194,6 +197,7 @@ export function SellPartForm({
 
   async function submit(event: React.FormEvent<HTMLFormElement>, saveAsDraft: boolean) {
     event.preventDefault();
+    if (photoBusy !== null) return;
     const form = new FormData(event.currentTarget);
     const get = (k: string) => String(form.get(k) ?? '').trim();
     if (
@@ -562,6 +566,7 @@ export function SellPartForm({
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
+                  disabled={photoBusy !== null}
                   onChange={async (e) => {
                     const file = e.target.files?.[0];
                     if (!file) return;
@@ -820,7 +825,7 @@ export function SellPartForm({
         </button>
       ) : null}
       {step < 2 ? (
-        <button type="button" onClick={goNext}>
+        <button type="button" onClick={goNext} disabled={photoBusy !== null}>
           {t('nextStep')}
         </button>
       ) : null}
@@ -828,12 +833,16 @@ export function SellPartForm({
       !photos.some((photo) => photo.kind === 'defect' && photo.url.trim()) ? (
         <p role="status">{t('defectPhotoRequired')}</p>
       ) : null}
-      <button type="submit" hidden={step !== 2} disabled={state === 'sending' || done}>
+      <button
+        type="submit"
+        hidden={step !== 2}
+        disabled={state === 'sending' || done || photoBusy !== null}
+      >
         {t('submitReview')}
       </button>
       <button
         type="button"
-        disabled={state === 'sending' || done}
+        disabled={state === 'sending' || done || photoBusy !== null}
         onClick={(e) => {
           const form = (e.currentTarget as HTMLButtonElement).form;
           if (form) void submit({ preventDefault: () => {}, currentTarget: form } as never, true);

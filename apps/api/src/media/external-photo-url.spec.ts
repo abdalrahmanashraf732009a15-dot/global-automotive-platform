@@ -41,6 +41,8 @@ describe('external photo URL gate', () => {
       'http://printer.lan/a.jpg',
       'http://localhost:4000/metrics',
       'https://user:pass@example.test/a.jpg',
+      'https://example.test:8443/a.jpg',
+      'http://cdn.example.com:8080/a.jpg',
       'javascript:alert(1)',
       'data:image/png;base64,AAAA',
       'not a url',

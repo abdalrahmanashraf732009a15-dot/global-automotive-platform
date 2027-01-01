@@ -707,7 +707,7 @@ export function CarsBrowser({
                       {
                         key: 'model',
                         label:
-                          makeModels.find((m) => m.slug === filters.model)?.name ?? filters.model,
+                          modelOptions.find((m) => m.slug === filters.model)?.name ?? filters.model,
                         patch: { model: '' },
                       },
                     ]

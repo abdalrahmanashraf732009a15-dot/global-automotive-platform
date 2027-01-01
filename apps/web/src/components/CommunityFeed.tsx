@@ -648,10 +648,17 @@ export function CommunityFeed({
     /* Arabic folding («مدرسه» finds «مدرسة») and the displayed author are
        searchable, not only the raw body text. */
     const q = foldSearchText(query);
-    if (q)
-      list = list.filter((p) =>
-        foldSearchText(`${p.body} ${p.author_name ?? ''} ${p.author_handle ?? ''}`).includes(q),
-      );
+    if (q) {
+      /* Every word, any order («كورولا تويوتا» finds «تويوتا كورولا»),
+         like the instant search and the dealer's own offers search. */
+      const words = q.split(' ').filter(Boolean);
+      list = list.filter((p) => {
+        const haystack = foldSearchText(
+          `${p.body} ${p.author_name ?? ''} ${p.author_handle ?? ''}`,
+        );
+        return words.every((word) => haystack.includes(word));
+      });
+    }
     return list;
   }, [posts, filter, query]);
 
@@ -814,6 +821,10 @@ export function CommunityFeed({
                     aria-label={L.communityRemoveImage}
                     disabled={publishing}
                     onClick={() => {
+                      /* Invalidate a replacement still being read, or it
+                         lands after the delete and resurrects the photo
+                         the author just removed. */
+                      fileSeq.current++;
                       setImage(null);
                       setImageFile(null);
                       setUploaded(null);

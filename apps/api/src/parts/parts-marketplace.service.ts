@@ -586,6 +586,10 @@ export class PartsMarketplaceService implements OnModuleInit {
   }
 
   async upsertDealerProfile(userId: string, dto: DealerProfileDto) {
+    /* A suspended/banned account writes no dealer identity either: the
+       profile text is shown to the reviewer (and, once approved, buyers),
+       so it must not be authored under a penalty like offer content. */
+    await this.moderation.gate(userId, 'offer');
     const slugBase =
       dto.displayName
         .toLowerCase()
@@ -694,6 +698,19 @@ export class PartsMarketplaceService implements OnModuleInit {
     return uploadedRefs.length;
   }
 
+  /* Advisory per-seller lock held across spam assessment + write, so a
+     parallel request assesses against its predecessor committed. Unit
+     fakes without a transaction helper run directly. */
+  private async withSellerLock<T>(sellerId: string, fn: () => Promise<T>): Promise<T> {
+    if (typeof this.db.transaction !== 'function') return fn();
+    return this.db.transaction(async (client) => {
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+        `vision:offer-seller:${sellerId}`,
+      ]);
+      return fn();
+    });
+  }
+
   async createOffer(userId: string, dto: CreateOfferDto) {
     /* Storage decision: while part-photo upload is closed (production,
        until free durable storage is proven), a new offer cannot attach an
@@ -716,6 +733,18 @@ export class PartsMarketplaceService implements OnModuleInit {
     const numberErrors = partNumberErrors(dto);
     if (numberErrors.length)
       throw new BadRequestException({ code: 'INVALID_PART_NUMBER', errors: numberErrors });
+    /* A reversed fitment year range violates a database constraint, so
+       even a draft must refuse it here with a validation error instead
+       of failing the insert as a 500. */
+    if (
+      dto.fitments.some(
+        (fit) => fit.yearFrom != null && fit.yearTo != null && fit.yearFrom > fit.yearTo,
+      )
+    )
+      throw new BadRequestException({
+        code: 'INVALID_FITMENT_YEARS',
+        message: 'fitment year range is reversed',
+      });
     const check = checkSubmission(dto);
     if (!dto.saveAsDraft && !check.ok)
       throw new BadRequestException({ code: 'INCOMPLETE_OFFER', errors: check.errors });
@@ -731,19 +760,28 @@ export class PartsMarketplaceService implements OnModuleInit {
         message: 'A suspended dealer cannot create offers',
       });
     const fingerprint = partFingerprint(dto);
-    // Offers are reviewed before publishing anyway; a spam verdict (rate /
-    // duplicate / links) or a warned dealer raises stricter review and the
-    // reasons are stored for the reviewer.
-    const spam = await this.moderation.assessOffer(
-      seller.id,
-      [dto.marketName, dto.manufacturer, dto.description ?? '', dto.notes ?? ''].join(' '),
-      fingerprint,
-      gate.warned,
-    );
-    const stricterReview = check.stricterReview || spam.held;
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
+      /* Spam assessment reads the seller's recent/duplicate offers and
+         the insert writes the next one: serialise per seller (the
+         community author lock pattern) so parallel identical offers
+         cannot all assess against an empty history and enter review
+         without stricter review. The lock is held to COMMIT, so each
+         request assesses against its predecessor committed. */
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+        `vision:offer-seller:${seller.id}`,
+      ]);
+      // Offers are reviewed before publishing anyway; a spam verdict
+      // (rate / duplicate / links) or a warned dealer raises stricter
+      // review and the reasons are stored for the reviewer.
+      const spam = await this.moderation.assessOffer(
+        seller.id,
+        [dto.marketName, dto.manufacturer, dto.description ?? '', dto.notes ?? ''].join(' '),
+        fingerprint,
+        gate.warned,
+      );
+      const stricterReview = check.stricterReview || spam.held;
       const def = await client.query(
         `INSERT INTO part_definitions
            (fingerprint, part_type_code, market_name, manufacturer, part_model,
@@ -1256,32 +1294,37 @@ export class PartsMarketplaceService implements OnModuleInit {
          FROM part_definitions WHERE id = $1`,
       [offer.definition_id],
     );
-    const spam = def[0]
-      ? await this.moderation.assessOffer(
-          offer.seller_id,
-          def[0].text,
-          def[0].fingerprint,
-          gate.warned,
+    /* Same per-seller serialisation as creation: two drafts submitted in
+       parallel must not both assess duplicates against a history that
+       excludes the other. */
+    return this.withSellerLock(offer.seller_id, async () => {
+      const spam = def[0]
+        ? await this.moderation.assessOffer(
+            offer.seller_id,
+            def[0].text,
+            def[0].fingerprint,
+            gate.warned,
+            offerId,
+          )
+        : null;
+      const rows = await this.db.query(
+        `UPDATE part_offers
+            SET status = 'in_review', updated_at = now(),
+                stricter_review = stricter_review OR $2,
+                spam_score = GREATEST(spam_score, $3),
+                spam_reasons = CASE WHEN $3 >= spam_score THEN $4::jsonb ELSE spam_reasons END
+          WHERE id = $1 AND status = $5 RETURNING id, status, stricter_review`,
+        [
           offerId,
-        )
-      : null;
-    const rows = await this.db.query(
-      `UPDATE part_offers
-          SET status = 'in_review', updated_at = now(),
-              stricter_review = stricter_review OR $2,
-              spam_score = GREATEST(spam_score, $3),
-              spam_reasons = CASE WHEN $3 >= spam_score THEN $4::jsonb ELSE spam_reasons END
-        WHERE id = $1 AND status = $5 RETURNING id, status, stricter_review`,
-      [
-        offerId,
-        Boolean(spam?.held) || offer.status === 'suspended',
-        spam?.score ?? 0,
-        JSON.stringify(spam?.reasons ?? []),
-        offer.status,
-      ],
-    );
-    if (!rows[0]) throw new BadRequestException('offer changed before it could be submitted');
-    return { ...rows[0], heldForReview: Boolean(spam?.held), spamReasons: spam?.reasons ?? [] };
+          Boolean(spam?.held) || offer.status === 'suspended',
+          spam?.score ?? 0,
+          JSON.stringify(spam?.reasons ?? []),
+          offer.status,
+        ],
+      );
+      if (!rows[0]) throw new BadRequestException('offer changed before it could be submitted');
+      return { ...rows[0], heldForReview: Boolean(spam?.held), spamReasons: spam?.reasons ?? [] };
+    });
   }
 
   /**

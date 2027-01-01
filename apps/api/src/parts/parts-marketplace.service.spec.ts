@@ -237,8 +237,12 @@ describe('expireStale (the scheduled sweep)', () => {
     expect(calls[0].sql).not.toContain('NOT (e.generation IS NOT NULL');
     /* Exclusion veto is tied to the qualifying car, not any car matching
        the entered filter dimensions. */
-    expect(calls[0].sql).toContain('lower(e.car_brand) = lower(f.car_brand)');
-    expect(calls[0].sql).toContain('lower(e.car_model) = lower(f.car_model)');
+    expect(calls[0].sql).toContain('lower(btrim(e.car_brand)) = lower(btrim(f.car_brand))');
+    expect(calls[0].sql).toContain('lower(btrim(e.car_model)) = lower(btrim(f.car_model))');
+    /* A blank stored engine/trim on a reviewed exclusion still vetoes
+       generally, like NULL — legacy rows are not all DTO-normalised. */
+    expect(calls[0].sql).toContain("btrim(e.engine) = ''");
+    expect(calls[0].sql).toContain("btrim(e.trim) = ''");
     expect(calls[0].sql).toContain('(f.year_from IS NOT NULL OR f.year_to IS NOT NULL)');
     expect(calls[0].sql).toContain('lower(btrim(f.engine)) = lower(btrim($');
     expect(calls[0].sql).toContain('lower(btrim(f.trim)) = lower(btrim($');
@@ -254,9 +258,10 @@ describe('expireStale (the scheduled sweep)', () => {
     expect(trustRank).toContain('AND NOT EXISTS (SELECT 1 FROM part_fitments e');
     expect(trustRank).toContain('e.is_exclusion AND NOT e.is_reference_only');
     expect(trustRank).toContain("e.trust_level IN ('reviewed', 'oem')");
-    expect(trustRank).toContain('lower(e.car_brand) = lower(f.car_brand)');
-    expect(trustRank).toContain('lower(e.car_model) = lower(f.car_model)');
-    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(5);
+    expect(trustRank).toContain('lower(btrim(e.car_brand)) = lower(btrim(f.car_brand))');
+    expect(trustRank).toContain('lower(btrim(e.car_model)) = lower(btrim(f.car_model))');
+    expect(calls[0].sql.match(/lower\(btrim\(f\.car_brand\)\)/g)).toHaveLength(3);
+    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(2);
     /* An unreviewed dealer claim keeps its explicit badge rank but buys no
        buyer ordering: rank 1 maps to 0 in ORDER BY. */
     expect(calls[0].sql).toContain('CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END');

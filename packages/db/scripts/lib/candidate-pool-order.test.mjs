@@ -473,6 +473,8 @@ test('the pending ten cannot be selected or counted toward the need', () => {
     candidate('Optra', dims(), { brand: 'Chevrolet', slug: 'chevrolet-optra' }),
     candidate('Cruze', dims(), { brand: 'Chevrolet', aliases: ['Optra'] }),
     candidate('Van', dims(), { brand: 'Ram Trucks' }),
+    candidate('ChevroletOptra', dims()),
+    candidate('RamVan', dims()),
   ]) {
     assert.throws(() => orderCandidatePool([held], 1), /pending model candidate is held/);
   }

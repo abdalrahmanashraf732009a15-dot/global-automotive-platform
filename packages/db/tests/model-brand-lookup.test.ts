@@ -290,6 +290,17 @@ if (!databaseUrl) {
       modelId: 'row-1',
     });
     assert.equal(resolveModelLookup('brand-1', 'Logan', [], rows).kind, 'miss');
+    /* A glued brand prefix is the same model, not a second row. */
+    assert.deepEqual(
+      resolveModelLookup(
+        'brand-1',
+        'ChevyCruze',
+        [],
+        [{ id: 'row-2', name: 'Cruze' }],
+        'Chevrolet',
+      ),
+      { kind: 'found', modelId: 'row-2' },
+    );
   });
 
   test('case, spacing, hyphens and NFKC do not decide a lookup', () => {

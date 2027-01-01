@@ -82,7 +82,8 @@ export async function reviewAction(form: FormData): Promise<void> {
 export async function bulkApproveAction(form: FormData): Promise<void> {
   const locale = localeOf(form);
   const table = tableOf(form);
-  if (!table) redirect(back(locale, 'bulk', { error: 'INVALID_TARGET' }));
+  if (!table || table === 'compatibility_records')
+    redirect(back(locale, 'bulk', { error: 'INVALID_TARGET' }));
   const reason = text(form, 'reason').trim();
   const ids = text(form, 'ids')
     .split(/[\s,]+/)

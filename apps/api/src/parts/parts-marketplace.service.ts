@@ -118,8 +118,8 @@ const trustRankExpr = (
         WHERE e.definition_id = f.definition_id
           AND e.is_exclusion AND NOT e.is_reference_only
           AND e.trust_level IN ('reviewed', 'oem')
-          AND lower(e.car_brand) = lower(f.car_brand)
-          AND lower(e.car_model) = lower(f.car_model)
+          AND lower(btrim(e.car_brand)) = lower(btrim(f.car_brand))
+          AND lower(btrim(e.car_model)) = lower(btrim(f.car_model))
           AND (e.year_from IS NULL OR f.year_to IS NULL OR e.year_from <= f.year_to)
           AND (e.year_to IS NULL OR f.year_from IS NULL OR e.year_to >= f.year_from)
           AND (e.generation IS NULL OR btrim(e.generation) = ''
@@ -267,12 +267,16 @@ export class PartsMarketplaceService implements OnModuleInit {
          an explicit reviewed value satisfies that filter. A blank reviewed
          exclusion still vetoes the named car generally. */
       carConds.push(`lower(btrim(f.engine)) = lower(btrim(${p}))`);
-      exclusionConds.push(`(f.engine IS NULL OR lower(btrim(f.engine)) = lower(btrim(${p})))`);
+      exclusionConds.push(
+        `(f.engine IS NULL OR btrim(f.engine) = '' OR lower(btrim(f.engine)) = lower(btrim(${p})))`,
+      );
     }
     if (dto.trim) {
       const p = push(dto.trim);
       carConds.push(`lower(btrim(f.trim)) = lower(btrim(${p}))`);
-      exclusionConds.push(`(f.trim IS NULL OR lower(btrim(f.trim)) = lower(btrim(${p})))`);
+      exclusionConds.push(
+        `(f.trim IS NULL OR btrim(f.trim) = '' OR lower(btrim(f.trim)) = lower(btrim(${p})))`,
+      );
     }
     /* A reviewed exclusion with no mounting position excludes the car
        generally, so it vetoes a mounting-filtered search too; only the
@@ -330,8 +334,8 @@ export class PartsMarketplaceService implements OnModuleInit {
                             WHERE e.definition_id = d.id
                               AND e.is_exclusion AND NOT e.is_reference_only
                               AND e.trust_level IN ('reviewed', 'oem')
-                              AND lower(e.car_brand) = lower(f.car_brand)
-                              AND lower(e.car_model) = lower(f.car_model)
+                              AND lower(btrim(e.car_brand)) = lower(btrim(f.car_brand))
+                              AND lower(btrim(e.car_model)) = lower(btrim(f.car_model))
                               AND ${exclusionForCar}))`,
       );
     }
@@ -359,7 +363,7 @@ export class PartsMarketplaceService implements OnModuleInit {
               d.part_model, d.manufacturer_number, d.oem_number, d.no_visible_number,
               s.slug AS dealer_slug, s.display_name AS dealer_name,
               ${exactExpr} AS exact_number_match,
-              ${trustRankExpr('d.id', carConds.length ? `AND ${carConds.join(' AND ')} AND NOT EXISTS (SELECT 1 FROM part_fitments e WHERE e.definition_id = d.id AND e.is_exclusion AND NOT e.is_reference_only AND e.trust_level IN ('reviewed', 'oem') AND lower(e.car_brand) = lower(f.car_brand) AND lower(e.car_model) = lower(f.car_model) AND ${exclusionForCar})` : '', carConds.length ? `AND ${exclusionForCar}` : '')} AS trust_rank,
+              ${trustRankExpr('d.id', carConds.length ? `AND ${carConds.join(' AND ')} AND NOT EXISTS (SELECT 1 FROM part_fitments e WHERE e.definition_id = d.id AND e.is_exclusion AND NOT e.is_reference_only AND e.trust_level IN ('reviewed', 'oem') AND lower(btrim(e.car_brand)) = lower(btrim(f.car_brand)) AND lower(btrim(e.car_model)) = lower(btrim(f.car_model)) AND ${exclusionForCar})` : '', carConds.length ? `AND ${exclusionForCar}` : '')} AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim'
@@ -446,8 +450,8 @@ export class PartsMarketplaceService implements OnModuleInit {
                WHERE e.definition_id = f.definition_id
                  AND e.is_exclusion AND NOT e.is_reference_only
                  AND e.trust_level IN ('reviewed', 'oem')
-                 AND lower(e.car_brand) = lower(f.car_brand)
-                 AND lower(e.car_model) = lower(f.car_model)
+                 AND lower(btrim(e.car_brand)) = lower(btrim(f.car_brand))
+                 AND lower(btrim(e.car_model)) = lower(btrim(f.car_model))
                  AND (e.year_from IS NULL OR f.year_to IS NULL OR e.year_from <= f.year_to)
                  AND (e.year_to IS NULL OR f.year_from IS NULL OR e.year_to >= f.year_from)
                  AND (e.generation IS NULL OR btrim(e.generation) = ''

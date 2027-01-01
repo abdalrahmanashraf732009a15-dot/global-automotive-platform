@@ -615,7 +615,9 @@ export function ModerationAdmin() {
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               required={action.kind === 'item'}
+              maxLength={500}
             />
+            <p className="admin-hint">{reason.length}/500</p>
             <Button
               onClick={() => void apply()}
               disabled={busy || (action.kind === 'item' && reason.trim().length < 3)}

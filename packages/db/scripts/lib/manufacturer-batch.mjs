@@ -37,7 +37,12 @@
  */
 import { slug } from './engine-identity.mjs';
 import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './source-url.mjs';
-import { foldBrandAlias, knownBrandKey, stripBrandPrefixTokens } from './pending-models.mjs';
+import {
+  foldBrandAlias,
+  gluedBrandRest,
+  knownBrandKey,
+  stripBrandPrefixTokens,
+} from './pending-models.mjs';
 
 /* The fields a ready row must carry, all of them: the gate, restated as a
    refusal so a half-documented row can never ride in with the ready ones. */
@@ -563,7 +568,10 @@ export function convertManufacturerBatch(batch) {
     /* Every make spelling strips: a held Chevrolet record blocks a
        ready «Chevy Optra», and the two spellings are one identity. */
     stripBrandPrefixTokens(tokensOfValue(record.model), record.make, tokensOfValue);
-  const modelPartOf = (record) => modelTokensOf(record).join('') || partOf(record.model);
+  const modelPartOf = (record) => {
+    const joined = modelTokensOf(record).join('');
+    return gluedBrandRest(joined, record.make) || joined || partOf(record.model);
+  };
   const missingPart = (value) => {
     const part = partOf(value);
     return part === '' || part === 'missing' || part === 'unknown';

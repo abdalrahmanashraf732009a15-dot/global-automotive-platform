@@ -270,7 +270,7 @@ export function StudioApproved({
   /* A category with both a non-default selection and a custom colour is
      one changed category, not two. */
   const changedCount = new Set([...changed.map((c) => c.id), ...Object.keys(customColors)]).size;
-  const cabinStage = activeCat === 'interior' || activeCat === 'seats';
+  const cabinStage = activeCat === 'interior' || activeCat === 'seats' || activeCat === 'lighting';
 
   return (
     <div className="studio-approved">

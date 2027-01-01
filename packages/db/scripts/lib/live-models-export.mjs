@@ -18,7 +18,12 @@
  * 0064 table is present and reported as absent when it is not — never
  * guessed.
  */
-import { foldBrandAlias, knownBrandKey, stripBrandPrefixTokens } from './pending-models.mjs';
+import {
+  foldBrandAlias,
+  gluedBrandRest,
+  knownBrandKey,
+  stripBrandPrefixTokens,
+} from './pending-models.mjs';
 
 const modelColumns = (activeOnly) => `
   SELECT b.name AS brand_name, b.slug AS brand_slug,
@@ -163,6 +168,8 @@ function identityKeys(value, brand, brandSlug) {
        instead of passing as a second live model. */
     const rest = stripBrandPrefixTokens(tokens, brandValue, identityTokens);
     if (rest.length && rest.length < tokens.length) keys.add(rest.join(''));
+    const glued = gluedBrandRest(normalizeIdentityKey(value), brandValue);
+    if (glued) keys.add(glued);
   }
   return [...keys].filter(Boolean);
 }

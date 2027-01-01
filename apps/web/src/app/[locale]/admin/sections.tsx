@@ -287,11 +287,15 @@ export async function BulkSection({ locale, search }: { locale: string; search: 
         <label>
           {t('bulk.table' as never)}{' '}
           <select name="table" defaultValue={table}>
-            {(summary?.tables ?? [{ table: 'asset_licenses', pending: 0 }]).map((entry) => (
-              <option key={entry.table} value={entry.table}>
-                {t(`review.tables.${entry.table}` as never)} ({entry.pending})
-              </option>
-            ))}
+            {/* compatibility_records can never bulk-approve (the 9,521 transferred
+              claims must not pass unseen); the API refuses it, so do not offer it. */}
+            {(summary?.tables ?? [{ table: 'asset_licenses', pending: 0 }])
+              .filter((entry) => entry.table !== 'compatibility_records')
+              .map((entry) => (
+                <option key={entry.table} value={entry.table}>
+                  {t(`review.tables.${entry.table}` as never)} ({entry.pending})
+                </option>
+              ))}
           </select>
         </label>
         <label className="admin-block">

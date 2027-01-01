@@ -1251,3 +1251,30 @@ actual 595 export, partial designs 09/10/15, absent designs 02/13,
 newsletter ownership proof, fitment staging provenance, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `3e4d7894`): the reviewed-exclusion veto now
+normalises stored values everywhere it compares — a blank stored
+engine/trim vetoes generally like NULL in the buyer car filter, and
+brand/model compare trimmed in the filter, trust badge/ranking and
+offer detail, so a legacy exclusion row cannot be stepped around
+(unreviewed compatibility still never displays as confirmed or passes
+the car filter, approval, completeness or ranking). The bulk-approval
+table list no longer offers `compatibility_records`, which the API
+always refuses so the 9,521 transferred claims cannot pass unseen.
+Identity: a brandless glued brand+held name («ChevroletOptra»,
+«RamVan») is held in the candidate pool; a glued long brand prefix
+(«ChevroletCruze», «ChevyCruze») resolves to the existing model in
+lookup, the manufacturer held-twin gate and the 595 export validator
+instead of seeding/counting a second model (short prefixes like MG5
+and Rampage stay whole); the cars-pass importer folds Chevy/VW/
+Mercedes and known Arabic brand spellings onto the stored brand.
+Approved designs: studio lighting edits on the cabin stage (15),
+moderation reason capped at the API's 500 with a counter (16), and
+sell-part required photo kinds are checked when leaving the photos
+step, not only at final submit (04). Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview,
+the actual 595 export, partial designs 09/10/15, absent designs
+02/13, newsletter ownership proof, fitment staging provenance, and
+reviewer merge/publish approval. No batch 184, no pending-ten
+import, no merge/publish.

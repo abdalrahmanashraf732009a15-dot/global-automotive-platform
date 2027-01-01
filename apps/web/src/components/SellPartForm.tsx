@@ -141,8 +141,9 @@ export function SellPartForm({
     if (!validateStep(step)) return;
     if (
       step === 1 &&
-      condition === 'used' &&
-      !photos.some((p) => p.kind === 'defect' && p.url.trim())
+      !['full', 'label', 'mounting', ...(condition === 'used' ? ['defect'] : [])].every((kind) =>
+        photos.some((p) => p.kind === kind && p.url.trim()),
+      )
     ) {
       setPhotoError(t('requiredPhotosMissing'));
       return;

@@ -673,3 +673,13 @@ test('unknown ready fields refuse instead of converting around a stated hold', (
     assert.throws(() => convertManufacturerBatch(b), /unknown field/, JSON.stringify(patch));
   }
 });
+
+test('a glued brand prefix does not escape the held-twin gate', () => {
+  const held = structuredClone(batch);
+  held.ready[0].make = 'Chevrolet';
+  held.ready[0].model = 'ChevyCruze';
+  const twin = structuredClone(held.ready[0]);
+  twin.model = 'Cruze';
+  held.partial = [twin];
+  assert.throws(() => convertManufacturerBatch(held), /also appears in partial/);
+});

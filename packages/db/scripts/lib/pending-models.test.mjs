@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isPendingModel, PENDING_MODELS } from './pending-models.mjs';
+import {
+  gluedBrandRest,
+  isPendingBareModel,
+  isPendingModel,
+  PENDING_MODELS,
+} from './pending-models.mjs';
 
 test('the held ten match however spelled', () => {
   assert.equal(PENDING_MODELS.length, 10);
@@ -71,4 +76,22 @@ test('brand prefix in alias, Arabic or glued spelling still holds', () => {
   /* Glued stripping is held-name-only: no general collapse. */
   assert.equal(isPendingModel('Ram', 'Rampage'), false);
   assert.equal(isPendingModel('Chevrolet', 'Cruze'), false);
+});
+
+test('a brandless glued brand+held name still holds in the pool', () => {
+  assert.equal(isPendingBareModel('ChevroletOptra'), true);
+  assert.equal(isPendingBareModel('ChevyOptra'), true);
+  assert.equal(isPendingBareModel('RamVan'), true);
+  assert.equal(isPendingBareModel('شيفروليهأوبترا'), true);
+  assert.equal(isPendingBareModel('ChevroletCruze'), false);
+  assert.equal(isPendingBareModel('RamRampage'), false);
+});
+
+test('glued brand rest strips only long brand spellings', () => {
+  assert.equal(gluedBrandRest('chevroletcruze', 'Chevrolet'), 'cruze');
+  assert.equal(gluedBrandRest('chevycruze', 'Chevrolet'), 'cruze');
+  assert.equal(gluedBrandRest('toyotacorolla', 'Toyota'), 'corolla');
+  assert.equal(gluedBrandRest('mg5', 'MG'), '');
+  assert.equal(gluedBrandRest('rampage', 'Ram'), '');
+  assert.equal(gluedBrandRest('cruze', 'Chevrolet'), '');
 });

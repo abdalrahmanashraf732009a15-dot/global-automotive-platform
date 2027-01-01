@@ -31,7 +31,7 @@ import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-k
 import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
 import { mapDrivetrainCode, mapFuelType, mapSegment } from './lib/car-spec-schema.mjs';
 import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './lib/source-url.mjs';
-import { isPendingModel } from './lib/pending-models.mjs';
+import { foldBrandAlias, isPendingModel, knownBrandKey } from './lib/pending-models.mjs';
 /* The eight governed transmission types. The normaliser is TypeScript and this file is
    not, so the importer runs through tsx (`node --import tsx`, the header's documented
    command), the same runner the ingestion tests use: tsx resolves the `.ts` import, so
@@ -326,11 +326,16 @@ await client.query('BEGIN');
 
 const id = async (sql, params) => (await client.query(sql, params)).rows[0].id;
 
+/* «Chevy»/«VW»/«Mercedes» (and a known Arabic spelling) are the brand
+   already stored as Chevrolet/Volkswagen/Mercedes-Benz, the same fold
+   every other gate applies; without it this importer created a second
+   brand row and the model lookup under it failed the whole run. */
+const brandIdentityKey = (value) =>
+  knownBrandKey(value) || foldBrandAlias(normalizeModelIdentity(value));
 async function foldedIdentityRow(table, name) {
-  const wanted = normalizeModelIdentity(name);
+  const wanted = brandIdentityKey(name);
   const rows = (await client.query(`SELECT id, name, slug FROM ${table}`)).rows.filter(
-    (row) =>
-      normalizeModelIdentity(row.name) === wanted || normalizeModelIdentity(row.slug) === wanted,
+    (row) => brandIdentityKey(row.name) === wanted || brandIdentityKey(row.slug) === wanted,
   );
   if (rows.length > 1) {
     throw new Error(`${table}: "${name}" matches multiple folded identities; refusing to guess`);
@@ -349,8 +354,8 @@ async function slugIdentityRow(table, name, insertSql, params) {
   const row = rows[0];
   if (!row) throw new Error(`${table}: insert for "${name}" returned no row`);
   if (
-    normalizeModelIdentity(row.name) !== normalizeModelIdentity(name) &&
-    normalizeModelIdentity(row.slug) !== normalizeModelIdentity(name)
+    brandIdentityKey(row.name) !== brandIdentityKey(name) &&
+    brandIdentityKey(row.slug) !== brandIdentityKey(name)
   ) {
     throw new Error(
       `${table}: slug ${s} already belongs to "${row.name}", not "${name}"; refusing to merge identities`,

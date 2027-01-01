@@ -165,6 +165,27 @@ export function stripBrandPrefixTokens(modelTokens, brand, tokenize) {
   return modelTokens;
 }
 
+/* A brand glued to the model with no separator («ChevroletCruze»,
+   «ChevyCruze», «ToyotaCorolla») is the same model as the spaced
+   spelling, so identity code must see the rest or it seeds/exports a
+   second model. Only long brand spellings strip: a short prefix is
+   part of real model names (MG5 under MG, Rampage under Ram), and
+   those stay whole. Returns the rest, or '' when nothing strips. */
+export function gluedBrandRest(joined, brand) {
+  const value = String(joined ?? '');
+  for (const variant of brandPrefixVariants(brand)) {
+    const variantJoined = tokens(variant).join('');
+    if (
+      variantJoined.length >= 4 &&
+      value.length - variantJoined.length >= 3 &&
+      value.startsWith(variantJoined)
+    ) {
+      return value.slice(variantJoined.length);
+    }
+  }
+  return '';
+}
+
 function identityKey(make, model) {
   const makeKey =
     knownBrandKey(make) ||
@@ -256,6 +277,23 @@ export function isPendingBareModel(value) {
   for (const pending of PENDING_TOKEN_LISTS) {
     const pendingJoined = pending.model.join('');
     if (joined && joined.startsWith(pendingJoined)) return true;
+  }
+  /* A brandless name with the brand glued on («ChevroletOptra»,
+     «RamVan») is the held model too — the same spelling isPendingModel
+     holds when the brand arrives in its own field. Checked only
+     against the known held names, so Ram Rampage stays free. */
+  for (const [make, model] of PENDING_MODELS) {
+    const pendingJoined = tokens(model).join('');
+    for (const variant of brandPrefixVariants(make)) {
+      const variantJoined = tokens(variant).join('');
+      if (variantJoined && joined.startsWith(variantJoined + pendingJoined)) return true;
+      const variantAr = arabicKey(variant);
+      if (variantAr && ar.startsWith(variantAr)) {
+        const rest = ar.slice(variantAr.length);
+        const arEntry = PENDING_AR.find(([m]) => m === make);
+        if (arEntry && arEntry[2].some((name) => rest.startsWith(arabicKey(name)))) return true;
+      }
+    }
   }
   for (const [, , modelNames] of PENDING_AR) {
     if (ar && modelNames.some((name) => ar.startsWith(arabicKey(name)))) return true;

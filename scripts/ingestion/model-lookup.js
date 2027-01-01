@@ -13,7 +13,10 @@
  * path rather than carry a second copy of it. Types live in `model-lookup.d.ts`.
  */
 
-import { stripBrandPrefixTokens } from '../../packages/db/scripts/lib/pending-models.mjs';
+import {
+  gluedBrandRest,
+  stripBrandPrefixTokens,
+} from '../../packages/db/scripts/lib/pending-models.mjs';
 
 export const MAKE_MISMATCH = 'make_mismatch';
 
@@ -106,6 +109,8 @@ function identityVariants(value, brandName) {
   const tokens = identityTokens(value);
   const rest = stripBrandPrefixTokens(tokens, brandName, identityTokens);
   if (rest.length && rest.length < tokens.length) variants.add(rest.join(''));
+  const glued = gluedBrandRest(normalizeModelIdentity(value), brandName);
+  if (glued) variants.add(glued);
   return [...variants].filter(Boolean);
 }
 

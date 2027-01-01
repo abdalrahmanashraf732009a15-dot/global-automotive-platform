@@ -110,3 +110,71 @@ describe('listReports', () => {
     expect(calls[1].params).toEqual(['open', 25, 0]);
   });
 });
+
+describe('setStatus first publication', () => {
+  it('refuses to first-publish an uploaded photo while upload is closed', async () => {
+    const { db, calls } = fakeDb([
+      () => [
+        {
+          status: 'held',
+          user_id: 'author-1',
+          image_url: '/community/photos/community/author-1/photo.jpg',
+        },
+      ],
+    ]);
+    const svc = new AdminModerationService(db);
+    await expect(
+      svc.setStatus('mod-1', 'post', 'post-1', 'published', 'ok', ''),
+    ).rejects.toMatchObject({ response: { code: 'FEATURE_CLOSED' } });
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
+  });
+
+  it('refuses to first-publish a legacy private external image', async () => {
+    const { db } = fakeDb([
+      () => [{ status: 'held', user_id: 'author-1', image_url: 'http://127.0.0.1/admin.jpg' }],
+    ]);
+    const svc = new AdminModerationService(db);
+    await expect(
+      svc.setStatus('mod-1', 'post', 'post-1', 'published', 'ok', ''),
+    ).rejects.toMatchObject({ response: { code: 'EXTERNAL_PHOTO_URL_NOT_PUBLIC' } });
+  });
+
+  it('publishes a held text post and re-publishes a hidden photo post', async () => {
+    const held = fakeDb([
+      () => [{ status: 'held', user_id: 'author-1', image_url: null }],
+      () => [],
+      () => [],
+    ]);
+    await expect(
+      new AdminModerationService(held.db).setStatus(
+        'mod-1',
+        'post',
+        'post-1',
+        'published',
+        'ok',
+        '',
+      ),
+    ).resolves.toMatchObject({ status: 'published' });
+    const hidden = fakeDb([
+      () => [
+        {
+          status: 'hidden',
+          user_id: 'author-1',
+          image_url: '/community/photos/community/author-1/photo.jpg',
+        },
+      ],
+      () => [],
+      () => [],
+    ]);
+    await expect(
+      new AdminModerationService(hidden.db).setStatus(
+        'mod-1',
+        'post',
+        'post-1',
+        'published',
+        'ok',
+        '',
+      ),
+    ).resolves.toMatchObject({ status: 'published' });
+  });
+});

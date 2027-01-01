@@ -401,3 +401,27 @@ loses its duplicate home button. Exact-head CI, publishing settings,
 production facts, migrations, GLB disposition, visual/moderation preview,
 the actual 595 export, and reviewer merge/publish approval remain open.
 No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `d25918e6`): the CI database job now runs every
+`packages/db/tests` suite (TypeScript and `.mjs`) plus the backup unit suite,
+mirrored in the local gate and pinned by `gate.test.mjs`, so the 0061
+reference-only marking of the 9,521 transferred fitment claims and the
+0063-0067 migration behaviour are actual publish gates instead of suites
+nobody ran. The five web proxies that attached the preview OIDC token by
+hand (login, logout, register, contact, newsletter) now go through
+`authorizedApiFetch`, so a preview redirect cannot carry the token or the
+credentials to another host. The OpenAPI breaking gate compares security
+scheme definitions and parameter serialization/content. A scratch backup
+restore strips libpq query overrides (`dbname`, `host`, ...) that could
+redirect it into a real database. The external-photo gate reads the RFC
+8215 local-use NAT64 embedding at its real bit positions. Community
+moderation re-runs the photo gates on first publication (held -> published),
+and parts approval revalidates stored external photo URLs as public, so
+neither legacy rows nor the reviewer checkbox bypass the public-host check.
+The 595 export refuses normalized Arabic alias collisions. The catalogue
+category label reads «بوجيهات». Unreviewed compatibility still never
+displays as confirmed and never satisfies/vetoes the buyer car filter.
+Exact-head CI, publishing settings, production facts, migrations, GLB
+disposition, visual/moderation preview, the actual 595 export, and reviewer
+merge/publish approval remain open. No batch 184, no pending-ten import, no
+merge/publish.

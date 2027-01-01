@@ -14,6 +14,9 @@ import {
 } from './admin.dto';
 import { ipSha256 } from './admin-users.service';
 import { normalizeResolutionComment } from '../moderation/moderation.domain';
+import { surfaceOpen } from '../config/surface-flags';
+import { assertPublicExternalPhotoUrl } from '../media/external-photo-url';
+import { uploadedPhotoRef } from '../media/uploaded-photo';
 
 export interface ModerationItem {
   type: 'post' | 'comment';
@@ -105,8 +108,13 @@ export class AdminModerationService {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
-      const cur = await client.query<{ status: string; user_id: string }>(
-        `SELECT status, user_id FROM ${table} WHERE id = $1 FOR UPDATE`,
+      const cur = await client.query<{
+        status: string;
+        user_id: string;
+        image_url: string | null;
+      }>(
+        `SELECT status, user_id, ${type === 'post' ? 'image_url' : 'NULL AS image_url'}
+           FROM ${table} WHERE id = $1 FOR UPDATE`,
         [id],
       );
       const row = cur.rows[0];
@@ -125,6 +133,28 @@ export class AdminModerationService {
           code: 'INVALID_TRANSITION',
           message: `Cannot move from "${row.status}" to "${status}"`,
         });
+      /* First publication (held -> published) is where a photo becomes
+         public, so it re-runs the creation gates on the stored row: an
+         uploaded local-disk photo cannot be first-published while its
+         upload surface is hard-closed (production, until durable storage
+         is proven), and a legacy/imported external link must still be a
+         public http(s) host. Re-publishing a hidden post is unaffected:
+         its photo was already public. */
+      if (row.status === 'held' && status === 'published' && row.image_url) {
+        const uploaded = uploadedPhotoRef(row.image_url);
+        if (uploaded) {
+          const surface =
+            uploaded.kind === 'community' ? 'communityPhotoUpload' : 'partPhotoUpload';
+          if (!surfaceOpen(surface)) {
+            throw new ForbiddenException({
+              code: 'FEATURE_CLOSED',
+              message: `The ${surface} surface is not open on this deployment`,
+            });
+          }
+        } else {
+          assertPublicExternalPhotoUrl(row.image_url);
+        }
+      }
       await client.query(`UPDATE ${table} SET status = $2, updated_at = now() WHERE id = $1`, [
         id,
         status,

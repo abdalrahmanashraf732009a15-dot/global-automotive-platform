@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { apiBase } from '@/lib/api-base';
 import { clientAddress } from '@/lib/client-ip';
 import { csrfOk } from '@/lib/server-auth';
-import { trustedSourceHeaders } from '@/lib/api-trusted-source';
+import { authorizedApiFetch } from '@/lib/api-trusted-source';
 
 const base = apiBase;
 
@@ -29,9 +29,9 @@ export async function POST(req: Request) {
   if (address) headers['X-Forwarded-For'] = address;
   let res: Response;
   try {
-    res = await fetch(`${base()}/contact`, {
+    res = await authorizedApiFetch(`${base()}/contact`, {
       method: 'POST',
-      headers: { ...headers, ...(await trustedSourceHeaders(`${base()}/contact`)) },
+      headers,
       body,
       cache: 'no-store',
     });

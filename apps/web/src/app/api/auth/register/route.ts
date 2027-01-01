@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { apiBase } from '@/lib/api-base';
 import { csrfOk, parseRefreshFromSetCookie, setSessionCookies } from '@/lib/server-auth';
-import { trustedSourceHeaders } from '@/lib/api-trusted-source';
+import { authorizedApiFetch } from '@/lib/api-trusted-source';
 import { publicRegistrationOpen } from '@/lib/surface-flags';
 
 const base = apiBase;
@@ -23,11 +23,10 @@ export async function POST(req: Request) {
   const body = await req.text();
   let res: Response;
   try {
-    res = await fetch(`${base()}/auth/register`, {
+    res = await authorizedApiFetch(`${base()}/auth/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...(await trustedSourceHeaders(`${base()}/auth/register`)),
       },
       body,
       cache: 'no-store',

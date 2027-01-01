@@ -345,6 +345,19 @@ function effectiveSecurity(operation: JsonObject, doc: OpenAPIObject): unknown {
   return operation.security === undefined ? doc.security : operation.security;
 }
 
+/** Effective serialization, with OpenAPI defaults filled in so spelling a default is no break. */
+function parameterSerialization(parameter: JsonObject): string {
+  const style =
+    typeof parameter.style === 'string'
+      ? parameter.style
+      : parameter.in === 'query' || parameter.in === 'cookie'
+        ? 'form'
+        : 'simple';
+  const explode = typeof parameter.explode === 'boolean' ? parameter.explode : style === 'form';
+  const allowReserved = parameter.allowReserved === true;
+  return `${style}|${explode}|${allowReserved}`;
+}
+
 function compareOperation(
   before: JsonObject,
   after: JsonObject,
@@ -376,6 +389,12 @@ function compareOperation(
     }
     if (parameter.required !== true && now.required === true) {
       out.push(`${label}: parameter ${key} is now required`);
+    }
+    if (parameterSerialization(parameter) !== parameterSerialization(now)) {
+      out.push(`${label}: parameter ${key} serialization changed`);
+    }
+    if (canonical(prevDoc, parameter.content ?? null) !== canonical(nextDoc, now.content ?? null)) {
+      out.push(`${label}: parameter ${key} content changed`);
     }
     compareSchema(
       parameter.schema,
@@ -506,6 +525,23 @@ export function diffContracts(previous: OpenAPIObject, next: OpenAPIObject): Con
       }
     }
     if (inherits) breaking.push('global: now requires authentication');
+  }
+
+  // A scheme definition is part of authentication: bearer -> apiKey under the
+  // same requirement name breaks every client holding the old credential,
+  // even though the requirement objects compare equal.
+  const schemesOf = (doc: OpenAPIObject): JsonObject => {
+    const components = isObject(doc.components) ? doc.components : {};
+    return isObject(components.securitySchemes) ? components.securitySchemes : {};
+  };
+  const beforeSchemes = schemesOf(previous);
+  const afterSchemes = schemesOf(next);
+  for (const name of Object.keys(beforeSchemes).sort()) {
+    if (!(name in afterSchemes)) {
+      breaking.push(`security scheme ${name} removed`);
+    } else if (canonical(previous, beforeSchemes[name]) !== canonical(next, afterSchemes[name])) {
+      breaking.push(`security scheme ${name} changed`);
+    }
   }
 
   const major = (version: string) => {

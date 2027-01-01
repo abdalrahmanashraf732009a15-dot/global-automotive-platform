@@ -1,18 +1,17 @@
 import { NextResponse } from 'next/server';
 import { apiBase } from '@/lib/api-base';
 import { csrfOk, parseRefreshFromSetCookie, setSessionCookies } from '@/lib/server-auth';
-import { trustedSourceHeaders } from '@/lib/api-trusted-source';
+import { authorizedApiFetch } from '@/lib/api-trusted-source';
 
 const base = apiBase;
 
 export async function POST(req: Request) {
   if (!csrfOk(req)) return NextResponse.json({ code: 'CSRF' }, { status: 403 });
   const body = await req.text();
-  const res = await fetch(`${base()}/auth/login`, {
+  const res = await authorizedApiFetch(`${base()}/auth/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      ...(await trustedSourceHeaders(`${base()}/auth/login`)),
     },
     body,
     cache: 'no-store',

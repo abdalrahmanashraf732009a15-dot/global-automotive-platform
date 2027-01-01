@@ -16,6 +16,7 @@ import {
   selectExpired,
   validateManifest,
 } from '../lib.js';
+import { urlForDatabase } from '../pg.js';
 
 describe('parseArgs', () => {
   const spec = { value: ['out', 'retention-days'], flag: ['dry-run'] } as const;
@@ -274,5 +275,15 @@ describe('validateManifest', () => {
 
   it('refuses something that is not an object', () => {
     assert.throws(() => validateManifest([1, 2, 3]), /not a JSON object/);
+  });
+});
+
+describe('urlForDatabase', () => {
+  it('strips query parameters that would redirect a scratch restore', () => {
+    const url = urlForDatabase(
+      'postgresql://gap@db.example:5432/anything?dbname=production&host=prod.example&sslmode=require#frag',
+      'gap_restore_abcd1234',
+    );
+    assert.equal(url, 'postgresql://gap@db.example:5432/gap_restore_abcd1234?sslmode=require');
   });
 });

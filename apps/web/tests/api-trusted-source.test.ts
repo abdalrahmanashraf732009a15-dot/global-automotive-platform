@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   TRUSTED_OIDC_HEADER,
   apiRequestPolicy,
@@ -196,4 +198,25 @@ test('production keeps the old call shape: no credential, no redirect option', a
     false,
   );
   assert.equal(calls[0].init.redirect, undefined);
+});
+
+test('every server route that attaches the token also sets the redirect policy', () => {
+  // authorizedApiFetch is the one wrapper that pairs the header with
+  // redirect:'manual' in preview. A route hand-rolling fetch +
+  // trustedSourceHeaders would follow a 307 and resend the token (and, on
+  // login/register, the credentials) to the redirect target.
+  const root = new URL('../src/app/api/', import.meta.url).pathname;
+  const offenders: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.endsWith('.ts')) {
+        const source = readFileSync(path, 'utf8');
+        if (source.includes('trustedSourceHeaders')) offenders.push(path);
+      }
+    }
+  };
+  walk(root);
+  assert.deepEqual(offenders, []);
 });

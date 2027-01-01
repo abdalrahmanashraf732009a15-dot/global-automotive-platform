@@ -968,6 +968,12 @@ export class PartsMarketplaceService implements OnModuleInit {
             });
           }
         }
+        /* Stored rows can predate the creation gate (legacy/imported): the
+           reviewer checkbox supplements the public-host check, never
+           replaces it, so revalidate every external link at approval. */
+        for (const photo of photoRows) {
+          if (!uploadedPhotoRef(photo.url)) assertPublicExternalPhotoUrl(photo.url);
+        }
         const externalPhotoCount = photoRows.length - uploadedPhotoCount;
         if (externalPhotoCount > 0 && !dto.externalPhotosChecked) {
           throw new BadRequestException({

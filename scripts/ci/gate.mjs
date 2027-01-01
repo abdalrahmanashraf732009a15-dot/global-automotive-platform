@@ -108,6 +108,9 @@ export const GATE_STEPS = [
         '-c',
         [
           'pnpm test:db',
+          'pnpm --filter @gap/db test',
+          'node --test packages/db/tests/*.test.mjs',
+          'pnpm test:backup',
           'pnpm --filter @gap/db test:model-lookup',
           'pnpm --filter @gap/db test:mutations',
           'pnpm db:rollback:test',

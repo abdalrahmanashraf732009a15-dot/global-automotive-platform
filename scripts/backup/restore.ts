@@ -45,6 +45,7 @@ import {
   psql,
   run,
   tableNames,
+  urlForDatabase,
 } from './pg.js';
 
 const USAGE = `Restore a backup, and check what came back.
@@ -121,12 +122,6 @@ function parseOptions(argv: readonly string[]): Options | null {
     keep: args.flags.has('keep'),
     verify: !args.flags.has('no-verify'),
   };
-}
-
-function urlForDatabase(url: string, name: string): string {
-  const copy = new URL(url);
-  copy.pathname = `/${name}`;
-  return copy.toString();
 }
 
 function compareWithManifest(target: string, manifest: BackupManifest): CheckResult[] {

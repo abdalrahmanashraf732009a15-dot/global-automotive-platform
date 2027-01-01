@@ -122,7 +122,9 @@ function isNonPublicIpLiteral(host: string): boolean {
   if (g.slice(0, 4).every((n) => n === 0) && g[4] === 0xffff && g[5] === 0)
     return isNonPublicIpv4(embeddedIpv4(g, 6));
   if (g[0] === 0x0064 && g[1] === 0xff9b && g[2] === 0x0001)
-    return isNonPublicIpv4(embeddedIpv4(g, 6));
+    // RFC 8215 /48: the IPv4 address is split across bits 48-63 and
+    // 72-87 (the u octet at bits 64-71 is reserved), not the last 32 bits.
+    return isNonPublicIpv4([g[3] >> 8, g[3] & 0xff, g[4] & 0xff, g[5] >> 8]);
   if (g[0] === 0x2002) return isNonPublicIpv4(embeddedIpv4(g, 1));
   return (
     g.every((n) => n === 0) ||

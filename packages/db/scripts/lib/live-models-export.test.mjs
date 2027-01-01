@@ -276,6 +276,33 @@ test('duplicate aliases hard-fail validation', () => {
   assert.throws(() => validateLiveModelsExport(document), /duplicate alias/);
 });
 
+test('normalized Arabic alias collisions hard-fail validation', () => {
+  const document = buildLiveModelsExport(
+    rows,
+    [
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-one',
+        alias_name: 'Uno',
+        alias_name_ar: 'كورولة',
+        alias_type: 'market_name',
+        market: 'EG',
+      },
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-two',
+        alias_name: 'Dos',
+        alias_name_ar: 'كوروله',
+        alias_type: 'market_name',
+        market: 'EG',
+      },
+    ],
+    '2026-12-31T00:00:00.000Z',
+  );
+  assert.equal(document.models[0].aliases[0].normalizedNameAr, 'كوروله');
+  assert.throws(() => validateLiveModelsExport(document), /normalized Arabic alias collision/);
+});
+
 test('export destination and metadata cannot leak the internal file', () => {
   const base = [
     '--source-label',

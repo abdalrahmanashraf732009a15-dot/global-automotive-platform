@@ -261,6 +261,32 @@ describe('diffContracts', () => {
     ).toMatch(/additionalProperties: type string -> number/);
   });
 
+  it('flags a security scheme redefinition under the same name', () => {
+    const withScheme = (scheme: Record<string, unknown>) =>
+      doc(
+        { '/x': getOp({ security: [{ auth: [] }] }) },
+        { components: { securitySchemes: { auth: scheme } } },
+      );
+    const breaking = diffContracts(
+      withScheme({ type: 'http', scheme: 'bearer' }),
+      withScheme({ type: 'apiKey', in: 'header', name: 'X-Key' }),
+    ).breaking.join(' ');
+    expect(breaking).toMatch(/security scheme auth changed/);
+  });
+
+  it('flags parameter serialization changes, not spelled-out defaults', () => {
+    const withParam = (parameter: Record<string, unknown>) =>
+      doc({ '/x': getOp({ parameters: [{ name: 'q', in: 'query', ...parameter }] }) });
+    expect(
+      diffContracts(withParam({}), withParam({ style: 'deepObject', explode: true })).breaking.join(
+        ' ',
+      ),
+    ).toMatch(/parameter query:q serialization changed/);
+    expect(
+      diffContracts(withParam({}), withParam({ style: 'form', explode: true })).breaking,
+    ).toEqual([]);
+  });
+
   it('still passes an unchanged contract', () => {
     expect(diffContracts(doc({ '/x': getOp() }), doc({ '/x': getOp() })).breaking).toEqual([]);
   });

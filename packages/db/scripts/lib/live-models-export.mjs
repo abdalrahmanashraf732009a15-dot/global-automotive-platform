@@ -101,6 +101,7 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       name: alias.alias_name,
       normalizedName,
       nameAr: alias.alias_name_ar ?? null,
+      normalizedNameAr: alias.alias_name_ar ? normalizeModelAlias(alias.alias_name_ar) : null,
       type: alias.alias_type ?? null,
       market: alias.market ?? null,
     });
@@ -236,6 +237,7 @@ export function validateLiveModelsExport(document, expected = {}) {
     );
   const aliasSeen = new Set();
   const normalizedAliasSeen = new Map();
+  const normalizedAliasArSeen = new Map();
   const modelIdentityByBrand = new Map();
   for (const model of document.models) {
     if (!modelIdentityByBrand.has(model.brandSlug))
@@ -259,6 +261,23 @@ export function validateLiveModelsExport(document, expected = {}) {
       normalizedAliasSeen.set(normalizedKey, model.modelSlug);
       if (modelIdentityByBrand.get(model.brandSlug)?.has(normalized))
         throw new Error(`alias collides with a model name/slug in live export: ${normalizedKey}`);
+      // The Arabic alias name is an identity key too: كورولة and كوروله are
+      // the same normalized name, and matching on it would be ambiguous.
+      if (alias.nameAr) {
+        const normalizedAr = alias.normalizedNameAr ?? normalizeModelAlias(alias.nameAr);
+        if (!normalizedAr || normalizedAr !== normalizeModelAlias(alias.nameAr))
+          throw new Error(`alias normalizedNameAr mismatch in live export: ${key}`);
+        const normalizedArKey = `${model.brandSlug}/${normalizedAr}`;
+        if (normalizedAliasArSeen.has(normalizedArKey))
+          throw new Error(
+            `normalized Arabic alias collision in live export: ${normalizedArKey} on ${normalizedAliasArSeen.get(normalizedArKey)} and ${model.modelSlug}`,
+          );
+        normalizedAliasArSeen.set(normalizedArKey, model.modelSlug);
+        if (modelIdentityByBrand.get(model.brandSlug)?.has(normalizedAr))
+          throw new Error(
+            `Arabic alias collides with a model name/slug in live export: ${normalizedArKey}`,
+          );
+      }
     }
     if (
       !Number.isInteger(model.unknownYearConfigurations ?? 0) ||

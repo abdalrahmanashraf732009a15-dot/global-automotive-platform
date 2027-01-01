@@ -135,22 +135,47 @@ export function migrationHead(url: string): string | null {
   return name === '' ? null : name;
 }
 
+/** Query parameters libpq lets override the URI's own host/database/user. */
+const OVERRIDING_QUERY_PARAMS = [
+  'host',
+  'hostaddr',
+  'port',
+  'dbname',
+  'user',
+  'password',
+  'passfile',
+  'service',
+  'servicefile',
+  'options',
+];
+
+/**
+ * The same server as `url`, addressing database `name`. Overriding query
+ * parameters are stripped: `?dbname=production` (or `?host=...`) would
+ * otherwise redirect a throwaway scratch restore into a real database
+ * while every log line names the scratch one. Benign parameters such as
+ * `sslmode` survive.
+ */
+export function urlForDatabase(url: string, name: string): string {
+  const copy = new URL(url);
+  copy.pathname = `/${name}`;
+  for (const param of OVERRIDING_QUERY_PARAMS) copy.searchParams.delete(param);
+  copy.hash = '';
+  return copy.toString();
+}
+
 /** Creates a database on the same server as `url` and returns the name. */
 export function createDatabase(url: string, name: string): void {
-  const maintenance = new URL(url);
-  maintenance.pathname = '/postgres';
   psql(
-    maintenance.toString(),
+    urlForDatabase(url, 'postgres'),
     `CREATE DATABASE "${name.replace(/"/g, '""')}";`,
     `create database ${name}`,
   );
 }
 
 export function dropDatabase(url: string, name: string): void {
-  const maintenance = new URL(url);
-  maintenance.pathname = '/postgres';
   psql(
-    maintenance.toString(),
+    urlForDatabase(url, 'postgres'),
     `DROP DATABASE IF EXISTS "${name.replace(/"/g, '""')}" WITH (FORCE);`,
     `drop database ${name}`,
   );

@@ -325,6 +325,15 @@ test('the ci.yml database job runs test:db against a postgres:16 service', () =>
   assert.ok(databaseJob, 'ci.yml has no database job');
   assert.match(databaseJob, /image:\s*postgres:16/, 'database job has no postgres:16 service');
   assert.match(databaseJob, /run:\s*pnpm test:db\s*$/m, 'database job never runs pnpm test:db');
+  // The migration/import suites and the backup unit suite are publish gates:
+  // unwiring any of them must fail here instead of silently staying green.
+  for (const command of [
+    'pnpm --filter @gap/db test',
+    'node --test packages/db/tests/*.test.mjs',
+    'pnpm test:backup',
+  ]) {
+    assert.ok(databaseJob.includes(`run: ${command}`), `database job never runs ${command}`);
+  }
   const rootPackage = JSON.parse(
     readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
   );

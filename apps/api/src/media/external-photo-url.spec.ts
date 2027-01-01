@@ -9,6 +9,10 @@ describe('external photo URL gate', () => {
       assertPublicExternalPhotoUrl('https://[2606:4700:4700::1111]/a.jpg'),
     ).not.toThrow();
     expect(() => assertPublicExternalPhotoUrl('https://[::ffff:808:808]/a.jpg')).not.toThrow();
+    // RFC 8215 /48 embedding of public 8.8.8.8.
+    expect(() =>
+      assertPublicExternalPhotoUrl('https://[64:ff9b:1:808:8:800::]/a.jpg'),
+    ).not.toThrow();
   });
 
   it('refuses private, loopback, credentialed and non-http links', () => {
@@ -29,6 +33,8 @@ describe('external photo URL gate', () => {
       'http://[fe80::1]/a.jpg',
       'http://[::ffff:0:127.0.0.1]/a.jpg',
       'http://[64:ff9b:1::a9fe:a9fe]/a.jpg',
+      // RFC 8215 /48 embedding of 169.254.169.254 with a public-looking suffix.
+      'http://[64:ff9b:1:a9fe:a9:fe00:808:808]/a.jpg',
       'http://[fec0::1]/a.jpg',
       'http://[fd00::1]/a.jpg',
       'http://intranet/a.jpg',

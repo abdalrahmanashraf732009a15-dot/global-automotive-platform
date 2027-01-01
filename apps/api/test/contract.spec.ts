@@ -741,7 +741,10 @@ describe('API contract vs apps/api/openapi.json', () => {
         .expect(200);
       check('GET', '/admin/part-offers/{id}/audit', 200, audit.body);
 
-      const search = await request(http).get(v1('/part-offers/search?q=ContractNGK')).expect(200);
+      const search = await request(http).get(v1('/part-offers/search?q=ContractNGK'));
+      if (search.status !== 200)
+        throw new Error(`part-offers search answered ${search.status} ${search.body?.code ?? ''}`);
+      expect(search.status).toBe(200);
       check('GET', '/part-offers/search', 200, search.body);
       const offerDetail = await request(http)
         .get(v1(`/part-offers/${offerId}`))

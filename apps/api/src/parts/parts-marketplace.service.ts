@@ -605,7 +605,8 @@ export class PartsMarketplaceService implements OnModuleInit {
       [dealer.id],
     );
     const offers = rows.map((r: Record<string, unknown>) => {
-      const { trust_rank: _rank, ...rest } = r;
+      const { trust_rank: _trustRank, ...rest } = r;
+      void _trustRank;
       return {
         ...rest,
         trustLevel:

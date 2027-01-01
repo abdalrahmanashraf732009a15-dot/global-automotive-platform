@@ -78,6 +78,8 @@ export function fingerprint(messages) {
   /* A schema refusal names the offending property path, not its value. */
   const schema = text.match(/-> \d{3}: ([^\n"]{1,120})/);
   if (schema) parts.push(`schema ${schema[1].trim()}`);
+  const answered = text.match(/answered (\d{3}) ([A-Z][A-Z0-9_]{2,60})/);
+  if (answered) parts.push(`answered HTTP ${answered[1]} ${answered[2]}`);
   return parts.length ? ` [${parts.join('; ')}]` : '';
 }
 

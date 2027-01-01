@@ -17,10 +17,12 @@ import { ApiCreatedResponse, ApiOkResponse, ApiResponse, ApiTags } from '@nestjs
 import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { MaybeAuthedRequest, OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
 import { requireSurfaceOpen, surfaceGuard } from '../config/surface-flags';
 import { Db } from '../db/db.module';
 import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
-import { deleteOwnedPhoto } from '../media/photo-delete';
+import { deleteOwnedPhoto, isPhotoAdmin } from '../media/photo-delete';
+import { uploadedPhotoRef } from '../media/uploaded-photo';
 import { STORAGE_DRIVER } from '../media/media-upload.service';
 import type { StorageDriver } from '../media/storage';
 
@@ -91,10 +93,35 @@ export class CommunityPhotoController {
       'image/webp': { schema: { type: 'string', format: 'binary' } },
     },
   })
-  async serve(@Param('user') user: string, @Param('name') name: string, @Res() res: Response) {
+  @UseGuards(OptionalJwtAuthGuard)
+  async serve(
+    @Req() req: MaybeAuthedRequest,
+    @Param('user') user: string,
+    @Param('name') name: string,
+    @Res() res: Response,
+  ) {
     if (!/^[\w-]+$/.test(user) || !/^[\w-]+\.(jpg|png|webp)$/.test(name)) {
       res.status(400).json({ code: 'BAD_KEY' });
       return;
+    }
+    const actor = req.user;
+    const privileged = actor !== undefined && (actor.sub === user || isPhotoAdmin(actor));
+    if (!privileged) {
+      const candidates = await this.db.query<{ image_url: string; live: boolean }>(
+        `SELECT image_url,
+                (status = 'published' AND visibility = 'public') AS live
+           FROM community_posts
+          WHERE image_url LIKE $1`,
+        [`%${name}%`],
+      );
+      const live = candidates.some((row) => {
+        const ref = uploadedPhotoRef(row.image_url);
+        return row.live && ref?.kind === 'community' && ref.owner === user && ref.name === name;
+      });
+      if (!live) {
+        res.status(404).json({ code: 'NOT_FOUND' });
+        return;
+      }
     }
     try {
       const data = await this.store.get(`community/${user}/${name}`);
@@ -129,13 +156,31 @@ export class CommunityPhotoController {
       user,
       name,
       req.user,
-      async (urls, isAdmin) => {
+      async (_urls, isAdmin) => {
+        const candidates = await this.db.query<{
+          id: string;
+          image_url: string;
+          user_id: string;
+        }>(
+          `SELECT id, image_url, user_id::text AS user_id
+           FROM community_posts WHERE image_url LIKE $1`,
+          [`%${name}%`],
+        );
+        const matched = candidates.filter((row) => {
+          const ref = uploadedPhotoRef(row.image_url);
+          return (
+            ref?.kind === 'community' &&
+            ref.owner === user &&
+            ref.name === name &&
+            (isAdmin || row.user_id === user)
+          );
+        });
+        if (!matched.length) return 0;
         const rows = await this.db.query(
           `UPDATE community_posts
-              SET image_url = NULL, image_alt = NULL, updated_at = now()
-            WHERE image_url = ANY($1::text[]) AND ($2::boolean OR user_id::text = $3)
-            RETURNING id`,
-          [urls, isAdmin, user],
+            SET image_url = NULL, image_alt = NULL, updated_at = now()
+          WHERE id = ANY($1::uuid[]) RETURNING id`,
+          [matched.map((row) => row.id)],
         );
         return rows.length;
       },

@@ -17,10 +17,12 @@ import { ApiCreatedResponse, ApiOkResponse, ApiResponse, ApiTags } from '@nestjs
 import { createHash, randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { MaybeAuthedRequest, OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
 import { sniffImageExt } from '../community/community-photo.controller';
 import { Db } from '../db/db.module';
 import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
-import { deleteOwnedPhoto } from '../media/photo-delete';
+import { deleteOwnedPhoto, isPhotoAdmin } from '../media/photo-delete';
+import { uploadedPhotoRef } from '../media/uploaded-photo';
 import { requireSurfaceOpen, surfaceGuard } from '../config/surface-flags';
 import { STORAGE_DRIVER } from '../media/media-upload.service';
 import type { StorageDriver } from '../media/storage';
@@ -72,10 +74,42 @@ export class PartPhotoController {
       'image/webp': { schema: { type: 'string', format: 'binary' } },
     },
   })
-  async serve(@Param('dealer') dealer: string, @Param('name') name: string, @Res() res: Response) {
+  @UseGuards(OptionalJwtAuthGuard)
+  async serve(
+    @Req() req: MaybeAuthedRequest,
+    @Param('dealer') dealer: string,
+    @Param('name') name: string,
+    @Res() res: Response,
+  ) {
     if (!/^[\w-]+$/.test(dealer) || !/^[\w-]+\.(jpg|png|webp)$/.test(name)) {
       res.status(400).json({ code: 'BAD_KEY' });
       return;
+    }
+    /* A known URL is not a public capability after moderation: serve only
+       while a live published offer references this exact file, or to its
+       owner / an admin-moderator for preview and supervision. Candidate
+       rows are matched by canonical ref so alternate spellings count. */
+    const actor = req.user;
+    const privileged = actor !== undefined && (actor.sub === dealer || isPhotoAdmin(actor));
+    if (!privileged) {
+      const candidates = await this.db.query<{ url: string; live: boolean }>(
+        `SELECT ph.url,
+                (o.status = 'published' AND o.expires_at > now()
+                 AND s.status = 'approved') AS live
+           FROM part_offer_photos ph
+           JOIN part_offers o ON o.id = ph.offer_id
+           JOIN sellers s ON s.id = o.seller_id
+          WHERE ph.url LIKE $1`,
+        [`%${name}%`],
+      );
+      const live = candidates.some((row) => {
+        const ref = uploadedPhotoRef(row.url);
+        return row.live && ref?.kind === 'parts' && ref.owner === dealer && ref.name === name;
+      });
+      if (!live) {
+        res.status(404).json({ code: 'NOT_FOUND' });
+        return;
+      }
     }
     try {
       const data = await this.store.get(`parts/${dealer}/${name}`);
@@ -104,31 +138,46 @@ export class PartPhotoController {
     @Param('dealer') dealer: string,
     @Param('name') name: string,
   ) {
-    return deleteOwnedPhoto(this.store, 'parts', dealer, name, req.user, async (urls, isAdmin) => {
-      /* A published offer must keep its mandatory photos: the owner cannot
-         strip full/label/mounting (or a used part's defect photo) out from
-         under a live listing. Moderation removal stays possible. */
-      if (!isAdmin) {
-        const live = await this.db.query(
-          `SELECT ph.id FROM part_offer_photos ph
-             JOIN part_offers o ON o.id = ph.offer_id
-            WHERE ph.url = ANY($1::text[]) AND o.status = 'published'
-              AND ph.kind IN ('full', 'label', 'mounting', 'defect')`,
-          [urls],
+    return deleteOwnedPhoto(this.store, 'parts', dealer, name, req.user, async (_urls, isAdmin) => {
+      const candidates = await this.db.query<{
+        id: string;
+        url: string;
+        kind: string;
+        status: string;
+        seller_user_id: string;
+      }>(
+        `SELECT ph.id, ph.url, ph.kind, o.status, s.user_id::text AS seller_user_id
+           FROM part_offer_photos ph
+           JOIN part_offers o ON o.id = ph.offer_id
+           JOIN sellers s ON s.id = o.seller_id
+          WHERE ph.url LIKE $1`,
+        [`%${name}%`],
+      );
+      const matched = candidates.filter((row) => {
+        const ref = uploadedPhotoRef(row.url);
+        return (
+          ref?.kind === 'parts' &&
+          ref.owner === dealer &&
+          ref.name === name &&
+          (isAdmin || row.seller_user_id === dealer)
         );
-        if (live.length)
-          throw new BadRequestException({
-            code: 'PHOTO_REQUIRED_BY_PUBLISHED_OFFER',
-            message: 'a mandatory photo of a published offer cannot be deleted',
-          });
-      }
+      });
+      if (
+        !isAdmin &&
+        matched.some(
+          (row) =>
+            row.status === 'published' &&
+            ['full', 'label', 'mounting', 'defect'].includes(row.kind),
+        )
+      )
+        throw new BadRequestException({
+          code: 'PHOTO_REQUIRED_BY_PUBLISHED_OFFER',
+          message: 'a mandatory photo of a published offer cannot be deleted',
+        });
+      if (!matched.length) return 0;
       const rows = await this.db.query(
-        `DELETE FROM part_offer_photos ph
-           USING part_offers o JOIN sellers s ON s.id = o.seller_id
-          WHERE ph.offer_id = o.id AND ph.url = ANY($1::text[])
-            AND ($2::boolean OR s.user_id::text = $3)
-          RETURNING ph.id`,
-        [urls, isAdmin, dealer],
+        `DELETE FROM part_offer_photos WHERE id = ANY($1::uuid[]) RETURNING id`,
+        [matched.map((row) => row.id)],
       );
       return rows.length;
     });

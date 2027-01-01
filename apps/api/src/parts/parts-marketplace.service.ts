@@ -7,7 +7,7 @@ import {
 import type { PoolClient } from 'pg';
 import { surfaceOpen } from '../config/surface-flags';
 import { Db } from '../db/db.module';
-import { uploadedPhotoRef } from '../media/uploaded-photo';
+import { canonicalUploadedPhotoUrl, uploadedPhotoRef } from '../media/uploaded-photo';
 import { assertPublicExternalPhotoUrl } from '../media/external-photo-url';
 import { ModerationService } from '../moderation/moderation.service';
 import { OnModuleInit } from '@nestjs/common';
@@ -529,7 +529,14 @@ export class PartsMarketplaceService implements OnModuleInit {
       for (const [i, photo] of dto.photos.entries()) {
         await client.query(
           `INSERT INTO part_offer_photos (offer_id, kind, url, sort_order) VALUES ($1,$2,$3,$4)`,
-          [offer.rows[0].id, photo.kind, photo.url, i],
+          [
+            offer.rows[0].id,
+            photo.kind,
+            uploadedPhotoRef(photo.url)
+              ? canonicalUploadedPhotoUrl(uploadedPhotoRef(photo.url)!)
+              : photo.url,
+            i,
+          ],
         );
       }
       await client.query('COMMIT');

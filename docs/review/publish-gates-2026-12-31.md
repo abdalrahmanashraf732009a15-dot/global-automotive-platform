@@ -342,3 +342,18 @@ post. Production surfaces remain hard-closed; exact-head CI, publishing
 settings, production facts, migrations, GLB disposition, visual/moderation
 preview, the actual 595 export, and reviewer merge/publish approval remain
 open. No batch 184, no pending-ten import, no merge/publish.
+
+Follow-up hardening after `a3a9be16`: uploaded part/community photos are
+canonicalised at storage and matched by canonical ref on delete, so an
+absolute/query/encoded spelling cannot strip a mandatory published photo or
+leave a community image dangling; photo GET serves publicly only while a
+live published reference exists (owner/admin-moderator keep preview access).
+Admin media upload writes files before commit and deletes written files on
+failure, so no committed row points at a missing file. External-photo IPv6
+checks now cover IPv4-translated, local-use NAT64 and site-local ranges.
+Model-year compatibility claims are refused instead of widening to a whole
+generation. The OpenAPI breaking gate compares effective/inherited security,
+optional-auth removal, schemas added where none existed, and
+additionalProperties schemas. Preview migration allowlist entries are now
+`host:port/database` identities; bare hosts refuse. Exact-head CI and the
+production/reviewer gates above remain open; no merge/publish.

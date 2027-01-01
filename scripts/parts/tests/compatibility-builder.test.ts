@@ -8,17 +8,20 @@ const claim: FitmentClaim = {
   brand: 'Toyota',
   model: 'Corolla',
   generation: 'E210',
-  modelYear: 2022,
   sourceKey: 'wikipedia-en',
   sourceUrl: 'https://en.wikipedia.org/wiki/Brake_pad',
   fetchedAt: '2026-12-15',
 };
 
 describe('the compatibility builder', () => {
-  it('normalises a claim that names a generation and a year', () => {
+  it('normalises a generation-wide claim', () => {
     const row = normaliseClaim(claim);
     assert.equal(row.generation, 'E210');
-    assert.equal(row.modelYear, 2022);
+    assert.equal(row.modelYear, null);
+  });
+
+  it('refuses a model-year claim instead of widening it to the generation', () => {
+    assert.throws(() => normaliseClaim({ ...claim, modelYear: 2022 }), /model-year claim/);
   });
 
   it('every claim it normalises is reference-only until a reviewer verifies it', () => {
@@ -34,15 +37,10 @@ describe('the compatibility builder', () => {
     );
   });
 
-  it('refuses a year the catalogue cannot hold', () => {
-    assert.throws(
-      () => normaliseClaim({ ...claim, modelYear: 1880 }),
-      /not a year this catalogue can hold/,
-    );
-    assert.throws(
-      () => normaliseClaim({ ...claim, modelYear: 2099 }),
-      /not a year this catalogue can hold/,
-    );
+  it('refuses any model year, valid or not, at generation scope', () => {
+    for (const modelYear of [1880, 2022, 2099]) {
+      assert.throws(() => normaliseClaim({ ...claim, modelYear }), /model-year claim/);
+    }
   });
 
   it('refuses a trim claim instead of widening it to the generation', () => {

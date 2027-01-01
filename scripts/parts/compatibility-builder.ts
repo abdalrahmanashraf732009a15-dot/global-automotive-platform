@@ -77,6 +77,16 @@ export function normaliseClaim(claim: FitmentClaim): NormalisedClaim {
       `${where}: trim-specific claim cannot be stored at generation scope without widening it`,
     );
   }
+  if (claim.modelYear !== undefined) {
+    /* The table's exactly-one-scope rule cannot store generation + exact
+       model year together, and production_year_id needs a market the claim
+       does not name. Storing the year only in notes would widen a one-year
+       claim to the whole generation on approval, so refuse it until exact
+       year/market scope resolution exists. Generation-wide claims omit it. */
+    throw new Error(
+      `${where}: model-year claim cannot be stored at generation scope without widening it`,
+    );
+  }
   if (!claim.generation && claim.modelYear === undefined) {
     throw new Error(
       `${where}: name a generation or a model year, or the claim fits nothing in particular`,

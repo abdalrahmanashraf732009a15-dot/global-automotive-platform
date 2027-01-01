@@ -154,6 +154,11 @@ export class MediaUploadService {
     const imageKey = `media/${imageSha.slice(0, 8)}-${randomUUID()}`;
     const evidenceKey = `evidence/${evidenceSha.slice(0, 8)}-${randomUUID()}${evidenceKind === 'pdf' ? '.pdf' : '.webp'}`;
     const client = await this.db.pool.connect();
+    const writtenKeys: string[] = [];
+    const put = async (key: string, data: Buffer) => {
+      await this.storage.put(key, data);
+      writtenKeys.push(key);
+    };
     try {
       await client.query('BEGIN');
       const cfgRow = await client.query<{ trim_id: string; production_year_id: string }>(
@@ -227,16 +232,17 @@ export class MediaUploadService {
         evidence_sha256: evidenceSha,
         ip_sha256: ipHash(input.actorIp),
       });
+      /* Files first, commit last: a storage failure rolls the DB back, and
+         any later failure deletes the files written so far. The reverse
+         order could commit rows pointing at files that never landed. */
+      await put(`${imageKey}/original.webp`, processed.webp);
+      for (const s of processed.sizes) await put(`${imageKey}/w${s.width}.webp`, s.data);
+      await put(evidenceKey, input.evidence);
       await client.query('COMMIT');
-
-      // Files are written AFTER the commit: a disk failure cannot leave DB rows pointing nowhere.
-      await this.storage.put(`${imageKey}/original.webp`, processed.webp);
-      for (const s of processed.sizes)
-        await this.storage.put(`${imageKey}/w${s.width}.webp`, s.data);
-      await this.storage.put(evidenceKey, input.evidence);
       return { mediaAssetId: mediaId, licenseId };
     } catch (err) {
       await client.query('ROLLBACK').catch(() => {});
+      await Promise.all(writtenKeys.map((key) => this.storage.delete(key).catch(() => {})));
       throw err;
     } finally {
       client.release();

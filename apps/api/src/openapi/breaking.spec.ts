@@ -208,6 +208,59 @@ describe('diffContracts', () => {
     expect(diffContracts(secured('bearer'), secured('bearer')).breaking).toEqual([]);
   });
 
+  it('flags optional auth becoming mandatory and inherited security replacing an exemption', () => {
+    const optional = doc({ '/x': getOp({ security: [{ bearer: [] }, {}] }) });
+    const mandatory = doc({ '/x': getOp({ security: [{ bearer: [] }] }) });
+    expect(diffContracts(optional, mandatory).breaking.join(' ')).toMatch(
+      /now requires authentication/,
+    );
+    const exempt = doc({ '/x': getOp({ security: [] }) }, { security: [{ bearer: [] }] });
+    const inherited = doc({ '/x': getOp() }, { security: [{ bearer: [] }] });
+    expect(diffContracts(exempt, inherited).breaking.join(' ')).toMatch(
+      /now requires authentication/,
+    );
+  });
+
+  it('flags a restrictive request schema added where none existed', () => {
+    const media = (schema?: Record<string, unknown>) =>
+      doc({
+        '/x': {
+          post: {
+            requestBody: {
+              content: { 'application/json': schema ? { schema } : {} },
+            },
+            responses: { '200': { description: 'ok' } },
+          },
+        },
+      });
+    const breaking = diffContracts(
+      media(),
+      media({ type: 'object', required: ['a'], properties: { a: { type: 'string' } } }),
+    ).breaking.join(' ');
+    expect(breaking).toMatch(/field a is now required/);
+  });
+
+  it('flags additionalProperties schema type changes', () => {
+    const body = (additionalProperties: Record<string, unknown>) =>
+      doc({
+        '/x': {
+          post: {
+            requestBody: {
+              content: {
+                'application/json': {
+                  schema: { type: 'object', additionalProperties },
+                },
+              },
+            },
+            responses: { '200': { description: 'ok' } },
+          },
+        },
+      });
+    expect(
+      diffContracts(body({ type: 'string' }), body({ type: 'number' })).breaking.join(' '),
+    ).toMatch(/additionalProperties: type string -> number/);
+  });
+
   it('still passes an unchanged contract', () => {
     expect(diffContracts(doc({ '/x': getOp() }), doc({ '/x': getOp() })).breaking).toEqual([]);
   });

@@ -157,14 +157,18 @@ function compareSchema(
     );
     return;
   }
-  const before = resolveSchema(prevDoc, beforeRaw);
-  const after = resolveSchema(nextDoc, afterRaw);
-  if (!before && !after) return;
-  if (before && !after) {
+  const beforeResolved = resolveSchema(prevDoc, beforeRaw);
+  const afterResolved = resolveSchema(nextDoc, afterRaw);
+  if (!beforeResolved && !afterResolved) return;
+  if (beforeResolved && !afterResolved) {
     out.push(`${where}: schema removed`);
     return;
   }
-  if (!before || !after) return;
+  /* No schema is the unconstrained schema {}: adding a restrictive schema
+     where none existed narrows a request (or changes a response promise)
+     and must be compared, not skipped. */
+  const before = beforeResolved ?? {};
+  const after = afterResolved ?? {};
 
   const beforeTypes = typeSet(before);
   const afterTypes = typeSet(after);
@@ -203,7 +207,22 @@ function compareSchema(
       `${where}: constraint ${key} ${JSON.stringify(before[key] ?? null)} -> ${JSON.stringify(after[key] ?? null)}`,
     );
   }
-  if (before.additionalProperties !== after.additionalProperties) {
+  if (isObject(before.additionalProperties) || isObject(after.additionalProperties)) {
+    compareSchema(
+      isObject(before.additionalProperties) ? before.additionalProperties : {},
+      isObject(after.additionalProperties) ? after.additionalProperties : {},
+      `${where}.additionalProperties`,
+      mode,
+      prevDoc,
+      nextDoc,
+      out,
+      depth + 1,
+    );
+    if (mode === 'request' && after.additionalProperties === false)
+      out.push(`${where}: additionalProperties now false`);
+    if (mode === 'response' && before.additionalProperties === false)
+      out.push(`${where}: additionalProperties no longer false`);
+  } else if (before.additionalProperties !== after.additionalProperties) {
     const tightenedForRequest = mode === 'request' && after.additionalProperties === false;
     const loosenedForResponse = mode === 'response' && before.additionalProperties === false;
     if (tightenedForRequest || loosenedForResponse) {
@@ -291,18 +310,39 @@ function compareSchema(
 }
 
 /** Security requirements the next contract demands that the previous did not. */
+function securityAlternatives(
+  security: unknown,
+  doc: OpenAPIObject,
+): { optional: boolean; requirements: Set<string> } {
+  const entries = Array.isArray(security) ? security : [];
+  return {
+    // No security array, an empty array, or a {} alternative all mean the
+    // operation can be called without authentication.
+    optional: entries.length === 0 || entries.some((entry) => canonical(doc, entry) === '{}'),
+    requirements: new Set(
+      entries.map((entry) => canonical(doc, entry)).filter((entry) => entry !== '{}'),
+    ),
+  };
+}
+
 function newSecurityRequirements(
   before: unknown,
   after: unknown,
   prevDoc: OpenAPIObject,
   nextDoc: OpenAPIObject,
 ): string[] {
-  const beforeSet = new Set(
-    (Array.isArray(before) ? before : []).map((entry) => canonical(prevDoc, entry)),
-  );
-  return (Array.isArray(after) ? after : [])
-    .map((entry) => canonical(nextDoc, entry))
-    .filter((entry) => entry !== '{}' && !beforeSet.has(entry));
+  const beforeAlt = securityAlternatives(before, prevDoc);
+  const afterAlt = securityAlternatives(after, nextDoc);
+  const added = [...afterAlt.requirements].filter((entry) => !beforeAlt.requirements.has(entry));
+  // Removing the unauthenticated alternative makes auth mandatory even when
+  // every remaining requirement already existed.
+  if (beforeAlt.optional && !afterAlt.optional && afterAlt.requirements.size > 0)
+    added.push('<authentication-now-mandatory>');
+  return added;
+}
+
+function effectiveSecurity(operation: JsonObject, doc: OpenAPIObject): unknown {
+  return operation.security === undefined ? doc.security : operation.security;
 }
 
 function compareOperation(
@@ -315,7 +355,14 @@ function compareOperation(
   beforePathParameters?: unknown,
   afterPathParameters?: unknown,
 ): void {
-  if (newSecurityRequirements(before.security, after.security, prevDoc, nextDoc).length > 0) {
+  if (
+    newSecurityRequirements(
+      effectiveSecurity(before, prevDoc),
+      effectiveSecurity(after, nextDoc),
+      prevDoc,
+      nextDoc,
+    ).length > 0
+  ) {
     out.push(`${label}: now requires authentication`);
   }
 

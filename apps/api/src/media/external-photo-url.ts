@@ -117,12 +117,19 @@ function isNonPublicIpLiteral(host: string): boolean {
   if (firstFiveZero && (g[5] === 0 || g[5] === 0xffff)) return isNonPublicIpv4(embeddedIpv4(g, 6));
   if (g[0] === 0x0064 && g[1] === 0xff9b && g.slice(2, 6).every((n) => n === 0))
     return isNonPublicIpv4(embeddedIpv4(g, 6));
+  // IPv4-translated ::ffff:0:0/96 and local-use NAT64 64:ff9b:1::/48 embed
+  // an IPv4 address just like mapped/NAT64 forms above.
+  if (g.slice(0, 4).every((n) => n === 0) && g[4] === 0xffff && g[5] === 0)
+    return isNonPublicIpv4(embeddedIpv4(g, 6));
+  if (g[0] === 0x0064 && g[1] === 0xff9b && g[2] === 0x0001)
+    return isNonPublicIpv4(embeddedIpv4(g, 6));
   if (g[0] === 0x2002) return isNonPublicIpv4(embeddedIpv4(g, 1));
   return (
     g.every((n) => n === 0) ||
     (g.slice(0, 7).every((n) => n === 0) && g[7] === 1) ||
     (g[0] & 0xfe00) === 0xfc00 ||
     (g[0] & 0xffc0) === 0xfe80 ||
+    (g[0] & 0xffc0) === 0xfec0 ||
     (g[0] & 0xff00) === 0xff00 ||
     (g[0] === 0x0100 && g[1] === 0 && g[2] === 0 && g[3] === 0) ||
     (g[0] === 0x2001 && g[1] === 0x0db8) ||

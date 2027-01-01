@@ -97,6 +97,14 @@ describe('rate-limit store failure policy', () => {
     expect(resolveStoreErrorMode(null, '/api/v1')).toBe('open');
   });
 
+  it('classifies the path the router serves, not its literal spelling', () => {
+    expect(resolveStoreErrorMode(null, '/API/V1/AUTH/REFRESH')).toBe('closed');
+    expect(resolveStoreErrorMode(null, '/api/v1/./auth/register')).toBe('closed');
+    expect(resolveStoreErrorMode(null, '/api/v1/vehicles/../auth/login')).toBe('closed');
+    expect(resolveStoreErrorMode(null, '/api/v1/authentication')).toBe('open');
+    expect(resolveStoreErrorMode(null, '/API/V1/VEHICLES')).toBe('open');
+  });
+
   it('counts errors per policy and resets', () => {
     resetStoreErrorCounts();
     recordStoreError('open', '/vehicles', new Error('down'));

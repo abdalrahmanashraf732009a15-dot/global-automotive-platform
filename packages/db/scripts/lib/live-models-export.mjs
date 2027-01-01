@@ -19,7 +19,7 @@
  * guessed.
  */
 
-const MODEL_COLUMNS = `
+const modelColumns = (activeOnly) => `
   SELECT b.name AS brand_name, b.slug AS brand_slug,
          m.id::text AS model_id, m.name AS model_name, m.slug AS model_slug,
          m.body_style, m.segment, m.status::text AS status,
@@ -28,8 +28,8 @@ const MODEL_COLUMNS = `
              FILTER (WHERE py.model_year IS NOT NULL),
            ARRAY[]::integer[]
          ) AS years,
-         count(DISTINCT vc.id)::int AS configurations,
-         count(DISTINCT vc.id) FILTER (WHERE py.id IS NOT NULL AND py.model_year IS NULL)::int AS unknown_year_configurations
+         count(DISTINCT vc.id)${activeOnly ? " FILTER (WHERE vc.lifecycle = 'active' AND t.lifecycle = 'active')" : ''}::int AS configurations,
+         count(DISTINCT vc.id) FILTER (WHERE py.id IS NOT NULL AND py.model_year IS NULL${activeOnly ? " AND vc.lifecycle = 'active' AND t.lifecycle = 'active'" : ''})::int AS unknown_year_configurations
     FROM public.vehicle_models m
     JOIN public.brands b ON b.id = m.brand_id`;
 const MODEL_GROUP_ORDER = `
@@ -38,7 +38,7 @@ const MODEL_GROUP_ORDER = `
    ORDER BY b.slug, m.slug`;
 
 /** Baseline chain, for a database before 0053 added production_years.model_id. */
-export const LIVE_MODELS_QUERY = `${MODEL_COLUMNS}
+export const LIVE_MODELS_QUERY = `${modelColumns(false)}
     LEFT JOIN public.generations g ON g.model_id = m.id
     LEFT JOIN public.production_years py ON py.generation_id = g.id
     LEFT JOIN public.trims t ON t.production_year_id = py.id
@@ -49,7 +49,20 @@ export const LIVE_MODELS_QUERY = `${MODEL_COLUMNS}
  * whose generation is honestly unrecorded. Reading only through generations
  * would lose those years and their configurations.
  */
-export const LIVE_MODELS_DIRECT_YEARS_QUERY = `${MODEL_COLUMNS}
+export const LIVE_MODELS_DIRECT_YEARS_QUERY = `${modelColumns(false)}
+    LEFT JOIN public.production_years py ON py.model_id = m.id
+    LEFT JOIN public.trims t ON t.production_year_id = py.id
+    LEFT JOIN public.vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
+
+/* 0057+ chain: retired (superseded/withdrawn) trims and configurations are
+   not part of the counted catalogue; counting them would let a database
+   reach 3063 on paper while the active catalogue is smaller. */
+export const LIVE_MODELS_ACTIVE_QUERY = `${modelColumns(true)}
+    LEFT JOIN public.generations g ON g.model_id = m.id
+    LEFT JOIN public.production_years py ON py.generation_id = g.id
+    LEFT JOIN public.trims t ON t.production_year_id = py.id
+    LEFT JOIN public.vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
+export const LIVE_MODELS_DIRECT_YEARS_ACTIVE_QUERY = `${modelColumns(true)}
     LEFT JOIN public.production_years py ON py.model_id = m.id
     LEFT JOIN public.trims t ON t.production_year_id = py.id
     LEFT JOIN public.vehicle_configurations vc ON vc.trim_id = t.id${MODEL_GROUP_ORDER}`;
@@ -64,6 +77,25 @@ export const LIVE_ALIASES_QUERY = `
     LEFT JOIN public.brands ab ON ab.id = a.brand_id
    WHERE a.status = 'active'
    ORDER BY b.slug, m.slug, a.alias_name`;
+
+/* Collision detection folds harder than the stored normalized_alias key:
+   Citroën/Citroen and كُورولا/كورولا are one identity for matching even
+   though the 0064 database function (mirrored by normalizeModelAlias below
+   for the stored field) keeps them apart. */
+export function normalizeIdentityKey(raw) {
+  return String(raw ?? '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ً-ٰٟ]/g, '')
+    .replace(/ـ/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+}
 
 export function normalizeModelAlias(raw) {
   return String(raw ?? '')
@@ -213,6 +245,10 @@ export function validateLiveModelsExport(document, expected = {}) {
         throw new Error(`duplicate modelId in live export: ${model.modelId}`);
       seenIds.add(model.modelId);
     }
+    if (!['draft', 'in_review', 'published', 'archived'].includes(model.status))
+      throw new Error(
+        `live export status ${JSON.stringify(model.status)} is not a publish_status for ${model.brandSlug}/${model.modelSlug}`,
+      );
     if (!Number.isInteger(model.configurations) || model.configurations < 0)
       throw new Error(
         `live export configurations invalid for ${model.brandSlug}/${model.modelSlug}`,
@@ -245,8 +281,8 @@ export function validateLiveModelsExport(document, expected = {}) {
   const brandIdentityOwner = new Map();
   for (const model of document.models) {
     for (const identity of [
-      normalizeModelAlias(model.brandSlug),
-      normalizeModelAlias(model.brand),
+      normalizeIdentityKey(model.brandSlug),
+      normalizeIdentityKey(model.brand),
     ]) {
       if (!identity) continue;
       const owner = brandIdentityOwner.get(identity);
@@ -269,8 +305,8 @@ export function validateLiveModelsExport(document, expected = {}) {
     if (!modelIdentityByBrand.has(model.brandSlug))
       modelIdentityByBrand.set(model.brandSlug, new Set());
     for (const identity of [
-      normalizeModelAlias(model.model),
-      normalizeModelAlias(model.modelSlug),
+      normalizeIdentityKey(model.model),
+      normalizeIdentityKey(model.modelSlug),
     ]) {
       if (!identity) {
         throw new Error(
@@ -290,19 +326,27 @@ export function validateLiveModelsExport(document, expected = {}) {
   for (const model of document.models) {
     for (const alias of model.aliases ?? []) {
       const key = `${model.brandSlug}/${model.modelSlug}/${alias.name ?? ''}/${alias.nameAr ?? ''}/${alias.type ?? ''}/${alias.market ?? ''}`;
+      if (typeof alias.name !== 'string' || !alias.name.trim())
+        throw new Error(`alias name missing or blank in live export: ${key}`);
+      if (!['market_name', 'export_name', 'former_name', 'spelling_variant'].includes(alias.type))
+        throw new Error(
+          `alias type ${JSON.stringify(alias.type)} is not a 0064 alias_type: ${key}`,
+        );
+      if (!alias.nameAr && alias.normalizedNameAr)
+        throw new Error(`alias normalizedNameAr without nameAr in live export: ${key}`);
       if (aliasSeen.has(key)) throw new Error(`duplicate alias in live export: ${key}`);
       aliasSeen.add(key);
       const normalized = alias.normalizedName ?? normalizeModelAlias(alias.name);
       if (!normalized || normalized !== normalizeModelAlias(alias.name))
         throw new Error(`alias normalizedName mismatch in live export: ${key}`);
-      const normalizedKey = `${model.brandSlug}/${normalized}`;
+      const normalizedKey = `${model.brandSlug}/${normalizeIdentityKey(alias.name)}`;
       const prior = normalizedAliasSeen.get(normalizedKey);
       if (prior && prior.aliasKey !== key)
         throw new Error(
           `normalized alias collision in live export: ${normalizedKey} on ${prior.modelSlug} and ${model.modelSlug}`,
         );
       normalizedAliasSeen.set(normalizedKey, { modelSlug: model.modelSlug, aliasKey: key });
-      if (modelIdentityByBrand.get(model.brandSlug)?.has(normalized))
+      if (modelIdentityByBrand.get(model.brandSlug)?.has(normalizeIdentityKey(alias.name)))
         throw new Error(`alias collides with a model name/slug in live export: ${normalizedKey}`);
       // The Arabic alias name is an identity key too: كورولة and كوروله are
       // the same normalized name, and matching on it would be ambiguous.
@@ -310,7 +354,7 @@ export function validateLiveModelsExport(document, expected = {}) {
         const normalizedAr = alias.normalizedNameAr ?? normalizeModelAlias(alias.nameAr);
         if (!normalizedAr || normalizedAr !== normalizeModelAlias(alias.nameAr))
           throw new Error(`alias normalizedNameAr mismatch in live export: ${key}`);
-        const normalizedArKey = `${model.brandSlug}/${normalizedAr}`;
+        const normalizedArKey = `${model.brandSlug}/${normalizeIdentityKey(alias.nameAr)}`;
         const priorAr = normalizedAliasSeen.get(normalizedArKey);
         /* Same Arabic name on two aliases of the SAME model (different
            markets) is no identity ambiguity: the owner is one model. */
@@ -321,7 +365,7 @@ export function validateLiveModelsExport(document, expected = {}) {
         if (!priorAr)
           normalizedAliasSeen.set(normalizedArKey, { modelSlug: model.modelSlug, aliasKey: key });
         if (
-          modelIdentityByBrand.get(model.brandSlug)?.has(normalizedAr) &&
+          modelIdentityByBrand.get(model.brandSlug)?.has(normalizeIdentityKey(alias.nameAr)) &&
           modelIdentityOwner.get(normalizedArKey) !== model.modelSlug
         )
           throw new Error(
@@ -431,8 +475,11 @@ export function validateLiveModelsExport(document, expected = {}) {
   /* The report line is printed to the operator as fact; it must agree with
      the document it describes instead of claiming the table was absent
      while aliases ride along (or the reverse). */
-  const reportSaysAbsent = /absent/i.test(document.aliasesReport);
-  if (reportSaysAbsent !== (document.counts.aliases === null))
+  const expectedReport =
+    document.counts.aliases === null
+      ? 'model_aliases table absent (0064 not applied); aliases were not exported and must not be treated as empty'
+      : `model_aliases table present; ${document.counts.aliases} active alias(es) exported`;
+  if (document.aliasesReport !== expectedReport)
     throw new Error('live export aliasesReport contradicts counts.aliases');
   if (Date.parse(document.exportedAt) > Date.now() + 5 * 60 * 1000)
     throw new Error('live export exportedAt is in the future');
@@ -541,6 +588,18 @@ export function parseLiveModelsExportArgs(args) {
 
 export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
   await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+  /* Inside a caller's open transaction BEGIN is only a warning and the
+     transaction stays writable; COMMIT/ROLLBACK here would then settle the
+     caller's own writes. Verify read-only actually took effect, and refuse
+     without touching the caller's transaction when it did not. */
+  const readOnly = await client.query(
+    "SELECT current_setting('transaction_read_only') AS read_only",
+  );
+  if (readOnly.rows[0]?.read_only !== 'on') {
+    throw new Error(
+      'live export requires its own read-only transaction; refusing to read inside a writable one',
+    );
+  }
   try {
     await client.query("SET LOCAL statement_timeout = '60s'");
     await client.query('SET LOCAL search_path = pg_catalog, public');
@@ -583,8 +642,20 @@ export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
             'refusing an export that would silently drop their years/configurations',
         );
     }
+    const lifecycle = await client.query(
+      `SELECT count(*)::int AS present FROM information_schema.columns
+        WHERE table_schema = 'public' AND column_name = 'lifecycle'
+          AND table_name IN ('trims', 'vehicle_configurations')`,
+    );
+    const activeOnly = lifecycle.rows[0]?.present === 2;
     const models = await client.query(
-      directYears.rows[0]?.present ? LIVE_MODELS_DIRECT_YEARS_QUERY : LIVE_MODELS_QUERY,
+      directYears.rows[0]?.present
+        ? activeOnly
+          ? LIVE_MODELS_DIRECT_YEARS_ACTIVE_QUERY
+          : LIVE_MODELS_DIRECT_YEARS_QUERY
+        : activeOnly
+          ? LIVE_MODELS_ACTIVE_QUERY
+          : LIVE_MODELS_QUERY,
     );
     const brands = await client.query('SELECT count(*)::int AS brands FROM public.brands');
     const migrationsPresent = await client.query(

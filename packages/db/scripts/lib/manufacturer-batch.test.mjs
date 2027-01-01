@@ -251,3 +251,50 @@ test('malformed power, slugless identity and credentialed source are refused', (
   hidden.held_records = [{ make: 'X' }];
   assert.throws(() => convertManufacturerBatch(hidden), /unknown record array/);
 });
+
+test('qualified or contradictory power and alternative engines state nothing invented', () => {
+  for (const power of [
+    '150 to 200 hp',
+    'up to 200 hp',
+    '>200 hp approx',
+    'not 200 hp',
+    '200 hp, 100 kW',
+  ]) {
+    const broken = structuredClone(batch);
+    broken.ready[0].power = power;
+    assert.throws(() => convertManufacturerBatch(broken), /power/, power);
+  }
+  for (const power of ['163PS (120kW)', '73 kW / 70 kW net', '241 hp @4500-6500']) {
+    const ok = structuredClone(batch);
+    ok.ready[0].power = power;
+    assert.doesNotThrow(() => convertManufacturerBatch(ok), power);
+  }
+  const alt = structuredClone(batch);
+  alt.ready[0].engine = '1.6L or 2.0L petrol-free, anti-hybrid';
+  const car = convertManufacturerBatch(alt).file.cars[0];
+  assert.equal(car.engine.displacement_l, null);
+  assert.equal(car.engine.fuel_type, null);
+  assert.equal(car.engine.hybrid, null);
+});
+
+test('signed source variants, localhost and held duplicates are refused', () => {
+  for (const source_url of [
+    'https://example.com/doc?sessionid=abc',
+    'https://example.com/doc?jwt=abc',
+    'https://example.com/doc?Policy=abc&Key-Pair-Id=xyz&Expires=123',
+    'https://localhost/doc',
+    'https://127.0.0.1/doc',
+    'https://192.168.1.10/doc',
+  ]) {
+    const broken = structuredClone(batch);
+    broken.ready[0].source_url = source_url;
+    assert.throws(
+      () => convertManufacturerBatch(broken),
+      /https manufacturer document/,
+      source_url,
+    );
+  }
+  const held = structuredClone(batch);
+  held.pending_year_evidence = [structuredClone(held.ready[0])];
+  assert.throws(() => convertManufacturerBatch(held), /also appears in pending_year_evidence/);
+});

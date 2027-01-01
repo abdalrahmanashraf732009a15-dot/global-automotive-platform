@@ -287,7 +287,7 @@ export function MyPartOffers() {
                 </span>
               ) : null}
               {offer.expires_at && !expired
-                ? ` · ${t('expires', { date: new Date(offer.expires_at).toLocaleDateString() })}`
+                ? ` · ${t('expires', { date: new Date(offer.expires_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB') })}`
                 : ''}
               {offer.review_note ? ` · ${offer.review_note}` : ''}
               {offer.photos?.length ? (
@@ -296,7 +296,17 @@ export function MyPartOffers() {
                     <span key={photo.url}>
                       <img
                         src={photoDisplayUrl(photo.url)}
-                        alt={photo.kind}
+                        alt={t(
+                          (
+                            {
+                              full: 'photoFull',
+                              label: 'photoLabel',
+                              mounting: 'photoMounting',
+                              defect: 'photoDefect',
+                              other: 'photoOther',
+                            } as const
+                          )[photo.kind as 'full'] ?? 'photoOther',
+                        )}
                         width={48}
                         height={48}
                         loading="lazy"

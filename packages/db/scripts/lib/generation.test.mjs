@@ -164,3 +164,15 @@ test('a row with no generation is imported and marked missing, not dropped', () 
   assert.match(importer, /STRICT_GENERATION/);
   assert.match(importer, /'--require-source-generation'/);
 });
+
+test('a signed or plain-http source and an impossible retrieved date are refused', () => {
+  for (const generation of [
+    { ...SOURCED, source_url: 'http://www.audi.de/de/neuwagen/a3/' },
+    { ...SOURCED, source_url: 'https://www.audi.de/a3/?Policy=abc&Key-Pair-Id=xyz' },
+    { ...SOURCED, source_url: 'https://localhost/a3/' },
+    { ...SOURCED, retrieved_at: '2026-02-31' },
+  ]) {
+    const read = readGeneration(row({ generation }), { currentYear: CURRENT_YEAR });
+    assert.equal(read.ok, false, JSON.stringify(generation));
+  }
+});

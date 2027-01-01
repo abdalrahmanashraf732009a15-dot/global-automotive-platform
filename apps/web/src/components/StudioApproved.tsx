@@ -255,7 +255,7 @@ export function StudioApproved({
     <div className="studio-approved">
       <div className="studio-approved-bar">
         <Link className="studio-bar-btn" href={`/${locale}`}>
-          ← {L.studioExit}
+          {ar ? '→' : '←'} {L.studioExit}
         </Link>
         <div className="studio-approved-title">
           <b>{model === 'suv' ? L.studioSuv : L.studioCoupe}</b>

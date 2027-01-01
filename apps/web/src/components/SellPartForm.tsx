@@ -72,6 +72,10 @@ export function SellPartForm({
   const [photoNotice, setPhotoNotice] = useState<string | null>(null);
   const [condition, setCondition] = useState<'new' | 'used'>('new');
   const [step, setStep] = useState(0);
+  /* Review-step snapshot of the uncontrolled fields, read from the form
+     itself when the dealer reaches step 2 (design 04): the summary shows
+     exactly what will be submitted, nothing re-typed or invented. */
+  const [reviewFields, setReviewFields] = useState<Record<string, string>>({});
   const formRef = useRef<HTMLFormElement>(null);
   const done = state === 'review' || state === 'draft';
 
@@ -144,6 +148,26 @@ export function SellPartForm({
       return;
     }
     setPhotoError(null);
+    if (step === 1 && formRef.current) {
+      const data = new FormData(formRef.current);
+      const snapshot: Record<string, string> = {};
+      for (const key of [
+        'marketName',
+        'manufacturer',
+        'partModel',
+        'manufacturerNumber',
+        'oemNumber',
+        'quantity',
+        'priceAmount',
+        'saleCity',
+        'contactPhone',
+        'contactWhatsapp',
+      ]) {
+        const value = String(data.get(key) ?? '').trim();
+        if (value) snapshot[key] = value;
+      }
+      setReviewFields(snapshot);
+    }
     setStep(Math.min(2, step + 1));
   }
 
@@ -492,7 +516,22 @@ export function SellPartForm({
             {photo.url.trim() ? (
               <>
                 {/* The uploaded photo itself, so deleting the wrong one is visible first. */}
-                <img src={photoDisplayUrl(photo.url)} alt={photo.kind} width={72} height={72} />
+                <img
+                  src={photoDisplayUrl(photo.url)}
+                  alt={t(
+                    (
+                      {
+                        full: 'photoFull',
+                        label: 'photoLabel',
+                        mounting: 'photoMounting',
+                        defect: 'photoDefect',
+                        other: 'photoOther',
+                      } as const
+                    )[photo.kind as 'full'] ?? 'photoOther',
+                  )}
+                  width={72}
+                  height={72}
+                />
                 <button
                   type="button"
                   disabled={photoBusy !== null}
@@ -572,6 +611,35 @@ export function SellPartForm({
           <dd>{photos.filter((p) => p.url.trim()).length}</dd>
           <dt>{t('condition')}</dt>
           <dd>{t(condition)}</dd>
+          {(
+            [
+              'marketName',
+              'manufacturer',
+              'partModel',
+              'manufacturerNumber',
+              'oemNumber',
+              'quantity',
+              'priceAmount',
+              'saleCity',
+              'contactPhone',
+              'contactWhatsapp',
+            ] as const
+          )
+            .filter((key) => reviewFields[key])
+            .map((key) => (
+              <div key={key}>
+                <dt>{t(key)}</dt>
+                <dd
+                  dir={
+                    key === 'contactPhone' || key === 'contactWhatsapp' || key === 'oemNumber'
+                      ? 'ltr'
+                      : undefined
+                  }
+                >
+                  {reviewFields[key]}
+                </dd>
+              </div>
+            ))}
         </dl>
       </section>
       {step > 0 ? (

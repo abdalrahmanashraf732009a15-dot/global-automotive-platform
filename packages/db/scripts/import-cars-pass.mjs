@@ -14,7 +14,7 @@
  * engine is reused, and a configuration that already exists is left alone.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
 import { upsertTrim } from './lib/import-identity.mjs';
@@ -29,6 +29,7 @@ import { readGeneration } from './lib/generation.mjs';
 import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
 import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
 import { mapDrivetrainCode, mapFuelType, mapSegment } from './lib/car-spec-schema.mjs';
+import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './lib/source-url.mjs';
 /* The eight governed transmission types. The normaliser is TypeScript and this file is
    not, so the importer runs through tsx (`node --import tsx`, the header's documented
    command), the same runner the ingestion tests use: tsx resolves the `.ts` import, so
@@ -62,6 +63,47 @@ if (!url) {
 }
 
 const data = JSON.parse(readFileSync(FILE, 'utf8'));
+if (!Array.isArray(data.cars)) {
+  console.error('IMPORT FAILED input file has no cars array');
+  process.exit(1);
+}
+/* The frozen counters are part of the file's claim about itself: a truncated
+   file announcing 3063 while carrying one eligible record must refuse
+   before connecting, not import successfully under a false count. */
+{
+  const eligible = data.cars.filter((c) => c.catalogue_eligible === true).length;
+  const expected = {
+    count: data.cars.length,
+    catalogue_count: eligible,
+    draft_count: data.cars.length - eligible,
+  };
+  for (const [field, value] of Object.entries(expected)) {
+    if (data[field] !== undefined && data[field] !== value) {
+      console.error(
+        `IMPORT FAILED frozen counter ${field} is ${data[field]} but the file carries ${value}`,
+      );
+      process.exit(1);
+    }
+  }
+  /* Every cited source is stored in data_sources/asset_licenses: a signed
+     or private URL must never reach the database through this path either. */
+  for (const car of data.cars) {
+    for (const [field, value] of Object.entries(car.sources ?? {})) {
+      if (value != null && !isPublicHttpsSourceUrl(value)) {
+        console.error(
+          `IMPORT FAILED record ${car.id} source ${field} is not a public https document`,
+        );
+        process.exit(1);
+      }
+    }
+    for (const value of Object.values(car.evidence ?? {})) {
+      if (!evidenceUrlsArePublic(value)) {
+        console.error(`IMPORT FAILED record ${car.id} evidence carries a non-public URL`);
+        process.exit(1);
+      }
+    }
+  }
+}
 const rows = data.cars.filter((c) => c.catalogue_eligible === true);
 {
   const seenIds = new Set();
@@ -320,6 +362,59 @@ async function engine(r) {
     return legacy.rows[0].id;
   }
 
+  const stated = {
+    engine_code: statedEngineCode(r),
+    name: r.engine?.name ?? null,
+    layout: trunc(r.engine?.layout ?? null, 30),
+    cylinders: r.engine?.cylinders ?? null,
+    displacement_cc: r.engine?.displacement_cc ?? null,
+    fuel_type: (() => {
+      const rawFuel = r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null;
+      const canonicalFuel = rawFuel == null ? null : mapFuelType(rawFuel);
+      if (rawFuel != null && canonicalFuel == null) {
+        canonicalRefused.push({ record: r.id, field: 'fuel_type', raw: rawFuel });
+      }
+      return canonicalFuel;
+    })(),
+  };
+  /* Same import key, different stated facts is a different engine wearing
+     one name: refuse instead of silently dropping the second record's
+     displacement/cylinders/fuel/code. Unstated fields backfill, stated
+     fields never overwrite. */
+  const existing = await client.query(
+    `SELECT id, engine_code, name, layout, cylinders, displacement_cc, fuel_type
+       FROM engines WHERE import_key = $1`,
+    [key],
+  );
+  if (existing.rows[0]) {
+    const row = existing.rows[0];
+    for (const [field, value] of Object.entries(stated)) {
+      if (value != null && row[field] != null && String(row[field]) !== String(value)) {
+        throw new Error(
+          `engine identity conflict for record ${r.id}: ${field} states ${value} ` +
+            `but the engine row for this import key holds ${row[field]}`,
+        );
+      }
+    }
+    await client.query(
+      `UPDATE engines SET
+         engine_code = COALESCE(engine_code, $2), name = COALESCE(name, $3),
+         layout = COALESCE(layout, $4), cylinders = COALESCE(cylinders, $5),
+         displacement_cc = COALESCE(displacement_cc, $6),
+         fuel_type = COALESCE(fuel_type, $7)
+       WHERE id = $1`,
+      [
+        row.id,
+        stated.engine_code,
+        stated.name,
+        stated.layout,
+        stated.cylinders,
+        stated.displacement_cc,
+        stated.fuel_type,
+      ],
+    );
+    return row.id;
+  }
   const row = await client.query(
     `INSERT INTO engines (import_key, engine_code, name, layout, cylinders, displacement_cc, fuel_type)
      VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -327,53 +422,35 @@ async function engine(r) {
      RETURNING id`,
     [
       key,
-      statedEngineCode(r),
-      r.engine?.name ?? null,
-      trunc(r.engine?.layout ?? null, 30),
-      r.engine?.cylinders ?? null,
-      r.engine?.displacement_cc ?? null,
-      (() => {
-        const rawFuel = r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null;
-        const canonicalFuel = rawFuel == null ? null : mapFuelType(rawFuel);
-        if (rawFuel != null && canonicalFuel == null) {
-          canonicalRefused.push({ record: r.id, field: 'fuel_type', raw: rawFuel });
-        }
-        return canonicalFuel;
-      })(),
+      stated.engine_code,
+      stated.name,
+      stated.layout,
+      stated.cylinders,
+      stated.displacement_cc,
+      stated.fuel_type,
     ],
   );
   return row.rows[0].id;
 }
 /* Power in the unit the maker printed. A kW-only record carries power_kw and a
    NULL power_hp (the gate stores kW as power_kw/power_unit and mirrors hp for
-   display only); the column existed since the baseline and the API reads it,
-   but this importer never wrote it, so a kW figure landed nowhere. An existing
-   row that predates the figure is backfilled, never overwritten: COALESCE, the
-   same rule the vehicle figures below follow. A row stating a different kW for
-   the same engine and hp is a different configuration, not a backfill target. */
+   display only). Configuration identity is exact on hp/kW/torque, stated or
+   unstated: a different or unstated figure is a different configuration. */
 async function engineConfig(engineId, r) {
   if (engineId == null) return null;
+  /* Strict identity: an unstated torque/kW is not a wildcard. A record
+     stating no torque must not inherit a configuration whose torque is 200,
+     and a record stating one must not fill it into another record's row. */
   const existing = await client.query(
     `SELECT id FROM engine_configurations
       WHERE engine_id = $1
         AND power_hp IS NOT DISTINCT FROM $2
-        AND (power_kw IS NOT DISTINCT FROM $3 OR power_kw IS NULL OR $3 IS NULL)
-        AND (torque_nm IS NOT DISTINCT FROM $4 OR torque_nm IS NULL OR $4 IS NULL)
-      ORDER BY (power_kw IS DISTINCT FROM $3), (torque_nm IS DISTINCT FROM $4)
+        AND power_kw IS NOT DISTINCT FROM $3
+        AND torque_nm IS NOT DISTINCT FROM $4
       LIMIT 1`,
     [engineId, r.power_hp ?? null, r.power_kw ?? null, r.torque_nm ?? null],
   );
-  if (existing.rows[0]) {
-    if (r.power_kw != null || r.torque_nm != null) {
-      await client.query(
-        `UPDATE engine_configurations
-            SET power_kw = COALESCE(power_kw, $2), torque_nm = COALESCE(torque_nm, $3)
-          WHERE id = $1`,
-        [existing.rows[0].id, r.power_kw ?? null, r.torque_nm ?? null],
-      );
-    }
-    return existing.rows[0].id;
-  }
+  if (existing.rows[0]) return existing.rows[0].id;
   return id(
     `INSERT INTO engine_configurations (engine_id, power_hp, power_kw, torque_nm)
      VALUES ($1, $2, $3, $4) RETURNING id`,
@@ -872,7 +949,9 @@ for (const r of rows) {
         }
       }
     }
-    imported.push(r.id);
+    /* A duplicate-structure match owns no row; counting it imported would
+       inflate the report over rows this run does not hold. */
+    if (cfg.matched !== 'duplicate_structure') imported.push(r.id);
   } catch (e) {
     const reason = e.message.split('\n')[0];
     refused.push({ id: r.id, reason });
@@ -1013,7 +1092,20 @@ const report = {
       'A factory code is stored only when the record states one, exactly as stated; NULL when it states none. Nothing is generated, and an empty or whitespace-only code is refused by the database (0051).',
   },
 };
-writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));
+{
+  /* /tmp is shared: a planted symlink at the predictable report path would
+     redirect this write over any file the operator owns. */
+  const reportPath = '/tmp/import-report.json';
+  try {
+    if (lstatSync(reportPath).isSymbolicLink())
+      throw new Error(`${reportPath} is a symbolic link; refusing to write through it`);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  const reportTmp = `/tmp/import-report.json.tmp-${process.pid}`;
+  writeFileSync(reportTmp, JSON.stringify(report, null, 1), { flag: 'wx' });
+  renameSync(reportTmp, reportPath);
+}
 console.warn(
   `No reviewed licence confidence supplied by the catalogue: no approvals or image publications attempted; ${imageStaged.length} image(s) staged or already recorded.`,
 );

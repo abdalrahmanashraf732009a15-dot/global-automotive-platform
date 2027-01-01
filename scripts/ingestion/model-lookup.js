@@ -84,9 +84,27 @@ export function resolveModelLookup(brandId, name, aliases, rows) {
  * @returns {Promise<import('./model-lookup.js').ModelLookup>}
  */
 export async function lookupModel(client, brandId, name, aliases = []) {
-  const { rows } = await client.query('SELECT id, name FROM vehicle_models WHERE brand_id = $1', [
-    brandId,
-  ]);
+  /* Active aliases (0064) are identity too: a record naming a model by its
+     market/export/former name must resolve to that model, not miss and be
+     seeded as a second distinct model. The table may not exist yet on a
+     database before 0064, so its presence is checked, never assumed. */
+  const aliasesTable = await client.query(
+    "SELECT to_regclass('public.model_aliases') IS NOT NULL AS present",
+  );
+  const { rows } = aliasesTable.rows[0]?.present
+    ? await client.query(
+        `SELECT m.id, m.name,
+                COALESCE(array_agg(a.alias_name) FILTER (WHERE a.alias_name IS NOT NULL), ARRAY[]::text[])
+                  || COALESCE(array_agg(a.alias_name_ar) FILTER (WHERE a.alias_name_ar IS NOT NULL), ARRAY[]::text[])
+                  AS aliases
+           FROM vehicle_models m
+           LEFT JOIN model_aliases a
+             ON a.model_id = m.id AND a.brand_id = $1 AND a.status = 'active'
+          WHERE m.brand_id = $1
+          GROUP BY m.id, m.name`,
+        [brandId],
+      )
+    : await client.query('SELECT id, name FROM vehicle_models WHERE brand_id = $1', [brandId]);
   return resolveModelLookup(brandId, name, aliases, rows);
 }
 

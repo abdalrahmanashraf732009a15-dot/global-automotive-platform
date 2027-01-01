@@ -972,7 +972,7 @@ export function CommunityFeed({
                       type="button"
                       aria-pressed={liked}
                       className={liked ? 'is-on' : ''}
-                      disabled={busyId === post.id}
+                      disabled={busyId === post.id || (liked && !viewerEnabled)}
                       onClick={() => void act(post, 'like')}
                     >
                       {L.communityLike}
@@ -993,7 +993,7 @@ export function CommunityFeed({
                       type="button"
                       aria-pressed={saved}
                       className={saved ? 'is-on' : ''}
-                      disabled={busyId === post.id}
+                      disabled={busyId === post.id || (saved && !viewerEnabled)}
                       onClick={() => void act(post, 'save')}
                     >
                       {saved ? L.communitySaved : L.communitySave}

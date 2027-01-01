@@ -53,7 +53,7 @@ export class ServerToServerRateLimitMiddleware implements NestMiddleware {
     // The quota's own routes are counted by the guard, once, and not here: this bucket is
     // the site's aggregate ceiling, and applying it to the covered reads would refuse them
     // before the quota ever saw them.
-    if (isQuotaOwnedPath(req.path)) {
+    if (isQuotaOwnedPath(req.path, req.method)) {
       next();
       return;
     }

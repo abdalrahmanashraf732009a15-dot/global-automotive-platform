@@ -144,17 +144,36 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     const identity = name ? `${brand}/${namePart}` : '';
     const fullIdentity = name ? (brand ? `${brand}${namePart}` : name) : '';
     const id = String(candidate.id ?? '').trim();
-    if (!identity && !id) throw new Error(`candidate ${index}: a stable id or name is required`);
-    if (identity && (identities.has(identity) || identities.has(fullIdentity))) {
+    /* An id alone is not a model: without a name there is nothing to match
+       against the live 595, and two id-only rows for one model would count
+       twice and hide a real shortfall. */
+    if (!identity)
+      throw new Error(`candidate ${index}: a model name is required, an id is not identity`);
+    /* Every identity field the candidate carries joins the collision set:
+       an alias of another candidate, the same slug, or the same modelId is
+       the same distinct model however it is spelled. */
+    const aliasNames = (Array.isArray(candidate.aliases) ? candidate.aliases : [])
+      .map((alias) =>
+        normalizeCandidateIdentity(
+          typeof alias === 'string'
+            ? alias
+            : (alias?.name ?? alias?.alias_name ?? alias?.alias_name_ar),
+        ),
+      )
+      .filter(Boolean)
+      .flatMap((alias) => [alias, brand ? `${brand}/${alias}` : alias]);
+    const slugIdentity = normalizeCandidateIdentity(candidate.slug);
+    const modelId = String(candidate.modelId ?? candidate.model_id ?? '').trim();
+    const keys = [identity, fullIdentity, ...aliasNames];
+    if (slugIdentity) keys.push(`slug:${slugIdentity}`);
+    if (keys.some((key) => identities.has(key)) || (modelId && ids.has(`model:${modelId}`))) {
       throw new Error(`duplicate candidate identity in pool: ${candidate.name}`);
     }
     if (id && ids.has(id)) {
       throw new Error(`duplicate candidate id in pool: ${id}`);
     }
-    if (identity) {
-      identities.add(identity);
-      identities.add(fullIdentity);
-    }
+    for (const key of keys) identities.add(key);
+    if (modelId) ids.add(`model:${modelId}`);
     if (id) ids.add(id);
     const tier = candidateTier(candidate);
     return { ...candidate, tier, tierName: TIER_NAMES[tier], poolIndex: index };

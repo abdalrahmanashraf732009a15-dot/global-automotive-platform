@@ -73,13 +73,15 @@ export default async function PartDealerPage({
           {s(d.phone) ? (
             <>
               {' · '}
-              <a href={`tel:${s(d.phone)}`}>{s(d.phone)}</a>
+              <a dir="ltr" href={`tel:${s(d.phone)}`}>
+                {s(d.phone)}
+              </a>
             </>
           ) : null}
           {s(d.whatsapp) ? (
             <>
               {' · '}
-              <a href={`https://wa.me/${String(d.whatsapp).replace(/[^0-9]/g, '')}`}>
+              <a dir="ltr" href={`https://wa.me/${String(d.whatsapp).replace(/[^0-9]/g, '')}`}>
                 {s(d.whatsapp)}
               </a>
             </>

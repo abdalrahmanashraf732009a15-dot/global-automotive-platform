@@ -600,3 +600,44 @@ open: exact-head CI, publishing settings, production facts, migrations
 preview, the actual 595 export, absent designs 02/08/13, login-throttle
 account lockout, newsletter ownership proof, and reviewer merge/publish
 approval. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `ded6cbc3`): web login/register/logout/refresh proxies now
+forward the visitor address like contact, so the API login limit is
+per-visitor instead of one shared web-server bucket (10/minute for the whole
+site); the rate-limit store-error policy classifies the path Express actually
+serves (case/dot-segment normalized, `/auth` as a whole segment), and the
+quota edge exclusion covers only the eight read shapes, so deeper 404s under
+quota prefixes stay counted. Manufacturer batch import refuses non-postgres
+protocols (`socket:`) and `PGOPTIONS`/`PGSERVICE` environment overrides,
+removes exactly the model keys it seeded when the catalogue importer refuses,
+never writes the converted file or import report through a planted symlink,
+refuses a ready record that also appears in a held array, refuses qualified
+or contradictory power figures and alternative engine statements instead of
+inventing the first figure, and shares one public-https source-URL gate
+(signed CloudFront/session/JWT parameters and private hosts refused) across
+the batch converter, generation sources, evidence URLs, and catalogue
+importer sources. Model lookup and batch seeding now resolve active 0064
+aliases, so an alias name cannot seed a second distinct model. Candidate-pool
+identity registers aliases/slug/modelId and refuses id-only candidates. The
+595 export counts only active trim/configuration lifecycle rows when 0057
+columns exist, folds identity harder for collisions (Citroën/Citroen,
+Arabic diacritics) while keeping the stored normalized_alias mirror,
+validates the aliases report text exactly plus publish_status/alias_type
+enums, and refuses to read inside a writable caller transaction. The
+catalogue importer validates its frozen counters before connecting, no
+longer counts duplicate-structure matches as imported, refuses engine
+identity conflicts under one import key, and matches engine configurations
+exactly on stated/unstated hp/kW/torque. Approved designs: catalogue search
+suggestions from loaded facets (11), a full sell review summary from the
+form itself (04), report-detail actions with the linked loaded post (16),
+plus RTL/i18n fixes (phone/WhatsApp direction isolation, page-locale dates,
+translated photo alt text, no dead account anchors, one-way community
+like/save disabled once done, locale-aware studio exit arrow, workshop
+service-key fallback). Unreviewed compatibility still never displays as
+confirmed and never satisfies the buyer car filter, approval, or ranking.
+Still open: exact-head CI, publishing settings, production facts, migrations
+0055-0069, GLB disposition and direct `public/` files, visual/moderation
+preview, the actual 595 export, absent designs 02/08/13, login-throttle
+account lockout, newsletter ownership proof, fitment staging provenance, and
+reviewer merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

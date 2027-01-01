@@ -46,12 +46,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const state = t.raw('state') as { title: string; body: string };
   const profileOpen = surfaceOpen('account');
   const garageOpen = surfaceOpen('garage');
-  const sectionHrefs = [
-    '#account-profile',
-    '#account-session',
-    '#account-preferences',
-    '#account-privacy',
-  ];
+  /* Only sections that exist on this page get an anchor; preferences and
+     privacy have no section yet, so their rail items stay plain text
+     instead of links to nowhere. */
+  const sectionHrefs: (string | null)[] = ['#account-profile', '#account-session', null, null];
   const profileLabels = Object.fromEntries(
     [
       'profileLoading',
@@ -104,7 +102,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <ul>
                 {g.items.map((i, idx) => (
                   <li key={i}>
-                    {profileOpen || idx === 1 ? <a href={sectionHrefs[idx]}>{i}</a> : i}
+                    {sectionHrefs[idx] && (profileOpen || idx === 1) ? (
+                      <a href={sectionHrefs[idx]}>{i}</a>
+                    ) : (
+                      i
+                    )}
                   </li>
                 ))}
               </ul>
@@ -121,7 +123,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 <p>{t('cardSub')}</p>
               </div>
             </header>
-            <div className="set-card-body">
+            <div className="set-card-body" id="account-profile">
               {profileOpen ? (
                 <AccountProfile locale={locale} labels={profileLabels} />
               ) : (

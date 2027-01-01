@@ -32,7 +32,7 @@
  * writes no database at all.
  */
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
@@ -91,6 +91,23 @@ if (!CONVERT_ONLY) {
     );
     process.exit(2);
   }
+  if (!['postgres:', 'postgresql:'].includes(parsedUrl.protocol)) {
+    console.error(
+      `REFUSED: DATABASE_URL protocol "${parsedUrl.protocol}" is not postgres; ` +
+        'a socket: URL would write through a Unix socket, not the loopback authority checked here.',
+    );
+    process.exit(2);
+  }
+  const envOverrides = ['PGOPTIONS', 'PGSERVICE', 'PGSERVICEFILE'].filter(
+    (name) => process.env[name],
+  );
+  if (envOverrides.length) {
+    console.error(
+      `REFUSED: ${envOverrides.join(', ')} in the environment can redirect the connection ` +
+        '(search_path, role, service definition) past the loopback check; unset it and retry.',
+    );
+    process.exit(2);
+  }
   const host = parsedUrl.hostname;
   if (!['127.0.0.1', 'localhost', '::1'].includes(host)) {
     console.error(
@@ -103,7 +120,19 @@ if (!CONVERT_ONLY) {
 
 const batch = JSON.parse(readFileSync(BATCH_FILE, 'utf8'));
 const { file, summary } = convertManufacturerBatch(batch);
-writeFileSync(CONVERTED_FILE, `${JSON.stringify(file, null, 2)}\n`);
+/* Never write through a planted symlink: the converted path is predictable,
+   so a link there would redirect the write over any file the operator owns. */
+try {
+  if (lstatSync(CONVERTED_FILE).isSymbolicLink()) {
+    console.error(`REFUSED: ${CONVERTED_FILE} is a symbolic link; refusing to write through it`);
+    process.exit(2);
+  }
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+const convertedTmp = `${CONVERTED_FILE}.tmp-${process.pid}`;
+writeFileSync(convertedTmp, `${JSON.stringify(file, null, 2)}\n`, { flag: 'wx' });
+renameSync(convertedTmp, CONVERTED_FILE);
 console.log(
   `converted ${summary.ready} ready record(s) from ${BATCH_FILE} to ${CONVERTED_FILE}; ` +
     `left unconverted: ${JSON.stringify(summary.not_converted)}`,
@@ -123,28 +152,51 @@ if (CONVERT_ONLY) {
    manufacturer, brand or model is reused, never overwritten. */
 const client = new pg.Client({ connectionString: url });
 await client.connect();
-let modelsCreated = 0;
+const seeded = { manufacturers: [], brands: [], models: [] };
 try {
   await client.query('BEGIN');
+  const aliasesPresent = (
+    await client.query("SELECT to_regclass('public.model_aliases') IS NOT NULL AS present")
+  ).rows[0]?.present;
   for (const car of file.cars) {
     const brandSlug = slug(car.make);
-    await client.query(
-      `INSERT INTO manufacturers (name, slug) VALUES ($1::text, $2::text) ON CONFLICT (slug) DO NOTHING`,
+    const manufacturer = await client.query(
+      `INSERT INTO manufacturers (name, slug) VALUES ($1::text, $2::text)
+       ON CONFLICT (slug) DO NOTHING RETURNING id`,
       [car.make, brandSlug],
     );
-    await client.query(
+    if (manufacturer.rows[0]) seeded.manufacturers.push(manufacturer.rows[0].id);
+    const brand = await client.query(
       `INSERT INTO brands (manufacturer_id, name, slug)
        SELECT id, $1::text, $2::text FROM manufacturers WHERE slug = $2::text
-       ON CONFLICT (slug) DO NOTHING`,
+       ON CONFLICT (slug) DO NOTHING RETURNING id`,
       [car.make, brandSlug],
     );
+    if (brand.rows[0]) seeded.brands.push(brand.rows[0].id);
+    /* A name that is an active alias of a model this brand already holds is
+       that model, not a new distinct one: seeding it would duplicate the
+       identity the alias exists to prevent. The importer resolves the alias. */
+    const aliasHit = aliasesPresent
+      ? await client.query(
+          `SELECT EXISTS (
+         SELECT 1 FROM model_aliases a
+           JOIN brands b ON b.id = a.brand_id
+          WHERE b.slug = $1 AND a.status = 'active'
+            AND (a.normalized_alias = normalize_model_alias($2)
+                 OR normalize_model_alias(coalesce(a.alias_name_ar, ''))
+                    = normalize_model_alias($2))
+       ) AS present`,
+          [brandSlug, car.model],
+        )
+      : { rows: [{ present: false }] };
+    if (aliasHit.rows[0]?.present) continue;
     const inserted = await client.query(
       `INSERT INTO vehicle_models (brand_id, name, slug)
        SELECT id, $1::text, $2::text FROM brands WHERE slug = $3::text
        ON CONFLICT DO NOTHING RETURNING id`,
       [car.model, slug(car.model), brandSlug],
     );
-    if (inserted.rows[0]) modelsCreated += 1;
+    if (inserted.rows[0]) seeded.models.push(inserted.rows[0].id);
   }
   await client.query('COMMIT');
 } catch (error) {
@@ -153,7 +205,9 @@ try {
 } finally {
   await client.end();
 }
-console.log(`seeded model keys: ${modelsCreated} model(s) created, the rest already present`);
+console.log(
+  `seeded model keys: ${seeded.models.length} model(s) created, the rest already present`,
+);
 
 /* Step 3: the catalogue importer, unchanged, over the converted file. It
    runs from the repo root because it resolves licence records and car files
@@ -165,6 +219,40 @@ const importer = spawnSync(
   { cwd: REPO_ROOT, env: process.env, stdio: 'inherit' },
 );
 if (importer.status !== 0) {
+  /* The seeding above committed in its own transaction; a refused import
+     must not leave the new model keys behind to inflate the distinct-model
+     count. Remove exactly the rows this run created, and only while nothing
+     references them (the importer's own transaction already rolled back). */
+  const cleanup = new pg.Client({ connectionString: url });
+  try {
+    await cleanup.connect();
+    await cleanup.query('BEGIN');
+    if (seeded.models.length)
+      await cleanup.query(
+        `DELETE FROM vehicle_models vm WHERE vm.id = ANY($1::uuid[])
+           AND NOT EXISTS (SELECT 1 FROM generations g WHERE g.model_id = vm.id)`,
+        [seeded.models],
+      );
+    if (seeded.brands.length)
+      await cleanup.query(
+        `DELETE FROM brands b WHERE b.id = ANY($1::uuid[])
+           AND NOT EXISTS (SELECT 1 FROM vehicle_models vm WHERE vm.brand_id = b.id)`,
+        [seeded.brands],
+      );
+    if (seeded.manufacturers.length)
+      await cleanup.query(
+        `DELETE FROM manufacturers m WHERE m.id = ANY($1::uuid[])
+           AND NOT EXISTS (SELECT 1 FROM brands b WHERE b.manufacturer_id = m.id)`,
+        [seeded.manufacturers],
+      );
+    await cleanup.query('COMMIT');
+    console.error('removed the model keys seeded by this run; the database is as it was');
+  } catch (error) {
+    await cleanup.query('ROLLBACK').catch(() => {});
+    console.error(`could not remove seeded model keys: ${error.message}`);
+  } finally {
+    await cleanup.end().catch(() => {});
+  }
   console.error(`catalogue importer failed with exit code ${importer.status ?? 'unknown'}`);
   process.exit(importer.status ?? 1);
 }

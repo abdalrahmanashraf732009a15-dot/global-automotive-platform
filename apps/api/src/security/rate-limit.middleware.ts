@@ -25,8 +25,11 @@ export const FLOOD_POLICY = 'flood';
  * A request on one of them is counted once, by the guard, and never by this layer. Two
  * ceilings on one request would refuse at whichever is lower, which would make the quota
  * profile - the one thing a deployment sets deliberately - the number that never applies.
- * The exclusion is by prefix because a middleware runs before routing and cannot see which
- * handler will answer; the guard matches on the handler itself, so the eight stay exact.
+ * The exclusion is by path shape because a middleware runs before routing and cannot see
+ * which handler will answer; the guard matches on the handler itself, so the eight stay
+ * exact. Only the eight shapes are excluded - a deeper path under the same prefix
+ * (/vehicles/<id>/extra) reaches no quota handler, so it stays counted here instead of
+ * flooding 404s under no ceiling at all.
  */
 export const QUOTA_OWNED_PATHS: readonly string[] = [
   `/${API_PREFIX}/vehicles`,
@@ -37,10 +40,19 @@ export const QUOTA_OWNED_PATHS: readonly string[] = [
   `/${API_PREFIX}/part-categories`,
 ];
 
+/** Prefixes whose quota routes include one detail segment (/vehicles/:id, /parts/:slug). */
+const QUOTA_DETAIL_PATHS: readonly string[] = [`/${API_PREFIX}/vehicles`, `/${API_PREFIX}/parts`];
+
 /** Whether this path is one the guard's quota owns, and so must not be counted here. */
-export function isQuotaOwnedPath(path: string): boolean {
-  const p = path.length > 1 ? path.replace(/\/+$/, '') : path;
-  return QUOTA_OWNED_PATHS.some((prefix) => p === prefix || p.startsWith(`${prefix}/`));
+export function isQuotaOwnedPath(path: string, method = 'GET'): boolean {
+  if (method.toUpperCase() !== 'GET') return false;
+  const p = (path.length > 1 ? path.replace(/\/+$/, '') : path).toLowerCase();
+  if (QUOTA_OWNED_PATHS.includes(p)) return true;
+  return QUOTA_DETAIL_PATHS.some((prefix) => {
+    if (!p.startsWith(`${prefix}/`)) return false;
+    const rest = p.slice(prefix.length + 1);
+    return rest.length > 0 && !rest.includes('/');
+  });
 }
 
 /**
@@ -70,7 +82,7 @@ export class SecurityRateLimitMiddleware implements NestMiddleware {
 
   use(req: Request, res: Response, next: NextFunction): void {
     // The quota's own routes are counted by the guard, once, and not here.
-    if (isQuotaOwnedPath(req.path)) {
+    if (isQuotaOwnedPath(req.path, req.method)) {
       next();
       return;
     }

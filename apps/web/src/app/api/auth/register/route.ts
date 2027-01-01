@@ -3,6 +3,7 @@ import { apiBase } from '@/lib/api-base';
 import { csrfOk, parseRefreshFromSetCookie, setSessionCookies } from '@/lib/server-auth';
 import { authorizedApiFetch } from '@/lib/api-trusted-source';
 import { publicRegistrationOpen } from '@/lib/surface-flags';
+import { clientAddress } from '@/lib/client-ip';
 
 const base = apiBase;
 
@@ -21,13 +22,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ code: 'REGISTRATION_CLOSED' }, { status: 403 });
   }
   const body = await req.text();
+  const address = clientAddress(req.headers);
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (address) headers['X-Forwarded-For'] = address;
   let res: Response;
   try {
     res = await authorizedApiFetch(`${base()}/auth/register`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers,
       body,
       cache: 'no-store',
     });

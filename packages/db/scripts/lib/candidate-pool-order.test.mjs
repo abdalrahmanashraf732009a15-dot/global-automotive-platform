@@ -91,7 +91,7 @@ test('duplicate or identityless candidates cannot inflate the pool', () => {
       ]),
     /duplicate candidate identity/,
   );
-  assert.throws(() => orderCandidatePool([{ dimensions: dims() }]), /stable id or name/);
+  assert.throws(() => orderCandidatePool([{ dimensions: dims() }]), /a model name is required/);
   assert.throws(
     () =>
       orderCandidatePool([
@@ -127,5 +127,45 @@ test('full-name and accented spellings do not inflate the pool', () => {
   assert.throws(
     () => orderCandidatePool([candidate('Citroën C3', dims()), candidate('Citroen C3', dims())]),
     /duplicate candidate identity/,
+  );
+});
+
+test('alias, slug and modelId collisions and id-only candidates are refused', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), { brand: 'Toyota', aliases: ['كورولا'] }),
+          candidate('كورولا', dims(), { brand: 'Toyota' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), { brand: 'Toyota', modelId: 'm-1' }),
+          candidate('Corolla Cross', dims(), { brand: 'Toyota', model_id: 'm-1' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), { brand: 'Toyota', slug: 'toyota-corolla' }),
+          candidate('Corolla Altis', dims(), { brand: 'Toyota', slug: 'toyota-corolla' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () => orderCandidatePool([{ id: 'only-id', dimensions: dims() }], 1),
+    /a model name is required/,
   );
 });

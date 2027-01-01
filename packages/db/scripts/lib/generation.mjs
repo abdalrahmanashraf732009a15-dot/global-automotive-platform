@@ -36,6 +36,8 @@ export const GENERATION_FIELDS = Object.freeze([
   'retrieved_at',
 ]);
 
+import { isPublicHttpsSourceUrl } from './source-url.mjs';
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CODE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
@@ -99,9 +101,13 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
   }
 
   if (typeof facelift !== 'boolean') problems.push('facelift is not a boolean');
-  if (typeof sourceUrl !== 'string' || !/^https?:\/\/\S+$/.test(sourceUrl))
-    problems.push('source_url is not an http(s) URL');
-  if (typeof retrievedAt !== 'string' || !DATE.test(retrievedAt))
+  if (!isPublicHttpsSourceUrl(sourceUrl)) problems.push('source_url is not a public https URL');
+  if (
+    typeof retrievedAt !== 'string' ||
+    !DATE.test(retrievedAt) ||
+    Number.isNaN(Date.parse(`${retrievedAt}T00:00:00Z`)) ||
+    new Date(`${retrievedAt}T00:00:00Z`).toISOString().slice(0, 10) !== retrievedAt
+  )
     problems.push('retrieved_at is not a YYYY-MM-DD date');
 
   if (problems.length > 0) return { ok: false, problems, notes };

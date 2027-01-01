@@ -243,7 +243,23 @@ export function CarsBrowser({
                  states it: typed past it, the query used to be cut silently. */
               maxLength={64}
               dir="auto"
+              list="vision-catalogue-suggestions"
+              autoComplete="off"
             />
+            {/* Instant suggestions from the facets already loaded for the
+                filters (design 11): real makes and make+model names only,
+                no extra request and no invented entries. */}
+            <datalist id="vision-catalogue-suggestions">
+              {facets.makes.map((make) => (
+                <option key={`make-${make.slug}`} value={make.name} />
+              ))}
+              {facets.models.map((model) => (
+                <option
+                  key={`model-${model.makeSlug}-${model.slug}`}
+                  value={`${model.makeName} ${model.name}`}
+                />
+              ))}
+            </datalist>
           </label>
           <button type="submit" className="btn primary cat-search-go">
             {ui('search')}

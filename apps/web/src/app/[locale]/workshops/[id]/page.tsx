@@ -126,7 +126,19 @@ export default async function Page({
           {workshop.services.length ? (
             <p className="ws-card-tags">
               {workshop.services.map((s) => (
-                <span key={s}>{t(`service.${s}`)}</span>
+                <span key={s}>
+                  {[
+                    'mechanical_maintenance',
+                    'electrical_diagnostic',
+                    'performance_tuning',
+                    'exterior_styling',
+                    'tires_wheels_alignment',
+                    'protection_wraps_detailing',
+                    'ac_cooling',
+                  ].includes(s)
+                    ? t(`service.${s}` as never)
+                    : s}
+                </span>
               ))}
             </p>
           ) : (

@@ -86,6 +86,7 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
   const client = {
     async query(sql) {
       queries.push(sql);
+      if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
       if (sql.includes('to_regclass')) return { rows: [{ present: false }] };
       if (sql === LIVE_MODELS_QUERY) return { rows };
       return { rows: [] };
@@ -173,9 +174,11 @@ test('read uses direct years and exports aliases when both tables/columns exist'
   const client = {
     async query(sql) {
       queries.push(sql);
+      if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
+      if (sql.includes("'lifecycle'")) return { rows: [{ present: 2 }] };
       if (sql.includes('information_schema.columns')) return { rows: [{ present: true }] };
       if (sql.includes('to_regclass')) return { rows: [{ present: true }] };
-      if (sql === LIVE_MODELS_DIRECT_YEARS_QUERY) return { rows };
+      if (sql.includes("vc.lifecycle = 'active'")) return { rows };
       if (sql === LIVE_ALIASES_QUERY)
         return {
           rows: [
@@ -195,7 +198,7 @@ test('read uses direct years and exports aliases when both tables/columns exist'
     },
   };
   const document = await readLiveModelsExport(client, '2027-01-01T00:00:00.000Z');
-  assert.ok(queries.includes(LIVE_MODELS_DIRECT_YEARS_QUERY));
+  assert.ok(queries.some((sql) => sql.includes("vc.lifecycle = 'active'")));
   assert.ok(queries.includes(LIVE_ALIASES_QUERY));
   assert.deepEqual(document.models[0].years, [2022, 2024]);
   assert.equal(document.aliasesStatus, 'present');
@@ -205,6 +208,7 @@ test('read uses direct years and exports aliases when both tables/columns exist'
 test('read refuses production years whose model disagrees with their generation', async () => {
   const client = {
     async query(sql) {
+      if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
       if (sql.includes('information_schema.columns')) return { rows: [{ present: true }] };
       if (sql.includes('AS conflicts')) return { rows: [{ conflicts: 2 }] };
       return { rows: [] };
@@ -384,8 +388,18 @@ test('normalized alias collisions and missing provenance hard-fail', () => {
   const colliding = buildLiveModelsExport(
     rows,
     [
-      { brand_slug: 'fixture', model_slug: 'fixture-one', alias_name: 'Uno!' },
-      { brand_slug: 'fixture', model_slug: 'fixture-two', alias_name: 'u n o' },
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-one',
+        alias_name: 'Uno!',
+        alias_type: 'market_name',
+      },
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-two',
+        alias_name: 'u n o',
+        alias_type: 'market_name',
+      },
     ],
     '2027-01-01T00:00:00.000Z',
   );
@@ -418,7 +432,9 @@ test('validation refuses inconsistent alias, distribution and unknown-year count
         aliasesTablePresent: false,
         aliasesStatus: 'absent',
         models: doc.models.map((model, index) =>
-          index === 0 ? { ...model, aliases: [{ name: 'Uno', normalizedName: 'uno' }] } : model,
+          index === 0
+            ? { ...model, aliases: [{ name: 'Uno', normalizedName: 'uno', type: 'market_name' }] }
+            : model,
         ),
       }),
     /aliases count is null/,
@@ -483,7 +499,8 @@ test('validation refuses missing provenance and inconsistent migrations', () => 
   absentBut0064.counts.aliases = null;
   absentBut0064.aliasesTablePresent = false;
   absentBut0064.aliasesStatus = 'absent';
-  absentBut0064.aliasesReport = 'model_aliases table absent; nothing exported';
+  absentBut0064.aliasesReport =
+    'model_aliases table absent (0064 not applied); aliases were not exported and must not be treated as empty';
   assert.throws(
     () => validateLiveModelsExport(absentBut0064),
     /schema and migration record disagree/,
@@ -500,12 +517,18 @@ test('alias identity collides across the latin and arabic fields', () => {
   const colliding = buildLiveModelsExport(
     rows,
     [
-      { brand_slug: 'fixture', model_slug: 'fixture-one', alias_name: 'Uno' },
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-one',
+        alias_name: 'Uno',
+        alias_type: 'market_name',
+      },
       {
         brand_slug: 'fixture',
         model_slug: 'fixture-two',
         alias_name: 'Dos',
         alias_name_ar: 'uno',
+        alias_type: 'market_name',
       },
     ],
     '2027-01-01T00:00:00.000Z',
@@ -547,6 +570,7 @@ test('brand split by case and same-model Arabic aliases are judged by identity',
         model_slug: 'fixture-one',
         alias_name: 'Uno',
         alias_name_ar: 'كورولة',
+        alias_type: 'market_name',
         market: 'EG',
       },
       {
@@ -554,6 +578,7 @@ test('brand split by case and same-model Arabic aliases are judged by identity',
         model_slug: 'fixture-one',
         alias_name: 'Dos',
         alias_name_ar: 'كوروله',
+        alias_type: 'market_name',
         market: 'SA',
       },
     ],
@@ -567,4 +592,49 @@ test('brand split by case and same-model Arabic aliases are judged by identity',
     },
   );
   assert.equal(validateLiveModelsExport(sameModel), sameModel);
+});
+
+test('read refuses a writable caller transaction without settling it', async () => {
+  const queries = [];
+  const client = {
+    async query(sql) {
+      queries.push(sql);
+      if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'off' }] };
+      return { rows: [] };
+    },
+  };
+  await assert.rejects(
+    readLiveModelsExport(client, '2027-01-01T00:00:00.000Z'),
+    /own read-only transaction/,
+  );
+  assert.ok(!queries.includes('COMMIT') && !queries.includes('ROLLBACK'));
+});
+
+test('identity folding, report text and enums are validated', () => {
+  const meta = {
+    brandsTotal: 1,
+    migrationHead: '0064_example',
+    appliedMigrations: ['0064_example'],
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
+  };
+  const accented = buildLiveModelsExport(
+    [
+      { ...rows[0], model_name: 'Citroën C3', model_slug: 'citroen-c3-a' },
+      { ...rows[1], model_name: 'Citroen C3', model_slug: 'citroen-c3-b' },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    meta,
+  );
+  assert.throws(() => validateLiveModelsExport(accented), /normalized model identity collision/);
+  const document = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', meta);
+  const lyingReport = structuredClone(document);
+  lyingReport.aliasesReport = 'model_aliases table present; 999 active alias(es) exported';
+  assert.throws(() => validateLiveModelsExport(lyingReport), /aliasesReport contradicts/);
+  const badStatus = structuredClone(document);
+  badStatus.models[0].status = 'live';
+  badStatus.counts.modelsByStatus = { live: 1, draft: 1 };
+  assert.throws(() => validateLiveModelsExport(badStatus), /not a publish_status/);
 });

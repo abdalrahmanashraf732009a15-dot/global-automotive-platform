@@ -1,4 +1,5 @@
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import { clientAddress } from './client-ip';
 import { apiBase } from './api-base';
 import { apiRequestPolicy, trustedSourceHeaders } from './api-trusted-source';
 
@@ -65,9 +66,19 @@ export async function refreshSession(): Promise<boolean> {
   const rt = jar.get(REFRESH_COOKIE_WEB)?.value;
   if (!rt) return false;
   const refreshUrl = `${base()}/auth/refresh`;
+  /* Same per-visitor forwarding as login: without it every refresh shares the
+     web server's rate-limit bucket. Outside a request scope headers() throws;
+     then no address is forwarded, which is the previous behaviour. */
+  let address: string | null = null;
+  try {
+    address = clientAddress(await headers());
+  } catch {
+    address = null;
+  }
   const res = await fetch(refreshUrl, {
     method: 'POST',
     headers: {
+      ...(address ? { 'X-Forwarded-For': address } : {}),
       Cookie: `gap_rt=${encodeURIComponent(rt)}`,
       ...(await trustedSourceHeaders(refreshUrl)),
     },

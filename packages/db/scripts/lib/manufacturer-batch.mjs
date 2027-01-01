@@ -36,6 +36,7 @@
  * catalogue importer over the rows this module returns.
  */
 import { slug } from './engine-identity.mjs';
+import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './source-url.mjs';
 
 /* The fields a ready row must carry, all of them: the gate, restated as a
    refusal so a half-documented row can never ride in with the ready ones. */
@@ -95,11 +96,44 @@ function parsePower(text, id) {
   ) {
     throw new Error(`manufacturer batch: record ${id} power is not one positive figure: "${text}"`);
   }
+  /* A qualified figure is not the figure: "up to 200 hp", ">200 hp approx",
+     "150 to 200 hp" and "not 200 hp" state a bound or a denial, and storing
+     200 would invent the exact power the document declined to state. */
+  if (
+    /\b(?:up to|over|under|approx\w*|about|nearly|more than|less than|at least|at most|between|not|no|without|anti)\b[^.]*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(
+      text,
+    ) ||
+    /[<>]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
+    /\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)?\s+(?:to|or)\s+\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(
+      text,
+    )
+  ) {
+    throw new Error(`manufacturer batch: record ${id} power is qualified, not stated: "${text}"`);
+  }
   const match = POWER.exec(text);
   if (!match) {
     throw new Error(`manufacturer batch: record ${id} states no readable power figure: "${text}"`);
   }
   const value = Number(match[1].replace(',', '.'));
+  /* A second printed figure may only restate the first in the other unit
+     ("163PS (120kW)") or be its marked net figure ("73 kW / 70 kW net").
+     "200 hp, 100 kW" contradicts itself; the first figure must not win. */
+  const toKw = (v, unit) => (unit === 'kw' ? v : unit === 'ps' ? v * 0.73549875 : v * 0.74569987);
+  const figures = [...text.matchAll(new RegExp(POWER.source, 'gi'))].map((m) => ({
+    value: Number(m[1].replace(',', '.')),
+    unit: m[2].toLowerCase() === 'horsepower' ? 'hp' : m[2].toLowerCase(),
+    rest: text.slice(m.index + m[0].length, m.index + m[0].length + 12),
+  }));
+  for (const other of figures.slice(1)) {
+    const equivalent =
+      Math.abs(toKw(other.value, other.unit) - toKw(value, figures[0].unit)) <=
+      Math.max(1.5, toKw(value, figures[0].unit) * 0.02);
+    if (!equivalent && !/^\s*net\b/i.test(other.rest)) {
+      throw new Error(
+        `manufacturer batch: record ${id} power states contradictory figures: "${text}"`,
+      );
+    }
+  }
   if (!(value > 0)) {
     throw new Error(`manufacturer batch: record ${id} power is not positive: "${text}"`);
   }
@@ -125,19 +159,28 @@ function parseEngine(record) {
      "-1600 cc, -4-cylinder, non-hybrid petrol" must not become
      1600 cc / 4 cylinders / hybrid. Signed/zero figures stay unstated. */
   const signed = (unit) => new RegExp(`[-+\\u2212]\\s*\\d[\\d.,]*\\s*(?:${unit})`, 'i').test(text);
-  const cc = CC.exec(text);
-  const litres = LITRES.exec(text);
+  /* Alternatives state no single fact: "1.6L or 2.0L" must not become 1.6.
+     Distinct stated values for one field stay unstated. */
+  const distinct = (pattern, parse) => {
+    const values = [...text.matchAll(new RegExp(pattern.source, 'gi'))]
+      .map(parse)
+      .filter((v) => v > 0);
+    return new Set(values).size === 1 ? values[0] : null;
+  };
+  const ccValue = distinct(CC, (m) => Number(m[1].replaceAll(',', '')));
+  const litresValue = distinct(LITRES, (m) => Number(m[1].replace(',', '.')));
+  const cc = ccValue != null ? [null, String(ccValue)] : null;
+  const litres = litresValue != null ? [null, String(litresValue)] : null;
   let cylinders = null;
-  for (const pattern of signed('-?cylinder|inline-|V\\d') ? [] : CYLINDERS) {
-    const match = pattern.exec(text);
-    if (match) {
-      cylinders = Number(match[1]);
-      break;
+  if (!signed('-?cylinder|inline-|V\\d')) {
+    const stated = new Set();
+    for (const pattern of CYLINDERS) {
+      for (const match of text.matchAll(new RegExp(pattern.source, 'gi')))
+        stated.add(Number(match[1]));
     }
-  }
-  if (cylinders == null) {
-    const word = /\b(three|four|five|six|eight|twelve)-cylinder\b/i.exec(text);
-    if (word) cylinders = CYLINDER_WORDS[word[1].toLowerCase()];
+    for (const match of text.matchAll(/\b(three|four|five|six|eight|twelve)-cylinder\b/gi))
+      stated.add(CYLINDER_WORDS[match[1].toLowerCase()]);
+    if (stated.size === 1) cylinders = [...stated][0];
   }
   const parsedCc = cc && !signed('cc') ? Number(cc[1].replaceAll(',', '')) : null;
   const displacementCc = parsedCc > 0 ? parsedCc : null;
@@ -163,12 +206,16 @@ function parseEngine(record) {
     layout: null,
     /* "gasoline" is the same fuel named in the maker's other English. */
     fuel_type: /petrol|gasoline/i.test(
-      text.replace(/\b(?:non|not)[-\s]?(?:petrol|gasoline)\b/gi, ''),
+      text
+        .replace(/\b(?:non|not|anti|no)[-\s]?(?:petrol|gasoline)\b/gi, '')
+        .replace(/\b(?:petrol|gasoline)-free\b/gi, ''),
     )
       ? 'petrol'
       : null,
     hybrid: /hybrid|e-motor/i.test(
-      `${text} ${record.trim ?? ''}`.replace(/\b(?:non|not)[-\s]?hybrid\b/gi, ''),
+      `${text} ${record.trim ?? ''}`
+        .replace(/\b(?:non|not|anti|no)[-\s]?hybrid\b/gi, '')
+        .replace(/\bhybrid-free\b/gi, ''),
     )
       ? true
       : null,
@@ -193,24 +240,7 @@ function convertRecord(record, batch) {
       `manufacturer batch: ready record ${record.make} ${record.model} year is not a model year: ${record.year}`,
     );
   }
-  let sourceUrl = null;
-  try {
-    sourceUrl = new URL(record.source_url);
-  } catch {}
-  const sensitiveName =
-    /(^key$|^sig$|token|secret|password|credential|signature|api[-_]?key|auth)/i;
-  const fragmentParams = new URLSearchParams(sourceUrl?.hash.replace(/^#/, '') ?? '');
-  const hasSensitiveParam = [
-    ...(sourceUrl?.searchParams.keys() ?? []),
-    ...fragmentParams.keys(),
-  ].some((param) => sensitiveName.test(param));
-  if (
-    sourceUrl?.protocol !== 'https:' ||
-    !sourceUrl.hostname ||
-    sourceUrl.username ||
-    sourceUrl.password ||
-    hasSensitiveParam
-  ) {
+  if (!isPublicHttpsSourceUrl(record.source_url) || !evidenceUrlsArePublic(record.evidence)) {
     throw new Error(
       `manufacturer batch: ready record ${record.make} ${record.model} source is not an https manufacturer document: ${record.source_url}`,
     );
@@ -322,6 +352,29 @@ export function convertManufacturerBatch(batch) {
     }
     if (knownArrays.has(key) && key !== 'ready' && value != null && !Array.isArray(value)) {
       throw new Error(`manufacturer batch: ${key} must be an array when present`);
+    }
+  }
+  /* A record held in any other array must not ride in through `ready`:
+     the same identity in ready and pending/partial/undocumented means the
+     batch itself has not decided the record is documented. */
+  const identityOf = (record) =>
+    [record?.make, record?.model, record?.year, record?.trim ?? '']
+      .map((part) => slug(String(part ?? '').trim()))
+      .join('|');
+  const held = new Map();
+  for (const key of knownArrays) {
+    if (key === 'ready' || key === 'name_unification' || !Array.isArray(batch[key])) continue;
+    for (const record of batch[key]) {
+      if (record && typeof record === 'object') held.set(identityOf(record), key);
+    }
+  }
+  for (const record of batch.ready) {
+    const heldIn = held.get(identityOf(record));
+    if (heldIn) {
+      throw new Error(
+        `manufacturer batch: ready record ${record.make} ${record.model} ${record.year} ` +
+          `also appears in ${heldIn}; a held record cannot convert`,
+      );
     }
   }
   const cars = batch.ready.map((record) => convertRecord(record, batch));

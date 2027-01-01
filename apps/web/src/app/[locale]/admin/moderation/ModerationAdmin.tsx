@@ -37,6 +37,7 @@ const STATUSES = ['published', 'hidden', 'removed'] as const;
 /* held is a filterable queue state (pre-moderation) but never a target a
    moderator moves an item into, so it is not part of STATUSES. */
 const FILTER_STATUSES = ['held', ...STATUSES] as const;
+const KNOWN_STATUSES: readonly string[] = FILTER_STATUSES;
 
 async function api(path: string, init: RequestInit = {}): Promise<Response> {
   return fetch(`/api/admin/${path}`, {
@@ -238,7 +239,9 @@ export function ModerationAdmin() {
                     i.report_count
                   )}
                 </td>
-                <td>{new Date(i.created_at).toLocaleDateString()}</td>
+                <td>
+                  {new Date(i.created_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
+                </td>
                 <td>
                   <Button variant="secondary" onClick={() => setDetail(i)}>
                     {t('details' as never)}
@@ -315,10 +318,14 @@ export function ModerationAdmin() {
                 <td>{r.post_title ?? r.post_id}</td>
                 <td>
                   <Badge tone={r.post_status === 'published' ? 'verified' : 'warning'}>
-                    {t(`status.${r.post_status}` as never)}
+                    {KNOWN_STATUSES.includes(r.post_status)
+                      ? t(`status.${r.post_status}` as never)
+                      : r.post_status}
                   </Badge>
                 </td>
-                <td>{new Date(r.created_at).toLocaleDateString()}</td>
+                <td>
+                  {new Date(r.created_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
+                </td>
                 <td>
                   <Button variant="secondary" onClick={() => setReportDetail(r)}>
                     {t('details' as never)}
@@ -375,15 +382,59 @@ export function ModerationAdmin() {
               {t('colReportReason' as never)}: {reportDetail.reason}
             </p>
             <p>
-              {t('colReportedPost' as never)}: {reportDetail.post_title ?? reportDetail.post_id}
+              {t('colReportedPost' as never)}:{' '}
+              {reportDetail.post_title ?? <span dir="ltr">{reportDetail.post_id}</span>}
+            </p>
+            {/* The reported post itself, when it is in the loaded queue page:
+                deciding from the detail (design 16) needs the content, not
+                only the report row. Absent from the page, nothing is claimed. */}
+            {(() => {
+              const linked = data?.items.find(
+                (item) => item.type === 'post' && item.id === reportDetail.post_id,
+              );
+              return linked ? (
+                <>
+                  {linked.image_url ? (
+                    <img
+                      src={photoDisplayUrl(linked.image_url)}
+                      alt=""
+                      style={{ maxWidth: '100%' }}
+                    />
+                  ) : null}
+                  {linked.body ? <p style={{ whiteSpace: 'pre-wrap' }}>{linked.body}</p> : null}
+                  <p>
+                    {t('author' as never)}: <span dir="ltr">{linked.author_id}</span>
+                  </p>
+                </>
+              ) : null;
+            })()}
+            <p>
+              {t('reporter' as never)}: <span dir="ltr">{reportDetail.reporter_id}</span>
             </p>
             <p>
-              {t('reporter' as never)}: {reportDetail.reporter_id}
+              {t('colStatus' as never)}:{' '}
+              {KNOWN_STATUSES.includes(reportDetail.post_status)
+                ? t(`status.${reportDetail.post_status}` as never)
+                : reportDetail.post_status}{' '}
+              ·{' '}
+              {new Date(reportDetail.created_at).toLocaleString(
+                locale === 'ar' ? 'ar-EG' : 'en-GB',
+              )}
             </p>
-            <p>
-              {t('colStatus' as never)}: {t(`status.${reportDetail.post_status}` as never)} ·{' '}
-              {new Date(reportDetail.created_at).toLocaleString()}
-            </p>
+            {(['resolved', 'dismissed'] as const).map((next) => (
+              <Button
+                key={next}
+                variant="secondary"
+                onClick={() => {
+                  setAction({ kind: 'report', report: reportDetail, next });
+                  setReason('');
+                  setActionError(null);
+                  setReportDetail(null);
+                }}
+              >
+                {t(`reportAction.${next}` as never)}
+              </Button>
+            ))}
           </div>
         ) : null}
       </Modal>
@@ -396,11 +447,11 @@ export function ModerationAdmin() {
             {detail.title ? <h3>{detail.title}</h3> : null}
             {detail.body ? <p style={{ whiteSpace: 'pre-wrap' }}>{detail.body}</p> : null}
             <p>
-              {t('author' as never)}: {detail.author_id}
+              {t('author' as never)}: <span dir="ltr">{detail.author_id}</span>
             </p>
             <p>
               {t('colReports' as never)}: {detail.report_count} ·{' '}
-              {new Date(detail.created_at).toLocaleString()}
+              {new Date(detail.created_at).toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
             </p>
           </div>
         ) : null}

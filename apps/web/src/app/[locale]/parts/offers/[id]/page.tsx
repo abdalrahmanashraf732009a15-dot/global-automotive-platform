@@ -224,13 +224,15 @@ export default async function PartOfferPage({
           </p>
           {s(o.contact_phone) ? (
             <p>
-              <a href={`tel:${s(o.contact_phone)}`}>{s(o.contact_phone)}</a>
+              <a dir="ltr" href={`tel:${s(o.contact_phone)}`}>
+                {s(o.contact_phone)}
+              </a>
             </p>
           ) : null}
           {s(o.contact_whatsapp) ? (
             <p>
               <a href={`https://wa.me/${String(o.contact_whatsapp).replace(/[^0-9]/g, '')}`}>
-                {t('dealerWhatsapp')}: {s(o.contact_whatsapp)}
+                {t('dealerWhatsapp')}: <span dir="ltr">{s(o.contact_whatsapp)}</span>
               </a>
             </p>
           ) : null}

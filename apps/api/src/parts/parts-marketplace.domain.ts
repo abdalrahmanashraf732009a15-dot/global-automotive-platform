@@ -401,6 +401,8 @@ export interface SynonymExpansion {
   terms: string[];
   /** The query as a possible exact part number ('' when it cannot be one). */
   numberCandidate: string;
+  /** Every exact-number reading of the query, longest first. */
+  numberCandidates: string[];
 }
 
 /**
@@ -430,13 +432,40 @@ export function expandSynonyms(query: string): SynonymExpansion {
       rest = rest.replace(pattern, ' ');
     }
   }
-  const terms = rest.split(/\s+/).filter(Boolean);
-  const numberCandidate = normalizePartNumber(query);
+  const rawTerms = rest.split(/\s+/).filter(Boolean);
+  /* A part number as buyers write it carries separators («ILZKR7B-11»,
+     «12290-R48-H01») and often a maker or market word beside it («NGK
+     ILZKR7B-11», «بوجيهات ILZKR7B-11», «تيل فرامل ATE 12345»). Reading the
+     whole query as one number glues the maker onto it and the exact-number
+     search never fires. Candidates are therefore each whitespace chunk of
+     the original query that contains a digit (separators stripped), plus
+     joins of consecutive digit chunks («ILZKR7B 11»). Chunks without a
+     digit stay free-text terms, so the maker still has to match. */
+  const chunks = query.split(/\s+/).filter(Boolean);
+  const digitChunks = chunks
+    .map((chunk) => normalizePartNumber(chunk))
+    .filter((chunk) => /\d/.test(chunk));
+  const candidates = new Set<string>(digitChunks);
+  for (let i = 0; i + 1 < digitChunks.length; i += 1) {
+    candidates.add(digitChunks.slice(i).join(''));
+    candidates.add(digitChunks.slice(0, i + 2).join(''));
+  }
+  if (digitChunks.length > 1) candidates.add(digitChunks.join(''));
+  const numberCandidates = [...candidates].sort((a, b) => b.length - a.length);
+  /* Terms already inside a digit chunk are the number itself, not free text:
+     requiring «ilzkr7b» and «11» in name/maker/model would exclude the very
+     part carrying that exact number. */
+  const covered = new Set(
+    chunks
+      .filter((chunk) => /\d/.test(normalizePartNumber(chunk)))
+      .flatMap((chunk) => normalizeText(chunk).split(/\s+/).filter(Boolean)),
+  );
+  const terms = rawTerms.filter((term) => !covered.has(term));
   return {
     typeCodes,
     terms,
-    // A number candidate must contain a digit; a pure word is a name search.
-    numberCandidate: /\d/.test(numberCandidate) ? numberCandidate : '',
+    numberCandidate: numberCandidates[0] ?? '',
+    numberCandidates,
   };
 }
 
@@ -583,8 +612,37 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
       : has(fit.carBrand) && has(fit.carModel);
   });
   if (namedFitments.length === 0) errors.push('at least one car fitment is required');
-  if (offer.priceAmount === undefined || offer.priceAmount === null || offer.priceAmount < 0)
-    errors.push('price is required');
+  /* Mounting position is a basic filter for the types that carry it
+     (front/rear brake pads, left/right shocks): an offer without it can
+     never satisfy that filter and shows no position, so it may not enter
+     review. The guided field or every named fitment may carry it. */
+  const type = partTypeByCode(offer.partTypeCode);
+  if (type?.guidedFields.some((g) => g.mounting)) {
+    const guided = has(offer.guidedFields?.mountingPosition);
+    const fitments = (offer.fitments ?? []) as {
+      mountingPosition?: unknown;
+      isExclusion?: unknown;
+    }[];
+    const named = fitments.filter((fit) => fit && !fit.isExclusion);
+    const everyFitment = named.length > 0 && named.every((fit) => has(fit.mountingPosition));
+    if (!guided && !everyFitment) errors.push('mounting position is required for this part type');
+  }
+  for (const fit of (offer.fitments ?? []) as { yearFrom?: unknown; yearTo?: unknown }[]) {
+    const from = Number(fit?.yearFrom);
+    const to = Number(fit?.yearTo);
+    if (
+      fit?.yearFrom !== undefined &&
+      fit?.yearFrom !== null &&
+      fit?.yearTo !== undefined &&
+      fit?.yearTo !== null &&
+      Number.isFinite(from) &&
+      Number.isFinite(to) &&
+      from > to
+    )
+      errors.push('fitment year range is reversed');
+  }
+  if (offer.priceAmount === undefined || offer.priceAmount === null || !(offer.priceAmount > 0))
+    errors.push('a positive price is required');
   if (!has(offer.city)) errors.push('city / pickup place is required');
   if (!has(offer.contactPhone)) errors.push('dealer contact phone is required');
   return { ok: errors.length === 0, errors, stricterReview: Boolean(offer.noVisibleNumber) };

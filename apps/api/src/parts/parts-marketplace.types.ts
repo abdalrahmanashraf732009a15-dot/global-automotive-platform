@@ -42,6 +42,7 @@ export class ExpandedQuery {
   @ApiProperty({ type: [String] }) typeCodes!: string[];
   @ApiProperty({ type: [String] }) terms!: string[];
   @ApiProperty() numberCandidate!: string;
+  @ApiProperty({ type: [String] }) numberCandidates!: string[];
 }
 
 export class OfferSearchItem {

@@ -125,7 +125,6 @@ export function MyPartOffers() {
   if (loadState !== 'ready' || !offers || offers.length === 0) {
     return (
       <section>
-        <h2>{t('myOffers')}</h2>
         {notice ? (
           <p role="status" aria-live="polite">
             {notice}
@@ -265,8 +264,8 @@ export function MyPartOffers() {
           return (
             <li className="market-offer-card" key={offer.id}>
               <strong>{offer.market_name}</strong> · {offer.manufacturer} · {offer.price_amount}{' '}
-              {offer.currency_code} · {statusLabel(offer, expired)} ·{' '}
-              {t('completeness', { score: offer.completeness })}
+              {offer.currency_code === 'EGP' ? t('currencyEgp') : offer.currency_code} ·{' '}
+              {statusLabel(offer, expired)} · {t('completeness', { score: offer.completeness })}
               <span
                 className="market-progress"
                 role="progressbar"

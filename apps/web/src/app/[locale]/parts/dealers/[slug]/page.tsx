@@ -105,7 +105,8 @@ export default async function PartDealerPage({
                 {s(offer.manufacturer)} · {s(offer.part_model)} ·{' '}
                 {s(offer.manufacturer_number) ?? s(offer.oem_number)} · {s(offer.city)} ·{' '}
                 <strong>
-                  {s(offer.price_amount)} {s(offer.currency_code)}
+                  {s(offer.price_amount)}{' '}
+                  {s(offer.currency_code) === 'EGP' ? t('currencyEgp') : s(offer.currency_code)}
                 </strong>{' '}
                 · {t('completeness', { score: Number(offer.completeness ?? 0) })} ·{' '}
                 {trustLabel(offer.trustLevel)}

@@ -202,13 +202,13 @@ export default async function PartsPage({
               autoComplete="off"
             />
             <datalist id="vision-part-suggestions">
-              {(partTypes ?? []).flatMap((x) => [
-                <option key={`${x.code}-ar`} value={x.nameAr} />,
-                <option key={`${x.code}-en`} value={x.nameEn} />,
-                ...x.synonyms.map((synonym) => (
-                  <option key={`${x.code}-${synonym}`} value={synonym} />
-                )),
-              ])}
+              {/* Suggestions show the market name only («بوجيهات»,
+                  «تيل فرامل»); synonyms («شمعة احتراق», «فحمات فرامل»)
+                  and the other locale's name are search input, never
+                  displayed choices. Typing them still matches. */}
+              {(partTypes ?? []).map((x) => (
+                <option key={x.code} value={locale === 'ar' ? x.nameAr : x.nameEn} />
+              ))}
             </datalist>
           </label>
           <label>
@@ -280,7 +280,10 @@ export default async function PartsPage({
                       {offer.manufacturer} · {offer.part_model} ·{' '}
                       {offer.manufacturer_number ?? offer.oem_number} · {offer.city} ·{' '}
                       <strong>
-                        {offer.price_amount} {offer.currency_code}
+                        {offer.price_amount}{' '}
+                        {offer.currency_code === 'EGP'
+                          ? market('currencyEgp')
+                          : offer.currency_code}
                       </strong>{' '}
                       · {market('completeness', { score: offer.completeness })} ·{' '}
                       {offer.trustLevel === 'oem'

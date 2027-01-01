@@ -236,8 +236,11 @@ export function validateLiveModelsExport(document, expected = {}) {
       `live export counts.brands ${document.counts.brands} is below ${recomputed.brandsWithModels} brands with models`,
     );
   const aliasSeen = new Set();
+  /* One identity map for both alias fields: «Uno» in name and «uno» in
+     nameAr are the same normalized key inside a brand, whichever field
+     carries them. The owner records the alias itself so an alias whose two
+     fields normalize alike does not collide with itself. */
   const normalizedAliasSeen = new Map();
-  const normalizedAliasArSeen = new Map();
   const modelIdentityByBrand = new Map();
   const modelIdentityOwner = new Map();
   for (const model of document.models) {
@@ -267,11 +270,12 @@ export function validateLiveModelsExport(document, expected = {}) {
       if (!normalized || normalized !== normalizeModelAlias(alias.name))
         throw new Error(`alias normalizedName mismatch in live export: ${key}`);
       const normalizedKey = `${model.brandSlug}/${normalized}`;
-      if (normalizedAliasSeen.has(normalizedKey))
+      const prior = normalizedAliasSeen.get(normalizedKey);
+      if (prior && prior.aliasKey !== key)
         throw new Error(
-          `normalized alias collision in live export: ${normalizedKey} on ${normalizedAliasSeen.get(normalizedKey)} and ${model.modelSlug}`,
+          `normalized alias collision in live export: ${normalizedKey} on ${prior.modelSlug} and ${model.modelSlug}`,
         );
-      normalizedAliasSeen.set(normalizedKey, model.modelSlug);
+      normalizedAliasSeen.set(normalizedKey, { modelSlug: model.modelSlug, aliasKey: key });
       if (modelIdentityByBrand.get(model.brandSlug)?.has(normalized))
         throw new Error(`alias collides with a model name/slug in live export: ${normalizedKey}`);
       // The Arabic alias name is an identity key too: كورولة and كوروله are
@@ -281,11 +285,12 @@ export function validateLiveModelsExport(document, expected = {}) {
         if (!normalizedAr || normalizedAr !== normalizeModelAlias(alias.nameAr))
           throw new Error(`alias normalizedNameAr mismatch in live export: ${key}`);
         const normalizedArKey = `${model.brandSlug}/${normalizedAr}`;
-        if (normalizedAliasArSeen.has(normalizedArKey))
+        const priorAr = normalizedAliasSeen.get(normalizedArKey);
+        if (priorAr && priorAr.aliasKey !== key)
           throw new Error(
-            `normalized Arabic alias collision in live export: ${normalizedArKey} on ${normalizedAliasArSeen.get(normalizedArKey)} and ${model.modelSlug}`,
+            `normalized Arabic alias collision in live export: ${normalizedArKey} on ${priorAr.modelSlug} and ${model.modelSlug}`,
           );
-        normalizedAliasArSeen.set(normalizedArKey, model.modelSlug);
+        normalizedAliasSeen.set(normalizedArKey, { modelSlug: model.modelSlug, aliasKey: key });
         if (modelIdentityByBrand.get(model.brandSlug)?.has(normalizedAr))
           throw new Error(
             `Arabic alias collides with a model name/slug in live export: ${normalizedArKey}`,
@@ -342,6 +347,46 @@ export function validateLiveModelsExport(document, expected = {}) {
         );
     }
   }
+  /* Provenance is part of the gate, not decoration: a document with correct
+     counts but no source, a fabricated migration list, or aliases without
+     0064 behind them is not matching input. Checked after the row-level
+     refusals above so those keep their specific errors. */
+  if (document.kind !== 'vision-live-models-export' || document.internal !== true)
+    throw new Error('live export kind/internal marker missing; refusing an unmarked document');
+  if (!document.exportedAt || Number.isNaN(Date.parse(document.exportedAt)))
+    throw new Error('live export exportedAt missing or invalid');
+  const source = document.source ?? {};
+  for (const field of ['label', 'environment']) {
+    if (
+      typeof source[field] !== 'string' ||
+      !/^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$/.test(source[field])
+    )
+      throw new Error(`live export source.${field} missing or not a short non-secret name`);
+  }
+  if (typeof source.commit !== 'string' || !/^[0-9a-f]{40}$/.test(source.commit))
+    throw new Error('live export source.commit is not a full commit SHA');
+  const applied = document.appliedMigrations;
+  if (applied !== null && applied !== undefined) {
+    if (
+      !Array.isArray(applied) ||
+      applied.some((name) => typeof name !== 'string' || !/^\d{4}_[a-z0-9_]+$/.test(name)) ||
+      applied.some((name, i) => i > 0 && name <= applied[i - 1])
+    )
+      throw new Error('live export appliedMigrations is not a sorted unique migration list');
+  }
+  const expectedHead = Array.isArray(applied) && applied.length ? applied.at(-1) : null;
+  if ((document.migrationHead ?? null) !== expectedHead)
+    throw new Error(
+      `live export migrationHead ${document.migrationHead} does not match appliedMigrations head ${expectedHead}`,
+    );
+  if (
+    document.counts.aliases !== null &&
+    Array.isArray(applied) &&
+    !applied.some((name) => name.startsWith('0064_'))
+  )
+    throw new Error('live export carries aliases but appliedMigrations has no 0064 migration');
+  if (typeof document.aliasesReport !== 'string' || !document.aliasesReport.trim())
+    throw new Error('live export aliasesReport missing');
   for (const [field, label] of [
     ['models', 'models'],
     ['brands', 'brands'],
@@ -473,6 +518,20 @@ export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
         throw new Error(
           `${conflicts.rows[0].conflicts} production_years rows name a model that ` +
             'disagrees with their generation; refusing to export misattributed years/configurations',
+        );
+      /* A year row the direct chain cannot reach — model_id never backfilled
+         (generation set) or naming no model at all — would vanish from the
+         export while 595/61/3063 still match. Refuse instead of silently
+         dropping a model year from matching input. */
+      const unreachable = await client.query(
+        `SELECT count(*)::int AS unreachable
+           FROM public.production_years py
+          WHERE py.model_id IS NULL`,
+      );
+      if (unreachable.rows[0]?.unreachable > 0)
+        throw new Error(
+          `${unreachable.rows[0].unreachable} production_years rows have no model_id; ` +
+            'refusing an export that would silently drop their years/configurations',
         );
     }
     const models = await client.query(

@@ -449,3 +449,36 @@ alias presence/status disagreement. Exact-head CI, publishing settings,
 production facts, migrations, GLB disposition, visual/moderation preview,
 the actual 595 export, and reviewer merge/publish approval remain open.
 No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `8da5860b`): exact part-number search now reads the number
+as buyers write it — separators, a maker or market word beside it
+(«NGK ILZKR7B-11», «بوجيهات ILZKR7B-11», «تيل فرامل ATE 12345», Arabic digits)
+— instead of gluing the whole query into one candidate that never matched;
+ranking stays exact number > trust > completeness > proximity > freshness >
+price, with a stable id tiebreaker. Mounting position is enforced at
+submission and again on stored data for types that filter by it, reversed
+fitment years and zero prices are refused, currency is EGP-only so price
+ranking never compares unlike amounts, and completeness is scored from the
+stored definition a buyer sees when a fingerprint already exists. A reviewed
+exclusion with no mounting position vetoes a mounting-filtered search, and
+the admin fitment list shows generation scope before trust is raised.
+Unreviewed compatibility still never displays as confirmed and never
+satisfies the buyer car filter. Backup dump and manifest digests now share
+one exported REPEATABLE READ snapshot, so a same-row-count update mid-dump
+cannot produce a manifest describing the live database instead of the dump;
+retention counts only size-and-sha256-verified manifests, and the backup
+integration fixtures match that policy. The 595 export validator refuses
+missing provenance, fabricated/inconsistent migration lists, aliases without
+0064, and alias identity collisions across the Latin/Arabic fields; the read
+refuses production-year rows with no model_id instead of silently dropping
+their years. Approved-design audit (16 designs): suggestions show market
+names only («بوجيهات»/«تيل فرامل», synonyms search-only), EGP displays as
+«جنيه» in Arabic, the dealer dashboard duplicate heading is gone, a failed
+moderation-report load shows an error with retry instead of an empty queue,
+and offline retry reloads the wanted page. Still absent and not claimed:
+notifications centre (02), account recovery (13), favourites/compare tray
+(10), and a community post detail route (08) — each needs its API/data
+behind it before its surface. Exact-head CI, publishing settings, production
+facts, migrations, GLB disposition, visual/moderation preview, the actual
+595 export, and reviewer merge/publish approval remain open. No batch 184,
+no pending-ten import, no merge/publish.

@@ -102,14 +102,32 @@
         هذه الصفحة تحتاج إلى اتصال ولم تُحفظ على هذا الجهاز بعد. الصفحات التي زرتها من قبل تُفتح من
         الذاكرة المؤقتة.
       </p>
-      <p><a href="/ar">حاول مرة أخرى</a></p>
+      <p>
+        <a
+          href="/ar"
+          onclick="
+            location.reload();
+            return false;
+          "
+          >حاول مرة أخرى</a
+        >
+      </p>
       <div class="en" lang="en" dir="ltr">
         <h1>You are offline</h1>
         <p>
           This page needs a connection and it has not been saved on this device yet. Pages you
           already visited still open from the cache.
         </p>
-        <p><a href="/en">Try again</a></p>
+        <p>
+          <a
+            href="/en"
+            onclick="
+              location.reload();
+              return false;
+            "
+            >Try again</a
+          >
+        </p>
       </div>
     </main>
   </body>

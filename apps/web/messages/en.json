@@ -978,7 +978,8 @@
       },
       "reportComment": "Resolution comment (optional)",
       "reportCommentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type.",
-      "reportsLoading": "Loading reports…"
+      "reportsLoading": "Loading reports…",
+      "reportsError": "Could not load the reports. This is not an empty queue — try again."
     },
     "penalties": {
       "title": "Penalties",
@@ -2587,6 +2588,7 @@
   },
   "partsMarket": {
     "searchTitle": "Dealer offers",
+    "currencyEgp": "EGP",
     "searchLead": "Search by part number, market name (spark plugs, brake pads…) or car. Order: exact number, compatibility trust, completeness, proximity, freshness, price. No in-site payment — contact the dealer directly.",
     "sellCta": "Sell a part",
     "q": "Part number or name",

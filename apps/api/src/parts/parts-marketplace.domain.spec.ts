@@ -80,6 +80,18 @@ describe('synonym expansion', () => {
     expect(expandSynonyms('ILZKR7B-11').numberCandidate).toBe('ILZKR7B11');
     expect(expandSynonyms('بوجيهات').numberCandidate).toBe('');
   });
+  it('reads a separator number beside a maker or market word as a number search', () => {
+    for (const q of ['ILZKR7B-11', 'بوجيهات ILZKR7B-11', 'NGK ILZKR7B-11', 'ILZKR7B 11']) {
+      expect(expandSynonyms(q).numberCandidates).toContain('ILZKR7B11');
+    }
+    const maker = expandSynonyms('NGK ILZKR7B-11');
+    expect(maker.terms).toEqual(['ngk']);
+    const pads = expandSynonyms('تيل فرامل ATE 12345');
+    expect(pads.typeCodes).toEqual(['brake-pad']);
+    expect(pads.numberCandidates).toContain('12345');
+    expect(pads.terms).toEqual(['ate']);
+    expect(expandSynonyms('بوجيهات ٥٧٨٧').numberCandidates).toContain('5787');
+  });
 });
 
 describe('fingerprint', () => {
@@ -196,6 +208,31 @@ describe('submission check', () => {
         photos: [...photos, { kind: 'defect', url: 'd' }],
       }).ok,
     ).toBe(true);
+  });
+});
+
+describe('submission gate details', () => {
+  it('requires mounting position for types that filter by it', () => {
+    const pads = { ...baseOffer, partTypeCode: 'brake-pad', guidedFields: {} };
+    expect(checkSubmission(pads).errors.join(' ')).toMatch(/mounting position/);
+    expect(checkSubmission({ ...pads, guidedFields: { mountingPosition: 'أمامي' } }).ok).toBe(true);
+    expect(
+      checkSubmission({
+        ...pads,
+        fitments: [{ carBrand: 'Honda', carModel: 'Accord', mountingPosition: 'أمامي' }],
+      }).ok,
+    ).toBe(true);
+  });
+  it('refuses a reversed fitment year range and a zero price', () => {
+    expect(
+      checkSubmission({
+        ...baseOffer,
+        fitments: [{ carBrand: 'Honda', carModel: 'Accord', yearFrom: 2025, yearTo: 2020 }],
+      }).errors.join(' '),
+    ).toMatch(/year range is reversed/);
+    expect(checkSubmission({ ...baseOffer, priceAmount: 0 }).errors.join(' ')).toMatch(
+      /positive price/,
+    );
   });
 });
 

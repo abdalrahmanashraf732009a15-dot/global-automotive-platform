@@ -160,12 +160,10 @@ export function dumpTableOfContents(dumpPath: string): string {
   return run(pgRestoreBin(), ['--list', dumpPath], `table of contents of ${dumpPath}`);
 }
 
+export const TABLE_NAMES_QUERY = `SELECT n.nspname || '.' || c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema') ORDER BY 1;`;
+
 export function tableNames(url: string): string[] {
-  const output = psql(
-    url,
-    `SELECT n.nspname || '.' || c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema') ORDER BY 1;`,
-    'table list',
-  );
+  const output = psql(url, TABLE_NAMES_QUERY, 'table list');
   return output
     .split('\n')
     .map((line) => line.trim())
@@ -236,4 +234,72 @@ export function dropDatabase(url: string, name: string): void {
 /** True when the database holds at least one table in `public`. */
 export function hasTables(url: string): boolean {
   return tableNames(url).length > 0;
+}
+
+export interface SnapshotSession {
+  /** Exported snapshot id for `pg_dump --snapshot=...`. */
+  snapshot: string;
+  /** Run one statement inside the snapshot transaction; tab-separated rows. */
+  query(sql: string): Promise<string>;
+  close(): Promise<void>;
+}
+
+/**
+ * One REPEATABLE READ transaction held open in a psql session, exporting its
+ * snapshot so pg_dump and the manifest digests read the exact same database
+ * state. Without it, a row updated (same row count) between the dump and a
+ * later digest query produced a manifest whose content digest described the
+ * live database, not the dump — a "successful" backup that then failed
+ * restore verification.
+ */
+export async function openSnapshotSession(url: string): Promise<SnapshotSession> {
+  const connection = pgConnection(url);
+  const child = spawn(
+    psqlBin(),
+    ['-X', '-q', '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-F', '\t', '-d', connection.database],
+    { stdio: ['pipe', 'pipe', 'pipe'], env: connection.env },
+  );
+  let stderr = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', (chunk: string) => {
+    stderr += chunk;
+  });
+  const lines = createInterface({ input: child.stdout });
+  const iterator = lines[Symbol.asyncIterator]();
+  const marker = '__vision_snapshot_done__';
+  async function query(sql: string): Promise<string> {
+    child.stdin.write(`${sql.replace(/;\s*$/, '')};\nSELECT '${marker}';\n`);
+    const out: string[] = [];
+    for (;;) {
+      const next = await iterator.next();
+      if (next.done) {
+        throw new Error(`snapshot session ended early${stderr.trim() ? `: ${stderr.trim()}` : ''}`);
+      }
+      if (next.value === marker) return out.join('\n');
+      out.push(next.value);
+    }
+  }
+  try {
+    await query('BEGIN ISOLATION LEVEL REPEATABLE READ');
+    const snapshot = (await query('SELECT pg_export_snapshot()')).trim();
+    if (!snapshot) throw new Error('pg_export_snapshot returned nothing');
+    return {
+      snapshot,
+      query,
+      async close() {
+        try {
+          await query('COMMIT');
+        } finally {
+          child.stdin.end();
+          lines.close();
+          await new Promise<void>((resolve) => child.on('close', () => resolve()));
+        }
+      },
+    };
+  } catch (error) {
+    child.stdin.end();
+    lines.close();
+    child.kill();
+    throw error;
+  }
 }

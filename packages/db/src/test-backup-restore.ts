@@ -233,10 +233,25 @@ async function checkBackupScripts(): Promise<void> {
     mustRun('restore.ts', ['--manifest', manifestFile, '--scratch', '--database-url', src.url]);
 
     const old = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000);
+    /* Retention counts manifest-verified backups only: a partial dump with
+       no (or a mismatching) manifest is left for an operator and can never
+       displace a documented backup, so the expired fixtures carry real
+       manifests whose size and sha256 match their files. */
+    const { createHash } = await import('node:crypto');
     for (const name of ['gap-daily-20260101T000000Z.dump', 'gap-daily-20260102T000000Z.dump']) {
       const path = join(out, name);
-      writeFileSync(path, 'expired fixture');
+      const body = `expired fixture ${name}`;
+      writeFileSync(path, body);
       utimesSync(path, old, old);
+      const fixtureManifest = {
+        ...manifest,
+        file: name,
+        bytes: Buffer.byteLength(body),
+        sha256: createHash('sha256').update(body).digest('hex'),
+        created_at: old.toISOString(),
+        finished_at: old.toISOString(),
+      };
+      writeFileSync(`${path}.manifest.json`, JSON.stringify(fixtureManifest));
     }
     mustRun('backup.ts', [
       '--prune-only',

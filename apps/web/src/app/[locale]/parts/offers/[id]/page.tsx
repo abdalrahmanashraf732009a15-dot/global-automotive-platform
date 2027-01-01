@@ -87,7 +87,8 @@ export default async function PartOfferPage({
         </p>
         <p>
           <strong>
-            {s(o.price_amount)} {s(o.currency_code)}
+            {s(o.price_amount)}{' '}
+            {s(o.currency_code) === 'EGP' ? t('currencyEgp') : s(o.currency_code)}
           </strong>{' '}
           · {s(o.city)}
           {o.pickup_available ? ` · ${t('pickup')}` : ''}
@@ -279,7 +280,7 @@ export default async function PartOfferPage({
                 <li key={i}>
                   <Link href={`/${locale}/parts/offers/${s(other.id)}`}>
                     {s(other.dealer_name)} · {s(other.city)} · {s(other.price_amount)}{' '}
-                    {s(other.currency_code)} ·{' '}
+                    {s(other.currency_code) === 'EGP' ? t('currencyEgp') : s(other.currency_code)} ·{' '}
                     {t('completeness', { score: Number(other.completeness ?? 0) })} ·{' '}
                     {trustLabel(other.trustLevel)}
                     {Number(other.unreviewed_fitment_count ?? 0) > 0

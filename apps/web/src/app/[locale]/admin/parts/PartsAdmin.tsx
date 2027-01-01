@@ -592,6 +592,7 @@ export function PartsAdmin({
                                   {f.year_from || f.year_to
                                     ? ` ${f.year_from ?? ''}–${f.year_to ?? ''}`
                                     : ''}
+                                  {f.generation ? ` · ${f.generation}` : ''}
                                   {f.engine ? ` · ${f.engine}` : ''}
                                   {f.trim ? ` · ${f.trim}` : ''}
                                   {f.mounting_position ? ` · ${f.mounting_position}` : ''}{' '}

@@ -8240,12 +8240,19 @@
           },
           "numberCandidate": {
             "type": "string"
+          },
+          "numberCandidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
           "typeCodes",
           "terms",
-          "numberCandidate"
+          "numberCandidate",
+          "numberCandidates"
         ]
       },
       "ExpiredOffers": {

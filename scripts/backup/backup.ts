@@ -42,14 +42,13 @@ import {
   type TableDigest,
 } from './lib.js';
 import {
-  migrationHead,
+  TABLE_NAMES_QUERY,
+  openSnapshotSession,
   pgConnection,
   pgDumpBin,
-  psql,
   requireMatchingMajor,
   run,
   scanDump,
-  tableNames,
 } from './pg.js';
 
 const USAGE = `Daily backup of DATABASE_URL.
@@ -102,6 +101,9 @@ function existingBackups(out: string): RetentionEntry[] {
       const finishedAt = new Date(manifest.finished_at);
       if (!Number.isFinite(finishedAt.getTime())) continue;
       if (statSync(file).size !== manifest.bytes) continue;
+      /* Size alone is not verification: a same-size corrupt dump must not
+         occupy a keep-last slot or displace a documented backup. */
+      if (sha256File(file) !== manifest.sha256) continue;
       entries.push({ file, created_at: finishedAt });
     } catch {
       continue;
@@ -189,19 +191,46 @@ async function main(argv: readonly string[]): Promise<number> {
   }
 
   const connection = pgConnection(url);
-  run(
-    pgDumpBin(),
-    ['--format=custom', '--no-owner', '--compress=6', `--file=${file}`, connection.database],
-    `pg_dump of ${redactUrl(url)}`,
-    connection.env,
-  );
+  /* Dump and manifest digests share one exported snapshot, so the manifest
+     describes the dump itself even while the source keeps changing. */
+  const session = await openSnapshotSession(url);
+  let tables: string[];
+  let digestOutput: string;
+  let head: string | null;
+  try {
+    run(
+      pgDumpBin(),
+      [
+        '--format=custom',
+        '--no-owner',
+        '--compress=6',
+        `--snapshot=${session.snapshot}`,
+        `--file=${file}`,
+        connection.database,
+      ],
+      `pg_dump of ${redactUrl(url)}`,
+      connection.env,
+    );
+    tables = (await session.query(TABLE_NAMES_QUERY))
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line !== '');
+    digestOutput = tables.length === 0 ? '' : await session.query(digestQuery(tables));
+    const probe = (
+      await session.query(`SELECT to_regclass('public.pgmigrations') IS NOT NULL`)
+    ).trim();
+    head =
+      probe === 't'
+        ? (await session.query('SELECT name FROM pgmigrations ORDER BY id DESC LIMIT 1')).trim() ||
+          null
+        : null;
+  } finally {
+    await session.close();
+  }
   chmodSync(file, 0o600);
   const finishedAt = new Date();
   const bytes = statSync(file).size;
   const sha256 = sha256File(file);
-
-  const tables = tableNames(url);
-  const digestOutput = tables.length === 0 ? '' : psql(url, digestQuery(tables), 'table digests');
   const digests = new Map(parseDigestRows(digestOutput).map((row) => [row.table, row]));
   const blocks = await scanDump(file);
 
@@ -243,7 +272,7 @@ async function main(argv: readonly string[]): Promise<number> {
     file: file.split('/').pop() ?? file,
     bytes,
     sha256,
-    migration_head: migrationHead(url),
+    migration_head: head,
     table_count: tables.length,
     row_count: rowCount,
     source_drift: sourceDrift,

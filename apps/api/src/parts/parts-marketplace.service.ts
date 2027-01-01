@@ -116,7 +116,7 @@ export class PartsMarketplaceService implements OnModuleInit {
     const skip = dto.skip ?? 0;
     const expanded = dto.q
       ? expandSynonyms(dto.q)
-      : { typeCodes: [], terms: [], numberCandidate: '' };
+      : { typeCodes: [], terms: [], numberCandidate: '', numberCandidates: [] as string[] };
     const typeCodes = dto.type ? [dto.type] : expanded.typeCodes;
     const params: unknown[] = [];
     const where: string[] = [
@@ -131,9 +131,7 @@ export class PartsMarketplaceService implements OnModuleInit {
     /* A number token in «بوجيهات 12345» is matched against the number
        columns below, not as free text in name/manufacturer/model, where it
        would exclude the very part carrying that exact number. */
-    const textTerms = expanded.terms.filter(
-      (term) => !expanded.numberCandidate || normalizePartNumber(term) !== expanded.numberCandidate,
-    );
+    const textTerms = expanded.terms;
     for (const term of textTerms) {
       const p = push(like(term));
       where.push(
@@ -159,8 +157,16 @@ export class PartsMarketplaceService implements OnModuleInit {
     }
     if (dto.engine) carConds.push(`(f.engine IS NULL OR f.engine ILIKE ${push(like(dto.engine))})`);
     if (dto.trim) carConds.push(`(f.trim IS NULL OR f.trim ILIKE ${push(like(dto.trim))})`);
-    if (dto.mountingPosition)
-      carConds.push(`f.mounting_position ILIKE ${push(like(dto.mountingPosition))}`);
+    /* A reviewed exclusion with no mounting position excludes the car
+       generally, so it vetoes a mounting-filtered search too; only the
+       positive proof needs the position itself. (Engine/trim already read
+       that way through their IS NULL arms.) */
+    const exclusionConds = [...carConds];
+    if (dto.mountingPosition) {
+      const p = push(like(dto.mountingPosition));
+      carConds.push(`f.mounting_position ILIKE ${p}`);
+      exclusionConds.push(`(f.mounting_position IS NULL OR f.mounting_position ILIKE ${p})`);
+    }
     if (carConds.length) {
       where.push(
         `EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
@@ -170,23 +176,22 @@ export class PartsMarketplaceService implements OnModuleInit {
       where.push(
         `NOT EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
            AND f.is_exclusion AND NOT f.is_reference_only
-           AND f.trust_level IN ('reviewed', 'oem') AND ${carConds.join(' AND ')})`,
+           AND f.trust_level IN ('reviewed', 'oem') AND ${exclusionConds.join(' AND ')})`,
       );
     }
-    const numberParam = expanded.numberCandidate ? push(expanded.numberCandidate) : null;
+    const numberParam = expanded.numberCandidates.length ? push(expanded.numberCandidates) : null;
     const exactExpr = numberParam
-      ? `(d.manufacturer_number_norm = ${numberParam} OR d.oem_number_norm = ${numberParam}
+      ? `(d.manufacturer_number_norm = ANY(${numberParam}::text[])
+          OR d.oem_number_norm = ANY(${numberParam}::text[])
           OR EXISTS (SELECT 1 FROM unnest(d.alternate_numbers) n
                       WHERE regexp_replace(
                               upper(translate(n, '٠١٢٣٤٥٦٧٨٩', '0123456789')),
-                              '[^A-Z0-9]', '', 'g') = ${numberParam}))`
+                              '[^A-Z0-9]', '', 'g') = ANY(${numberParam}::text[])))`
       : 'false';
-    if (
-      numberParam &&
-      (expanded.terms.length === 0 ||
-        expanded.terms.some((term) => normalizePartNumber(term) === expanded.numberCandidate))
-    ) {
-      // A bare number, or a type/name plus a number token, is a number search.
+    if (numberParam) {
+      /* Any digit chunk in the query is a number search («ILZKR7B-11»,
+         «NGK ILZKR7B-11», «تيل فرامل ATE 12345»); the maker/market words
+         beside it already ride as type and free-text conditions. */
       where.push(exactExpr);
     }
     const cityParam = dto.city ? push(dto.city) : null;
@@ -217,7 +222,7 @@ export class PartsMarketplaceService implements OnModuleInit {
         ORDER BY exact_number_match DESC, trust_rank DESC, o.completeness DESC,
                  ${cityParam ? `(lower(o.city) = lower(${cityParam})) DESC,` : ''}
                  COALESCE(o.last_confirmed_at, o.published_at) DESC,
-                 o.price_amount ASC
+                 o.price_amount ASC, o.id ASC
         LIMIT ${push(take)} OFFSET ${push(skip)}`,
       params,
     );
@@ -293,7 +298,7 @@ export class PartsMarketplaceService implements OnModuleInit {
            FROM part_offers o JOIN sellers s ON s.id = o.seller_id
           WHERE o.definition_id = $1 AND o.id <> $2 AND o.status = 'published'
             AND o.expires_at > now() AND s.status = 'approved'
-          ORDER BY trust_rank DESC, o.completeness DESC, o.price_amount ASC`,
+          ORDER BY trust_rank DESC, o.completeness DESC, o.price_amount ASC, o.id ASC`,
         [offer.definition_id, id],
       ),
     ]);
@@ -445,7 +450,6 @@ export class PartsMarketplaceService implements OnModuleInit {
       Object.entries(dto.guidedFields ?? {}).map(([k, v]) => [k, String(v)]),
     );
     const fingerprint = partFingerprint(dto);
-    const completeness = completenessScore(dto);
     // Offers are reviewed before publishing anyway; a spam verdict (rate /
     // duplicate / links) or a warned dealer raises stricter review and the
     // reasons are stored for the reviewer.
@@ -491,6 +495,36 @@ export class PartsMarketplaceService implements OnModuleInit {
         ],
       );
       const definitionId = def.rows[0].id as string;
+      /* Completeness ranks and displays the definition the buyer actually
+         sees. When the fingerprint already exists, the stored definition
+         (the first dealer's identity fields) is what shows, so a second
+         dealer cannot buy ranking with richer identity fields that are
+         discarded on conflict; only their own photos/sale data count. */
+      let completeness = completenessScore(dto);
+      if (!def.rows[0].created) {
+        const stored = await client.query(
+          `SELECT market_name, manufacturer, part_model, manufacturer_number,
+                  oem_number, alternate_numbers, country_of_origin,
+                  manufacture_year, description, notes, guided_fields
+             FROM part_definitions WHERE id = $1`,
+          [definitionId],
+        );
+        const d = stored.rows[0] as Record<string, unknown>;
+        completeness = completenessScore({
+          ...dto,
+          marketName: String(d.market_name ?? ''),
+          manufacturer: String(d.manufacturer ?? ''),
+          partModel: (d.part_model as string | null) ?? null,
+          manufacturerNumber: (d.manufacturer_number as string | null) ?? null,
+          oemNumber: (d.oem_number as string | null) ?? null,
+          alternateNumbers: (d.alternate_numbers as string[] | null) ?? [],
+          countryOfOrigin: (d.country_of_origin as string | null) ?? null,
+          manufactureYear: (d.manufacture_year as number | null) ?? null,
+          description: (d.description as string | null) ?? null,
+          notes: (d.notes as string | null) ?? null,
+          guidedFields: (d.guided_fields as Record<string, string> | null) ?? {},
+        });
+      }
       for (const fit of dto.fitments) {
         await client.query(
           `WITH existing AS (
@@ -642,11 +676,16 @@ export class PartsMarketplaceService implements OnModuleInit {
       `SELECT o.condition, o.price_amount, o.city, o.contact_phone,
               d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
-              d.no_visible_number,
-              (SELECT count(*) FROM part_fitments f
-                WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                  AND NOT f.is_exclusion
-                  AND btrim(f.car_brand) <> '' AND btrim(f.car_model) <> '') AS fitment_count,
+              d.no_visible_number, d.guided_fields,
+              COALESCE((SELECT json_agg(json_build_object(
+                          'carBrand', f.car_brand, 'carModel', f.car_model,
+                          'yearFrom', f.year_from, 'yearTo', f.year_to,
+                          'mountingPosition', f.mounting_position,
+                          'isExclusion', f.is_exclusion))
+                        FROM part_fitments f
+                       WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                         AND btrim(f.car_brand) <> '' AND btrim(f.car_model) <> ''),
+                       '[]'::json) AS fitments,
               COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
                                         ORDER BY ph.sort_order)
                           FROM part_offer_photos ph WHERE ph.offer_id = o.id),
@@ -670,7 +709,8 @@ export class PartsMarketplaceService implements OnModuleInit {
       priceAmount: r.price_amount === null ? null : Number(r.price_amount),
       city: r.city as string,
       contactPhone: r.contact_phone as string,
-      fitments: Array.from({ length: Number(r.fitment_count ?? 0) }),
+      guidedFields: (r.guided_fields as Record<string, string> | null) ?? {},
+      fitments: (r.fitments as unknown[] | null) ?? [],
       photos: (r.photos as { kind: string; url: string }[]) ?? [],
     } as Parameters<typeof checkSubmission>[0]);
     return check.errors;

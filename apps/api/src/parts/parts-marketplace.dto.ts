@@ -83,8 +83,10 @@ export class CreateOfferDto {
   // Sale data, separate from the definition. No payment/commission this phase.
   @IsIn(['new', 'used']) condition!: 'new' | 'used';
   @IsOptional() @IsInt() @Min(0) @Max(100000) quantity?: number;
-  @IsNumber() @Min(0) priceAmount!: number;
-  @IsOptional() @IsString() @MaxLength(3) currencyCode?: string;
+  @IsNumber() @Min(0.01) priceAmount!: number;
+  /* Egypt is the one published market; a second currency would make the
+     price ranking compare unlike amounts with no conversion behind it. */
+  @IsOptional() @IsIn(['EGP']) currencyCode?: string;
   @IsString() @MaxLength(120) city!: string;
   @IsOptional() @IsBoolean() pickupAvailable?: boolean;
   @IsOptional() @IsBoolean() deliveryAvailable?: boolean;

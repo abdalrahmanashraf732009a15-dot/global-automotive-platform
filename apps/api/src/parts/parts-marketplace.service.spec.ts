@@ -42,7 +42,8 @@ const storedCompleteRow = () => [
     oem_number: '12345',
     alternate_numbers: [],
     no_visible_number: false,
-    fitment_count: '1',
+    guided_fields: {},
+    fitments: [{ carBrand: 'Honda', carModel: 'Accord', isExclusion: false }],
     photos: [
       { kind: 'full', url: 'https://example.test/a.jpg' },
       { kind: 'label', url: 'https://example.test/b.jpg' },
@@ -229,7 +230,8 @@ describe('review decisions write audit_logs in the same transaction', () => {
       oem_number: '12345',
       alternate_numbers: [],
       no_visible_number: false,
-      fitment_count: '1',
+      guided_fields: {},
+      fitments: [{ carBrand: 'Honda', carModel: 'Accord', isExclusion: false }],
       photos: [
         { kind: 'full', url: 'https://example.test/a.jpg' },
         { kind: 'label', url: 'https://example.test/b.jpg' },

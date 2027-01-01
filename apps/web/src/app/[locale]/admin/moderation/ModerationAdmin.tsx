@@ -56,6 +56,7 @@ export function ModerationAdmin() {
   const [error, setError] = useState<'load' | 'forbidden' | null>(null);
   const [action, setAction] = useState<Action | null>(null);
   const [reports, setReports] = useState<Report[] | null>(null);
+  const [reportsError, setReportsError] = useState(false);
   const [reason, setReason] = useState('');
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -80,10 +81,18 @@ export function ModerationAdmin() {
   const loadReports = useCallback(async () => {
     try {
       const res = await api('moderation/reports?status=open&pageSize=25');
-      if (res.ok) setReports(((await res.json()) as { items: Report[] }).items);
-      else setReports([]);
+      if (res.ok) {
+        setReports(((await res.json()) as { items: Report[] }).items);
+        setReportsError(false);
+      } else {
+        /* A failed load is not an empty queue: keep the error visible
+           with a retry instead of reading as «no reports». */
+        setReports(null);
+        setReportsError(true);
+      }
     } catch {
-      setReports([]);
+      setReports(null);
+      setReportsError(true);
     }
   }, []);
 
@@ -263,7 +272,14 @@ export function ModerationAdmin() {
       </div>
 
       <h2>{t('reportsTitle' as never)}</h2>
-      {reports === null ? (
+      {reportsError ? (
+        <p role="alert">
+          {t('reportsError' as never)}{' '}
+          <Button variant="secondary" onClick={() => void loadReports()}>
+            {t('retry' as never)}
+          </Button>
+        </p>
+      ) : reports === null ? (
         <p>{t('reportsLoading' as never)}</p>
       ) : reports.length === 0 ? (
         <p>{t('reportsEmpty' as never)}</p>

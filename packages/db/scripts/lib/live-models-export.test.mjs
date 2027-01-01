@@ -105,6 +105,10 @@ test('expected counts and duplicate slugs hard-fail', () => {
   const document = buildLiveModelsExport(rows, null, '2026-12-31T00:00:00.000Z', {
     brandsTotal: 2,
     migrationHead: '0067_example',
+    appliedMigrations: ['0064_car_spec_nine_schema', '0067_example'],
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
   });
   assert.equal(document.counts.brands, 2);
   assert.equal(document.counts.brandsWithModels, 1);
@@ -441,4 +445,49 @@ test('validation refuses inconsistent alias, distribution and unknown-year count
       }),
     /unknown-year count invalid/,
   );
+});
+
+test('validation refuses missing provenance and inconsistent migrations', () => {
+  const meta = {
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'b'.repeat(40),
+    appliedMigrations: ['0064_car_spec_nine_schema'],
+    migrationHead: '0064_car_spec_nine_schema',
+  };
+  const good = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', meta);
+  assert.equal(validateLiveModelsExport(good), good);
+  const noSource = structuredClone(good);
+  noSource.source = { label: null, environment: null, commit: null };
+  assert.throws(() => validateLiveModelsExport(noSource), /source\.label/);
+  const fakeMigrations = structuredClone(good);
+  fakeMigrations.appliedMigrations = ['9999_fake', '0001_a', '9999_fake'];
+  fakeMigrations.migrationHead = '0001_a';
+  assert.throws(() => validateLiveModelsExport(fakeMigrations), /appliedMigrations/);
+  const wrongHead = structuredClone(good);
+  wrongHead.migrationHead = '0067_example';
+  assert.throws(() => validateLiveModelsExport(wrongHead), /migrationHead/);
+  const aliasesNo0064 = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', {
+    ...meta,
+    appliedMigrations: ['0063_active_catalogue_search'],
+    migrationHead: '0063_active_catalogue_search',
+  });
+  assert.throws(() => validateLiveModelsExport(aliasesNo0064), /no 0064/);
+});
+
+test('alias identity collides across the latin and arabic fields', () => {
+  const colliding = buildLiveModelsExport(
+    rows,
+    [
+      { brand_slug: 'fixture', model_slug: 'fixture-one', alias_name: 'Uno' },
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-two',
+        alias_name: 'Dos',
+        alias_name_ar: 'uno',
+      },
+    ],
+    '2027-01-01T00:00:00.000Z',
+  );
+  assert.throws(() => validateLiveModelsExport(colliding), /alias collision/);
 });

@@ -229,7 +229,7 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
                   <article className="ws-card">
                     <div className="ws-card-body">
                       <p className="ws-card-badge">
-                        <span>{d.brand}</span>
+                        {d.brand ? <span>{d.brand}</span> : null}
                         <span className="ws-card-rating">{t(`kind.${d.kind}`)}</span>
                       </p>
                       <h3 dir="auto">{d.name}</h3>

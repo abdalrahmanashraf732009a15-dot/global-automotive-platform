@@ -779,3 +779,48 @@ test('empty migration list and non-text identity fields refuse', () => {
   body.models[0].bodyStyle = ['suv'];
   assert.throws(() => validateLiveModelsExport(body), /bodyStyle is not text/);
 });
+
+test('brand-prefixed model identity collides and prototype body styles count', () => {
+  const meta = {
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
+    appliedMigrations: ['0064_car_spec_nine_schema'],
+    migrationHead: '0064_car_spec_nine_schema',
+  };
+  const prefixed = buildLiveModelsExport(
+    [
+      {
+        ...rows[0],
+        brand_name: 'Toyota',
+        brand_slug: 'toyota',
+        model_name: 'Toyota Corolla',
+        model_slug: 'toyota-corolla',
+      },
+      {
+        ...rows[1],
+        brand_name: 'Toyota',
+        brand_slug: 'toyota',
+        model_name: 'Corolla',
+        model_slug: 'corolla',
+      },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    meta,
+  );
+  assert.throws(() => validateLiveModelsExport(prefixed), /normalized model identity collision/);
+
+  const proto = buildLiveModelsExport(
+    [
+      { ...rows[0], body_style: '__proto__' },
+      { ...rows[1], body_style: 'constructor' },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    meta,
+  );
+  assert.equal(proto.counts.modelsByBodyStyle['__proto__'], 1);
+  assert.equal(proto.counts.modelsByBodyStyle['constructor'], 1);
+  assert.equal(validateLiveModelsExport(proto), proto);
+});

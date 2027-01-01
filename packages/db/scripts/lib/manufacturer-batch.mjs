@@ -410,8 +410,12 @@ export function convertManufacturerBatch(batch) {
         !record ||
         typeof record !== 'object' ||
         Array.isArray(record) ||
-        !String(record.make ?? '').trim() ||
-        !String(record.model ?? '').trim()
+        typeof record.make !== 'string' ||
+        !record.make.trim() ||
+        typeof record.model !== 'string' ||
+        !record.model.trim() ||
+        (record.trim != null && typeof record.trim !== 'string') ||
+        (record.year != null && typeof record.year !== 'string' && typeof record.year !== 'number')
       ) {
         throw new Error(
           `manufacturer batch: held record in ${key} must be an object naming make and model`,
@@ -423,11 +427,21 @@ export function convertManufacturerBatch(batch) {
   const heldKeyFor = (record) => {
     for (const { record: heldRecord, key } of held) {
       if (partOf(heldRecord.make) !== partOf(record.make)) continue;
-      if (partOf(heldRecord.model) !== partOf(record.model)) continue;
       if (!missingPart(heldRecord.year) && partOf(heldRecord.year) !== partOf(record.year))
         continue;
-      if (!missingPart(heldRecord.trim) && partOf(heldRecord.trim) !== partOf(record.trim))
-        continue;
+      /* Model/trim split is spelling, not identity: held "Tipo Hybrid"
+         (no trim) blocks ready Tipo + Hybrid, and held Tipo + Hybrid
+         blocks a ready Tipo whose trim is unstated (it may be that trim). */
+      const heldModel = partOf(heldRecord.model);
+      const readyModel = partOf(record.model);
+      const heldTrim = missingPart(heldRecord.trim) ? '' : partOf(heldRecord.trim);
+      const readyTrim = missingPart(record.trim) ? '' : partOf(record.trim);
+      const sameIdentity = !heldTrim
+        ? heldModel === readyModel || heldModel === readyModel + readyTrim
+        : !readyTrim
+          ? heldModel === readyModel || heldModel + heldTrim === readyModel
+          : heldModel + heldTrim === readyModel + readyTrim;
+      if (!sameIdentity) continue;
       return key;
     }
     return null;

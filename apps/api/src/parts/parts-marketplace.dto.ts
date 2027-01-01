@@ -68,7 +68,29 @@ export class CreateOfferDto {
   @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) partModel?: string;
   @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) manufacturerNumber?: string;
   @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) oemNumber?: string;
-  @IsOptional() @IsArray() @ArrayMaxSize(20) @IsString({ each: true }) alternateNumbers?: string[];
+  @Transform(({ value }) =>
+    Array.isArray(value)
+      ? [
+          ...new Map(
+            value
+              .map((n: unknown) => (typeof n === 'string' ? n.trim() : n))
+              .filter((n: unknown) => n !== '')
+              .map((n: unknown) => [
+                String(n)
+                  .toUpperCase()
+                  .replace(/[^A-Z0-9]/g, ''),
+                n,
+              ]),
+          ).values(),
+        ]
+      : value,
+  )
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(20)
+  @IsString({ each: true })
+  @MaxLength(120, { each: true })
+  alternateNumbers?: string[];
   @IsOptional() @IsBoolean() noVisibleNumber?: boolean;
   @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(80) countryOfOrigin?: string;
   @IsOptional() @IsInt() @Min(1950) @Max(2100) manufactureYear?: number;

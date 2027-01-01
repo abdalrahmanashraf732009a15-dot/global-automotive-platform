@@ -265,6 +265,24 @@ describe('submission gate details', () => {
       /positive quantity/,
     );
   });
+  it('refuses punctuation-only part numbers and unbounded alternates', () => {
+    expect(
+      checkSubmission({
+        ...baseOffer,
+        partModel: null,
+        manufacturerNumber: '---',
+        oemNumber: null,
+        alternateNumbers: [],
+      }).errors.join(' '),
+    ).toMatch(/must contain a letter or digit/);
+    expect(checkSubmission({ ...baseOffer, alternateNumbers: ['///'] }).errors.join(' ')).toMatch(
+      /alternate number 1 must contain/,
+    );
+    expect(
+      checkSubmission({ ...baseOffer, alternateNumbers: ['A'.repeat(121)] }).errors.join(' '),
+    ).toMatch(/alternate number 1 is too long/);
+    expect(checkSubmission({ ...baseOffer, manufacturerNumber: 'ILZKR7B-11' }).ok).toBe(true);
+  });
   it('refuses a reversed fitment year range and a zero price', () => {
     expect(
       checkSubmission({

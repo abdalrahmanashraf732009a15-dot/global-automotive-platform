@@ -10,6 +10,7 @@ import { publicRegistrationOpen } from '@/lib/surface-flags';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
+import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { MobileMenu } from '@/components/MobileMenu';
 import { NavLinks } from '@/components/NavLinks';
 import { OfflineNotice } from '@/components/OfflineNotice';
@@ -249,14 +250,7 @@ export default async function LocaleLayout({
                 </span>
                 {/* The accessible name must contain the visible text, or WCAG 2.5.3
                     (label in name) fails and axe reports label-content-name-mismatch. */}
-                <Link
-                  prefetch={false}
-                  className="lang"
-                  href={`/${other}`}
-                  hrefLang={other}
-                  lang={other}
-                  dir={otherDir}
-                >
+                <LanguageSwitch locale={locale} other={other} otherDir={otherDir}>
                   <svg
                     className="icon"
                     viewBox="0 0 24 24"
@@ -285,7 +279,7 @@ export default async function LocaleLayout({
                   <span className="sr-only">
                     {w.langShort} — {w.langLabel}
                   </span>
-                </Link>
+                </LanguageSwitch>
                 <Link
                   prefetch={false}
                   className="btn studio-3d-btn top-btn"

@@ -2669,6 +2669,7 @@
     "dealerWhatsapp": "WhatsApp",
     "basicFilters": "Basic classification and cars",
     "addCar": "Add another car",
+    "removeCar": "Remove this car",
     "exclusionToggle": "Exclusion (does not fit this car)",
     "yearFrom": "Year from",
     "yearTo": "Year to",

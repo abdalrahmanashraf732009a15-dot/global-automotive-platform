@@ -791,3 +791,34 @@ disposition, visual/moderation preview, the actual 595 export, absent
 designs 02/13 and the favorites half of 10, newsletter ownership
 proof, fitment staging provenance, and reviewer merge/publish
 approval. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `30747de6`): a seller under an active suspend/ban
+penalty no longer keeps previously published offers in buyer search,
+suggestions, offer detail, sibling offers, or the public dealer page, and
+another offer cannot be approved while that penalty is live. Reviewed
+compatibility now proves only the scope it explicitly states: a blank
+year/engine/trim reviewed fitment does not satisfy that specific buyer
+filter or raise its trust rank, while reviewed exclusions keep their
+broader veto. Punctuation-only or overlong part numbers are refused at
+draft, submission, and completeness scoring, so they cannot poison the
+shared part definition or fingerprint. Approved designs: sell-part (04)
+can remove an accidentally added fitment and its review step now shows
+the full submitted snapshot, detailed fitments, guided fields, and photo
+kinds; the language switch preserves the current page, query, and hash;
+cancelling native share no longer forces a clipboard copy; empty brand
+badges leave workshop/dealer cards. Candidate-pool and 595-export
+identity now fold all Unicode letters/numbers, brandless full names
+register token splits instead of a boundary-free concatenation
+(Land Rover + Defender stays distinct from Land + Rover Defender),
+impossible-dimension documentation must be text, held manufacturer
+records block model/trim split spellings and unstated ready trims, the
+595 export strips a brand prefix at a word boundary from model/slug/
+alias identity, and distribution counters survive `__proto__`/
+`constructor` values. Unreviewed compatibility still never displays as
+confirmed and never satisfies the buyer car filter, approval, or
+ranking. Still open: exact-head CI, publishing settings, production
+facts, migrations 0055-0070, GLB disposition, visual/moderation preview,
+the actual 595 export, absent designs 02/13 and the favorites half of
+10, newsletter ownership proof, fitment staging provenance, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

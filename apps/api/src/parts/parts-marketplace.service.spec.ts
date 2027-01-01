@@ -225,10 +225,21 @@ describe('expireStale (the scheduled sweep)', () => {
   it('buyer search excludes expired offers even before the sweep runs', async () => {
     const { db, calls } = fakeDb([() => []]);
     const svc = new PartsMarketplaceService(db);
-    await svc.search({ carBrand: 'Toyota', carModel: 'Corolla', year: 2020 });
+    await svc.search({
+      carBrand: 'Toyota',
+      carModel: 'Corolla',
+      year: 2020,
+      engine: '1.6',
+      trim: 'LX',
+    });
     expect(calls[0].sql).toContain("o.status = 'published'");
     expect(calls[0].sql).toContain('o.expires_at > now()');
     expect(calls[0].sql).toContain('f.year_from IS NULL AND f.year_to IS NULL');
+    expect(calls[0].sql).toContain('(f.year_from IS NOT NULL OR f.year_to IS NOT NULL)');
+    expect(calls[0].sql).toContain('lower(btrim(f.engine)) = lower(btrim($');
+    expect(calls[0].sql).toContain('lower(btrim(f.trim)) = lower(btrim($');
+    expect(calls[0].sql).toContain('FROM user_penalties up');
+    expect(calls[0].sql).toContain("up.level IN ('suspend', 'ban')");
     expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(3);
   });
 });
@@ -607,6 +618,7 @@ describe('public parts reads', () => {
       expect(call.sql).toContain("status='published'");
       expect(call.sql).toContain('expires_at > now()');
       expect(call.sql).toContain("status='approved'");
+      expect(call.sql).toContain('FROM user_penalties up');
       expect(call.params).toEqual(['%x\\%\\_\\\\%']);
     }
   });
@@ -628,5 +640,7 @@ describe('public parts reads', () => {
     expect(calls[0].sql).not.toContain('review_note');
     expect(calls[0].sql).not.toContain('spam');
     expect(calls[0].sql.split('FROM part_offers')[0]).not.toContain('o.seller_id');
+    expect(calls[0].sql).toContain('FROM user_penalties up');
+    expect(calls[4].sql).toContain('FROM user_penalties up');
   });
 });

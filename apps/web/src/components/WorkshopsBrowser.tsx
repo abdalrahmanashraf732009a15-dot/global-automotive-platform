@@ -191,9 +191,11 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
                 <li key={w.id}>
                   <article className="ws-card">
                     <div className="ws-card-body">
-                      <p className="ws-card-badge">
-                        <span>{w.brand}</span>
-                      </p>
+                      {w.brand ? (
+                        <p className="ws-card-badge">
+                          <span>{w.brand}</span>
+                        </p>
+                      ) : null}
                       <h3 dir="auto">{w.name}</h3>
                       <p className="ws-card-place" dir="auto">
                         {[w.district, w.city, w.countryCode ? countryName(w.countryCode) : '']

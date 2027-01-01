@@ -113,9 +113,11 @@ export default async function Page({
 
       <div className="ws-detail">
         <section className="ws-detail-main">
-          <p className="ws-card-badge">
-            <span>{workshop.brand}</span>
-          </p>
+          {workshop.brand ? (
+            <p className="ws-card-badge">
+              <span>{workshop.brand}</span>
+            </p>
+          ) : null}
           <h1 dir="auto">{workshop.name}</h1>
           <ShareButton title={workshop.name} />
           {workshop.nameAr && workshop.nameAr !== workshop.name ? (
@@ -204,9 +206,11 @@ export default async function Page({
               <li key={w.id}>
                 <article className="ws-card">
                   <div className="ws-card-body">
-                    <p className="ws-card-badge">
-                      <span>{w.brand}</span>
-                    </p>
+                    {w.brand ? (
+                      <p className="ws-card-badge">
+                        <span>{w.brand}</span>
+                      </p>
+                    ) : null}
                     <h3 dir="auto">{w.name}</h3>
                     <p className="ws-card-place" dir="auto">
                       {[w.district, w.city].filter(Boolean).join(', ')}

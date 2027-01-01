@@ -29,6 +29,7 @@ import {
   normalizePartNumber,
   offerExpiresAt,
   partFingerprint,
+  partNumberErrors,
   partTypeByCode,
   type OfferStatus,
 } from './parts-marketplace.domain';
@@ -44,6 +45,18 @@ import {
  * There is no payment or commission here: the offer carries the dealer's
  * contact and the buyer deals with the dealer directly.
  */
+/* A live suspend/ban penalty hides every buyer read for that seller and
+   blocks approval, even though the seller row itself stays approved.
+   Creation/submit/renewal already refuse through ModerationService.gate;
+   without this, offers published before the penalty stayed on sale. */
+const noActiveSellerPenalty = (userIdExpr: string) => `NOT EXISTS (
+  SELECT 1 FROM user_penalties up
+   WHERE up.user_id = ${userIdExpr}
+     AND up.level IN ('suspend', 'ban')
+     AND up.revoked_at IS NULL
+     AND up.starts_at <= now()
+     AND (up.expires_at IS NULL OR up.expires_at > now()))`;
+
 @Injectable()
 export class PartsMarketplaceService implements OnModuleInit {
   private expiryTimer?: NodeJS.Timeout;
@@ -80,7 +93,7 @@ export class PartsMarketplaceService implements OnModuleInit {
           JOIN part_offers o ON o.definition_id=d.id
           JOIN sellers s ON s.id=o.seller_id
           WHERE d.manufacturer ILIKE $1 AND o.status='published' AND o.expires_at > now()
-            AND s.status='approved' ORDER BY 1 LIMIT 20`,
+            AND s.status='approved' AND ${noActiveSellerPenalty('s.user_id')} ORDER BY 1 LIMIT 20`,
         [like],
       ),
       this.db.query<{ v: string }>(
@@ -88,14 +101,14 @@ export class PartsMarketplaceService implements OnModuleInit {
           JOIN part_offers o ON o.definition_id=d.id
           JOIN sellers s ON s.id=o.seller_id
           WHERE d.market_name ILIKE $1 AND o.status='published' AND o.expires_at > now()
-            AND s.status='approved' ORDER BY 1 LIMIT 20`,
+            AND s.status='approved' AND ${noActiveSellerPenalty('s.user_id')} ORDER BY 1 LIMIT 20`,
         [like],
       ),
       this.db.query<{ v: string }>(
         `SELECT DISTINCT o.city AS v FROM part_offers o
           JOIN sellers s ON s.id=o.seller_id
           WHERE o.city ILIKE $1 AND o.status='published' AND o.expires_at > now()
-            AND s.status='approved' ORDER BY 1 LIMIT 20`,
+            AND s.status='approved' AND ${noActiveSellerPenalty('s.user_id')} ORDER BY 1 LIMIT 20`,
         [like],
       ),
     ]);
@@ -124,6 +137,7 @@ export class PartsMarketplaceService implements OnModuleInit {
       `o.status = 'published'`,
       `o.expires_at > now()`,
       `s.status = 'approved'`,
+      noActiveSellerPenalty('s.user_id'),
     ];
     const push = (v: unknown) => `$${params.push(v)}`;
     if (typeCodes.length) where.push(`d.part_type_code = ANY(${push(typeCodes)}::text[])`);
@@ -143,30 +157,50 @@ export class PartsMarketplaceService implements OnModuleInit {
     // non-reference, non-exclusion) and vetoed only by a reviewed exclusion.
     // An unreviewed dealer claim neither satisfies nor vetoes the filter.
     const carConds: string[] = [];
-    if (dto.carBrand) carConds.push(`lower(f.car_brand) = lower(${push(dto.carBrand)})`);
-    if (dto.carModel) carConds.push(`lower(f.car_model) = lower(${push(dto.carModel)})`);
+    const exclusionConds: string[] = [];
+    if (dto.carBrand) {
+      const cond = `lower(f.car_brand) = lower(${push(dto.carBrand)})`;
+      carConds.push(cond);
+      exclusionConds.push(cond);
+    }
+    if (dto.carModel) {
+      const cond = `lower(f.car_model) = lower(${push(dto.carModel)})`;
+      carConds.push(cond);
+      exclusionConds.push(cond);
+    }
     if (dto.year) {
       const p = push(dto.year);
+      /* Positive proof needs an explicit year bound: a reviewed claim with
+         no year/generation scope was never reviewed for every year, so
+         blank scope must not satisfy a year filter. A generation label
+         without years likewise cannot prove this model year. An exclusion
+         with no years still excludes the named car generally. */
+      carConds.push(`(f.year_from IS NOT NULL OR f.year_to IS NOT NULL)`);
       carConds.push(`(f.year_from IS NULL OR f.year_from <= ${p})`);
       carConds.push(`(f.year_to IS NULL OR f.year_to >= ${p})`);
-      /* A generation label without an explicit year range cannot prove
-         this model year, so it neither satisfies nor vetoes a year filter. */
-      carConds.push(
+      exclusionConds.push(`(f.year_from IS NULL OR f.year_from <= ${p})`);
+      exclusionConds.push(`(f.year_to IS NULL OR f.year_to >= ${p})`);
+      exclusionConds.push(
         `NOT (f.generation IS NOT NULL AND btrim(f.generation) <> ''
               AND f.year_from IS NULL AND f.year_to IS NULL)`,
       );
     }
-    if (dto.engine)
-      carConds.push(
-        `(f.engine IS NULL OR lower(btrim(f.engine)) = lower(btrim(${push(dto.engine)})))`,
-      );
-    if (dto.trim)
-      carConds.push(`(f.trim IS NULL OR lower(btrim(f.trim)) = lower(btrim(${push(dto.trim)})))`);
+    if (dto.engine) {
+      const p = push(dto.engine);
+      /* Blank engine/trim is unstated scope, not "all engines/trims": only
+         an explicit reviewed value satisfies that filter. A blank reviewed
+         exclusion still vetoes the named car generally. */
+      carConds.push(`lower(btrim(f.engine)) = lower(btrim(${p}))`);
+      exclusionConds.push(`(f.engine IS NULL OR lower(btrim(f.engine)) = lower(btrim(${p})))`);
+    }
+    if (dto.trim) {
+      const p = push(dto.trim);
+      carConds.push(`lower(btrim(f.trim)) = lower(btrim(${p}))`);
+      exclusionConds.push(`(f.trim IS NULL OR lower(btrim(f.trim)) = lower(btrim(${p})))`);
+    }
     /* A reviewed exclusion with no mounting position excludes the car
        generally, so it vetoes a mounting-filtered search too; only the
-       positive proof needs the position itself. (Engine/trim already read
-       that way through their IS NULL arms.) */
-    const exclusionConds = [...carConds];
+       positive proof needs the position itself. */
     if (dto.mountingPosition) {
       const p = push(dto.mountingPosition);
       /* Exact qualifier, not substring: a reviewed LX fitment must not
@@ -266,7 +300,7 @@ export class PartsMarketplaceService implements OnModuleInit {
          JOIN part_definitions d ON d.id = o.definition_id
          JOIN sellers s ON s.id = o.seller_id
         WHERE o.id = $1 AND o.status = 'published' AND o.expires_at > now()
-          AND s.status = 'approved'`,
+          AND s.status = 'approved' AND ${noActiveSellerPenalty('s.user_id')}`,
       [id],
     );
     const offer = offers[0] as Record<string, unknown> | undefined;
@@ -312,6 +346,7 @@ export class PartsMarketplaceService implements OnModuleInit {
            FROM part_offers o JOIN sellers s ON s.id = o.seller_id
           WHERE o.definition_id = $1 AND o.id <> $2 AND o.status = 'published'
             AND o.expires_at > now() AND s.status = 'approved'
+            AND ${noActiveSellerPenalty('s.user_id')}
           ORDER BY trust_rank DESC, o.completeness DESC, o.price_amount ASC, o.id ASC`,
         [offer.definition_id, id],
       ),
@@ -334,7 +369,8 @@ export class PartsMarketplaceService implements OnModuleInit {
   async dealerPage(slug: string) {
     const dealers = await this.db.query(
       `SELECT id, slug, display_name, city, address, phone, whatsapp, description
-         FROM sellers WHERE slug = $1 AND status = 'approved'`,
+         FROM sellers WHERE slug = $1 AND status = 'approved'
+           AND ${noActiveSellerPenalty('sellers.user_id')}`,
       [slug],
     );
     const dealer = dealers[0] as Record<string, unknown> | undefined;
@@ -484,6 +520,12 @@ export class PartsMarketplaceService implements OnModuleInit {
     if (guided.errors.length)
       throw new BadRequestException({ code: 'INVALID_GUIDED_FIELDS', errors: guided.errors });
     dto.guidedFields = guided.values;
+    /* Even a draft writes the shared definition, so a punctuation-only
+       "number" (which normalizes to nothing and cannot be searched or
+       fingerprinted) is refused before any write, draft or not. */
+    const numberErrors = partNumberErrors(dto);
+    if (numberErrors.length)
+      throw new BadRequestException({ code: 'INVALID_PART_NUMBER', errors: numberErrors });
     const check = checkSubmission(dto);
     if (!dto.saveAsDraft && !check.ok)
       throw new BadRequestException({ code: 'INCOMPLETE_OFFER', errors: check.errors });
@@ -1090,10 +1132,13 @@ export class PartsMarketplaceService implements OnModuleInit {
           definition_id: string;
           seller_status: string;
           seller_user_id: string;
+          seller_penalized: boolean;
           oem_number: string | null;
         }>(
           `SELECT o.status, o.definition_id, s.status AS seller_status,
-                  s.user_id AS seller_user_id, d.oem_number
+                  s.user_id AS seller_user_id,
+                  NOT ${noActiveSellerPenalty('s.user_id')} AS seller_penalized,
+                  d.oem_number
              FROM part_offers o
              JOIN sellers s ON s.id = o.seller_id
              JOIN part_definitions d ON d.id = o.definition_id
@@ -1115,6 +1160,11 @@ export class PartsMarketplaceService implements OnModuleInit {
           throw new BadRequestException(`cannot publish from ${offer.status}`);
         if (offer.seller_status !== 'approved')
           throw new ForbiddenException('dealer is not approved yet');
+        if (offer.seller_penalized)
+          throw new ForbiddenException({
+            code: 'SELLER_PENALIZED',
+            message: 'dealer is suspended or banned; the offer cannot be approved',
+          });
         const incomplete = await this.storedSubmissionErrors(
           async (sql, params) => (await client.query(sql, params)).rows,
           offerId,

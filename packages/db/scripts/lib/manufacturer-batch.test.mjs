@@ -367,3 +367,26 @@ test('stated diesel/electric fuel is kept, held containers and non-text trim ref
   trim.ready[0].trim = 123;
   assert.throws(() => convertManufacturerBatch(trim), /trim is not text/);
 });
+
+test('held model/trim split and unstated ready trim cannot bypass the gate', () => {
+  const ready = structuredClone(batch);
+  ready.ready[0].make = 'Fiat';
+  ready.ready[0].model = 'Tipo';
+  ready.ready[0].trim = 'Hybrid';
+  const heldSplit = structuredClone(ready);
+  heldSplit.partial = [
+    { make: 'Fiat', model: 'Tipo Hybrid', trim: null, year: ready.ready[0].year },
+  ];
+  assert.throws(() => convertManufacturerBatch(heldSplit), /also appears in partial/);
+
+  const readyNoTrim = structuredClone(ready);
+  readyNoTrim.ready[0].trim = null;
+  readyNoTrim.partial = [
+    { make: 'Fiat', model: 'Tipo', trim: 'Hybrid', year: ready.ready[0].year },
+  ];
+  assert.throws(() => convertManufacturerBatch(readyNoTrim), /also appears in partial/);
+
+  const malformed = structuredClone(ready);
+  malformed.partial = [{ make: {}, model: 'Tipo', year: ready.ready[0].year }];
+  assert.throws(() => convertManufacturerBatch(malformed), /held record in partial/);
+});

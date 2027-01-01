@@ -16,7 +16,10 @@ export function ShareButton({ title }: { title?: string }) {
         return;
       }
       throw new Error('no-share');
-    } catch {
+    } catch (error) {
+      /* Cancelling the native sheet is a choice, not a failure: do not
+         force-copy the link the user just declined to share. */
+      if (error instanceof DOMException && error.name === 'AbortError') return;
       try {
         await navigator.clipboard.writeText(url);
         setCopied(true);

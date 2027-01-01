@@ -98,7 +98,30 @@ export function normalizeIdentityKey(raw) {
     .replace(/ی/g, 'ي')
     .replace(/ک/g, 'ك')
     .toLowerCase()
-    .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+    .replace(/[^\p{L}\p{N}]+/gu, '');
+}
+
+/* "Toyota Corolla" and "Corolla" under Toyota are one matching identity,
+   as are slug spellings; strip the brand only at a token boundary so MG5
+   never collapses onto a model named "5". */
+function identityKeys(value, brand, brandSlug) {
+  const tokensOf = (input) =>
+    String(input ?? '')
+      .split(/[^\p{L}\p{N}]+/u)
+      .map((token) => normalizeIdentityKey(token))
+      .filter(Boolean);
+  const tokens = tokensOf(value);
+  const keys = new Set([normalizeIdentityKey(value)]);
+  for (const brandValue of [brand, brandSlug]) {
+    const brandTokens = tokensOf(brandValue);
+    if (
+      brandTokens.length &&
+      tokens.length > brandTokens.length &&
+      brandTokens.every((token, i) => tokens[i] === token)
+    )
+      keys.add(tokens.slice(brandTokens.length).join(''));
+  }
+  return [...keys].filter(Boolean);
 }
 
 export function normalizeModelAlias(raw) {
@@ -170,13 +193,17 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       row.unknown_year_configurations ?? row.unknownYearConfigurations ?? 0,
     aliases: aliasesByModel.get(`${row.brand_slug}/${row.model_slug}`) ?? [],
   }));
-  const byStatus = {};
-  const byBodyStyle = {};
+  /* Map counters: a bodyStyle/status literally named "__proto__" or
+     "constructor" is data, not prototype machinery to swallow the count. */
+  const byStatusMap = new Map();
+  const byBodyStyleMap = new Map();
   for (const model of models) {
-    byStatus[model.status] = (byStatus[model.status] ?? 0) + 1;
+    byStatusMap.set(model.status, (byStatusMap.get(model.status) ?? 0) + 1);
     const body = model.bodyStyle ?? 'not_recorded';
-    byBodyStyle[body] = (byBodyStyle[body] ?? 0) + 1;
+    byBodyStyleMap.set(body, (byBodyStyleMap.get(body) ?? 0) + 1);
   }
+  const byStatus = Object.fromEntries(byStatusMap);
+  const byBodyStyle = Object.fromEntries(byBodyStyleMap);
   return {
     kind: 'vision-live-models-export',
     internal: true,
@@ -322,8 +349,8 @@ export function validateLiveModelsExport(document, expected = {}) {
     if (!modelIdentityByBrand.has(model.brandSlug))
       modelIdentityByBrand.set(model.brandSlug, new Set());
     for (const identity of [
-      normalizeIdentityKey(model.model),
-      normalizeIdentityKey(model.modelSlug),
+      ...identityKeys(model.model, model.brand, model.brandSlug),
+      ...identityKeys(model.modelSlug, model.brand, model.brandSlug),
     ]) {
       if (!identity) {
         throw new Error(
@@ -360,44 +387,48 @@ export function validateLiveModelsExport(document, expected = {}) {
       const normalized = alias.normalizedName ?? normalizeModelAlias(alias.name);
       if (!normalized || normalized !== normalizeModelAlias(alias.name))
         throw new Error(`alias normalizedName mismatch in live export: ${key}`);
-      const normalizedKey = `${model.brandSlug}/${normalizeIdentityKey(alias.name)}`;
-      const prior = normalizedAliasSeen.get(normalizedKey);
-      /* Same normalized name on aliases of the SAME model is one identity,
-         whichever field carried it first; order must not change the verdict. */
-      if (prior && prior.aliasKey !== key && prior.modelSlug !== model.modelSlug)
-        throw new Error(
-          `normalized alias collision in live export: ${normalizedKey} on ${prior.modelSlug} and ${model.modelSlug}`,
-        );
-      if (!prior)
-        normalizedAliasSeen.set(normalizedKey, { modelSlug: model.modelSlug, aliasKey: key });
-      if (
-        modelIdentityByBrand.get(model.brandSlug)?.has(normalizeIdentityKey(alias.name)) &&
-        modelIdentityOwner.get(normalizedKey) !== model.modelSlug
-      )
-        throw new Error(`alias collides with a model name/slug in live export: ${normalizedKey}`);
+      for (const identity of identityKeys(alias.name, model.brand, model.brandSlug)) {
+        const normalizedKey = `${model.brandSlug}/${identity}`;
+        const prior = normalizedAliasSeen.get(normalizedKey);
+        /* Same normalized name on aliases of the SAME model is one identity,
+           whichever field carried it first; order must not change the verdict. */
+        if (prior && prior.aliasKey !== key && prior.modelSlug !== model.modelSlug)
+          throw new Error(
+            `normalized alias collision in live export: ${normalizedKey} on ${prior.modelSlug} and ${model.modelSlug}`,
+          );
+        if (!prior)
+          normalizedAliasSeen.set(normalizedKey, { modelSlug: model.modelSlug, aliasKey: key });
+        if (
+          modelIdentityByBrand.get(model.brandSlug)?.has(identity) &&
+          modelIdentityOwner.get(normalizedKey) !== model.modelSlug
+        )
+          throw new Error(`alias collides with a model name/slug in live export: ${normalizedKey}`);
+      }
       // The Arabic alias name is an identity key too: كورولة and كوروله are
       // the same normalized name, and matching on it would be ambiguous.
       if (alias.nameAr) {
         const normalizedAr = alias.normalizedNameAr ?? normalizeModelAlias(alias.nameAr);
         if (!normalizedAr || normalizedAr !== normalizeModelAlias(alias.nameAr))
           throw new Error(`alias normalizedNameAr mismatch in live export: ${key}`);
-        const normalizedArKey = `${model.brandSlug}/${normalizeIdentityKey(alias.nameAr)}`;
-        const priorAr = normalizedAliasSeen.get(normalizedArKey);
-        /* Same Arabic name on two aliases of the SAME model (different
-           markets) is no identity ambiguity: the owner is one model. */
-        if (priorAr && priorAr.aliasKey !== key && priorAr.modelSlug !== model.modelSlug)
-          throw new Error(
-            `normalized Arabic alias collision in live export: ${normalizedArKey} on ${priorAr.modelSlug} and ${model.modelSlug}`,
-          );
-        if (!priorAr)
-          normalizedAliasSeen.set(normalizedArKey, { modelSlug: model.modelSlug, aliasKey: key });
-        if (
-          modelIdentityByBrand.get(model.brandSlug)?.has(normalizeIdentityKey(alias.nameAr)) &&
-          modelIdentityOwner.get(normalizedArKey) !== model.modelSlug
-        )
-          throw new Error(
-            `Arabic alias collides with a model name/slug in live export: ${normalizedArKey}`,
-          );
+        for (const identity of identityKeys(alias.nameAr, model.brand, model.brandSlug)) {
+          const normalizedArKey = `${model.brandSlug}/${identity}`;
+          const priorAr = normalizedAliasSeen.get(normalizedArKey);
+          /* Same Arabic name on two aliases of the SAME model (different
+             markets) is no identity ambiguity: the owner is one model. */
+          if (priorAr && priorAr.aliasKey !== key && priorAr.modelSlug !== model.modelSlug)
+            throw new Error(
+              `normalized Arabic alias collision in live export: ${normalizedArKey} on ${priorAr.modelSlug} and ${model.modelSlug}`,
+            );
+          if (!priorAr)
+            normalizedAliasSeen.set(normalizedArKey, { modelSlug: model.modelSlug, aliasKey: key });
+          if (
+            modelIdentityByBrand.get(model.brandSlug)?.has(identity) &&
+            modelIdentityOwner.get(normalizedArKey) !== model.modelSlug
+          )
+            throw new Error(
+              `Arabic alias collides with a model name/slug in live export: ${normalizedArKey}`,
+            );
+        }
       }
     }
     for (const field of ['bodyStyle', 'segment']) {
@@ -444,9 +475,10 @@ export function validateLiveModelsExport(document, expected = {}) {
     ['modelsByBodyStyle', (model) => model.bodyStyle ?? 'not_recorded'],
   ]) {
     if (document.counts[field] === undefined) continue;
-    const recomputedCounts = {};
+    const recomputedMap = new Map();
     for (const model of document.models)
-      recomputedCounts[keyOf(model)] = (recomputedCounts[keyOf(model)] ?? 0) + 1;
+      recomputedMap.set(keyOf(model), (recomputedMap.get(keyOf(model)) ?? 0) + 1);
+    const recomputedCounts = Object.fromEntries(recomputedMap);
     const recorded = document.counts[field];
     const keys = new Set([...Object.keys(recomputedCounts), ...Object.keys(recorded ?? {})]);
     for (const key of keys) {

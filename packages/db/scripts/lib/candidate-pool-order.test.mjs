@@ -274,3 +274,25 @@ test('non-text identity refuses and id/modelId namespaces do not collide', () =>
   );
   assert.equal(ordered.poolSize, 2);
 });
+
+test('brand split, unicode names and non-text impossible docs are handled honestly', () => {
+  const split = orderCandidatePool(
+    [
+      candidate('Defender', dims(), { brand: 'Land Rover' }),
+      candidate('Rover Defender', dims(), { brand: 'Land' }),
+      candidate('北京 BJ40', dims(), { brand: 'BAIC' }),
+      candidate('上海 BJ40', dims(), { brand: 'BAIC' }),
+    ],
+    4,
+  );
+  assert.equal(split.poolSize, 4);
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('No doc', dims({ valueFields: 0, unresolvedFields: 8 }), {
+          impossible: { reason: {}, evidence: {} },
+        }),
+      ]),
+    /documented resolution/,
+  );
+});

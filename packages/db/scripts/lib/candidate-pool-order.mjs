@@ -44,6 +44,22 @@ const COUNT_FIELDS = [
   'unresolvedFields',
 ];
 
+function validateImpossible(doc, label = 'candidate') {
+  if (
+    !doc ||
+    typeof doc !== 'object' ||
+    Array.isArray(doc) ||
+    typeof doc.reason !== 'string' ||
+    !doc.reason.trim() ||
+    typeof doc.evidence !== 'string' ||
+    !doc.evidence.trim()
+  ) {
+    throw new Error(
+      `${label}: impossible candidates need a documented resolution (reason and evidence)`,
+    );
+  }
+}
+
 function validateCandidate(candidate, index) {
   const label = candidate?.name ?? candidate?.id ?? `candidate ${index}`;
   for (const field of ['name', 'brand', 'slug']) {
@@ -81,18 +97,7 @@ function validateCandidate(candidate, index) {
       `${label}: dimension counts account for ${accounted} of ${r.dimensionFields} fields`,
     );
   }
-  if (candidate.impossible) {
-    const doc = candidate.impossible;
-    if (
-      typeof doc !== 'object' ||
-      !String(doc.reason ?? '').trim() ||
-      !String(doc.evidence ?? '').trim()
-    ) {
-      throw new Error(
-        `${label}: impossible candidates need a documented resolution (reason and evidence)`,
-      );
-    }
-  }
+  if (candidate.impossible) validateImpossible(candidate.impossible, label);
   return label;
 }
 
@@ -112,7 +117,7 @@ function normalizeCandidateIdentity(value) {
     .replace(/ی/g, 'ي')
     .replace(/ک/g, 'ك')
     .toLowerCase()
-    .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+    .replace(/[^\p{L}\p{N}]+/gu, '');
 }
 
 function normalizeCandidateTokens(value) {
@@ -131,7 +136,7 @@ function normalizeCandidateTokens(value) {
     .replace(/ی/g, 'ي')
     .replace(/ک/g, 'ك')
     .toLowerCase()
-    .split(/[^a-z0-9\u0600-\u06ff]+/)
+    .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
 }
 
@@ -153,7 +158,10 @@ function stripBrandPrefix(value, brandValue) {
 
 export function candidateTier(candidate) {
   const r = candidate.dimensions;
-  if (candidate.impossible) return 3;
+  if (candidate.impossible) {
+    validateImpossible(candidate.impossible);
+    return 3;
+  }
   if (r.valueFields === r.dimensionFields) return 0;
   if (r.unresolvedFields === 0) return 1;
   return 2;
@@ -194,7 +202,18 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        Corolla are one model; register both spellings of the identity. */
     const namePart = stripBrandPrefix(candidate.name, candidate.brand);
     const identity = name ? `${brand}/${namePart}` : '';
-    const fullIdentity = name ? (brand ? `${brand}${namePart}` : name) : '';
+    /* A brandless full name ("Toyota Corolla") must collide with the
+       branded spelling, but concatenating brand+model also collapses
+       different splits (Land Rover + Defender vs Land + Rover Defender).
+       Register every token split of a brandless name instead of one
+       boundary-free concatenation. */
+    const splitIdentities = (value) => {
+      const tokens = normalizeCandidateTokens(value);
+      const keys = [normalizeCandidateIdentity(value)];
+      for (let i = 1; i < tokens.length; i++)
+        keys.push(`${tokens.slice(0, i).join('')}/${tokens.slice(i).join('')}`);
+      return keys;
+    };
     const id = String(candidate.id ?? '').trim();
     /* An id alone is not a model: without a name there is nothing to match
        against the live 595, and two id-only rows for one model would count
@@ -221,27 +240,21 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       ) {
         throw new Error(`candidate ${index}: every alias must carry a known non-empty name`);
       }
-      return (
-        values
-          .map((value) => stripBrandPrefix(value, candidate.brand))
-          /* Alias identity is brand-scoped: the same alias under two brands
-           is two models. A brandless candidate keeps the bare alias, which
-           is how it can still collide with a branded full name. */
-          .flatMap((value) => [
-            brand ? `${brand}/${value}` : value,
-            brand ? `${brand}${value}` : value,
-          ])
+      /* Alias identity is brand-scoped: the same alias under two brands
+         is two models. A brandless alias registers its token splits, which
+         is how it can still collide with a branded full name. */
+      return values.flatMap((value) =>
+        brand ? [`${brand}/${stripBrandPrefix(value, candidate.brand)}`] : splitIdentities(value),
       );
     });
     const slugIdentity = normalizeCandidateIdentity(candidate.slug);
     const slugPart = stripBrandPrefix(candidate.slug, candidate.brand);
     const modelId = String(candidate.modelId ?? candidate.model_id ?? '').trim();
-    const keys = [identity, fullIdentity, ...aliasNames];
+    const keys = [identity, ...(brand ? [] : splitIdentities(candidate.name)), ...aliasNames];
     if (slugIdentity) {
       keys.push(
         brand ? `slug:${brand}/${slugIdentity}` : `slug:${slugIdentity}`,
-        brand ? `${brand}/${slugPart}` : slugIdentity,
-        brand ? `${brand}${slugPart}` : slugIdentity,
+        ...(brand ? [`${brand}/${slugPart}`] : splitIdentities(candidate.slug)),
       );
     }
     if (keys.some((key) => identities.has(key)) || (modelId && ids.has(`model:${modelId}`))) {

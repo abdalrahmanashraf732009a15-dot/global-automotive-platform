@@ -587,9 +587,9 @@ export function completenessScore(offer: OfferDraft): number {
   if (has(offer.marketName)) score += 8;
   if (has(offer.manufacturer)) score += 8;
   if (has(offer.partModel)) score += 6;
-  if (has(offer.manufacturerNumber)) score += 10;
-  if (has(offer.oemNumber)) score += 8;
-  if ((offer.alternateNumbers ?? []).some(has)) score += 4;
+  if (normalizePartNumber(offer.manufacturerNumber ?? '')) score += 10;
+  if (normalizePartNumber(offer.oemNumber ?? '')) score += 8;
+  if ((offer.alternateNumbers ?? []).some((n) => normalizePartNumber(n ?? ''))) score += 4;
   if (has(offer.countryOfOrigin)) score += 3;
   if (offer.manufactureYear) score += 3;
   if (has(offer.description)) score += 5;
@@ -612,6 +612,29 @@ export function completenessScore(offer: OfferDraft): number {
   return Math.min(100, score);
 }
 
+/**
+ * A supplied part number must survive normalization: "---" is not a number,
+ * cannot be exact-searched, and would silently drop the fingerprint to the
+ * model/guided basis. Alternate numbers are bounded like the main numbers.
+ */
+export function partNumberErrors(offer: PartIdentity): string[] {
+  const errors: string[] = [];
+  const supplied: [string, string | null | undefined][] = [
+    ['manufacturer number', offer.manufacturerNumber],
+    ['OEM number', offer.oemNumber],
+    ...(offer.alternateNumbers ?? []).map(
+      (n, i) => [`alternate number ${i + 1}`, n] as [string, string],
+    ),
+  ];
+  for (const [label, value] of supplied) {
+    if (value === undefined || value === null || !String(value).trim()) continue;
+    if (String(value).trim().length > 120) errors.push(`${label} is too long`);
+    else if (!normalizePartNumber(String(value)))
+      errors.push(`${label} must contain a letter or digit`);
+  }
+  return errors;
+}
+
 export interface SubmissionCheck {
   ok: boolean;
   errors: string[];
@@ -626,12 +649,18 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
   if (!partTypeByCode(offer.partTypeCode)) errors.push('unknown part type');
   if (!has(offer.marketName)) errors.push('market name is required');
   if (!has(offer.manufacturer)) errors.push('manufacturer is required');
-  if (!has(offer.partModel) && !has(offer.manufacturerNumber) && !has(offer.oemNumber))
+  const validNumber = (v: string | null | undefined) => Boolean(normalizePartNumber(v ?? ''));
+  if (
+    !has(offer.partModel) &&
+    !validNumber(offer.manufacturerNumber) &&
+    !validNumber(offer.oemNumber)
+  )
     errors.push('part model or a number is required');
   const anyNumber =
-    has(offer.manufacturerNumber) ||
-    has(offer.oemNumber) ||
-    (offer.alternateNumbers ?? []).some(has);
+    validNumber(offer.manufacturerNumber) ||
+    validNumber(offer.oemNumber) ||
+    (offer.alternateNumbers ?? []).some(validNumber);
+  errors.push(...partNumberErrors(offer));
   if (!anyNumber && !offer.noVisibleNumber)
     errors.push('at least one number is required, or declare no visible number');
   const photos = offer.photos ?? [];

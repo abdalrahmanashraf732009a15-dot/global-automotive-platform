@@ -152,14 +152,24 @@ export function SellPartForm({
       const data = new FormData(formRef.current);
       const snapshot: Record<string, string> = {};
       for (const key of [
+        'dealerName',
+        'dealerCity',
         'marketName',
         'manufacturer',
         'partModel',
         'manufacturerNumber',
         'oemNumber',
+        'alternateNumbers',
+        'countryOfOrigin',
+        'manufactureYear',
+        'otherFitments',
+        'notes',
+        'description',
         'quantity',
         'priceAmount',
         'saleCity',
+        'deliveryNote',
+        'warranty',
         'contactPhone',
         'contactWhatsapp',
       ]) {
@@ -381,6 +391,11 @@ export function SellPartForm({
                 }
               />
             </label>
+            {fitments.length > 1 ? (
+              <button type="button" onClick={() => setFitments(fitments.filter((_, j) => j !== i))}>
+                {t('removeCar')}
+              </button>
+            ) : null}
           </div>
         ))}
         <button
@@ -606,21 +621,81 @@ export function SellPartForm({
           <dt>{t('type')}</dt>
           <dd>{type ? (locale === 'ar' ? type.nameAr : type.nameEn) : typeCode}</dd>
           <dt>{t('fitments')}</dt>
-          <dd>{fitments.map((f) => `${f.carBrand} ${f.carModel}`).join('، ')}</dd>
+          <dd>
+            <ul>
+              {fitments.map((f, i) => (
+                <li key={i}>
+                  {[
+                    `${f.carBrand} ${f.carModel}`.trim(),
+                    f.yearFrom || f.yearTo ? `${f.yearFrom || '…'}–${f.yearTo || '…'}` : '',
+                    f.generation,
+                    f.engine,
+                    f.trim,
+                    f.mountingPosition,
+                    f.isExclusion ? t('exclusion') : '',
+                    f.sourceNote,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </li>
+              ))}
+            </ul>
+          </dd>
+          {type && Object.entries(guided).some(([, v]) => v.trim()) ? (
+            <>
+              <dt>{t('guidedFields')}</dt>
+              <dd>
+                {type.guidedFields
+                  .filter((g) => guided[g.key]?.trim())
+                  .map((g) => `${locale === 'ar' ? g.labelAr : g.labelEn}: ${guided[g.key]}`)
+                  .join(' · ')}
+              </dd>
+            </>
+          ) : null}
           <dt>{t('photosTitle')}</dt>
-          <dd>{photos.filter((p) => p.url.trim()).length}</dd>
+          <dd>
+            {photos.filter((p) => p.url.trim()).length}
+            {photos.some((p) => p.url.trim())
+              ? ` (${photos
+                  .filter((p) => p.url.trim())
+                  .map((p) =>
+                    t(
+                      (
+                        {
+                          full: 'photoFull',
+                          label: 'photoLabel',
+                          mounting: 'photoMounting',
+                          defect: 'photoDefect',
+                          other: 'photoOther',
+                        } as const
+                      )[p.kind as 'full'] ?? 'photoOther',
+                    ),
+                  )
+                  .join('، ')})`
+              : ''}
+          </dd>
           <dt>{t('condition')}</dt>
           <dd>{t(condition)}</dd>
           {(
             [
+              'dealerName',
+              'dealerCity',
               'marketName',
               'manufacturer',
               'partModel',
               'manufacturerNumber',
               'oemNumber',
+              'alternateNumbers',
+              'countryOfOrigin',
+              'manufactureYear',
+              'otherFitments',
+              'notes',
+              'description',
               'quantity',
               'priceAmount',
               'saleCity',
+              'deliveryNote',
+              'warranty',
               'contactPhone',
               'contactWhatsapp',
             ] as const

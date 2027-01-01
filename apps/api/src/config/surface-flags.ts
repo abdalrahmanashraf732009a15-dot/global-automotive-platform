@@ -1,23 +1,24 @@
 import { CanActivate, ForbiddenException, Injectable } from '@nestjs/common';
 
 /**
- * Branch-review surface flags (reviewer decision, 2026-12-31) — the API half
+ * Expanded first-launch surface flags (reviewer decisions, 2026-12-31 and 2027-01-01) — the API half
  * of `apps/web/src/lib/surface-flags.ts`, with the same semantics so the two
  * sides cannot disagree:
  *
- *   - closed by default (no variable, or any value other than `open`);
- *   - open only where the deployment explicitly sets its variable to `open`
- *     (a branch preview / local review), and
- *   - hard-closed on a production deployment (`VERCEL_ENV=production`,
- *     `GAP_PHASE=public`, or an undeclared `NODE_ENV=production` runtime)
- *     whatever the variable says, until the review,
- *     merge and publish decision opens it deliberately.
+ *   - account, garage and community viewer are complete authenticated
+ *     surfaces in the expanded first launch (API ownership checks, community
+ *     moderation, no photo-storage dependency);
+ *   - every surface is closed by default and opens only on its explicit
+ *     `open` variable;
+ *   - those three may open in production only on a recognised,
+ *     non-contradictory production declaration plus the explicit variable;
+ *     an undeclared or misspelled production runtime stays closed.
  *
  * The web UI hiding a surface is never the only lock: every endpoint behind
  * one of these flags refuses here too, so production cannot be reached by
  * calling the API directly.
  *
- * Community, part and admin vehicle-media uploads are in the same branch-review class by the
+ * Community, part and admin vehicle-media uploads remain storage-gated by the
  * reviewer's storage decision: the only driver today is temporary local
  * disk, which is not durable production storage. Upload therefore stays
  * hard-closed in production — whatever its variable says — until a free
@@ -43,6 +44,20 @@ const ENV_OF: Record<SurfaceName, string> = {
 };
 
 export type FlagEnv = Record<string, string | undefined>;
+
+/** Complete authenticated surfaces admitted to the expanded first launch. */
+const PRODUCTION_LAUNCHABLE: ReadonlySet<SurfaceName> = new Set([
+  'account',
+  'garage',
+  'communityViewer',
+]);
+
+/** Uploads stay hard-closed in production until durable storage is proven. */
+const STORAGE_GATED: ReadonlySet<SurfaceName> = new Set([
+  'communityPhotoUpload',
+  'partPhotoUpload',
+  'adminMediaUpload',
+]);
 
 /**
  * True on a deployment that serves the public production site.
@@ -71,6 +86,23 @@ export function isProductionDeployment(env: FlagEnv): boolean {
   return (env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 }
 
+/**
+ * A production declaration clear enough to admit a launchable surface when
+ * its own variable is also explicitly open. Contradictory, unknown or absent
+ * declarations fail closed; `NODE_ENV=production` alone is not a launch
+ * decision.
+ */
+export function isRecognisedProductionDeployment(env: FlagEnv): boolean {
+  const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
+  const phase = (env.GAP_PHASE ?? '').trim().toLowerCase();
+  const knownVercel = ['', 'production', 'preview', 'development'].includes(vercelEnv);
+  const knownPhase = ['', 'public', 'private', 'preview'].includes(phase);
+  if (!knownVercel || !knownPhase) return false;
+  if (vercelEnv === 'preview' || vercelEnv === 'development') return false;
+  if (phase === 'private' || phase === 'preview') return false;
+  return vercelEnv === 'production' || phase === 'public';
+}
+
 /** A deployment explicitly declared as preview/private branch review. */
 export function isDeclaredReviewDeployment(env: FlagEnv): boolean {
   const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
@@ -82,8 +114,7 @@ export function isDeclaredReviewDeployment(env: FlagEnv): boolean {
 }
 
 /**
- * Public registration follows the same production lock as the branch-review
- * surfaces: it may open only on an explicitly opened non-production
+ * Public registration remains production-locked: it may open only on an explicitly opened non-production
  * deployment, never in production by environment variable alone.
  */
 export function publicRegistrationOpen(env: FlagEnv = process.env): boolean {
@@ -91,10 +122,14 @@ export function publicRegistrationOpen(env: FlagEnv = process.env): boolean {
   return (env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open';
 }
 
-/** Whether a branch-review surface may answer in this deployment. */
+/** Whether a surface may answer in this deployment. */
 export function surfaceOpen(surface: SurfaceName, env: FlagEnv = process.env): boolean {
-  if (isProductionDeployment(env)) return false;
-  return (env[ENV_OF[surface]] ?? '').trim().toLowerCase() === 'open';
+  if ((env[ENV_OF[surface]] ?? '').trim().toLowerCase() !== 'open') return false;
+  if (STORAGE_GATED.has(surface) && isProductionDeployment(env)) return false;
+  if (PRODUCTION_LAUNCHABLE.has(surface) && isProductionDeployment(env)) {
+    return isRecognisedProductionDeployment(env);
+  }
+  return !isProductionDeployment(env);
 }
 
 /**

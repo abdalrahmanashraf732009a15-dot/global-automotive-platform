@@ -1833,3 +1833,20 @@ asset decision; engine/sound/dimensions need real catalogue linkage the
 licence record forbids asserting from this model; spoiler/mirrors/roof/
 seats need part geometry; exact-head preview proof still required
 before publish. No production hard-close was weakened, no merge/publish.
+
+Final-launch decision (2027-01-01, supersedes staged/expanded first launch):
+the owner and reviewer cancelled every partial launch. VISION launches once,
+complete, at 2,000 distinct models with every documented category/configuration
+and classified spec resolved as verified, derived, not published by source, or
+not applicable; 8 inventoried pictures per model; complete catalogue, studio,
+parts/dealers, workshops, community, account, garage and moderation surfaces;
+storage uploads only on proven free durable storage or explicitly accepted
+closed; green exact-head CI, exact-head Preview visual/moderation proof,
+production facts, backup+restore proof and migrations one per dispatch. The
+single gate list with documented counts and gaps is
+`docs/review/final-launch-gates-2027-01-01.md`. No merge/publish/import or
+production variable change before every gate closes and the reviewer explicitly
+approves after notification. Account/garage/community-viewer code now admits an
+explicit variable only on a recognised production declaration (undeclared
+production stays closed); that code path is for the final launch, not a partial
+launch. Registration and finance remain closed absent a separate decision.

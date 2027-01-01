@@ -5,6 +5,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
+import { frozenCounters } from './import-fixture.mjs';
 
 /**
  * REVIEW-ONLY, SYNTHETIC-LOCAL-ONLY test for model identity (import fix §6).
@@ -121,7 +122,7 @@ function record(id, make, model, overrides = {}) {
 function runImport(records) {
   const dir = mkdtempSync(join(tmpdir(), 'model-fixture-'));
   const file = join(dir, 'cars.json');
-  writeFileSync(file, JSON.stringify({ cars: records }, null, 1));
+  writeFileSync(file, JSON.stringify({ ...frozenCounters(records), cars: records }, null, 1));
   const result = spawnSync(process.execPath, [IMPORTER, file], {
     encoding: 'utf8',
     env: { ...process.env, DATABASE_URL: url },

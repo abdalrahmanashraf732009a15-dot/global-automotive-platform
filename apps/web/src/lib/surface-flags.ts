@@ -1,25 +1,23 @@
 /**
- * Branch-review surface flags (reviewer decision, 2026-12-31).
+ * Expanded first-launch surface flags (reviewer decisions, 2026-12-31 and 2027-01-01).
  *
- * The full account profile, the garage and the community viewer are built on
- * the work branch so the reviewer can open them there, while production stays
- * closed until the review, merge and publish decision is taken. A surface is
- * therefore:
+ * The account profile, garage and community viewer are complete authenticated
+ * surfaces in the expanded first launch: ownership is enforced by the API,
+ * community writes pass moderation, and none of them needs photo storage.
+ * They are therefore:
  *
  *   - closed by default (no variable, or any value other than `open`);
- *   - open only where the deployment explicitly sets its variable to `open`
- *     (a branch preview / local review), and
- *   - hard-closed on a production deployment (`VERCEL_ENV=production`,
- *     `GAP_PHASE=public`, or an undeclared `NODE_ENV=production` runtime)
- *     whatever the variable says, so an environment
- *     mistake cannot publish an unreviewed surface. Opening production later
- *     is a deliberate code change taken with the merge/publish decision.
+ *   - open only where the deployment explicitly sets its variable to `open`;
+ *   - in production, open only on a recognised, non-contradictory production
+ *     declaration (`VERCEL_ENV=production` and/or `GAP_PHASE=public`) plus
+ *     that explicit variable. An undeclared or misspelled production runtime
+ *     stays closed, so a copied variable alone cannot publish a surface.
  *
  * Finance is stricter still: it stays closed whatever any variable says
  * until a verified source for prices, rates and instalments exists and a
  * separate decision opens it. No financed figure is ever invented here.
  *
- * Community and part photo uploads follow the branch-review rule by the reviewer's
+ * Community, part and admin-media uploads remain storage-gated by the reviewer's
  * storage decision: today's local-disk driver is temporary, not durable
  * production storage, so upload is hard-closed in production whatever its
  * variable says until a free durable store is proven with supervision,
@@ -54,6 +52,20 @@ const ENV_OF: Record<SurfaceName, string> = {
 
 export type FlagEnv = Record<string, string | undefined>;
 
+/** Complete authenticated surfaces admitted to the expanded first launch. */
+const PRODUCTION_LAUNCHABLE: ReadonlySet<SurfaceName> = new Set([
+  'account',
+  'garage',
+  'communityViewer',
+]);
+
+/** Uploads stay hard-closed in production until durable storage is proven. */
+const STORAGE_GATED: ReadonlySet<SurfaceName> = new Set([
+  'communityPhotoUpload',
+  'partPhotoUpload',
+  'adminMediaUpload',
+]);
+
 /**
  * True on a deployment that serves the public production site.
  *
@@ -81,6 +93,23 @@ export function isProductionDeployment(env: FlagEnv): boolean {
   return (env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 }
 
+/**
+ * A production declaration clear enough to admit a launchable surface when
+ * its own variable is also explicitly open. Contradictory, unknown or absent
+ * declarations fail closed; `NODE_ENV=production` alone is not a launch
+ * decision.
+ */
+export function isRecognisedProductionDeployment(env: FlagEnv): boolean {
+  const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
+  const phase = (env.GAP_PHASE ?? '').trim().toLowerCase();
+  const knownVercel = ['', 'production', 'preview', 'development'].includes(vercelEnv);
+  const knownPhase = ['', 'public', 'private', 'preview'].includes(phase);
+  if (!knownVercel || !knownPhase) return false;
+  if (vercelEnv === 'preview' || vercelEnv === 'development') return false;
+  if (phase === 'private' || phase === 'preview') return false;
+  return vercelEnv === 'production' || phase === 'public';
+}
+
 /** A deployment explicitly declared as preview/private branch review. */
 export function isDeclaredReviewDeployment(env: FlagEnv): boolean {
   const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
@@ -95,13 +124,17 @@ function explicitlyOpen(env: FlagEnv, name: string): boolean {
   return (env[name] ?? '').trim().toLowerCase() === 'open';
 }
 
-/** Whether a branch-review surface may be shown in this deployment. */
+/** Whether a surface may be shown in this deployment. */
 export function surfaceOpen(surface: SurfaceName, env: FlagEnv = process.env): boolean {
   /* Finance: closed until a verified source and a separate decision. No
      environment variable opens it, on any deployment. */
   if (surface === 'finance') return false;
-  if (isProductionDeployment(env)) return false;
-  return explicitlyOpen(env, ENV_OF[surface]);
+  if (!explicitlyOpen(env, ENV_OF[surface])) return false;
+  if (STORAGE_GATED.has(surface) && isProductionDeployment(env)) return false;
+  if (PRODUCTION_LAUNCHABLE.has(surface) && isProductionDeployment(env)) {
+    return isRecognisedProductionDeployment(env);
+  }
+  return !isProductionDeployment(env);
 }
 
 /** Whether public registration is open (mirrors the API switch). */

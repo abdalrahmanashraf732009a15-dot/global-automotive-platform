@@ -21,7 +21,9 @@ describe('VDV API and PostgreSQL approval guard', () => {
     app = await createApp();
     service = app.get(VdvService);
     actor = (
-      await db.query(`INSERT INTO users (email) VALUES ('vdv-reviewer@example.test') RETURNING id`)
+      await db.query(
+        `INSERT INTO users (email, status) VALUES ('vdv-reviewer@example.test', 'active') RETURNING id`,
+      )
     ).rows[0].id;
     await db.query(
       `INSERT INTO user_roles (user_id, role_id)
@@ -39,6 +41,7 @@ describe('VDV API and PostgreSQL approval guard', () => {
       `UPDATE vehicle_configurations SET verification_status = 'unverified', verified_by = NULL, verified_at = NULL WHERE id = $1 AND verification_status = 'verified'`,
       [config],
     );
+    await db.query('DELETE FROM user_roles WHERE user_id = $1', [actor]);
     await db.query('DELETE FROM users WHERE id = $1', [actor]);
     await db.end();
     await app.close();
@@ -95,6 +98,21 @@ describe('VDV API and PostgreSQL approval guard', () => {
     }
   });
 
+  it('service refuses a missing or blank reason before querying (0073)', async () => {
+    const dbSpy = jest.spyOn(app.get(Db), 'query');
+    try {
+      await expect(
+        service.approveVerified('vehicle_configurations', config, 90, actor),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      await expect(
+        service.approveVerified('vehicle_configurations', config, 90, actor, '  '),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(dbSpy).not.toHaveBeenCalled();
+    } finally {
+      dbSpy.mockRestore();
+    }
+  });
+
   it.each([89, null])(
     'PostgreSQL refuses confidence %s with check_violation',
     async (confidence) => {
@@ -122,10 +140,10 @@ describe('VDV API and PostgreSQL approval guard', () => {
 
   it('rejects missing records and requires a real actor', async () => {
     await expect(
-      service.approveVerified('vehicle_configurations', missing, 90, actor),
+      service.approveVerified('vehicle_configurations', missing, 90, actor, 'VDV test'),
     ).rejects.toMatchObject({ code: 'P0002' });
     await expect(
-      service.approveVerified('vehicle_configurations', config, 90, missing),
+      service.approveVerified('vehicle_configurations', config, 90, missing, 'VDV test'),
     ).rejects.toMatchObject({ code: '23503' });
   });
 
@@ -189,7 +207,7 @@ describe('VDV API and PostgreSQL approval guard', () => {
       ),
     ).rejects.toMatchObject({ code: '42501' });
     await expect(
-      service.approveVerified('vehicle_configurations', config, 90, actor),
+      service.approveVerified('vehicle_configurations', config, 90, actor, 'VDV test'),
     ).rejects.toMatchObject({ code: 'P0002' });
   });
 
@@ -218,7 +236,7 @@ describe('VDV API and PostgreSQL approval guard', () => {
         [config],
       );
       await client.query(
-        `SELECT public.fn_approve_verified('vehicle_configurations', $1, 100, $2)`,
+        `SELECT public.fn_approve_verified('vehicle_configurations', $1, 100, $2, 'VDV test')`,
         [config, actor],
       );
       const { rows } = await client.query(

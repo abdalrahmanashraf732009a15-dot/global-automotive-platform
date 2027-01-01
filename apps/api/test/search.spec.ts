@@ -12,12 +12,15 @@ import { createApp, pool, v1 } from './helpers';
  * The seeded catalogue holds five cars (Toyota, Honda, Mazda, Ford) and no
  * Arabic name at all, so the Arabic paths are tested against rows this spec
  * inserts and deletes itself: a BMW brand with a Latin name, a Chery brand whose
- * only Arabic name is a translation row, and one published product. No vehicle
- * configuration is inserted, so the counts other specs assert stay untouched.
+ * only Arabic name is a translation row, and one published product. Since 0063
+ * brand/model search only answers for a brand/model carrying an active trim and
+ * configuration, each fixture brand gets one active configuration chain, removed
+ * again in afterAll so the counts other specs assert stay untouched.
  */
 describe('search', () => {
   let app: INestApplication;
   let db: Pool;
+  const fixtureChains: { year: string; trim: string; engine: string; engineConfig: string }[] = [];
   const ids = {
     bmwManufacturer: randomUUID(),
     bmwBrand: randomUUID(),
@@ -26,10 +29,13 @@ describe('search', () => {
        one stored with spaces, so each direction is proved on its own row. */
     dashManufacturer: randomUUID(),
     dashBrand: randomUUID(),
+    dashModel: randomUUID(),
     spaceManufacturer: randomUUID(),
     spaceBrand: randomUUID(),
+    spaceModel: randomUUID(),
     cheryManufacturer: randomUUID(),
     cheryBrand: randomUUID(),
+    cheryModel: randomUUID(),
     productBrand: randomUUID(),
     productCategory: randomUUID(),
     product: randomUUID(),
@@ -62,6 +68,10 @@ describe('search', () => {
     await db.query(
       `INSERT INTO brands (id, manufacturer_id, name, slug) VALUES ($1,$2,'Chery','wp4-chery-brand')`,
       [ids.cheryBrand, ids.cheryManufacturer],
+    );
+    await db.query(
+      `INSERT INTO vehicle_models (id, brand_id, name, slug, status) VALUES ($1,$2,'Tiggo','wp4-tiggo','published')`,
+      [ids.cheryModel, ids.cheryBrand],
     );
     /* The only Arabic name Chery has: a translation row. "شيري" is not in the
        synonym dictionary, so finding this brand proves the translations path. */
@@ -113,6 +123,40 @@ describe('search', () => {
        VALUES ('brand',$1,'name','ar','سبيس ستور')`,
       [ids.spaceBrand],
     );
+    /* One active configuration per fixture model (0063/0070 gate): production
+       year without a generation, active trim, active unverified configuration. */
+    for (const [modelId, code] of [
+      [ids.bmwModel, 'WP4BMW'],
+      [ids.cheryModel, 'WP4CHERY'],
+      [ids.dashModel, 'WP4DASH'],
+      [ids.spaceModel, 'WP4SPACE'],
+    ] as const) {
+      const year = randomUUID();
+      const trim = randomUUID();
+      const engine = randomUUID();
+      const engineConfig = randomUUID();
+      fixtureChains.push({ year, trim, engine, engineConfig });
+      await db.query(
+        `INSERT INTO production_years (id, generation_id, generation_status, model_id, market_id, model_year)
+         SELECT $1, NULL, 'missing', $2, id, 2025 FROM markets LIMIT 1`,
+        [year, modelId],
+      );
+      await db.query(
+        `INSERT INTO trims (id, production_year_id, name, lifecycle) VALUES ($1,$2,'Base','active')`,
+        [trim, year],
+      );
+      await db.query(`INSERT INTO engines (id, engine_code) VALUES ($1,$2)`, [engine, code]);
+      await db.query(`INSERT INTO engine_configurations (id, engine_id) VALUES ($1,$2)`, [
+        engineConfig,
+        engine,
+      ]);
+      await db.query(
+        `INSERT INTO vehicle_configurations
+           (trim_id, engine_configuration_id, content_level, verification_status, lifecycle)
+         VALUES ($1,$2,1,'unverified','active')`,
+        [trim, engineConfig],
+      );
+    }
     await db.query(
       `INSERT INTO data_sources (id, name, url)
        VALUES ('40000000-0000-0000-0000-0000000000aa','WP4 fixture source','https://example.test/wp4-fixture')`,
@@ -145,7 +189,16 @@ describe('search', () => {
     await db.query(`DELETE FROM products WHERE id = $1`, [ids.product]);
     await db.query(`DELETE FROM product_categories WHERE id = $1`, [ids.productCategory]);
     await db.query(`DELETE FROM product_brands WHERE id = $1`, [ids.productBrand]);
-    await db.query(`DELETE FROM vehicle_models WHERE id = $1`, [ids.bmwModel]);
+    for (const chain of fixtureChains) {
+      await db.query(`DELETE FROM vehicle_configurations WHERE trim_id = $1`, [chain.trim]);
+      await db.query(`DELETE FROM trims WHERE id = $1`, [chain.trim]);
+      await db.query(`DELETE FROM production_years WHERE id = $1`, [chain.year]);
+      await db.query(`DELETE FROM engine_configurations WHERE id = $1`, [chain.engineConfig]);
+      await db.query(`DELETE FROM engines WHERE id = $1`, [chain.engine]);
+    }
+    await db.query(`DELETE FROM vehicle_models WHERE id = ANY($1::uuid[])`, [
+      [ids.bmwModel, ids.cheryModel, ids.dashModel, ids.spaceModel],
+    ]);
     await db.query(`DELETE FROM brands WHERE id = ANY($1::uuid[])`, [
       [ids.bmwBrand, ids.cheryBrand, ids.dashBrand, ids.spaceBrand],
     ]);
@@ -434,7 +487,8 @@ describe('search', () => {
     const res = await search('سيارة').expect(200);
     expect(res.body.concepts).toContain('vehicle');
     const vehicles = res.body.items.filter((i: { kind: string }) => i.kind === 'vehicle');
-    expect(vehicles.length).toBe(5);
+    /* Five seeded cars plus the four fixture configurations above. */
+    expect(vehicles.length).toBe(9);
   });
 
   it('answers a parts query with published parts only when the part concept is present', async () => {

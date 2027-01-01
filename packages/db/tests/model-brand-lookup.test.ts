@@ -54,6 +54,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { frozenCounters } from './import-fixture.mjs';
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -511,7 +512,7 @@ if (!databaseUrl) {
     row.model = model;
     const dir = mkdtempSync(join(tmpdir(), 'cars-pass-fixture-'));
     const file = join(dir, 'cars.json');
-    writeFileSync(file, JSON.stringify({ cars: [row] }));
+    writeFileSync(file, JSON.stringify({ ...frozenCounters([row]), cars: [row] }));
     return file;
   }
 

@@ -329,7 +329,7 @@ test('the ci.yml database job runs test:db against a postgres:16 service', () =>
   // unwiring any of them must fail here instead of silently staying green.
   for (const command of [
     'pnpm --filter @gap/db test',
-    'node --test packages/db/tests/*.test.mjs',
+    'node packages/db/scripts/run-db-tests.mjs',
     'pnpm test:backup',
   ]) {
     assert.ok(databaseJob.includes(`run: ${command}`), `database job never runs ${command}`);
@@ -370,4 +370,41 @@ test('every database-job step that runs model-brand-lookup carries the service i
       'a step running model-brand-lookup does not pass the service network',
     );
   }
+});
+
+test('every job that builds or starts the web app declares GAP_PHASE=private', () => {
+  // `next start` sets NODE_ENV=production, and the web phase gate
+  // (apps/web/src/instrumentation.ts) refuses a production process that
+  // never declared its phase: the axe, admin-e2e and accessibility jobs
+  // answered /ar with 500 for exactly that. CI serves localhost only, so
+  // the declaration is GAP_PHASE=private (the internal-demo phase the gate
+  // allows on a localhost origin) - never public/preview, which would
+  // demand a licensed-assets flag or a Vercel preview deployment.
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))
+    .sort();
+  let webJobs = 0;
+  for (const file of files) {
+    const text = readFileSync(new URL(file, dir), 'utf8');
+    const jobsBlock = text.split(/^jobs:$/m)[1] ?? '';
+    const jobStarts = [...jobsBlock.matchAll(/^ {2}([a-z0-9-]+):$/gm)];
+    for (let i = 0; i < jobStarts.length; i += 1) {
+      const start = jobStarts[i].index;
+      const end = i + 1 < jobStarts.length ? jobStarts[i + 1].index : jobsBlock.length;
+      const block = jobsBlock.slice(start, end);
+      if (!/pnpm --filter @gap\/web (?:build|start)\b/.test(block)) continue;
+      webJobs += 1;
+      const envBlock = block.split(/^ {4}steps:$/m)[0];
+      assert.match(
+        envBlock,
+        /^ {6}GAP_PHASE:\s*private\s*$/m,
+        `${file} job ${jobStarts[i][1]} builds/starts the web app without GAP_PHASE=private in its job env`,
+      );
+    }
+  }
+  assert.ok(
+    webJobs >= 4,
+    `only ${webJobs} web build/start jobs found, so this test vouches for too little`,
+  );
 });

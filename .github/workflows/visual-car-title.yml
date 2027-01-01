@@ -70,6 +70,12 @@ jobs:
       WEB_BASE: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
       # Recorded in the catalogue manifest, so the receipt names the head that was
       # checked out and the base it will merge into.
       PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}

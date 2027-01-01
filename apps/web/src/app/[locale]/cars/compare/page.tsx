@@ -11,6 +11,7 @@ import PageShell from '@/components/PageShell';
 import { parseCompareIds } from '@/lib/car-actions';
 import { surfaceOpen } from '@/lib/surface-flags';
 import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
+import { StateBlock } from '@/components/StateBlock';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -46,6 +47,7 @@ export default async function Compare({
   const t = await getTranslations('compare');
   const t2 = await getTranslations('car');
   const ui = await getTranslations('ui');
+  const states = await getTranslations('states');
 
   const display = await displayState();
   /* One row per car, from the API: the same record the grid and the car page
@@ -63,7 +65,12 @@ export default async function Compare({
       ? null
       : (resolveSpecLabel(specLabel(kind, value, locale === 'ar' ? 'ar' : 'en'), ui)?.text ??
         value);
-  const items = (await getAllVehicles()).map((v) => {
+  let catalogueUnavailable = false;
+  const vehicles = await getAllVehicles().catch(() => {
+    catalogueUnavailable = true;
+    return [];
+  });
+  const items = vehicles.map((v) => {
     const item = toCatalogueItem(v, display);
     return {
       ...item,
@@ -101,77 +108,91 @@ export default async function Compare({
       </nav>
       <h1>{t('title')}</h1>
       <p className="page-lede">{t('lede')}</p>
-      <CompareBoard
-        locale={locale}
-        items={items}
-        initialPicked={parseCompareIds(
-          ids,
-          items.map((item) => item.id),
-        )}
-        popular={popular}
-        rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
-        garageOpen={surfaceOpen('garage')}
-        labels={{
-          selected: t.raw('selectedTemplate') as string,
-          highlight: t('highlight'),
-          clear: t('clear'),
-          empty: t('empty'),
-          add: t('addVehicle'),
-          addHint: t('addHint'),
-          remove: t('remove'),
-          upTo: t('upTo'),
-          needTwo: t('needTwo'),
-          noDifferences: t('noDifferences'),
-          popular: t('popular'),
-          share: t('share'),
-          print: t('print'),
-          copied: t('copied'),
-          best: t('best'),
-          garage: t2('addGarage'),
-          financed: t('financed'),
-          actionNote: t('actionNote'),
-          financeNote: t('financeNote'),
-          garageNote: t('garageCompareNote'),
-          garageOpenNote: t2('garageOpenNote'),
-          highlightHint: t('highlightHint'),
-          byMaker: t.raw('byMaker') as string,
-          actions: t('actions'),
-          sections: {
-            identity: t('identity'),
-            engine: t('performanceEngine'),
-            dimensions: t('dimensionsWeight'),
-          },
-          view: ui('viewDetails'),
-          unavailable: ui('valueUnavailable'),
-          fields: [
-            { label: t2('engine'), key: 'engineName' },
-            { label: t2('power'), key: 'powerHp' },
-            { label: t2('powerKw'), key: 'powerKw' },
-            { label: t2('torque'), key: 'torqueNm' },
-            { label: t2('displacement'), key: 'displacementCc' },
-            { label: t2('cylinders'), key: 'cylinders' },
-            { label: t2('fuel'), key: 'fuelType' },
-            { label: t2('electrification'), key: 'electrification' },
-            { label: t2('transmission'), key: 'transmission' },
-            { label: t2('gears'), key: 'transmissionGears' },
-            { label: t2('drivetrain'), key: 'drivetrain' },
-            { label: ui('specZeroToHundred'), key: 'zeroToHundred' },
-            { label: t2('topSpeed'), key: 'topSpeedKmh' },
-            { label: t2('length'), key: 'lengthMm' },
-            { label: t2('widthBody'), key: 'widthBodyMm' },
-            { label: t2('widthMirrors'), key: 'widthWithMirrorsMm' },
-            { label: t2('height'), key: 'heightMm' },
-            { label: t2('wheelbase'), key: 'wheelbaseMm' },
-            { label: t2('seats'), key: 'seats' },
-            { label: t2('doors'), key: 'doors' },
-            { label: t2('year'), key: 'year' },
-            { label: t2('trim'), key: 'trim' },
-            { label: t2('body'), key: 'bodyStyle' },
-            { label: t2('bodySubtype'), key: 'bodySubtype' },
-            { label: t2('segment'), key: 'segment' },
-          ],
-        }}
-      />
+      {catalogueUnavailable ? (
+        <StateBlock
+          kind="unavailable"
+          title={states('unavailableTitle')}
+          body={states('unavailableBody')}
+          hint={states('unavailableHint')}
+          actions={
+            <Link className="btn primary" href={`/${locale}/cars/compare`}>
+              {states('retry')}
+            </Link>
+          }
+        />
+      ) : (
+        <CompareBoard
+          locale={locale}
+          items={items}
+          initialPicked={parseCompareIds(
+            ids,
+            items.map((item) => item.id),
+          )}
+          popular={popular}
+          rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
+          garageOpen={surfaceOpen('garage')}
+          labels={{
+            selected: t.raw('selectedTemplate') as string,
+            highlight: t('highlight'),
+            clear: t('clear'),
+            empty: t('empty'),
+            add: t('addVehicle'),
+            addHint: t('addHint'),
+            remove: t('remove'),
+            upTo: t('upTo'),
+            needTwo: t('needTwo'),
+            noDifferences: t('noDifferences'),
+            popular: t('popular'),
+            share: t('share'),
+            print: t('print'),
+            copied: t('copied'),
+            best: t('best'),
+            garage: t2('addGarage'),
+            financed: t('financed'),
+            actionNote: t('actionNote'),
+            financeNote: t('financeNote'),
+            garageNote: t('garageCompareNote'),
+            garageOpenNote: t2('garageOpenNote'),
+            highlightHint: t('highlightHint'),
+            byMaker: t.raw('byMaker') as string,
+            actions: t('actions'),
+            sections: {
+              identity: t('identity'),
+              engine: t('performanceEngine'),
+              dimensions: t('dimensionsWeight'),
+            },
+            view: ui('viewDetails'),
+            unavailable: ui('valueUnavailable'),
+            fields: [
+              { label: t2('engine'), key: 'engineName' },
+              { label: t2('power'), key: 'powerHp' },
+              { label: t2('powerKw'), key: 'powerKw' },
+              { label: t2('torque'), key: 'torqueNm' },
+              { label: t2('displacement'), key: 'displacementCc' },
+              { label: t2('cylinders'), key: 'cylinders' },
+              { label: t2('fuel'), key: 'fuelType' },
+              { label: t2('electrification'), key: 'electrification' },
+              { label: t2('transmission'), key: 'transmission' },
+              { label: t2('gears'), key: 'transmissionGears' },
+              { label: t2('drivetrain'), key: 'drivetrain' },
+              { label: ui('specZeroToHundred'), key: 'zeroToHundred' },
+              { label: t2('topSpeed'), key: 'topSpeedKmh' },
+              { label: t2('length'), key: 'lengthMm' },
+              { label: t2('widthBody'), key: 'widthBodyMm' },
+              { label: t2('widthMirrors'), key: 'widthWithMirrorsMm' },
+              { label: t2('height'), key: 'heightMm' },
+              { label: t2('wheelbase'), key: 'wheelbaseMm' },
+              { label: t2('seats'), key: 'seats' },
+              { label: t2('doors'), key: 'doors' },
+              { label: t2('year'), key: 'year' },
+              { label: t2('trim'), key: 'trim' },
+              { label: t2('body'), key: 'bodyStyle' },
+              { label: t2('bodySubtype'), key: 'bodySubtype' },
+              { label: t2('segment'), key: 'segment' },
+            ],
+          }}
+        />
+      )}
     </PageShell>
   );
 }

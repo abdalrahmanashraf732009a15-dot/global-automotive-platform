@@ -27,7 +27,13 @@ describe('builds compare', () => {
   const modelIds: string[] = [];
   const buildIds: string[] = [];
 
+  const savedGarageEnv = process.env.VISION_GARAGE;
+
   beforeAll(async () => {
+    /* Saved builds sit behind the garage surface (closed by default); open it
+       explicitly for this non-production suite, as the contract suite does.
+       The closed 403 is proven in the contract/store-hidden suites. */
+    process.env.VISION_GARAGE = 'open';
     app = await createApp();
     db = pool();
     const ownerId = await createUser(db, 's04-compare-owner@example.test', PW);
@@ -92,6 +98,8 @@ describe('builds compare', () => {
     await db.query('DELETE FROM vehicle_3d_models WHERE id = ANY($1::uuid[])', [modelIds]);
     await db.end();
     await app.close();
+    if (savedGarageEnv === undefined) delete process.env.VISION_GARAGE;
+    else process.env.VISION_GARAGE = savedGarageEnv;
   });
 
   const get = (path: string, token?: string) => {

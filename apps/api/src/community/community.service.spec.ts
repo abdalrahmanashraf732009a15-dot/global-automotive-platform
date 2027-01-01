@@ -257,12 +257,20 @@ describe('CommunityService', () => {
       expect(params).toEqual([2, 0, 'u1']);
     });
 
-    it('stays closed in production even when the variable says open', async () => {
+    it('opens recognised production, but stays closed when production is undeclared', async () => {
       process.env.VISION_COMMUNITY_VIEWER = 'open';
       process.env.VERCEL_ENV = 'production';
+      process.env.GAP_PHASE = 'public';
       await svc.feed('new', 2, 0, 'u1');
-      const [sql] = calls.at(-2) as [string, unknown[]];
-      expect(sql).not.toContain('author_name');
+      const [recognisedSql] = calls.at(-2) as [string, unknown[]];
+      expect(recognisedSql).toContain('author_name');
+
+      delete process.env.VERCEL_ENV;
+      delete process.env.GAP_PHASE;
+      process.env.NODE_ENV = 'production';
+      await svc.feed('new', 2, 0, 'u1');
+      const [undeclaredSql] = calls.at(-2) as [string, unknown[]];
+      expect(undeclaredSql).not.toContain('author_name');
     });
 
     it('unlikes and unsaves for the caller only', async () => {

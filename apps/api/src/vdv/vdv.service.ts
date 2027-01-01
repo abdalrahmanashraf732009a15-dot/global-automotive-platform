@@ -52,6 +52,11 @@ export class VdvService {
     ) {
       throw new BadRequestException('Confidence must be an integer from 90 to 100');
     }
+    /* 0073: the database door refuses an approval with no reason; refuse it
+       here too, before querying, so the caller hears it from the API. */
+    if (!reason || reason.trim() === '') {
+      throw new BadRequestException('A reason is required to mark a row verified');
+    }
     await this.db.query('SELECT public.fn_approve_verified($1, $2, $3, $4, $5)', [
       table,
       id,

@@ -8,7 +8,7 @@ import {
 } from '../src/lib/surface-flags.ts';
 import { garageAddHref, garageAddId, garageAddQuery } from '../src/lib/garage-link.ts';
 
-test('branch-review surfaces are closed by default', () => {
+test('expanded-launch surfaces are closed by default', () => {
   assert.equal(surfaceOpen('account', {}), false);
   assert.equal(surfaceOpen('garage', {}), false);
   assert.equal(surfaceOpen('communityViewer', {}), false);
@@ -42,7 +42,7 @@ test('a surface opens only where its variable is exactly open', () => {
   assert.equal(surfaceOpen('communityPhotoUpload', { VISION_COMMUNITY_VIEWER: 'open' }), false);
 });
 
-test('production is hard-closed whatever the variables say', () => {
+test('expanded launch opens only recognised production; storage stays hard-closed', () => {
   const open = {
     VISION_ACCOUNT: 'open',
     VISION_GARAGE: 'open',
@@ -51,9 +51,22 @@ test('production is hard-closed whatever the variables say', () => {
     VISION_PART_PHOTO_UPLOAD: 'open',
     VISION_ADMIN_MEDIA_UPLOAD: 'open',
   };
-  assert.equal(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' }), false);
-  assert.equal(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' }), false);
-  assert.equal(surfaceOpen('communityViewer', { ...open, VERCEL_ENV: 'production' }), false);
+  assert.equal(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' }), true);
+  assert.equal(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' }), true);
+  assert.equal(
+    surfaceOpen('communityViewer', { ...open, VERCEL_ENV: 'production', GAP_PHASE: 'public' }),
+    true,
+  );
+  /* Contradictory or undeclared production declarations fail closed. */
+  assert.equal(
+    surfaceOpen('account', { ...open, VERCEL_ENV: 'production', GAP_PHASE: 'preview' }),
+    false,
+  );
+  assert.equal(
+    surfaceOpen('garage', { ...open, VERCEL_ENV: 'preview', GAP_PHASE: 'public' }),
+    false,
+  );
+  assert.equal(surfaceOpen('communityViewer', { ...open, NODE_ENV: 'production' }), false);
   /* Storage decision: temporary local disk is never production storage. */
   assert.equal(surfaceOpen('communityPhotoUpload', { ...open, VERCEL_ENV: 'production' }), false);
   assert.equal(surfaceOpen('communityPhotoUpload', { ...open, GAP_PHASE: 'public' }), false);
@@ -144,7 +157,11 @@ test('closedSurfaceBody refuses closed surfaces and passes open ones', () => {
     message: 'The garage surface is not open on this deployment',
   });
   assert.equal(
-    closedSurfaceBody('account', { VISION_ACCOUNT: 'open', VERCEL_ENV: 'production' })?.code,
+    closedSurfaceBody('account', { VISION_ACCOUNT: 'open', VERCEL_ENV: 'production' }),
+    null,
+  );
+  assert.equal(
+    closedSurfaceBody('account', { VISION_ACCOUNT: 'open', NODE_ENV: 'production' })?.code,
     'FEATURE_CLOSED',
   );
   assert.equal(closedSurfaceBody('finance', { VISION_FINANCE: 'open' })?.code, 'FEATURE_CLOSED');

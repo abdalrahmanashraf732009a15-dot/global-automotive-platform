@@ -40,6 +40,12 @@ jobs:
       WEB_ORIGIN: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

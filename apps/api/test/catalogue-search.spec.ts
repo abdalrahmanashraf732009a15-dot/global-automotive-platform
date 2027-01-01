@@ -133,48 +133,29 @@ describe('Catalogue filters and order, on the BMW fixture', () => {
     expect(explicit).toEqual(plain);
   });
 
-  it('a fuel value is matched whatever its case, and two spellings stay two values', async () => {
-    /* Three engines carry three spellings on the fixture's own rows: no row is added
-       or removed, so the order this suite states above still holds. The original
-       values go back before the test returns, whatever happened inside it. */
-    const engines = (
-      await db.query<{ id: string; fuel_type: string | null }>(
-        'SELECT id, fuel_type FROM engines ORDER BY id LIMIT 3',
-      )
-    ).rows;
-    expect(engines.length).toBe(3);
-    const spellings = ['Petrol', 'petrol', 'petrol (gasoline)'];
-    const setFuel = async (id: string, value: string | null) =>
-      db.query('UPDATE engines SET fuel_type = $1 WHERE id = $2', [value, id]);
-    try {
-      for (let index = 0; index < engines.length; index += 1) {
-        const engine = engines[index];
-        const spelling = spellings[index];
-        if (!engine || !spelling) continue;
-        await setFuel(engine.id, spelling);
-      }
+  it('a fuel value is matched whatever its case, and only canonical spellings exist', async () => {
+    /* 0064 decision 6: fuel values are canonical in the database
+       (ck_engines_fuel_type), so 'Petrol' and 'petrol (gasoline)' cannot be
+       stored as two spellings of one value. The query side still matches
+       whatever case the reader types, and the facets offer the canonical
+       value once. */
+    const capitalised = await ids('?fuelAny=Petrol&take=100');
+    const lower = await ids('?fuelAny=petrol&take=100');
+    const upper = await ids('?fuelAny=PETROL&take=100');
+    expect(capitalised.length).toBeGreaterThan(0);
+    expect(lower).toEqual(capitalised);
+    expect(upper).toEqual(capitalised);
 
-      const capitalised = await ids('?fuelAny=Petrol&take=100');
-      const lower = await ids('?fuelAny=petrol&take=100');
-      const spelled = await ids(`?fuelAny=${encodeURIComponent('petrol (gasoline)')}&take=100`);
+    const facets = (await request(app.getHttpServer()).get(v1('/catalogue/facets')).expect(200))
+      .body as { fuels: string[] };
+    expect(facets.fuels.filter((value) => value.toLowerCase() === 'petrol')).toEqual(['petrol']);
 
-      /* One choice on the page, two spellings in the records: the same rows. */
-      expect(capitalised.length).toBeGreaterThan(0);
-      expect(lower).toEqual(capitalised);
-      /* A different value is a different choice, never part of the same match. */
-      expect(spelled.length).toBeGreaterThan(0);
-      for (const id of spelled) expect(lower).not.toContain(id);
-
-      /* The facets answer offers the value once, in lowercase, and keeps the other
-         spelling as its own option. */
-      const facets = (await request(app.getHttpServer()).get(v1('/catalogue/facets')).expect(200))
-        .body as { fuels: string[] };
-      expect(facets.fuels.filter((value) => value.toLowerCase() === 'petrol')).toEqual(['petrol']);
-      expect(facets.fuels).toContain('petrol (gasoline)');
-      expect(facets.fuels).not.toContain('Petrol');
-    } finally {
-      for (const engine of engines) await setFuel(engine.id, engine.fuel_type);
-    }
+    /* The schema gate itself: a non-canonical spelling is refused, not stored. */
+    const engine = (await db.query<{ id: string }>('SELECT id FROM engines ORDER BY id LIMIT 1'))
+      .rows[0];
+    await expect(
+      db.query('UPDATE engines SET fuel_type = $1 WHERE id = $2', ['Petrol', engine.id]),
+    ).rejects.toMatchObject({ code: '23514' });
   });
 
   it('the search route answers the same thing twice on the same fixture', async () => {

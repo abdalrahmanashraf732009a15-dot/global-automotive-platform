@@ -132,8 +132,8 @@ class DeletedResponse {
 }
 
 /**
- * My Garage. Behind the garage surface flag: built for branch review,
- * hard-closed in production until the merge/publish decision (see
+ * My Garage. Behind the garage surface flag: an expanded-launch surface,
+ * closed by default and opened only explicitly (see
  * config/surface-flags.ts). Every route is the caller's own garage only.
  */
 @ApiTags('garage')

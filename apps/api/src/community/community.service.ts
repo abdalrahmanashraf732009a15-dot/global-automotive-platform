@@ -37,8 +37,8 @@ export class CommunityService {
   }
 
   /**
-   * The public feed. When the community-viewer surface is open (branch
-   * review only; hard-closed in production) and the caller is signed in,
+   * The public feed. When the community-viewer surface is explicitly open
+   * (expanded launch; recognised production included) and caller signed in,
    * each post also carries its author (only when that profile is public, or
    * the post is the viewer's own) and the viewer's own state — mine, liked,
    * saved, reported — so the page never has to guess after a reload. With

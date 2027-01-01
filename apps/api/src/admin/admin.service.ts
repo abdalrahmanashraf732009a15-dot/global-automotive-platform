@@ -427,8 +427,10 @@ export class AdminService {
          displayed record kept being served under a rejected licence. */
       if (spec.table === 'asset_licenses') {
         await client.query(
-          `UPDATE public.vehicle_images SET status = 'draft', updated_at = now() WHERE license_id = $1`,
-          [id],
+          `UPDATE public.vehicle_images SET status = 'draft', display_status = 'withheld',
+              display_status_reason = 'licence revoked', display_status_updated_at = now(),
+              display_status_updated_by = $2, updated_at = now() WHERE license_id = $1`,
+          [id, actor.id],
         );
         await client.query(
           `UPDATE public.media_assets

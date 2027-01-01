@@ -288,8 +288,10 @@ export class MediaUploadService {
       // published content still uses. Then deprecate the licence. The API's
       // effective content level drops immediately because it is computed live.
       await client.query(
-        `UPDATE vehicle_images SET status = 'draft', updated_at = now() WHERE license_id = $1`,
-        [licId],
+        `UPDATE vehicle_images SET status = 'draft', display_status = 'withheld',
+              display_status_reason = 'licence revoked', display_status_updated_at = now(),
+              display_status_updated_by = $2, updated_at = now() WHERE license_id = $1`,
+        [licId, actorUserId],
       );
       /* display_status too: the web image gates read it (with the
          licence family), not status, so a displayed registry record

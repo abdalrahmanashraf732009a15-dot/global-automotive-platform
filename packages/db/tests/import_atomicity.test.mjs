@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
+import { frozenCounters, seedBrandsModels } from './import-fixture.mjs';
 
 /**
  * REVIEW-ONLY, SYNTHETIC-LOCAL-ONLY test for import atomicity and record identity
@@ -104,8 +105,30 @@ function diff(a, b) {
   return [...keys].filter((k) => a[k] !== b[k]).map((k) => `${k}: ${a[k]} → ${b[k]}`);
 }
 
+/* Every make/model this file imports. The importer refuses a record whose
+   model has no row under its brand, so reset plants them after truncating —
+   including the lock test's 1500 slow models, seeded in one batch. */
+const SEED_RECORDS = [
+  { make: 'Testmake One', model: 'Testmodel One' },
+  { make: 'Testmake One', model: 'Testmodel Two' },
+  { make: 'Testmake Two', model: 'Testmodel Three' },
+  { make: 'Testmake Dup', model: 'Testmodel Dup' },
+  { make: 'Testmake Comp', model: 'Testmodel Comp' },
+  { make: 'Testmake Same', model: 'Testmodel One' },
+  { make: 'Testmake Same', model: 'Testmodel Two' },
+  { make: 'Testmake Lock', model: 'Testmodel Lock' },
+  { make: 'Testmake Lock', model: 'Testmodel Lock Two' },
+  { make: 'Testmake Rerun', model: 'Testmodel One' },
+  { make: 'Testmake Rerun', model: 'Testmodel Two' },
+  ...Array.from({ length: 1500 }, (_, i) => ({
+    make: 'Testmake Slow',
+    model: `Testmodel ${i}`,
+  })),
+];
+
 async function reset(client) {
   await client.query(`TRUNCATE ${IMPORTER_TABLES.join(', ')} RESTART IDENTITY CASCADE`);
+  await seedBrandsModels(client, SEED_RECORDS);
 }
 
 /** A record shaped like the real snapshot, with a synthetic id, make and model. */
@@ -166,7 +189,7 @@ function runImport(file) {
 function fixture(records) {
   const dir = mkdtempSync(join(tmpdir(), 'import-fixture-'));
   const file = join(dir, 'cars.json');
-  writeFileSync(file, JSON.stringify({ cars: records }, null, 1));
+  writeFileSync(file, JSON.stringify({ ...frozenCounters(records), cars: records }, null, 1));
   return file;
 }
 

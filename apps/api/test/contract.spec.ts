@@ -81,6 +81,8 @@ describe('API contract vs apps/api/openapi.json', () => {
   let plainTok: string;
   let plainId: string;
   let presetModelId: string;
+  let presetLicenceId: string;
+  let presetEvidenceId: string;
   let buildModelId: string;
   let buildIds: string[] = [];
 
@@ -115,10 +117,30 @@ describe('API contract vs apps/api/openapi.json', () => {
       'SELECT id FROM generations ORDER BY sort_order LIMIT 1',
     );
     presetModelId = randomUUID();
+    /* Presets serve only a published model under an approved 3D licence. */
+    presetLicenceId = randomUUID();
+    presetEvidenceId = randomUUID();
+    const presetActor = await db.query<{ id: string }>(
+      `SELECT id FROM users WHERE email = 'j7-admin@example.test'`,
+    );
     await db.query(
-      `INSERT INTO vehicle_3d_models (id, generation_id, name, status)
-       VALUES ($1, $2, 'contract test model', 'draft')`,
-      [presetModelId, gen.rows[0].id],
+      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256)
+       VALUES ($1,'k/contract-camera-evidence.pdf','application/pdf',1,repeat('e',64))`,
+      [presetEvidenceId],
+    );
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, evidence_media_asset_id, license_scope)
+       VALUES ($1,'CC-BY-4.0','https://example.test/contract-camera-license','Test author',true,true,'Model by Test author, CC BY 4.0',$2,'3d')`,
+      [presetLicenceId, presetEvidenceId],
+    );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      presetLicenceId,
+      presetActor.rows[0].id,
+    ]);
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name, status, license_id, poly_count)
+       VALUES ($1, $2, 'contract test model', 'published', $3, 250000)`,
+      [presetModelId, gen.rows[0].id, presetLicenceId],
     );
     for (const [code, kind, sort] of [
       ['exterior_front_quarter', 'exterior', 0],
@@ -182,6 +204,10 @@ describe('API contract vs apps/api/openapi.json', () => {
     await db.query('DELETE FROM vehicle_3d_models WHERE id = ANY($1::uuid[])', [
       [presetModelId, buildModelId],
     ]);
+    await db.query('ALTER TABLE asset_licenses DISABLE TRIGGER trg_license_revocation_guard');
+    await db.query('DELETE FROM asset_licenses WHERE id = $1', [presetLicenceId]);
+    await db.query('ALTER TABLE asset_licenses ENABLE TRIGGER trg_license_revocation_guard');
+    await db.query('DELETE FROM media_assets WHERE id = $1', [presetEvidenceId]);
     await db.end();
     await app.close();
   });
@@ -840,11 +866,11 @@ describe('API contract vs apps/api/openapi.json', () => {
         .expect(201);
       check('POST', '/community/posts/{id}/save', 201, saved.body);
 
-      /* Account, garage and community-viewer surfaces are branch-review
-         only and hard-closed in production. Open them explicitly for this
-         non-production contract run (same pattern as photo upload above)
-         so every documented operation is exercised; their closed 403s are
-         proven in the error suite. */
+      /* Account, garage and community-viewer surfaces are expanded-launch
+         surfaces, closed by default and opened only explicitly (recognised
+         production included). Open them for this contract run so every
+         documented operation is exercised; closed 403s are proven in the
+         error suite. */
       const savedSurfaceEnv = {
         account: process.env.VISION_ACCOUNT,
         garage: process.env.VISION_GARAGE,
@@ -1168,7 +1194,7 @@ describe('API contract vs apps/api/openapi.json', () => {
 
     // GET /users/me
     fail('GET', '/users/me', 401, await request(http).get(v1('/users/me')));
-    // A valid token for an account that is no longer active gets USER_NOT_FOUND.
+    // A valid token for an account that is no longer active gets 401 (no documented 404).
     await createUser(db, 'j7-gone@example.test', PW);
     const goneTok = (
       await request(http)
@@ -1178,7 +1204,7 @@ describe('API contract vs apps/api/openapi.json', () => {
         .expect(200)
     ).body.access as string;
     await db.query(`UPDATE users SET status = 'suspended' WHERE email = 'j7-gone@example.test'`);
-    fail('GET', '/users/me', 404, await request(http).get(v1('/users/me')).set(bearer(goneTok)));
+    fail('GET', '/users/me', 401, await request(http).get(v1('/users/me')).set(bearer(goneTok)));
 
     /* Account/garage surfaces: closed by default in this environment, so a
        signed-in caller gets 403 FEATURE_CLOSED and a signed-out caller 401.

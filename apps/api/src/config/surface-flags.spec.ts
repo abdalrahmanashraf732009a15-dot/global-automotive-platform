@@ -7,7 +7,7 @@ import {
   surfaceOpen,
 } from './surface-flags';
 
-describe('surface flags (branch review, production closed)', () => {
+describe('surface flags (expanded launch, storage production-closed)', () => {
   it('are closed by default and for any value other than open', () => {
     expect(surfaceOpen('account', {})).toBe(false);
     expect(surfaceOpen('garage', { VISION_GARAGE: 'closed' })).toBe(false);
@@ -36,7 +36,7 @@ describe('surface flags (branch review, production closed)', () => {
     expect(surfaceOpen('communityPhotoUpload', { VISION_COMMUNITY_VIEWER: 'open' })).toBe(false);
   });
 
-  it('are hard-closed in production whatever the variables say', () => {
+  it('open recognised production only for launchable surfaces; storage stays hard-closed', () => {
     const open = {
       VISION_ACCOUNT: 'open',
       VISION_GARAGE: 'open',
@@ -45,9 +45,18 @@ describe('surface flags (branch review, production closed)', () => {
       VISION_PART_PHOTO_UPLOAD: 'open',
       VISION_ADMIN_MEDIA_UPLOAD: 'open',
     };
-    expect(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' })).toBe(false);
-    expect(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' })).toBe(false);
-    expect(surfaceOpen('communityViewer', { ...open, VERCEL_ENV: 'production' })).toBe(false);
+    expect(surfaceOpen('account', { ...open, VERCEL_ENV: 'production' })).toBe(true);
+    expect(surfaceOpen('garage', { ...open, GAP_PHASE: 'public' })).toBe(true);
+    expect(
+      surfaceOpen('communityViewer', { ...open, VERCEL_ENV: 'production', GAP_PHASE: 'public' }),
+    ).toBe(true);
+    expect(
+      surfaceOpen('account', { ...open, VERCEL_ENV: 'production', GAP_PHASE: 'preview' }),
+    ).toBe(false);
+    expect(surfaceOpen('garage', { ...open, VERCEL_ENV: 'preview', GAP_PHASE: 'public' })).toBe(
+      false,
+    );
+    expect(surfaceOpen('communityViewer', { ...open, NODE_ENV: 'production' })).toBe(false);
     /* Storage decision: no variable adopts temporary local disk as
        production storage for community photos. */
     expect(surfaceOpen('communityPhotoUpload', { ...open, VERCEL_ENV: 'production' })).toBe(false);

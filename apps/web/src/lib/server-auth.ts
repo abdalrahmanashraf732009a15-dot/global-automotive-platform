@@ -78,16 +78,21 @@ export async function refreshSession(): Promise<boolean> {
   } catch {
     address = null;
   }
-  const res = await fetch(refreshUrl, {
-    method: 'POST',
-    headers: {
-      ...(address ? { 'X-Forwarded-For': address } : {}),
-      Cookie: `gap_rt=${encodeURIComponent(rt)}`,
-      ...(await trustedSourceHeaders(refreshUrl)),
-    },
-    ...apiRequestPolicy(process.env),
-    cache: 'no-store',
-  });
+  let res: Response;
+  try {
+    res = await fetch(refreshUrl, {
+      method: 'POST',
+      headers: {
+        ...(address ? { 'X-Forwarded-For': address } : {}),
+        Cookie: `gap_rt=${encodeURIComponent(rt)}`,
+        ...(await trustedSourceHeaders(refreshUrl)),
+      },
+      ...apiRequestPolicy(process.env),
+      cache: 'no-store',
+    });
+  } catch {
+    return false;
+  }
   if (!res.ok) return false;
   const body = (await res.json()) as { access?: string };
   if (!body.access) return false;
@@ -121,9 +126,13 @@ export async function apiWithAuth(path: string, init: RequestInit = {}): Promise
       headers.set(name, value);
     return fetch(url, { ...init, headers, ...apiRequestPolicy(process.env), cache: 'no-store' });
   };
-  let res = await call();
-  if (res.status === 401 && (await refreshSession())) res = await call();
-  return res;
+  try {
+    let res = await call();
+    if (res.status === 401 && (await refreshSession())) res = await call();
+    return res;
+  } catch {
+    return Response.json({ message: 'API unavailable' }, { status: 502 });
+  }
 }
 
 export function csrfOk(req: Request): boolean {

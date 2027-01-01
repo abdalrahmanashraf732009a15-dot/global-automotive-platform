@@ -1,4 +1,12 @@
-import { Body, Controller, Get, NotFoundException, Patch, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Patch,
+  Req,
+  UnauthorizedException,
+  UseGuards,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -99,11 +107,14 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOkResponse({ type: MeResponse })
-  @ApiErrors(401, 404)
+  @ApiErrors(401)
   async me(@Req() req: AuthedRequest): Promise<MeResponse> {
     const user = await this.users.findById(req.user.sub);
+    /* A suspended or deleted account behind a still-valid token is an
+       authentication failure (401), not a missing resource: the documented
+       contract carries no 404 for /users/me. */
     if (!user || user.status !== 'active')
-      throw new NotFoundException({ code: 'USER_NOT_FOUND', message: 'User not found' });
+      throw new UnauthorizedException({ code: 'USER_NOT_ACTIVE', message: 'User is not active' });
     return {
       id: user.id,
       email: user.email,
@@ -113,9 +124,9 @@ export class UsersController {
   }
 
   /**
-   * The account page's profile. Behind the account surface flag: built for
-   * branch review, hard-closed in production until the merge/publish
-   * decision (see config/surface-flags.ts).
+   * The account page's profile. Behind the account surface flag: an
+   * expanded-launch surface, closed by default and opened only explicitly
+   * (see config/surface-flags.ts).
    */
   @Get('me/profile')
   @UseGuards(JwtAuthGuard)

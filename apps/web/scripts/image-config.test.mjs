@@ -28,3 +28,24 @@ test('no remote image source is allowed and optimization is not disabled', () =>
   assert.match(config, /remotePatterns:\s*\[\]/);
   assert.ok(!/unoptimized:\s*true/.test(config), 'images.unoptimized must stay off');
 });
+
+test('the allowlist is exactly the ungated artwork, with no loopback escape hatch', () => {
+  // The Audi failure must not be "fixed" by letting the optimizer fetch a
+  // gated picture over loopback (dangerouslyAllowLocalIP) or by widening
+  // the allowlist: a withheld /cars/* picture stays refused before any
+  // fetch, so it can neither error as an upstream image nor sit in the
+  // optimizer cache after its record withholds it.
+  const block = config.match(/localPatterns:\s*\[([\s\S]*?)\]/)?.[1] ?? '';
+  const allowed = [...block.matchAll(/pathname:\s*'([^']+)'/g)].map((m) => m[1]).sort();
+  assert.deepEqual(allowed, [
+    '/hdri/**',
+    '/icons/**',
+    '/images/hero/**',
+    '/models/**',
+    '/studio/**',
+  ]);
+  assert.ok(
+    !/dangerouslyAllowLocalIP/.test(config),
+    'the optimizer must not be allowed to fetch non-public/loopback image URLs',
+  );
+});

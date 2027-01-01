@@ -118,9 +118,9 @@ export class CommunityController {
   save(@Req() req: AuthedRequest, @Param('id', ParseUUIDPipe) id: string) {
     return this.community.save(req.user.sub, id);
   }
-  /* Undoing a like/save belongs to the community-viewer surface: built for
-     branch review, hard-closed in production until the merge/publish
-     decision. Liking/saving themselves stay as they always were. */
+  /* Undoing a like/save belongs to the community-viewer surface: an
+     expanded-launch surface, closed by default and opened only explicitly.
+     Liking/saving themselves stay as they always were. */
   @Delete('posts/:id/like')
   @UseGuards(JwtAuthGuard)
   @ApiOkResponse({ type: LikedPost })

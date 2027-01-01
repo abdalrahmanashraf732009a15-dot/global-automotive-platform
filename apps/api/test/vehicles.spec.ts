@@ -72,7 +72,11 @@ describe('vehicles', () => {
     expect(res.body.dimensions).toMatchObject({
       wheelbaseMm: 2719,
       lengthMm: 4810,
-      widthMm: 1916,
+      /* 0064: the seed's width is the legacy width_mm, whose definition
+         (body or mirrors) is unproven, so it is never displayed as body
+         width; widthMm/widthBodyMm stay null until a sourced body width. */
+      widthMm: null,
+      widthBodyMm: null,
       heightMm: null,
     });
     expect(res.body.media).toEqual([]);
@@ -149,11 +153,13 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
       ids.adminUser,
     ]);
     await db.query(
-      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, alt_text, license_id, status) VALUES ($1,'k/photo.jpg','image/jpeg',1,repeat('b',64),'Test photo',$2,'published')`,
-      [ids.image, ids.license],
+      /* Displayed, with the display evidence 0019 requires: the API serves
+         only published + displayed pictures under an approved licence. */
+      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, alt_text, license_id, status, display_status, display_verified_by, display_verified_at, display_reason) VALUES ($1,'k/photo.jpg','image/jpeg',1,repeat('b',64),'Test photo',$2,'published','displayed',$3,now(),'CC-BY licence approved')`,
+      [ids.image, ids.license, ids.adminUser],
     );
     await db.query(
-      `INSERT INTO vehicle_images (production_year_id, trim_id, media_asset_id, view_type, is_primary, license_id, status) VALUES ($1,$2,$3,'exterior',true,$4,'published')`,
+      `INSERT INTO vehicle_images (production_year_id, trim_id, media_asset_id, view_type, is_primary, license_id, status, display_status, display_status_reason) VALUES ($1,$2,$3,'exterior',true,$4,'published','displayed','CC-BY licence approved')`,
       [pyId, trimId, ids.image, ids.license],
     );
   });
@@ -341,13 +347,13 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
       [ids.imageB, ids.pyB, ids.trimB, 'b'],
     ] as const) {
       await db.query(
-        `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, alt_text, license_id, status)
-         VALUES ($1,$2,'image/jpeg',1,repeat('d',64),'Test photo',$3,'published')`,
-        [asset, `k/fitment-${letter}.jpg`, ids.license],
+        `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, alt_text, license_id, status, display_status, display_verified_by, display_verified_at, display_reason)
+         VALUES ($1,$2,'image/jpeg',1,repeat('d',64),'Test photo',$3,'published','displayed',$4,now(),'CC-BY licence approved')`,
+        [asset, `k/fitment-${letter}.jpg`, ids.license, ids.user],
       );
       await db.query(
-        `INSERT INTO vehicle_images (production_year_id, trim_id, media_asset_id, view_type, is_primary, license_id, status)
-         VALUES ($1,$2,$3,'exterior',false,$4,'published')`,
+        `INSERT INTO vehicle_images (production_year_id, trim_id, media_asset_id, view_type, is_primary, license_id, status, display_status, display_status_reason)
+         VALUES ($1,$2,$3,'exterior',false,$4,'published','displayed','CC-BY licence approved')`,
         [py, trim, asset, ids.license],
       );
     }

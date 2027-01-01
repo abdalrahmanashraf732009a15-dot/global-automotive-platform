@@ -11,6 +11,7 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { SearchAutocomplete, type SearchSuggestion } from '@/components/SearchAutocomplete';
 import { FEATURES } from '@/lib/features';
 import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
+import { StateBlock } from '@/components/StateBlock';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -34,8 +35,8 @@ const HERO_WORKSHOPS = (workshops as unknown as unknown[]).length;
    being baked at build time. A build used to succeed without an API only because
    the page read a committed file; baking an "unavailable" home page into the
    deploy would be worse than rendering it when someone asks. When the API is down
-   at request time the page fails to the error boundary and never serves a file in
-   its place. */
+   at request time the home page stays up with an honest unavailable state and
+   never serves a file or stale counts in its place. */
 export const dynamic = 'force-dynamic';
 
 /* The eight slots the frame draws, filled by the marques that actually hold the
@@ -135,6 +136,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations('werks');
   const ui = await getTranslations('ui');
   const v = await getTranslations('vision');
+  const states = await getTranslations('states');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
   /* The display state comes from the database, one read per request (order 027).
@@ -147,14 +149,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
      the brand row, the body and market selects and the featured band all read the
      same list, so none of them can disagree with the catalogue a visitor opens
      next. A row the API does not return is not on this page. */
-  const vehicles = await getAllVehicles();
+  let vehicles: VehicleSummary[] = [];
+  let catalogueUnavailable = false;
+  try {
+    vehicles = await getAllVehicles();
+  } catch {
+    catalogueUnavailable = true;
+  }
   /* The band's two counts are catalogue-wide, from the facets the API computes over
      every vehicle. Counting this page's list would print the fetch's own ceiling once
      the catalogue passed it, and the band would stop moving while the catalogue grew.
      Models and brands are distinct values, and the label says models: a configuration
      is not a car. */
-  let heroCars = 0;
-  let heroBrands = 0;
+  let heroCars: number | null = null;
+  let heroBrands: number | null = null;
   let searchSuggestions: SearchSuggestion[] = [];
   try {
     const facets = await listCatalogueFacets();
@@ -173,8 +181,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       })),
     ];
   } catch {
-    heroCars = 0;
-    heroBrands = 0;
+    catalogueUnavailable = true;
+    heroCars = null;
+    heroBrands = null;
   }
   /* Design 11 parts group: real part types with their market names and
      synonyms, from the same types endpoint the market itself uses. */
@@ -413,7 +422,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{heroCars}</b>
+                  <b>{heroCars ?? '—'}</b>
                   <span>{ui('statVehicles')}</span>
                 </span>
               </li>
@@ -435,7 +444,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{heroBrands}</b>
+                  <b>{heroBrands ?? '—'}</b>
                   <span>{ui('statBrands')}</span>
                 </span>
               </li>
@@ -474,6 +483,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
       </section>
+
+      {catalogueUnavailable ? (
+        <section className="wrap" aria-label={states('unavailableTitle')}>
+          <StateBlock
+            kind="unavailable"
+            title={states('unavailableTitle')}
+            body={states('unavailableBody')}
+            hint={states('unavailableHint')}
+            actions={
+              <Link className="btn primary" href={`/${locale}`}>
+                {states('retry')}
+              </Link>
+            }
+          />
+        </section>
+      ) : null}
 
       {/* Explore by brand: the frame's eight slots. Each slot is the marque's own
           vector mark from Wikimedia Commons, drawn in one ink; a marque with no

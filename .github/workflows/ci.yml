@@ -236,7 +236,14 @@ jobs:
           CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
           CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: pnpm --filter @gap/db test
-      - run: node --test packages/db/tests/*.test.mjs
+      # The .mjs suites refuse anything but a local gap_test_* database with
+      # VISION_TEST_DB=synthetic-local-only (they truncate importer tables;
+      # the engine suite leaves the whole snapshot behind), so they cannot
+      # run on this job's gap_dev. The runner creates a fresh gap_test_*
+      # database per file on this job's postgres service, migrates it, runs
+      # the file, and drops it.
+      - name: Every db .mjs suite on its own fresh gap_test_* database
+        run: node packages/db/scripts/run-db-tests.mjs
       - run: pnpm test:backup
       # The model lookup is brand-scoped: the same slug under two brands must answer each
       # brand its own row, and a miss or an ambiguity must refuse rather than link. This
@@ -371,6 +378,12 @@ jobs:
       WEB_ORIGIN: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -468,6 +481,12 @@ jobs:
       WEB_ORIGIN: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
       # A pull_request run checks out a merge commit, so GITHUB_SHA is not the
       # pull request's head. The gate records both, so a report can be tied to the
       # commit a reader sees on the PR.
@@ -549,6 +568,12 @@ jobs:
       WEB_ORIGIN: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
       WEB_BASE: http://localhost:3000
       SEED_TEST_PASSWORD: ci_only_synthetic_password_not_real
     steps:

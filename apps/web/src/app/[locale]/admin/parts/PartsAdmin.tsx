@@ -98,6 +98,7 @@ interface Dealer {
   phone: string | null;
   status: string;
   created_at: string;
+  active_penalty_level?: 'suspend' | 'ban' | null;
 }
 
 type ReviewAction = 'approve' | 'reject' | 'suspend';
@@ -738,12 +739,23 @@ export function PartsAdmin({
                       <span dir="ltr">{d.phone}</span>
                     </>
                   ) : null}
+                  {d.active_penalty_level ? (
+                    <>
+                      {' '}
+                      <Badge tone="warning">
+                        {t(`dealerPenalty.${d.active_penalty_level}` as never)}
+                      </Badge>
+                    </>
+                  ) : null}
                 </td>
                 <td>{d.city ?? ''}</td>
                 <td>{new Date(d.created_at).toLocaleDateString(locale)}</td>
                 <td>
                   <Button
-                    disabled={busyDealer === d.id}
+                    disabled={busyDealer === d.id || Boolean(d.active_penalty_level)}
+                    title={
+                      d.active_penalty_level ? t('dealerPenaltyApproveBlocked' as never) : undefined
+                    }
                     onClick={() => void reviewDealer(d, 'approve')}
                   >
                     {t('dealerApprove' as never)}

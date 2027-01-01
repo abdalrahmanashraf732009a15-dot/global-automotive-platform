@@ -4,6 +4,7 @@ import {
   checkSubmission,
   compareOffers,
   completenessScore,
+  distinctOfferPhotos,
   confirmAvailability,
   expandSynonyms,
   guidedMountingPosition,
@@ -156,6 +157,24 @@ describe('completeness', () => {
     );
     expect(completenessScore({ ...bare, notes: 'توافق مؤكد OEM' })).toBe(completenessScore(bare));
   });
+  it('counts one photo file once, however many kinds or spellings repeat it', () => {
+    const repeated = Array.from({ length: 6 }, (_, i) => ({
+      kind: (['full', 'label', 'mounting'] as const)[i % 3],
+      url: 'https://EXAMPLE.test/photos/part.jpg/?b=2&a=1#front',
+    }));
+    expect(distinctOfferPhotos(repeated)).toHaveLength(1);
+    expect(completenessScore({ ...baseOffer, photos: repeated })).toBe(
+      completenessScore({ ...baseOffer, photos: [repeated[0]] }),
+    );
+    const uploaded = distinctOfferPhotos([
+      { kind: 'full', url: '/api/part-offers/photos/parts/user-1/photo-1.jpg' },
+      {
+        kind: 'label',
+        url: 'https://vision.example/api/v1/part-offers/photos/parts/user-1/photo-1.jpg?x=1',
+      },
+    ]);
+    expect(uploaded).toHaveLength(1);
+  });
   it('gives unreviewed dealer fitments no completeness or ranking points', () => {
     expect(completenessScore({ ...baseOffer, fitments: [] })).toBe(completenessScore(baseOffer));
     expect(
@@ -209,6 +228,17 @@ describe('submission check', () => {
         ],
       }).errors.join(' '),
     ).toMatch(/label/);
+    const samePhoto = checkSubmission({
+      ...baseOffer,
+      photos: [
+        { kind: 'full', url: 'https://example.test/part.jpg' },
+        { kind: 'label', url: 'https://example.test/part.jpg/' },
+        { kind: 'mounting', url: 'https://example.test/part.jpg#side' },
+      ],
+    });
+    expect(samePhoto.ok).toBe(false);
+    expect(samePhoto.errors.join(' ')).toMatch(/same photo/);
+    expect(samePhoto.errors.join(' ')).toMatch(/at least 3 photos/);
     expect(checkSubmission({ ...baseOffer, condition: 'used' }).errors.join(' ')).toMatch(/defect/);
     expect(
       checkSubmission({

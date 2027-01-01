@@ -1,0 +1,210 @@
+'use client';
+
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+
+export interface SearchSuggestion {
+  value: string;
+  label: string;
+  group: 'make' | 'model';
+}
+
+function fold(value: string): string {
+  return value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ً-ٰٟ]/g, '')
+    .replace(/ـ/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, String.fromCharCode(0x0627))
+    .replace(/\u0629/g, String.fromCharCode(0x0647))
+    .replace(/\u0649/g, String.fromCharCode(0x064a))
+    .replace(/\u0624/g, String.fromCharCode(0x0648))
+    .replace(/\u0626/g, String.fromCharCode(0x064a))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+    .replace(/æ/gi, 'ae')
+    .replace(/œ/gi, 'oe')
+    .replace(/ß/gi, 'ss')
+    .replace(/ł/gi, 'l')
+    .replace(/ø/gi, 'o')
+    .replace(/đ/gi, 'd')
+    .replace(/ð/gi, 'd')
+    .replace(/þ/gi, 'th')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+/**
+ * Approved design 11: grouped instant suggestions from catalogue facets the
+ * page already loaded. No extra request and no invented make/model/price.
+ * The native datalist remains the no-JavaScript fallback; once hydrated it is
+ * detached so the browser list and this listbox never open together.
+ */
+export function SearchAutocomplete({
+  id,
+  name = 'q',
+  defaultValue = '',
+  placeholder,
+  maxLength,
+  dir,
+  suggestions,
+  makeLabel,
+  modelLabel,
+}: {
+  id: string;
+  name?: string;
+  defaultValue?: string;
+  placeholder?: string;
+  maxLength?: number;
+  dir?: 'auto' | 'ltr' | 'rtl';
+  suggestions: SearchSuggestion[];
+  makeLabel: string;
+  modelLabel: string;
+}) {
+  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const listId = `${id}-listbox-${reactId}`;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [value, setValue] = useState(defaultValue);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => setHydrated(true), []);
+
+  const matches = useMemo(() => {
+    const needle = fold(value);
+    if (!needle) return [];
+    const ranked = suggestions
+      .map((suggestion, index) => {
+        const haystack = fold(`${suggestion.value} ${suggestion.label}`);
+        const at = haystack.indexOf(needle);
+        return { suggestion, index, at };
+      })
+      .filter((row) => row.at >= 0)
+      .sort(
+        (a, b) =>
+          a.at - b.at ||
+          (a.suggestion.group === b.suggestion.group
+            ? a.index - b.index
+            : a.suggestion.group === 'make'
+              ? -1
+              : 1),
+      )
+      .map((row) => row.suggestion);
+    const makes = ranked.filter((s) => s.group === 'make').slice(0, 4);
+    const models = ranked.filter((s) => s.group === 'model').slice(0, 6);
+    return [...makes, ...models];
+  }, [suggestions, value]);
+
+  const visible = open && matches.length > 0;
+
+  function choose(suggestion: SearchSuggestion) {
+    setValue(suggestion.value);
+    setOpen(false);
+    setActive(-1);
+    const input = inputRef.current;
+    if (!input) return;
+    input.value = suggestion.value;
+    input.form?.requestSubmit();
+  }
+
+  return (
+    <span className="search-autocomplete">
+      <input
+        ref={inputRef}
+        id={id}
+        type="search"
+        name={name}
+        value={value}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        dir={dir}
+        autoComplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={visible}
+        aria-controls={listId}
+        aria-activedescendant={visible && active >= 0 ? `${listId}-${active}` : undefined}
+        list={hydrated ? undefined : `${id}-datalist`}
+        onChange={(event) => {
+          setValue(event.target.value);
+          setOpen(true);
+          setActive(-1);
+        }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => {
+          setOpen(false);
+          setActive(-1);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            if (!matches.length) return;
+            event.preventDefault();
+            setOpen(true);
+            setActive((current) => {
+              const delta = event.key === 'ArrowDown' ? 1 : -1;
+              if (current < 0) return delta > 0 ? 0 : matches.length - 1;
+              return (current + delta + matches.length) % matches.length;
+            });
+          } else if (event.key === 'Home' && visible) {
+            event.preventDefault();
+            setActive(0);
+          } else if (event.key === 'End' && visible) {
+            event.preventDefault();
+            setActive(matches.length - 1);
+          } else if (event.key === 'Escape') {
+            setOpen(false);
+            setActive(-1);
+          } else if (event.key === 'Enter' && visible && active >= 0) {
+            event.preventDefault();
+            choose(matches[active]);
+          }
+        }}
+      />
+      {!hydrated ? (
+        <datalist id={`${id}-datalist`}>
+          {suggestions.map((suggestion) => (
+            <option key={`${suggestion.group}-${suggestion.value}`} value={suggestion.value} />
+          ))}
+        </datalist>
+      ) : null}
+      {visible ? (
+        <span className="search-suggestions" id={listId} role="listbox">
+          {(['make', 'model'] as const).map((group) => {
+            const rows = matches
+              .map((suggestion, index) => ({ suggestion, index }))
+              .filter((row) => row.suggestion.group === group);
+            if (!rows.length) return null;
+            return (
+              <span
+                className="search-suggestion-group"
+                key={group}
+                role="group"
+                aria-label={group === 'make' ? makeLabel : modelLabel}
+              >
+                <span className="search-suggestion-heading" aria-hidden="true">
+                  {group === 'make' ? makeLabel : modelLabel}
+                </span>
+                {rows.map(({ suggestion, index }) => (
+                  <button
+                    key={`${group}-${suggestion.value}`}
+                    id={`${listId}-${index}`}
+                    type="button"
+                    role="option"
+                    aria-selected={index === active}
+                    className={index === active ? 'is-active' : undefined}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onMouseEnter={() => setActive(index)}
+                    onClick={() => choose(suggestion)}
+                  >
+                    <span dir="auto">{suggestion.label}</span>
+                  </button>
+                ))}
+              </span>
+            );
+          })}
+        </span>
+      ) : null}
+    </span>
+  );
+}

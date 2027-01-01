@@ -97,29 +97,72 @@ export function normalizeIdentityKey(raw) {
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
     .replace(/ی/g, 'ي')
     .replace(/ک/g, 'ك')
+    .replace(/æ/gi, 'ae')
+    .replace(/œ/gi, 'oe')
+    .replace(/ß/gi, 'ss')
+    .replace(/ł/gi, 'l')
+    .replace(/ø/gi, 'o')
+    .replace(/đ/gi, 'd')
+    .replace(/ð/gi, 'd')
+    .replace(/þ/gi, 'th')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '');
+}
+
+const CORPORATE_SUFFIXES = new Set([
+  'motor',
+  'motors',
+  'automobile',
+  'automobiles',
+  'company',
+  'co',
+  'corporation',
+  'corp',
+  'limited',
+  'ltd',
+  'llc',
+  'inc',
+  'group',
+  'holdings',
+  'gmbh',
+  'sa',
+  'ag',
+  'bv',
+]);
+
+function identityTokens(value) {
+  return String(value ?? '')
+    .split(/[^\p{L}\p{N}]+/u)
+    .map((token) => normalizeIdentityKey(token))
+    .filter(Boolean);
+}
+
+/* «Toyota Motor Corporation» and «Kia Corporation» are Toyota and Kia:
+   a legal suffix is not a second brand splitting the live 595. */
+function normalizeBrandIdentity(value) {
+  const tokens = identityTokens(value).filter((token) => !CORPORATE_SUFFIXES.has(token));
+  return tokens.join('') || normalizeIdentityKey(value);
 }
 
 /* "Toyota Corolla" and "Corolla" under Toyota are one matching identity,
    as are slug spellings; strip the brand only at a token boundary so MG5
    never collapses onto a model named "5". */
 function identityKeys(value, brand, brandSlug) {
-  const tokensOf = (input) =>
-    String(input ?? '')
-      .split(/[^\p{L}\p{N}]+/u)
-      .map((token) => normalizeIdentityKey(token))
-      .filter(Boolean);
-  const tokens = tokensOf(value);
+  const tokens = identityTokens(value);
   const keys = new Set([normalizeIdentityKey(value)]);
   for (const brandValue of [brand, brandSlug]) {
-    const brandTokens = tokensOf(brandValue);
+    const brandTokens = identityTokens(brandValue).filter(
+      (token) => !CORPORATE_SUFFIXES.has(token),
+    );
     if (
       brandTokens.length &&
       tokens.length > brandTokens.length &&
       brandTokens.every((token, i) => tokens[i] === token)
-    )
-      keys.add(tokens.slice(brandTokens.length).join(''));
+    ) {
+      let rest = tokens.slice(brandTokens.length);
+      while (rest.length > 1 && CORPORATE_SUFFIXES.has(rest[0])) rest = rest.slice(1);
+      keys.add(rest.join(''));
+    }
   }
   return [...keys].filter(Boolean);
 }
@@ -317,11 +360,11 @@ export function validateLiveModelsExport(document, expected = {}) {
   const brandSlugOwner = new Map();
   for (const model of document.models) {
     const slugOwner = brandSlugOwner.get(model.brandSlug);
-    if (slugOwner && slugOwner !== normalizeIdentityKey(model.brand))
+    if (slugOwner && slugOwner !== normalizeBrandIdentity(model.brand))
       throw new Error(
         `live export brandSlug ${model.brandSlug} carries two brands: ${slugOwner} and ${model.brand}`,
       );
-    brandSlugOwner.set(model.brandSlug, normalizeIdentityKey(model.brand));
+    brandSlugOwner.set(model.brandSlug, normalizeBrandIdentity(model.brand));
     for (const slugField of ['brandSlug', 'modelSlug']) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(model[slugField] ?? ''))
         throw new Error(
@@ -329,8 +372,8 @@ export function validateLiveModelsExport(document, expected = {}) {
         );
     }
     for (const identity of [
-      normalizeIdentityKey(model.brandSlug),
-      normalizeIdentityKey(model.brand),
+      normalizeBrandIdentity(model.brandSlug),
+      normalizeBrandIdentity(model.brand),
     ]) {
       if (!identity)
         throw new Error(
@@ -518,7 +561,9 @@ export function validateLiveModelsExport(document, expected = {}) {
     if (
       !Array.isArray(applied) ||
       applied.length === 0 ||
-      applied.some((name) => typeof name !== 'string' || !/^\d{4}_[a-z0-9_]+$/.test(name)) ||
+      applied.some(
+        (name) => typeof name !== 'string' || !/^\d{4}_[a-z0-9]+(?:[._][a-z0-9]+)*$/.test(name),
+      ) ||
       applied.some((name, i) => i > 0 && name <= applied[i - 1])
     )
       throw new Error('live export appliedMigrations is not a sorted unique migration list');

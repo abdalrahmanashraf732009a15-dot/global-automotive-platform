@@ -116,6 +116,14 @@ function normalizeCandidateIdentity(value) {
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
     .replace(/ی/g, 'ي')
     .replace(/ک/g, 'ك')
+    .replace(/æ/gi, 'ae')
+    .replace(/œ/gi, 'oe')
+    .replace(/ß/gi, 'ss')
+    .replace(/ł/gi, 'l')
+    .replace(/ø/gi, 'o')
+    .replace(/đ/gi, 'd')
+    .replace(/ð/gi, 'd')
+    .replace(/þ/gi, 'th')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '');
 }
@@ -135,6 +143,14 @@ function normalizeCandidateTokens(value) {
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
     .replace(/ی/g, 'ي')
     .replace(/ک/g, 'ك')
+    .replace(/æ/gi, 'ae')
+    .replace(/œ/gi, 'oe')
+    .replace(/ß/gi, 'ss')
+    .replace(/ł/gi, 'l')
+    .replace(/ø/gi, 'o')
+    .replace(/đ/gi, 'd')
+    .replace(/ð/gi, 'd')
+    .replace(/þ/gi, 'th')
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
@@ -145,13 +161,60 @@ function normalizeCandidateTokens(value) {
    its name instead of collapsing onto a model literally named "5". */
 function stripBrandPrefix(value, brandValue) {
   const tokens = normalizeCandidateTokens(value);
-  const brandTokens = normalizeCandidateTokens(brandValue);
+  const brandTokens = normalizeCandidateTokens(brandValue).filter(
+    (token) =>
+      ![
+        'motor',
+        'motors',
+        'automobile',
+        'automobiles',
+        'company',
+        'co',
+        'corporation',
+        'corp',
+        'limited',
+        'ltd',
+        'llc',
+        'inc',
+        'group',
+        'holdings',
+        'gmbh',
+        'sa',
+        'ag',
+        'bv',
+      ].includes(token),
+  );
   if (
     brandTokens.length &&
     tokens.length > brandTokens.length &&
     brandTokens.every((token, i) => tokens[i] === token)
   ) {
-    return tokens.slice(brandTokens.length).join('');
+    let rest = tokens.slice(brandTokens.length);
+    while (
+      rest.length > 1 &&
+      [
+        'motor',
+        'motors',
+        'automobile',
+        'automobiles',
+        'company',
+        'co',
+        'corporation',
+        'corp',
+        'limited',
+        'ltd',
+        'llc',
+        'inc',
+        'group',
+        'holdings',
+        'gmbh',
+        'sa',
+        'ag',
+        'bv',
+      ].includes(rest[0])
+    )
+      rest = rest.slice(1);
+    return rest.join('');
   }
   return tokens.join('');
 }
@@ -209,6 +272,9 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
           'automobiles',
           'company',
           'co',
+          'corporation',
+          'corp',
+          'limited',
           'group',
           'holdings',
           'inc',

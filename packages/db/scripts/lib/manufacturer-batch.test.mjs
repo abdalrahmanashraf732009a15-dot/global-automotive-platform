@@ -177,11 +177,11 @@ test('comma figures parse as printed and unstated engine codes stay null', () =>
   const comma = structuredClone(batch);
   comma.ready = [structuredClone(batch.ready.find((r) => r.model === 'X3'))];
   comma.ready[0].power = '147,5 kW';
-  comma.ready[0].engine = '1,6L petrol, 1,998 cc';
+  comma.ready[0].engine = '1,6L petrol, 1,598 cc';
   const [car] = convertManufacturerBatch(comma).file.cars;
   assert.equal(car.power_kw, 147.5);
   assert.equal(car.engine.displacement_l, 1.6);
-  assert.equal(car.engine.displacement_cc, 1998);
+  assert.equal(car.engine.displacement_cc, 1598);
   assert.equal(car.engine.code, null);
   for (const mutate of [
     (r) => (r.make = '   '),
@@ -463,4 +463,58 @@ test('nested held records, stated held years and missing trim cannot bypass', ()
   missingTrim.ready = [structuredClone(missingTrim.ready[0])];
   missingTrim.ready[0].trim = 'missing';
   assert.equal(convertManufacturerBatch(missingTrim).file.cars[0].trim, null);
+});
+
+test('corporate/full-name and Latin-special identities block held and ready twins', () => {
+  const held = structuredClone(batch);
+  held.ready = [structuredClone(held.ready[0])];
+  Object.assign(held.ready[0], { make: 'Toyota', model: 'Corolla', trim: null, year: 2026 });
+  held.partial = [{ make: 'Toyota Motor Corporation', model: 'Toyota Motor Corolla', year: 2026 }];
+  assert.throws(() => convertManufacturerBatch(held), /also appears in partial/);
+
+  const ready = structuredClone(batch);
+  const a = structuredClone(ready.ready[0]);
+  Object.assign(a, {
+    make: 'Kia Corporation',
+    model: 'Kia Corporation Rio',
+    trim: null,
+    year: 2026,
+  });
+  const b = structuredClone(a);
+  Object.assign(b, { make: 'Kia', model: 'Rio' });
+  ready.ready = [a, b];
+  assert.throws(() => convertManufacturerBatch(ready), /one folded identity/);
+
+  const latin = structuredClone(batch);
+  const c = structuredClone(latin.ready[0]);
+  Object.assign(c, { make: 'Fixture', model: 'Æon', trim: null, year: 2026 });
+  const d = structuredClone(c);
+  d.model = 'Aeon';
+  latin.ready = [c, d];
+  assert.throws(() => convertManufacturerBatch(latin), /one folded identity/);
+});
+
+test('malformed or contradictory printed figures are refused', () => {
+  for (const power of ['100.5.2 hp', '1e2 hp', '100 hp / 200 hp net']) {
+    const broken = structuredClone(batch);
+    broken.ready = [structuredClone(broken.ready[0])];
+    broken.ready[0].power = power;
+    assert.throws(() => convertManufacturerBatch(broken), /power/, power);
+  }
+  for (const engine of ['2.0L, 1600 cc petrol', '1.6.2L petrol', '4.5-cylinder petrol']) {
+    const broken = structuredClone(batch);
+    broken.ready = [structuredClone(broken.ready[0])];
+    broken.ready[0].engine = engine;
+    if (engine.includes('1600')) {
+      assert.throws(() => convertManufacturerBatch(broken), /contradict/, engine);
+    } else {
+      const car = convertManufacturerBatch(broken).file.cars[0];
+      assert.equal(car.engine.displacement_l, null, engine);
+      assert.equal(car.engine.cylinders, null, engine);
+    }
+  }
+  const nominal = structuredClone(batch);
+  nominal.ready = [structuredClone(nominal.ready[0])];
+  nominal.ready[0].engine = '2.0L, 1998 cc petrol';
+  assert.equal(convertManufacturerBatch(nominal).file.cars[0].engine.displacement_cc, 1998);
 });

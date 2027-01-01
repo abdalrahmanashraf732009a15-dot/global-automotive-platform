@@ -217,13 +217,15 @@ export class PartsMarketplaceService implements OnModuleInit {
         `(f.mounting_position IS NULL OR btrim(f.mounting_position) = '' OR ${tokens(p)} @> ${tokens('f.mounting_position')})`,
       );
     }
+    /* The exclusion veto is tied to the same brand/model as a qualifying
+       positive fitment: a Camry exclusion must not hide a Corolla offer
+       in a brand-only search, and a Hyundai exclusion must not hide a
+       Toyota offer in a year-only search. Blank scope on that same car
+       still vetoes generally via exclusionConds. The trust badge/rank below
+       applies the same veto, so an excluded OEM claim cannot lend its badge
+       to an offer that qualified only through another reviewed fitment. */
+    const exclusionForCar = exclusionConds.join(' AND ').replaceAll('f.', 'e.');
     if (carConds.length) {
-      /* The exclusion veto is tied to the same brand/model as a qualifying
-         positive fitment: a Camry exclusion must not hide a Corolla offer
-         in a brand-only search, and a Hyundai exclusion must not hide a
-         Toyota offer in a year-only search. Blank scope on that same car
-         still vetoes generally via exclusionConds. */
-      const exclusionForCar = exclusionConds.join(' AND ').replaceAll('f.', 'e.');
       where.push(
         `EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id
            AND NOT f.is_exclusion AND NOT f.is_reference_only
@@ -266,7 +268,18 @@ export class PartsMarketplaceService implements OnModuleInit {
                           FROM part_fitments f
                          WHERE f.definition_id = d.id AND NOT f.is_reference_only
                            AND NOT f.is_exclusion
-                           ${carConds.length ? `AND ${carConds.join(' AND ')}` : ''}), 1) AS trust_rank,
+                           ${
+                             carConds.length
+                               ? `AND ${carConds.join(' AND ')}
+                                  AND NOT EXISTS (SELECT 1 FROM part_fitments e
+                                                   WHERE e.definition_id = d.id
+                                                     AND e.is_exclusion AND NOT e.is_reference_only
+                                                     AND e.trust_level IN ('reviewed', 'oem')
+                                                     AND lower(e.car_brand) = lower(f.car_brand)
+                                                     AND lower(e.car_model) = lower(f.car_model)
+                                                     AND ${exclusionForCar})`
+                               : ''
+                           }), 1) AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim')
@@ -1367,16 +1380,33 @@ export class PartsMarketplaceService implements OnModuleInit {
   /** Dealers awaiting approval (admin). */
   async dealerQueue() {
     return this.db.query(
-      `SELECT id, slug, display_name, city, phone, whatsapp, status, created_at
-         FROM sellers WHERE status = 'pending' ORDER BY created_at ASC`,
+      `SELECT s.id, s.slug, s.display_name, s.city, s.phone, s.whatsapp, s.status,
+              s.created_at,
+              (SELECT up.level FROM user_penalties up
+                WHERE up.user_id = s.user_id
+                  AND up.level IN ('suspend', 'ban')
+                  AND up.revoked_at IS NULL
+                  AND up.starts_at <= now()
+                  AND (up.expires_at IS NULL OR up.expires_at > now())
+                ORDER BY CASE up.level WHEN 'ban' THEN 0 ELSE 1 END
+                LIMIT 1) AS active_penalty_level
+         FROM sellers s WHERE s.status = 'pending' ORDER BY s.created_at ASC`,
     );
   }
 
   async reviewDealer(reviewerId: string, dealerId: string, action: 'approve' | 'suspend') {
     return this.inTransaction(async (client) => {
       const cur = (
-        await client.query<{ status: string; user_id: string }>(
-          `SELECT status, user_id FROM sellers WHERE id = $1 FOR UPDATE`,
+        await client.query<{ status: string; user_id: string; active_penalty: boolean }>(
+          `SELECT status, user_id,
+                  EXISTS (SELECT 1 FROM user_penalties up
+                           WHERE up.user_id = sellers.user_id
+                             AND up.level IN ('suspend', 'ban')
+                             AND up.revoked_at IS NULL
+                             AND up.starts_at <= now()
+                             AND (up.expires_at IS NULL OR up.expires_at > now()))
+                    AS active_penalty
+             FROM sellers WHERE id = $1 FOR UPDATE`,
           [dealerId],
         )
       ).rows;
@@ -1385,6 +1415,14 @@ export class PartsMarketplaceService implements OnModuleInit {
         throw new ForbiddenException({
           code: 'SELF_REVIEW',
           message: 'a reviewer cannot review their own dealer profile',
+        });
+      /* Approving during a live suspend/ban would silently turn the dealer
+         into an approved seller the moment the penalty expires, with no
+         fresh review. Suspension stays available. */
+      if (action === 'approve' && cur[0].active_penalty)
+        throw new ForbiddenException({
+          code: 'DEALER_PENALIZED',
+          message: 'a dealer under an active suspend/ban penalty cannot be approved',
         });
       const next = action === 'approve' ? 'approved' : 'suspended';
       const rows = (

@@ -646,6 +646,60 @@ export interface OfferPhoto {
   url: string;
 }
 
+/**
+ * One identity per photo file, however it is spelled. The same URL repeated
+ * under full/label/mounting kinds is still one picture: it cannot satisfy
+ * the three directed-photo gate or earn six photos' completeness points.
+ * Uploaded files canonicalise across proxy/absolute/query spellings;
+ * external URLs canonicalise scheme/host case, percent-encoding, query
+ * order, and the fragment (never sent to the server).
+ */
+export function photoIdentityKey(url: string): string {
+  const trimmed = String(url ?? '').trim();
+  let parsed: URL | null = null;
+  try {
+    parsed = new URL(trimmed, 'https://vision.invalid');
+  } catch {
+    parsed = null;
+  }
+  let pathname = parsed ? parsed.pathname : (trimmed.split(/[?#]/, 1)[0] ?? trimmed);
+  try {
+    pathname = decodeURIComponent(pathname);
+  } catch {
+    /* keep the raw pathname */
+  }
+  const uploaded =
+    /^(?:\/api(?:\/v1)?)?\/(part-offers|community)\/photos\/(parts|community)\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))\/?$/i.exec(
+      pathname,
+    );
+  if (uploaded) return `uploaded:${uploaded[2].toLowerCase()}/${uploaded[3]}/${uploaded[4]}`;
+  const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const query = parsed
+    ? [...parsed.searchParams.entries()]
+        .sort(([a, av], [b, bv]) => a.localeCompare(b) || av.localeCompare(bv))
+        .map(([k, v]) => `${k}=${v}`)
+        .join('&')
+    : '';
+  const origin =
+    parsed && /^https?:$/.test(parsed.protocol) && parsed.hostname !== 'vision.invalid'
+      ? `${parsed.protocol}//${parsed.host.toLowerCase()}`
+      : '';
+  return `${origin}${cleanPath}${query ? `?${query}` : ''}`;
+}
+
+/** First occurrence wins; later spellings/kinds of the same file are ignored. */
+export function distinctOfferPhotos(photos: OfferPhoto[] | undefined): OfferPhoto[] {
+  const seen = new Set<string>();
+  const distinct: OfferPhoto[] = [];
+  for (const photo of photos ?? []) {
+    const key = photoIdentityKey(photo?.url ?? '');
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    distinct.push(photo);
+  }
+  return distinct;
+}
+
 export interface OfferDraft extends PartIdentity {
   fitments?: unknown[];
   photos?: OfferPhoto[];
@@ -690,8 +744,8 @@ export function completenessScore(offer: OfferDraft): number {
     const filled = type.guidedFields.filter((g) => has(guided[g.key])).length;
     score += Math.round((filled / type.guidedFields.length) * 10);
   }
-  const photos = offer.photos ?? [];
-  score += Math.min(photos.length, 6) * 3; // up to 18
+  const photos = distinctOfferPhotos(offer.photos);
+  score += Math.min(photos.length, 6) * 3; // up to 18, distinct files only
   if (photos.some((p) => p.kind === 'label')) score += 6;
   /* Dealer-submitted fitments are unreviewed at creation. They earn no
      completeness/ranking points; only reviewed compatibility may affect
@@ -754,7 +808,9 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
   errors.push(...partNumberErrors(offer));
   if (!anyNumber && !offer.noVisibleNumber)
     errors.push('at least one number is required, or declare no visible number');
-  const photos = offer.photos ?? [];
+  const photos = distinctOfferPhotos(offer.photos);
+  if ((offer.photos ?? []).length !== photos.length)
+    errors.push('the same photo cannot be submitted more than once');
   if (photos.length < 3) errors.push('at least 3 photos are required');
   for (const kind of ['full', 'label', 'mounting'] as PhotoKind[]) {
     if (!photos.some((p) => p.kind === kind))

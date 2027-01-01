@@ -104,7 +104,7 @@ test('the admin and login pages are never intercepted (order 052 A)', () => {
 });
 
 test('flagged surface pages are network-only and old flag-state copies are cleared', () => {
-  assert.match(worker, /const CACHE_VERSION = 'v6';/);
+  assert.match(worker, /const CACHE_VERSION = 'v7';/);
   assert.ok(
     worker.includes(
       'const FLAGGED_SURFACE_NAVIGATION = /^\\/(?:en|ar)\\/(?:account|garage|community|sign-in|sign-up)(?:\\/|$)/;',
@@ -139,6 +139,7 @@ test('cache-first is only for the hashed build files, the rest revalidates (orde
      path must stay off the list: this assertion is what keeps it off. */
   assert.ok(!revalidate.includes("'/cars/'"), '/cars/ must not be cached by the worker');
   for (const gated of [
+    '/cars/',
     '/images/sections/',
     '/images/vehicles/ai/',
     '/images/maps/world-ne-110m.svg',
@@ -146,6 +147,8 @@ test('cache-first is only for the hashed build files, the rest revalidates (orde
     assert.ok(worker.includes(`'${gated}'`), `gated image path ${gated} must bypass the cache`);
   }
   assert.match(worker, /url\.pathname === '\/_next\/image'/);
+  assert.match(worker, /function gatedImageSource\(value\)/);
+  assert.match(worker, /gatedImageSource\(url\.searchParams\.get\('url'\)\)/);
   assert.match(worker, /staleWhileRevalidate\(request, event\)/);
   assert.match(worker, /immutableFromCache\(request, event\)/);
 });

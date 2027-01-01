@@ -4577,14 +4577,15 @@ body:has(.studio-dark) .wrap {
 }
 
 /* ---- Catalogue: the filter panel on a phone ----
- * Below 900px the rail becomes a panel behind a switch. The reader sees the
- * search box and the first cars straight away instead of a column of filters
- * that has to be scrolled past (owner audit, 2026-12-09). On desktop the switch
- * is hidden and the rail is always in the layout. */
+ * Below the approved 768px tablet width the rail becomes a panel behind a
+ * switch. The reader sees the search box and the first cars straight away
+ * instead of a column of filters that has to be scrolled past (owner audit,
+ * 2026-12-09). At tablet width and above the switch is hidden and the rail
+ * stays beside the results (approved design 01). */
 .cat-filter-toggle {
   display: none;
 }
-@media (max-width: 900px) {
+@media (max-width: 767px) {
   .cat {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -6597,11 +6598,11 @@ body:has(.cat) .wrap.page {
   font-size: 11.5px;
 }
 /* The apply button's one job is closing the filter panel, and the panel only
-   exists below 900px: on desktop the rail is always in the layout and every
-   filter already navigated when it was chosen, so the button changed nothing
-   on screen. A control that does nothing reads as broken, so it is not drawn
-   where it cannot act. */
-@media (min-width: 901px) {
+   exists below 768px: at tablet width and above the rail is always in the
+   layout and every filter already navigated when it was chosen, so the
+   button changed nothing on screen. A control that does nothing reads as
+   broken, so it is not drawn where it cannot act. */
+@media (min-width: 768px) {
   .cat-apply {
     display: none;
   }
@@ -6686,10 +6687,10 @@ body:has(.cat) .cat-rail {
 }
 /* Tablet (approved design 01): the rail stays beside the results, narrower,
    instead of stacking full-width below them with no toggle to reach it. */
-@media (min-width: 901px) and (max-width: 1024px) {
+@media (min-width: 768px) and (max-width: 1024px) {
   .cat {
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 20px;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
   }
   .cat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -10980,4 +10981,70 @@ body:has(.studio-approved) {
 }
 .market-days-left {
   font-weight: 650;
+}
+
+/* Approved design 11: grouped instant search suggestions. The wrapper owns
+   positioning only; each host field keeps its own input styling. */
+.search-autocomplete {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.search-autocomplete > input {
+  width: 100%;
+  min-width: 0;
+}
+.search-suggestions {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  display: grid;
+  max-height: min(420px, 70vh);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  box-shadow: 0 18px 45px rgb(11 27 51 / 18%);
+  color: var(--gap-fg);
+  text-align: start;
+}
+.search-suggestion-group {
+  display: grid;
+}
+.search-suggestion-group + .search-suggestion-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--gap-line);
+}
+.search-suggestion-heading {
+  padding: 6px 10px 4px;
+  color: var(--gap-fg-dim);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.search-suggestions button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--gap-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+.search-suggestions button:hover,
+.search-suggestions button.is-active {
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
 }

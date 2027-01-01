@@ -69,7 +69,7 @@
  * surface or public registration is open in that deployment. The bump clears
  * any v3 copy that could otherwise answer offline with yesterday's flag state.
  */
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 
 const PRECACHE = `vision-precache-${CACHE_VERSION}`;
 const RUNTIME = `vision-runtime-${CACHE_VERSION}`;
@@ -113,8 +113,18 @@ const IMMUTABLE_PREFIXES = ['/_next/static/'];
    copy would draw a picture after its record withheld it. The optimizer
    path is checked separately because its URL carries the gated source in
    the query string. */
-const GATED_IMAGE_PREFIXES = ['/images/sections/', '/images/vehicles/ai/'];
+const GATED_IMAGE_PREFIXES = ['/cars/', '/images/sections/', '/images/vehicles/ai/'];
 const GATED_IMAGE_PATHS = new Set(['/images/maps/world-ne-110m.svg']);
+
+/** Pathname of an optimizer `url` parameter, relative or absolute spelling. */
+function gatedImageSource(value: string | null): string {
+  if (!value) return '';
+  try {
+    return new URL(value, 'https://vision.invalid').pathname;
+  } catch {
+    return value;
+  }
+}
 
 const REVALIDATE_PREFIXES = [
   '/_next/image',
@@ -205,9 +215,10 @@ worker.addEventListener('fetch', (event: FetchEvent) => {
     GATED_IMAGE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix)) ||
     (url.pathname === '/_next/image' &&
       GATED_IMAGE_PREFIXES.some((prefix) =>
-        (url.searchParams.get('url') ?? '').startsWith(prefix),
+        gatedImageSource(url.searchParams.get('url')).startsWith(prefix),
       )) ||
-    (url.pathname === '/_next/image' && GATED_IMAGE_PATHS.has(url.searchParams.get('url') ?? ''))
+    (url.pathname === '/_next/image' &&
+      GATED_IMAGE_PATHS.has(gatedImageSource(url.searchParams.get('url'))))
   ) {
     return;
   }

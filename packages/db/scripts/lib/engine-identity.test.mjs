@@ -35,3 +35,29 @@ test('engine identity keeps non-Latin makes and blank-name trims distinct', asyn
     ),
   );
 });
+
+test('legacy adoption de-accents make/model only, never engine punctuation', async () => {
+  const { legacyEngineCode, legacyEngineCodes, slug } = await import('./engine-identity.mjs');
+  assert.equal(slug('Æon'), 'aeon');
+  const citroen = legacyEngineCodes({
+    make: 'Citroën',
+    model: 'C3',
+    engine: { name: '1.6L Petrol' },
+  });
+  assert.ok(
+    citroen.includes(
+      legacyEngineCode({ make: 'Citroen', model: 'C3', engine: { name: '1.6L Petrol' } }),
+    ),
+  );
+  const onePointSix = legacyEngineCodes({
+    make: 'Fiat',
+    model: '500',
+    engine: { name: '1.6L Petrol' },
+  });
+  assert.equal(
+    onePointSix.includes(
+      legacyEngineCode({ make: 'Fiat', model: '500', engine: { name: '16L Petrol' } }),
+    ),
+    false,
+  );
+});

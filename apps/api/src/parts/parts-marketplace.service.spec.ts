@@ -244,7 +244,19 @@ describe('expireStale (the scheduled sweep)', () => {
     expect(calls[0].sql).toContain('lower(btrim(f.trim)) = lower(btrim($');
     expect(calls[0].sql).toContain('FROM user_penalties up');
     expect(calls[0].sql).toContain("up.level IN ('suspend', 'ban')");
-    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(3);
+    /* The trust badge applies the same reviewed-exclusion veto as the
+       qualifying EXISTS: an excluded OEM claim cannot lend its badge/rank
+       to an offer that qualified through another reviewed fitment. */
+    const trustRank = calls[0].sql.slice(
+      calls[0].sql.indexOf('COALESCE((SELECT max'),
+      calls[0].sql.indexOf('AS trust_rank'),
+    );
+    expect(trustRank).toContain('AND NOT EXISTS (SELECT 1 FROM part_fitments e');
+    expect(trustRank).toContain('e.is_exclusion AND NOT e.is_reference_only');
+    expect(trustRank).toContain("e.trust_level IN ('reviewed', 'oem')");
+    expect(trustRank).toContain('lower(e.car_brand) = lower(f.car_brand)');
+    expect(trustRank).toContain('lower(e.car_model) = lower(f.car_model)');
+    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(4);
   });
 });
 
@@ -503,6 +515,41 @@ describe('review decisions write audit_logs in the same transaction', () => {
         after: next,
       });
     }
+  });
+
+  it('dealer queue exposes the active penalty and approval refuses during it', async () => {
+    const queueDb = fakeDb([
+      () => [{ id: 'seller-1', status: 'pending', active_penalty_level: 'ban' }],
+    ]);
+    const queue = (await new PartsMarketplaceService(queueDb.db).dealerQueue()) as {
+      active_penalty_level: string;
+    }[];
+    expect(queue[0].active_penalty_level).toBe('ban');
+    expect(queueDb.calls[0].sql).toContain('AS active_penalty_level');
+    expect(queueDb.calls[0].sql).toContain('FROM user_penalties up');
+    expect(queueDb.calls[0].sql).toContain("up.level IN ('suspend', 'ban')");
+
+    const penalized = fakeDb([
+      () => [{ status: 'pending', user_id: 'dealer-1', active_penalty: true }],
+    ]);
+    await expect(
+      new PartsMarketplaceService(penalized.db).reviewDealer('rev-1', 'seller-1', 'approve'),
+    ).rejects.toMatchObject({ response: { code: 'DEALER_PENALIZED' } });
+    expect(penalized.calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'ROLLBACK',
+    ]);
+    expect(penalized.calls[1].sql).toContain('AS active_penalty');
+
+    const suspend = fakeDb([
+      () => [{ status: 'pending', user_id: 'dealer-1', active_penalty: true }],
+      () => [{ id: 'seller-1', slug: 's', display_name: 'S', status: 'suspended' }],
+      () => [],
+    ]);
+    await expect(
+      new PartsMarketplaceService(suspend.db).reviewDealer('rev-1', 'seller-1', 'suspend'),
+    ).resolves.toMatchObject({ status: 'suspended' });
   });
 
   it('a missing dealer rolls back with no audit row', async () => {

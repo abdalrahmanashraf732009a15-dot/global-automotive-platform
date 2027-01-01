@@ -327,3 +327,38 @@ test('legal brand suffix does not create a second brand identity', () => {
     /duplicate candidate identity/,
   );
 });
+
+test('corporate suffixes, full names and Latin specials do not inflate the pool', () => {
+  for (const candidates of [
+    [
+      candidate('Corolla', dims(), { brand: 'Toyota Motor Corporation' }),
+      candidate('Toyota Motor Corolla', dims(), { brand: 'Toyota' }),
+    ],
+    [
+      candidate('Rio', dims(), { brand: 'Kia Corporation' }),
+      candidate('Kia Rio', dims(), { brand: 'Kia' }),
+    ],
+    [
+      candidate('Æon', dims(), { brand: 'Fixture' }),
+      candidate('Aeon', dims(), { brand: 'Fixture' }),
+    ],
+    [
+      candidate('Straße', dims(), { brand: 'Fixture' }),
+      candidate('Strasse', dims(), { brand: 'Fixture' }),
+    ],
+    [
+      candidate('Łódź', dims(), { brand: 'Fixture' }),
+      candidate('Lodz', dims(), { brand: 'Fixture' }),
+    ],
+  ]) {
+    assert.throws(() => orderCandidatePool(candidates, 2), /duplicate candidate identity/);
+  }
+  const distinct = orderCandidatePool(
+    [
+      candidate('Duster', dims(), { brand: 'Renault' }),
+      candidate('Duster', dims(), { brand: 'Dacia' }),
+    ],
+    2,
+  );
+  assert.equal(distinct.poolSize, 2);
+});

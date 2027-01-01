@@ -890,3 +890,39 @@ visual/moderation preview, the actual 595 export, absent designs 02/13
 and the favorites half of 10, newsletter ownership proof, fitment staging
 provenance, and reviewer merge/publish approval. No batch 184, no
 pending-ten import, no merge/publish.
+
+Next batch (after `1c1d858f`): the buyer-search trust badge/rank now applies
+the same reviewed-exclusion veto as the qualifying fitment, so an excluded
+OEM claim cannot lend its badge to an offer that qualified through another
+reviewed fitment in a partial car filter. The service worker bypasses gated
+`/cars/` pictures through the image optimizer as well as directly, including
+absolute optimizer spellings, cache v7. One part photo repeated under several
+directed kinds or URL spellings is one distinct file: it cannot satisfy the
+three-photo gate or earn repeated completeness/ranking points, and duplicate
+submission is refused. Dealer approval now sees a live suspend/ban penalty in
+the admin queue, disables approval in the UI, and the API refuses approval
+during the penalty (`DEALER_PENALIZED`) while suspension remains available.
+The 595 export validator accepts the real dotted migration name
+`0001_baseline_v1.3.1`; candidate-pool, export, manufacturer-batch and engine
+identity now agree on corporate suffixes/full names (Toyota Motor Corporation
+/ Toyota Motor Corolla, Kia Corporation) and Latin special letters
+(Æon/Aeon, Straße/Strasse, Łódź/Lodz), while Renault/Dacia Duster stay
+distinct. Legacy engine adoption de-accents make/model only and never squashes
+engine punctuation, so Citroën can adopt a Citroen legacy code but `1.6L`
+cannot adopt a `16L` row. Manufacturer parsing refuses malformed figures
+(`100.5.2 hp`, `1e2 hp`, `1.6.2L`, `4.5-cylinder`), net power above gross, and
+litres/cc contradictions outside nominal rounding; source/evidence gates
+refuse credential path segments/JWT-shaped segments and bare shorthand or
+IPv6 internal addresses. Approved designs: catalogue filters stay beside the
+results at the specified 768px tablet width (design 01), and home/search/
+catalogue use grouped make/model instant suggestions with keyboard navigation
+from already-loaded facets, preserving the GET `q` field, 64-character limit,
+`dir=auto`, and a native datalist fallback before hydration (design 11).
+Unreviewed compatibility still never displays as confirmed and never satisfies
+the buyer car filter, approval, completeness, or ranking. Still open:
+exact-head CI, publishing settings and client-IP edge behaviour, production
+facts, migrations 0055-0070, GLB disposition, visual/moderation preview, the
+actual 595 export, partial designs 09/10/15, absent designs 02/13,
+newsletter ownership proof, fitment staging provenance, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

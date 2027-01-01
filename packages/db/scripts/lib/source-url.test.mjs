@@ -79,3 +79,24 @@ test('semicolon credentials and non-https or bare internal evidence refuse', () 
   assert.equal(evidenceUrlsArePublic('see 127.0.0.1/admin'), false);
   assert.equal(evidenceUrlsArePublic('see https://www.example.com/spec'), true);
 });
+
+test('credential path segments and bare internal evidence forms refuse', () => {
+  for (const url of [
+    'https://www.example.com/token/abc123/spec.pdf',
+    'https://www.example.com/download;signature=abc123',
+    'https://www.example.com/eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signature/spec.pdf',
+  ]) {
+    assert.equal(isPublicHttpsSourceUrl(url), false, url);
+  }
+  for (const evidence of [
+    'see ::1/admin',
+    'see [fe80::1]/admin',
+    'see fd00::1/admin',
+    'see 127.1/admin',
+    'see 192.168.1/admin',
+  ]) {
+    assert.equal(evidenceUrlsArePublic(evidence), false, evidence);
+  }
+  assert.equal(isPublicHttpsSourceUrl('https://www.example.com/docs/corolla.pdf'), true);
+  assert.equal(evidenceUrlsArePublic('read at 12:30:45 from https://www.example.com/spec'), true);
+});

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
+import { SearchAutocomplete } from '@/components/SearchAutocomplete';
 import { VehicleCard } from '@/components/VehicleCard';
 import type { CatalogueItem } from '@/lib/catalogue-item';
 import type { Facets } from '@/lib/facets';
@@ -263,32 +264,32 @@ export function CarsBrowser({
           ))}
           <label className="cat-searchbar-field">
             <span className="sr-only">{ui('searchLabel')}</span>
-            <input
-              type="search"
+            {/* Instant suggestions from the facets already loaded for the
+                filters (design 11): real makes and make+model names only,
+                no extra request and no invented entries. The API's own
+                64-character limit for `q` is preserved. */}
+            <SearchAutocomplete
+              id="vision-catalogue-search"
               name="q"
               defaultValue={filters.q}
               placeholder={ui('searchPlaceholder')}
-              /* The API's own limit for `q`, as the search page's field already
-                 states it: typed past it, the query used to be cut silently. */
               maxLength={64}
               dir="auto"
-              list="vision-catalogue-suggestions"
-              autoComplete="off"
+              suggestions={[
+                ...facets.makes.map((make) => ({
+                  value: make.name,
+                  label: make.name,
+                  group: 'make' as const,
+                })),
+                ...facets.models.map((model) => ({
+                  value: `${model.makeName} ${model.name}`,
+                  label: `${model.makeName} ${model.name}`,
+                  group: 'model' as const,
+                })),
+              ]}
+              makeLabel={ui('searchMake')}
+              modelLabel={ui('searchModel')}
             />
-            {/* Instant suggestions from the facets already loaded for the
-                filters (design 11): real makes and make+model names only,
-                no extra request and no invented entries. */}
-            <datalist id="vision-catalogue-suggestions">
-              {facets.makes.map((make) => (
-                <option key={`make-${make.slug}`} value={make.name} />
-              ))}
-              {facets.models.map((model) => (
-                <option
-                  key={`model-${model.makeSlug}-${model.slug}`}
-                  value={`${model.makeName} ${model.name}`}
-                />
-              ))}
-            </datalist>
           </label>
           <button type="submit" className="btn primary cat-search-go">
             {ui('search')}

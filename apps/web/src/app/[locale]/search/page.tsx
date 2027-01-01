@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
+import { SearchAutocomplete } from '@/components/SearchAutocomplete';
 import {
   ApiTimeoutError,
   getCatalogueFacets,
@@ -352,27 +353,28 @@ export default async function Search({
       >
         <label className="secbar-field secbar-search">
           <span>{t('queryLabel')}</span>
-          <input
-            type="search"
+          <SearchAutocomplete
+            id="vision-search"
             name="q"
             defaultValue={filters.q}
             placeholder={ui('searchPlaceholder')}
             maxLength={64}
             dir="auto"
-            list="vision-search-suggestions"
-            autoComplete="off"
+            suggestions={[
+              ...(facets?.makes ?? []).map((make) => ({
+                value: make.name,
+                label: make.name,
+                group: 'make' as const,
+              })),
+              ...(facets?.models ?? []).map((model) => ({
+                value: `${model.makeName} ${model.name}`,
+                label: `${model.makeName} ${model.name}`,
+                group: 'model' as const,
+              })),
+            ]}
+            makeLabel={ui('searchMake')}
+            modelLabel={ui('searchModel')}
           />
-          <datalist id="vision-search-suggestions">
-            {(facets?.makes ?? []).map((make) => (
-              <option key={`make-${make.slug}`} value={make.name} />
-            ))}
-            {(facets?.models ?? []).map((model) => (
-              <option
-                key={`model-${model.makeSlug}-${model.slug}`}
-                value={`${model.makeName} ${model.name}`}
-              />
-            ))}
-          </datalist>
         </label>
         <label className="secbar-field">
           <span>{ui('searchMake')}</span>

@@ -65,13 +65,13 @@ const ALWAYS_MISSING = [
 
 /* "horsepower" is hp spelled out (batch B's Kia Rio: "130 horsepower"); it is
    the same printed unit, not a conversion. */
-const POWER = /(\d+(?:[.,]\d+)?)\s*(horsepower|hp|ps|kw)\b/i;
+const POWER = /(?<![\d.,eE])(\d+(?:[.,]\d+)?)\s*(horsepower|hp|ps|kw)\b/i;
 const CC = /(?<![\d,])(\d{1,3}(?:,\d{3})+|\d{3,5})(?![\d,])\s*cc\b/i;
 /* "1.6-liter" states the same litres as "1.6L"; a bare "1.6" with no unit
    (batch B's Hyundai Accent "1.6 MPi") states no displacement unit and
    stays null. */
-const LITRES = /(\d+(?:[.,]\d+)?)[-\s]?(?:liters?|litres?|L)\b/i;
-const CYLINDERS = [/(\d+)-cylinder/i, /inline-(\d+)/i, /\bV(\d+)\b/];
+const LITRES = /(?<![\d.,])(\d+(?:[.,]\d+)?)[-\s]?(?:liters?|litres?|L)\b/i;
+const CYLINDERS = [/(?<![\d.,])(\d+)-cylinder/i, /inline-(\d+)\b/i, /\bV(\d+)\b/];
 /* A cylinder count spelled out ("four-cylinder", batch B's Kia Rio) is the
    same stated figure as "4-cylinder". */
 const CYLINDER_WORDS = { three: 3, four: 4, five: 5, six: 6, eight: 8, twelve: 12 };
@@ -132,6 +132,12 @@ function parsePower(text, id) {
     const equivalent =
       Math.abs(toKw(other.value, other.unit) - toKw(value, figures[0].unit)) <=
       Math.max(1.5, toKw(value, figures[0].unit) * 0.02);
+    if (
+      /^\s*net\b/i.test(other.rest) &&
+      toKw(other.value, other.unit) > toKw(value, figures[0].unit) * 1.02
+    ) {
+      throw new Error(`manufacturer batch: record ${id} net power exceeds gross power: "${text}"`);
+    }
     if (!equivalent && !/^\s*net\b/i.test(other.rest)) {
       throw new Error(
         `manufacturer batch: record ${id} power states contradictory figures: "${text}"`,
@@ -188,6 +194,17 @@ function parseEngine(record) {
   }
   const parsedCc = cc && !signed('cc') ? Number(cc[1].replaceAll(',', '')) : null;
   const displacementCc = parsedCc > 0 ? parsedCc : null;
+  const printedLitres =
+    litres && !signed('liters?|litres?|L') ? Number(litres[1].replace(',', '.')) : null;
+  /* «2.0L, 1600 cc» contradicts itself; nominal litres tolerate the real
+     capacity's rounding (1998 cc is 2.0L), not a different engine size. */
+  if (
+    displacementCc != null &&
+    printedLitres > 0 &&
+    Math.abs(displacementCc - printedLitres * 1000) > Math.max(100, displacementCc * 0.06)
+  ) {
+    throw new Error(`manufacturer batch: engine litres and cc contradict each other: "${text}"`);
+  }
   return {
     /* The engine identity exactly as the batch records the document stating
        it. Shortening it would be an editorial act on a sourced string. */
@@ -413,6 +430,51 @@ export function convertManufacturerBatch(batch) {
      (pending_year_evidence) or trim. Those missing parts are wildcards:
      Fiat Tipo Hybrid held with year "missing" must still block a ready
      Fiat Tipo Hybrid 2022, or the held record rides in through ready. */
+  const CORPORATE = new Set([
+    'motor',
+    'motors',
+    'automobile',
+    'automobiles',
+    'company',
+    'co',
+    'corporation',
+    'corp',
+    'limited',
+    'ltd',
+    'llc',
+    'inc',
+    'group',
+    'holdings',
+    'gmbh',
+    'sa',
+    'ag',
+    'bv',
+  ]);
+  const tokensOfValue = (value) =>
+    slug(String(value ?? '').trim())
+      .split('-')
+      .filter(Boolean);
+  /* «Toyota Motor Corporation» held must block «Toyota» ready, and a model
+     stated as the full «Toyota Motor Corolla» is Corolla under Toyota. */
+  const makePartOf = (value) => {
+    const tokens = tokensOfValue(value).filter((token) => !CORPORATE.has(token));
+    return tokens.join('') || partOf(value);
+  };
+  const modelTokensOf = (record) => {
+    const tokens = tokensOfValue(record.model);
+    const makeTokens = tokensOfValue(record.make).filter((token) => !CORPORATE.has(token));
+    if (
+      makeTokens.length &&
+      tokens.length > makeTokens.length &&
+      makeTokens.every((token, i) => tokens[i] === token)
+    ) {
+      let rest = tokens.slice(makeTokens.length);
+      while (rest.length > 1 && CORPORATE.has(rest[0])) rest = rest.slice(1);
+      return rest;
+    }
+    return tokens;
+  };
+  const modelPartOf = (record) => modelTokensOf(record).join('') || partOf(record.model);
   const missingPart = (value) => {
     const part = partOf(value);
     return part === '' || part === 'missing' || part === 'unknown';
@@ -469,7 +531,7 @@ export function convertManufacturerBatch(batch) {
       .filter(Boolean);
   const heldKeyFor = (record) => {
     for (const { record: heldRecord, key } of held) {
-      if (partOf(heldRecord.make) !== partOf(record.make)) continue;
+      if (makePartOf(heldRecord.make) !== makePartOf(record.make)) continue;
       if (!missingPart(heldRecord.year) && partOf(heldRecord.year) !== partOf(record.year)) {
         /* A held year range («2022-2023») holds every year inside it. */
         const years =
@@ -485,16 +547,16 @@ export function convertManufacturerBatch(batch) {
       /* Model/trim split is spelling, not identity: held "Tipo Hybrid"
          (no trim) blocks ready Tipo + Hybrid, and held Tipo + Hybrid
          blocks a ready Tipo whose trim is unstated (it may be that trim). */
-      const heldModel = partOf(heldRecord.model);
-      const readyModel = partOf(record.model);
+      const heldModel = modelPartOf(heldRecord);
+      const readyModel = modelPartOf(record);
       const heldTrim = missingPart(heldRecord.trim) ? '' : partOf(heldRecord.trim);
       const readyTrim = missingPart(record.trim) ? '' : partOf(record.trim);
       const heldTokens = [
-        ...tokensOf(heldRecord.model),
+        ...modelTokensOf(heldRecord),
         ...(missingPart(heldRecord.trim) ? [] : tokensOf(heldRecord.trim)),
       ];
       const readyTokens = [
-        ...tokensOf(record.model),
+        ...modelTokensOf(record),
         ...(missingPart(record.trim) ? [] : tokensOf(record.trim)),
       ];
       const prefix = (a, b) => a.length <= b.length && a.every((token, i) => token === b[i]);
@@ -526,7 +588,7 @@ export function convertManufacturerBatch(batch) {
   const cars = batch.ready.map((record) => convertRecord(record, batch));
   const foldedIdentities = new Set();
   for (const record of batch.ready) {
-    const identity = `${partOf(record.make)}/${partOf(record.model)}${partOf(record.trim)}/${record.year}`;
+    const identity = `${makePartOf(record.make)}/${modelPartOf(record)}${partOf(record.trim)}/${record.year}`;
     if (foldedIdentities.has(identity)) {
       throw new Error(
         `manufacturer batch: two ready records are one folded identity ${record.make} ${record.model} ${record.year}`,

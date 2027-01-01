@@ -842,3 +842,102 @@ test('one brandSlug cannot carry two brands', () => {
   document.models[1].modelSlug = 'another-model';
   assert.throws(() => validateLiveModelsExport(document), /brandSlug .* carries two brands/);
 });
+
+test('real dotted migration names and corporate/full-name identity validate', () => {
+  const appliedMigrations = [
+    '0001_baseline_v1.3.1',
+    '0064_car_spec_nine_schema',
+    '0070_search_active_brands',
+  ];
+  const document = buildLiveModelsExport(
+    [
+      {
+        ...rows[0],
+        brand_name: 'Toyota Motor Corporation',
+        brand_slug: 'toyota',
+        model_name: 'Toyota Motor Corolla',
+        model_slug: 'toyota-corolla',
+      },
+      {
+        ...rows[1],
+        brand_name: 'Toyota',
+        brand_slug: 'toyota',
+        model_name: 'Camry',
+        model_slug: 'camry',
+      },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    {
+      sourceLabel: 'production-db',
+      environment: 'production',
+      commit: 'a'.repeat(40),
+      appliedMigrations,
+      migrationHead: appliedMigrations.at(-1),
+    },
+  );
+  assert.equal(validateLiveModelsExport(document), document);
+
+  const duplicate = buildLiveModelsExport(
+    [
+      {
+        ...rows[0],
+        brand_name: 'Kia Corporation',
+        brand_slug: 'kia',
+        model_name: 'Kia Corporation Rio',
+        model_slug: 'kia-rio',
+      },
+      {
+        ...rows[1],
+        brand_name: 'Kia',
+        brand_slug: 'kia',
+        model_name: 'Rio',
+        model_slug: 'rio',
+      },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    {
+      sourceLabel: 'production-db',
+      environment: 'production',
+      commit: 'a'.repeat(40),
+      appliedMigrations,
+      migrationHead: appliedMigrations.at(-1),
+    },
+  );
+  assert.throws(() => validateLiveModelsExport(duplicate), /normalized model identity collision/);
+});
+
+test('Latin special letters are one export identity', () => {
+  for (const [a, b] of [
+    ['Æon', 'Aeon'],
+    ['Straße', 'Strasse'],
+    ['Łódź', 'Lodz'],
+  ]) {
+    const document = buildLiveModelsExport(
+      [
+        {
+          ...rows[0],
+          brand_name: 'Fixture',
+          brand_slug: 'fixture',
+          model_name: a,
+          model_slug: 'one',
+        },
+        {
+          ...rows[1],
+          brand_name: 'Fixture',
+          brand_slug: 'fixture',
+          model_name: b,
+          model_slug: 'two',
+        },
+      ],
+      [],
+      '2027-01-01T00:00:00.000Z',
+    );
+    assert.throws(
+      () => validateLiveModelsExport(document),
+      /normalized model identity collision/,
+      `${a} / ${b}`,
+    );
+  }
+});

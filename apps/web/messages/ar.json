@@ -836,6 +836,11 @@
       "dealerSuspend": "إيقاف التاجر",
       "dealerApproveConfirm": "اعتماد التاجر ده؟ عروضه المقبولة هتظهر للمشترين.",
       "dealerSuspendConfirm": "إيقاف التاجر ده؟",
+      "dealerPenalty": {
+        "suspend": "عقوبة إيقاف سارية",
+        "ban": "عقوبة حظر سارية"
+      },
+      "dealerPenaltyApproveBlocked": "الاعتماد موقوف طول ما عقوبة الإيقاف أو الحظر سارية.",
       "errors": {
         "load": "ما قدرناش نحمّل العروض. حاول تاني.",
         "forbidden": "الصفحة دي للإدارة والمشرفين بس.",
@@ -2103,6 +2108,7 @@
     "heroLede": "اكتشف، قارن، خصّص، وعِش مستقبل عالم السيارات.",
     "searchLabel": "ابحث عن سيارة",
     "searchMake": "الماركة",
+    "searchModel": "الطراز",
     "searchBody": "نوع الهيكل",
     "searchSubmit": "بحث",
     "anyMake": "كل الماركات",

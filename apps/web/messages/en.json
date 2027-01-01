@@ -836,6 +836,11 @@
       "dealerSuspend": "Suspend dealer",
       "dealerApproveConfirm": "Approve this dealer? Their approved offers will show to buyers.",
       "dealerSuspendConfirm": "Suspend this dealer?",
+      "dealerPenalty": {
+        "suspend": "Active suspension penalty",
+        "ban": "Active ban penalty"
+      },
+      "dealerPenaltyApproveBlocked": "Approval is blocked while a suspend/ban penalty is active.",
       "errors": {
         "load": "Could not load the offers. Try again.",
         "forbidden": "This page is for admins and moderators only.",
@@ -2110,6 +2115,7 @@
     "heroLede": "Discover, Compare, Customize and Experience the Future of Automotive.",
     "searchLabel": "Find a car",
     "searchMake": "Make",
+    "searchModel": "Model",
     "searchBody": "Body type",
     "searchSubmit": "Search",
     "anyMake": "Any make",

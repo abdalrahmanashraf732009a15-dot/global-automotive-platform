@@ -24,6 +24,14 @@ export const slug = (s) =>
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/æ/g, 'ae')
+    .replace(/œ/g, 'oe')
+    .replace(/ß/g, 'ss')
+    .replace(/ł/g, 'l')
+    .replace(/ø/g, 'o')
+    .replace(/đ/g, 'd')
+    .replace(/ð/g, 'd')
+    .replace(/þ/g, 'th')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
     .slice(0, 60);
@@ -73,6 +81,7 @@ const foldIdentityPart = (value) =>
     .replace(/ł/gi, 'l')
     .replace(/ø/gi, 'o')
     .replace(/đ/gi, 'd')
+    .replace(/ð/gi, 'd')
     .replace(/þ/gi, 'th')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '');
@@ -138,15 +147,40 @@ export function legacyEngineCodes(record) {
   const engine = record.engine?.name?.trim() ? record.engine.name : record.trim;
   const variants = new Set();
   const squash = (v) => String(v ?? '').replace(/[^\p{L}\p{N}]+/gu, '');
+  /* Make/model only: a pre-fold row may carry the de-accented spelling
+     (Citroen for Citroën, Aeon for Æon). The engine name itself is never
+     squashed or de-accented here — «1.6L» must not adopt a «16L» row. */
+  const deaccent = (v) =>
+    String(v ?? '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/æ/gi, 'ae')
+      .replace(/œ/gi, 'oe')
+      .replace(/ß/gi, 'ss')
+      .replace(/ł/gi, 'l')
+      .replace(/ø/gi, 'o')
+      .replace(/đ/gi, 'd')
+      .replace(/ð/gi, 'd')
+      .replace(/þ/gi, 'th');
   const title = (v) =>
     String(v ?? '').replace(
       /\p{L}[\p{L}\p{N}]*/gu,
       (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(),
     );
   const cases = (v) => [v, String(v ?? '').toLowerCase(), String(v ?? '').toUpperCase(), title(v)];
-  for (const makeBase of [record.make, squash(record.make)])
-    for (const modelBase of [record.model, squash(record.model)])
-      for (const nameBase of [engine, squash(engine)])
+  for (const makeBase of [
+    record.make,
+    squash(record.make),
+    deaccent(record.make),
+    squash(deaccent(record.make)),
+  ])
+    for (const modelBase of [
+      record.model,
+      squash(record.model),
+      deaccent(record.model),
+      squash(deaccent(record.model)),
+    ])
+      for (const nameBase of [engine])
         for (const make of cases(makeBase))
           for (const model of cases(modelBase))
             for (const name of cases(nameBase)) variants.add(shortCode(`${make}-${model}-${name}`));

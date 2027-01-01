@@ -1227,3 +1227,27 @@ disposition, visual/moderation preview, the actual 595 export, partial
 designs 09/10/15, absent designs 02/13, newsletter ownership proof,
 fitment staging provenance, and reviewer merge/publish approval. No
 batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `228ca4f6`): a draft or in-review write no longer fills
+blank identity fields on a definition that already has a live published
+offer — an approved dealer's unreviewed OEM/alternate/model number cannot
+move another dealer's public identity, exact-number search or ranking
+before review (filling still works where nothing is live, so the reviewer
+sees it before first publish; unreviewed compatibility still never
+displays as confirmed or passes the car filter, approval, completeness or
+ranking). Bulk approval trims its reason before validation like single
+approval, so a spaces-only reason cannot publish with an empty audit
+reason. Approved designs: community feed/photo reads are sequence-guarded
+so a slow earlier response cannot overwrite the chosen sort, append its
+page to the new list, resurrect a replaced photo or overwrite a newer
+draft (08/09); the compare tray re-reads on pageshow/focus and toggles
+from the newest stored selection instead of a restored page's stale state
+(10); interior/seats/lighting studio options each draw a distinct visual
+instead of cycling duplicate colours/intensities, and dragging the custom
+colour picker is one undo step (14/15). Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export, partial designs 09/10/15, absent designs 02/13,
+newsletter ownership proof, fitment staging provenance, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

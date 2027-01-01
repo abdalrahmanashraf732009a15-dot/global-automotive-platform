@@ -116,13 +116,32 @@ export function CarsBrowser({
      real favorites API exists. */
   const [tray, setTray] = useState<CompareTrayEntry[]>([]);
   useEffect(() => {
-    try {
-      setTray(parseCompareTray(window.sessionStorage.getItem('vision:compare-tray')));
-    } catch {
-      /* storage unavailable: the tray still works for this page */
-    }
+    /* Re-read on mount, Back/forward restore (pageshow) and refocus: the
+       tray is shared with the other surface, and a page restored with its
+       old state must not write that stale selection over a newer one. */
+    const readTray = () => {
+      try {
+        setTray(parseCompareTray(window.sessionStorage.getItem('vision:compare-tray')));
+      } catch {
+        /* storage unavailable: the tray still works for this page */
+      }
+    };
+    readTray();
+    window.addEventListener('pageshow', readTray);
+    window.addEventListener('focus', readTray);
+    return () => {
+      window.removeEventListener('pageshow', readTray);
+      window.removeEventListener('focus', readTray);
+    };
   }, []);
-  const updateTray = (next: CompareTrayEntry[]) => {
+  const updateTray = (updater: (current: CompareTrayEntry[]) => CompareTrayEntry[]) => {
+    let current = tray;
+    try {
+      current = parseCompareTray(window.sessionStorage.getItem('vision:compare-tray'));
+    } catch {
+      /* storage unavailable: fall back to this page's state */
+    }
+    const next = updater(current);
     setTray(next);
     try {
       window.sessionStorage.setItem('vision:compare-tray', JSON.stringify(next));
@@ -797,8 +816,8 @@ export function CarsBrowser({
                         selected,
                         disabled: !selected && tray.length >= MAX_COMPARE_CARS,
                         onToggle: () =>
-                          updateTray(
-                            toggleCompareTray(tray, {
+                          updateTray((current) =>
+                            toggleCompareTray(current, {
                               id: item.id,
                               label: [item.year, item.make, item.model, item.trim]
                                 .filter(Boolean)
@@ -829,7 +848,7 @@ export function CarsBrowser({
                         type="button"
                         className="catalogue-compare-chip"
                         aria-label={`${t('compareRemove')}: ${entry.label}`}
-                        onClick={() => updateTray(toggleCompareTray(tray, entry))}
+                        onClick={() => updateTray((current) => toggleCompareTray(current, entry))}
                       >
                         <bdi>{entry.label}</bdi>
                         <span aria-hidden="true">×</span>
@@ -850,7 +869,7 @@ export function CarsBrowser({
                 {tray.length >= MAX_COMPARE_CARS ? <p>{t('compareFull')}</p> : null}
               </div>
               <div className="garage-actions">
-                <button type="button" className="btn ghost" onClick={() => updateTray([])}>
+                <button type="button" className="btn ghost" onClick={() => updateTray(() => [])}>
                   {t('compareClear')}
                 </button>
                 {tray.length >= 2 ? (

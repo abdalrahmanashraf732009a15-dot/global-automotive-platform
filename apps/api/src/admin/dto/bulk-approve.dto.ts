@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -23,6 +23,12 @@ import {
  */
 export const BULK_APPROVE_LIMIT = 500;
 
+/* A reason of spaces only is no reason: trim before MinLength judges it,
+   exactly as ApproveDto/RejectDto do — bulk publish writes the same audit
+   reason, so it must not accept what single approval refuses. */
+const trimmed = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
+
 export class BulkApproveDto {
   @ApiProperty({ type: [String], minItems: 1, maxItems: BULK_APPROVE_LIMIT })
   @IsArray()
@@ -35,6 +41,7 @@ export class BulkApproveDto {
   @IsString()
   @MinLength(3)
   @MaxLength(500)
+  @Transform(trimmed)
   reason!: string;
 
   @ApiProperty({ minimum: 90, maximum: 100, default: 100 })

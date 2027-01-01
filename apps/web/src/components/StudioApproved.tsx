@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { StudioViewerLabels } from './StudioViewer';
 import { foldSearchText } from './SearchAutocomplete';
 import {
@@ -126,23 +126,33 @@ export function StudioApproved({
     return map;
   }, [selections]);
 
-  function apply(next: StudioDesignState) {
-    setPast((p) => [...p.slice(-49), design]);
+  const lastCustomColour = useRef<{ catId: string; at: number } | null>(null);
+
+  function apply(next: StudioDesignState, coalesce = false) {
+    if (!coalesce) setPast((p) => [...p.slice(-49), design]);
     setFuture([]);
     setDesign(next);
   }
 
   function pick(catId: string, optionId: string) {
+    lastCustomColour.current = null;
     const nextCustom = { ...customColors };
     delete nextCustom[catId];
     apply({ selections: { ...selections, [catId]: optionId }, customColors: nextCustom });
   }
 
   function pickCustomColour(catId: string, colour: string) {
-    apply({ selections, customColors: { ...customColors, [catId]: colour } });
+    /* Dragging the colour picker fires onChange continuously; one drag is
+       one undo step, not fifty shades evicting real edits from history. */
+    const now = Date.now();
+    const last = lastCustomColour.current;
+    const coalesce = Boolean(last && last.catId === catId && now - last.at < 1000);
+    lastCustomColour.current = { catId, at: now };
+    apply({ selections, customColors: { ...customColors, [catId]: colour } }, coalesce);
   }
 
   function undo() {
+    lastCustomColour.current = null;
     const prev = past[past.length - 1];
     if (!prev) return;
     setFuture((f) => [design, ...f]);
@@ -150,6 +160,7 @@ export function StudioApproved({
     setDesign(prev);
   }
   function redo() {
+    lastCustomColour.current = null;
     const next = future[0];
     if (!next) return;
     setPast((p) => [...p, design]);

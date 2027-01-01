@@ -167,6 +167,8 @@ export const STUDIO_CATEGORIES: StudioCategory[] = [
   {
     id: 'interior',
     icon: 'M5 19V9a2 2 0 0 1 2-2h4v7h8M5 19h14M19 14v5',
+    /* Twenty distinct shades: cycling eight colours made interior-1,
+       interior-9 and interior-17 draw the identical cabin. */
     options: series('interior', 20, [
       '#141416',
       '#4a4f57',
@@ -176,11 +178,24 @@ export const STUDIO_CATEGORIES: StudioCategory[] = [
       '#e6ddcb',
       '#266ae9',
       '#0e5a34',
+      '#23262a',
+      '#5b6472',
+      '#d8c39a',
+      '#a06a35',
+      '#93333b',
+      '#f2ead8',
+      '#12305c',
+      '#177245',
+      '#33383f',
+      '#8a8378',
+      '#6e1423',
+      '#33506e',
     ]),
   },
   {
     id: 'seats',
     icon: 'M7 3v10h9V5.5A2.5 2.5 0 0 0 13.5 3zM5 13h11a2 2 0 0 1 2 2v6M5 21h5',
+    /* Sixteen distinct shades, same reason as interior above. */
     options: series('seats', 16, [
       '#7a1f24',
       '#141416',
@@ -188,6 +203,16 @@ export const STUDIO_CATEGORIES: StudioCategory[] = [
       '#266ae9',
       '#e6ddcb',
       '#0e5a34',
+      '#93333b',
+      '#23262a',
+      '#d8c39a',
+      '#12305c',
+      '#f2ead8',
+      '#177245',
+      '#6e1423',
+      '#4a4f57',
+      '#a06a35',
+      '#33506e',
     ]),
   },
   {
@@ -215,7 +240,9 @@ export const STUDIO_CATEGORIES: StudioCategory[] = [
       'lighting',
       10,
       ['#ffffff', '#ffd9a0', '#7fa9ff', '#eaf1fd', '#ffb08a'],
-      [1, 0.85, 0.6, 0.95, 0.75],
+      /* Ten distinct intensities: five values cycling made lighting-1
+         and lighting-6 the same colour at the same strength. */
+      [1, 0.85, 0.6, 0.95, 0.75, 0.92, 0.78, 0.55, 0.88, 0.68],
     ),
   },
 ];

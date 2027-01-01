@@ -135,6 +135,16 @@ export function CommunityFeed({
   const [viewerPostId, setViewerPostId] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  /* Sequence guards: only the latest feed request / photo read may write
+     state. A slow earlier response must not overwrite the sort the visitor
+     last chose, append its page to the new list, or resurrect a photo the
+     visitor already replaced (designs 08/09). */
+  const feedSeq = useRef(0);
+  const fileSeq = useRef(0);
+  const latestText = useRef('');
+  useEffect(() => {
+    latestText.current = text;
+  }, [text]);
 
   // The photo picker is offered only while upload is open on this
   // deployment (branch review; hard-closed in production until durable
@@ -146,10 +156,12 @@ export function CommunityFeed({
   const PAGE = 30;
   const load = useCallback(
     async (nextSort: 'new' | 'top') => {
+      const seq = ++feedSeq.current;
       setLoading(true);
       try {
         if (postId) {
           const res = await fetch(`/api/community/posts/${postId}`, { cache: 'no-store' });
+          if (seq !== feedSeq.current) return;
           if (res.status === 404) {
             setPosts([]);
             setPostNotFound(true);
@@ -169,6 +181,7 @@ export function CommunityFeed({
         const res = await fetch(`/api/community/posts?sort=${nextSort}&limit=${PAGE}&offset=0`, {
           cache: 'no-store',
         });
+        if (seq !== feedSeq.current) return;
         if (!res.ok) throw new Error(`feed ${res.status}`);
         const data = (await res.json()) as { items?: ApiPost[]; hasMore?: boolean } | ApiPost[];
         const rows = Array.isArray(data) ? data : (data.items ?? []);
@@ -176,11 +189,12 @@ export function CommunityFeed({
         setHasMore(!Array.isArray(data) && Boolean(data.hasMore));
         setLoadError(false);
       } catch {
+        if (seq !== feedSeq.current) return;
         // Keep whatever is already on screen; only a first load has nothing.
         setLoadError(true);
         setPosts((prev) => prev ?? []);
       } finally {
-        setLoading(false);
+        if (seq === feedSeq.current) setLoading(false);
       }
     },
     // fetchComments is a hoisted declaration; postId is the load input.
@@ -189,12 +203,16 @@ export function CommunityFeed({
 
   async function loadMore() {
     if (loadingMore || !hasMore) return;
+    /* Capture, do not advance: a sort change starts a load that advances
+       the sequence and thereby invalidates this page request. */
+    const seq = feedSeq.current;
     setLoadingMore(true);
     try {
       const offset = (posts ?? []).length;
       const res = await fetch(`/api/community/posts?sort=${sort}&limit=${PAGE}&offset=${offset}`, {
         cache: 'no-store',
       });
+      if (seq !== feedSeq.current) return;
       if (!res.ok) throw new Error(`feed ${res.status}`);
       const data = (await res.json()) as { items?: ApiPost[]; hasMore?: boolean };
       const rows = data.items ?? [];
@@ -204,7 +222,7 @@ export function CommunityFeed({
       });
       setHasMore(Boolean(data.hasMore));
     } catch {
-      setLoadError(true);
+      if (seq === feedSeq.current) setLoadError(true);
     } finally {
       setLoadingMore(false);
     }
@@ -243,6 +261,7 @@ export function CommunityFeed({
   }
 
   function deleteDraft() {
+    fileSeq.current++;
     try {
       localStorage.removeItem(DRAFT_KEY);
     } catch {
@@ -264,21 +283,27 @@ export function CommunityFeed({
       setError(L.communityImageError ?? null);
       return;
     }
+    const seq = ++fileSeq.current;
+    const replacing = Boolean(imageFile && imageFile !== file);
     const reader = new FileReader();
     reader.onload = () => {
+      if (seq !== fileSeq.current) return;
       /* A replaced photo must not inherit the previous photo's alt
-         text or uploaded URL. */
-      if (imageFile && imageFile !== file) {
+         text or uploaded URL. The draft keeps the newest text, not the
+         text captured when the file was picked. */
+      if (replacing) {
         setAlt('');
         setAltOpen(false);
-        saveDraft(text, '');
+        saveDraft(latestText.current, '');
       }
       setUploaded(null);
       setImage(String(reader.result));
       setImageFile(file);
       setError(null);
     };
-    reader.onerror = () => setError(L.communityImageError ?? null);
+    reader.onerror = () => {
+      if (seq === fileSeq.current) setError(L.communityImageError ?? null);
+    };
     reader.readAsDataURL(file);
   }
 

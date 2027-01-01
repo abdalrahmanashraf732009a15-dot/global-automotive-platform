@@ -162,10 +162,18 @@ export function playwrightFailures(report) {
             ?.split('\n')
             .map((l) => l.trim())
             .find((l) => l.startsWith('Error') || l.startsWith('expect'));
-          const clean = first
-            ?.replace(/https?:\/\/\S+/g, '<url>')
-            .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>')
-            .slice(0, 160);
+          const axeIds = message
+            ? [...new Set([...message.matchAll(/"id":\s*"([a-z0-9-]+)"/g)].map((m) => m[1]))]
+            : [];
+          const clean = [
+            first
+              ?.replace(/https?:\/\/\S+/g, '<url>')
+              .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>')
+              .slice(0, 160),
+            axeIds.length ? `axe ${axeIds.join(',')}` : '',
+          ]
+            .filter(Boolean)
+            .join('; ');
           out.push(
             `${relative(spec.file)}:${spec.line} :: ${spec.title}${clean ? ` [${clean}]` : ''}`,
           );

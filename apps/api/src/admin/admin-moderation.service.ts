@@ -112,8 +112,9 @@ export class AdminModerationService {
         status: string;
         user_id: string;
         image_url: string | null;
+        held_at: string | null;
       }>(
-        `SELECT status, user_id, ${type === 'post' ? 'image_url' : 'NULL AS image_url'}
+        `SELECT status, user_id, ${type === 'post' ? 'image_url, held_at' : 'NULL AS image_url, NULL AS held_at'}
            FROM ${table} WHERE id = $1 FOR UPDATE`,
         [id],
       );
@@ -133,14 +134,26 @@ export class AdminModerationService {
           code: 'INVALID_TRANSITION',
           message: `Cannot move from "${row.status}" to "${status}"`,
         });
-      /* First publication (held -> published) is where a photo becomes
-         public, so it re-runs the creation gates on the stored row: an
-         uploaded local-disk photo cannot be first-published while its
-         upload surface is hard-closed (production, until durable storage
-         is proven), and a legacy/imported external link must still be a
-         public http(s) host. Re-publishing a hidden post is unaffected:
-         its photo was already public. */
-      if (row.status === 'held' && status === 'published' && row.image_url) {
+      /* First publication is where a photo becomes public, so it re-runs
+         the creation gates on the stored row: an uploaded local-disk photo
+         cannot be first-published while its upload surface is hard-closed
+         (production, until durable storage is proven), and a
+         legacy/imported external link must still be a public http(s) host.
+         Held -> hidden -> published must not skip the gate: a post that
+         was held (held_at set) and has no recorded publication in the
+         audit log has never been public, whichever state it sits in now.
+         Re-publishing a post that was public before is unaffected. */
+      let firstPublication = row.status === 'held';
+      if (status === 'published' && row.status === 'hidden' && row.held_at) {
+        const prior = await client.query(
+          `SELECT 1 FROM audit_logs
+            WHERE entity_type = $1 AND entity_id = $2
+              AND action = 'admin.moderation.published' LIMIT 1`,
+          [table, id],
+        );
+        firstPublication = prior.rows.length === 0;
+      }
+      if (firstPublication && status === 'published' && row.image_url) {
         const uploaded = uploadedPhotoRef(row.image_url);
         if (uploaded) {
           const surface =

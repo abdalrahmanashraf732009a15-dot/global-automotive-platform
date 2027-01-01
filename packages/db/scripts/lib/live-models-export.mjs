@@ -381,12 +381,21 @@ export function validateLiveModelsExport(document, expected = {}) {
     );
   if (
     document.counts.aliases !== null &&
-    Array.isArray(applied) &&
-    !applied.some((name) => name.startsWith('0064_'))
+    !(Array.isArray(applied) && applied.some((name) => name.startsWith('0064_')))
   )
-    throw new Error('live export carries aliases but appliedMigrations has no 0064 migration');
+    throw new Error(
+      'live export carries aliases but appliedMigrations is absent or has no 0064 migration',
+    );
   if (typeof document.aliasesReport !== 'string' || !document.aliasesReport.trim())
     throw new Error('live export aliasesReport missing');
+  /* The report line is printed to the operator as fact; it must agree with
+     the document it describes instead of claiming the table was absent
+     while aliases ride along (or the reverse). */
+  const reportSaysAbsent = /absent/i.test(document.aliasesReport);
+  if (reportSaysAbsent !== (document.counts.aliases === null))
+    throw new Error('live export aliasesReport contradicts counts.aliases');
+  if (Date.parse(document.exportedAt) > Date.now() + 5 * 60 * 1000)
+    throw new Error('live export exportedAt is in the future');
   for (const [field, label] of [
     ['models', 'models'],
     ['brands', 'brands'],

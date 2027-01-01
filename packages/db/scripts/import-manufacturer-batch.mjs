@@ -40,10 +40,19 @@ import { slug } from './lib/engine-identity.mjs';
 import { convertManufacturerBatch } from './lib/manufacturer-batch.mjs';
 
 const args = process.argv.slice(2);
+const unknownFlags = args.filter((arg) => arg.startsWith('--') && arg !== '--convert-only');
+if (unknownFlags.length) {
+  console.error(`unknown flag(s): ${unknownFlags.join(', ')} (only --convert-only is supported)`);
+  process.exit(2);
+}
 const CONVERT_ONLY = args.includes('--convert-only');
 const BATCH_FILE =
   args.find((arg) => !arg.startsWith('--')) ?? 'data/models/manufacturer-batch-2026-12-31.json';
 const CONVERTED_FILE = BATCH_FILE.replace(/\.json$/, '.cars-pass.json');
+if (CONVERTED_FILE === BATCH_FILE) {
+  console.error('batch file must end in .json so the converted file cannot overwrite it');
+  process.exit(2);
+}
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 const batch = JSON.parse(readFileSync(BATCH_FILE, 'utf8'));
@@ -69,7 +78,29 @@ if (!url) {
   console.error('DATABASE_URL is required (or pass --convert-only)');
   process.exit(1);
 }
-const host = new URL(url).hostname;
+const parsedUrl = new URL(url);
+/* pg takes host/port/user/password/dbname from the query string over the
+   URL authority, so ?host=prod would pass a hostname check on localhost
+   and still write to prod. Refuse every libpq override parameter. */
+const overrideParams = [
+  'host',
+  'hostaddr',
+  'port',
+  'user',
+  'password',
+  'dbname',
+  'options',
+  'service',
+  'servicefile',
+].filter((name) => parsedUrl.searchParams.has(name));
+if (overrideParams.length) {
+  console.error(
+    `REFUSED: DATABASE_URL carries connection override parameter(s) ${overrideParams.join(', ')}; ` +
+      'this batch import writes only to the loopback database named in the URL authority.',
+  );
+  process.exit(2);
+}
+const host = parsedUrl.hostname;
 if (!['127.0.0.1', 'localhost', '::1'].includes(host)) {
   console.error(
     `REFUSED: this batch import writes only to a loopback database; got host "${host}". ` +

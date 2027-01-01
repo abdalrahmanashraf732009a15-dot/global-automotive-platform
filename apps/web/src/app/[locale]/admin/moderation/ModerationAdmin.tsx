@@ -34,6 +34,9 @@ type Action =
   | { kind: 'report'; report: Report; next: 'resolved' | 'dismissed' };
 
 const STATUSES = ['published', 'hidden', 'removed'] as const;
+/* held is a filterable queue state (pre-moderation) but never a target a
+   moderator moves an item into, so it is not part of STATUSES. */
+const FILTER_STATUSES = ['held', ...STATUSES] as const;
 
 async function api(path: string, init: RequestInit = {}): Promise<Response> {
   return fetch(`/api/admin/${path}`, {
@@ -183,7 +186,7 @@ export function ModerationAdmin() {
             }}
           >
             <option value="">{t('allStatuses' as never)}</option>
-            {STATUSES.map((s) => (
+            {FILTER_STATUSES.map((s) => (
               <option key={s} value={s}>
                 {t(`status.${s}` as never)}
               </option>

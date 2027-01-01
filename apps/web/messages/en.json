@@ -751,6 +751,7 @@
       "allTrust": "All trust levels",
       "stricterOnly": "Stricter review only (no visible number)",
       "status": {
+        "held": "Held for review",
         "draft": "Draft",
         "in_review": "In review",
         "published": "Published",

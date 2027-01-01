@@ -51,7 +51,7 @@ if (!url) {
 }
 
 const data = JSON.parse(readFileSync(FILE, 'utf8'));
-const rows = data.cars.filter((c) => c.catalogue_eligible !== false);
+const rows = data.cars.filter((c) => c.catalogue_eligible === true);
 /* The catalogue this importer writes. It is half the record identity (0045) and half the
    engine identity (0051), which is why it is declared before either is used. */
 const SOURCE_SYSTEM = 'cars-pass';

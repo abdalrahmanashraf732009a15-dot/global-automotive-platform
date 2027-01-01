@@ -444,6 +444,16 @@ export class PartsMarketplaceService implements OnModuleInit {
     if (!dto.saveAsDraft && !check.ok)
       throw new BadRequestException({ code: 'INCOMPLETE_OFFER', errors: check.errors });
     const seller = await this.sellerFor(userId);
+    /* A suspended dealer writes nothing: creation touches the shared part
+       definition and its fitments immediately, before any review, so a
+       suspended account must not move other dealers' public counts or
+       source notes. Pending dealers may draft; approval still gates
+       publication and the seller-status check at approval. */
+    if (seller.status === 'suspended')
+      throw new ForbiddenException({
+        code: 'DEALER_SUSPENDED',
+        message: 'A suspended dealer cannot create offers',
+      });
     // Guided values are choose-or-write strings; coerce anything else a client
     // sent so fingerprinting and storage see one shape.
     dto.guidedFields = Object.fromEntries(

@@ -208,7 +208,7 @@ test('the linkability report matches the data', () => {
      version, and the models that would change. The expected numbers are the ones
      docs/reports/owner-images-linkability.md states; when the data moves, that page
      and this test move together. */
-  const rows = carsPass.cars.filter((c) => c.catalogue_eligible !== false);
+  const rows = carsPass.cars.filter((c) => c.catalogue_eligible === true);
   const files = carFileIndex();
   const ownerFiles = new Set(ownerMap.pictures.map((p) => p.image_file));
   const withImage = rows.filter((r) => typeof r.image === 'string' && r.image !== '');

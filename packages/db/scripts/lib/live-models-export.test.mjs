@@ -473,6 +473,18 @@ test('validation refuses missing provenance and inconsistent migrations', () => 
     migrationHead: '0063_active_catalogue_search',
   });
   assert.throws(() => validateLiveModelsExport(aliasesNo0064), /no 0064/);
+  /* Absent migration provenance must not bypass the 0064 gate that a
+     present-but-incomplete list fails. */
+  const aliasesNoProvenance = structuredClone(good);
+  aliasesNoProvenance.appliedMigrations = null;
+  aliasesNoProvenance.migrationHead = null;
+  assert.throws(() => validateLiveModelsExport(aliasesNoProvenance), /no 0064/);
+  const lyingReport = structuredClone(good);
+  lyingReport.aliasesReport = 'model_aliases table absent; nothing exported';
+  assert.throws(() => validateLiveModelsExport(lyingReport), /aliasesReport contradicts/);
+  const future = structuredClone(good);
+  future.exportedAt = '2999-01-01T00:00:00.000Z';
+  assert.throws(() => validateLiveModelsExport(future), /in the future/);
 });
 
 test('alias identity collides across the latin and arabic fields', () => {

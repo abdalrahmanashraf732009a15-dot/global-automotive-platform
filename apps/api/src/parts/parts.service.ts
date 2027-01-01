@@ -24,12 +24,14 @@ import {
  * registered for import, and never when the name says it is a fixture or a
  * preview.
  *
- * Verification is deliberately not part of the gate. `products.verification_status`
+ * Verification is mostly not part of the gate. `products.verification_status`
  * is a different column with a different meaning, and a published row that has not
  * been verified is published: the API shows it and says, in its own field, that it
- * has not been verified.
+ * has not been verified. The exception is a reviewer decision: rejected or
+ * deprecated rows leave the public catalogue instead of passing silently
+ * with no warning badge.
  */
-const PUBLISHED = `p.status = 'published'`;
+const PUBLISHED = `p.status = 'published' AND p.verification_status NOT IN ('rejected', 'deprecated')`;
 
 const SUMMARY_COLUMNS = `
   p.id,

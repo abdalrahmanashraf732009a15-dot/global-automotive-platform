@@ -482,3 +482,28 @@ behind it before its surface. Exact-head CI, publishing settings, production
 facts, migrations, GLB disposition, visual/moderation preview, the actual
 595 export, and reviewer merge/publish approval remain open. No batch 184,
 no pending-ten import, no merge/publish.
+
+Next batch (after `a70d70d0`): the manufacturer-batch importer's loopback
+gate can no longer be bypassed with libpq override parameters
+(`?host=prod` on a localhost URL now refuses before any write, verified by
+running it), unknown flags refuse instead of silently turning a convert
+run into a database write, and a non-`.json` batch name cannot overwrite
+itself with the converted file. The catalogue importer imports only rows
+explicitly marked `catalogue_eligible: true` — a missing/null/string flag
+no longer imports a draft. Moderation first-publication photo gates now
+also cover held -> hidden -> published for a post with no recorded
+publication, and the moderation queue can filter the held state. A
+suspended dealer cannot create offers (creation touches the shared
+definition before review). Reviewer-rejected/deprecated vehicles and
+parts leave the public catalogue instead of passing without a warning;
+unverified rows stay listed and labelled. Scratch/test database URLs
+strip libpq override parameters like the backup path already did. The
+595 export validator refuses aliases with absent migration provenance
+(the null case no longer bypasses the 0064 gate), an aliasesReport that
+contradicts the document, and a future exportedAt. Unreviewed
+compatibility still never displays as confirmed and never satisfies the
+buyer car filter. Exact-head CI, publishing settings, production facts,
+migrations 0055-0068, GLB disposition, visual/moderation preview, the
+actual 595 export, absent designs 02/08/10/13, and reviewer
+merge/publish approval remain open. No batch 184, no pending-ten import,
+no merge/publish.

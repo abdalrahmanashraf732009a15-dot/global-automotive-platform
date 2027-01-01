@@ -343,7 +343,14 @@ export class VehiclesService {
   async list(q: ListVehiclesDto): Promise<VehicleList> {
     /* 0057/0063: the public catalogue serves active categories and
        configurations only; retired rows keep references, not listings. */
-    const where: string[] = ["vc.lifecycle = 'active'", "t.lifecycle = 'active'"];
+    /* A reviewer rejection/deprecation must actually remove the row from
+       the public catalogue, not merely relabel it. Unverified stays
+       listed and labelled; rejected/deprecated do not. */
+    const where: string[] = [
+      "vc.lifecycle = 'active'",
+      "t.lifecycle = 'active'",
+      "vc.verification_status NOT IN ('rejected', 'deprecated')",
+    ];
     const params: unknown[] = [];
     if (q.make) {
       params.push(q.make);
@@ -583,7 +590,8 @@ export class VehiclesService {
        ${SUMMARY_JOINS}
        LEFT JOIN data_sources ds ON ds.id = vc.source_id
        ${IMAGE_JOIN}
-       WHERE vc.id = $1 AND vc.lifecycle = 'active' AND t.lifecycle = 'active'`,
+       WHERE vc.id = $1 AND vc.lifecycle = 'active' AND t.lifecycle = 'active'
+         AND vc.verification_status NOT IN ('rejected', 'deprecated')`,
       [id],
     );
     const r = rows[0];

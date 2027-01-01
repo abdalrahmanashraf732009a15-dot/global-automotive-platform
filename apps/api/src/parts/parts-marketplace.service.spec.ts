@@ -68,6 +68,11 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
         },
       ],
       () => [],
+      () => [
+        { url: 'https://example.test/a.jpg' },
+        { url: 'https://example.test/b.jpg' },
+        { url: 'https://example.test/c.jpg' },
+      ],
       storedCompleteRow,
       (_sql, params) => [
         { id: 'offer-1', status: 'published', last_confirmed_at: params[1], expires_at: params[2] },
@@ -82,7 +87,30 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
     expect(ttlDays).toBeGreaterThan(29.9);
     expect(ttlDays).toBeLessThan(30.1);
     // The update itself refuses a row that expired or was swept mid-request.
-    expect(calls[4].sql).toContain("status = 'published' AND expires_at > now()");
+    expect(calls[5].sql).toContain("status = 'published' AND expires_at > now()");
+  });
+
+  it('refuses renewal of a local-disk photo offer while upload is closed', async () => {
+    const future = new Date(Date.now() + 5 * 864e5).toISOString();
+    const { db, calls } = fakeDb([
+      seller,
+      () => [
+        {
+          id: 'offer-1',
+          status: 'published',
+          definition_id: 'def-1',
+          expires_at: future,
+          seller_status: 'approved',
+        },
+      ],
+      () => [],
+      () => [{ url: '/part-offers/photos/parts/user-1/photo.jpg' }],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    await expect(svc.confirmAvailability('user-1', 'offer-1')).rejects.toMatchObject({
+      response: { code: 'FEATURE_CLOSED' },
+    });
+    expect(calls.some((c) => c.sql.includes('expires_at = $3'))).toBe(false);
   });
 
   it('does not resurrect a published offer whose window already passed', async () => {
@@ -246,7 +274,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
     const { db, calls } = fakeDb([
       inReview(),
       storedComplete,
-      () => [{ url: '/part-offers/photos/parts/u1/front.webp' }],
+      () => [{ url: '/part-offers/photos/parts/dealer-1/front.webp' }],
       () => [{ id: '11111111-1111-4111-8111-111111111111' }],
       () => [{ id: 'offer-1', status: 'published' }],
       () => [{ id: '11111111-1111-4111-8111-111111111111' }],

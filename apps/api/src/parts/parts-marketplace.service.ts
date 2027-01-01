@@ -427,15 +427,16 @@ export class PartsMarketplaceService implements OnModuleInit {
     return rows[0];
   }
 
-  async createOffer(userId: string, dto: CreateOfferDto) {
-    /* Storage decision: while part-photo upload is closed (production,
-       until free durable storage is proven), a new offer cannot attach an
-       uploaded local-disk photo through the back door. External photo URLs
-       stay allowed and are verified by the reviewer before approval. */
-    const uploadedPhotos = dto.photos
+  /** Stored-photo gate shared by creation, approval and availability renewal. */
+  private assertStoredPhotosAllowed(
+    photos: { url: string }[],
+    ownerUserId: string,
+    verifyExternal: boolean,
+  ) {
+    const uploadedRefs = photos
       .map((photo) => uploadedPhotoRef(photo.url))
       .filter((ref) => ref !== null);
-    for (const ref of uploadedPhotos) {
+    for (const ref of uploadedRefs) {
       const surface = ref?.kind === 'community' ? 'communityPhotoUpload' : 'partPhotoUpload';
       if (!surfaceOpen(surface)) {
         throw new ForbiddenException({
@@ -444,15 +445,26 @@ export class PartsMarketplaceService implements OnModuleInit {
         });
       }
     }
-    if (uploadedPhotos.some((ref) => ref?.owner !== userId)) {
+    if (uploadedRefs.some((ref) => ref?.owner !== ownerUserId)) {
       throw new ForbiddenException({
         code: 'PHOTO_NOT_OWNED',
         message: 'an uploaded photo can only be attached by its owner',
       });
     }
-    for (const photo of dto.photos) {
-      if (!uploadedPhotoRef(photo.url)) assertPublicExternalPhotoUrl(photo.url);
+    if (verifyExternal) {
+      for (const photo of photos) {
+        if (!uploadedPhotoRef(photo.url)) assertPublicExternalPhotoUrl(photo.url);
+      }
     }
+    return uploadedRefs.length;
+  }
+
+  async createOffer(userId: string, dto: CreateOfferDto) {
+    /* Storage decision: while part-photo upload is closed (production,
+       until free durable storage is proven), a new offer cannot attach an
+       uploaded local-disk photo through the back door. External photo URLs
+       stay allowed and are verified by the reviewer before approval. */
+    this.assertStoredPhotosAllowed(dto.photos, userId, true);
     // Suspend/ban refuse offer creation; warn holds it to stricter review.
     const gate = await this.moderation.gate(userId, 'offer');
     if (!partTypeByCode(dto.partTypeCode)) throw new BadRequestException('unknown part type');
@@ -821,7 +833,7 @@ export class PartsMarketplaceService implements OnModuleInit {
         WHERE id = $1 AND status = $5 RETURNING id, status, stricter_review`,
       [
         offerId,
-        Boolean(spam?.held),
+        Boolean(spam?.held) || offer.status === 'suspended',
         spam?.score ?? 0,
         JSON.stringify(spam?.reasons ?? []),
         offer.status,
@@ -860,6 +872,14 @@ export class PartsMarketplaceService implements OnModuleInit {
     }
     if (offer.status !== 'published')
       throw new BadRequestException(`cannot confirm availability from ${offer.status}`);
+    /* Renewal is continued publication: local-disk photos cannot stay live
+       forever by confirming every 30 days while upload is hard-closed, and
+       stored external links must still be public. */
+    const photoRows = await this.db.query<{ url: string }>(
+      `SELECT url FROM part_offer_photos WHERE offer_id = $1`,
+      [offerId],
+    );
+    this.assertStoredPhotosAllowed(photoRows, userId, true);
     const incomplete = await this.storedSubmissionErrors(
       (sql, params) => this.db.query(sql, params),
       offerId,
@@ -1097,25 +1117,11 @@ export class PartsMarketplaceService implements OnModuleInit {
             [offerId],
           )
         ).rows;
-        const uploadedRefs = photoRows
-          .map((photo) => uploadedPhotoRef(photo.url))
-          .filter((ref) => ref !== null);
-        const uploadedPhotoCount = uploadedRefs.length;
-        for (const ref of uploadedRefs) {
-          const surface = ref?.kind === 'community' ? 'communityPhotoUpload' : 'partPhotoUpload';
-          if (!surfaceOpen(surface)) {
-            throw new ForbiddenException({
-              code: 'FEATURE_CLOSED',
-              message: `The ${surface} surface is not open on this deployment`,
-            });
-          }
-        }
-        /* Stored rows can predate the creation gate (legacy/imported): the
-           reviewer checkbox supplements the public-host check, never
-           replaces it, so revalidate every external link at approval. */
-        for (const photo of photoRows) {
-          if (!uploadedPhotoRef(photo.url)) assertPublicExternalPhotoUrl(photo.url);
-        }
+        const uploadedPhotoCount = this.assertStoredPhotosAllowed(
+          photoRows,
+          offer.seller_user_id,
+          true,
+        );
         const externalPhotoCount = photoRows.length - uploadedPhotoCount;
         if (externalPhotoCount > 0 && !dto.externalPhotosChecked) {
           throw new BadRequestException({

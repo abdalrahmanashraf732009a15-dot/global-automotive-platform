@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { BrandMark } from './BrandMark';
 import { FooterGate } from './FooterGate';
 import { NewsletterForm } from './NewsletterForm';
+import { FEATURES } from '@/lib/features';
 
 /**
  * Approved VISION footer (2026-12-31):
@@ -50,11 +51,13 @@ export async function SiteFooter({ locale }: { locale: string }) {
                 {v('footerParts')}
               </Link>
             </li>
-            <li>
-              <Link prefetch={false} href={`/${locale}/workshops`}>
-                {v('footerWorkshops')}
-              </Link>
-            </li>
+            {FEATURES.WORKSHOPS ? (
+              <li>
+                <Link prefetch={false} href={`/${locale}/workshops`}>
+                  {v('footerWorkshops')}
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link prefetch={false} href={`/${locale}/community`}>
                 {v('footerCommunity')}
@@ -81,22 +84,26 @@ export async function SiteFooter({ locale }: { locale: string }) {
                 {v('footerServices')}
               </Link>
             </li>
-            <li>
-              <Link prefetch={false} href={`/${locale}/contact`}>
-                {v('footerContactLink')}
-              </Link>
-            </li>
+            {FEATURES.CONTACT ? (
+              <li>
+                <Link prefetch={false} href={`/${locale}/contact`}>
+                  {v('footerContactLink')}
+                </Link>
+              </li>
+            ) : null}
           </ul>
         </nav>
 
         <div className="site-foot-col site-foot-contact">
           <h2>{v('footerContact')}</h2>
           <ul>
-            <li>
-              <Link prefetch={false} href={`/${locale}/contact`}>
-                {v('footerContactLink')}
-              </Link>
-            </li>
+            {FEATURES.CONTACT ? (
+              <li>
+                <Link prefetch={false} href={`/${locale}/contact`}>
+                  {v('footerContactLink')}
+                </Link>
+              </li>
+            ) : null}
           </ul>
           <NewsletterForm
             labels={{

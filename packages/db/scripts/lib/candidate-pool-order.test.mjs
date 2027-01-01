@@ -208,3 +208,10 @@ test('same slug or alias under different brands stays distinct', () => {
   );
   assert.equal(ordered.selected.length, 2);
 });
+
+test('non-array aliases fail closed instead of being ignored', () => {
+  assert.throws(
+    () => orderCandidatePool([candidate('Toyota Corolla', dims(), { aliases: 'Uno' })]),
+    /aliases must be an array/,
+  );
+});

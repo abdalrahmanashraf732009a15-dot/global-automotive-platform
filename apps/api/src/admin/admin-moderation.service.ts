@@ -204,7 +204,9 @@ export class AdminModerationService {
     const items = await this.db.query(
       `SELECT r.id, r.post_id, r.reporter_id, r.reason, r.status, r.created_at,
               r.resolved_by, r.resolved_at, r.resolution_reason, r.resolution_comment,
-              p.title AS post_title, p.status AS post_status
+              p.title AS post_title, p.body AS post_body,
+              p.image_url AS post_image_url, p.user_id AS post_author_id,
+              p.status AS post_status
          FROM community_reports r
          JOIN community_posts p ON p.id = r.post_id
         WHERE r.status = $1

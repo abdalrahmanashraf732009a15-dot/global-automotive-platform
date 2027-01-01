@@ -711,3 +711,34 @@ test('read refuses a caller transaction and one-sided lifecycle drift', async ()
     /only one of trims\/vehicle_configurations carries lifecycle/,
   );
 });
+
+test('same-model alias fields give one verdict in either order', () => {
+  const aliases = [
+    {
+      brand_slug: 'fixture',
+      model_slug: 'fixture-one',
+      alias_name: 'Egea',
+      alias_name_ar: 'Uno',
+      alias_type: 'market_name',
+      market: 'EG',
+    },
+    {
+      brand_slug: 'fixture',
+      model_slug: 'fixture-one',
+      alias_name: 'Uno',
+      alias_name_ar: null,
+      alias_type: 'export_name',
+      market: 'TR',
+    },
+  ];
+  for (const ordered of [aliases, [...aliases].reverse()]) {
+    const document = buildLiveModelsExport(rows, ordered, '2027-01-01T00:00:00.000Z', {
+      sourceLabel: 'live-catalogue',
+      environment: 'production',
+      commit: 'a'.repeat(40),
+      migrationHead: '0064_example',
+      appliedMigrations: ['0064_example'],
+    });
+    assert.doesNotThrow(() => validateLiveModelsExport(document));
+  }
+});

@@ -156,7 +156,9 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     /* Every identity field the candidate carries joins the collision set:
        an alias of another candidate, the same slug, or the same modelId is
        the same distinct model however it is spelled. */
-    const aliasNames = (Array.isArray(candidate.aliases) ? candidate.aliases : [])
+    if (candidate.aliases != null && !Array.isArray(candidate.aliases))
+      throw new Error(`candidate ${index}: aliases must be an array when present`);
+    const aliasNames = (candidate.aliases ?? [])
       .flatMap((alias) =>
         typeof alias === 'string'
           ? [alias]

@@ -11195,6 +11195,22 @@
               "null"
             ]
           },
+          "post_body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_author_id": {
+            "type": "string",
+            "format": "uuid"
+          },
           "post_status": {
             "type": "string",
             "example": "published"
@@ -11215,6 +11231,9 @@
           "resolution_reason",
           "resolution_comment",
           "post_title",
+          "post_body",
+          "post_image_url",
+          "post_author_id",
           "post_status",
           "created_at"
         ]

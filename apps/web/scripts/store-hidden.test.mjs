@@ -54,12 +54,12 @@ function hits(pattern) {
   return FILES.filter((path) => pattern.test(code(path))).map(relative);
 }
 
-test('the flags are the order: store and dealers off, service centres and contact on', () => {
+test('the flags are the order: store/dealers off, workshops/contact on unless killed', () => {
   const features = read(join(SRC, 'lib/features.ts'));
   assert.match(features, /STORE:\s*false/);
   assert.match(features, /DEALERS:\s*false/);
-  assert.match(features, /WORKSHOPS:\s*true/);
-  assert.match(features, /CONTACT:\s*true/);
+  assert.match(features, /WORKSHOPS:\s*envFeature\('FEATURE_WORKSHOPS'\)/);
+  assert.match(features, /CONTACT:\s*envFeature\('FEATURE_CONTACT'\)/);
 });
 
 test('the dealer page is hidden behind its flag rather than deleted', () => {

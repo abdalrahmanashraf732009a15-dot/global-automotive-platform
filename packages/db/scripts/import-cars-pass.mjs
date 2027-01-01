@@ -142,7 +142,9 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
       !['postgres:', 'postgresql:'].includes(parsedUrl.protocol) ||
       overrides.length ||
       envOverrides.length ||
-      !['127.0.0.1', 'localhost', '::1'].includes(parsedUrl.hostname)
+      !['127.0.0.1', 'localhost', '::1'].includes(
+        parsedUrl.hostname.toLowerCase().replace(/^\[|\]$/g, ''),
+      )
     ) {
       console.error(
         'IMPORT FAILED manufacturer-batch / market-missing records import only into a ' +

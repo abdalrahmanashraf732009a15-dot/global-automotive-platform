@@ -6,17 +6,22 @@
  * components and the records stay for the phase that brings them back. A surface
  * that is off answers 404 on the web and 410 on the API, and no link points at it.
  *
- * The service centres and the general contact form stay on: the order keeps both.
+ * The service centres and the general contact form stay on by default, but
+ * mirror the API kill switches: FEATURE_WORKSHOPS=false / FEATURE_CONTACT=false
+ * closes the web surface too, not only an API route the page may not call.
  */
+function envFeature(name: string): boolean {
+  return (process.env[name] ?? '').trim().toLowerCase() !== 'false';
+}
 export const FEATURES = {
   /** Cart, checkout, orders: off. */
   STORE: false,
   /** The dealer directory and "contact dealer": off. */
   DEALERS: false,
   /** Service centres: on. */
-  WORKSHOPS: true,
+  WORKSHOPS: envFeature('FEATURE_WORKSHOPS'),
   /** The general contact form: on. */
-  CONTACT: true,
+  CONTACT: envFeature('FEATURE_CONTACT'),
   /**
    * The market browser. Off because the site publishes one market (Egypt, order
    * 060 WP55): a page whose whole subject is choosing between markets has nothing

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { FEATURES } from '@/lib/features';
 import { ContentPage } from '@/components/ContentPage';
 import { ContactForm } from './ContactForm';
 
@@ -9,6 +11,8 @@ import { ContactForm } from './ContactForm';
 const ISSUES_URL =
   process.env.NEXT_PUBLIC_ISSUES_URL ??
   'https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/issues';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -22,6 +26,7 @@ export async function generateMetadata({
 
 export default async function Contact({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!FEATURES.CONTACT) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pages.contact' as never });
   return (

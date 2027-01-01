@@ -8,7 +8,7 @@
  * on the importer's machine.
  */
 const SENSITIVE_NAME =
-  /(^key$|^sig$|token|secret|password|credential|signature|api[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
+  /(^key$|^sig$|token|secret|password|credential|signature|api[-_]?key|private[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
 
 function isPrivateV4(a, b, c) {
   return (
@@ -19,6 +19,9 @@ function isPrivateV4(a, b, c) {
     (a === 172 && b >= 16 && b <= 31) ||
     (a === 192 && b === 168) ||
     (a === 192 && b === 0 && c === 0) ||
+    (a === 192 && b === 0 && c === 2) || // TEST-NET-1 documentation
+    (a === 198 && b === 51 && c === 100) || // TEST-NET-2
+    (a === 203 && b === 0 && c === 113) || // TEST-NET-3
     (a === 198 && (b === 18 || b === 19)) ||
     (a === 100 && b >= 64 && b <= 127) ||
     a >= 240
@@ -66,7 +69,12 @@ function isPrivateHost(hostname) {
       (g[0] & 0xff00) === 0xff00 || // ff00::/8 multicast
       (g[0] === 0x2001 && g[1] === 0x0db8) || // documentation
       (g.slice(0, 5).every((n) => n === 0) && g[5] === 0xffff && embeddedV4()) || // mapped v4
-      (g[0] === 0x0064 && g[1] === 0xff9b && g.slice(2, 6).every((n) => n === 0) && embeddedV4()) // NAT64
+      (g[0] === 0x0064 && g[1] === 0xff9b && g.slice(2, 6).every((n) => n === 0) && embeddedV4()) || // NAT64 well-known
+      (g[0] === 0x0064 &&
+        g[1] === 0xff9b &&
+        g[2] === 0x0001 &&
+        isPrivateV4(g[3] >> 8, g[3] & 0xff, g[5] >> 8)) || // NAT64 local-use embeds v4 in groups 3/5
+      (g[0] === 0x2002 && isPrivateV4(g[1] >> 8, g[1] & 0xff, g[2] >> 8)) // 6to4 embeds v4
     );
   }
   const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);

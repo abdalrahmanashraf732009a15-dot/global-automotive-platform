@@ -150,7 +150,7 @@ export default async function LocaleLayout({
     { href: `/${locale}/cars`, label: w.nav.explore },
     { href: `/${locale}/cars/compare`, label: m.vision.navCompare },
     { href: `/${locale}/parts`, label: m.vision.navParts },
-    { href: `/${locale}/workshops`, label: w.nav.workshops },
+    ...(FEATURES.WORKSHOPS ? [{ href: `/${locale}/workshops`, label: w.nav.workshops }] : []),
     ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
     { href: `/${locale}/community`, label: w.nav.community },
   ];

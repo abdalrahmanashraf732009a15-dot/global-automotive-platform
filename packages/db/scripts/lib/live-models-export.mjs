@@ -358,12 +358,18 @@ export function validateLiveModelsExport(document, expected = {}) {
         throw new Error(`alias normalizedName mismatch in live export: ${key}`);
       const normalizedKey = `${model.brandSlug}/${normalizeIdentityKey(alias.name)}`;
       const prior = normalizedAliasSeen.get(normalizedKey);
-      if (prior && prior.aliasKey !== key)
+      /* Same normalized name on aliases of the SAME model is one identity,
+         whichever field carried it first; order must not change the verdict. */
+      if (prior && prior.aliasKey !== key && prior.modelSlug !== model.modelSlug)
         throw new Error(
           `normalized alias collision in live export: ${normalizedKey} on ${prior.modelSlug} and ${model.modelSlug}`,
         );
-      normalizedAliasSeen.set(normalizedKey, { modelSlug: model.modelSlug, aliasKey: key });
-      if (modelIdentityByBrand.get(model.brandSlug)?.has(normalizeIdentityKey(alias.name)))
+      if (!prior)
+        normalizedAliasSeen.set(normalizedKey, { modelSlug: model.modelSlug, aliasKey: key });
+      if (
+        modelIdentityByBrand.get(model.brandSlug)?.has(normalizeIdentityKey(alias.name)) &&
+        modelIdentityOwner.get(normalizedKey) !== model.modelSlug
+      )
         throw new Error(`alias collides with a model name/slug in live export: ${normalizedKey}`);
       // The Arabic alias name is an identity key too: كورولة and كوروله are
       // the same normalized name, and matching on it would be ambiguous.

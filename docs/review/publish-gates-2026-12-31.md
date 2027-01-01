@@ -708,3 +708,31 @@ export, absent designs 02/13 and the favorites half of 10, login-throttle
 account lockout, newsletter ownership proof, fitment staging provenance,
 and reviewer merge/publish approval. No batch 184, no pending-ten
 import, no merge/publish.
+
+Next batch (after `af155960`): approved design 16 report detail now carries
+the reported post body, image and author on the report row itself, so a
+moderator never decides blind when the post is outside the loaded queue page.
+Catalogue parts routes carry no public cache, so a rejected/deprecated part
+disappears on the next request. Availability renewal («لسه متوفرة») re-runs
+the stored-photo gate, so local-disk photos cannot stay live forever while
+upload is hard-closed, and approval now also requires an uploaded photo to
+belong to the seller. A suspended offer resubmitted for review is marked
+stricter, and a report-driven suspension records stricter review plus the
+resolution comment as the review note. The web mirrors
+`FEATURE_WORKSHOPS=false` / `FEATURE_CONTACT=false`: workshops and contact
+pages answer 404 and their links leave header, footer, home and maintenance.
+Held manufacturer identity folds spaces/hyphens (`500 X` blocks `500X`,
+`CRV` blocks `CR-V`); candidate-pool non-array aliases fail closed; the
+source-URL gate refuses TEST-NET documentation ranges, local-use NAT64 and
+6to4 embedded private addresses, and `private_key` parameters; loopback
+import gates accept bracketed `[::1]` and uppercase localhost; same-model
+alias fields in the 595 export give one verdict in either order. Unreviewed
+compatibility still never displays as confirmed and never satisfies the
+buyer car filter, approval, or ranking. Still open: exact-head CI,
+publishing settings, production facts (including inactive
+brand/manufacturer rows), migrations 0055-0070, GLB disposition and direct
+`public/` files, visual/moderation preview, the actual 595 export, absent
+designs 02/13 and the favorites half of 10, login-throttle account lockout,
+newsletter ownership proof, fitment staging provenance, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

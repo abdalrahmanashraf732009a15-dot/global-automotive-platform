@@ -323,3 +323,17 @@ test('a held record with missing year or trim still blocks the ready twin', () =
   heldTrim.partial = [twin2];
   assert.throws(() => convertManufacturerBatch(heldTrim), /also appears in partial/);
 });
+
+test('held spelling variants with spaces or hyphens still block ready', () => {
+  for (const [heldModel, readyModel] of [
+    ['500 X', '500X'],
+    ['CRV', 'CR-V'],
+  ]) {
+    const held = structuredClone(batch);
+    held.ready[0].model = readyModel;
+    const twin = structuredClone(held.ready[0]);
+    twin.model = heldModel;
+    held.pending_year_evidence = [twin];
+    assert.throws(() => convertManufacturerBatch(held), /also appears in pending_year_evidence/);
+  }
+});

@@ -108,7 +108,7 @@ if (!CONVERT_ONLY) {
     );
     process.exit(2);
   }
-  const host = parsedUrl.hostname;
+  const host = parsedUrl.hostname.toLowerCase().replace(/^\[|\]$/g, '');
   if (!['127.0.0.1', 'localhost', '::1'].includes(host)) {
     console.error(
       `REFUSED: this batch import writes only to a loopback database; got host "${host}". ` +

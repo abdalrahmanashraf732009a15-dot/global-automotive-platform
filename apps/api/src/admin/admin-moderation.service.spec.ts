@@ -106,6 +106,9 @@ describe('listReports', () => {
     expect(out.total).toBe(2);
     expect(calls[0].params).toEqual(['open']);
     expect(calls[1].sql).toContain('JOIN community_posts');
+    expect(calls[1].sql).toContain('p.body AS post_body');
+    expect(calls[1].sql).toContain('p.image_url AS post_image_url');
+    expect(calls[1].sql).toContain('p.user_id AS post_author_id');
     expect(calls[1].sql).toContain('ORDER BY r.created_at ASC');
     expect(calls[1].params).toEqual(['open', 25, 0]);
   });
@@ -179,8 +182,10 @@ describe('setStatus first publication', () => {
           status: 'hidden',
           user_id: 'author-1',
           image_url: '/community/photos/community/author-1/photo.jpg',
+          held_at: null,
         },
       ],
+      () => [{}],
       () => [],
       () => [],
     ]);

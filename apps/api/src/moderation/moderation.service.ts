@@ -415,8 +415,11 @@ export class ModerationService {
         ).rows[0];
         if (offer && (offer.status === 'published' || offer.status === 'in_review')) {
           await client.query(
-            `UPDATE part_offers SET status = 'suspended', updated_at = now() WHERE id = $1`,
-            [cur.offer_id],
+            `UPDATE part_offers
+                SET status = 'suspended', stricter_review = true,
+                    review_note = COALESCE($2, review_note), updated_at = now()
+              WHERE id = $1`,
+            [cur.offer_id, resolutionComment],
           );
           offerSuspended = true;
         }

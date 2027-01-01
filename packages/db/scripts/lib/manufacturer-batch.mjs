@@ -357,7 +357,20 @@ export function convertManufacturerBatch(batch) {
   /* A record held in any other array must not ride in through `ready`:
      the same identity in ready and pending/partial/undocumented means the
      batch itself has not decided the record is documented. */
-  const partOf = (value) => slug(String(value ?? '').trim());
+  /* Held identity folds spelling punctuation: "500 X" held must block
+     "500X" ready and "CRV" must block "CR-V". A non-Latin make slugifies
+     empty, so fall back to its folded letters instead of matching any make. */
+  const partOf = (value) => {
+    const folded = slug(String(value ?? '').trim()).replaceAll('-', '');
+    return (
+      folded ||
+      String(value ?? '')
+        .normalize('NFKD')
+        .replace(/\p{M}/gu, '')
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, '')
+    );
+  };
   /* A held record often lacks the very fact that is unproven — its year
      (pending_year_evidence) or trim. Those missing parts are wildcards:
      Fiat Tipo Hybrid held with year "missing" must still block a ready

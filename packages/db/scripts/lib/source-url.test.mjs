@@ -34,3 +34,16 @@ test('signed URLs and non-https are refused', () => {
   assert.equal(isPublicHttpsSourceUrl('https://www.example.com/spec#token=abc'), false);
   assert.equal(evidenceUrlsArePublic('see https://[::1]/internal for details'), false);
 });
+
+test('documentation, local NAT64, 6to4 and private-key params are refused', () => {
+  for (const url of [
+    'https://192.0.2.1/spec',
+    'https://198.51.100.1/spec',
+    'https://203.0.113.1/spec',
+    'https://[64:ff9b:1:7f00:1::]/spec',
+    'https://[2002:7f00:1::]/spec',
+    'https://www.example.com/spec?private_key=abc',
+  ]) {
+    assert.equal(isPublicHttpsSourceUrl(url), false, url);
+  }
+});

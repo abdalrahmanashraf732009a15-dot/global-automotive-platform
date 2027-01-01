@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
+import { FEATURES } from '@/lib/features';
 
 /**
  * Approved design 12 (system error pages board): the maintenance state.
@@ -41,9 +42,11 @@ export default async function Maintenance({ params }: { params: Promise<{ locale
             <Link className="btn primary" href={`/${currentLocale}`}>
               {t('retry')}
             </Link>
-            <Link className="btn ghost" href={`/${currentLocale}/contact`}>
-              {t('contact')}
-            </Link>
+            {FEATURES.CONTACT ? (
+              <Link className="btn ghost" href={`/${currentLocale}/contact`}>
+                {t('contact')}
+              </Link>
+            ) : null}
           </>
         }
         hint={t('maintenanceHint')}

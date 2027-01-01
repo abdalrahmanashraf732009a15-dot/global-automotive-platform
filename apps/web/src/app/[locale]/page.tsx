@@ -8,6 +8,7 @@ import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
+import { FEATURES } from '@/lib/features';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -598,15 +599,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {v('homePartsCta')}
             </Link>
           </article>
-          <article className="home-card">
-            <h2>
-              {v('homeWorkshopsTitle')} · <span dir="ltr">{HERO_WORKSHOPS}</span>
-            </h2>
-            <p>{v('homeWorkshopsLead')}</p>
-            <Link className="btn ghost" href={`/${locale}/workshops`}>
-              {v('homeWorkshopsCta')}
-            </Link>
-          </article>
+          {FEATURES.WORKSHOPS ? (
+            <article className="home-card">
+              <h2>
+                {v('homeWorkshopsTitle')} · <span dir="ltr">{HERO_WORKSHOPS}</span>
+              </h2>
+              <p>{v('homeWorkshopsLead')}</p>
+              <Link className="btn ghost" href={`/${locale}/workshops`}>
+                {v('homeWorkshopsCta')}
+              </Link>
+            </article>
+          ) : null}
           <article className="home-card">
             <h2>{v('homeCommunityTitle')}</h2>
             <p>{v('homeCommunityLead')}</p>

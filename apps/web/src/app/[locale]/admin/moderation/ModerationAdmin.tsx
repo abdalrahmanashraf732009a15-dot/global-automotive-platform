@@ -25,6 +25,9 @@ interface Report {
   resolution_reason: string | null;
   resolution_comment: string | null;
   post_title: string | null;
+  post_body: string | null;
+  post_image_url: string | null;
+  post_author_id: string;
   post_status: string;
   created_at: string;
 }
@@ -385,29 +388,22 @@ export function ModerationAdmin() {
               {t('colReportedPost' as never)}:{' '}
               {reportDetail.post_title ?? <span dir="ltr">{reportDetail.post_id}</span>}
             </p>
-            {/* The reported post itself, when it is in the loaded queue page:
-                deciding from the detail (design 16) needs the content, not
-                only the report row. Absent from the page, nothing is claimed. */}
-            {(() => {
-              const linked = data?.items.find(
-                (item) => item.type === 'post' && item.id === reportDetail.post_id,
-              );
-              return linked ? (
-                <>
-                  {linked.image_url ? (
-                    <img
-                      src={photoDisplayUrl(linked.image_url)}
-                      alt=""
-                      style={{ maxWidth: '100%' }}
-                    />
-                  ) : null}
-                  {linked.body ? <p style={{ whiteSpace: 'pre-wrap' }}>{linked.body}</p> : null}
-                  <p>
-                    {t('author' as never)}: <span dir="ltr">{linked.author_id}</span>
-                  </p>
-                </>
-              ) : null;
-            })()}
+            {/* Design 16: the report row itself carries the reported post, so
+                detail never depends on that post also being in the loaded
+                moderation-items page. */}
+            {reportDetail.post_image_url ? (
+              <img
+                src={photoDisplayUrl(reportDetail.post_image_url)}
+                alt=""
+                style={{ maxWidth: '100%' }}
+              />
+            ) : null}
+            {reportDetail.post_body ? (
+              <p style={{ whiteSpace: 'pre-wrap' }}>{reportDetail.post_body}</p>
+            ) : null}
+            <p>
+              {t('author' as never)}: <span dir="ltr">{reportDetail.post_author_id}</span>
+            </p>
             <p>
               {t('reporter' as never)}: <span dir="ltr">{reportDetail.reporter_id}</span>
             </p>

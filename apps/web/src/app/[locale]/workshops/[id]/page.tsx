@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { FEATURES } from '@/lib/features';
 import { WORKSHOPS, relatedWorkshops, workshopById } from '@/lib/workshops';
 
 /**
@@ -15,6 +16,8 @@ import { WORKSHOPS, relatedWorkshops, workshopById } from '@/lib/workshops';
  * value. A maps link appears only when the row carries coordinates.
  */
 
+export const dynamic = 'force-dynamic';
+
 export function generateStaticParams() {
   return ['ar', 'en'].flatMap((locale) => WORKSHOPS.map((w) => ({ locale, id: w.id })));
 }
@@ -25,6 +28,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; id: string }>;
 }): Promise<Metadata> {
   const { locale, id } = await params;
+  if (!FEATURES.WORKSHOPS) notFound();
   const workshop = workshopById(id);
   const t = await getTranslations({ locale, namespace: 'pages.workshops' });
   return {
@@ -40,6 +44,7 @@ export default async function Page({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { locale, id } = await params;
+  if (!FEATURES.WORKSHOPS) notFound();
   setRequestLocale(locale);
   const workshop = workshopById(id);
   if (!workshop) notFound();

@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { WorkshopsBrowser } from '@/components/WorkshopsBrowser';
+import { FEATURES } from '@/lib/features';
 import { WORKSHOPS } from '@/lib/workshops';
+
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -36,6 +40,7 @@ export async function generateMetadata({
  */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!FEATURES.WORKSHOPS) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('pages.workshops');
 

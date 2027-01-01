@@ -49,11 +49,14 @@ interface QueueOffer {
   dealer_name: string;
   dealer_status: string;
   trustLevel: 'oem' | 'reviewed' | 'dealer_claim';
+  unreviewed_fitment_count?: string;
+  documented_unreviewed_fitment_count?: string;
   photo_count: string;
   photos: OfferPhoto[];
 }
 
 interface Fitment {
+  id: string;
   car_brand: string;
   car_model: string;
   year_from: number | null;
@@ -64,6 +67,7 @@ interface Fitment {
   mounting_position: string | null;
   is_exclusion: boolean;
   trust_level: string;
+  source_note?: string | null;
 }
 
 interface AuditRow {
@@ -137,6 +141,9 @@ export function PartsAdmin({
   const [reason, setReason] = useState('');
   const [oemChecked, setOemChecked] = useState(false);
   const [externalPhotosChecked, setExternalPhotosChecked] = useState(false);
+  const [fitmentSelection, setFitmentSelection] = useState<
+    Record<string, { reviewed: boolean; oem: boolean }>
+  >({});
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [busyPhoto, setBusyPhoto] = useState<string | null>(null);
@@ -219,6 +226,18 @@ export function PartsAdmin({
           note: reason.trim() || undefined,
           oemChecked: action.kind === 'approve' ? oemChecked : undefined,
           externalPhotosChecked: action.kind === 'approve' ? externalPhotosChecked : undefined,
+          reviewedFitmentIds:
+            action.kind === 'approve'
+              ? Object.entries(fitmentSelection)
+                  .filter(([, v]) => v.reviewed)
+                  .map(([id]) => id)
+              : undefined,
+          oemFitmentIds:
+            action.kind === 'approve'
+              ? Object.entries(fitmentSelection)
+                  .filter(([, v]) => v.reviewed && v.oem)
+                  .map(([id]) => id)
+              : undefined,
         }),
       });
       if (!res.ok) {
@@ -236,6 +255,7 @@ export function PartsAdmin({
       setReason('');
       setOemChecked(false);
       setExternalPhotosChecked(false);
+      setFitmentSelection({});
       setDetails((prev) => {
         const next = { ...prev };
         delete next[action.offer.id];
@@ -464,6 +484,8 @@ export function PartsAdmin({
                             setAction({ offer: o, kind });
                             setReason('');
                             setOemChecked(false);
+                            setExternalPhotosChecked(false);
+                            setFitmentSelection({});
                             setActionError(null);
                           }}
                         >
@@ -525,6 +547,58 @@ export function PartsAdmin({
                                     <>
                                       {' '}
                                       <Badge tone="warning">{t('exclusion' as never)}</Badge>
+                                    </>
+                                  ) : null}
+                                  {f.source_note ? (
+                                    <>
+                                      {' · '}
+                                      {t('fitmentSource' as never)}:{' '}
+                                      <span dir="auto">{f.source_note}</span>
+                                    </>
+                                  ) : null}
+                                  {o.status === 'in_review' &&
+                                  f.trust_level === 'dealer_claim' &&
+                                  !f.is_exclusion &&
+                                  f.source_note ? (
+                                    <>
+                                      {' '}
+                                      <label>
+                                        <input
+                                          type="checkbox"
+                                          checked={Boolean(fitmentSelection[f.id]?.reviewed)}
+                                          onChange={(e) =>
+                                            setFitmentSelection((prev) => ({
+                                              ...prev,
+                                              [f.id]: {
+                                                reviewed: e.target.checked,
+                                                oem: e.target.checked
+                                                  ? Boolean(prev[f.id]?.oem)
+                                                  : false,
+                                              },
+                                            }))
+                                          }
+                                        />{' '}
+                                        {t('fitmentReviewed' as never)}
+                                      </label>{' '}
+                                      <label>
+                                        <input
+                                          type="checkbox"
+                                          disabled={
+                                            !fitmentSelection[f.id]?.reviewed || !o.oem_number
+                                          }
+                                          checked={Boolean(fitmentSelection[f.id]?.oem)}
+                                          onChange={(e) =>
+                                            setFitmentSelection((prev) => ({
+                                              ...prev,
+                                              [f.id]: {
+                                                reviewed: true,
+                                                oem: e.target.checked,
+                                              },
+                                            }))
+                                          }
+                                        />{' '}
+                                        {t('fitmentOem' as never)}
+                                      </label>
                                     </>
                                   ) : null}
                                 </li>
@@ -665,7 +739,7 @@ export function PartsAdmin({
               </label>
             ) : null}
             {action.kind === 'approve' &&
-            action.offer.photos.some((photo) => uploadedPhotoRef(photo.url)?.kind !== 'parts') ? (
+            action.offer.photos.some((photo) => !uploadedPhotoRef(photo.url)) ? (
               <label>
                 <input
                   type="checkbox"
@@ -675,6 +749,9 @@ export function PartsAdmin({
                 {t('externalPhotosChecked' as never)}
               </label>
             ) : null}
+            {action.kind === 'approve' && Number(action.offer.unreviewed_fitment_count ?? 0) > 0 ? (
+              <p>{t('fitmentsChecked' as never)}</p>
+            ) : null}
             <div>
               <Button
                 onClick={() => void applyReview()}
@@ -682,10 +759,11 @@ export function PartsAdmin({
                   busy ||
                   (action.kind !== 'approve' && reason.trim().length < 3) ||
                   (action.kind === 'approve' &&
-                    action.offer.photos.some(
-                      (photo) => uploadedPhotoRef(photo.url)?.kind !== 'parts',
-                    ) &&
-                    !externalPhotosChecked)
+                    action.offer.photos.some((photo) => !uploadedPhotoRef(photo.url)) &&
+                    !externalPhotosChecked) ||
+                  (action.kind === 'approve' &&
+                    Object.values(fitmentSelection).some((v) => v.reviewed && v.oem) &&
+                    !oemChecked)
                 }
               >
                 {t('confirm' as never)}

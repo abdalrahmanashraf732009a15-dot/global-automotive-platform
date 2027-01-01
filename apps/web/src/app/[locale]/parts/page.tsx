@@ -194,7 +194,22 @@ export default async function PartsPage({
           {page > 1 ? <input type="hidden" name="page" value={page} /> : null}
           <label>
             {market('q')}
-            <input name="q" defaultValue={q} placeholder={market('qPlaceholder')} />
+            <input
+              name="q"
+              defaultValue={q}
+              placeholder={market('qPlaceholder')}
+              list="vision-part-suggestions"
+              autoComplete="off"
+            />
+            <datalist id="vision-part-suggestions">
+              {(partTypes ?? []).flatMap((x) => [
+                <option key={`${x.code}-ar`} value={x.nameAr} />,
+                <option key={`${x.code}-en`} value={x.nameEn} />,
+                ...x.synonyms.map((synonym) => (
+                  <option key={`${x.code}-${synonym}`} value={synonym} />
+                )),
+              ])}
+            </datalist>
           </label>
           <label>
             {market('type')}

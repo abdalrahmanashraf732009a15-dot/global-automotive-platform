@@ -1,10 +1,10 @@
-// Production-migrate readiness plan for migrations 0055-0067 — files only.
+// Production-migrate readiness plan for migrations 0055-0068 — files only.
 //
 // Why: docs/review/acceptance-gate-schema-2026-12-31.md records that the
-// production applied level of 0055-0067 is not proven from the repository
+// production applied level of 0055-0068 is not proven from the repository
 // and .github/workflows/production-migrate.yml covers 0053/0054 only. This
 // script prepares the safe half of extending that workflow: it proves, from
-// files alone, that the 0055-0067 chain is contiguous, registered, has a
+// files alone, that the 0055-0068 chain is contiguous, registered, has a
 // non-empty down section, is compatible with the workflow's
 // --single-transaction runner, and it fingerprints every file (sha256) and
 // classifies the production risks each up/down section carries.
@@ -18,7 +18,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const RANGE = { from: 55, to: 67 };
+export const RANGE = { from: 55, to: 68 };
 
 // Risk patterns are matched against comment-stripped SQL of one section.
 // `apply` risks can fail or lock production while going up; `rollback`
@@ -51,7 +51,7 @@ const INCOMPATIBLE = [
   ['concurrently', /\bCONCURRENTLY\b/i, 'CONCURRENTLY cannot run inside --single-transaction'],
   [
     'transaction-control',
-    /^\s*(BEGIN|COMMIT|ROLLBACK)\s*;/im,
+    /(?:^|;)\s*(BEGIN(?:\s+TRANSACTION)?|COMMIT(?:\s+TRANSACTION)?|ROLLBACK(?:\s+TRANSACTION)?|START\s+TRANSACTION)\s*;/im,
     'in-file transaction control fights the runner transaction',
   ],
 ];
@@ -78,7 +78,10 @@ export function splitSections(sql, file) {
   }
   const up = sql.slice(ups[0].index, downs[0].index);
   const down = sql.slice(downs[0].index);
-  if (stripComments(down).trim().length === 0) {
+  if (stripComments(up).replace('-- Up Migration', '').trim().length === 0) {
+    throw new Error(`${file}: up section is empty; applying it would be a silent no-op`);
+  }
+  if (stripComments(down).replace('-- Down Migration', '').trim().length === 0) {
     throw new Error(`${file}: down section is empty; rollback would be a silent no-op`);
   }
   return { up, down };

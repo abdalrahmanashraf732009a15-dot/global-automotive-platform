@@ -836,7 +836,11 @@
         "photoDelete": "الصورة ما اتحذفتش. حاول تاني.",
         "detail": "ما قدرناش نحمّل تفاصيل العرض."
       },
-      "retry": "حاول تاني"
+      "retry": "حاول تاني",
+      "fitmentSource": "مصدر التوافق",
+      "fitmentsChecked": "التوافقات غير المحددة هتفضل «غير مراجع» ومش هتتعرض كمؤكدة",
+      "fitmentReviewed": "راجعت مصدر التوافق ده",
+      "fitmentOem": "توافق OEM مؤكد للتوافق ده"
     },
     "users": {
       "title": "المستخدمون",
@@ -2724,6 +2728,10 @@
     "offerStatusSold": "اتباعت",
     "offerStatusSuspended": "موقوف",
     "offerStatusExpired": "منتهي",
+    "noReviewedFitments": "لا يوجد توافق مراجَع معروض لهذه القطعة حتى الآن.",
+    "myOffersFilter": "تصفية عروضي بالحالة",
+    "allOffers": "كل العروض",
+    "defectPhotoRequired": "الحالة مستعملة: أضف صورة عيب واضحة قبل الإرسال للمراجعة.",
     "myOffersSummary": "⁦{total}⁩ عرض · ⁦{published}⁩ منشور · ⁦{inReview}⁩ قيد المراجعة · ⁦{draft}⁩ مسودة"
   },
   "vision": {

@@ -262,13 +262,17 @@ export function parseWorkflowJobs(text) {
       continue;
     }
     if (!inJobs) continue;
-    const job = line.match(/^ {2}([A-Za-z0-9_-]+):\s*$/);
+    const job = line.match(
+      /^ {2}(?:"([A-Za-z0-9_-]+)"|'([A-Za-z0-9_-]+)'|([A-Za-z0-9_-]+)):\s*(?:#.*)?$/,
+    );
     if (job) {
-      jobs.push({ id: job[1], name: job[1] });
+      const id = job[1] ?? job[2] ?? job[3];
+      jobs.push({ id, name: id });
       continue;
     }
-    const name = line.match(/^ {4}name: (.+)$/);
-    if (name && jobs.length > 0) jobs[jobs.length - 1].name = name[1].trim();
+    const name = line.match(/^ {4}(?:"name"|'name'|name): (.+)$/);
+    if (name && jobs.length > 0)
+      jobs[jobs.length - 1].name = name[1].trim().replace(/^(["'])(.*)\1$/, '$2');
   }
   return jobs;
 }

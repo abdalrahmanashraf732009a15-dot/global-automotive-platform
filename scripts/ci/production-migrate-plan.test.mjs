@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { buildPlan, classifyRisks, RANGE } from './production-migrate-plan.mjs';
 
 // The planner is the files-only half of extending production-migrate past
-// 0053/0054. These tests pin the real 0055-0067 chain and prove the planner
+// 0053/0054. These tests pin the real 0055-0068 chain and prove the planner
 // refuses the shapes that would make a manual production dispatch unsafe:
 // a gap or duplicate in the range, a register that disagrees with the
 // files, an empty down section, and SQL the --single-transaction runner
@@ -23,7 +23,7 @@ const realPlan = () =>
     register: realRegister,
   });
 
-test('the real 0055-0067 chain plans contiguously with fingerprints', () => {
+test('the real 0055-0068 chain plans contiguously with fingerprints', () => {
   const plan = realPlan();
   assert.equal(plan.length, RANGE.to - RANGE.from + 1);
   assert.deepEqual(
@@ -132,6 +132,25 @@ test('an empty down section and runner-incompatible SQL refuse', () => {
       ),
     ),
     /transaction-control/,
+  );
+  for (const sql of [
+    '-- Up Migration\nBEGIN TRANSACTION;\nSELECT 1;\n-- Down Migration\nSELECT 1;\n',
+    '-- Up Migration\nSELECT 1; BEGIN; SELECT 2;\n-- Down Migration\nSELECT 1;\n',
+    '-- Up Migration\nSTART TRANSACTION;\nSELECT 1;\n-- Down Migration\nSELECT 1;\n',
+  ]) {
+    assert.throws(
+      fixture((fx) => fx.contents.set('0060_fixture.sql', sql)),
+      /transaction-control/,
+    );
+  }
+  assert.throws(
+    fixture((fx) =>
+      fx.contents.set(
+        '0060_fixture.sql',
+        '-- Up Migration\n-- nothing\n-- Down Migration\nSELECT 1;\n',
+      ),
+    ),
+    /up section is empty/,
   );
 });
 

@@ -68,6 +68,7 @@ export function SellPartForm({
   const [photoBusy, setPhotoBusy] = useState<number | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [photoNotice, setPhotoNotice] = useState<string | null>(null);
+  const [condition, setCondition] = useState<'new' | 'used'>('new');
 
   /** حذف صورة: an uploaded file is deleted from the server (owner-checked by
    *  the API) and its row cleared; an external URL is only cleared here. */
@@ -154,7 +155,7 @@ export function SellPartForm({
             isExclusion: f.isExclusion,
           })),
           photos: photos.filter((p) => p.url.trim()),
-          condition: get('condition') || 'new',
+          condition,
           quantity: get('quantity') ? Number(get('quantity')) : undefined,
           priceAmount: Number(get('priceAmount')),
           city: get('saleCity'),
@@ -175,7 +176,7 @@ export function SellPartForm({
   }
 
   return (
-    <form onSubmit={(e) => submit(e, false)}>
+    <form className="market-sell-form" onSubmit={(e) => submit(e, false)}>
       <fieldset>
         <legend>{t('dealerProfile')}</legend>
         {field(t('dealerName'), 'dealerName', true)}
@@ -367,7 +368,10 @@ export function SellPartForm({
               <input
                 type="url"
                 value={photo.url}
-                required={i < 3}
+                required={
+                  ['full', 'label', 'mounting'].includes(photo.kind) ||
+                  (condition === 'used' && photo.kind === 'defect')
+                }
                 onChange={(e) =>
                   setPhotos(photos.map((p, j) => (j === i ? { ...p, url: e.target.value } : p)))
                 }
@@ -412,7 +416,20 @@ export function SellPartForm({
         <legend>{t('saleData')}</legend>
         <label>
           {t('condition')}
-          <select name="condition" defaultValue="new">
+          <select
+            name="condition"
+            value={condition}
+            onChange={(e) => {
+              const next = e.target.value === 'used' ? 'used' : 'new';
+              setCondition(next);
+              if (next === 'used')
+                setPhotos((prev) =>
+                  prev.some((photo) => photo.kind === 'defect')
+                    ? prev
+                    : [...prev, { kind: 'defect', url: '' }],
+                );
+            }}
+          >
             <option value="new">{t('new')}</option>
             <option value="used">{t('used')}</option>
           </select>
@@ -432,6 +449,10 @@ export function SellPartForm({
         {field(t('contactWhatsapp'), 'contactWhatsapp')}
       </fieldset>
 
+      {condition === 'used' &&
+      !photos.some((photo) => photo.kind === 'defect' && photo.url.trim()) ? (
+        <p role="status">{t('defectPhotoRequired')}</p>
+      ) : null}
       <button type="submit" disabled={state === 'sending'}>
         {t('submitReview')}
       </button>

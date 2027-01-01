@@ -68,7 +68,11 @@ export class PartsMarketplaceService implements OnModuleInit {
   }
 
   async suggestions(q?: string) {
-    const like = q ? `%${q}%` : '%';
+    const needle = (q ?? '')
+      .trim()
+      .slice(0, 120)
+      .replace(/[\\%_]/g, '\\$&');
+    const like = needle ? `%${needle}%` : '%';
     const [manufacturers, marketNames, cities] = await Promise.all([
       this.db.query<{ v: string }>(
         `SELECT DISTINCT d.manufacturer AS v FROM part_definitions d
@@ -140,6 +144,12 @@ export class PartsMarketplaceService implements OnModuleInit {
       const p = push(dto.year);
       carConds.push(`(f.year_from IS NULL OR f.year_from <= ${p})`);
       carConds.push(`(f.year_to IS NULL OR f.year_to >= ${p})`);
+      /* A generation label without an explicit year range cannot prove
+         this model year, so it neither satisfies nor vetoes a year filter. */
+      carConds.push(
+        `NOT (f.generation IS NOT NULL AND btrim(f.generation) <> ''
+              AND f.year_from IS NULL AND f.year_to IS NULL)`,
+      );
     }
     if (dto.engine) carConds.push(`(f.engine IS NULL OR f.engine ILIKE ${push(like(dto.engine))})`);
     if (dto.trim) carConds.push(`(f.trim IS NULL OR f.trim ILIKE ${push(like(dto.trim))})`);
@@ -180,7 +190,8 @@ export class PartsMarketplaceService implements OnModuleInit {
                                         WHEN 'reviewed' THEN 2 ELSE 1 END)
                           FROM part_fitments f
                          WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                           AND NOT f.is_exclusion), 1) AS trust_rank,
+                           AND NOT f.is_exclusion
+                           ${carConds.length ? `AND ${carConds.join(' AND ')}` : ''}), 1) AS trust_rank,
               (SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim')
@@ -237,7 +248,7 @@ export class PartsMarketplaceService implements OnModuleInit {
          stay recorded as «غير مراجع» and are reported as a count, never as
          a confirmed fitment for a named car. */
       this.db.query(
-        `SELECT car_brand, car_model, year_from, year_to, generation, engine, trim,
+        `SELECT id, car_brand, car_model, year_from, year_to, generation, engine, trim,
                 mounting_position, is_exclusion, trust_level
            FROM part_fitments
           WHERE definition_id = $1 AND NOT is_reference_only
@@ -284,15 +295,30 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
     const dealer = dealers[0] as Record<string, unknown> | undefined;
     if (!dealer) throw new NotFoundException('dealer not found');
-    const offers = await this.db.query(
+    const rows = await this.db.query(
       `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
               o.expires_at, d.part_type_code, d.market_name, d.manufacturer, d.part_model,
-              d.manufacturer_number, d.oem_number
+              d.manufacturer_number, d.oem_number,
+              COALESCE((SELECT max(CASE f.trust_level WHEN 'oem' THEN 3
+                                        WHEN 'reviewed' THEN 2 ELSE 1 END)
+                          FROM part_fitments f
+                         WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                           AND NOT f.is_exclusion), 1) AS trust_rank,
+              (SELECT count(*) FROM part_fitments f
+                WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                  AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim')
+                AS unreviewed_fitment_count,
+              (SELECT ph.url FROM part_offer_photos ph
+                WHERE ph.offer_id = o.id ORDER BY ph.sort_order LIMIT 1) AS photo_url
          FROM part_offers o JOIN part_definitions d ON d.id = o.definition_id
         WHERE o.seller_id = $1 AND o.status = 'published' AND o.expires_at > now()
         ORDER BY COALESCE(o.last_confirmed_at, o.published_at) DESC`,
       [dealer.id],
     );
+    const offers = rows.map((r: Record<string, unknown>) => ({
+      ...r,
+      trustLevel: r.trust_rank === 3 ? 'oem' : r.trust_rank === 2 ? 'reviewed' : 'dealer_claim',
+    }));
     return { dealer, offers, offerCount: offers.length };
   }
 
@@ -673,6 +699,22 @@ export class PartsMarketplaceService implements OnModuleInit {
     }
     if (offer.status !== 'published')
       throw new BadRequestException(`cannot confirm availability from ${offer.status}`);
+    const incomplete = await this.storedSubmissionErrors(
+      (sql, params) => this.db.query(sql, params),
+      offerId,
+    );
+    if (incomplete.length) {
+      const rows = await this.db.query(
+        `UPDATE part_offers SET status = 'in_review', updated_at = now()
+          WHERE id = $1 AND status = 'published' RETURNING id, status`,
+        [offerId],
+      );
+      return {
+        ...rows[0],
+        note: 'incomplete offer sent back to review before availability could be confirmed',
+        errors: incomplete,
+      };
+    }
     const { lastConfirmedAt, expiresAt } = confirmAvailability();
     const rows = await this.db.query(
       `UPDATE part_offers SET last_confirmed_at = $2, expires_at = $3, updated_at = now()
@@ -725,6 +767,15 @@ export class PartsMarketplaceService implements OnModuleInit {
               s.display_name AS dealer_name, s.status AS dealer_status,
               ${trustExpr} AS trust_rank,
               (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
+              (SELECT count(*) FROM part_fitments f
+                WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                  AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim')
+                AS unreviewed_fitment_count,
+              (SELECT count(*) FROM part_fitments f
+                WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                  AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim'
+                  AND f.source_note IS NOT NULL AND btrim(f.source_note) <> '')
+                AS documented_unreviewed_fitment_count,
               COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
                                         ORDER BY ph.sort_order)
                           FROM part_offer_photos ph WHERE ph.offer_id = o.id), '[]'::json) AS photos
@@ -766,8 +817,8 @@ export class PartsMarketplaceService implements OnModuleInit {
     if (!offer) throw new NotFoundException('offer not found');
     const [fitments, photos] = await Promise.all([
       this.db.query(
-        `SELECT car_brand, car_model, year_from, year_to, generation, engine, trim,
-                mounting_position, is_exclusion, trust_level
+        `SELECT id, car_brand, car_model, year_from, year_to, generation, engine, trim,
+                mounting_position, is_exclusion, trust_level, source_note
            FROM part_fitments
           WHERE definition_id = $1 AND NOT is_reference_only
           ORDER BY is_exclusion, car_brand, car_model`,
@@ -905,6 +956,44 @@ export class PartsMarketplaceService implements OnModuleInit {
               'external photo links must be verified before approval (externalPhotosChecked)',
           });
         }
+        /* A source note is evidence to inspect, not a self-approving stamp.
+           Approval raises only exact fitment IDs the reviewer selected;
+           unselected documented/undocumented claims remain «غير مراجع».
+           OEM is a separately selected subset and also needs the part's
+           OEM number checked. Invalid or foreign IDs fail closed. */
+        const reviewedFitmentIds = [...new Set(dto.reviewedFitmentIds ?? [])];
+        const oemFitmentIds = [...new Set(dto.oemFitmentIds ?? [])];
+        if (oemFitmentIds.some((id) => !reviewedFitmentIds.includes(id))) {
+          throw new BadRequestException({
+            code: 'FITMENTS_UNVERIFIED',
+            message: 'OEM fitments must also be selected as reviewed fitments',
+          });
+        }
+        if (oemFitmentIds.length > 0 && (!dto.oemChecked || !offer.oem_number)) {
+          throw new BadRequestException({
+            code: 'FITMENTS_UNVERIFIED',
+            message: 'OEM fitments require the OEM number to be checked on the part (oemChecked)',
+          });
+        }
+        if (reviewedFitmentIds.length > 0) {
+          const eligible = (
+            await client.query<{ id: string }>(
+              `SELECT id FROM part_fitments
+                WHERE definition_id = $1 AND id = ANY($2::uuid[])
+                  AND NOT is_reference_only AND NOT is_exclusion
+                  AND trust_level = 'dealer_claim'
+                  AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
+              [offer.definition_id, reviewedFitmentIds],
+            )
+          ).rows;
+          if (eligible.length !== reviewedFitmentIds.length) {
+            throw new BadRequestException({
+              code: 'FITMENTS_UNVERIFIED',
+              message:
+                'selected fitments must be source-documented unreviewed claims on this part definition',
+            });
+          }
+        }
         const now = new Date();
         const updated = (
           await client.query(
@@ -916,21 +1005,43 @@ export class PartsMarketplaceService implements OnModuleInit {
             [offerId, now, offerExpiresAt(now), reviewerId, dto.note ?? null],
           )
         ).rows;
-        /* Reviewer decision: approving an offer does not bless every
-           fitment on the shared definition. Only a fitment with a
-           documented source (`source_note`) is raised by this review —
-           to OEM only when the OEM number was actually checked. Every
-           other claim stays «غير مراجع» (`dealer_claim`) until it is
-           reviewed with its own source; nothing is invented or deleted. */
-        const trustLevel = dto.oemChecked && offer.oem_number ? 'oem' : 'reviewed';
-        const upgraded = await client.query(
-          `UPDATE part_fitments
-              SET trust_level = $2, reviewed_by = $3, reviewed_at = now(), updated_at = now()
-            WHERE definition_id = $1 AND NOT is_reference_only AND NOT is_exclusion
-              AND trust_level = 'dealer_claim'
-              AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
-          [offer.definition_id, trustLevel, reviewerId],
-        );
+        /* Raise exactly the selected claims. OEM-selected rows get OEM;
+           other selected rows get reviewed. No source-note-only blanket
+           upgrade remains. */
+        const reviewedOnlyIds = reviewedFitmentIds.filter((id) => !oemFitmentIds.includes(id));
+        let upgradedCount = 0;
+        if (reviewedOnlyIds.length > 0) {
+          const upgraded = await client.query(
+            `UPDATE part_fitments
+                SET trust_level = 'reviewed', reviewed_by = $3,
+                    reviewed_at = now(), updated_at = now()
+              WHERE definition_id = $1 AND id = ANY($2::uuid[])
+                AND NOT is_reference_only AND NOT is_exclusion
+                AND trust_level = 'dealer_claim'
+                AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
+            [offer.definition_id, reviewedOnlyIds, reviewerId],
+          );
+          upgradedCount += upgraded.rowCount ?? 0;
+        }
+        if (oemFitmentIds.length > 0) {
+          const upgraded = await client.query(
+            `UPDATE part_fitments
+                SET trust_level = 'oem', reviewed_by = $3,
+                    reviewed_at = now(), updated_at = now()
+              WHERE definition_id = $1 AND id = ANY($2::uuid[])
+                AND NOT is_reference_only AND NOT is_exclusion
+                AND trust_level = 'dealer_claim'
+                AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
+            [offer.definition_id, oemFitmentIds, reviewerId],
+          );
+          upgradedCount += upgraded.rowCount ?? 0;
+        }
+        if (upgradedCount !== reviewedFitmentIds.length) {
+          throw new BadRequestException({
+            code: 'FITMENTS_UNVERIFIED',
+            message: 'selected fitments changed before they could be reviewed',
+          });
+        }
         const leftUnreviewed = (
           await client.query<{ n: string }>(
             `SELECT count(*) AS n FROM part_fitments
@@ -943,10 +1054,18 @@ export class PartsMarketplaceService implements OnModuleInit {
           before: offer.status,
           after: 'published',
           definition_id: offer.definition_id,
-          trust_level: trustLevel,
-          fitments_upgraded: upgraded.rowCount ?? 0,
+          trust_level:
+            oemFitmentIds.length > 0
+              ? 'oem'
+              : reviewedFitmentIds.length > 0
+                ? 'reviewed'
+                : 'dealer_claim',
+          fitments_upgraded: upgradedCount,
+          reviewed_fitment_ids: reviewedFitmentIds,
+          oem_fitment_ids: oemFitmentIds,
           fitments_left_unreviewed: Number(leftUnreviewed?.n ?? 0),
           oem_checked: Boolean(dto.oemChecked),
+          fitments_checked: reviewedFitmentIds.length > 0,
           external_photos_checked: Boolean(dto.externalPhotosChecked),
           external_photo_count: externalPhotoCount,
           note: dto.note ?? null,

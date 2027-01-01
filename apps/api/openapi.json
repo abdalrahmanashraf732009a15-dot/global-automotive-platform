@@ -8011,6 +8011,18 @@
               "string",
               "null"
             ]
+          },
+          "trustLevel": {
+            "type": "string"
+          },
+          "unreviewed_fitment_count": {
+            "type": "string"
+          },
+          "photo_url": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -8026,7 +8038,10 @@
           "manufacturer",
           "part_model",
           "manufacturer_number",
-          "oem_number"
+          "oem_number",
+          "trustLevel",
+          "unreviewed_fitment_count",
+          "photo_url"
         ]
       },
       "DealerProfile": {
@@ -9835,6 +9850,12 @@
           },
           "trust_level": {
             "type": "string"
+          },
+          "source_note": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -11548,6 +11569,12 @@
           },
           "trustLevel": {
             "type": "string"
+          },
+          "unreviewed_fitment_count": {
+            "type": "string"
+          },
+          "documented_unreviewed_fitment_count": {
+            "type": "string"
           }
         },
         "required": [
@@ -11582,7 +11609,9 @@
           "trust_rank",
           "photo_count",
           "photos",
-          "trustLevel"
+          "trustLevel",
+          "unreviewed_fitment_count",
+          "documented_unreviewed_fitment_count"
         ]
       },
       "ReviewRow": {

@@ -1,6 +1,11 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Db } from '../db/db.module';
-import { uploadedPhotoRef } from '../media/uploaded-photo';
+import { canonicalUploadedPhotoUrl, uploadedPhotoRef } from '../media/uploaded-photo';
 import { assertPublicExternalPhotoUrl } from '../media/external-photo-url';
 import { ModerationService } from '../moderation/moderation.service';
 import { requireSurfaceOpen, surfaceOpen } from '../config/surface-flags';
@@ -107,7 +112,7 @@ export class CommunityService {
       [
         userId,
         body,
-        imageUrl ?? null,
+        uploaded ? canonicalUploadedPhotoUrl(uploaded) : (imageUrl ?? null),
         imageAlt ?? null,
         status,
         spam.score,
@@ -206,12 +211,37 @@ export class CommunityService {
   }
 
   async report(userId: string, postId: string, reason: string) {
-    await this.mustPost(postId);
-    const rows = await this.db.query(
-      `INSERT INTO community_reports (post_id, reporter_id, reason) VALUES ($1,$2,$3) RETURNING id, status`,
-      [postId, userId, reason],
-    );
-    return rows[0];
+    const post = await this.mustPost(postId);
+    if (post.user_id === userId)
+      throw new ForbiddenException({
+        code: 'OWN_POST',
+        message: 'A user cannot report their own post',
+      });
+    try {
+      const rows = await this.db.query(
+        `INSERT INTO community_reports (post_id, reporter_id, reason)
+         SELECT $1,$2,$3
+          WHERE NOT EXISTS (
+            SELECT 1 FROM community_reports
+             WHERE post_id = $1 AND reporter_id = $2 AND status = 'open'
+          )
+         RETURNING id, status`,
+        [postId, userId, reason],
+      );
+      if (!rows[0])
+        throw new ConflictException({
+          code: 'REPORT_EXISTS',
+          message: 'You already have an open report on this post',
+        });
+      return rows[0];
+    } catch (err) {
+      if ((err as { code?: string }).code === '23505')
+        throw new ConflictException({
+          code: 'REPORT_EXISTS',
+          message: 'You already have an open report on this post',
+        });
+      throw err;
+    }
   }
 
   async remove(userId: string, postId: string) {

@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { getPartDealer } from '@/lib/api';
+import { photoDisplayUrl } from '@/lib/photo-url';
 
 export async function generateMetadata({
   params,
@@ -56,28 +57,36 @@ export default async function PartDealerPage({
   if (!page) notFound();
   const d = page.dealer;
   const s = (v: unknown) => (v === null || v === undefined || v === '' ? null : String(v));
+  const trustLabel = (level: unknown) =>
+    level === 'oem'
+      ? t('trustOem')
+      : level === 'reviewed'
+        ? t('trustReviewed')
+        : t('trustDealerClaim');
 
   return (
     <PageShell>
-      <h1>{s(d.display_name)}</h1>
-      <p>
-        {[s(d.city), s(d.address)].filter(Boolean).join(' · ')}
-        {s(d.phone) ? (
-          <>
-            {' · '}
-            <a href={`tel:${s(d.phone)}`}>{s(d.phone)}</a>
-          </>
-        ) : null}
-        {s(d.whatsapp) ? (
-          <>
-            {' · '}
-            <a href={`https://wa.me/${String(d.whatsapp).replace(/[^0-9]/g, '')}`}>
-              {s(d.whatsapp)}
-            </a>
-          </>
-        ) : null}
-      </p>
-      {s(d.description) ? <p dir="auto">{s(d.description)}</p> : null}
+      <section className="market-card market-dealer-head">
+        <h1>{s(d.display_name)}</h1>
+        <p>
+          {[s(d.city), s(d.address)].filter(Boolean).join(' · ')}
+          {s(d.phone) ? (
+            <>
+              {' · '}
+              <a href={`tel:${s(d.phone)}`}>{s(d.phone)}</a>
+            </>
+          ) : null}
+          {s(d.whatsapp) ? (
+            <>
+              {' · '}
+              <a href={`https://wa.me/${String(d.whatsapp).replace(/[^0-9]/g, '')}`}>
+                {s(d.whatsapp)}
+              </a>
+            </>
+          ) : null}
+        </p>
+        {s(d.description) ? <p dir="auto">{s(d.description)}</p> : null}
+      </section>
 
       <h2>
         {t('dealerOffers')} ({page.offerCount})
@@ -85,9 +94,12 @@ export default async function PartDealerPage({
       {page.offers.length === 0 ? (
         <StateBlock kind="empty" title={t('noDealerOffers')} body="" />
       ) : (
-        <ul>
+        <ul className="market-offer-list">
           {page.offers.map((offer, i) => (
-            <li key={i}>
+            <li className="market-offer-card" key={i}>
+              {s(offer.photo_url) ? (
+                <img src={photoDisplayUrl(String(offer.photo_url))} alt="" loading="lazy" />
+              ) : null}
               <Link href={`/${locale}/parts/offers/${s(offer.id)}`}>{s(offer.market_name)}</Link>
               <p>
                 {s(offer.manufacturer)} · {s(offer.part_model)} ·{' '}
@@ -95,7 +107,11 @@ export default async function PartDealerPage({
                 <strong>
                   {s(offer.price_amount)} {s(offer.currency_code)}
                 </strong>{' '}
-                · {t('completeness', { score: Number(offer.completeness ?? 0) })}
+                · {t('completeness', { score: Number(offer.completeness ?? 0) })} ·{' '}
+                {trustLabel(offer.trustLevel)}
+                {Number(offer.unreviewed_fitment_count ?? 0) > 0
+                  ? ` · ${t('unreviewedFitmentsShort')}`
+                  : ''}
               </p>
             </li>
           ))}

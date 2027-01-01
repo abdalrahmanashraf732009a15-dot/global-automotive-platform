@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PoolClient } from 'pg';
 import { Db } from '../db/db.module';
 import {
@@ -100,8 +105,8 @@ export class AdminModerationService {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
-      const cur = await client.query<{ status: string }>(
-        `SELECT status FROM ${table} WHERE id = $1 FOR UPDATE`,
+      const cur = await client.query<{ status: string; user_id: string }>(
+        `SELECT status, user_id FROM ${table} WHERE id = $1 FOR UPDATE`,
         [id],
       );
       const row = cur.rows[0];
@@ -109,6 +114,11 @@ export class AdminModerationService {
         throw new NotFoundException({
           code: 'ITEM_NOT_FOUND',
           message: 'Moderation item not found',
+        });
+      if (row.user_id === actorId)
+        throw new ForbiddenException({
+          code: 'SELF_MODERATION',
+          message: 'A moderator cannot moderate their own content',
         });
       if (!canTransition(row.status, status))
         throw new BadRequestException({
@@ -180,8 +190,15 @@ export class AdminModerationService {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
-      const cur = await client.query<{ status: string; post_id: string }>(
-        `SELECT status, post_id FROM community_reports WHERE id = $1 FOR UPDATE`,
+      const cur = await client.query<{
+        status: string;
+        post_id: string;
+        reporter_id: string;
+        author_id: string;
+      }>(
+        `SELECT r.status, r.post_id, r.reporter_id, p.user_id AS author_id
+           FROM community_reports r JOIN community_posts p ON p.id = r.post_id
+          WHERE r.id = $1 FOR UPDATE OF r`,
         [reportId],
       );
       const row = cur.rows[0];
@@ -189,6 +206,11 @@ export class AdminModerationService {
         throw new NotFoundException({
           code: 'REPORT_NOT_FOUND',
           message: 'Community report not found',
+        });
+      if (row.author_id === actorId || row.reporter_id === actorId)
+        throw new ForbiddenException({
+          code: 'SELF_MODERATION',
+          message: 'A moderator cannot resolve a report on their own content or report',
         });
       if (row.status !== 'open')
         throw new BadRequestException({

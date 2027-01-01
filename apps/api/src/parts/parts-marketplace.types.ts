@@ -110,6 +110,9 @@ export class OfferFitment {
   @ApiProperty({ type: String, nullable: true }) mounting_position!: string | null;
   @ApiProperty() is_exclusion!: boolean;
   @ApiProperty() trust_level!: string;
+  /** Admin detail only: the documented source a reviewer must inspect
+   *  before a dealer claim can be raised to reviewed/OEM. */
+  @ApiPropertyOptional({ type: String, nullable: true }) source_note?: string | null;
 }
 
 /** The full offer row joined with its definition and dealer, as detail reads return it. */
@@ -223,6 +226,9 @@ export class DealerPageOffer {
   @ApiProperty({ type: String, nullable: true }) part_model!: string | null;
   @ApiProperty({ type: String, nullable: true }) manufacturer_number!: string | null;
   @ApiProperty({ type: String, nullable: true }) oem_number!: string | null;
+  @ApiProperty() trustLevel!: string;
+  @ApiProperty() unreviewed_fitment_count!: string;
+  @ApiProperty({ type: String, nullable: true }) photo_url!: string | null;
 }
 
 export class DealerPage {
@@ -330,6 +336,8 @@ export class ReviewQueueItem {
   @ApiProperty() photo_count!: string;
   @ApiProperty({ type: OfferPhotoRef, isArray: true }) photos!: OfferPhotoRef[];
   @ApiProperty() trustLevel!: string;
+  @ApiProperty() unreviewed_fitment_count!: string;
+  @ApiProperty() documented_unreviewed_fitment_count!: string;
 }
 
 export class OfferAuditEntry {

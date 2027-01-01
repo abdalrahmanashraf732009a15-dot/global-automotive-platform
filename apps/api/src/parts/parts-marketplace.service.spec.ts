@@ -17,9 +17,10 @@ function fakeDb(handlers: ((sql: string, params: unknown[]) => unknown[])[]) {
     return handler(sql, params);
   });
   const client = {
-    query: jest.fn(async (sql: string, params: unknown[] = []) => ({
-      rows: await query(sql, params),
-    })),
+    query: jest.fn(async (sql: string, params: unknown[] = []) => {
+      const rows = await query(sql, params);
+      return { rows, rowCount: rows.length };
+    }),
     release: jest.fn(),
   };
   const db = { query, pool: { connect: jest.fn(async () => client) } } as unknown as Db;
@@ -27,6 +28,28 @@ function fakeDb(handlers: ((sql: string, params: unknown[]) => unknown[])[]) {
 }
 
 const seller = () => [{ id: 'seller-1', status: 'approved' }];
+const storedCompleteRow = () => [
+  {
+    condition: 'new',
+    price_amount: '100',
+    city: 'Cairo',
+    contact_phone: '0100',
+    part_type_code: 'spark-plug',
+    market_name: 'بوجيهات',
+    manufacturer: 'NGK',
+    part_model: null,
+    manufacturer_number: '12345',
+    oem_number: '12345',
+    alternate_numbers: [],
+    no_visible_number: false,
+    fitment_count: '1',
+    photos: [
+      { kind: 'full', url: 'https://example.test/a.jpg' },
+      { kind: 'label', url: 'https://example.test/b.jpg' },
+      { kind: 'mounting', url: 'https://example.test/c.jpg' },
+    ],
+  },
+];
 
 describe('confirmAvailability («لسه متوفرة»)', () => {
   it('restarts the 30-day clock for a live published offer', async () => {
@@ -43,6 +66,7 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
         },
       ],
       () => [],
+      storedCompleteRow,
       (_sql, params) => [
         { id: 'offer-1', status: 'published', last_confirmed_at: params[1], expires_at: params[2] },
       ],
@@ -56,7 +80,7 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
     expect(ttlDays).toBeGreaterThan(29.9);
     expect(ttlDays).toBeLessThan(30.1);
     // The update itself refuses a row that expired or was swept mid-request.
-    expect(calls[3].sql).toContain("status = 'published' AND expires_at > now()");
+    expect(calls[4].sql).toContain("status = 'published' AND expires_at > now()");
   });
 
   it('does not resurrect a published offer whose window already passed', async () => {
@@ -171,9 +195,11 @@ describe('expireStale (the scheduled sweep)', () => {
   it('buyer search excludes expired offers even before the sweep runs', async () => {
     const { db, calls } = fakeDb([() => []]);
     const svc = new PartsMarketplaceService(db);
-    await svc.search({});
+    await svc.search({ carBrand: 'Toyota', carModel: 'Corolla', year: 2020 });
     expect(calls[0].sql).toContain("o.status = 'published'");
     expect(calls[0].sql).toContain('o.expires_at > now()');
+    expect(calls[0].sql).toContain('f.year_from IS NULL AND f.year_to IS NULL');
+    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(3);
   });
 });
 
@@ -217,8 +243,9 @@ describe('review decisions write audit_logs in the same transaction', () => {
       inReview(),
       storedComplete,
       () => [{ url: '/part-offers/photos/parts/u1/front.webp' }],
+      () => [{ id: '11111111-1111-4111-8111-111111111111' }],
       () => [{ id: 'offer-1', status: 'published' }],
-      () => [],
+      () => [{ id: '11111111-1111-4111-8111-111111111111' }],
       () => [{ n: '1' }],
       () => [],
     ]);
@@ -233,6 +260,8 @@ describe('review decisions write audit_logs in the same transaction', () => {
       out = (await svc.review('rev-1', 'offer-1', {
         action: 'approve',
         oemChecked: true,
+        reviewedFitmentIds: ['11111111-1111-4111-8111-111111111111'],
+        oemFitmentIds: ['11111111-1111-4111-8111-111111111111'],
         note: 'checked',
       })) as { status: string };
     } finally {
@@ -244,6 +273,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'SELECT',
       'SELECT',
       'SELECT',
+      'SELECT',
       'UPDATE',
       'UPDATE',
       'SELECT',
@@ -252,27 +282,58 @@ describe('review decisions write audit_logs in the same transaction', () => {
     ]);
     expect(calls[1].sql).toContain('FOR UPDATE OF o');
     expect(calls[3].sql).toContain('SELECT url FROM part_offer_photos');
-    expect(calls[5].sql).toContain('UPDATE part_fitments');
-    /* Only sourced fitments are raised; the rest stay «غير مراجع». */
-    expect(calls[5].sql).toContain('source_note IS NOT NULL');
-    expect(calls[5].params[1]).toBe('oem');
-    expect(calls[7].sql).toContain('INSERT INTO audit_logs');
-    expect(calls[7].params.slice(0, 4)).toEqual([
+    expect(calls[6].sql).toContain('UPDATE part_fitments');
+    /* Only the exact selected sourced fitment is raised; the rest stay «غير مراجع». */
+    expect(calls[4].sql).toContain('id = ANY($2::uuid[])');
+    expect(calls[6].sql).toContain("trust_level = 'oem'");
+    expect(calls[6].sql).toContain('source_note IS NOT NULL');
+    expect(calls[6].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);
+    expect(calls[8].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[8].params.slice(0, 4)).toEqual([
       'rev-1',
       'parts.offer.approve',
       'part_offers',
       'offer-1',
     ]);
-    expect(JSON.parse(calls[7].params[4] as string)).toMatchObject({
+    expect(JSON.parse(calls[8].params[4] as string)).toMatchObject({
       before: 'in_review',
       after: 'published',
       trust_level: 'oem',
       fitments_left_unreviewed: 1,
       oem_checked: true,
+      fitments_checked: true,
+      reviewed_fitment_ids: ['11111111-1111-4111-8111-111111111111'],
+      oem_fitment_ids: ['11111111-1111-4111-8111-111111111111'],
       external_photos_checked: false,
       external_photo_count: 0,
       note: 'checked',
     });
+  });
+
+  it('approve refuses a selected fitment that is not an eligible documented claim', async () => {
+    const { db, calls } = fakeDb([
+      inReview(),
+      storedComplete,
+      () => [{ url: 'https://example.test/part.webp' }],
+      () => [],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    await expect(
+      svc.review('rev-1', 'offer-1', {
+        action: 'approve',
+        oemChecked: true,
+        externalPhotosChecked: true,
+        reviewedFitmentIds: ['11111111-1111-4111-8111-111111111111'],
+      }),
+    ).rejects.toMatchObject({ response: { code: 'FITMENTS_UNVERIFIED' } });
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'SELECT',
+      'SELECT',
+      'SELECT',
+      'ROLLBACK',
+    ]);
   });
 
   it.each([
@@ -498,12 +559,13 @@ describe('dealer profile trust', () => {
 describe('public parts reads', () => {
   it('suggestions come only from live offers by approved dealers', async () => {
     const { db, calls } = fakeDb([() => [], () => [], () => []]);
-    await new PartsMarketplaceService(db).suggestions('x');
+    await new PartsMarketplaceService(db).suggestions('x%_\\');
     expect(calls).toHaveLength(3);
     for (const call of calls) {
       expect(call.sql).toContain("status='published'");
       expect(call.sql).toContain('expires_at > now()');
       expect(call.sql).toContain("status='approved'");
+      expect(call.params).toEqual(['%x\\%\\_\\\\%']);
     }
   });
 

@@ -44,6 +44,7 @@ export function MyPartOffers() {
   const [busyPhoto, setBusyPhoto] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState('all');
 
   const load = useCallback(async () => {
     try {
@@ -170,8 +171,13 @@ export function MyPartOffers() {
               : offer.status === 'suspended'
                 ? t('offerStatusSuspended')
                 : offer.status;
+  const visibleOffers = offers.filter((offer) => {
+    if (statusFilter === 'all') return true;
+    if (statusFilter === 'expired') return offer.status === 'expired' || isPastWindow(offer);
+    return offer.status === statusFilter && !isPastWindow(offer);
+  });
   return (
-    <section>
+    <section className="market-card market-my-offers">
       <h2>{t('myOffers')}</h2>
       <p>
         {t('myOffersSummary', {
@@ -191,13 +197,25 @@ export function MyPartOffers() {
           {error}
         </p>
       ) : null}
-      <ul>
-        {offers.map((offer) => {
+      <label className="market-filter">
+        {t('myOffersFilter')}
+        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+          <option value="all">{t('allOffers')}</option>
+          <option value="draft">{t('offerStatusDraft')}</option>
+          <option value="in_review">{t('offerStatusInReview')}</option>
+          <option value="published">{t('offerStatusPublished')}</option>
+          <option value="sold">{t('offerStatusSold')}</option>
+          <option value="suspended">{t('offerStatusSuspended')}</option>
+          <option value="expired">{t('offerStatusExpired')}</option>
+        </select>
+      </label>
+      <ul className="market-offer-list">
+        {visibleOffers.map((offer) => {
           const pastWindow = isPastWindow(offer);
           const expired = offer.status === 'expired' || pastWindow;
           const busy = busyId === offer.id;
           return (
-            <li key={offer.id}>
+            <li className="market-offer-card" key={offer.id}>
               <strong>{offer.market_name}</strong> · {offer.manufacturer} · {offer.price_amount}{' '}
               {offer.currency_code} · {statusLabel(offer, expired)} ·{' '}
               {t('completeness', { score: offer.completeness })}
@@ -228,6 +246,11 @@ export function MyPartOffers() {
                     </span>
                   ))}
                 </span>
+              ) : null}
+              {offer.status === 'published' && !pastWindow ? (
+                <Link className="btn ghost" href={`/${locale}/parts/offers/${offer.id}`}>
+                  {t('viewOffer')}
+                </Link>
               ) : null}
               {offer.status === 'draft' ? (
                 <button type="button" disabled={busy} onClick={() => act(offer, 'submit')}>

@@ -9,6 +9,7 @@ import {
   IsObject,
   IsOptional,
   IsString,
+  IsUUID,
   Max,
   MaxLength,
   Min,
@@ -111,6 +112,22 @@ export class ReviewOfferDto {
    *  to approve an offer carrying external (non-uploaded) photo URLs while
    *  part-photo upload is closed in production. */
   @IsOptional() @IsBoolean() externalPhotosChecked?: boolean;
+  /** Exact source-documented dealer-claim fitments the reviewer checked.
+   *  Only these IDs may leave «غير مراجع»; every unselected claim stays
+   *  unreviewed even when the offer itself is approved. */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(100)
+  @IsUUID('all', { each: true })
+  reviewedFitmentIds?: string[];
+  /** Subset of reviewedFitmentIds whose OEM compatibility was separately
+   *  checked. Requires oemChecked and a stored OEM number; all other
+   *  selected fitments rise only to reviewed. */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(100)
+  @IsUUID('all', { each: true })
+  oemFitmentIds?: string[];
 }
 
 export class DealerProfileDto {

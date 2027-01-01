@@ -51,3 +51,9 @@ export function isUploadedPhoto(
   const ref = uploadedPhotoRef(url);
   return ref !== null && (kind === undefined || ref.kind === kind);
 }
+
+export function canonicalUploadedPhotoUrl(ref: UploadedPhotoRef): string {
+  return ref.kind === 'parts'
+    ? `/part-offers/photos/parts/${ref.owner}/${ref.name}`
+    : `/community/photos/community/${ref.owner}/${ref.name}`;
+}

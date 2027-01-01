@@ -836,7 +836,11 @@
         "photoDelete": "The photo was not deleted. Try again.",
         "detail": "Could not load the offer details."
       },
-      "retry": "Try again"
+      "retry": "Try again",
+      "fitmentSource": "Fitment source",
+      "fitmentsChecked": "Unselected fitments stay unreviewed and are never shown as confirmed",
+      "fitmentReviewed": "I checked this fitment source",
+      "fitmentOem": "OEM compatibility confirmed for this fitment"
     },
     "users": {
       "title": "Users",
@@ -2731,6 +2735,10 @@
     "offerStatusSold": "Sold",
     "offerStatusSuspended": "Suspended",
     "offerStatusExpired": "Expired",
+    "noReviewedFitments": "No reviewed compatibility is shown for this part yet.",
+    "myOffersFilter": "Filter my offers by status",
+    "allOffers": "All offers",
+    "defectPhotoRequired": "Used condition: add a clear defect photo before submitting for review.",
     "myOffersSummary": "{total} offers · {published} published · {inReview} in review · {draft} drafts"
   },
   "vision": {

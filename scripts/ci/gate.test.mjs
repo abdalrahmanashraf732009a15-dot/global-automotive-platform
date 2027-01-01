@@ -225,6 +225,23 @@ test('parseWorkflowJobs falls back to the job id when a job has no name', () => 
   ]);
 });
 
+test('parseWorkflowJobs sees quoted job ids and names', () => {
+  const jobs = parseWorkflowJobs(
+    [
+      'jobs:',
+      '  "publish":',
+      '    runs-on: ubuntu-latest',
+      "  'named':",
+      '    "name": "Named job"',
+      '',
+    ].join('\n'),
+  );
+  assert.deepEqual(jobs, [
+    { id: 'publish', name: 'publish' },
+    { id: 'named', name: 'Named job' },
+  ]);
+});
+
 test('the certificate names the manual workflows it excludes', () => {
   const text = formatCertificate([], {
     headSha: 'abc123',

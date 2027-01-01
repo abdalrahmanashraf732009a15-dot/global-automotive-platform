@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { OfferReportButton } from '@/components/OfferReportButton';
 import { StateBlock } from '@/components/StateBlock';
-import { getPartOffer } from '@/lib/api';
+import { getPartOffer, listPartTypes } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
 
 export async function generateMetadata({
@@ -68,10 +68,18 @@ export default async function PartOfferPage({
         ? t('trustReviewed')
         : t('trustDealerClaim');
   const guided = (o.guided_fields ?? {}) as Record<string, string>;
+  const guidedLabels = new Map<string, string>();
+  try {
+    const type = (await listPartTypes()).find((x) => x.code === o.part_type_code);
+    for (const field of type?.guidedFields ?? [])
+      guidedLabels.set(field.key, locale === 'ar' ? field.labelAr : field.labelEn);
+  } catch {
+    /* Labels are presentation only; raw keys remain readable if types fail. */
+  }
 
   return (
     <PageShell>
-      <article>
+      <article className="market-offer">
         <h1>{s(o.market_name)}</h1>
         <p>
           {s(o.manufacturer)} · {s(o.part_model)} · {o.condition === 'used' ? t('used') : t('new')}{' '}
@@ -93,9 +101,9 @@ export default async function PartOfferPage({
         ) : null}
 
         {detail.photos.length ? (
-          <section aria-label={t('photos')}>
+          <section className="market-card" aria-label={t('photos')}>
             <h2>{t('photos')}</h2>
-            <ul>
+            <ul className="market-photos">
               {detail.photos.map((photo, i) => (
                 <li key={i}>
                   {/* Dealer-supplied photo URL; plain img because the host is the dealer's. */}
@@ -106,7 +114,7 @@ export default async function PartOfferPage({
           </section>
         ) : null}
 
-        <dl>
+        <dl className="market-facts">
           {s(o.manufacturer_number) ? (
             <>
               <dt>{t('manufacturerNumber')}</dt>
@@ -139,7 +147,7 @@ export default async function PartOfferPage({
           ) : null}
           {Object.entries(guided).map(([key, value]) => (
             <div key={key}>
-              <dt>{key}</dt>
+              <dt>{guidedLabels.get(key) ?? key}</dt>
               <dd>{value}</dd>
             </div>
           ))}
@@ -159,12 +167,13 @@ export default async function PartOfferPage({
           </p>
         ) : null}
 
-        <section>
+        <section className="market-card">
           <h2>{t('fitments')}</h2>
           {(detail.unreviewedFitmentCount ?? 0) > 0 || s(o.other_fitments) ? (
             <p>{t('unreviewedFitmentsNote')}</p>
           ) : null}
-          <ul>
+          {detail.fitments.length === 0 ? <p>{t('noReviewedFitments')}</p> : null}
+          <ul className="market-fitments">
             {detail.fitments.map((fit, i) => (
               <li key={i}>
                 {fit.is_exclusion ? `${t('exclusion')}: ` : ''}
@@ -182,7 +191,7 @@ export default async function PartOfferPage({
           </ul>
         </section>
 
-        <section>
+        <section className="market-card">
           <h2>{t('contactDealer')}</h2>
           <p>
             {s(o.dealer_slug) ? (
@@ -245,9 +254,9 @@ export default async function PartOfferPage({
         />
 
         {detail.otherOffersForSamePart.length ? (
-          <section>
+          <section className="market-card">
             <h2>{t('samePartOffers')}</h2>
-            <ul>
+            <ul className="market-offer-list">
               {detail.otherOffersForSamePart.map((other, i) => (
                 <li key={i}>
                   <Link href={`/${locale}/parts/offers/${s(other.id)}`}>

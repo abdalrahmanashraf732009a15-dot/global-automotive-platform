@@ -204,7 +204,7 @@ already see. The staged order below closes them in the fastest safe order.
 - Vercel production-branch + API deploy source read and reported (gate 2).
 - Production applied migration level reported; backup + restore proof;
   0061 dry-run counts (gates 3, 4, 6).
-- Migrations 0055–0067 applied one per dispatch with verifies, or an
+- Migrations 0055–0068 applied one per dispatch with verifies, or an
   explicit reviewer decision to publish a stage that does not need them.
 - No pre-publish storage decision remains (gate 7): community and part
   photo uploads stay hard-closed in production and external part-photo
@@ -319,3 +319,26 @@ of a permanent skeleton (design 16). Exact-head CI, publishing settings,
 production facts, migrations, GLB disposition, visual/moderation preview,
 the actual 595 export, and the reviewer merge/publish decision remain open
 as listed above.
+
+Next batch (after `ede298bf`): approval no longer raises compatibility by
+source-note presence alone. The reviewer selects exact documented
+`dealer_claim` fitment IDs to raise to reviewed, and a separately selected
+subset for OEM (still requiring the OEM number check); unselected claims
+stay «غير مراجع», are counted beside trust badges, and never satisfy or veto
+buyer car filters. Search trust is scoped to the searched car when car
+filters are present, and a generation-only fitment without explicit years
+cannot prove a model-year filter. Confirming «لسه متوفرة» rechecks stored
+completeness and sends an incomplete published offer back to review instead
+of extending it. Self-moderation is refused for own posts/comments, own
+penalty revocation, and reports on own content/offers; community self-report
+and duplicate open reports are refused, with migration `0068` adding the
+partial unique index (existing duplicates, if any, need moderator resolution
+before apply). Approved-design priority batch styles dealer/part-offer/my-
+offers/sell surfaces, resolves guided-field labels, states when no reviewed
+fitment exists, adds status filtering/public links to «عروضي», enforces used
+defect-photo requirements in the sell form, adds native search suggestions
+from loaded facets/part synonyms, and keeps community comment drafts per
+post. Production surfaces remain hard-closed; exact-head CI, publishing
+settings, production facts, migrations, GLB disposition, visual/moderation
+preview, the actual 595 export, and reviewer merge/publish approval remain
+open. No batch 184, no pending-ten import, no merge/publish.

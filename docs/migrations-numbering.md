@@ -90,6 +90,7 @@ work-package record.
 | 0065   | 0050 gaps         | fuel/octane gate, octane raw scale/conversion, equipment qualifiers, spec contradiction checks                                                | in use on this branch (`0065_vehicle_specification_qualifiers.sql`); production applied level not proven from the repo; no model batch                        |
 | 0066   | report resolution | optional moderator comment; resolution reason is the decision type (community + offer reports)                                                | in use on this branch (`0066_report_resolution_comment.sql`); production applied level not proven from the repo                                               |
 | 0067   | dimensions check  | official-check kind/scope on field_provenance; dimensions resolution view (documented not_published resolves)                                 | in use on this branch (`0067_dimensions_resolution_official_check.sql`); production applied level not proven from the repo; no model batch, no value invented |
+| 0068   | community reports | one open report per reporter/post (partial unique index) | in use on this branch (`0068_community_report_open_unique.sql`); production applied level not proven from the repo; existing duplicate open rows must be moderator-resolved before apply |
 
 In one line, as the orders state it:
 
@@ -272,3 +273,9 @@ so pre-0067 rows are not silently repaired or invented; the view counts
 them unresolved until their check is recorded. Rollback refuses while any
 record carries official-check evidence. No model batch and no spec filling
 here: filling stays with the reviewer.
+
+`0068` adds a partial unique index so one reporter can hold only one open
+community report per post, matching the service refusal and holding under
+concurrency. It deletes nothing: if a shared database already has duplicate
+open rows, a moderator resolves them before apply rather than the migration
+inventing a decision. Rollback drops only the index.

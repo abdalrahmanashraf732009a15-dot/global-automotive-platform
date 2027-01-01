@@ -359,7 +359,20 @@ export default async function Search({
             placeholder={ui('searchPlaceholder')}
             maxLength={64}
             dir="auto"
+            list="vision-search-suggestions"
+            autoComplete="off"
           />
+          <datalist id="vision-search-suggestions">
+            {(facets?.makes ?? []).map((make) => (
+              <option key={`make-${make.slug}`} value={make.name} />
+            ))}
+            {(facets?.models ?? []).map((model) => (
+              <option
+                key={`model-${model.makeSlug}-${model.slug}`}
+                value={`${model.makeName} ${model.name}`}
+              />
+            ))}
+          </datalist>
         </label>
         <label className="secbar-field">
           <span>{ui('searchMake')}</span>

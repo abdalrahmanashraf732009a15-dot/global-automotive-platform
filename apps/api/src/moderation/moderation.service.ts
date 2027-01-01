@@ -234,6 +234,11 @@ export class ModerationService {
       ).rows[0];
       if (!cur)
         throw new NotFoundException({ code: 'PENALTY_NOT_FOUND', message: 'Penalty not found' });
+      if (cur.user_id === actorId)
+        throw new ForbiddenException({
+          code: 'SELF_PENALTY',
+          message: 'A moderator cannot revoke their own penalty',
+        });
       if (!isPenaltyActive(cur))
         throw new BadRequestException({
           code: 'INVALID_TRANSITION',
@@ -371,8 +376,17 @@ export class ModerationService {
     const resolutionComment = normalizeResolutionComment(dto.comment, dto.reason);
     return this.inTransaction(async (client) => {
       const cur = (
-        await client.query<{ status: string; offer_id: string }>(
-          `SELECT status, offer_id FROM part_offer_reports WHERE id = $1 FOR UPDATE`,
+        await client.query<{
+          status: string;
+          offer_id: string;
+          reporter_id: string;
+          seller_user_id: string;
+        }>(
+          `SELECT r.status, r.offer_id, r.reporter_id, s.user_id AS seller_user_id
+             FROM part_offer_reports r
+             JOIN part_offers o ON o.id = r.offer_id
+             JOIN sellers s ON s.id = o.seller_id
+            WHERE r.id = $1 FOR UPDATE OF r`,
           [reportId],
         )
       ).rows[0];
@@ -380,6 +394,11 @@ export class ModerationService {
         throw new NotFoundException({
           code: 'OFFER_REPORT_NOT_FOUND',
           message: 'Part-offer report not found',
+        });
+      if (cur.seller_user_id === actorId || cur.reporter_id === actorId)
+        throw new ForbiddenException({
+          code: 'SELF_MODERATION',
+          message: 'A moderator cannot resolve a report on their own offer or report',
         });
       if (cur.status !== 'open')
         throw new BadRequestException({

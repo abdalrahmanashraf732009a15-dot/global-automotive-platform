@@ -117,7 +117,7 @@ export function CommunityFeed({
   const [comments, setComments] = useState<Record<string, ApiComment[]>>({});
   const [commentsLoading, setCommentsLoading] = useState<string | null>(null);
   const [commentsError, setCommentsError] = useState<string | null>(null);
-  const [commentText, setCommentText] = useState('');
+  const [commentTexts, setCommentTexts] = useState<Record<string, string>>({});
   const [reportOpen, setReportOpen] = useState<string | null>(null);
   const [reportReason, setReportReason] = useState('');
   const [viewerPostId, setViewerPostId] = useState<string | null>(null);
@@ -434,7 +434,6 @@ export function CommunityFeed({
       return;
     }
     setOpenComments(post.id);
-    setCommentText('');
     if (comments[post.id]) return;
     await fetchComments(post);
   }
@@ -457,7 +456,7 @@ export function CommunityFeed({
   }
 
   async function submitComment(post: ApiPost) {
-    const body = commentText.trim();
+    const body = (commentTexts[post.id] ?? '').trim();
     if (!body || busyId) return;
     setBusyId(post.id);
     setError(null);
@@ -482,7 +481,7 @@ export function CommunityFeed({
           p.id === post.id ? { ...p, comment_count: p.comment_count + 1 } : p,
         ),
       );
-      setCommentText('');
+      setCommentTexts((prev) => ({ ...prev, [post.id]: '' }));
     } catch {
       setError(L.communityActionError ?? null);
     } finally {
@@ -1046,15 +1045,17 @@ export function CommunityFeed({
                         </label>
                         <input
                           id={`comment-${post.id}`}
-                          value={commentText}
+                          value={commentTexts[post.id] ?? ''}
                           maxLength={1000}
                           placeholder={L.communityCommentPlaceholder}
-                          onChange={(e) => setCommentText(e.target.value)}
+                          onChange={(e) =>
+                            setCommentTexts((prev) => ({ ...prev, [post.id]: e.target.value }))
+                          }
                         />
                         <button
                           type="submit"
                           className="btn primary"
-                          disabled={!commentText.trim() || busyId === post.id}
+                          disabled={!(commentTexts[post.id] ?? '').trim() || busyId === post.id}
                         >
                           {L.communitySend}
                         </button>

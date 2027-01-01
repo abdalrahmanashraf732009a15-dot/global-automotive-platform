@@ -380,7 +380,10 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(calls[2].sql).toContain('f.source_note_by_user_id = s.user_id');
     expect(calls[2].sql).toContain('cs.user_id = f.created_by_user_id');
     expect(calls[3].sql).toContain('SELECT url FROM part_offer_photos');
-    expect(calls[4].sql).toContain("o.status IN ('published', 'in_review', 'suspended')");
+    /* Conflict check covers the reviewer's own offer in ANY status:
+       a draft/expired one submitted after the raise would inherit it. */
+    expect(calls[4].sql).toContain('o.definition_id = $1 AND s.user_id = $2::uuid');
+    expect(calls[4].sql).not.toContain('o.status IN');
     expect(calls[8].sql).toContain('UPDATE part_fitments');
     /* Only the exact selected sourced fitment is raised; the rest stay «غير مراجع». */
     expect(calls[5].sql).toContain('id = ANY($2::uuid[])');

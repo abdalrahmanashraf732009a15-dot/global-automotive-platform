@@ -1606,7 +1606,9 @@ export class PartsMarketplaceService implements OnModuleInit {
               `SELECT o.id FROM part_offers o
                  JOIN sellers s ON s.id = o.seller_id
                 WHERE o.definition_id = $1 AND s.user_id = $2::uuid
-                  AND o.status IN ('published', 'in_review', 'suspended')
+                /* Any status: a draft or expired own offer can be
+                   submitted after the raise and would inherit the badge
+                   the reviewer awarded. */
                 LIMIT 1`,
               [offer.definition_id, reviewerId],
             )

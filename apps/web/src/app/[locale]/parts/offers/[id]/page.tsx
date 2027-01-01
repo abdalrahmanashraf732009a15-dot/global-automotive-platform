@@ -262,7 +262,9 @@ export default async function PartOfferPage({
           ) : null}
           {s(o.manufacture_year) ? (
             <div>
-              <dt>{t('manufactureYear')}</dt>
+              <dt>
+                {t('manufactureYear')} ({t('trustDealerClaim')})
+              </dt>
               <dd>{s(o.manufacture_year)}</dd>
             </div>
           ) : null}

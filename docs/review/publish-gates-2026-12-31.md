@@ -1484,3 +1484,30 @@ visual/moderation preview, the actual 595 export, partial designs
 guided-field completeness after creator eligibility loss, export
 live-definition/relations decisions, and reviewer merge/publish
 approval. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `3baa4da6`): a reviewer-dealer's own offer blocks
+fitment raising in ANY status, so a draft/expired offer submitted after
+the raise cannot inherit a self-awarded reviewed/OEM badge; the same
+external photo spelled with the default port or a trailing-dot host is
+one photo, not three gate-satisfying kinds; dealer-written address,
+manufacture year and metadata description carry the «غير مراجع — ادعاء
+تاجر» label like their neighbours. Identity: the parent company alone
+in the brand field («GM»/Optra, «Stellantis»/Voyager, «FCA»/Van) stays
+held, inside the pending hold only; a brandless candidate's alias slug
+is held like its name. The 595 export validator requires Arabic script
+in `nameArValues`, a model name that itself carries identity, no
+placeholder brand in `brandSlugs`, token-level placeholder alias
+markets, and treats `production-eu` as the production claim it is.
+Approved designs: parts search cards never invent «new» for an unknown
+condition and label warranty as a dealer claim with no empty separators
+(05), workshop service count includes the stated-services list it heads
+(06), catalogue year chips say from/to (01). Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export, partial designs 09/10/15, absent designs 02/13,
+fitment staging provenance, stale guided-field completeness after
+creator eligibility loss, export live-definition/relations decisions,
+session-refresh single-flight across web replicas, parallel offer
+spam serialisation, hero image direct-link gate, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

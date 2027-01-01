@@ -15,13 +15,16 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   try {
     const page = await getPartDealer(slug);
     if (!page) return {};
+    const t = await getTranslations({ locale, namespace: 'partsMarket' });
+    const description = String(page.dealer.description ?? '').trim();
     return {
       title: String(page.dealer.display_name ?? ''),
-      description: String(page.dealer.description ?? ''),
+      /* Dealer-written text never travels unlabelled, metadata included. */
+      description: description ? `${t('trustDealerClaim')}: ${description}` : undefined,
     };
   } catch {
     return {};
@@ -82,7 +85,13 @@ export default async function PartDealerPage({
       <section className="market-card market-dealer-head">
         <h1 dir="auto">{s(d.display_name)}</h1>
         <p>
-          {[s(d.city), s(d.address)].filter(Boolean).join(' · ')}
+          {s(d.city)}
+          {s(d.address) ? (
+            <>
+              {s(d.city) ? ' · ' : ''}
+              {s(d.address)} ({t('trustDealerClaim')})
+            </>
+          ) : null}
           {s(d.phone) ? (
             <>
               {' · '}

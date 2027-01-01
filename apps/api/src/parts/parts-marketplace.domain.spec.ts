@@ -200,6 +200,12 @@ describe('completeness', () => {
       },
     ]);
     expect(uploaded).toHaveLength(1);
+    const sameFile = distinctOfferPhotos([
+      { kind: 'full', url: 'https://cdn.example.test/a.jpg' },
+      { kind: 'label', url: 'https://cdn.example.test:443/a.jpg' },
+      { kind: 'mounting', url: 'https://cdn.example.test./a.jpg' },
+    ]);
+    expect(sameFile).toHaveLength(1);
   });
   it('gives unreviewed dealer fitments no completeness or ranking points', () => {
     expect(completenessScore({ ...baseOffer, fitments: [] })).toBe(completenessScore(baseOffer));

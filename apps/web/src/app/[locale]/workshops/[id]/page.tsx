@@ -139,9 +139,15 @@ export default async function Page({
 
           <h2>
             {t('servicesLabel')}
-            {workshop.services.length + workshop.dealerServices.length > 0
+            {workshop.services.length +
+              workshop.dealerServices.length +
+              workshop.servicesStated.length >
+            0
               ? ` · ${t('servicesCount', {
-                  count: workshop.services.length + workshop.dealerServices.length,
+                  count:
+                    workshop.services.length +
+                    workshop.dealerServices.length +
+                    workshop.servicesStated.length,
                 })}`
               : ''}
           </h2>

@@ -601,7 +601,7 @@ test('validation refuses a model whose normalized identity is empty', () => {
   const doc = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z');
   doc.models[0].model = '---';
   doc.models[0].modelSlug = '!!!';
-  assert.throws(() => validateLiveModelsExport(doc), /not a plain slug/);
+  assert.throws(() => validateLiveModelsExport(doc), /not a plain slug|carries no identity/);
   const emptyBrand = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z');
   emptyBrand.models[0].brand = '---';
   assert.throws(() => validateLiveModelsExport(emptyBrand), /empty normalized identity/);
@@ -1281,6 +1281,26 @@ test('Arabic identity and alias fields cannot be stripped or contradicted', () =
       d.migrationHead = null;
       d.countingMode = 'legacy_generations_all';
       d.source.environment = 'prod';
+    },
+    (d) => {
+      d.appliedMigrations = null;
+      d.migrationHead = null;
+      d.countingMode = 'legacy_generations_all';
+      d.source.environment = 'production-eu';
+    },
+    (d) => {
+      d.models[0].nameAr = '!!!';
+      d.models[0].nameArValues = ['!!!'];
+    },
+    (d) => {
+      d.models[0].model = '!!!';
+    },
+    (d) => {
+      d.brandSlugs = ['fixture', 'unknown'];
+      d.counts.brands = 2;
+    },
+    (d) => {
+      d.models[0].aliases[0].market = 'unknown-market';
     },
   ]) {
     const document = base();

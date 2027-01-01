@@ -705,4 +705,12 @@ test('alternate identity fields cannot shadow the held ten', () => {
       orderCandidatePool([candidate('Lacetti', dims(), { brand: 'Chevrolet', model: 'Optra' })], 1),
     /pending model held/,
   );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [candidate('Something', dims(), { aliases: [{ name: 'Foo', slug: 'optra' }] })],
+        1,
+      ),
+    /pending model candidate is held/,
+  );
 });

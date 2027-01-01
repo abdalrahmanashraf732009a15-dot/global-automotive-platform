@@ -568,9 +568,14 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
           if (typeof alias === 'string') return [alias];
           if (!alias || typeof alias !== 'object' || Array.isArray(alias)) return [];
           if (alias.brand ?? alias.brandSlug ?? alias.brand_slug) return [];
-          return [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
-            (value) => value != null,
-          );
+          return [
+            alias.name,
+            alias.nameAr,
+            alias.alias_name,
+            alias.alias_name_ar,
+            alias.slug,
+            alias.alias_slug,
+          ].filter((value) => value != null);
         }),
       ].some((value) => value != null && isPendingBareModel(value));
     const arabicHeld = arabicPairs.some(([b, m]) => isPendingModelAr(b, m));

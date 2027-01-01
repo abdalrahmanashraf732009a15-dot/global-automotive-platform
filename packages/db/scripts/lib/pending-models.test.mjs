@@ -181,3 +181,12 @@ test('short brand abbreviations stay held / one brand', () => {
   assert.equal(isPendingModel('Chev', 'Optra'), true);
   assert.equal(isPendingModel('Chev', 'Cruze'), false);
 });
+
+test('parent company alone in the brand field stays held', () => {
+  assert.equal(isPendingModel('GM', 'Optra'), true);
+  assert.equal(isPendingModel('General Motors', 'Optra'), true);
+  assert.equal(isPendingModel('Stellantis', 'Voyager'), true);
+  assert.equal(isPendingModel('FCA', 'Van'), true);
+  assert.equal(isPendingModel('GM', 'Sierra'), false);
+  assert.equal(isPendingModel('Stellantis', 'Compass'), false);
+});

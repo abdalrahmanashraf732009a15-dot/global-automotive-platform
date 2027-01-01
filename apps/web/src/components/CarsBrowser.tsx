@@ -762,10 +762,22 @@ export function CarsBrowser({
                     ]
                   : []),
                 ...(filters.yearFrom
-                  ? [{ key: 'yf', label: filters.yearFrom, patch: { yearFrom: '' } }]
+                  ? [
+                      {
+                        key: 'yf',
+                        label: `${search('yearFrom')} ${filters.yearFrom}`,
+                        patch: { yearFrom: '' },
+                      },
+                    ]
                   : []),
                 ...(filters.yearTo
-                  ? [{ key: 'yt', label: filters.yearTo, patch: { yearTo: '' } }]
+                  ? [
+                      {
+                        key: 'yt',
+                        label: `${search('yearTo')} ${filters.yearTo}`,
+                        patch: { yearTo: '' },
+                      },
+                    ]
                   : []),
                 ...(filters.minPower > 0
                   ? [

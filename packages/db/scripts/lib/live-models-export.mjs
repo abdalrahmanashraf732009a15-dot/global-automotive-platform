@@ -431,10 +431,16 @@ export function validateLiveModelsExport(document, expected = {}) {
     }
     if (
       !Array.isArray(model.nameArValues) ||
-      model.nameArValues.some((value) => typeof value !== 'string' || !value.trim()) ||
+      model.nameArValues.some(
+        (value) => typeof value !== 'string' || !value.trim() || !/[\u0600-\u06FF]/.test(value),
+      ) ||
       new Set(model.nameArValues).size !== model.nameArValues.length
     )
       throw new Error('live export nameArValues must be distinct non-empty Arabic names');
+    if (identityKeys(model.model, model.brand, model.brandSlug).length === 0)
+      throw new Error(
+        `live export model identity field carries no identity: ${model.brandSlug}/${model.modelSlug}`,
+      );
     if (model.nameAr !== (model.nameArValues[0] ?? null))
       throw new Error('live export nameAr contradicts nameArValues');
   }
@@ -571,6 +577,24 @@ export function validateLiveModelsExport(document, expected = {}) {
        count toward 61 on paper. */
     const identity = normalizeBrandIdentity(slug);
     if (!identity) throw new Error(`live export brandSlug ${slug} has an empty identity`);
+    if (
+      slug
+        .split('-')
+        .some((token) =>
+          [
+            'unknown',
+            'missing',
+            'tbd',
+            'tba',
+            'pending',
+            'none',
+            'unassigned',
+            'na',
+            'test',
+          ].includes(token),
+        )
+    )
+      throw new Error(`live export brandSlugs carries a placeholder brand: ${slug}`);
     for (const other of brandSlugSet) {
       if (other !== slug && normalizeBrandIdentity(other) === identity)
         throw new Error(
@@ -699,7 +723,23 @@ export function validateLiveModelsExport(document, expected = {}) {
         alias.market != null &&
         (typeof alias.market !== 'string' ||
           !alias.market.trim() ||
-          ['unknown', 'missing', 'tbd', 'none', 'n/a'].includes(alias.market.trim().toLowerCase()))
+          alias.market
+            .trim()
+            .toLowerCase()
+            .split(/[^\p{L}\p{N}]+/u)
+            .some((token) =>
+              [
+                'unknown',
+                'missing',
+                'tbd',
+                'tba',
+                'pending',
+                'none',
+                'unassigned',
+                'na',
+                'test',
+              ].includes(token),
+            ))
       )
         throw new Error(`alias market is a placeholder in live export: ${key}`);
       if (!alias.nameAr && alias.normalizedNameAr)
@@ -900,11 +940,11 @@ export function validateLiveModelsExport(document, expected = {}) {
   if (
     applied === null &&
     (document.countingMode !== 'legacy_generations_all' ||
-      ['production', 'prod'].includes(
-        String(source.environment ?? '')
-          .trim()
-          .toLowerCase(),
-      ))
+      String(source.environment ?? '')
+        .trim()
+        .toLowerCase()
+        .split(/[^a-z]+/)
+        .some((token) => token.startsWith('prod')))
   )
     throw new Error(
       'live export appliedMigrations is absent but countingMode/environment claim more than the legacy chain proves',

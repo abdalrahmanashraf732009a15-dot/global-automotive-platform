@@ -738,9 +738,22 @@ export function photoIdentityKey(url: string): string {
         .map(([k, v]) => `${k}=${v}`)
         .join('&')
     : '';
+  /* The same file spelled with the protocol's default port or a
+     trailing-dot host is still the same photo: it must not satisfy
+     the three-photo gate or earn completeness three times. */
+  const originHost = parsed ? parsed.hostname.toLowerCase().replace(/\.$/, '') : '';
+  const originPort =
+    parsed &&
+    parsed.port &&
+    !(
+      (parsed.protocol === 'https:' && parsed.port === '443') ||
+      (parsed.protocol === 'http:' && parsed.port === '80')
+    )
+      ? `:${parsed.port}`
+      : '';
   const origin =
     parsed && /^https?:$/.test(parsed.protocol) && parsed.hostname !== 'vision.invalid'
-      ? `${parsed.protocol}//${parsed.host.toLowerCase()}`
+      ? `${parsed.protocol}//${originHost}${originPort}`
       : '';
   return `${origin}${cleanPath}${query ? `?${query}` : ''}`;
 }

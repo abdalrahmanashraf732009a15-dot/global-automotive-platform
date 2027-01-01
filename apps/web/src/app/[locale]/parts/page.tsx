@@ -296,16 +296,28 @@ export default async function PartsPage({
                   <li key={offer.id}>
                     <Link href={`/${locale}/parts/offers/${offer.id}`}>{offer.market_name}</Link>
                     <p>
-                      {offer.manufacturer} · {offer.part_model} ·{' '}
-                      {offer.condition === 'used' ? market('used') : market('new')} ·{' '}
-                      {market('quantity')}: {offer.quantity}
-                      {offer.delivery_available ? ` · ${market('delivery')}` : ''}
-                      {offer.pickup_available ? ` · ${market('pickup')}` : ''}
-                      {offer.warranty ? ` · ${market('warranty')}: ${offer.warranty}` : ''} ·{' '}
-                      {offer.manufacturer_number ??
-                        offer.oem_number ??
-                        (offer.no_visible_number ? market('noVisibleNumber') : '')}{' '}
-                      · {offer.city} ·{' '}
+                      {[
+                        offer.manufacturer,
+                        offer.part_model,
+                        offer.condition === 'used'
+                          ? market('used')
+                          : offer.condition === 'new'
+                            ? market('new')
+                            : null,
+                        `${market('quantity')}: ${offer.quantity}`,
+                        offer.delivery_available ? market('delivery') : null,
+                        offer.pickup_available ? market('pickup') : null,
+                        offer.warranty
+                          ? `${market('warranty')} (${market('trustDealerClaim')}): ${offer.warranty}`
+                          : null,
+                        offer.manufacturer_number ??
+                          offer.oem_number ??
+                          (offer.no_visible_number ? market('noVisibleNumber') : null),
+                        offer.city,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}{' '}
+                      ·{' '}
                       {Number(offer.photo_count ?? 0) > 0
                         ? `${market('photoCount', { count: Number(offer.photo_count) })} · `
                         : ''}

@@ -468,10 +468,25 @@ const PENDING_TOKEN_LISTS = PENDING_MODELS.map(([make, model]) => ({
    Chevrolet») is still that brand: the held brand as the trailing
    token sequence (or glued on the end) matches, so the parent spelling
    cannot seed the held model under a second brand. */
+/* The parent company alone in the brand field («GM»/Optra,
+   «Stellantis»/Voyager, «FCA»/Van) is still that held brand. This map
+   lives only in the pending hold, never in general brand identity, so
+   GM Sierra does not merge with Chevrolet Sierra. */
+const PENDING_PARENT_BRANDS = new Map([
+  ['gm', ['chevrolet']],
+  ['generalmotors', ['chevrolet']],
+  ['general', ['chevrolet']],
+  ['stellantis', ['chrysler', 'ram']],
+  ['fca', ['chrysler', 'ram']],
+  ['fiatchrysler', ['chrysler', 'ram']],
+  ['fiatchryslerautomobiles', ['chrysler', 'ram']],
+]);
+
 export function brandMatchesPending(make, pendingMakeKey) {
   const makeTokens = tokens(make).filter((token) => !CORPORATE.has(token));
   const makeKey = knownBrandKey(make) || foldBrandAlias(makeTokens.join(''));
   if (makeKey === pendingMakeKey) return true;
+  if ((PENDING_PARENT_BRANDS.get(makeKey) ?? []).includes(pendingMakeKey)) return true;
   for (const [makeName] of PENDING_MODELS) {
     if (foldBrandAlias(tokens(makeName).join('')) !== pendingMakeKey) continue;
     for (const variant of brandPrefixVariants(makeName)) {

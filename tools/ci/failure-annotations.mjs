@@ -162,7 +162,9 @@ export function playwrightFailures(report) {
             ?.split('\n')
             .map((l) => l.trim())
             .find((l) => l.startsWith('Error') || l.startsWith('expect'));
-          const received = message?.match(/Received:\s*([^\n]{1,200})/)?.[1];
+          const received = message
+            ?.match(/Received:[\s\S]{0,40}?(\[[\s\S]{0,200}?\])/)?.[1]
+            ?.replace(/\s+/g, ' ');
           const axeIds = message
             ? [...new Set([...message.matchAll(/"id":\s*"([a-z0-9-]+)"/g)].map((m) => m[1]))]
             : [];

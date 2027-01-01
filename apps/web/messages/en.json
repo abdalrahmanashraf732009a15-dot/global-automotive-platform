@@ -840,7 +840,13 @@
       "fitmentSource": "Fitment source",
       "fitmentsChecked": "Unselected fitments stay unreviewed and are never shown as confirmed",
       "fitmentReviewed": "I checked this fitment source",
-      "fitmentOem": "OEM compatibility confirmed for this fitment"
+      "fitmentOem": "OEM compatibility confirmed for this fitment",
+      "alternateNumbers": "Alternate numbers",
+      "description": "Description as written by the dealer",
+      "notes": "Dealer notes",
+      "otherFitments": "Other fitments as written by the dealer",
+      "guidedFields": "Guided fields",
+      "unreviewedFitment": "Unreviewed — dealer claim"
     },
     "users": {
       "title": "Users",
@@ -2676,7 +2682,7 @@
     "offerNotFound": "This offer does not exist, expired, or was sold.",
     "myOffers": "My offers",
     "myOffersLoading": "Loading your offers…",
-    "myOffersEmpty": "You have no part offers yet. List your first part with the form above.",
+    "myOffersEmpty": "You have no part offers yet. Start with “Sell a new part”.",
     "myOffersSignIn": "Sign in to see and manage your offers.",
     "signIn": "Sign in",
     "myOffersLoadError": "Your offers could not be loaded right now.",
@@ -2739,7 +2745,11 @@
     "myOffersFilter": "Filter my offers by status",
     "allOffers": "All offers",
     "defectPhotoRequired": "Used condition: add a clear defect photo before submitting for review.",
-    "myOffersSummary": "{total} offers · {published} published · {inReview} in review · {draft} drafts"
+    "myOffersSummary": "{total} offers · {published} published · {inReview} in review · {draft} drafts",
+    "fitmentSource": "Fitment source for review",
+    "fitmentSourceHint": "Catalogue/number/reference the reviewer can verify; without it the fitment stays unreviewed",
+    "myOffersLead": "Track your offers, confirm “still available” before the 30 days end, or mark sold offers as sold.",
+    "sellNewPart": "Sell a new part"
   },
   "vision": {
     "navParts": "Spare Parts",

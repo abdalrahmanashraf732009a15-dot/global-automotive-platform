@@ -4,7 +4,7 @@
  *
  * Usage (internal only, by whoever holds the live database):
  *   DATABASE_URL=... node packages/db/scripts/export-live-models.mjs \
- *     --out data/internal/live-models.json --source-label live-catalogue --expect-models 595 --expect-brands 61 --expect-configurations 3063
+ *     --out data/internal/live-models.json --source-label live-catalogue --environment production --commit <full-40-char-sha> --expect-models 595 --expect-brands 61 --expect-configurations 3063
  *
  * Read-only: a READ ONLY transaction, baseline columns only, no write to
  * the database, and the connection string is never printed or written into
@@ -40,7 +40,7 @@ try {
   console.error(
     'usage: export-live-models.mjs --out <path> --source-label <non-secret-name> ' +
       '--expect-models N --expect-brands N --expect-configurations N ' +
-      '[--environment NAME] [--commit SHA] [--force]',
+      '--environment NAME --commit FULL_SHA [--force]',
   );
   process.exit(2);
 }

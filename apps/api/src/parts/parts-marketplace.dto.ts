@@ -35,6 +35,14 @@ export class FitmentDto {
   @IsOptional() @IsString() @MaxLength(160) trim?: string;
   @IsOptional() @IsString() @MaxLength(120) mountingPosition?: string;
   @IsOptional() @IsBoolean() isExclusion?: boolean;
+  /** Evidence the reviewer can inspect before raising this exact claim
+   *  (including an exclusion) out of «غير مراجع». Dealer-written, never
+   *  self-approving: absence keeps the claim unreviewed. */
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  sourceNote?: string;
 }
 
 export class PhotoDto {

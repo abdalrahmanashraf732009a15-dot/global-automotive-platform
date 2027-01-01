@@ -213,7 +213,7 @@ test('export arguments are strict and provenance is recorded', () => {
     '--environment',
     'production',
     '--commit',
-    'abc123',
+    'a'.repeat(40),
     '--expect-models',
     '595',
     '--expect-brands',
@@ -237,14 +237,14 @@ test('export arguments are strict and provenance is recorded', () => {
   const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z', {
     sourceLabel: 'live-catalogue',
     environment: 'production',
-    commit: 'abc123',
+    commit: 'a'.repeat(40),
     migrationHead: '0067_example',
     appliedMigrations: ['0001_a', '0067_example'],
   });
   assert.deepEqual(document.source, {
     label: 'live-catalogue',
     environment: 'production',
-    commit: 'abc123',
+    commit: 'a'.repeat(40),
   });
   assert.deepEqual(document.appliedMigrations, ['0001_a', '0067_example']);
 });
@@ -266,6 +266,10 @@ test('export destination and metadata cannot leak the internal file', () => {
   const base = [
     '--source-label',
     'live',
+    '--environment',
+    'production',
+    '--commit',
+    'a'.repeat(40),
     '--expect-models',
     '595',
     '--expect-brands',
@@ -292,6 +296,10 @@ test('export destination and metadata cannot leak the internal file', () => {
         'data/internal/x.json',
         '--source-label',
         'postgres://u:p@h/db',
+        '--environment',
+        'production',
+        '--commit',
+        'a'.repeat(40),
         '--expect-models',
         '1',
         '--expect-brands',
@@ -324,5 +332,33 @@ test('alias brand mismatch and invalid years hard-fail instead of hiding', () =>
     () =>
       buildLiveModelsExport([{ ...rows[0], years: [0, 2024] }], null, '2027-01-01T00:00:00.000Z'),
     /invalid model year/,
+  );
+});
+
+test('normalized alias collisions and missing provenance hard-fail', () => {
+  const colliding = buildLiveModelsExport(
+    rows,
+    [
+      { brand_slug: 'fixture', model_slug: 'fixture-one', alias_name: 'Uno!' },
+      { brand_slug: 'fixture', model_slug: 'fixture-two', alias_name: 'u n o' },
+    ],
+    '2027-01-01T00:00:00.000Z',
+  );
+  assert.throws(() => validateLiveModelsExport(colliding), /normalized alias collision/);
+  assert.throws(
+    () =>
+      parseLiveModelsExportArgs([
+        '--out',
+        'data/internal/x.json',
+        '--source-label',
+        'live',
+        '--expect-models',
+        '595',
+        '--expect-brands',
+        '61',
+        '--expect-configurations',
+        '3063',
+      ]),
+    /--environment is required/,
   );
 });

@@ -357,3 +357,24 @@ optional-auth removal, schemas added where none existed, and
 additionalProperties schemas. Preview migration allowlist entries are now
 `host:port/database` identities; bare hosts refuse. Exact-head CI and the
 production/reviewer gates above remain open; no merge/publish.
+
+Next batch (after `a7428281`): web `build`/`start` run the phase gate (and
+service-worker build) explicitly instead of relying on pnpm pre/post scripts,
+which pnpm 10 skips by default. The local gate refuses duplicate flags and
+certifies only the head/dirty state captured before it ran. The 595 export
+requires `--environment` and a full deployed commit SHA, exports
+`normalizedName`, and refuses normalized-alias collisions (including with a
+model name/slug in the same brand). Fitment source evidence is now writable
+end-to-end (sell form -> DTO -> stored `source_note`, updating an existing
+unreviewed claim without duplicating a reviewed one); documented exclusions
+can be raised to reviewed (never OEM), unreviewed counts include exclusions,
+the admin trust filter matches any fitment at that trust so mixed offers stay
+visible, and the admin detail shows alternate numbers, description, notes,
+other fitments (labelled unreviewed) and guided fields before approval.
+Approved design 03 landed as its own dealer dashboard at
+`/[locale]/parts/my-offers`, linked from the account page; the sell page is
+creation only. Unreviewed compatibility still never displays as confirmed and
+never satisfies/vetoes the buyer car filter. Exact-head CI, publishing
+settings, production facts, migrations, GLB disposition, visual/moderation
+preview, the actual 595 export, and reviewer merge/publish approval remain
+open. No batch 184, no pending-ten import, no merge/publish.

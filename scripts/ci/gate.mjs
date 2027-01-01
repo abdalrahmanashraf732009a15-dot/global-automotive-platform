@@ -344,7 +344,15 @@ export function selectSteps(steps, only) {
 
 export function parseArgs(argv) {
   const options = { only: [], list: false, dryRun: false, certify: null };
+  const seen = new Set();
   for (const arg of argv) {
+    const flag = arg.startsWith('--only=')
+      ? '--only'
+      : arg.startsWith('--certify=')
+        ? '--certify'
+        : arg;
+    if (seen.has(flag)) throw new Error(`duplicate argument: ${flag}`);
+    seen.add(flag);
     if (arg === '--list') options.list = true;
     else if (arg === '--dry-run') options.dryRun = true;
     else if (arg.startsWith('--only=')) {
@@ -490,14 +498,18 @@ async function main() {
       child.on('close', (code) => resolve(code ?? 1));
     });
   const startedAt = new Date().toISOString();
-  const { ok, results } = await runGate({ steps, exec });
-  const dirty = (() => {
+  const startHead = headSha();
+  const worktreeDirty = () => {
     try {
       return execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim().length > 0;
     } catch {
       return true;
     }
-  })();
+  };
+  const startDirty = worktreeDirty();
+  const { ok, results } = await runGate({ steps, exec });
+  const endHead = headSha();
+  const dirty = startDirty || worktreeDirty() || endHead !== startHead;
   const completeOk = ok && options.only.length === 0 && !dirty && results.length === steps.length;
   console.log(`\n${formatSummary(results, completeOk)}`);
   if (options.certify) {
@@ -506,7 +518,7 @@ async function main() {
     writeFileSync(
       options.certify,
       formatCertificate(results, {
-        headSha: headSha(),
+        headSha: startHead,
         startedAt,
         ok: completeOk,
         unmappedTotal,

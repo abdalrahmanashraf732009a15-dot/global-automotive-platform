@@ -79,7 +79,13 @@ interface AuditRow {
 }
 
 interface OfferDetail {
-  offer: Record<string, unknown>;
+  offer: Record<string, unknown> & {
+    alternate_numbers?: string[] | null;
+    description?: string | null;
+    notes?: string | null;
+    other_fitments?: string | null;
+    guided_fields?: Record<string, string> | null;
+  };
   fitments: Fitment[];
   photos: OfferPhoto[];
 }
@@ -531,6 +537,48 @@ export function PartsAdmin({
                                 </>
                               ) : null}
                             </p>
+                            <dl>
+                              {entry.detail.offer.alternate_numbers?.length ? (
+                                <>
+                                  <dt>{t('alternateNumbers' as never)}</dt>
+                                  <dd dir="ltr">
+                                    {entry.detail.offer.alternate_numbers.join(', ')}
+                                  </dd>
+                                </>
+                              ) : null}
+                              {entry.detail.offer.description ? (
+                                <>
+                                  <dt>{t('description' as never)}</dt>
+                                  <dd dir="auto">{entry.detail.offer.description}</dd>
+                                </>
+                              ) : null}
+                              {entry.detail.offer.notes ? (
+                                <>
+                                  <dt>{t('notes' as never)}</dt>
+                                  <dd dir="auto">{entry.detail.offer.notes}</dd>
+                                </>
+                              ) : null}
+                              {entry.detail.offer.other_fitments ? (
+                                <>
+                                  <dt>{t('otherFitments' as never)}</dt>
+                                  <dd dir="auto">
+                                    {entry.detail.offer.other_fitments} (
+                                    {t('unreviewedFitment' as never)})
+                                  </dd>
+                                </>
+                              ) : null}
+                              {entry.detail.offer.guided_fields &&
+                              Object.keys(entry.detail.offer.guided_fields).length ? (
+                                <>
+                                  <dt>{t('guidedFields' as never)}</dt>
+                                  <dd dir="auto">
+                                    {Object.entries(entry.detail.offer.guided_fields)
+                                      .map(([k, v]) => `${k}: ${v}`)
+                                      .join(' · ')}
+                                  </dd>
+                                </>
+                              ) : null}
+                            </dl>
                             <h3>{t('fitments' as never)}</h3>
                             <ul>
                               {entry.detail.fitments.map((f, i) => (
@@ -558,7 +606,6 @@ export function PartsAdmin({
                                   ) : null}
                                   {o.status === 'in_review' &&
                                   f.trust_level === 'dealer_claim' &&
-                                  !f.is_exclusion &&
                                   f.source_note ? (
                                     <>
                                       {' '}
@@ -580,25 +627,27 @@ export function PartsAdmin({
                                         />{' '}
                                         {t('fitmentReviewed' as never)}
                                       </label>{' '}
-                                      <label>
-                                        <input
-                                          type="checkbox"
-                                          disabled={
-                                            !fitmentSelection[f.id]?.reviewed || !o.oem_number
-                                          }
-                                          checked={Boolean(fitmentSelection[f.id]?.oem)}
-                                          onChange={(e) =>
-                                            setFitmentSelection((prev) => ({
-                                              ...prev,
-                                              [f.id]: {
-                                                reviewed: true,
-                                                oem: e.target.checked,
-                                              },
-                                            }))
-                                          }
-                                        />{' '}
-                                        {t('fitmentOem' as never)}
-                                      </label>
+                                      {!f.is_exclusion ? (
+                                        <label>
+                                          <input
+                                            type="checkbox"
+                                            disabled={
+                                              !fitmentSelection[f.id]?.reviewed || !o.oem_number
+                                            }
+                                            checked={Boolean(fitmentSelection[f.id]?.oem)}
+                                            onChange={(e) =>
+                                              setFitmentSelection((prev) => ({
+                                                ...prev,
+                                                [f.id]: {
+                                                  reviewed: true,
+                                                  oem: e.target.checked,
+                                                },
+                                              }))
+                                            }
+                                          />{' '}
+                                          {t('fitmentOem' as never)}
+                                        </label>
+                                      ) : null}
                                     </>
                                   ) : null}
                                 </li>

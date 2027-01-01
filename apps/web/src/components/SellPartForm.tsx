@@ -24,6 +24,7 @@ interface Fitment {
   trim: string;
   mountingPosition: string;
   isExclusion: boolean;
+  sourceNote: string;
 }
 interface Photo {
   kind: string;
@@ -40,6 +41,7 @@ const emptyFitment = (): Fitment => ({
   trim: '',
   mountingPosition: '',
   isExclusion: false,
+  sourceNote: '',
 });
 
 export function SellPartForm({
@@ -153,6 +155,7 @@ export function SellPartForm({
             trim: f.trim || undefined,
             mountingPosition: f.mountingPosition || guided.mountingPosition || undefined,
             isExclusion: f.isExclusion,
+            sourceNote: f.sourceNote.trim() || undefined,
           })),
           photos: photos.filter((p) => p.url.trim()),
           condition,
@@ -257,6 +260,19 @@ export function SellPartForm({
                 }
               />
               {t('exclusionToggle')}
+            </label>
+            <label>
+              {t('fitmentSource')}
+              <input
+                value={fit.sourceNote}
+                maxLength={1000}
+                placeholder={t('fitmentSourceHint')}
+                onChange={(e) =>
+                  setFitments(
+                    fitments.map((f, j) => (j === i ? { ...f, sourceNote: e.target.value } : f)),
+                  )
+                }
+              />
             </label>
           </div>
         ))}

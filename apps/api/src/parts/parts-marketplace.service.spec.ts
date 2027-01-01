@@ -285,6 +285,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(calls[6].sql).toContain('UPDATE part_fitments');
     /* Only the exact selected sourced fitment is raised; the rest stay «غير مراجع». */
     expect(calls[4].sql).toContain('id = ANY($2::uuid[])');
+    expect(calls[4].sql).toContain('NOT is_exclusion OR NOT (id = ANY($3::uuid[]))');
     expect(calls[6].sql).toContain("trust_level = 'oem'");
     expect(calls[6].sql).toContain('source_note IS NOT NULL');
     expect(calls[6].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);
@@ -492,6 +493,8 @@ describe('admin parts queue (واجهة إدارة قطع): state/trust filters,
     expect(calls[1].params).toEqual([null, 1]);
     await svc.reviewQueue({ status: 'published' });
     expect(calls[2].params).toEqual(['published', null]);
+    expect(calls[1].sql).toContain('EXISTS (');
+    expect(calls[1].sql).not.toContain('AND NOT f.is_exclusion AND f.trust_level');
   });
 
   it('admin detail reads an offer in any state, with fitments and photos', async () => {

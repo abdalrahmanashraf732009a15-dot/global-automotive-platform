@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
-import { MyPartOffers } from '@/components/MyPartOffers';
 import { SellPartForm } from '@/components/SellPartForm';
 import { StateBlock } from '@/components/StateBlock';
 import { listPartTypes } from '@/lib/api';
@@ -62,7 +61,6 @@ export default async function SellPartPage({ params }: { params: Promise<{ local
         locale={locale}
         photoUploadEnabled={surfaceOpen('partPhotoUpload')}
       />
-      <MyPartOffers />
     </PageShell>
   );
 }

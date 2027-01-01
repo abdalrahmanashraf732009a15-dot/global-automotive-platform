@@ -57,13 +57,22 @@ export const LIVE_MODELS_DIRECT_YEARS_QUERY = `${MODEL_COLUMNS}
 export const LIVE_ALIASES_QUERY = `
   SELECT m.slug AS model_slug, b.slug AS brand_slug,
          ab.slug AS alias_brand_slug,
-         a.alias_name, a.alias_name_ar, a.alias_type, a.market
+         a.alias_name, a.alias_name_ar, a.normalized_alias, a.alias_type, a.market
     FROM public.model_aliases a
     JOIN public.vehicle_models m ON m.id = a.model_id
     JOIN public.brands b ON b.id = m.brand_id
     LEFT JOIN public.brands ab ON ab.id = a.brand_id
    WHERE a.status = 'active'
    ORDER BY b.slug, m.slug, a.alias_name`;
+
+export function normalizeModelAlias(raw) {
+  return String(raw ?? '')
+    .toLowerCase()
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+}
 
 /** Shape the export document from query rows. Pure: no I/O, no clock. */
 export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata = {}) {
@@ -81,8 +90,16 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
     }
     const key = `${alias.brand_slug}/${alias.model_slug}`;
     if (!aliasesByModel.has(key)) aliasesByModel.set(key, []);
+    const normalizedName = alias.normalized_alias ?? normalizeModelAlias(alias.alias_name);
+    if (!normalizedName || normalizedName !== normalizeModelAlias(alias.alias_name)) {
+      throw new Error(
+        `alias "${alias.alias_name}" for ${key} has normalized_alias ` +
+          `${JSON.stringify(alias.normalized_alias)}; refusing an identity key that does not match 0064 normalization`,
+      );
+    }
     aliasesByModel.get(key).push({
       name: alias.alias_name,
+      normalizedName,
       nameAr: alias.alias_name_ar ?? null,
       type: alias.alias_type ?? null,
       market: alias.market ?? null,
@@ -218,11 +235,30 @@ export function validateLiveModelsExport(document, expected = {}) {
       `live export counts.brands ${document.counts.brands} is below ${recomputed.brandsWithModels} brands with models`,
     );
   const aliasSeen = new Set();
+  const normalizedAliasSeen = new Map();
+  const modelIdentityByBrand = new Map();
+  for (const model of document.models) {
+    if (!modelIdentityByBrand.has(model.brandSlug))
+      modelIdentityByBrand.set(model.brandSlug, new Set());
+    modelIdentityByBrand.get(model.brandSlug).add(normalizeModelAlias(model.model));
+    modelIdentityByBrand.get(model.brandSlug).add(normalizeModelAlias(model.modelSlug));
+  }
   for (const model of document.models) {
     for (const alias of model.aliases ?? []) {
       const key = `${model.brandSlug}/${model.modelSlug}/${alias.name ?? ''}/${alias.nameAr ?? ''}/${alias.type ?? ''}/${alias.market ?? ''}`;
       if (aliasSeen.has(key)) throw new Error(`duplicate alias in live export: ${key}`);
       aliasSeen.add(key);
+      const normalized = alias.normalizedName ?? normalizeModelAlias(alias.name);
+      if (!normalized || normalized !== normalizeModelAlias(alias.name))
+        throw new Error(`alias normalizedName mismatch in live export: ${key}`);
+      const normalizedKey = `${model.brandSlug}/${normalized}`;
+      if (normalizedAliasSeen.has(normalizedKey))
+        throw new Error(
+          `normalized alias collision in live export: ${normalizedKey} on ${normalizedAliasSeen.get(normalizedKey)} and ${model.modelSlug}`,
+        );
+      normalizedAliasSeen.set(normalizedKey, model.modelSlug);
+      if (modelIdentityByBrand.get(model.brandSlug)?.has(normalized))
+        throw new Error(`alias collides with a model name/slug in live export: ${normalizedKey}`);
     }
     if (
       !Number.isInteger(model.unknownYearConfigurations ?? 0) ||
@@ -322,6 +358,10 @@ export function parseLiveModelsExportArgs(args) {
     );
   }
   if (!parsed.sourceLabel) throw new Error('--source-label is required (a non-secret source name)');
+  if (!parsed.environment) throw new Error('--environment is required (for example production)');
+  if (!parsed.commit) throw new Error('--commit is required (the full deployed commit SHA)');
+  if (!/^[0-9a-f]{40}$/.test(parsed.commit))
+    throw new Error('--commit must be a full 40-character lowercase commit SHA');
   // Metadata is written verbatim into the export, so it is a short plain name,
   // never a pasted credential or connection string.
   for (const [field, flag] of [

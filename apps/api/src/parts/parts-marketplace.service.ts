@@ -194,7 +194,7 @@ export class PartsMarketplaceService implements OnModuleInit {
                            ${carConds.length ? `AND ${carConds.join(' AND ')}` : ''}), 1) AS trust_rank,
               (SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                  AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim')
+                  AND f.trust_level = 'dealer_claim')
                 AS unreviewed_fitment_count,
               (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
               count(*) OVER () AS total_count
@@ -306,7 +306,7 @@ export class PartsMarketplaceService implements OnModuleInit {
                            AND NOT f.is_exclusion), 1) AS trust_rank,
               (SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                  AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim')
+                  AND f.trust_level = 'dealer_claim')
                 AS unreviewed_fitment_count,
               (SELECT ph.url FROM part_offer_photos ph
                 WHERE ph.offer_id = o.id ORDER BY ph.sort_order LIMIT 1) AS photo_url
@@ -470,19 +470,30 @@ export class PartsMarketplaceService implements OnModuleInit {
       const definitionId = def.rows[0].id as string;
       for (const fit of dto.fitments) {
         await client.query(
-          `INSERT INTO part_fitments
+          `WITH existing AS (
+             SELECT id, trust_level FROM part_fitments
+              WHERE definition_id = $1 AND car_brand = $2 AND car_model = $3
+                AND year_from IS NOT DISTINCT FROM $4 AND year_to IS NOT DISTINCT FROM $5
+                AND engine IS NOT DISTINCT FROM $7 AND trim IS NOT DISTINCT FROM $8
+                AND generation IS NOT DISTINCT FROM $6
+                AND mounting_position IS NOT DISTINCT FROM $9
+                AND is_exclusion = $10 AND NOT is_reference_only
+              ORDER BY CASE trust_level WHEN 'oem' THEN 3 WHEN 'reviewed' THEN 2 ELSE 1 END DESC
+              LIMIT 1
+           ), updated AS (
+             UPDATE part_fitments f
+                SET source_note = $11, updated_at = now()
+               FROM existing e
+              WHERE f.id = e.id AND e.trust_level = 'dealer_claim'
+                AND $11::text IS NOT NULL AND btrim($11::text) <> ''
+             RETURNING f.id
+           )
+           INSERT INTO part_fitments
              (definition_id, car_brand, car_model, year_from, year_to, generation,
-              engine, trim, mounting_position, is_exclusion, trust_level, is_reference_only)
-           SELECT $1,$2::varchar,$3::varchar,$4::smallint,$5::smallint,$6::varchar,$7::varchar,$8::varchar,$9::varchar,$10::boolean,'dealer_claim',false
-            WHERE NOT EXISTS (
-              SELECT 1 FROM part_fitments
-               WHERE definition_id = $1 AND car_brand = $2 AND car_model = $3
-                 AND year_from IS NOT DISTINCT FROM $4 AND year_to IS NOT DISTINCT FROM $5
-                 AND engine IS NOT DISTINCT FROM $7 AND trim IS NOT DISTINCT FROM $8
-                 AND generation IS NOT DISTINCT FROM $6
-                 AND mounting_position IS NOT DISTINCT FROM $9
-                 AND is_exclusion = $10 AND NOT is_reference_only
-                 AND trust_level = 'dealer_claim')`,
+              engine, trim, mounting_position, is_exclusion, trust_level,
+              is_reference_only, source_note)
+           SELECT $1,$2::varchar,$3::varchar,$4::smallint,$5::smallint,$6::varchar,$7::varchar,$8::varchar,$9::varchar,$10::boolean,'dealer_claim',false,NULLIF(btrim($11::text),'')
+            WHERE NOT EXISTS (SELECT 1 FROM existing)`,
           [
             definitionId,
             fit.carBrand,
@@ -494,6 +505,7 @@ export class PartsMarketplaceService implements OnModuleInit {
             fit.trim ?? null,
             fit.mountingPosition ?? dto.guidedFields?.mountingPosition ?? null,
             Boolean(fit.isExclusion),
+            fit.sourceNote?.trim() || null,
           ],
         );
       }
@@ -776,11 +788,11 @@ export class PartsMarketplaceService implements OnModuleInit {
               (SELECT count(*) FROM part_offer_photos ph WHERE ph.offer_id = o.id) AS photo_count,
               (SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                  AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim')
+                  AND f.trust_level = 'dealer_claim')
                 AS unreviewed_fitment_count,
               (SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                  AND NOT f.is_exclusion AND f.trust_level = 'dealer_claim'
+                  AND f.trust_level = 'dealer_claim'
                   AND f.source_note IS NOT NULL AND btrim(f.source_note) <> '')
                 AS documented_unreviewed_fitment_count,
               COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
@@ -790,7 +802,10 @@ export class PartsMarketplaceService implements OnModuleInit {
          JOIN part_definitions d ON d.id = o.definition_id
          JOIN sellers s ON s.id = o.seller_id
         WHERE ($1::text IS NULL OR o.status = $1)
-          AND ($2::int IS NULL OR ${trustExpr} = $2)
+          AND ($2::int IS NULL OR EXISTS (
+            SELECT 1 FROM part_fitments f
+             WHERE f.definition_id = d.id AND NOT f.is_reference_only
+               AND CASE f.trust_level WHEN 'oem' THEN 3 WHEN 'reviewed' THEN 2 ELSE 1 END = $2))
         ORDER BY o.stricter_review DESC, o.created_at ASC`,
       [status, trustRank],
     );
@@ -987,10 +1002,11 @@ export class PartsMarketplaceService implements OnModuleInit {
             await client.query<{ id: string }>(
               `SELECT id FROM part_fitments
                 WHERE definition_id = $1 AND id = ANY($2::uuid[])
-                  AND NOT is_reference_only AND NOT is_exclusion
+                  AND NOT is_reference_only
                   AND trust_level = 'dealer_claim'
-                  AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
-              [offer.definition_id, reviewedFitmentIds],
+                  AND source_note IS NOT NULL AND btrim(source_note) <> ''
+                  AND (NOT is_exclusion OR NOT (id = ANY($3::uuid[])))`,
+              [offer.definition_id, reviewedFitmentIds, oemFitmentIds],
             )
           ).rows;
           if (eligible.length !== reviewedFitmentIds.length) {
@@ -1023,7 +1039,7 @@ export class PartsMarketplaceService implements OnModuleInit {
                 SET trust_level = 'reviewed', reviewed_by = $3,
                     reviewed_at = now(), updated_at = now()
               WHERE definition_id = $1 AND id = ANY($2::uuid[])
-                AND NOT is_reference_only AND NOT is_exclusion
+                AND NOT is_reference_only
                 AND trust_level = 'dealer_claim'
                 AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
             [offer.definition_id, reviewedOnlyIds, reviewerId],
@@ -1052,7 +1068,7 @@ export class PartsMarketplaceService implements OnModuleInit {
         const leftUnreviewed = (
           await client.query<{ n: string }>(
             `SELECT count(*) AS n FROM part_fitments
-              WHERE definition_id = $1 AND NOT is_reference_only AND NOT is_exclusion
+              WHERE definition_id = $1 AND NOT is_reference_only
                 AND trust_level = 'dealer_claim'`,
             [offer.definition_id],
           )

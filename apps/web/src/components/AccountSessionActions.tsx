@@ -107,7 +107,7 @@ export function AccountSessionActions({
   return (
     <div>
       <p>
-        <Link className="btn primary" href={`/${locale}/parts/sell`}>
+        <Link className="btn primary" href={`/${locale}/parts/my-offers`}>
           {labels.myOffers}
         </Link>{' '}
         <button type="button" className="btn ghost" disabled={busy} onClick={() => void signOut()}>

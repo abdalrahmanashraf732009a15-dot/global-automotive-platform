@@ -140,7 +140,7 @@ export function MyPartOffers() {
         ) : loadState === 'signed-out' ? (
           <p>
             {t('myOffersSignIn')}{' '}
-            <Link className="btn ghost" href={`/${locale}/sign-in?next=/${locale}/parts/sell`}>
+            <Link className="btn ghost" href={`/${locale}/sign-in?next=/${locale}/parts/my-offers`}>
               {t('signIn')}
             </Link>
           </p>

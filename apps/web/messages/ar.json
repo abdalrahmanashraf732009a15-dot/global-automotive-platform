@@ -840,7 +840,13 @@
       "fitmentSource": "مصدر التوافق",
       "fitmentsChecked": "التوافقات غير المحددة هتفضل «غير مراجع» ومش هتتعرض كمؤكدة",
       "fitmentReviewed": "راجعت مصدر التوافق ده",
-      "fitmentOem": "توافق OEM مؤكد للتوافق ده"
+      "fitmentOem": "توافق ⁦OEM⁩ مؤكد للتوافق ده",
+      "alternateNumbers": "أرقام بديلة",
+      "description": "الوصف كما كتبه التاجر",
+      "notes": "ملاحظات التاجر",
+      "otherFitments": "تركيبات أخرى كما كتبها التاجر",
+      "guidedFields": "الخانات الموجهة",
+      "unreviewedFitment": "غير مراجع — ادعاء تاجر"
     },
     "users": {
       "title": "المستخدمون",
@@ -2669,7 +2675,7 @@
     "offerNotFound": "العرض غير موجود أو انتهى أو اتباع.",
     "myOffers": "عروضي",
     "myOffersLoading": "جارٍ تحميل عروضك…",
-    "myOffersEmpty": "لسه ما عندكش عروض قطع غيار. اعرض أول قطعة من النموذج اللي فوق.",
+    "myOffersEmpty": "لسه ما عندكش عروض قطع غيار. ابدأ من «بيع قطعة جديدة».",
     "myOffersSignIn": "سجّل الدخول عشان تشوف عروضك وتتابعها.",
     "signIn": "تسجيل الدخول",
     "myOffersLoadError": "تعذر تحميل عروضك دلوقتي.",
@@ -2732,7 +2738,11 @@
     "myOffersFilter": "تصفية عروضي بالحالة",
     "allOffers": "كل العروض",
     "defectPhotoRequired": "الحالة مستعملة: أضف صورة عيب واضحة قبل الإرسال للمراجعة.",
-    "myOffersSummary": "⁦{total}⁩ عرض · ⁦{published}⁩ منشور · ⁦{inReview}⁩ قيد المراجعة · ⁦{draft}⁩ مسودة"
+    "myOffersSummary": "⁦{total}⁩ عرض · ⁦{published}⁩ منشور · ⁦{inReview}⁩ قيد المراجعة · ⁦{draft}⁩ مسودة",
+    "fitmentSource": "مصدر التوافق للمراجعة",
+    "fitmentSourceHint": "كتالوج/رقم/مرجع يقدر المراجع يتحقق منه؛ من غيره يفضل التوافق غير مراجع",
+    "myOffersLead": "تابع حالة عروضك، أكد «لسه متوفرة» قبل انتهاء الثلاثين يوم، أو علّم اللي اتباعت بـ«اتباعت».",
+    "sellNewPart": "بيع قطعة جديدة"
   },
   "vision": {
     "navParts": "قطع الغيار",

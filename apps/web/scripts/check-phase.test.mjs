@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), 'check-phase.mjs');
 
@@ -267,4 +268,15 @@ test('preview deployment refuses GAP_PHASE=private even with a localhost origin'
   });
   assert.equal(r.code, 1);
   assert.match(r.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview \(got "private"\)/);
+});
+
+test('build and start run the phase gate explicitly (pnpm skips pre/post scripts)', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.match(
+    pkg.scripts.build,
+    /^node scripts\/check-phase\.mjs && node scripts\/build-sw\.mjs && next build$/,
+  );
+  assert.match(pkg.scripts.start, /^node scripts\/check-phase\.mjs && next start/);
+  assert.equal(pkg.scripts.prebuild, undefined);
+  assert.equal(pkg.scripts.prestart, undefined);
 });

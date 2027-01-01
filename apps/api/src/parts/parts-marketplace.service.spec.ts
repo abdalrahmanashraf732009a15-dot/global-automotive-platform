@@ -31,6 +31,7 @@ const seller = () => [{ id: 'seller-1', status: 'approved' }];
 const storedCompleteRow = () => [
   {
     condition: 'new',
+    quantity: 1,
     price_amount: '100',
     city: 'Cairo',
     contact_phone: '0100',
@@ -219,6 +220,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
   const storedComplete = () => [
     {
       condition: 'new',
+      quantity: 1,
       price_amount: '100',
       city: 'Cairo',
       contact_phone: '0100',

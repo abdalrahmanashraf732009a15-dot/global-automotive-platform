@@ -368,6 +368,40 @@ export const PART_TYPES: PartType[] = [
 export const partTypeByCode = (code: string): PartType | undefined =>
   PART_TYPES.find((t) => t.code === code);
 
+export const GUIDED_FIELD_VALUE_MAX = 120;
+
+/**
+ * Guided fields are directed facts for one part type, not a free-form
+ * dealer claim channel. Only that type's declared keys may be stored or
+ * displayed; an invented key such as "trust" or "confirmed OEM fitment"
+ * must never reach the buyer facts table unlabelled. Values are trimmed,
+ * blank values dropped, and overlong values refused rather than truncated
+ * into a different fact.
+ */
+export function normalizeGuidedFields(
+  partTypeCode: string,
+  input: Record<string, unknown> | null | undefined,
+): { values: Record<string, string>; errors: string[] } {
+  const type = partTypeByCode(partTypeCode);
+  const allowed = new Set((type?.guidedFields ?? []).map((field) => field.key));
+  const values: Record<string, string> = {};
+  const errors: string[] = [];
+  for (const [key, raw] of Object.entries(input ?? {})) {
+    if (!allowed.has(key)) {
+      errors.push(`unknown guided field for this part type: ${key}`);
+      continue;
+    }
+    const value = String(raw ?? '').trim();
+    if (!value) continue;
+    if (value.length > GUIDED_FIELD_VALUE_MAX) {
+      errors.push(`guided field ${key} is too long`);
+      continue;
+    }
+    values[key] = value;
+  }
+  return { values, errors };
+}
+
 /** Fold Arabic/Latin text for matching: alefs, ta marbuta, diacritics, case. */
 export function normalizeText(input: string): string {
   return input
@@ -496,7 +530,9 @@ export function partFingerprint(identity: PartIdentity): string {
     normalizePartNumber(
       (identity.alternateNumbers ?? []).find((n) => normalizePartNumber(n)) ?? '',
     );
-  const guided = Object.entries(identity.guidedFields ?? {})
+  const guided = Object.entries(
+    normalizeGuidedFields(identity.partTypeCode, identity.guidedFields).values,
+  )
     .filter(([, v]) => v && v.trim())
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, v]) => `${k}=${normalizeText(v)}`)
@@ -641,6 +677,14 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
     )
       errors.push('fitment year range is reversed');
   }
+  errors.push(...normalizeGuidedFields(offer.partTypeCode, offer.guidedFields).errors);
+  if (
+    offer.quantity === undefined ||
+    offer.quantity === null ||
+    !Number.isInteger(offer.quantity) ||
+    offer.quantity <= 0
+  )
+    errors.push('a positive quantity is required');
   if (offer.priceAmount === undefined || offer.priceAmount === null || !(offer.priceAmount > 0))
     errors.push('a positive price is required');
   if (!has(offer.city)) errors.push('city / pickup place is required');

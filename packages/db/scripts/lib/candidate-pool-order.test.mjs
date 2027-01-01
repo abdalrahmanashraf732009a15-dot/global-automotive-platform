@@ -92,4 +92,25 @@ test('duplicate or identityless candidates cannot inflate the pool', () => {
     /duplicate candidate identity/,
   );
   assert.throws(() => orderCandidatePool([{ dimensions: dims() }]), /stable id or name/);
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Toyota Corolla', dims(), { id: 'c1' }),
+        candidate('Toyota Corolla', dims(), { id: 'c2' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('كورولة', dims(), { brand: 'Toyota' }),
+        candidate('كوروله', dims(), { brand: 'Toyota' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+  const sameNameDifferentBrands = orderCandidatePool([
+    candidate('Pickup', dims(), { brand: 'Isuzu' }),
+    candidate('Pickup', dims(), { brand: 'Nissan' }),
+  ]);
+  assert.equal(sameNameDifferentBrands.poolSize, 2);
 });

@@ -127,6 +127,13 @@ export default async function Page({
       'publicBadge',
       'privateBadge',
       'forbidden',
+      'compareAdd',
+      'compareRemove',
+      'compareTrayTitle',
+      'compareTrayEmpty',
+      'compareClear',
+      'compareAddCar',
+      'compareNow',
       'toStudio',
     ].map((k) => [k, k === 'toStudio' ? t(k as never) : boardT(k as never)]),
   );

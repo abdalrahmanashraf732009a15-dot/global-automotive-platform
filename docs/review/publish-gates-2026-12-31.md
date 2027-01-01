@@ -204,7 +204,7 @@ already see. The staged order below closes them in the fastest safe order.
 - Vercel production-branch + API deploy source read and reported (gate 2).
 - Production applied migration level reported; backup + restore proof;
   0061 dry-run counts (gates 3, 4, 6).
-- Migrations 0055–0068 applied one per dispatch with verifies, or an
+- Migrations 0055–0069 applied one per dispatch with verifies, or an
   explicit reviewer decision to publish a stage that does not need them.
 - No pre-publish storage decision remains (gate 7): community and part
   photo uploads stay hard-closed in production and external part-photo
@@ -507,3 +507,23 @@ migrations 0055-0068, GLB disposition, visual/moderation preview, the
 actual 595 export, absent designs 02/08/10/13, and reviewer
 merge/publish approval remain open. No batch 184, no pending-ten import,
 no merge/publish.
+
+Next batch (after `bfdc2d84`): guided part fields are whitelisted to the
+declared keys of the part type before any dealer/definition write, so an
+invented key cannot present an unreviewed compatibility claim as a buyer
+fact; unknown stored keys are not displayed raw, and a zero-quantity offer
+cannot enter review, be approved, or confirm availability. Migration
+`0069` closes the search side of the publish gate: `search_catalog`
+excludes rejected/deprecated configurations and published products in
+every branch, while unverified rows stay searchable and labelled. The
+candidate-pool duplicate check keys on normalized brand+name (id checked
+separately), so opaque ids cannot inflate the pool or suppress a needed
+batch, and same-name models under different brands stay distinct.
+Approved design 10 gains its compare tray inside the garage: selection by
+configuration id (duplicate garage rows count once), capped at four, with
+clear/add-car/compare-now actions over the existing compare board; the
+favorites/parts tab stays deferred until a real favorites API exists.
+Exact-head CI, publishing settings, production facts, migrations
+0055-0069, GLB disposition, visual/moderation preview, the actual 595
+export, absent designs 02/08/13, and reviewer merge/publish approval
+remain open. No batch 184, no pending-ten import, no merge/publish.

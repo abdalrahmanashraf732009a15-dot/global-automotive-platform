@@ -7,6 +7,7 @@ import {
   confirmAvailability,
   expandSynonyms,
   isOfferExpired,
+  normalizeGuidedFields,
   normalizePartNumber,
   offerExpiresAt,
   partFingerprint,
@@ -222,6 +223,22 @@ describe('submission gate details', () => {
         fitments: [{ carBrand: 'Honda', carModel: 'Accord', mountingPosition: 'أمامي' }],
       }).ok,
     ).toBe(true);
+  });
+  it('refuses invented guided fields and a zero quantity', () => {
+    const invented = {
+      ...baseOffer,
+      guidedFields: { ...baseOffer.guidedFields, trust: 'OEM confirmed' },
+    };
+    expect(checkSubmission(invented).errors.join(' ')).toMatch(/unknown guided field/);
+    expect(normalizeGuidedFields('spark-plug', invented.guidedFields).values).not.toHaveProperty(
+      'trust',
+    );
+    expect(normalizeGuidedFields('spark-plug', { gap: 'x'.repeat(121) }).errors.join(' ')).toMatch(
+      /too long/,
+    );
+    expect(checkSubmission({ ...baseOffer, quantity: 0 }).errors.join(' ')).toMatch(
+      /positive quantity/,
+    );
   });
   it('refuses a reversed fitment year range and a zero price', () => {
     expect(

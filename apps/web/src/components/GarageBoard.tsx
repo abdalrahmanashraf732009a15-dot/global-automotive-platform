@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { MAX_COMPARE_CARS, compareHref, toggleCompareSelection } from '@/lib/car-actions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type GarageLabels = Record<string, string>;
@@ -90,6 +91,7 @@ export function GarageBoard({
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
   const searchSeq = useRef(0);
   const initialSelectionDone = useRef(false);
   const exactCandidate = useRef<Candidate | null>(null);
@@ -326,6 +328,14 @@ export function GarageBoard({
         ? L.visibilityUnlisted
         : L.visibilityPrivate;
 
+  /* Design 10 compare tray: selection keys on the configuration id, so
+     duplicate garage rows for one car count once, and a removed car drops
+     out of the tray with its row. */
+  const compareCars = [...new Map(data.vehicles.map((v) => [v.vehicleConfigurationId, v])).values()]
+    .filter((v) => compareIds.includes(v.vehicleConfigurationId))
+    .slice(0, MAX_COMPARE_CARS);
+  const compareFull = compareCars.length >= MAX_COMPARE_CARS;
+
   return (
     <div>
       <ul className="statrow">
@@ -433,6 +443,21 @@ export function GarageBoard({
                     >
                       {L.remove}
                     </button>
+                    <button
+                      type="button"
+                      className="btn ghost"
+                      aria-pressed={compareIds.includes(v.vehicleConfigurationId)}
+                      disabled={!compareIds.includes(v.vehicleConfigurationId) && compareFull}
+                      onClick={() =>
+                        setCompareIds((ids) =>
+                          toggleCompareSelection(ids, v.vehicleConfigurationId),
+                        )
+                      }
+                    >
+                      {compareIds.includes(v.vehicleConfigurationId)
+                        ? L.compareRemove
+                        : L.compareAdd}
+                    </button>
                     <Link className="btn ghost" href={`/${locale}/studio`}>
                       {L.toStudio}
                     </Link>
@@ -464,6 +489,46 @@ export function GarageBoard({
               ))}
             </ul>
           )}
+        </section>
+      ) : null}
+
+      {data.vehicles.length ? (
+        <section className="garage-compare-tray" aria-labelledby="garage-compare-title">
+          <div>
+            <h2 id="garage-compare-title">
+              {L.compareTrayTitle} ({compareCars.length}/{MAX_COMPARE_CARS})
+            </h2>
+            <p>
+              {compareCars.length
+                ? compareCars.map((v) => carName(v)).join(' · ')
+                : L.compareTrayEmpty}
+            </p>
+          </div>
+          <div className="garage-actions">
+            {compareCars.length ? (
+              <button type="button" className="btn ghost" onClick={() => setCompareIds([])}>
+                {L.compareClear}
+              </button>
+            ) : null}
+            <Link className="btn ghost" href={`/${locale}/cars`}>
+              {L.compareAddCar}
+            </Link>
+            {compareCars.length >= 2 ? (
+              <Link
+                className="btn primary"
+                href={compareHref(
+                  locale,
+                  compareCars.map((v) => v.vehicleConfigurationId),
+                )}
+              >
+                {L.compareNow}
+              </Link>
+            ) : (
+              <button type="button" className="btn primary" disabled>
+                {L.compareNow}
+              </button>
+            )}
+          </div>
         </section>
       ) : null}
 

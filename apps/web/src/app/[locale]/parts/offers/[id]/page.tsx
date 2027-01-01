@@ -160,12 +160,14 @@ export default async function PartOfferPage({
               <dd>{s(o.manufacture_year)}</dd>
             </>
           ) : null}
-          {Object.entries(guided).map(([key, value]) => (
-            <div key={key}>
-              <dt>{guidedLabels.get(key) ?? key}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
+          {Object.entries(guided)
+            .filter(([key]) => guidedLabels.has(key))
+            .map(([key, value]) => (
+              <div key={key}>
+                <dt>{guidedLabels.get(key)}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
         </dl>
         {s(o.description) ? (
           <p dir="auto">

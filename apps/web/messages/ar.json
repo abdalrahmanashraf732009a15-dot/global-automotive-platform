@@ -1950,6 +1950,13 @@
         "activityBuild": "بناء محفوظ",
         "publicBadge": "ظاهرة",
         "privateBadge": "خاصة",
+        "compareAdd": "أضف للمقارنة",
+        "compareRemove": "شيل من المقارنة",
+        "compareTrayTitle": "شريط المقارنة",
+        "compareTrayEmpty": "اختار عربيتين على الأقل من سياراتك المحفوظة للمقارنة.",
+        "compareClear": "امسح الاختيار",
+        "compareAddCar": "أضف سيارة",
+        "compareNow": "قارن دلوقتي",
         "forbidden": "المرآب مش متاح لحسابك على النسخة دي."
       }
     },

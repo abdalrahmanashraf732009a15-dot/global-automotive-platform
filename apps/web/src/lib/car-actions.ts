@@ -36,6 +36,14 @@ export function parseCompareIds(
   return answer;
 }
 
+/** Toggle one car in a compare selection: deduped, capped, order kept. */
+export function toggleCompareSelection(ids: string[], id: string): string[] {
+  const chosen = parseCompareIds(ids.join(','));
+  if (chosen.includes(id)) return chosen.filter((chosenId) => chosenId !== id);
+  if (chosen.length >= MAX_COMPARE_CARS) return chosen;
+  return [...chosen, id];
+}
+
 /** The compare board's address for a selection; no selection, the bare page. */
 export function compareHref(locale: string, ids: string[]): string {
   const chosen = parseCompareIds(ids.join(','));

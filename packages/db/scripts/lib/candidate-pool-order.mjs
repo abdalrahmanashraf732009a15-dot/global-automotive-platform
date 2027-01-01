@@ -84,6 +84,20 @@ function validateCandidate(candidate, index) {
   return label;
 }
 
+function normalizeCandidateIdentity(value) {
+  return String(value ?? '')
+    .normalize('NFKC')
+    .replace(/[ً-ٰٟ]/g, '')
+    .replace(/ـ/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+}
+
 export function candidateTier(candidate) {
   const r = candidate.dimensions;
   if (candidate.impossible) return 3;
@@ -111,18 +125,29 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
   if (!Number.isInteger(need) || need < 0) {
     throw new Error('need must be a non-negative integer');
   }
+  const ids = new Set();
   const identities = new Set();
   const annotated = candidates.map((candidate, index) => {
     validateCandidate(candidate, index);
-    const identity = String(candidate.id ?? candidate.name ?? '')
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
-    if (!identity) throw new Error(`candidate ${index}: a stable id or name is required`);
-    if (identities.has(identity)) {
-      throw new Error(`duplicate candidate identity in pool: ${candidate.id ?? candidate.name}`);
+    /* An opaque id is not model identity: two rows for Toyota Corolla with
+       different ids are still one distinct model and must not inflate the
+       pool or suppress a genuinely needed batch. Identity is brand + name
+       when the brand is carried separately, otherwise the full name (which
+       is how the matched pool names candidates); id uniqueness is checked
+       separately. Same model name under different brands stays distinct. */
+    const name = normalizeCandidateIdentity(candidate.name);
+    const brand = normalizeCandidateIdentity(candidate.brand);
+    const identity = name ? `${brand}/${name}` : '';
+    const id = String(candidate.id ?? '').trim();
+    if (!identity && !id) throw new Error(`candidate ${index}: a stable id or name is required`);
+    if (identity && identities.has(identity)) {
+      throw new Error(`duplicate candidate identity in pool: ${candidate.name}`);
     }
-    identities.add(identity);
+    if (id && ids.has(id)) {
+      throw new Error(`duplicate candidate id in pool: ${id}`);
+    }
+    if (identity) identities.add(identity);
+    if (id) ids.add(id);
     const tier = candidateTier(candidate);
     return { ...candidate, tier, tierName: TIER_NAMES[tier], poolIndex: index };
   });

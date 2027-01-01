@@ -1950,6 +1950,13 @@
         "activityBuild": "Saved build",
         "publicBadge": "Visible",
         "privateBadge": "Private",
+        "compareAdd": "Add to compare",
+        "compareRemove": "Remove from compare",
+        "compareTrayTitle": "Compare tray",
+        "compareTrayEmpty": "Choose at least two of your saved cars to compare.",
+        "compareClear": "Clear selection",
+        "compareAddCar": "Add a car",
+        "compareNow": "Compare now",
         "forbidden": "The garage is not available to your account on this deployment."
       }
     },

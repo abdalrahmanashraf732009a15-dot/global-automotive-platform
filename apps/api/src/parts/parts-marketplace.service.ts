@@ -25,6 +25,7 @@ import {
   completenessScore,
   confirmAvailability,
   expandSynonyms,
+  normalizeGuidedFields,
   normalizePartNumber,
   offerExpiresAt,
   partFingerprint,
@@ -448,6 +449,13 @@ export class PartsMarketplaceService implements OnModuleInit {
     // Suspend/ban refuse offer creation; warn holds it to stricter review.
     const gate = await this.moderation.gate(userId, 'offer');
     if (!partTypeByCode(dto.partTypeCode)) throw new BadRequestException('unknown part type');
+    /* Guided fields write onto the shared definition even for a draft, so
+       unknown keys are refused before any dealer/definition write, not
+       merely held back at review. */
+    const guided = normalizeGuidedFields(dto.partTypeCode, dto.guidedFields);
+    if (guided.errors.length)
+      throw new BadRequestException({ code: 'INVALID_GUIDED_FIELDS', errors: guided.errors });
+    dto.guidedFields = guided.values;
     const check = checkSubmission(dto);
     if (!dto.saveAsDraft && !check.ok)
       throw new BadRequestException({ code: 'INCOMPLETE_OFFER', errors: check.errors });
@@ -462,11 +470,6 @@ export class PartsMarketplaceService implements OnModuleInit {
         code: 'DEALER_SUSPENDED',
         message: 'A suspended dealer cannot create offers',
       });
-    // Guided values are choose-or-write strings; coerce anything else a client
-    // sent so fingerprinting and storage see one shape.
-    dto.guidedFields = Object.fromEntries(
-      Object.entries(dto.guidedFields ?? {}).map(([k, v]) => [k, String(v)]),
-    );
     const fingerprint = partFingerprint(dto);
     // Offers are reviewed before publishing anyway; a spam verdict (rate /
     // duplicate / links) or a warned dealer raises stricter review and the
@@ -691,7 +694,7 @@ export class PartsMarketplaceService implements OnModuleInit {
     offerId: string,
   ): Promise<string[]> {
     const rows = await run(
-      `SELECT o.condition, o.price_amount, o.city, o.contact_phone,
+      `SELECT o.condition, o.quantity, o.price_amount, o.city, o.contact_phone,
               d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
               d.no_visible_number, d.guided_fields,
@@ -724,6 +727,7 @@ export class PartsMarketplaceService implements OnModuleInit {
       alternateNumbers: (r.alternate_numbers as string[] | null) ?? [],
       noVisibleNumber: Boolean(r.no_visible_number),
       condition: r.condition as 'new' | 'used',
+      quantity: r.quantity === null ? null : Number(r.quantity),
       priceAmount: r.price_amount === null ? null : Number(r.price_amount),
       city: r.city as string,
       contactPhone: r.contact_phone as string,

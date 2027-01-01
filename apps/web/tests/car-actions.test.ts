@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { compareHref, parseCompareIds, studioModelForBody } from '../src/lib/car-actions.ts';
+import {
+  compareHref,
+  parseCompareIds,
+  studioModelForBody,
+  toggleCompareSelection,
+} from '../src/lib/car-actions.ts';
 
 test('compare ids parse, dedupe and cap at the board size', () => {
   assert.deepEqual(parseCompareIds('a,b,a, c ,,d,e'), ['a', 'b', 'c', 'd']);
@@ -11,6 +16,12 @@ test('compare ids parse, dedupe and cap at the board size', () => {
 
 test('compare ids the catalogue does not carry are dropped, order kept', () => {
   assert.deepEqual(parseCompareIds('gone,b,a', ['a', 'b']), ['b', 'a']);
+});
+
+test('compare tray selection dedupes, caps at four and toggles off', () => {
+  assert.deepEqual(toggleCompareSelection(['a', 'a', 'b'], 'c'), ['a', 'b', 'c']);
+  assert.deepEqual(toggleCompareSelection(['a', 'b', 'c', 'd'], 'e'), ['a', 'b', 'c', 'd']);
+  assert.deepEqual(toggleCompareSelection(['a', 'b'], 'a'), ['b']);
 });
 
 test('compare href carries the selection, bare when empty', () => {

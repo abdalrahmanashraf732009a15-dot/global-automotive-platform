@@ -14,6 +14,7 @@
  */
 
 import {
+  foldHomoglyphs,
   gluedBrandRest,
   isPendingModel,
   stripBrandPrefixTokens,
@@ -28,7 +29,9 @@ export const MAKE_MISMATCH = 'make_mismatch';
  */
 export function normalizeModelName(value) {
   if (typeof value !== 'string') return '';
-  return value
+  /* Cyrillic/Greek/small-caps lookalikes («Сorolla») are the same spelling
+     the export and pool fold; without it the seed created a second model. */
+  return foldHomoglyphs(value)
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/æ/gi, 'ae')

@@ -386,6 +386,10 @@ export function validateLiveModelsExport(document, expected = {}) {
       'years',
       'bodyStyle',
       'segment',
+      /* Arabic identity is part of the document the builder emits;
+         deleting it must not pass matching with less identity. */
+      'nameAr',
+      'nameArValues',
     ]) {
       if (!(field in model))
         throw new Error(`live export model ${field} is required; deleting it must not pass`);
@@ -393,7 +397,26 @@ export function validateLiveModelsExport(document, expected = {}) {
     for (const alias of model.aliases ?? []) {
       if (!alias || typeof alias !== 'object' || Array.isArray(alias))
         throw new Error('live export every alias must be an object');
+      for (const field of [
+        'name',
+        'nameAr',
+        'normalizedName',
+        'normalizedNameAr',
+        'type',
+        'market',
+      ]) {
+        if (!(field in alias))
+          throw new Error(`live export alias ${field} is required; deleting it must not pass`);
+      }
     }
+    if (
+      !Array.isArray(model.nameArValues) ||
+      model.nameArValues.some((value) => typeof value !== 'string' || !value.trim()) ||
+      new Set(model.nameArValues).size !== model.nameArValues.length
+    )
+      throw new Error('live export nameArValues must be distinct non-empty Arabic names');
+    if (model.nameAr !== (model.nameArValues[0] ?? null))
+      throw new Error('live export nameAr contradicts nameArValues');
   }
   const seen = new Set();
   const duplicates = [];
@@ -652,11 +675,18 @@ export function validateLiveModelsExport(document, expected = {}) {
         throw new Error(
           `alias type ${JSON.stringify(alias.type)} is not a 0064 alias_type: ${key}`,
         );
+      if (
+        alias.market != null &&
+        (typeof alias.market !== 'string' ||
+          !alias.market.trim() ||
+          ['unknown', 'missing', 'tbd', 'none', 'n/a'].includes(alias.market.trim().toLowerCase()))
+      )
+        throw new Error(`alias market is a placeholder in live export: ${key}`);
       if (!alias.nameAr && alias.normalizedNameAr)
         throw new Error(`alias normalizedNameAr without nameAr in live export: ${key}`);
       if (aliasSeen.has(key)) throw new Error(`duplicate alias in live export: ${key}`);
       aliasSeen.add(key);
-      const normalized = alias.normalizedName ?? normalizeModelAlias(alias.name);
+      const normalized = alias.normalizedName;
       if (!normalized || normalized !== normalizeModelAlias(alias.name))
         throw new Error(`alias normalizedName mismatch in live export: ${key}`);
       for (const identity of identityKeys(alias.name, model.brand, model.brandSlug)) {
@@ -679,7 +709,7 @@ export function validateLiveModelsExport(document, expected = {}) {
       // The Arabic alias name is an identity key too: كورولة and كوروله are
       // the same normalized name, and matching on it would be ambiguous.
       if (alias.nameAr) {
-        const normalizedAr = alias.normalizedNameAr ?? normalizeModelAlias(alias.nameAr);
+        const normalizedAr = alias.normalizedNameAr;
         if (!normalizedAr || normalizedAr !== normalizeModelAlias(alias.nameAr))
           throw new Error(`alias normalizedNameAr mismatch in live export: ${key}`);
         for (const identity of identityKeys(alias.nameAr, model.brand, model.brandSlug)) {
@@ -849,7 +879,12 @@ export function validateLiveModelsExport(document, expected = {}) {
      document claiming production without the record is refused. */
   if (
     applied === null &&
-    (document.countingMode !== 'legacy_generations_all' || source.environment === 'production')
+    (document.countingMode !== 'legacy_generations_all' ||
+      ['production', 'prod'].includes(
+        String(source.environment ?? '')
+          .trim()
+          .toLowerCase(),
+      ))
   )
     throw new Error(
       'live export appliedMigrations is absent but countingMode/environment claim more than the legacy chain proves',

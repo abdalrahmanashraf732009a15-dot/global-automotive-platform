@@ -152,3 +152,15 @@ test('trim/qualifier prefix, leet and Arabic spelling variants stay held', () =>
   assert.equal(isPendingModel('Toyota', 'Optra'), false);
   assert.equal(isPendingModel('Ram', 'Rampage'), false);
 });
+
+test('small-caps, digit-lookalike and Persian spellings stay held', () => {
+  assert.equal(isPendingModel('Chevrolet', 'ᴏᴘᴛʀᴀ'), true);
+  assert.equal(isPendingModel('Mitsubishi', 'ᴄᴏʟᴛ'), true);
+  assert.equal(isPendingBareModel('ᴏᴘᴛʀᴀ'), true);
+  assert.equal(isPendingModel('Mitsubishi', 'Co1t'), true);
+  assert.equal(isPendingModel('Chevro1et', 'Optra'), true);
+  assert.equal(isPendingModel('Mitsubishi', 'کولت'), true);
+  assert.equal(isPendingModel('Chrysler', 'فویاجر'), true);
+  /* A real trailing digit is not folded into a letter. */
+  assert.equal(isPendingModel('BMW', 'X1'), false);
+});

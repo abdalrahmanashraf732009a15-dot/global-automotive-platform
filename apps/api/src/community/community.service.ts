@@ -20,6 +20,22 @@ export class CommunityService {
     private readonly moderation: ModerationService = new ModerationService(db),
   ) {}
 
+  /* Spam assessment reads the author's recent content and the insert
+     writes it: without serialising per user, parallel identical posts
+     all assess against an empty history and publish together. The
+     advisory lock is held across gate + assessment + insert, so each
+     request sees its predecessor committed. Unit fakes without a pool
+     run directly. */
+  private async withAuthorLock<T>(userId: string, fn: () => Promise<T>): Promise<T> {
+    if (typeof this.db.transaction !== 'function') return fn();
+    return this.db.transaction(async (client) => {
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+        `vision:community-author:${userId}`,
+      ]);
+      return fn();
+    });
+  }
+
   /**
    * The public feed. When the community-viewer surface is open (branch
    * review only; hard-closed in production) and the caller is signed in,
@@ -135,31 +151,33 @@ export class CommunityService {
     }
     // Suspend/ban refuse; warn or a spam verdict holds the post for
     // pre-moderation (`held` is invisible to the feed until released).
-    const gate = await this.moderation.gate(userId, 'post');
-    const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
-    /* An external image link is unverified content from another host: like
+    return this.withAuthorLock(userId, async () => {
+      const gate = await this.moderation.gate(userId, 'post');
+      const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
+      /* An external image link is unverified content from another host: like
        external part photos it is checked before display, so the post is
        held for moderation instead of publishing on a clean text alone. */
-    const externalImage = Boolean(imageUrl) && !uploaded;
-    const held = spam.held || externalImage;
-    const reasons = externalImage ? [...spam.reasons, 'external_image_review'] : spam.reasons;
-    const status = held ? 'held' : 'published';
-    const rows = await this.db.query(
-      `INSERT INTO community_posts
+      const externalImage = Boolean(imageUrl) && !uploaded;
+      const held = spam.held || externalImage;
+      const reasons = externalImage ? [...spam.reasons, 'external_image_review'] : spam.reasons;
+      const status = held ? 'held' : 'published';
+      const rows = await this.db.query(
+        `INSERT INTO community_posts
          (user_id, post_type, body, image_url, image_alt, status, spam_score, spam_reasons, held_at)
        VALUES ($1,'photo',$2,$3,$4,$5,$6,$7, CASE WHEN $5::varchar = 'held' THEN now() END)
        RETURNING id, body, image_url, image_alt, status, created_at`,
-      [
-        userId,
-        body,
-        uploaded ? canonicalUploadedPhotoUrl(uploaded) : (imageUrl ?? null),
-        imageAlt ?? null,
-        status,
-        spam.score,
-        JSON.stringify(reasons),
-      ],
-    );
-    return { ...rows[0], heldForReview: held, spamReasons: reasons };
+        [
+          userId,
+          body,
+          uploaded ? canonicalUploadedPhotoUrl(uploaded) : (imageUrl ?? null),
+          imageAlt ?? null,
+          status,
+          spam.score,
+          JSON.stringify(reasons),
+        ],
+      );
+      return { ...rows[0], heldForReview: held, spamReasons: reasons };
+    });
   }
 
   private async mustPost(id: string, ownerId?: string, ownerAnyStatus = false) {
@@ -194,16 +212,18 @@ export class CommunityService {
 
   async comment(userId: string, postId: string, body: string) {
     await this.mustPost(postId);
-    const gate = await this.moderation.gate(userId, 'comment');
-    const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
-    const status = spam.held ? 'held' : 'published';
-    const rows = await this.db.query(
-      `INSERT INTO comments (post_id, user_id, body, status, spam_score, spam_reasons, held_at)
+    return this.withAuthorLock(userId, async () => {
+      const gate = await this.moderation.gate(userId, 'comment');
+      const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
+      const status = spam.held ? 'held' : 'published';
+      const rows = await this.db.query(
+        `INSERT INTO comments (post_id, user_id, body, status, spam_score, spam_reasons, held_at)
        VALUES ($1,$2,$3,$4,$5,$6, CASE WHEN $4::varchar = 'held' THEN now() END)
        RETURNING id, body, status, created_at`,
-      [postId, userId, body, status, spam.score, JSON.stringify(spam.reasons)],
-    );
-    return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
+        [postId, userId, body, status, spam.score, JSON.stringify(spam.reasons)],
+      );
+      return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
+    });
   }
 
   async comments(postId: string, viewerId?: string) {

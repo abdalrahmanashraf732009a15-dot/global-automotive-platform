@@ -625,3 +625,45 @@ test('parent brand, Arabic brand, article and body variant do not inflate the po
     assert.throws(() => orderCandidatePool(pair), /duplicate candidate identity/);
   }
 });
+
+test('conflicting slug and alias-brand fields cannot shadow a held model', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Lacetti', dims(), {
+            brand: 'Chevrolet',
+            modelSlug: 'lacetti',
+            model_slug: 'optra',
+          }),
+        ],
+        1,
+      ),
+    /pending model candidate is held/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), {
+            brand: 'Toyota',
+            aliases: [{ brand: 'Toyota', brandSlug: 'chevrolet', name: 'Optra' }],
+          }),
+        ],
+        1,
+      ),
+    /pending model candidate is held/,
+  );
+  /* An alias slug is identity under its brand, like its name. */
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Corolla', dims(), {
+          brand: 'Toyota',
+          aliases: [{ name: 'Foo', slug: 'camry' }],
+        }),
+        candidate('Camry', dims(), { brand: 'Toyota' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+});

@@ -266,31 +266,35 @@ export default async function PartOfferPage({
               <dd>{s(o.manufacture_year)}</dd>
             </>
           ) : null}
-          {Object.entries(guided).map(([key, value]) => (
-            <div key={key}>
-              <dt>
-                {guidedLabels.get(key) ?? key} ({t('trustDealerClaim')})
-              </dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
+          {Object.entries(guided)
+            .filter(([key]) => guidedLabels.has(key))
+            .map(([key, value]) => (
+              <div key={key}>
+                <dt>
+                  {guidedLabels.get(key)} ({t('trustDealerClaim')})
+                </dt>
+                <dd>
+                  <bdi>{value}</bdi>
+                </dd>
+              </div>
+            ))}
         </dl>
         {s(o.description) ? (
-          <p dir="auto">
-            {t('description')} ({t('trustDealerClaim')}): {s(o.description)}
+          <p>
+            {t('description')} ({t('trustDealerClaim')}): <bdi>{s(o.description)}</bdi>
           </p>
         ) : null}
         {s(o.notes) ? (
-          <p dir="auto">
-            {t('notes')} ({t('trustDealerClaim')}): {s(o.notes)}
+          <p>
+            {t('notes')} ({t('trustDealerClaim')}): <bdi>{s(o.notes)}</bdi>
           </p>
         ) : null}
         {s(o.other_fitments) ? (
           /* Free-text fitment is a dealer claim like any unreviewed
              structured fitment: labelled as such, never presented as
              confirmed compatibility. */
-          <p dir="auto">
-            {t('otherFitments')} ({t('trustDealerClaim')}): {s(o.other_fitments)}
+          <p>
+            {t('otherFitments')} ({t('trustDealerClaim')}): <bdi>{s(o.other_fitments)}</bdi>
           </p>
         ) : null}
 
@@ -423,8 +427,12 @@ export default async function PartOfferPage({
                   ) : null}
                   <Link href={`/${locale}/parts/offers/${s(other.id)}`}>
                     {s(other.dealer_name)} · {s(other.city)} ·{' '}
-                    {s(other.condition) === 'used' ? t('used') : t('new')} ·{' '}
-                    {formatPriceAmount(other.price_amount, locale)}{' '}
+                    {s(other.condition) === 'used'
+                      ? t('used')
+                      : s(other.condition) === 'new'
+                        ? t('new')
+                        : ''}{' '}
+                    · {formatPriceAmount(other.price_amount, locale)}{' '}
                     {s(other.currency_code) === 'EGP' ? t('currencyEgp') : s(other.currency_code)} ·{' '}
                     {s(other.expires_at)
                       ? `${t('expires', {

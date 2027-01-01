@@ -47,6 +47,7 @@ export default async function Studio({
     'studioSaved',
     'studioShare',
     'studioSummary',
+    'studioCategoriesLabel',
     'studioCategoryChanged',
     'studioReset',
     'studioUndo',

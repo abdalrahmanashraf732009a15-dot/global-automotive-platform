@@ -69,6 +69,28 @@ describe('CommunityService', () => {
     });
     penaltyRows = [];
   });
+  it('serialises spam assessment and insert per author', async () => {
+    const order: string[] = [];
+    const lockedDb = {
+      query: jest.fn(async (sql: string) => {
+        order.push(sql.includes('INSERT INTO community_posts') ? 'insert' : 'query');
+        if (sql.includes('INSERT INTO community_posts')) return [{ id: 'p1', status: 'published' }];
+        return [];
+      }),
+      transaction: jest.fn(async (fn: (client: unknown) => Promise<unknown>) =>
+        fn({
+          query: jest.fn(async (sql: string) => {
+            order.push(sql.includes('pg_advisory_xact_lock') ? 'lock' : 'tx-query');
+            return { rows: [] };
+          }),
+        }),
+      ),
+    };
+    const locked = new CommunityService(lockedDb as never);
+    await locked.create('u1', 'بوست عادي');
+    expect(order[0]).toBe('lock');
+    expect(order.at(-1)).toBe('insert');
+  });
   it('likes idempotently and returns count', async () => {
     await expect(svc.like('u2', 'p1')).resolves.toEqual({ liked: true, likeCount: 3 });
     const [sql, params] = calls.at(-3) as [string, unknown[]];

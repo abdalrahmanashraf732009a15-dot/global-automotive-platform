@@ -1411,3 +1411,36 @@ disposition, visual/moderation preview, the actual 595 export, partial
 designs 09/10/15, absent designs 02/13, fitment staging provenance, and
 reviewer merge/publish approval. No batch 184, no pending-ten import,
 no merge/publish.
+
+Next batch (after `cad0fc0a`): session renewal actually reachable — the
+refresh cookie stays scoped to `/api/auth`, a CSRF-guarded
+`POST /api/auth/refresh` renews it, and the client asks before the
+15-minute access token expires, serialised across tabs so reuse never
+revokes the family; community spam assessment and insert serialise per
+author under an advisory lock, so parallel identical posts cannot all
+assess against an empty history. Identity: held ten hold under
+small-caps lookalikes («ᴏᴘᴛʀᴀ»), digit-for-l spellings («Co1t») and
+Persian ی/ک; conflicting slug/alias-brand fields in the candidate pool
+register every spelling instead of shadowing a held model, and an alias
+slug is brand-scoped identity; model lookup folds homoglyphs like the
+export and pool. The 595 export validator requires the Arabic identity
+fields and every alias field the builder emits, refuses contradictory
+nameAr/nameArValues and placeholder alias markets, and treats
+`Production`/`prod` as the production claim they are. Approved designs:
+offline retry is no longer a dead button (12), instant-search
+clear/recent buttons are keyboard-reachable (11), catalogue filters
+announce their state and the power slider commits on Enter/blur instead
+of navigating per arrow press (01), card actions name their car (01/10),
+sibling offers never invent a condition and unlabelled guided fields
+stay hidden (05), dealer page gains a breadcrumb (07), parts condition
+filter says «كل الحالات» (05), community sort/filter announce pressed
+state and post text carries its own direction (08/09), compare share
+shows the link when the clipboard refuses (10), studio dock is labelled
+as modification categories (14/15). Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export, partial designs 09/10/15, absent designs 02/13,
+fitment staging provenance, stale guided-field completeness points
+after a definition creator loses eligibility, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

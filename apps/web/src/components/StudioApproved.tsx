@@ -436,7 +436,7 @@ export function StudioApproved({
       ) : null}
 
       {viewer ? null : (
-        <nav className="studio-dock" aria-label={L.studioSummary}>
+        <nav className="studio-dock" aria-label={L.studioCategoriesLabel}>
           {STUDIO_CATEGORIES.map((c) => {
             const on = activeCat === c.id && panelOpen;
             const isChanged = changed.includes(c) || Boolean(customColors[c.id]);

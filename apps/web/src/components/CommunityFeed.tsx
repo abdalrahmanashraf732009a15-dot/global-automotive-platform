@@ -695,10 +695,15 @@ export function CommunityFeed({
       {postId ? null : (
         <>
           <div className="cm-toolbar">
-            <div className="cm-chips" role="group" aria-label={L.communitySortNew}>
+            <div
+              className="cm-chips"
+              role="group"
+              aria-label={`${L.communitySortNew} / ${L.communitySortTop}`}
+            >
               <button
                 type="button"
                 className={sort === 'new' ? 'is-on' : ''}
+                aria-pressed={sort === 'new'}
                 onClick={() => setSort('new')}
               >
                 {L.communitySortNew}
@@ -706,6 +711,7 @@ export function CommunityFeed({
               <button
                 type="button"
                 className={sort === 'top' ? 'is-on' : ''}
+                aria-pressed={sort === 'top'}
                 onClick={() => setSort('top')}
               >
                 {L.communitySortTop}
@@ -713,6 +719,7 @@ export function CommunityFeed({
               <button
                 type="button"
                 className={filter === 'all' ? 'is-on' : ''}
+                aria-pressed={filter === 'all'}
                 onClick={() => setFilter('all')}
               >
                 {L.communityFilterAll}
@@ -720,6 +727,7 @@ export function CommunityFeed({
               <button
                 type="button"
                 className={filter === 'photos' ? 'is-on' : ''}
+                aria-pressed={filter === 'photos'}
                 onClick={() => setFilter('photos')}
               >
                 {L.communityFilterPhotos}
@@ -727,6 +735,7 @@ export function CommunityFeed({
               <button
                 type="button"
                 className={filter === 'text' ? 'is-on' : ''}
+                aria-pressed={filter === 'text'}
                 onClick={() => setFilter('text')}
               >
                 {L.communityFilterText}
@@ -830,6 +839,7 @@ export function CommunityFeed({
                 <button
                   type="button"
                   className="cm-alt-toggle"
+                  aria-expanded={altOpen}
                   onClick={() => setAltOpen((o) => !o)}
                 >
                   {L.communityAltLabel}
@@ -838,6 +848,7 @@ export function CommunityFeed({
                   <input
                     type="text"
                     maxLength={200}
+                    aria-label={L.communityAltLabel}
                     placeholder={L.communityAltPlaceholder}
                     value={alt}
                     onChange={(e) => {
@@ -1119,7 +1130,11 @@ export function CommunityFeed({
                   </header>
 
                   <div className={post.image_url ? 'cm-post-body has-photo' : 'cm-post-body'}>
-                    {post.body ? <p className="cm-post-text">{post.body}</p> : null}
+                    {post.body ? (
+                      <p className="cm-post-text" dir="auto">
+                        {post.body}
+                      </p>
+                    ) : null}
                     {post.image_url ? (
                       <figure className="cm-post-photo">
                         {/* The post's photo, complete and uncropped (contain).

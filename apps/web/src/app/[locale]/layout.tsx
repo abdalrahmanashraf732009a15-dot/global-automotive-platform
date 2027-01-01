@@ -15,6 +15,7 @@ import { MobileMenu } from '@/components/MobileMenu';
 import { NavLinks } from '@/components/NavLinks';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
+import { SessionRefresh } from '@/components/SessionRefresh';
 import { SiteFooter } from '@/components/SiteFooter';
 import { BottomNav } from '@/components/BottomNav';
 
@@ -327,6 +328,7 @@ export default async function LocaleLayout({
           />
           <OfflineNotice message={m.states.offline} retryLabel={m.states.retry} />
           <ServiceWorkerRegister />
+          <SessionRefresh />
         </NextIntlClientProvider>
       </body>
     </html>

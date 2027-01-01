@@ -382,6 +382,7 @@ export function CarsBrowser({
                 <li key={make.slug}>
                   <Link
                     className={filters.make === make.slug ? 'on' : ''}
+                    aria-current={filters.make === make.slug ? 'true' : undefined}
                     href={catalogueHref(
                       locale,
                       withFilter(filters, {
@@ -402,7 +403,12 @@ export function CarsBrowser({
               </p>
             ) : null}
             {makes.length > 6 && !brandQ.trim() ? (
-              <button type="button" className="cat-more" onClick={() => setMakesOpen((v) => !v)}>
+              <button
+                type="button"
+                className="cat-more"
+                aria-expanded={makesOpen}
+                onClick={() => setMakesOpen((v) => !v)}
+              >
                 {makesOpen ? ui('showLess') : ui('showMore')}
               </button>
             ) : null}
@@ -416,6 +422,7 @@ export function CarsBrowser({
                   <li key={`${model.makeSlug}:${model.slug}`}>
                     <Link
                       className={filters.model === model.slug ? 'on' : ''}
+                      aria-current={filters.model === model.slug ? 'true' : undefined}
                       href={catalogueHref(
                         locale,
                         withFilter(filters, {
@@ -439,6 +446,7 @@ export function CarsBrowser({
                 <li key={key}>
                   <Link
                     className={chosen(filters.bodyLike, key) ? 'on' : ''}
+                    aria-current={chosen(filters.bodyLike, key) ? 'true' : undefined}
                     href={catalogueHref(
                       locale,
                       withFilter(filters, { bodyLike: toggle(filters.bodyLike, key) }),
@@ -501,6 +509,7 @@ export function CarsBrowser({
                   <li key={fuel}>
                     <Link
                       className={chosen(filters.fuelAny, fuel) ? 'on' : ''}
+                      aria-current={chosen(filters.fuelAny, fuel) ? 'true' : undefined}
                       href={catalogueHref(
                         locale,
                         withFilter(filters, { fuelAny: toggle(filters.fuelAny, fuel) }),
@@ -525,6 +534,7 @@ export function CarsBrowser({
                   <li key={gear}>
                     <Link
                       className={chosen(filters.transmissionAny, gear) ? 'on' : ''}
+                      aria-current={chosen(filters.transmissionAny, gear) ? 'true' : undefined}
                       href={catalogueHref(
                         locale,
                         withFilter(filters, {
@@ -539,7 +549,12 @@ export function CarsBrowser({
                 ))}
               </ul>
               {transmissionOptions.length > GEARBOX_VISIBLE ? (
-                <button type="button" className="cat-more" onClick={() => setGearsOpen((v) => !v)}>
+                <button
+                  type="button"
+                  className="cat-more"
+                  aria-expanded={gearsOpen}
+                  onClick={() => setGearsOpen((v) => !v)}
+                >
                   {gearsOpen ? ui('showLess') : ui('showMore')}
                 </button>
               ) : null}
@@ -554,6 +569,7 @@ export function CarsBrowser({
                   <li key={drive}>
                     <Link
                       className={chosen(filters.drivetrainAny, drive) ? 'on' : ''}
+                      aria-current={chosen(filters.drivetrainAny, drive) ? 'true' : undefined}
                       href={catalogueHref(
                         locale,
                         withFilter(filters, {
@@ -580,6 +596,7 @@ export function CarsBrowser({
                   <li key={n}>
                     <Link
                       className={filters.minSeats === n ? 'on' : ''}
+                      aria-current={filters.minSeats === n ? 'true' : undefined}
                       href={catalogueHref(
                         locale,
                         withFilter(filters, { minSeats: filters.minSeats === n ? 0 : n }),
@@ -602,6 +619,7 @@ export function CarsBrowser({
                   <li key={n}>
                     <Link
                       className={filters.doors === n ? 'on' : ''}
+                      aria-current={filters.doors === n ? 'true' : undefined}
                       href={catalogueHref(
                         locale,
                         withFilter(filters, { doors: filters.doors === n ? 0 : n }),
@@ -634,7 +652,11 @@ export function CarsBrowser({
                 const next = Number(event.currentTarget.value);
                 if (next !== filters.minPower) go(withFilter(filters, { minPower: next }));
               }}
-              onKeyUp={(event) => {
+              /* Arrow keys adjust without navigating on every press
+                 (which reloaded the page and dropped focus); Enter or
+                 blur commits the chosen value. */
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter') return;
                 const next = Number(event.currentTarget.value);
                 if (next !== filters.minPower) go(withFilter(filters, { minPower: next }));
               }}

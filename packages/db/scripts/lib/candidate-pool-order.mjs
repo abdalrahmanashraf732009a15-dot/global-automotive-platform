@@ -333,9 +333,17 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         typeof alias === 'string'
           ? [alias]
           : alias && typeof alias === 'object' && !Array.isArray(alias)
-            ? [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
-                (value) => value != null,
-              )
+            ? [
+                alias.name,
+                alias.nameAr,
+                alias.alias_name,
+                alias.alias_name_ar,
+                /* An alias slug declares the same identity as its name:
+                   {name:'Foo', slug:'camry'} beside Toyota Camry is one
+                   model, not a second pool entry. */
+                alias.slug,
+                alias.alias_slug,
+              ].filter((value) => value != null)
             : [];
       if (
         values.length === 0 ||
@@ -349,35 +357,29 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       /* An alias that declares its own brand registers under THAT brand:
          {name:'Civic', brand:'Honda'} under a Toyota candidate is Honda's
          Civic identity, not a Toyota alias, and must collide with it. */
-      const aliasBrandRaw =
+      /* Every declared brand spelling registers: {brand:'Toyota',
+         brandSlug:'chevrolet', name:'Optra'} must not shadow the held
+         Chevrolet identity behind the first field. */
+      const aliasBrandRaws =
         alias && typeof alias === 'object' && !Array.isArray(alias)
-          ? (alias.brand ?? alias.brandSlug ?? alias.brand_slug)
-          : null;
-      if (
-        aliasBrandRaw != null &&
-        (typeof aliasBrandRaw !== 'string' || aliasBrandRaw.trim() === '')
-      )
-        throw new Error(`candidate ${index}: alias brand must be a non-empty name`);
-      const aliasBrand =
-        aliasBrandRaw != null
-          ? knownBrandKey(aliasBrandRaw) ||
-            foldBrandAlias(
-              normalizeCandidateTokens(aliasBrandRaw)
-                .filter((token) => !CORPORATE_SUFFIXES.has(token))
-                .join('') || normalizeCandidateIdentity(aliasBrandRaw),
-            )
-          : null;
-      if (
-        alias &&
-        typeof alias === 'object' &&
-        !Array.isArray(alias) &&
-        aliasBrandRaw != null &&
-        !aliasBrand
-      )
-        throw new Error(`candidate ${index}: alias brand must be a non-empty name`);
+          ? [alias.brand, alias.brandSlug, alias.brand_slug].filter((value) => value != null)
+          : [];
+      const aliasBrands = aliasBrandRaws.map((aliasBrandRaw) => {
+        if (typeof aliasBrandRaw !== 'string' || aliasBrandRaw.trim() === '')
+          throw new Error(`candidate ${index}: alias brand must be a non-empty name`);
+        const key =
+          knownBrandKey(aliasBrandRaw) ||
+          foldBrandAlias(
+            normalizeCandidateTokens(aliasBrandRaw)
+              .filter((token) => !CORPORATE_SUFFIXES.has(token))
+              .join('') || normalizeCandidateIdentity(aliasBrandRaw),
+          );
+        if (!key) throw new Error(`candidate ${index}: alias brand must be a non-empty name`);
+        return { raw: aliasBrandRaw, key };
+      });
       return values.flatMap((value) =>
-        aliasBrand
-          ? [`${aliasBrand}/${stripBrandPrefix(value, aliasBrandRaw)}`]
+        aliasBrands.length
+          ? aliasBrands.map(({ raw, key }) => `${key}/${stripBrandPrefix(value, raw)}`)
           : brand
             ? [`${brand}/${stripBrandPrefix(value, candidate.brand)}`]
             : splitIdentities(value),
@@ -401,13 +403,13 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     });
     const slugIdentity = normalizeCandidateIdentity(candidate.slug);
     const slugPart = stripBrandPrefix(candidate.slug, candidate.brand);
-    const modelSlugIdentity = normalizeCandidateIdentity(
-      candidate.modelSlug ?? candidate.model_slug,
+    /* Both slug spellings register: modelSlug:'lacetti' must not shadow
+       model_slug:'optra' in identity or in the pending hold below. */
+    const modelSlugValues = [candidate.modelSlug, candidate.model_slug].filter(
+      (value) => value != null && String(value).trim() !== '',
     );
-    const modelSlugPart = stripBrandPrefix(
-      candidate.modelSlug ?? candidate.model_slug,
-      candidate.brand,
-    );
+    const modelSlugIdentities = modelSlugValues.map((value) => normalizeCandidateIdentity(value));
+    const modelSlugParts = modelSlugValues.map((value) => stripBrandPrefix(value, candidate.brand));
     /* The Arabic name is identity too: Toyota Corolla carrying
        nameAr «كورولا» and Toyota «كورولا» are one model. */
     const nameArPart = candidate.nameAr ? stripBrandPrefix(candidate.nameAr, candidate.brand) : '';
@@ -428,17 +430,18 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         ...(brand ? [`${brand}/${slugPart}`] : splitIdentities(candidate.slug)),
       );
     }
-    if (modelSlugIdentity) {
+    modelSlugValues.forEach((value, slugIndex) => {
+      if (!modelSlugIdentities[slugIndex]) return;
       keys.push(
-        brand ? `slug:${brand}/${modelSlugIdentity}` : `slug:${modelSlugIdentity}`,
-        ...(brand
-          ? [`${brand}/${modelSlugPart}`]
-          : splitIdentities(candidate.modelSlug ?? candidate.model_slug)),
+        brand
+          ? `slug:${brand}/${modelSlugIdentities[slugIndex]}`
+          : `slug:${modelSlugIdentities[slugIndex]}`,
+        ...(brand ? [`${brand}/${modelSlugParts[slugIndex]}`] : splitIdentities(value)),
       );
-    }
+    });
     const bareKeys = [
       ...new Set(
-        [namePart, nameArPart, ...aliasBareNames, slugPart, modelSlugPart].filter(Boolean),
+        [namePart, nameArPart, ...aliasBareNames, slugPart, ...modelSlugParts].filter(Boolean),
       ),
     ];
     /* A brandless one-word candidate («Corolla») is the same pool identity
@@ -467,12 +470,12 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        brand-paired and would miss the field-boundary spelling. */
     addPendingPair(candidate.brand, candidate.nameAr);
     addPendingPair(candidate.brand, candidate.slug);
-    addPendingPair(candidate.brand, candidate.modelSlug ?? candidate.model_slug);
+    for (const value of modelSlugValues) addPendingPair(candidate.brand, value);
     for (const alias of candidate.aliases ?? []) {
-      const aliasBrand =
+      const aliasBrands =
         alias && typeof alias === 'object' && !Array.isArray(alias)
-          ? (alias.brand ?? alias.brandSlug ?? alias.brand_slug ?? candidate.brand)
-          : candidate.brand;
+          ? [alias.brand, alias.brandSlug, alias.brand_slug].filter((value) => value != null)
+          : [];
       const values =
         typeof alias === 'string'
           ? [alias]
@@ -484,7 +487,9 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
               alias.slug,
               alias.alias_slug,
             ].filter((value) => value != null);
-      for (const value of values) addPendingPair(aliasBrand, value);
+      for (const value of values)
+        for (const aliasBrand of aliasBrands.length ? aliasBrands : [candidate.brand])
+          addPendingPair(aliasBrand, value);
     }
     /* The held ten in Arabic spelling («شيفروليه/أوبترا», or a Latin brand
        carrying nameAr «أوبترا LS») are the same held models, paired with
@@ -496,12 +501,15 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     for (const alias of candidate.aliases ?? []) {
       if (typeof alias === 'string') arabicPairs.push([candidate.brand, alias]);
       else if (alias && typeof alias === 'object') {
-        const aliasBrand = alias.brand ?? alias.brandSlug ?? alias.brand_slug ?? candidate.brand;
-        arabicPairs.push(
-          [aliasBrand, alias.nameAr],
-          [aliasBrand, alias.alias_name_ar],
-          [aliasBrand, alias.name],
+        const aliasBrands = [alias.brand, alias.brandSlug, alias.brand_slug].filter(
+          (value) => value != null,
         );
+        for (const aliasBrand of aliasBrands.length ? aliasBrands : [candidate.brand])
+          arabicPairs.push(
+            [aliasBrand, alias.nameAr],
+            [aliasBrand, alias.alias_name_ar],
+            [aliasBrand, alias.name],
+          );
       }
     }
     /* A brandless candidate carrying a held model name («Optra»,
@@ -513,7 +521,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       [
         candidate.name,
         candidate.slug,
-        candidate.modelSlug ?? candidate.model_slug,
+        ...modelSlugValues,
         candidate.nameAr,
         ...(candidate.aliases ?? []).flatMap((alias) => {
           if (typeof alias === 'string') return [alias];

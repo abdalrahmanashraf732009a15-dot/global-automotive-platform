@@ -37,6 +37,7 @@ export default async function PartDealerPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'partsMarket' });
+  const nav = await getTranslations({ locale, namespace: 'nav' });
   const states = await getTranslations({ locale, namespace: 'states' });
   let page;
   try {
@@ -71,8 +72,15 @@ export default async function PartDealerPage({
 
   return (
     <PageShell>
+      <nav aria-label={t('breadcrumb')}>
+        <Link href={`/${locale}`}>{nav('home')}</Link> {'›'}{' '}
+        <Link href={`/${locale}/parts`}>{t('searchTitle')}</Link> {'›'}{' '}
+        <span aria-current="page" dir="auto">
+          {s(d.display_name)}
+        </span>
+      </nav>
       <section className="market-card market-dealer-head">
-        <h1>{s(d.display_name)}</h1>
+        <h1 dir="auto">{s(d.display_name)}</h1>
         <p>
           {[s(d.city), s(d.address)].filter(Boolean).join(' · ')}
           {s(d.phone) ? (
@@ -98,8 +106,8 @@ export default async function PartDealerPage({
           <p>{t('memberSince', { year: new Date(String(d.created_at)).getFullYear() })}</p>
         ) : null}
         {s(d.description) ? (
-          <p dir="auto">
-            {t('dealerDescription')} ({t('trustDealerClaim')}): {s(d.description)}
+          <p>
+            {t('dealerDescription')} ({t('trustDealerClaim')}): <bdi>{s(d.description)}</bdi>
           </p>
         ) : null}
         <ShareButton title={s(d.display_name) ?? ''} />

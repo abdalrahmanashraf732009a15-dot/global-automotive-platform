@@ -265,7 +265,7 @@ export default async function PartsPage({
           <label>
             {market('condition')}
             <select name="condition" defaultValue={condition}>
-              <option value="">{market('allTypes')}</option>
+              <option value="">{market('allConditions')}</option>
               <option value="new">{market('new')}</option>
               <option value="used">{market('used')}</option>
             </select>

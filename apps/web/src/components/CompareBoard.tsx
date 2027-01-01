@@ -202,6 +202,7 @@ export function CompareBoard({
   }, [locale, picked, items]);
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
 
   const cars = useMemo(
     () => picked.map((id) => items.find((i) => i.id === id)).filter(Boolean) as CatalogueItem[],
@@ -239,14 +240,16 @@ export function CompareBoard({
   };
 
   const share = async () => {
+    const url = `${window.location.origin}${compareHref(locale, picked)}`;
     try {
-      await navigator.clipboard.writeText(
-        `${window.location.origin}${compareHref(locale, picked)}`,
-      );
+      await navigator.clipboard.writeText(url);
+      setShareUrl(null);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
+      /* Clipboard refused: show the link itself instead of a dead button. */
       setCopied(false);
+      setShareUrl(url);
     }
   };
 
@@ -317,6 +320,16 @@ export function CompareBoard({
           <button type="button" className="btn ghost" onClick={share} disabled={cars.length === 0}>
             {copied ? labels.copied : labels.share}
           </button>
+          {shareUrl ? (
+            <input
+              type="text"
+              readOnly
+              dir="ltr"
+              value={shareUrl}
+              aria-label={labels.share}
+              onFocus={(event) => event.currentTarget.select()}
+            />
+          ) : null}
           <button
             type="button"
             className="btn ghost"

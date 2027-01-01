@@ -47,6 +47,7 @@ export function VehicleCard({
     ui,
   );
   const bodyText = body?.text ?? null;
+  const carName = [v.year, v.make, v.model, v.trim].filter(Boolean).join(' ');
   const bodyLtr = body?.ltr === true;
   return (
     <li className="vehcard">
@@ -139,7 +140,11 @@ export function VehicleCard({
           ) : null}
         </ul>
         <div className="vc-buy">
-          <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
+          <Link
+            className="btn primary vc-cta"
+            href={`/${locale}/cars/${v.id}`}
+            aria-label={`${ui('viewDetails')}: ${carName}`}
+          >
             {ui('viewDetails')}
           </Link>
           <Link
@@ -153,6 +158,7 @@ export function VehicleCard({
               type="button"
               className="btn ghost vc-compare"
               aria-pressed={compare.selected}
+              aria-label={`${compare.selected ? t('compareRemove') : t('compareAdd')}: ${carName}`}
               disabled={compare.disabled}
               onClick={compare.onToggle}
             >

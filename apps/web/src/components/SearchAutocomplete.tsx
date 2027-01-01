@@ -264,7 +264,10 @@ export function SearchAutocomplete({
           setActive(-1);
         }}
         onFocus={() => setOpen(true)}
-        onBlur={() => {
+        onBlur={(event) => {
+          /* Tabbing to the clear/recent-remove buttons inside the
+             component must not close the list before they can be used. */
+          if (event.currentTarget.parentElement?.contains(event.relatedTarget as Node)) return;
           setOpen(false);
           setActive(-1);
         }}

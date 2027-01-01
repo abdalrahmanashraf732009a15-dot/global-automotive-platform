@@ -472,7 +472,19 @@ test('validation refuses inconsistent alias, distribution and unknown-year count
         aliasesStatus: 'absent',
         models: doc.models.map((model, index) =>
           index === 0
-            ? { ...model, aliases: [{ name: 'Uno', normalizedName: 'uno', type: 'market_name' }] }
+            ? {
+                ...model,
+                aliases: [
+                  {
+                    name: 'Uno',
+                    nameAr: null,
+                    normalizedName: 'uno',
+                    normalizedNameAr: null,
+                    type: 'market_name',
+                    market: null,
+                  },
+                ],
+              }
             : model,
         ),
       }),
@@ -1216,4 +1228,63 @@ test('export carries Arabic identity, database fingerprint and honest chain proo
     },
   );
   assert.throws(() => validateLiveModelsExport(qualified), /identity collision/);
+});
+
+test('Arabic identity and alias fields cannot be stripped or contradicted', () => {
+  const base = () =>
+    buildLiveModelsExport(
+      [{ ...rows[0], name_ar_values: ['فيكستشر واحد'] }],
+      [
+        {
+          brand_slug: 'fixture',
+          model_slug: 'fixture-one',
+          alias_name: 'Fixture Uno',
+          alias_name_ar: null,
+          alias_type: 'market_name',
+          market: 'EG',
+        },
+      ],
+      '2026-12-31T00:00:00.000Z',
+      {
+        brandSlugs: ['fixture'],
+        migrationHead: '0067_example',
+        appliedMigrations: ['0064_car_spec_nine_schema', '0067_example'],
+        sourceLabel: 'production-db',
+        environment: 'production',
+        commit: 'a'.repeat(40),
+        databaseFingerprint: 'b'.repeat(64),
+      },
+    );
+  assert.doesNotThrow(() => validateLiveModelsExport(base()));
+  for (const mutate of [
+    (d) => delete d.models[0].nameAr,
+    (d) => delete d.models[0].nameArValues,
+    (d) => {
+      d.models[0].nameAr = 'كامري';
+    },
+    (d) => {
+      d.models[0].nameArValues = 'فيكستشر واحد';
+    },
+    (d) => delete d.models[0].aliases[0].normalizedName,
+    (d) => delete d.models[0].aliases[0].market,
+    (d) => {
+      d.models[0].aliases[0].market = 'unknown';
+    },
+    (d) => {
+      d.appliedMigrations = null;
+      d.migrationHead = null;
+      d.countingMode = 'legacy_generations_all';
+      d.source.environment = 'Production';
+    },
+    (d) => {
+      d.appliedMigrations = null;
+      d.migrationHead = null;
+      d.countingMode = 'legacy_generations_all';
+      d.source.environment = 'prod';
+    },
+  ]) {
+    const document = base();
+    mutate(document);
+    assert.throws(() => validateLiveModelsExport(document));
+  }
 });

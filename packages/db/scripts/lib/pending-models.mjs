@@ -77,12 +77,41 @@ const HOMOGLYPHS = {
   օ: 'o',
   ᴏ: 'o',
   ɑ: 'a',
+  /* Small-caps lookalikes («ᴏᴘᴛʀᴀ», «ᴄᴏʟᴛ») read as the Latin name to a
+     person; dropping them let a held model escape and split identity. */
+  ᴀ: 'a',
+  ʙ: 'b',
+  ᴄ: 'c',
+  ᴅ: 'd',
+  ᴇ: 'e',
+  ꜰ: 'f',
+  ɢ: 'g',
+  ʜ: 'h',
+  ɪ: 'i',
+  ᴊ: 'j',
+  ᴋ: 'k',
+  ʟ: 'l',
+  ᴍ: 'm',
+  ɴ: 'n',
+  ᴘ: 'p',
+  ʀ: 'r',
+  ꜱ: 's',
+  ᴛ: 't',
+  ᴜ: 'u',
+  ᴠ: 'v',
+  ᴡ: 'w',
+  ʏ: 'y',
+  ᴢ: 'z',
 };
 export function foldHomoglyphs(value) {
-  return String(value ?? '').replace(
-    /[аеорсухкмнтвѕіјһԁαβηικμνορτυχὠωгօᴏɑ]/gi,
-    (ch) => HOMOGLYPHS[ch.toLowerCase()] ?? ch,
-  );
+  return [...String(value ?? '')].map((ch) => HOMOGLYPHS[ch.toLowerCase()] ?? ch).join('');
+}
+
+/* «Co1t»/«Chevro1et» is the held spelling with a digit standing in for l,
+   like «0ptra» for o. Folded only between letters and only for the pending
+   check, so a real model «X1» never merges with «XL» in general identity. */
+function foldDigitLookalike(value) {
+  return String(value ?? '').replace(/(?<=[a-z])1(?=[a-z])/gi, 'l');
 }
 
 function tokens(value) {
@@ -104,7 +133,11 @@ function arabicKey(value) {
     String(value ?? '')
       .normalize('NFKD')
       .replace(/[ً-ٰٟـ]/g, '')
-      .replace(/[أإآ]/g, 'ا')
+      .replace(/[أإآٱ]/g, 'ا')
+      /* Persian ی/ک are the same letters to a reader («کولت» is Colt);
+         the export and pool already fold them, the hold must too. */
+      .replace(/ی/g, 'ي')
+      .replace(/ک/g, 'ك')
       .replace(/ة/g, 'ه')
       .replace(/ى/g, 'ي')
       .replace(/ؤ/g, 'و')
@@ -517,7 +550,8 @@ function stripModelQualifiers(modelTokens) {
  * same word under an explicit other brand is not held — that pairing
  * is isPendingModel's job.
  */
-export function isPendingBareModel(value) {
+export function isPendingBareModel(rawValue) {
+  const value = foldDigitLookalike(rawValue);
   const joined = stripModelQualifiers(tokens(value)).join('');
   const ar = arabicKey(value);
   if (!joined && !ar) return false;
@@ -564,7 +598,10 @@ export function isPendingBareModel(value) {
  * «ASX 2024», «Optra Sedan», «Continental GT») is the held model until the
  * export resolves it, whatever trim the record states beside it.
  */
-export function isPendingModel(make, model, trim) {
+export function isPendingModel(rawMake, rawModel, rawTrim) {
+  const make = foldDigitLookalike(rawMake);
+  const model = foldDigitLookalike(rawModel);
+  const trim = rawTrim == null ? rawTrim : foldDigitLookalike(rawTrim);
   if (isPendingModelAr(make, model)) return true;
   if (trim != null && String(trim).trim() !== '' && isPendingModelAr(make, `${model} ${trim}`))
     return true;

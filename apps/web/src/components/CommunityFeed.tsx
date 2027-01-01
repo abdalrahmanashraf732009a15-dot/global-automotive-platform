@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
-import { foldSearchText } from '@/components/SearchAutocomplete';
+import { foldSearchText } from '@/lib/search-fold';
 
 export type CommunityLabels = Record<string, string | undefined>;
 

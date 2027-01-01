@@ -52,6 +52,7 @@ export default async function Page({
   if (!workshop) notFound();
   const t = await getTranslations('pages.workshops');
   const countryNames = await getTranslations('country');
+  const ui = await getTranslations({ locale, namespace: 'ui' });
   const country = workshop.countryCode
     ? countryNames.has(workshop.countryCode)
       ? countryNames(workshop.countryCode)
@@ -125,7 +126,10 @@ export default async function Page({
             </p>
           ) : null}
           <h1 dir="auto">{workshop.name}</h1>
-          <ShareButton title={workshop.name} />
+          <ShareButton
+            title={workshop.name}
+            labels={{ share: ui('share'), shareCopied: ui('shareCopied') }}
+          />
           {workshop.nameAr && workshop.nameAr !== workshop.name ? (
             <p className="lead" dir="auto">
               {workshop.nameAr}

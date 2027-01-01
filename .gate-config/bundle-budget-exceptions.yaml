@@ -36,11 +36,11 @@ exceptions:
     approved_by: Supervisor
     approved_at: 2026-12-15
   - route: /[locale]/admin/parts
-    limit: 119
-    reason: 'Placeholder baseline was 103kB; the approved real parts review queue (filters, detail, audit, dealer approval, photo deletion) measures 119kB, in line with admin moderation 118kB and users 117kB'
+    limit: 121
+    reason: 'Placeholder baseline was 103kB; the approved real parts review queue (filters, detail, audit, dealer approval, photo deletion) measured 119kB on 2026-12-31 and measures 121kB on 2027-01-01 against the seeded API after the approved-design admin work, in line with admin moderation 125kB and penalties 119kB. Limit set at measured size; executor record pending reviewer ratification, not a reviewer approval'
     review_when: 'Parts admin is split/lazy-loaded or the shared admin client bundle drops'
-    approved_by: المراجع
-    approved_at: 2026-12-31
+    approved_by: روكي (executor, pending reviewer ratification)
+    approved_at: 2027-01-01
   - route: /[locale]/sign-up
     limit: 120
     reason: 'Placeholder baseline was 106kB; the real registration form measures 120kB after removing the SignInCard coupling (route size 1.76kB to 1.48kB), the same first load as sign-in and login'

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
-import { foldSearchText } from '@/components/SearchAutocomplete';
+import { foldSearchText } from '@/lib/search-fold';
 import {
   BRANDS,
   PAGE_SIZE,

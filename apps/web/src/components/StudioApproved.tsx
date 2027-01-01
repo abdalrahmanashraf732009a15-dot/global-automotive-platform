@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { StudioViewerLabels } from './StudioViewer';
-import { foldSearchText } from './SearchAutocomplete';
+import { foldSearchText } from '@/lib/search-fold';
 import {
   STUDIO_CATEGORIES,
   STUDIO_DEFAULTS,

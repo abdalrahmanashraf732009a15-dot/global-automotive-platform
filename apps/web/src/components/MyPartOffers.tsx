@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
-import { foldSearchText } from '@/components/SearchAutocomplete';
+import { foldSearchText } from '@/lib/search-fold';
 import { offerErrorKey, offerRefusalDetails } from '@/lib/offer-errors';
 
 interface MyOffer {

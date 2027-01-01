@@ -44,6 +44,7 @@ export default async function PartOfferPage({
   const t = await getTranslations({ locale, namespace: 'partsMarket' });
   const states = await getTranslations({ locale, namespace: 'states' });
   const nav = await getTranslations({ locale, namespace: 'nav' });
+  const ui = await getTranslations({ locale, namespace: 'ui' });
   let detail;
   try {
     detail = await getPartOffer(id);
@@ -106,7 +107,10 @@ export default async function PartOfferPage({
           <span aria-current="page">{s(o.market_name)}</span>
         </nav>
         <h1>{s(o.market_name)}</h1>
-        <ShareButton title={s(o.market_name) ?? ''} />
+        <ShareButton
+          title={s(o.market_name) ?? ''}
+          labels={{ share: ui('share'), shareCopied: ui('shareCopied') }}
+        />
         <p>
           {[
             s(o.manufacturer),

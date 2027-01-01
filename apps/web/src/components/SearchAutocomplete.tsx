@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { foldSearchText } from '@/lib/search-fold';
+
+export { foldSearchText };
 
 export interface SearchSuggestion {
   value: string;
@@ -10,32 +13,6 @@ export interface SearchSuggestion {
      market with that market name instead of submitting the car form. */
   href?: string;
   keywords?: string;
-}
-
-export function foldSearchText(value: string): string {
-  return value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[ً-ٰٟ]/g, '')
-    .replace(/ـ/g, '')
-    .replace(/[\u0623\u0625\u0622\u0671]/g, String.fromCharCode(0x0627))
-    .replace(/\u0629/g, String.fromCharCode(0x0647))
-    .replace(/\u0649/g, String.fromCharCode(0x064a))
-    .replace(/\u0624/g, String.fromCharCode(0x0648))
-    .replace(/\u0626/g, String.fromCharCode(0x064a))
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
-    .replace(/æ/gi, 'ae')
-    .replace(/œ/gi, 'oe')
-    .replace(/ß/gi, 'ss')
-    .replace(/ł/gi, 'l')
-    .replace(/ø/gi, 'o')
-    .replace(/đ/gi, 'd')
-    .replace(/ð/gi, 'd')
-    .replace(/þ/gi, 'th')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim();
 }
 
 /**

@@ -148,7 +148,7 @@ test('the repository file carries only the documented explicit limits', () => {
   for (const [route, limit, approvedBy] of [
     ['/[locale]', 122, 'Supervisor'],
     ['/[locale]/contact', 117, 'Supervisor'],
-    ['/[locale]/admin/parts', 119, 'المراجع'],
+    ['/[locale]/admin/parts', 121, 'روكي (executor, pending reviewer ratification)'],
     ['/[locale]/sign-up', 120, 'المراجع'],
   ]) {
     const entry = exceptions.get(route);

@@ -289,6 +289,37 @@ async function resolveOffer(
   }
 }
 
+/* The first published community post, from the same feed a visitor reads.
+   The seeded CI database publishes no post, so this answers null there and
+   the detail page is measured in its unavailable state (below), exactly as
+   the parts detail pages are - never dropped, never unresolved. */
+async function resolveCommunityPostId(api: string): Promise<string | null> {
+  try {
+    const response = await fetch(`${api}/api/v1/community/posts?limit=1`);
+    if (!response.ok) return null;
+    const body = (await response.json()) as { items?: { id?: string }[] } | null;
+    return body?.items?.[0]?.id ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/* The first workshop detail link the served directory itself prints. The
+   workshop records are a committed data file the web app prerenders from,
+   not an API resource, so there is no API value to resolve [id] with; the
+   directory page is the source a visitor uses, and reading the id from it
+   cannot drift from the slug rule the app applies. */
+async function resolveWorkshopId(base: string): Promise<string | null> {
+  try {
+    const response = await fetch(`${base.replace(/\/$/, '')}/ar/workshops`);
+    if (!response.ok) return null;
+    const html = await response.text();
+    return /href="\/ar\/workshops\/([a-z0-9][a-z0-9-]*)"/.exec(html)?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function resolveCarId(api: string): Promise<string | null> {
   try {
     // WP63: the API's client routes live under /api/v1 (docs/api/versioning.md).
@@ -324,6 +355,8 @@ async function resolveRoute(
   carId: string | null,
   partSlug: string | null,
   offer: { offerId: string | null; dealerSlug: string | null },
+  communityPostId: string | null,
+  workshopId: string | null,
 ): Promise<ResolvedPage> {
   const route = segments.length ? segments.join('/') : '(home)';
   const resolved: string[] = [];
@@ -372,6 +405,29 @@ async function resolveRoute(
       resolved.push(offer.dealerSlug ?? 'no-dealer-published');
       if (!offer.dealerSlug) {
         note = `measured in its unavailable state: ${api} published no dealer offer to resolve ${segment} with`;
+      }
+      continue;
+    }
+    if (segment === '[id]' && segments[i - 1] === 'community') {
+      /* The post page. The first published post resolves it; when the API
+         publishes none - the seeded CI database - the page is measured in
+         the unavailable state a stale share link meets. The id must stay
+         UUID-shaped: anything else is the 404 page, not this page. */
+      resolved.push(communityPostId ?? '00000000-0000-0000-0000-000000000000');
+      if (!communityPostId) {
+        note = `measured in its unavailable state: ${api} published no community post to resolve ${segment} with`;
+      }
+      continue;
+    }
+    if (segment === '[id]' && segments[i - 1] === 'workshops') {
+      /* The workshop detail page, resolved from the served directory (see
+         resolveWorkshopId). No link printed means the directory itself is
+         empty, and the detail page is measured in the not-found state a
+         visitor meets, with the report saying so. */
+      resolved.push(workshopId ?? 'no-workshop-published');
+      if (!workshopId) {
+        note =
+          'measured in its unavailable state: the workshops directory printed no detail link to resolve [id] with';
       }
       continue;
     }
@@ -553,11 +609,24 @@ async function main(): Promise<void> {
   const carId = await resolveCarId(opts.api);
   const partSlug = await resolvePartSlug(opts.api);
   const offer = await resolveOffer(opts.api);
+  const communityPostId = await resolveCommunityPostId(opts.api);
+  const workshopId = await resolveWorkshopId(opts.base);
 
   const planned: ResolvedPage[] = [];
   for (const locale of locales)
     for (const segments of templates)
-      planned.push(await resolveRoute(segments, locale, opts.api, carId, partSlug, offer));
+      planned.push(
+        await resolveRoute(
+          segments,
+          locale,
+          opts.api,
+          carId,
+          partSlug,
+          offer,
+          communityPostId,
+          workshopId,
+        ),
+      );
 
   for (const target of planned)
     if (target.note) process.stdout.write(`note: ${target.path} (${target.note})\n`);

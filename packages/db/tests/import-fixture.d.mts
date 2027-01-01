@@ -7,10 +7,7 @@ export declare function frozenCounters(cars: Record<string, unknown>[]): {
 
 export declare function seedBrandsModels(
   client: {
-    query: (
-      sql: string,
-      params?: unknown[],
-    ) => Promise<{ rows: Record<string, unknown>[] }>;
+    query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>;
   },
   records: readonly { make?: unknown; model?: unknown }[],
 ): Promise<void>;

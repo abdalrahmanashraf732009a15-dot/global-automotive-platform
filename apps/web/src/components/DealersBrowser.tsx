@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
-import { foldSearchText } from '@/components/SearchAutocomplete';
+import { foldSearchText } from '@/lib/search-fold';
 import {
   approvedDealers,
   DEALER_KINDS,

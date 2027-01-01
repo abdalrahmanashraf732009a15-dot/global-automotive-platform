@@ -42,6 +42,7 @@ export default async function PartDealerPage({
   const t = await getTranslations({ locale, namespace: 'partsMarket' });
   const nav = await getTranslations({ locale, namespace: 'nav' });
   const states = await getTranslations({ locale, namespace: 'states' });
+  const ui = await getTranslations({ locale, namespace: 'ui' });
   let page;
   try {
     page = await getPartDealer(slug);
@@ -121,7 +122,10 @@ export default async function PartDealerPage({
             {t('dealerDescription')} ({t('trustDealerClaim')}): <bdi>{s(d.description)}</bdi>
           </p>
         ) : null}
-        <ShareButton title={s(d.display_name) ?? ''} />
+        <ShareButton
+          title={s(d.display_name) ?? ''}
+          labels={{ share: ui('share'), shareCopied: ui('shareCopied') }}
+        />
       </section>
 
       <h2>

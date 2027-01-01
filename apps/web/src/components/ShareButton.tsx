@@ -1,12 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
 
-/** Share the current page: native share sheet where available, else copy
- *  the link and say so. Never a decorative button. */
-export function ShareButton({ title }: { title?: string }) {
-  const t = useTranslations('ui');
+/**
+ * Share the current page: native share sheet where available, else copy
+ * the link and say so. Never a decorative button.
+ *
+ * The strings arrive as server-resolved labels, never useTranslations:
+ * calling it here pulled the next-intl client runtime (~12 kB gz) into
+ * three otherwise server-only routes (workshops/[id], parts/dealers/[slug],
+ * parts/offers/[id]) and pushed all three over their bundle budget -
+ * measured 2027-01-01 against the seeded API. Same rule OfferReportButton
+ * and CopyTextButton already follow.
+ */
+export function ShareButton({
+  title,
+  labels,
+}: {
+  title?: string;
+  labels: { share: string; shareCopied: string };
+}) {
   const [copied, setCopied] = useState(false);
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
   async function share() {
@@ -36,12 +49,12 @@ export function ShareButton({ title }: { title?: string }) {
   return (
     <>
       <button type="button" className="btn" onClick={share}>
-        {t('share')}
+        {labels.share}
       </button>
       {copied ? (
         <span role="status" aria-live="polite">
           {' '}
-          {t('shareCopied')}
+          {labels.shareCopied}
         </span>
       ) : null}
       {fallbackUrl ? (

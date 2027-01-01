@@ -387,7 +387,7 @@ export async function runGate({ steps, exec }) {
   }
   const failed = results.find((r) => r.status === 'fail') ?? null;
   const unmapped = results.filter((r) => r.status === 'unmapped');
-  return { ok: !failed, failed, unmapped, results };
+  return { ok: !failed && unmapped.length === 0, failed, unmapped, results };
 }
 
 export function formatSummary(results, ok) {
@@ -408,7 +408,10 @@ export function formatSummary(results, ok) {
 }
 
 /** The record of a run: what ran, against which CI job, on which head. */
-export function formatCertificate(results, { headSha, startedAt, ok, unmappedTotal }) {
+export function formatCertificate(
+  results,
+  { headSha, startedAt, ok, unmappedTotal, partial = false, dirty = false, notRun = [] },
+) {
   const rows = results.map((r) => {
     const ci = r.ci ? `${r.ci.workflow} / ${r.ci.job}` : 'wave zero (no CI job)';
     const verdict =
@@ -421,7 +424,10 @@ export function formatCertificate(results, { headSha, startedAt, ok, unmappedTot
     '',
     `- head: \`${headSha}\``,
     `- started: ${startedAt}`,
-    `- result: ${ok ? 'no failing step' : 'a step failed'}`,
+    `- result: ${ok ? 'all selected gates passed' : 'incomplete or failed'}`,
+    `- partial selection: ${partial ? 'yes' : 'no'}`,
+    `- dirty worktree: ${dirty ? 'yes' : 'no'}`,
+    `- steps not run: ${notRun.length ? notRun.join(', ') : 'none'}`,
     `- gates without a local command: ${unmapped}`,
     `- equivalence with CI: **not claimed** while ${unmapped} gate(s) have no local command`,
     `- manual workflows excluded by decision, not omission: ${MANUAL_WORKFLOWS.map((w) => `${w.workflow} (${w.note})`).join('; ')}`,
@@ -476,17 +482,33 @@ async function main() {
     });
   const startedAt = new Date().toISOString();
   const { ok, results } = await runGate({ steps, exec });
-  console.log(`\n${formatSummary(results, ok)}`);
+  const dirty = (() => {
+    try {
+      return execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim().length > 0;
+    } catch {
+      return true;
+    }
+  })();
+  const completeOk = ok && options.only.length === 0 && !dirty && results.length === steps.length;
+  console.log(`\n${formatSummary(results, completeOk)}`);
   if (options.certify) {
     const { writeFileSync } = await import('node:fs');
     const unmappedTotal = steps.filter((step) => !step.local).length;
     writeFileSync(
       options.certify,
-      formatCertificate(results, { headSha: headSha(), startedAt, ok, unmappedTotal }),
+      formatCertificate(results, {
+        headSha: headSha(),
+        startedAt,
+        ok: completeOk,
+        unmappedTotal,
+        partial: options.only.length > 0,
+        dirty,
+        notRun: steps.slice(results.length).map((s) => s.id),
+      }),
     );
     console.log(`certificate: ${options.certify}`);
   }
-  return ok ? 0 : 1;
+  return completeOk ? 0 : 1;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

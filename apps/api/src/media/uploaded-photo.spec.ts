@@ -4,6 +4,7 @@ describe('uploadedPhotoRef', () => {
   it.each([
     '/community/photos/community/u1/a.jpg',
     '/api/community/photos/community/u1/a.jpg',
+    '/api/community/photos/community/u1/a.jpg/',
     '/api/v1/community/photos/community/u1/a.jpg',
     'https://api.example.test/community/photos/community/u1/a.jpg?x=1',
     'https://api.example.test/api/v1/community/photos/community/u1/a%2Ejpg',
@@ -14,6 +15,7 @@ describe('uploadedPhotoRef', () => {
   it.each([
     '/part-offers/photos/parts/u1/a.webp',
     '/api/part-offers/photos/parts/u1/a.webp',
+    'https://example.test/api/part-offers/photos/parts/u1/a.webp/',
     'https://example.test/api/part-offers/photos/parts/u1/a.webp#front',
   ])('recognises parts spelling %s', (url) => {
     expect(uploadedPhotoRef(url)).toEqual({ kind: 'parts', owner: 'u1', name: 'a.webp' });

@@ -61,6 +61,7 @@ test('export counts distinct models separately from configurations', () => {
     aliases: 1,
     modelYears: 2,
     modelsWithYears: 1,
+    unknownYearConfigurations: 0,
     modelsByStatus: { published: 1, draft: 1 },
     modelsByBodyStyle: { suv: 1, not_recorded: 1 },
   });
@@ -225,4 +226,17 @@ test('export arguments are strict and provenance is recorded', () => {
     commit: 'abc123',
   });
   assert.deepEqual(document.appliedMigrations, ['0001_a', '0067_example']);
+});
+
+test('duplicate aliases hard-fail validation', () => {
+  const alias = {
+    brand_slug: 'fixture',
+    model_slug: 'fixture-one',
+    alias_name: 'Uno',
+    alias_name_ar: null,
+    alias_type: 'market_name',
+    market: 'EG',
+  };
+  const document = buildLiveModelsExport(rows, [alias, alias], '2026-12-31T00:00:00.000Z');
+  assert.throws(() => validateLiveModelsExport(document), /duplicate alias/);
 });

@@ -28,7 +28,8 @@ const MODEL_COLUMNS = `
              FILTER (WHERE py.model_year IS NOT NULL),
            ARRAY[]::integer[]
          ) AS years,
-         count(DISTINCT vc.id)::int AS configurations
+         count(DISTINCT vc.id)::int AS configurations,
+         count(DISTINCT vc.id) FILTER (WHERE py.id IS NOT NULL AND py.model_year IS NULL)::int AS unknown_year_configurations
     FROM public.vehicle_models m
     JOIN public.brands b ON b.id = m.brand_id`;
 const MODEL_GROUP_ORDER = `
@@ -92,6 +93,8 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       ),
     ].sort((a, b) => a - b),
     configurations: row.configurations,
+    unknownYearConfigurations:
+      row.unknown_year_configurations ?? row.unknownYearConfigurations ?? 0,
     aliases: aliasesByModel.get(`${row.brand_slug}/${row.model_slug}`) ?? [],
   }));
   const byStatus = {};
@@ -120,6 +123,7 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       aliases: aliasRows === null ? null : aliasRows.length,
       modelYears: models.reduce((sum, m) => sum + m.years.length, 0),
       modelsWithYears: models.filter((m) => m.years.length > 0).length,
+      unknownYearConfigurations: models.reduce((sum, m) => sum + m.unknownYearConfigurations, 0),
       modelsByStatus: byStatus,
       modelsByBodyStyle: byBodyStyle,
     },
@@ -157,6 +161,21 @@ export function validateLiveModelsExport(document, expected = {}) {
     throw new Error(
       `duplicate brand/model slugs in live export: ${[...new Set(duplicates)].join(', ')}`,
     );
+  }
+  const aliasSeen = new Set();
+  for (const model of document.models) {
+    for (const alias of model.aliases ?? []) {
+      const key = `${model.brandSlug}/${model.modelSlug}/${alias.name ?? ''}/${alias.nameAr ?? ''}/${alias.type ?? ''}/${alias.market ?? ''}`;
+      if (aliasSeen.has(key)) throw new Error(`duplicate alias in live export: ${key}`);
+      aliasSeen.add(key);
+    }
+    if (
+      !Number.isInteger(model.unknownYearConfigurations ?? 0) ||
+      (model.unknownYearConfigurations ?? 0) < 0
+    )
+      throw new Error(
+        `live export unknown-year count invalid for ${model.brandSlug}/${model.modelSlug}`,
+      );
   }
   const attachedAliases = document.models.reduce(
     (sum, model) => sum + (model.aliases?.length ?? 0),

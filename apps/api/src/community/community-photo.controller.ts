@@ -133,9 +133,9 @@ export class CommunityPhotoController {
         const rows = await this.db.query(
           `UPDATE community_posts
               SET image_url = NULL, image_alt = NULL, updated_at = now()
-            WHERE image_url IN ($1, $2) AND ($3::boolean OR user_id::text = $4)
+            WHERE image_url = ANY($1::text[]) AND ($2::boolean OR user_id::text = $3)
             RETURNING id`,
-          [urls[0], urls[1], isAdmin, user],
+          [urls, isAdmin, user],
         );
         return rows.length;
       },

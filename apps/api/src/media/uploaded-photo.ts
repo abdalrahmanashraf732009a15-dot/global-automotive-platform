@@ -15,9 +15,9 @@ export interface UploadedPhotoRef {
 }
 
 const PART_RE =
-  /^(?:\/api(?:\/v1)?)?\/part-offers\/photos\/parts\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))$/i;
+  /^(?:\/api(?:\/v1)?)?\/part-offers\/photos\/parts\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))\/?$/i;
 const COMMUNITY_RE =
-  /^(?:\/api(?:\/v1)?)?\/community\/photos\/community\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))$/i;
+  /^(?:\/api(?:\/v1)?)?\/community\/photos\/community\/([\w-]+)\/([\w-]+\.(?:jpg|png|webp))\/?$/i;
 
 function pathnameOf(url: string): string {
   const trimmed = url.trim();

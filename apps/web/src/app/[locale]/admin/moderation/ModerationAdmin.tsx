@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
+import { photoDisplayUrl } from '@/lib/photo-url';
 
 interface Item {
   type: 'post' | 'comment';
@@ -179,7 +180,9 @@ export function ModerationAdmin() {
               <tr key={`${i.type}-${i.id}`}>
                 <td>{i.type === 'post' ? t('typePost' as never) : t('typeComment' as never)}</td>
                 <td>
-                  {i.image_url ? <img src={i.image_url} alt="" width={48} height={48} /> : null}{' '}
+                  {i.image_url ? (
+                    <img src={photoDisplayUrl(i.image_url)} alt="" width={48} height={48} />
+                  ) : null}{' '}
                   {i.title ?? i.body?.slice(0, 80)}
                 </td>
                 <td>

@@ -108,10 +108,10 @@ export class PartPhotoController {
       const rows = await this.db.query(
         `DELETE FROM part_offer_photos ph
            USING part_offers o JOIN sellers s ON s.id = o.seller_id
-          WHERE ph.offer_id = o.id AND ph.url IN ($1, $2)
-            AND ($3::boolean OR s.user_id::text = $4)
+          WHERE ph.offer_id = o.id AND ph.url = ANY($1::text[])
+            AND ($2::boolean OR s.user_id::text = $3)
           RETURNING ph.id`,
-        [urls[0], urls[1], isAdmin, dealer],
+        [urls, isAdmin, dealer],
       );
       return rows.length;
     });

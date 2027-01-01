@@ -217,3 +217,9 @@ already see. The staged order below closes them in the fastest safe order.
 - Daily backup timer, off-host copy and missing-backup alert proven
   running, or explicit reviewer acceptance without them.
 - Reviewer merge/publish approval, with notification before either.
+
+## 2027-01-01 — approved missing designs and gate hardening
+
+Abdo approved all 16 missing VISION designs («كله معتمد»). Audit: 3 implemented, 8 partial, 5 absent as surface/feature. Priority remains publish gates first: visual verification for tablet catalog/part offer/dealer/studio chooser, maintenance/error states, search autocomplete, workshop detail with honest fields, dealer dashboard/sell flow; closed-surface community/garage/moderation next; notifications/account recovery/interior after backend/GLB decisions. No merge or publish before reviewer approval and notification.
+
+This batch also closes trailing-slash uploaded-photo classification, detaches all stored photo URL spellings on delete, displays uploaded photos through the proxy on part-offer and moderation pages, makes unmapped/partial/dirty local-gate runs non-ok with certificate metadata, ignores full backups/internal exports, and records unknown-year configurations plus duplicate-alias validation in the 595 export.

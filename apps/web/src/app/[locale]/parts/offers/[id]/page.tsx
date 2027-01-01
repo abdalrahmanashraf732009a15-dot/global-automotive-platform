@@ -6,6 +6,7 @@ import PageShell from '@/components/PageShell';
 import { OfferReportButton } from '@/components/OfferReportButton';
 import { StateBlock } from '@/components/StateBlock';
 import { getPartOffer } from '@/lib/api';
+import { photoDisplayUrl } from '@/lib/photo-url';
 
 export async function generateMetadata({
   params,
@@ -96,7 +97,7 @@ export default async function PartOfferPage({
               {detail.photos.map((photo, i) => (
                 <li key={i}>
                   {/* Dealer-supplied photo URL; plain img because the host is the dealer's. */}
-                  <img src={photo.url} alt={photo.kind} loading="lazy" />
+                  <img src={photoDisplayUrl(photo.url)} alt={photo.kind} loading="lazy" />
                 </li>
               ))}
             </ul>

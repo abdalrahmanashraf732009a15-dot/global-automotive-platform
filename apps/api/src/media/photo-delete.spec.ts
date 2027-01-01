@@ -36,6 +36,7 @@ describe('deleteOwnedPhoto', () => {
       [
         '/part-offers/photos/parts/user-1/abc-123.jpg',
         '/api/part-offers/photos/parts/user-1/abc-123.jpg',
+        '/api/v1/part-offers/photos/parts/user-1/abc-123.jpg',
       ],
       false,
     );

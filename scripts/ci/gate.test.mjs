@@ -76,14 +76,14 @@ test('selectSteps keeps the declared order and refuses unknown ids', () => {
   assert.throws(() => selectSteps(steps, ['nope']), /unknown gate step\(s\): nope/);
 });
 
-test('runGate records an unmapped gate without failing the run', async () => {
+test('runGate records an unmapped gate and does not call the run ok', async () => {
   const steps = [
     { id: 'one', ci: null, local: { command: 'x', args: [] } },
     { id: 'two', ci: { workflow: 'ci.yml', job: 'J' }, local: null, note: 'no local command yet' },
     { id: 'three', ci: null, local: { command: 'x', args: [] } },
   ];
   const result = await runGate({ steps, exec: async () => 0 });
-  assert.equal(result.ok, true);
+  assert.equal(result.ok, false);
   assert.equal(result.unmapped.length, 1);
   assert.deepEqual(
     result.results.map((r) => r.status),

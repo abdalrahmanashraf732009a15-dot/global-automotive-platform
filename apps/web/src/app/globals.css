@@ -8930,6 +8930,13 @@ h3 {
   font-size: 15px;
   font-weight: 600;
 }
+/* A gap-btn is sometimes an anchor: inline boxes ignore min-height, which
+   left moderation row links under the 24px target-size floor. */
+a.gap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .btn.primary {
   background: var(--gap-accent);
   color: var(--gap-accent-ink);

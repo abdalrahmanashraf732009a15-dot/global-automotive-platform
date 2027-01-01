@@ -128,3 +128,10 @@ test('parent-company brand prefix and qualifier prefix stay held', () => {
   assert.equal(isPendingModel('Ram', 'Rampage'), false);
   assert.equal(isPendingModel('Toyota', 'Van'), false);
 });
+
+test('article, homoglyph and parent-suffix spellings stay held', () => {
+  assert.equal(isPendingModel('Chevrolet', 'The Optra'), true);
+  assert.equal(isPendingModel('Chevrolet', 'الاوبترا'), true);
+  assert.equal(isPendingModel('Chevrolet', 'Оptra'), true);
+  assert.equal(isPendingModel('Chevrolet GM', 'Optra'), true);
+});

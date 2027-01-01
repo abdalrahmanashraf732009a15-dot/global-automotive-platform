@@ -303,7 +303,10 @@ export class CommunityService {
   async subscribe(email: string, locale?: string) {
     const rows = await this.db.query(
       `INSERT INTO newsletter_subscriptions (email, locale_code) VALUES ($1,$2)
-       ON CONFLICT (email) DO UPDATE SET status='subscribed', updated_at=now()
+       ON CONFLICT (email) DO UPDATE SET
+         status = CASE WHEN newsletter_subscriptions.status = 'unsubscribed'
+                       THEN newsletter_subscriptions.status ELSE 'subscribed' END,
+         updated_at = now()
        RETURNING id, email, status`,
       [email.toLowerCase(), locale ?? null],
     );

@@ -2283,7 +2283,8 @@
     "spec_segment_off_road": "off-road",
     "spec_segment_commercial": "commercial",
     "share": "Share",
-    "shareCopied": "Link copied"
+    "shareCopied": "Link copied",
+    "searchNoSuggestions": "No matching suggestions — press search for a free search"
   },
   "compare": {
     "title": "Compare Vehicles",
@@ -2858,7 +2859,9 @@
     "nextStep": "Next",
     "backStep": "Back",
     "reviewSummary": "Review the details before sending. Fitment you entered stays unreviewed until a reviewer checks it.",
-    "draftIncomplete": "A draft needs dealer name, part name, manufacturer, price, city, contact phone and at least one car."
+    "draftIncomplete": "A draft needs dealer name, part name, manufacturer, price, city, contact phone and at least one car.",
+    "photoCount": "{count} photos",
+    "expiresOn": "Expires {date}"
   },
   "vision": {
     "navParts": "Spare Parts",

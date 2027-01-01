@@ -23,6 +23,7 @@ interface OfferReport {
   reason: string;
   status: OfferReportStatus;
   resolved_at: string | null;
+  resolved_by: string | null;
   resolution_reason: string | null;
   resolution_comment: string | null;
   created_at: string;
@@ -235,6 +236,15 @@ export function OfferReportsAdmin() {
                         <small>
                           {t(`offerReports.status.${r.status}` as never)}
                           {r.resolved_at ? ` · ${date(r.resolved_at)}` : ''}
+                          {r.resolved_by ? (
+                            <>
+                              {' · '}
+                              {t('resolvedBy' as never)}{' '}
+                              <span dir="ltr" title={r.resolved_by}>
+                                {r.resolved_by.slice(0, 8)}…
+                              </span>
+                            </>
+                          ) : null}
                           {r.resolution_comment ? (
                             <>
                               {': '}

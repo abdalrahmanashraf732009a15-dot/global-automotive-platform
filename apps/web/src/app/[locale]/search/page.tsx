@@ -379,6 +379,7 @@ export default async function Search({
             clearInputLabel={ui('clearSearchInput')}
             removeRecentLabel={ui('removeRecentSearch')}
             keyboardHintsLabel={ui('searchKeyboardHints')}
+            noSuggestionsLabel={ui('searchNoSuggestions')}
           />
         </label>
         <label className="secbar-field">

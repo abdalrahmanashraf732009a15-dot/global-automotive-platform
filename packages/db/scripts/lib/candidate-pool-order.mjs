@@ -35,6 +35,8 @@
 
 import {
   foldBrandAlias,
+  foldHomoglyphs,
+  stripModelIdentityTokens,
   gluedBrandRest,
   isPendingBareModel,
   isPendingModel,
@@ -170,7 +172,7 @@ function validateCandidate(candidate, index) {
 }
 
 function normalizeCandidateIdentity(value) {
-  return String(value ?? '')
+  return foldHomoglyphs(value)
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[ً-ٰٟ]/g, '')
@@ -197,7 +199,7 @@ function normalizeCandidateIdentity(value) {
 }
 
 function normalizeCandidateTokens(value) {
-  return String(value ?? '')
+  return foldHomoglyphs(value)
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[ً-ٰٟ]/g, '')
@@ -231,10 +233,8 @@ function stripBrandPrefix(value, brandValue) {
   /* Every brand spelling strips, not only the literal one: «Chevy
      Cruze» under Chevrolet and «شيفروليه Cruze» are Cruze, so neither
      duplicates the branded spelling nor escapes the pending hold. */
-  const stripped = stripBrandPrefixTokens(
-    normalizeCandidateTokens(value),
-    brandValue,
-    normalizeCandidateTokens,
+  const stripped = stripModelIdentityTokens(
+    stripBrandPrefixTokens(normalizeCandidateTokens(value), brandValue, normalizeCandidateTokens),
   ).join('');
   /* Glued spelling («ChevroletCruze», «شيفروليهكورولا») is the same model
      as the spaced one, as in manufacturer/export/lookup identity. */
@@ -305,14 +305,14 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       const keys = [normalizeCandidateIdentity(value)];
       for (let i = 1; i < tokens.length; i++) {
         keys.push(
-          `${knownBrandKey(tokens.slice(0, i).join(' ')) || foldBrandAlias(tokens.slice(0, i).join(''))}/${tokens.slice(i).join('')}`,
+          `${knownBrandKey(tokens.slice(0, i).join(' ')) || foldBrandAlias(tokens.slice(0, i).join(''))}/${stripModelIdentityTokens(tokens.slice(i)).join('')}`,
         );
         /* «Toyota Motor Corolla» brandless is Toyota + Corolla: the legal
            suffix inside the brand part is not a second brand either. */
         const brandPart = tokens.slice(0, i).filter((token) => !CORPORATE_SUFFIXES.has(token));
         if (brandPart.length && brandPart.length < i)
           keys.push(
-            `${knownBrandKey(brandPart.join(' ')) || foldBrandAlias(brandPart.join(''))}/${tokens.slice(i).join('')}`,
+            `${knownBrandKey(brandPart.join(' ')) || foldBrandAlias(brandPart.join(''))}/${stripModelIdentityTokens(tokens.slice(i)).join('')}`,
           );
       }
       return keys;

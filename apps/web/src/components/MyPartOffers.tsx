@@ -543,6 +543,11 @@ export function MyPartOffers() {
                   {t('viewOffer')}
                 </Link>
               ) : null}
+              {offer.status === 'suspended' ? (
+                <button type="button" disabled={busy} onClick={() => act(offer, 'submit')}>
+                  {busy ? t('actionBusy') : t('reviewAgain')}
+                </button>
+              ) : null}
               {offer.status === 'draft' ? (
                 <button type="button" disabled={busy} onClick={() => act(offer, 'submit')}>
                   {busy ? t('actionBusy') : t('submitReview')}

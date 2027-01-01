@@ -25,9 +25,11 @@ const base = apiBase;
 // a plain-http origin (WebKit does; Chromium treats localhost as trustworthy) then never
 // presents the session, so the login bounces back to the login page.
 const secure = () =>
-  process.env.COOKIE_SECURE !== undefined
-    ? process.env.COOKIE_SECURE !== 'false'
-    : (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
+  (process.env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production'
+    ? true
+    : process.env.COOKIE_SECURE !== undefined
+      ? process.env.COOKIE_SECURE !== 'false'
+      : (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 
 export async function setSessionCookies(access: string, refresh: string | null) {
   const jar = await cookies();

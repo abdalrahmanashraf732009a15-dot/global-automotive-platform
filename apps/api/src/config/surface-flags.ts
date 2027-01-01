@@ -130,6 +130,9 @@ export function requireSurfaceOpen(surface: SurfaceName, env: FlagEnv = process.
  * is reachable by other people, so `off` must really keep docs off there.
  */
 export function openApiDocsShouldMount(mode: string, env: FlagEnv = process.env): boolean {
+  /* A leaked OPENAPI_DOCS=public from another environment must not mount
+     Swagger in production: hard-closed there like the other surfaces. */
+  if (isProductionDeployment(env)) return false;
   if (mode === 'public') return true;
   return !isProductionDeployment(env) && !isDeclaredReviewDeployment(env);
 }

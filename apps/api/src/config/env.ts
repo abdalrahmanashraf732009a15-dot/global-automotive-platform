@@ -194,7 +194,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       .map((s) => s.trim())
       .filter(Boolean),
     jwtAccessSecret: secret,
-    cookieSecure: env.COOKIE_SECURE !== 'false',
+    /* COOKIE_SECURE=false is for local/CI http runs; on a real production
+       deployment it must not strip Secure from session cookies. */
+    cookieSecure:
+      env.COOKIE_SECURE !== 'false' || (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production',
     accessTtlSeconds: 15 * 60,
     refreshTtlDays: 30,
     rateLimitPerMinute: intAtLeast('RATE_LIMIT_PER_MINUTE', env.RATE_LIMIT_PER_MINUTE, 60, 1),

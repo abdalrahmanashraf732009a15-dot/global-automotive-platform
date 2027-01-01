@@ -264,8 +264,15 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
  *  up to the API's 2000). A fixed 700 left a `minPower=1500` link with the
  *  thumb pinned at the end under a "1500+" label, and the first drag silently
  *  rewrote the filter to 700. */
-export function powerSliderCeiling(minPower: number): number {
-  return Math.max(700, Math.ceil(minPower / 10) * 10);
+export function powerSliderCeiling(minPower: number, facetMaxPower?: number | null): number {
+  /* The catalogue's real maximum power is the ceiling when facets know
+     it: a fixed 700 hid stronger cars from the slider and left a dead
+     range when the catalogue topped out lower. */
+  const facetCeiling =
+    facetMaxPower != null && Number.isFinite(facetMaxPower) && facetMaxPower > 0
+      ? Math.ceil(facetMaxPower / 10) * 10
+      : 700;
+  return Math.max(facetCeiling, Math.ceil(minPower / 10) * 10);
 }
 
 /** How many gearbox values the rail shows before it is expanded. */

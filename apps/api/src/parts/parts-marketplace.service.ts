@@ -1212,6 +1212,11 @@ export class PartsMarketplaceService implements OnModuleInit {
   async submitForReview(userId: string, offerId: string) {
     const gate = await this.moderation.gate(userId, 'offer');
     const offer = await this.ownOffer(userId, offerId);
+    if (offer.seller_status === 'suspended')
+      throw new ForbiddenException({
+        code: 'DEALER_SUSPENDED',
+        message: 'A suspended dealer cannot submit offers for review',
+      });
     if (!canTransition(offer.status, 'in_review'))
       throw new BadRequestException(`cannot submit from ${offer.status}`);
     const errors = await this.storedSubmissionErrors(

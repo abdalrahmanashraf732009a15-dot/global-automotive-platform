@@ -38,8 +38,51 @@ const CORPORATE = new Set([
   'trucks',
 ]);
 
+/* Cyrillic/Greek letters that look exactly like Latin ones («Оptra» with
+   a Cyrillic О) are the same spelling to a reader; dropping them let a
+   held model escape and a duplicate model seed. Fold the lookalikes. */
+const HOMOGLYPHS = {
+  а: 'a',
+  е: 'e',
+  о: 'o',
+  р: 'p',
+  с: 'c',
+  у: 'y',
+  х: 'x',
+  к: 'k',
+  м: 'm',
+  н: 'h',
+  т: 't',
+  в: 'b',
+  ѕ: 's',
+  і: 'i',
+  ј: 'j',
+  һ: 'h',
+  ԁ: 'd',
+  α: 'a',
+  β: 'b',
+  ε: 'e',
+  η: 'n',
+  ι: 'i',
+  κ: 'k',
+  μ: 'u',
+  ν: 'v',
+  ο: 'o',
+  ρ: 'p',
+  τ: 't',
+  υ: 'u',
+  χ: 'x',
+  ω: 'w',
+};
+export function foldHomoglyphs(value) {
+  return String(value ?? '').replace(
+    /[аеорсухкмнтвѕіјһԁαβηικμνορτυχὠω]/gi,
+    (ch) => HOMOGLYPHS[ch.toLowerCase()] ?? ch,
+  );
+}
+
 function tokens(value) {
-  return String(value ?? '')
+  return foldHomoglyphs(value)
     .normalize('NFKD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
@@ -48,20 +91,25 @@ function tokens(value) {
 }
 
 function arabicKey(value) {
-  return String(value ?? '')
-    .normalize('NFKD')
-    .replace(/[ً-ٰٟـ]/g, '')
-    .replace(/[أإآ]/g, 'ا')
-    .replace(/ة/g, 'ه')
-    .replace(/ى/g, 'ي')
-    .replace(/ؤ/g, 'و')
-    .replace(/ئ/g, 'ي')
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
-    .toLowerCase()
-    .split(/[^a-z0-9؀-ۿ]+/)
-    .filter(Boolean)
-    .join('');
+  return (
+    String(value ?? '')
+      .normalize('NFKD')
+      .replace(/[ً-ٰٟـ]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+      .toLowerCase()
+      .split(/[^a-z0-9؀-ۿ]+/)
+      .filter(Boolean)
+      /* «الاوبترا» is «أوبترا» with the definite article, not a second
+       model escaping the hold. */
+      .map((token) => (token.length > 4 && token.startsWith('ال') ? token.slice(2) : token))
+      .join('')
+  );
 }
 
 /* Brand spellings that are the same maker, not a second brand: a held
@@ -92,6 +140,46 @@ const BRAND_AR_NAMES = new Map([
   ['isuzu', ['ايسوزو', 'اسوزو']],
   ['volkswagen', ['فولكس فاجن', 'فولكس واجن']],
   ['mercedesbenz', ['مرسيدس', 'مرسيدس بنز']],
+  ['toyota', ['تويوتا']],
+  ['hyundai', ['هيونداي']],
+  ['kia', ['كيا']],
+  ['nissan', ['نيسان']],
+  ['honda', ['هوندا']],
+  ['ford', ['فورد']],
+  ['bmw', ['بي ام دبليو', 'بي إم دبليو']],
+  ['audi', ['اودي', 'أودي']],
+  ['peugeot', ['بيجو']],
+  ['renault', ['رينو']],
+  ['fiat', ['فيات']],
+  ['opel', ['اوبل', 'أوبل']],
+  ['skoda', ['سكودا']],
+  ['seat', ['سيات']],
+  ['suzuki', ['سوزوكي']],
+  ['mazda', ['مازدا']],
+  ['subaru', ['سوبارو']],
+  ['lexus', ['لكزس']],
+  ['jeep', ['جيب']],
+  ['dodge', ['دودج']],
+  ['gmc', ['جي ام سي']],
+  ['cadillac', ['كاديلاك']],
+  ['landrover', ['لاند روفر']],
+  ['porsche', ['بورش', 'بورشه']],
+  ['volvo', ['فولفو']],
+  ['jaguar', ['جاكوار']],
+  ['mg', ['ام جي']],
+  ['geely', ['جيلي']],
+  ['changan', ['شانجان', 'تشانجان']],
+  ['chery', ['شيري']],
+  ['haval', ['هافال']],
+  ['tesla', ['تسلا']],
+  ['citroen', ['سيتروين']],
+  ['dacia', ['داسيا']],
+  ['infiniti', ['انفينيتي', 'إنفينيتي']],
+  ['acura', ['اكيورا']],
+  ['buick', ['بيويك']],
+  ['lincoln', ['لينكولن']],
+  ['mini', ['ميني']],
+  ['alpine', ['البين']],
 ]);
 
 const KNOWN_BRAND_KEYS = new Set([
@@ -108,12 +196,19 @@ const KNOWN_BRAND_KEYS = new Set([
  * like Łódź is never degraded by this table.
  */
 export function knownBrandKey(brand) {
-  const latin = foldBrandAlias(
-    tokens(brand)
-      .filter((token) => !CORPORATE.has(token))
-      .join(''),
-  );
+  const brandTokens = tokens(brand).filter((token) => !CORPORATE.has(token));
+  const latin = foldBrandAlias(brandTokens.join(''));
   if (latin && KNOWN_BRAND_KEYS.has(latin)) return latin;
+  /* A parent-company spelling («GM Chevrolet», «Chevrolet GM»,
+     «Dodge Ram») is the same brand, not a second row splitting the
+     pool/export or letting a held model escape: a known brand as the
+     trailing or leading token sequence wins. */
+  for (let i = 1; i < brandTokens.length; i++) {
+    const tail = foldBrandAlias(brandTokens.slice(i).join(''));
+    if (KNOWN_BRAND_KEYS.has(tail)) return tail;
+    const head = foldBrandAlias(brandTokens.slice(0, i).join(''));
+    if (KNOWN_BRAND_KEYS.has(head)) return head;
+  }
   const ar = arabicKey(brand);
   for (const [key, names] of BRAND_AR_NAMES) {
     if (names.some((name) => arabicKey(name) === ar)) return key;
@@ -325,7 +420,33 @@ export function brandMatchesPending(make, pendingMakeKey) {
 
 /* A qualifier before the held name («New Optra», «2024 Optra») is the
    held model with a marketing/year prefix, exactly like a suffix. */
-const MODEL_QUALIFIERS = new Set(['new', 'all', 'next', 'generation', 'gen', 'my']);
+const MODEL_QUALIFIERS = new Set(['new', 'all', 'next', 'generation', 'gen', 'my', 'the']);
+/* Body variants are configurations of one model, never a second
+   distinct model: «Corolla Sedan» beside «Corolla» must collide in
+   pool/export identity instead of inflating the 595/2000 count. A
+   lone body word («Pickup», «Van») is a model name and stays. */
+const MODEL_BODY_SUFFIXES = new Set([
+  'sedan',
+  'hatchback',
+  'wagon',
+  'estate',
+  'coupe',
+  'convertible',
+  'cabriolet',
+  'roadster',
+  'liftback',
+  'fastback',
+  'suv',
+  'crossover',
+  'minivan',
+  'saloon',
+]);
+export function stripModelIdentityTokens(modelTokens) {
+  let rest = stripModelQualifiers(modelTokens);
+  while (rest.length > 1 && MODEL_BODY_SUFFIXES.has(rest[rest.length - 1]))
+    rest = rest.slice(0, -1);
+  return rest;
+}
 function stripModelQualifiers(modelTokens) {
   let rest = modelTokens;
   while (rest.length > 1 && (MODEL_QUALIFIERS.has(rest[0]) || /^(19|20)\d{2}$/.test(rest[0])))

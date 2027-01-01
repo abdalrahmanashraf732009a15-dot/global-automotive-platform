@@ -60,6 +60,7 @@ export function SearchAutocomplete({
   clearInputLabel = '',
   removeRecentLabel = '',
   keyboardHintsLabel = '',
+  noSuggestionsLabel = '',
 }: {
   id: string;
   name?: string;
@@ -76,6 +77,7 @@ export function SearchAutocomplete({
   clearInputLabel?: string;
   removeRecentLabel?: string;
   keyboardHintsLabel?: string;
+  noSuggestionsLabel?: string;
 }) {
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   /* Recent searches are scoped: a parts query («بوجيهات») must not surface
@@ -218,6 +220,10 @@ export function SearchAutocomplete({
   }, [suggestions, value, recent]);
 
   const visible = open && matches.length > 0;
+  /* Typing with no match used to close the list silently, leaving the
+     visitor unsure whether search worked at all (design 11). */
+  const showNoSuggestions =
+    open && hydrated && value.trim().length > 0 && !matches.length && !!noSuggestionsLabel;
 
   function choose(suggestion: SearchSuggestion) {
     remember(suggestion.value, suggestion.href);
@@ -311,6 +317,11 @@ export function SearchAutocomplete({
               <option key={`${suggestion.group}-${suggestion.value}`} value={suggestion.value} />
             ))}
         </datalist>
+      ) : null}
+      {showNoSuggestions ? (
+        <span className="search-suggestions" role="status">
+          <span className="search-suggestion-heading">{noSuggestionsLabel}</span>
+        </span>
       ) : null}
       {visible ? (
         <span className="search-suggestions" id={listId} role="listbox">

@@ -21,6 +21,8 @@
 import { createHash } from 'node:crypto';
 import {
   foldBrandAlias,
+  foldHomoglyphs,
+  stripModelIdentityTokens,
   gluedBrandRest,
   knownBrandKey,
   stripBrandPrefixTokens,
@@ -97,7 +99,7 @@ export const LIVE_ALIASES_QUERY = `
    though the 0064 database function (mirrored by normalizeModelAlias below
    for the stored field) keeps them apart. */
 export function normalizeIdentityKey(raw) {
-  return String(raw ?? '')
+  return foldHomoglyphs(raw)
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[ً-ٰٟ]/g, '')
@@ -172,17 +174,21 @@ function identityKeys(value, brand, brandSlug) {
   let qualified = tokens;
   while (
     qualified.length > 1 &&
-    (['new', 'all', 'next', 'generation', 'gen', 'my'].includes(qualified[0]) ||
+    (['new', 'all', 'next', 'generation', 'gen', 'my', 'the'].includes(qualified[0]) ||
       /^(19|20)\d{2}$/.test(qualified[0]))
   )
     qualified = qualified.slice(1);
   if (qualified.length && qualified.length < tokens.length) keys.add(qualified.join(''));
+  const bodiless = stripModelIdentityTokens(qualified);
+  if (bodiless.length && bodiless.length < qualified.length) keys.add(bodiless.join(''));
   for (const brandValue of [brand, brandSlug]) {
     /* Every brand spelling strips: «Chevy Cruze»/«chevy-cruze» under
        Chevrolet is Cruze, so it collides with the branded spelling
        instead of passing as a second live model. */
     const rest = stripBrandPrefixTokens(tokens, brandValue, identityTokens);
     if (rest.length && rest.length < tokens.length) keys.add(rest.join(''));
+    const restBodiless = stripModelIdentityTokens(rest);
+    if (restBodiless.length && restBodiless.length < rest.length) keys.add(restBodiless.join(''));
     const glued = gluedBrandRest(normalizeIdentityKey(value), brandValue);
     if (glued) keys.add(glued);
   }

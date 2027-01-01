@@ -602,3 +602,26 @@ test('pool identity fields cannot smuggle a held model', () => {
     assert.throws(() => orderCandidatePool([held], 1), /pending model candidate is held/);
   }
 });
+
+test('parent brand, Arabic brand, article and body variant do not inflate the pool', () => {
+  for (const pair of [
+    [
+      candidate('Cruze', dims(), { brand: 'Chevrolet' }),
+      candidate('Cruze', dims(), { brand: 'GM Chevrolet' }),
+    ],
+    [
+      candidate('Corolla', dims(), { brand: 'Toyota' }),
+      candidate('Corolla', dims(), { brand: 'تويوتا' }),
+    ],
+    [
+      candidate('Corolla', dims(), { brand: 'Toyota' }),
+      candidate('The Corolla', dims(), { brand: 'Toyota' }),
+    ],
+    [
+      candidate('Corolla', dims(), { brand: 'Toyota' }),
+      candidate('Corolla Sedan', dims(), { brand: 'Toyota' }),
+    ],
+  ]) {
+    assert.throws(() => orderCandidatePool(pair), /duplicate candidate identity/);
+  }
+});

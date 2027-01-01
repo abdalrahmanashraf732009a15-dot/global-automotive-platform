@@ -70,7 +70,7 @@ type Props = {
   completeness?: CompletenessMap;
 };
 
-/** The power slider's ceiling is `powerSliderCeiling(filters.minPower)`,
+/** The power slider's ceiling is `powerSliderCeiling(filters.minPower, facets.maxPower)`,
  *  computed where the slider renders: the label under the rail reads the same
  *  number, so a slider that moves cannot disagree with the text beside it,
  *  and a minimum past the usual ceiling stays reachable instead of pinned. */
@@ -152,7 +152,7 @@ export function CarsBrowser({
 
   const pages = Math.max(1, Math.ceil(total / CATALOGUE_PAGE_SIZE));
   const current = Math.min(filters.page, pages);
-  const maxPower = powerSliderCeiling(filters.minPower);
+  const maxPower = powerSliderCeiling(filters.minPower, facets.maxPower);
 
   /* The badge counts every filter the URL carries, not a subset of them. */
   const activeFilters =
@@ -313,6 +313,7 @@ export function CarsBrowser({
               clearInputLabel={ui('clearSearchInput')}
               removeRecentLabel={ui('removeRecentSearch')}
               keyboardHintsLabel={ui('searchKeyboardHints')}
+              noSuggestionsLabel={ui('searchNoSuggestions')}
             />
           </label>
           <button type="submit" className="btn primary cat-search-go">

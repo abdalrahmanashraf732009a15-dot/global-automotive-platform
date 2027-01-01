@@ -1366,3 +1366,25 @@ visual/moderation preview, the actual 595 export, partial designs
 09/10/15, absent designs 02/13, newsletter ownership proof, fitment
 staging provenance, and reviewer merge/publish approval. No batch 184,
 no pending-ten import, no merge/publish.
+
+Next batch (after `72b1985b`): Swagger hard-closed in production even with
+a leaked `OPENAPI_DOCS=public`; `COOKIE_SECURE=false` cannot strip Secure
+on a real production deployment (API and web); a suspended dealer cannot
+submit offers for review; a cancelled newsletter address is never
+reactivated without ownership proof. Identity: the held ten hold under
+«The Optra», «الاوبترا» and homoglyph spellings («Оptra»), and under a
+parent-company suffix («Chevrolet GM»); «GM Chevrolet» and Arabic brand
+spellings (تويوتا and the common makers) fold to one brand in pool,
+manufacturer and export identity; «The Corolla» and body variants
+(«Corolla Sedan») collide with the base model instead of inflating the
+595/2000 count. Approved designs: suspended offer can be resubmitted
+from «عروضي» (03); parts search cards show no-visible-number, photo
+count and expiry from data already returned (05); catalogue power slider
+ceiling comes from facets' real maximum (01); instant search shows a
+no-suggestions row instead of closing silently (11); offer-report queue
+shows who resolved it (16). Still open: exact-head CI, publishing
+settings and client-IP edge behaviour, production facts, migrations
+0055-0073, GLB disposition, visual/moderation preview, the actual 595
+export, partial designs 09/10/15, absent designs 02/13, fitment staging
+provenance, and reviewer merge/publish approval. No batch 184, no
+pending-ten import, no merge/publish.

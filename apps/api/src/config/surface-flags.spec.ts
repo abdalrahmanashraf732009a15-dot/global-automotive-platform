@@ -95,6 +95,7 @@ describe('surface flags (branch review, production closed)', () => {
     expect(openApiDocsShouldMount('off', { GAP_PHASE: 'private' })).toBe(false);
     expect(openApiDocsShouldMount('public', { VERCEL_ENV: 'preview' })).toBe(true);
     expect(openApiDocsShouldMount('off', { VERCEL_ENV: 'production' })).toBe(false);
+    expect(openApiDocsShouldMount('public', { VERCEL_ENV: 'production' })).toBe(false);
   });
 
   it('refuse with a named code while closed', () => {

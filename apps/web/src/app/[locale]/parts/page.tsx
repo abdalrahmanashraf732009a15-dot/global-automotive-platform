@@ -226,6 +226,7 @@ export default async function PartsPage({
               clearInputLabel={ui('clearSearchInput')}
               removeRecentLabel={ui('removeRecentSearch')}
               keyboardHintsLabel={ui('searchKeyboardHints')}
+              noSuggestionsLabel={ui('searchNoSuggestions')}
               partLabel={ui('searchPart')}
             />
           </label>
@@ -301,7 +302,20 @@ export default async function PartsPage({
                       {offer.delivery_available ? ` · ${market('delivery')}` : ''}
                       {offer.pickup_available ? ` · ${market('pickup')}` : ''}
                       {offer.warranty ? ` · ${market('warranty')}: ${offer.warranty}` : ''} ·{' '}
-                      {offer.manufacturer_number ?? offer.oem_number} · {offer.city} ·{' '}
+                      {offer.manufacturer_number ??
+                        offer.oem_number ??
+                        (offer.no_visible_number ? market('noVisibleNumber') : '')}{' '}
+                      · {offer.city} ·{' '}
+                      {Number(offer.photo_count ?? 0) > 0
+                        ? `${market('photoCount', { count: Number(offer.photo_count) })} · `
+                        : ''}
+                      {offer.expires_at
+                        ? `${market('expiresOn', {
+                            date: new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', {
+                              dateStyle: 'medium',
+                            }).format(new Date(offer.expires_at)),
+                          })} · `
+                        : ''}
                       <strong>
                         {formatPriceAmount(offer.price_amount, locale)}{' '}
                         {offer.currency_code === 'EGP'

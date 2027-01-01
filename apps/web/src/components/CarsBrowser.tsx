@@ -845,7 +845,7 @@ export function CarsBrowser({
           ) : (
             <>
               <ul className="vehgrid cat-grid">
-                {items.map((item) => {
+                {items.map((item, index) => {
                   const selected = tray.some((entry) => entry.id === item.id);
                   return (
                     <VehicleCard
@@ -853,6 +853,7 @@ export function CarsBrowser({
                       locale={locale}
                       item={item}
                       displayed={displayed}
+                      priority={index === 0}
                       compare={{
                         selected,
                         disabled: !selected && tray.length >= MAX_COMPARE_CARS,

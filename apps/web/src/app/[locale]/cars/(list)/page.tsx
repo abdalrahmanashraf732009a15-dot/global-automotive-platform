@@ -5,7 +5,7 @@ import CarsBrowser from '@/components/CarsBrowser';
 import { ApiTimeoutError, getCatalogueFacets, queryVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { displayState } from '@/lib/image-display-db';
-import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { ASSET_CARS, isDisplayed, NO_DISPLAY_STATE } from '@/lib/image-display';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { facetsFromApi, type Facets } from '@/lib/facets';
@@ -68,7 +68,10 @@ export default async function Cars({
   const states = await getTranslations('states');
   /* The API is the source of truth. When it cannot answer, the page says so; it
      does not fall back to a shipped file, and it does not filter a list here. */
-  const display = await displayState();
+  /* Started now, awaited with the facets below: the display decision and the
+     filter list are independent, and serialising them put both round trips
+     in front of the first paint. */
+  const displayPromise = displayState();
   let items: ReturnType<typeof toCatalogueItem>[] = [];
   let total = 0;
   let facets: Facets = NO_FACETS;
@@ -81,8 +84,14 @@ export default async function Cars({
   /* Read before the requests: if they fail, the retry below carries this exact
      query back instead of dropping the visitor into the unfiltered catalogue. */
   const rawParams = await searchParams;
+  let display = NO_DISPLAY_STATE;
   try {
-    facets = facetsFromApi(await getCatalogueFacets());
+    const [displayStateValue, facetsAnswer] = await Promise.all([
+      displayPromise,
+      getCatalogueFacets(),
+    ]);
+    display = displayStateValue;
+    facets = facetsFromApi(facetsAnswer);
     const parsed = parseCatalogueFilters(rawParams, facets.makes);
     filters = parsed.filters;
     make = parsed.make;

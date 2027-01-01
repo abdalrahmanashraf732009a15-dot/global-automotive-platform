@@ -6,9 +6,11 @@
 // without those rights. Annotations are readable through the public
 // check-runs API, so the failing names and numbers travel with the check.
 //
-// What may leave the runner: test titles, file paths, and measured
-// numbers only. No assertion messages, no page content, no cookies, no
-// traces - the repository is public. This script never changes a verdict:
+// What may leave the runner: test titles, file paths, measured numbers,
+// and a narrow failure fingerprint (HTTP status pair, matcher name, and
+// the expected/received values truncated) - never a whole assertion
+// message, page content, cookies, or traces. The repository is public.
+// This script never changes a verdict:
 // it runs after a failure and always exits 0, so it can neither turn a
 // red job green nor a green job red.
 //
@@ -32,6 +34,27 @@ function relative(path) {
   return at === -1 ? String(path) : String(path).slice(at + marker.length);
 }
 
+/* The shape of a failure without its payload: which status came back, which
+   matcher refused, and the two compared values cut short. Enough to tell
+   "search returned nothing" from "search returned 500" without publishing
+   the response body a message may quote. */
+export function fingerprint(messages) {
+  const text = (messages ?? []).join('\n').replace(/\[[0-9;]*m/g, '');
+  const parts = [];
+  const status = text.match(/expected (\d{3})[^,\n]*, got (\d{3})/);
+  if (status) parts.push(`expected HTTP ${status[1]}, got ${status[2]}`);
+  const matcher = text.match(/expect\(received\)\.(\w+)/);
+  if (matcher) parts.push(`matcher ${matcher[1]}`);
+  const compared = text.match(/Expected: ([^\n]+)\n\s*Received: ([^\n]+)/);
+  if (compared) {
+    const cut = (v) => (v.length > 80 ? `${v.slice(0, 80)}…` : v);
+    parts.push(`expected ${cut(compared[1].trim())}, received ${cut(compared[2].trim())}`);
+  }
+  const length = text.match(/Expected length: (\d+)\n\s*Received length: (\d+)/);
+  if (length) parts.push(`expected length ${length[1]}, received length ${length[2]}`);
+  return parts.length ? ` [${parts.join('; ')}]` : '';
+}
+
 export function jestFailures(report) {
   const out = [];
   for (const suite of report.testResults ?? []) {
@@ -42,7 +65,9 @@ export function jestFailures(report) {
       out.push(`suite failed to run: ${relative(suite.name)}`);
     }
     for (const t of suite.assertionResults ?? []) {
-      if (t.status === 'failed') out.push(`${relative(suite.name)} :: ${t.fullName}`);
+      if (t.status === 'failed') {
+        out.push(`${relative(suite.name)} :: ${t.fullName}${fingerprint(t.failureMessages)}`);
+      }
     }
   }
   if (

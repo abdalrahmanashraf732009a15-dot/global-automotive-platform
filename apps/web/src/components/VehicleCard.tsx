@@ -21,9 +21,13 @@ export function VehicleCard({
   item: v,
   displayed,
   compare,
+  priority = false,
 }: {
   locale: string;
   item: CatalogueItem;
+  /** The first card a visitor sees: its picture is the page's LCP element,
+   *  so it loads eagerly at high priority instead of lazily like the rest. */
+  priority?: boolean;
   /** Whether the record allows the catalogue's pictures (order 027): the page
    *  hands the card its decision instead of the record it was decided from. */
   displayed: boolean;
@@ -55,6 +59,7 @@ export function VehicleCard({
         <VehiclePhoto
           assetId={ASSET_CARS}
           displayed={displayed}
+          priority={priority}
           photo={v.photo ?? null}
           alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
           make={v.make}

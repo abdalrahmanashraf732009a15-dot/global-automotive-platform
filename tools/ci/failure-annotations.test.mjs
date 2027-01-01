@@ -12,7 +12,11 @@ test('jest: names failed tests and suites that never ran, nothing else', () => {
         status: 'failed',
         assertionResults: [
           { fullName: 'a works', status: 'passed' },
-          { fullName: 'a breaks', status: 'failed', failureMessages: ['secret detail'] },
+          {
+            fullName: 'a breaks',
+            status: 'failed',
+            failureMessages: ['expected 200 "OK", got 500 "Internal Server Error"\nsecret detail'],
+          },
         ],
       },
       {
@@ -23,7 +27,7 @@ test('jest: names failed tests and suites that never ran, nothing else', () => {
     ],
   });
   assert.deepEqual(out, [
-    'apps/api/test/a.spec.ts :: a breaks',
+    'apps/api/test/a.spec.ts :: a breaks [expected HTTP 200, got 500]',
     'suite failed to run: apps/api/test/b.spec.ts',
   ]);
   assert.ok(!out.join(' ').includes('secret'));

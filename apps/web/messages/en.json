@@ -58,7 +58,8 @@
     "compareClear": "Clear selection",
     "compareNow": "Compare now",
     "compareNeedTwo": "Choose at least two cars to start comparing",
-    "compareFull": "Compare up to 4 cars"
+    "compareFull": "Compare up to 4 cars",
+    "compareAddCar": "Add a car"
   },
   "search": {
     "title": "Advanced search",
@@ -1994,7 +1995,8 @@
         "compareClear": "Clear selection",
         "compareAddCar": "Add a car",
         "compareNow": "Compare now",
-        "forbidden": "The garage is not available to your account on this deployment."
+        "forbidden": "The garage is not available to your account on this deployment.",
+        "compareNeedOne": "Choose at least one more car to start comparing."
       }
     },
     "account": {

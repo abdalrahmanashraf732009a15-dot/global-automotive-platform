@@ -13,6 +13,8 @@
  * path rather than carry a second copy of it. Types live in `model-lookup.d.ts`.
  */
 
+import { stripBrandPrefixTokens } from '../../packages/db/scripts/lib/pending-models.mjs';
+
 export const MAKE_MISMATCH = 'make_mismatch';
 
 /**
@@ -99,17 +101,11 @@ export function normalizeModelIdentity(value) {
    MG5 under MG keeps its name. */
 function identityVariants(value, brandName) {
   const variants = new Set([normalizeModelIdentity(value)]);
-  const brandTokens = identityTokens(brandName).filter((token) => !CORPORATE_SUFFIXES.has(token));
+  /* Every brand spelling strips: «Chevy Optra» under Chevrolet resolves
+     to the existing Optra row instead of seeding a second model. */
   const tokens = identityTokens(value);
-  if (
-    brandTokens.length &&
-    tokens.length > brandTokens.length &&
-    brandTokens.every((token, i) => tokens[i] === token)
-  ) {
-    let rest = tokens.slice(brandTokens.length);
-    while (rest.length > 1 && CORPORATE_SUFFIXES.has(rest[0])) rest = rest.slice(1);
-    variants.add(rest.join(''));
-  }
+  const rest = stripBrandPrefixTokens(tokens, brandName, identityTokens);
+  if (rest.length && rest.length < tokens.length) variants.add(rest.join(''));
   return [...variants].filter(Boolean);
 }
 

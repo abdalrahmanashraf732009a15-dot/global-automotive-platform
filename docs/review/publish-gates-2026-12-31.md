@@ -1197,3 +1197,33 @@ disposition, visual/moderation preview, the actual 595 export, partial
 designs 09/10/15, absent designs 02/13, newsletter ownership proof, fitment
 staging provenance, and reviewer merge/publish approval. No batch 184, no
 pending-ten import, no merge/publish.
+
+Next batch (after `8ff6c946`): an unqualified dealer claim no longer
+completes another dealer's stored submission/approval gate — the stored
+check counts only reviewed/OEM, the seller's own authored or
+source-documented claim, or a qualified claim, so a pending dealer's
+draft write on the shared definition cannot publish another dealer's
+offer with no declared fitment (unreviewed compatibility still never
+displays as confirmed or passes the car filter, approval, completeness
+or ranking); re-declaring an unqualified unsourced claim adopts its
+attribution. Brand-prefix identity is unified in pending-models:
+alias (Chevy/VW/Mercedes), Arabic (شيفروليه) and glued
+(«ChevroletOptra», «RamVan») brand spellings strip in the pending hold,
+candidate pool, 595 export, manufacturer batch and ingestion lookup, an
+Arabic brand pairs with a Latin held model, and a brandless held name
+(«Optra», «أوبترا», «Van», slug «optra», unbranded alias) is held in the
+pool instead of counted toward the need. Approved designs: the studio
+stage is no longer crushed by the panel offset on mobile (14/15),
+studio option search folds Arabic, the design summary carries one row
+per category with edit, and the cabin ambient strip draws the chosen
+lighting colour (15); catalogue compare chips carry trim and empty
+add-slots, and the garage tray always shows with empty slots and a
+one-car message (10); community create-post hides «add photo» once a
+photo is chosen, clears alt text on remove/replace/draft-delete, and a
+publish retry reuses the uploaded photo URL instead of orphaning a
+copy (09). Still open: exact-head CI, publishing settings and
+client-IP edge behaviour, production facts, migrations 0055-0073, GLB
+disposition, visual/moderation preview, the actual 595 export, partial
+designs 09/10/15, absent designs 02/13, newsletter ownership proof,
+fitment staging provenance, and reviewer merge/publish approval. No
+batch 184, no pending-ten import, no merge/publish.

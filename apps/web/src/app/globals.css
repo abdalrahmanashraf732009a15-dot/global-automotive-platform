@@ -10453,6 +10453,12 @@ body:has(.studio-approved) {
     padding: 16px 16px 8px;
     align-items: flex-start;
   }
+  /* Same specificity as the desktop offset: on mobile the panel is a
+     full-width bottom sheet, so the 364px left offset would crush the
+     car to a sliver at 390px. */
+  .studio-approved-stage.is-panel-open {
+    padding-left: 16px;
+  }
   .studio-panel {
     left: 0;
     right: 0;

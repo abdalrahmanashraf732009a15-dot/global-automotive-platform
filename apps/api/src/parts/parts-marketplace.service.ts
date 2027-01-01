@@ -843,18 +843,32 @@ export class PartsMarketplaceService implements OnModuleInit {
               LIMIT 1
            ), updated AS (
              UPDATE part_fitments f
-                SET source_note = $11, source_note_by_user_id = $13,
-                    created_by_user_id = COALESCE(f.created_by_user_id, $13),
+                SET source_note = CASE WHEN $11::text IS NOT NULL AND btrim($11::text) <> ''
+                                       THEN $11 ELSE f.source_note END,
+                    source_note_by_user_id = CASE WHEN $11::text IS NOT NULL AND btrim($11::text) <> ''
+                                                  THEN $13 ELSE f.source_note_by_user_id END,
+                    /* Re-declaring an unqualified claim adopts it: the
+                       claim becomes this dealer's own «غير مراجع»
+                       declaration instead of staying a pending dealer's
+                       write that completes nobody's gate. A qualified
+                       claim keeps its author. */
+                    created_by_user_id = CASE WHEN NOT ${qualifiedClaimExpr('f')}
+                                              THEN $13
+                                              ELSE COALESCE(f.created_by_user_id, $13) END,
                     updated_at = now()
                FROM existing e
               WHERE f.id = e.id AND e.trust_level = 'dealer_claim' AND $12::boolean
                 /* Fill an empty source, or re-declare an unattributed legacy
                    claim (adopting its attribution); never overwrite another
-                   dealer's attributed source note. */
-                AND ((f.source_note IS NULL OR btrim(f.source_note) = '')
-                     OR f.created_by_user_id IS NULL
-                     OR f.source_note_by_user_id IS NULL)
-                AND $11::text IS NOT NULL AND btrim($11::text) <> ''
+                   dealer's attributed source note. With no source stated,
+                   only an unqualified, unsourced claim is adopted. */
+                AND ((($11::text IS NOT NULL AND btrim($11::text) <> '')
+                      AND ((f.source_note IS NULL OR btrim(f.source_note) = '')
+                           OR f.created_by_user_id IS NULL
+                           OR f.source_note_by_user_id IS NULL))
+                     OR (($11::text IS NULL OR btrim($11::text) = '')
+                         AND (f.source_note IS NULL OR btrim(f.source_note) = '')
+                         AND NOT ${qualifiedClaimExpr('f')}))
              RETURNING f.id
            )
            INSERT INTO part_fitments
@@ -980,8 +994,13 @@ export class PartsMarketplaceService implements OnModuleInit {
   /**
    * Re-run the full submission completeness check on stored data. A draft
    * may be incomplete by design; entering review and publishing may not.
-   * Fitments count as declared here whatever their trust state — the
-   * display gate for unreviewed compatibility is separate.
+   * A fitment counts as declared here when it is reviewed/OEM, this
+   * seller's own claim (authored or source-documented by them), or a
+   * qualified claim. Another dealer's unqualified «غير مراجع» write on
+   * the shared definition — a pending dealer's draft claim — completes
+   * nobody else's submission/approval gate: it is not shown as
+   * confirmed, does not satisfy the buyer filter, and must not pass
+   * this gate either.
    */
   private async storedSubmissionErrors(
     run: (sql: string, params: unknown[]) => Promise<Record<string, unknown>[]>,
@@ -999,13 +1018,18 @@ export class PartsMarketplaceService implements OnModuleInit {
                           'isExclusion', f.is_exclusion))
                         FROM part_fitments f
                        WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                         AND btrim(f.car_brand) <> '' AND btrim(f.car_model) <> ''),
+                         AND btrim(f.car_brand) <> '' AND btrim(f.car_model) <> ''
+                         AND (f.trust_level IN ('reviewed', 'oem')
+                              OR f.created_by_user_id = s.user_id
+                              OR f.source_note_by_user_id = s.user_id
+                              OR ${qualifiedClaimExpr('f')})),
                        '[]'::json) AS fitments,
               COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
                                         ORDER BY ph.sort_order)
                           FROM part_offer_photos ph WHERE ph.offer_id = o.id),
                        '[]'::json) AS photos
          FROM part_offers o JOIN part_definitions d ON d.id = o.definition_id
+         JOIN sellers s ON s.id = o.seller_id
         WHERE o.id = $1`,
       [offerId],
     );

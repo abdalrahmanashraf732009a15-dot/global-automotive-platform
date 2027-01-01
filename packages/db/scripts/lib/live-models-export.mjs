@@ -18,7 +18,7 @@
  * 0064 table is present and reported as absent when it is not — never
  * guessed.
  */
-import { foldBrandAlias } from './pending-models.mjs';
+import { foldBrandAlias, knownBrandKey, stripBrandPrefixTokens } from './pending-models.mjs';
 
 const modelColumns = (activeOnly) => `
   SELECT b.name AS brand_name, b.slug AS brand_slug,
@@ -148,7 +148,7 @@ function normalizeBrandIdentity(value) {
   const tokens = identityTokens(value).filter((token) => !CORPORATE_SUFFIXES.has(token));
   /* «Chevy» beside «Chevrolet» (likewise VW, Mercedes) is one brand, not a
      second row inflating the 61 or splitting a held model's identity. */
-  return foldBrandAlias(tokens.join('')) || normalizeIdentityKey(value);
+  return knownBrandKey(value) || foldBrandAlias(tokens.join('')) || normalizeIdentityKey(value);
 }
 
 /* "Toyota Corolla" and "Corolla" under Toyota are one matching identity,
@@ -158,18 +158,11 @@ function identityKeys(value, brand, brandSlug) {
   const tokens = identityTokens(value);
   const keys = new Set([normalizeIdentityKey(value)]);
   for (const brandValue of [brand, brandSlug]) {
-    const brandTokens = identityTokens(brandValue).filter(
-      (token) => !CORPORATE_SUFFIXES.has(token),
-    );
-    if (
-      brandTokens.length &&
-      tokens.length > brandTokens.length &&
-      brandTokens.every((token, i) => tokens[i] === token)
-    ) {
-      let rest = tokens.slice(brandTokens.length);
-      while (rest.length > 1 && CORPORATE_SUFFIXES.has(rest[0])) rest = rest.slice(1);
-      keys.add(rest.join(''));
-    }
+    /* Every brand spelling strips: «Chevy Cruze»/«chevy-cruze» under
+       Chevrolet is Cruze, so it collides with the branded spelling
+       instead of passing as a second live model. */
+    const rest = stripBrandPrefixTokens(tokens, brandValue, identityTokens);
+    if (rest.length && rest.length < tokens.length) keys.add(rest.join(''));
   }
   return [...keys].filter(Boolean);
 }

@@ -358,6 +358,13 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'COMMIT',
     ]);
     expect(calls[1].sql).toContain('FOR UPDATE OF o');
+    /* The stored completeness gate counts only reviewed/OEM, the
+       seller's own claim, or a qualified claim: another dealer's
+       unqualified «غير مراجع» write completes nobody's approval. */
+    expect(calls[2].sql).toContain('JOIN sellers s ON s.id = o.seller_id');
+    expect(calls[2].sql).toContain('f.created_by_user_id = s.user_id');
+    expect(calls[2].sql).toContain('f.source_note_by_user_id = s.user_id');
+    expect(calls[2].sql).toContain('cs.user_id = f.created_by_user_id');
     expect(calls[3].sql).toContain('SELECT url FROM part_offer_photos');
     expect(calls[6].sql).toContain('UPDATE part_fitments');
     /* Only the exact selected sourced fitment is raised; the rest stay «غير مراجع». */

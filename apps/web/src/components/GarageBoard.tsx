@@ -528,38 +528,37 @@ export function GarageBoard({
         </section>
       ) : null}
 
-      {data.vehicles.length || compareCars.length ? (
+      {/* Design 10: the tray is always present in the garage, with
+          empty add-slots at zero selection like at 1-3 cars. */}
+      {data ? (
         <section className="garage-compare-tray" aria-labelledby="garage-compare-title">
           <div>
             <h2 id="garage-compare-title">
               {L.compareTrayTitle} ({compareCars.length}/{MAX_COMPARE_CARS})
             </h2>
-            {compareCars.length ? (
-              <ul className="catalogue-compare-chips">
-                {compareCars.map((entry) => (
-                  <li key={entry.id}>
-                    <span dir="auto">{entry.label}</span>
-                    <button
-                      type="button"
-                      className="catalogue-compare-chip"
-                      aria-label={`${L.compareRemove}: ${entry.label}`}
-                      onClick={() => updateTray(toggleCompareTray(tray, entry))}
-                    >
-                      ×
-                    </button>
-                  </li>
-                ))}
-                {Array.from({ length: MAX_COMPARE_CARS - compareCars.length }, (_, i) => (
-                  <li key={`empty-${i}`}>
-                    <Link className="catalogue-compare-chip" href={`/${locale}/cars`}>
-                      {L.compareAddCar}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>{L.compareTrayEmpty}</p>
-            )}
+            <ul className="catalogue-compare-chips">
+              {compareCars.map((entry) => (
+                <li key={entry.id}>
+                  <span dir="auto">{entry.label}</span>
+                  <button
+                    type="button"
+                    className="catalogue-compare-chip"
+                    aria-label={`${L.compareRemove}: ${entry.label}`}
+                    onClick={() => updateTray(toggleCompareTray(tray, entry))}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+              {Array.from({ length: MAX_COMPARE_CARS - compareCars.length }, (_, i) => (
+                <li key={`empty-${i}`}>
+                  <Link className="catalogue-compare-chip" href={`/${locale}/cars`}>
+                    {L.compareAddCar}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {compareCars.length === 0 ? <p>{L.compareTrayEmpty}</p> : null}
           </div>
           <div className="garage-actions">
             {compareCars.length ? (
@@ -585,7 +584,7 @@ export function GarageBoard({
                 <button type="button" className="btn primary" disabled>
                   {L.compareNow}
                 </button>
-                {compareCars.length === 1 ? <p>{L.compareTrayEmpty}</p> : null}
+                {compareCars.length === 1 ? <p>{L.compareNeedOne}</p> : null}
               </>
             )}
           </div>

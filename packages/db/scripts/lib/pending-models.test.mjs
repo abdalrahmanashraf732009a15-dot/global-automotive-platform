@@ -58,3 +58,17 @@ test('Arabic spelling holds, paired with its brand', () => {
   assert.equal(isPendingModel('Hyundai', 'بون'), false);
   assert.equal(isPendingModel('Hyundai', 'كولت'), false);
 });
+
+test('brand prefix in alias, Arabic or glued spelling still holds', () => {
+  assert.equal(isPendingModel('Chevrolet', 'Chevy Optra'), true);
+  assert.equal(isPendingModel('Chevy', 'Chevrolet Optra'), true);
+  assert.equal(isPendingModel('Chevrolet', 'ChevroletOptra'), true);
+  assert.equal(isPendingModel('Chevrolet', 'ChevyOptra'), true);
+  assert.equal(isPendingModel('Chevrolet', 'شيفروليه أوبترا'), true);
+  assert.equal(isPendingModel('Ram', 'RamVan'), true);
+  /* Arabic brand with a Latin model name is the same pairing. */
+  assert.equal(isPendingModel('شيفروليه', 'Optra'), true);
+  /* Glued stripping is held-name-only: no general collapse. */
+  assert.equal(isPendingModel('Ram', 'Rampage'), false);
+  assert.equal(isPendingModel('Chevrolet', 'Cruze'), false);
+});

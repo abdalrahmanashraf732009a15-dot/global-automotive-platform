@@ -98,7 +98,7 @@ export function MyPartOffers() {
           : [];
         setError(
           details.length
-            ? `${t('incompleteOffer')}: ${details.join('، ')}`
+            ? `${t('incompleteOffer')}: ${new Intl.ListFormat(locale).format(details)}`
             : typeof body?.message === 'string' && body.message
               ? body.message
               : t('actionError'),

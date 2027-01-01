@@ -104,6 +104,9 @@ export function CommunityFeed({
   const [text, setText] = useState('');
   const [image, setImage] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
+  /* The uploaded URL for the current file: a publish retry after the
+     post create failed reuses it instead of storing an orphan copy. */
+  const [uploaded, setUploaded] = useState<{ file: File; url: string } | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [alt, setAlt] = useState('');
@@ -248,6 +251,10 @@ export function CommunityFeed({
     }
     setText('');
     setAlt('');
+    setAltOpen(false);
+    setImage(null);
+    setImageFile(null);
+    setUploaded(null);
     setDraftState(null);
   }
 
@@ -259,6 +266,14 @@ export function CommunityFeed({
     }
     const reader = new FileReader();
     reader.onload = () => {
+      /* A replaced photo must not inherit the previous photo's alt
+         text or uploaded URL. */
+      if (imageFile && imageFile !== file) {
+        setAlt('');
+        setAltOpen(false);
+        saveDraft(text, '');
+      }
+      setUploaded(null);
       setImage(String(reader.result));
       setImageFile(file);
       setError(null);
@@ -297,7 +312,9 @@ export function CommunityFeed({
         setError(L.communityActionError ?? null);
         return;
       }
-      if (imageFile) {
+      if (imageFile && uploaded?.file === imageFile) {
+        imageUrl = uploaded.url;
+      } else if (imageFile) {
         const form = new FormData();
         form.append('file', imageFile);
         const up = await fetch('/api/community/photos/upload', {
@@ -314,6 +331,7 @@ export function CommunityFeed({
           setError(L.communityActionError ?? null);
           return;
         }
+        setUploaded({ file: imageFile, url: imageUrl });
       }
       const res = await fetch('/api/community/posts', {
         method: 'POST',
@@ -354,6 +372,7 @@ export function CommunityFeed({
       setText('');
       setImage(null);
       setImageFile(null);
+      setUploaded(null);
       setAlt('');
       setAltOpen(false);
       if (row.status === 'held' || row.heldForReview) {
@@ -762,6 +781,10 @@ export function CommunityFeed({
                     onClick={() => {
                       setImage(null);
                       setImageFile(null);
+                      setUploaded(null);
+                      setAlt('');
+                      setAltOpen(false);
+                      saveDraft(text, '');
                     }}
                   >
                     ×
@@ -826,31 +849,36 @@ export function CommunityFeed({
                       e.target.value = '';
                     }}
                   />
-                  <button
-                    type="button"
-                    disabled={publishing}
-                    className="cm-add-photo"
-                    onClick={() => fileRef.current?.click()}
-                  >
-                    <svg
-                      className="ico"
-                      viewBox="0 0 24 24"
-                      width={20}
-                      height={20}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={1.7}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                      focusable="false"
+                  {/* One photo per post: with a photo chosen, replace and
+                      remove live in the preview; an «add» button here
+                      would silently replace it. */}
+                  {image ? null : (
+                    <button
+                      type="button"
+                      disabled={publishing}
+                      className="cm-add-photo"
+                      onClick={() => fileRef.current?.click()}
                     >
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <circle cx="9" cy="10" r="1.6" />
-                      <path d="m5 17 5-5 3 3 3-3 3 3" />
-                    </svg>
-                    {L.communityAddImage}
-                  </button>
+                      <svg
+                        className="ico"
+                        viewBox="0 0 24 24"
+                        width={20}
+                        height={20}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.7}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <circle cx="9" cy="10" r="1.6" />
+                        <path d="m5 17 5-5 3 3 3-3 3 3" />
+                      </svg>
+                      {L.communityAddImage}
+                    </button>
+                  )}
                 </>
               ) : null}
               {image && L.communityDraftPhotoNotSaved ? (

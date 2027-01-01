@@ -800,7 +800,9 @@ export function CarsBrowser({
                           updateTray(
                             toggleCompareTray(tray, {
                               id: item.id,
-                              label: [item.year, item.make, item.model].filter(Boolean).join(' '),
+                              label: [item.year, item.make, item.model, item.trim]
+                                .filter(Boolean)
+                                .join(' '),
                             }),
                           ),
                       }}
@@ -832,6 +834,15 @@ export function CarsBrowser({
                         <bdi>{entry.label}</bdi>
                         <span aria-hidden="true">×</span>
                       </button>
+                    </li>
+                  ))}
+                  {/* Design 10's empty slots: the tray shows its full
+                      capacity, each empty slot a way back to the list. */}
+                  {Array.from({ length: MAX_COMPARE_CARS - tray.length }, (_, i) => (
+                    <li key={`empty-${i}`}>
+                      <Link className="catalogue-compare-chip" href={`/${locale}/cars`}>
+                        {t('compareAddCar')}
+                      </Link>
                     </li>
                   ))}
                 </ul>

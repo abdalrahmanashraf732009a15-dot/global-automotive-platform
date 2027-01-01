@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import type { StudioViewerLabels } from './StudioViewer';
+import { foldSearchText } from './SearchAutocomplete';
 import {
   STUDIO_CATEGORIES,
   STUDIO_DEFAULTS,
@@ -65,10 +66,12 @@ export function StudioApproved({
   const catalog = catalogLabels[ar ? 'ar' : 'en'];
   const catTitle = (c: StudioCategory) => catalog[c.id]?.title ?? c.id;
   const optionLabel = (c: StudioCategory, o: StudioOption) => catalog[c.id]?.options[o.id] ?? o.id;
+  /* Arabic-folded like community/market search: «الكانتارا» finds
+     «ألكانتارا», and ة/ه or ى/ي spellings match either way. */
   const matchesQuery = (c: StudioCategory, o: StudioOption, q: string) =>
     !q ||
-    (catalogLabels.ar[c.id]?.options[o.id] ?? '').toLowerCase().includes(q) ||
-    (catalogLabels.en[c.id]?.options[o.id] ?? '').toLowerCase().includes(q);
+    foldSearchText(catalogLabels.ar[c.id]?.options[o.id] ?? '').includes(q) ||
+    foldSearchText(catalogLabels.en[c.id]?.options[o.id] ?? '').includes(q);
   const [model, setModel] = useState<string | null>(car);
   const [viewer, setViewer] = useState(false);
   const [activeCat, setActiveCat] = useState<string | null>('paint');
@@ -382,7 +385,7 @@ export function StudioApproved({
           </label>
           <div className="studio-options">
             {cat.options
-              .filter((o) => matchesQuery(cat, o, query.trim().toLowerCase()))
+              .filter((o) => matchesQuery(cat, o, foldSearchText(query.trim())))
               .map((o) => {
                 const selected = selections[cat.id] === o.id && !customColors[cat.id];
                 return (
@@ -403,7 +406,7 @@ export function StudioApproved({
                   </button>
                 );
               })}
-            {cat.options.every((o) => !matchesQuery(cat, o, query.trim().toLowerCase())) &&
+            {cat.options.every((o) => !matchesQuery(cat, o, foldSearchText(query.trim()))) &&
             query.trim() ? (
               <p className="studio-no-options">{L.studioNoOptions}</p>
             ) : null}
@@ -490,29 +493,32 @@ export function StudioApproved({
               <p>{L.studioSummaryEmpty}</p>
             ) : (
               <ul>
-                {Object.entries(customColors).map(([catId, colour]) => (
-                  <li key={`custom-${catId}`}>
-                    <span>{catalog[catId]?.title ?? catId}</span>
-                    <b dir="ltr">{colour}</b>
-                  </li>
-                ))}
-                {changed.map((c) => (
-                  <li key={c.id}>
-                    <span>{catTitle(c)}</span>
-                    <b>{optionLabel(c, chosen[c.id])}</b>
-                    <button
-                      type="button"
-                      className="studio-linklike"
-                      onClick={() => {
-                        setActiveCat(c.id);
-                        setPanelOpen(true);
-                        setSummaryOpen(false);
-                      }}
-                    >
-                      {L.studioEdit}
-                    </button>
-                  </li>
-                ))}
+                {/* One row per changed category: a custom colour is the
+                    effective value of its category, not a second row
+                    beside the selection it recolours. */}
+                {STUDIO_CATEGORIES.filter((c) => changed.includes(c) || customColors[c.id]).map(
+                  (c) => (
+                    <li key={c.id}>
+                      <span>{catTitle(c)}</span>
+                      {customColors[c.id] ? (
+                        <b dir="ltr">{customColors[c.id]}</b>
+                      ) : (
+                        <b>{optionLabel(c, chosen[c.id])}</b>
+                      )}
+                      <button
+                        type="button"
+                        className="studio-linklike"
+                        onClick={() => {
+                          setActiveCat(c.id);
+                          setPanelOpen(true);
+                          setSummaryOpen(false);
+                        }}
+                      >
+                        {L.studioEdit}
+                      </button>
+                    </li>
+                  ),
+                )}
               </ul>
             )}
             <h3>{L.studioSavedDesigns}</h3>
@@ -574,6 +580,18 @@ function CabinArt({
     >
       <rect x="30" y="24" width="540" height="232" rx="26" fill={interior} />
       <rect x="30" y="24" width="540" height="232" rx="26" fill="#ffffff" opacity={0.08 * light} />
+      {/* Ambient cabin lighting: the chosen colour at the chosen
+          intensity, so lighting options that differ only by colour
+          visibly differ (design 15's ambient strip). */}
+      <rect
+        x="54"
+        y="128"
+        width="492"
+        height="5"
+        rx="2.5"
+        fill={chosen.lighting.color ?? '#266ae9'}
+        opacity={Math.min(1, 0.35 + 0.45 * light)}
+      />
       <path d="M70 44 L530 44 L486 118 L114 118 Z" fill="#0b1b33" opacity="0.55" />
       <path
         d="M54 150 C180 122 420 122 546 150 L546 196 L54 196 Z"

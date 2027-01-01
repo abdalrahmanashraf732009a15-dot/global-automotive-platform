@@ -508,3 +508,39 @@ test('brand aliases, Arabic held names and na/test placeholders refuse', () => {
     /placeholder/,
   );
 });
+
+test('brand-prefix spellings duplicate, Arabic brand unifies, bare held names refuse', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Cruze', dims(), { brand: 'Chevrolet' }),
+          candidate('Chevy Cruze', dims(), { brand: 'Chevrolet' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Cruze', dims(), { brand: 'Chevrolet' }),
+          candidate('Cruze', dims(), { brand: 'شيفروليه' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+  for (const held of [
+    candidate('Optra', dims()),
+    candidate('أوبترا', dims()),
+    candidate('Van', dims()),
+    candidate('Cruze', dims(), { slug: 'optra' }),
+    candidate('Cruze', dims(), { aliases: ['Optra'] }),
+    candidate('Chevy Optra', dims(), { brand: 'Chevrolet' }),
+    candidate('Optra', dims(), { brand: 'شيفروليه' }),
+  ]) {
+    assert.throws(() => orderCandidatePool([held], 1), /pending model candidate is held/);
+  }
+});

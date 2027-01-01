@@ -33,7 +33,14 @@
  * placing it would invent the very documentation the decision requires.
  */
 
-import { foldBrandAlias, isPendingModel, isPendingModelAr } from './pending-models.mjs';
+import {
+  foldBrandAlias,
+  isPendingBareModel,
+  isPendingModel,
+  isPendingModelAr,
+  knownBrandKey,
+  stripBrandPrefixTokens,
+} from './pending-models.mjs';
 
 export const POOL_NEED_2000 = 1405;
 
@@ -220,20 +227,14 @@ function normalizeCandidateTokens(value) {
    Corolla" / "toyota-corolla" -> "corolla", but MG's model "MG5" keeps
    its name instead of collapsing onto a model literally named "5". */
 function stripBrandPrefix(value, brandValue) {
-  const tokens = normalizeCandidateTokens(value);
-  const brandTokens = normalizeCandidateTokens(brandValue).filter(
-    (token) => !CORPORATE_SUFFIXES.has(token),
-  );
-  if (
-    brandTokens.length &&
-    tokens.length > brandTokens.length &&
-    brandTokens.every((token, i) => tokens[i] === token)
-  ) {
-    let rest = tokens.slice(brandTokens.length);
-    while (rest.length > 1 && CORPORATE_SUFFIXES.has(rest[0])) rest = rest.slice(1);
-    return rest.join('');
-  }
-  return tokens.join('');
+  /* Every brand spelling strips, not only the literal one: «Chevy
+     Cruze» under Chevrolet and «شيفروليه Cruze» are Cruze, so neither
+     duplicates the branded spelling nor escapes the pending hold. */
+  return stripBrandPrefixTokens(
+    normalizeCandidateTokens(value),
+    brandValue,
+    normalizeCandidateTokens,
+  ).join('');
 }
 
 export function candidateTier(candidate) {
@@ -283,9 +284,9 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     const brandTokens = normalizeCandidateTokens(candidate.brand).filter(
       (token) => !CORPORATE_SUFFIXES.has(token),
     );
-    const brand = foldBrandAlias(
-      brandTokens.join('') || normalizeCandidateIdentity(candidate.brand),
-    );
+    const brand =
+      knownBrandKey(candidate.brand) ||
+      foldBrandAlias(brandTokens.join('') || normalizeCandidateIdentity(candidate.brand));
     /* "Toyota Corolla" with no separate brand and brand Toyota + name
        Corolla are one model; register both spellings of the identity. */
     const namePart = stripBrandPrefix(candidate.name, brandTokens.join(' ') || candidate.brand);
@@ -299,12 +300,16 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       const tokens = normalizeCandidateTokens(value);
       const keys = [normalizeCandidateIdentity(value)];
       for (let i = 1; i < tokens.length; i++) {
-        keys.push(`${foldBrandAlias(tokens.slice(0, i).join(''))}/${tokens.slice(i).join('')}`);
+        keys.push(
+          `${knownBrandKey(tokens.slice(0, i).join(' ')) || foldBrandAlias(tokens.slice(0, i).join(''))}/${tokens.slice(i).join('')}`,
+        );
         /* «Toyota Motor Corolla» brandless is Toyota + Corolla: the legal
            suffix inside the brand part is not a second brand either. */
         const brandPart = tokens.slice(0, i).filter((token) => !CORPORATE_SUFFIXES.has(token));
         if (brandPart.length && brandPart.length < i)
-          keys.push(`${foldBrandAlias(brandPart.join(''))}/${tokens.slice(i).join('')}`);
+          keys.push(
+            `${knownBrandKey(brandPart.join(' ')) || foldBrandAlias(brandPart.join(''))}/${tokens.slice(i).join('')}`,
+          );
       }
       return keys;
     };
@@ -346,7 +351,8 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
           : null;
       const aliasBrand =
         aliasBrandRaw != null
-          ? foldBrandAlias(
+          ? knownBrandKey(aliasBrandRaw) ||
+            foldBrandAlias(
               normalizeCandidateTokens(aliasBrandRaw)
                 .filter((token) => !CORPORATE_SUFFIXES.has(token))
                 .join('') || normalizeCandidateIdentity(aliasBrandRaw),
@@ -475,8 +481,28 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         );
       }
     }
+    /* A brandless candidate carrying a held model name («Optra»,
+       «أوبترا», «Van», slug «optra», an unbranded alias «Optra») has no
+       brand to pair with the live 595, so it is held outright rather
+       than counted toward the need. */
+    const bareHeld =
+      !brand &&
+      [
+        candidate.name,
+        candidate.slug,
+        candidate.modelSlug ?? candidate.model_slug,
+        candidate.nameAr,
+        ...(candidate.aliases ?? []).flatMap((alias) => {
+          if (typeof alias === 'string') return [alias];
+          if (!alias || typeof alias !== 'object' || Array.isArray(alias)) return [];
+          if (alias.brand ?? alias.brandSlug ?? alias.brand_slug) return [];
+          return [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
+            (value) => value != null,
+          );
+        }),
+      ].some((value) => value != null && isPendingBareModel(value));
     const arabicHeld = arabicPairs.some(([b, m]) => isPendingModelAr(b, m));
-    if (arabicHeld || pendingPairs.some(([b, m]) => isPendingModel(b, m))) {
+    if (bareHeld || arabicHeld || pendingPairs.some(([b, m]) => isPendingModel(b, m))) {
       throw new Error(
         `pending model candidate is held until the live-595 export resolves it: ${candidate.name}`,
       );

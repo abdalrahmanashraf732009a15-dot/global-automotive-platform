@@ -37,7 +37,7 @@
  */
 import { slug } from './engine-identity.mjs';
 import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './source-url.mjs';
-import { foldBrandAlias } from './pending-models.mjs';
+import { foldBrandAlias, knownBrandKey, stripBrandPrefixTokens } from './pending-models.mjs';
 
 /* The fields a ready row must carry, all of them: the gate, restated as a
    refusal so a half-documented row can never ride in with the ready ones. */
@@ -557,22 +557,12 @@ export function convertManufacturerBatch(batch) {
     const tokens = tokensOfValue(value).filter((token) => !CORPORATE.has(token));
     /* «Chevy» is Chevrolet: a held Chevrolet record blocks its Chevy
        spelling, and the two spellings are not two ready identities. */
-    return foldBrandAlias(tokens.join('')) || partOf(value);
+    return knownBrandKey(value) || foldBrandAlias(tokens.join('')) || partOf(value);
   };
-  const modelTokensOf = (record) => {
-    const tokens = tokensOfValue(record.model);
-    const makeTokens = tokensOfValue(record.make).filter((token) => !CORPORATE.has(token));
-    if (
-      makeTokens.length &&
-      tokens.length > makeTokens.length &&
-      makeTokens.every((token, i) => tokens[i] === token)
-    ) {
-      let rest = tokens.slice(makeTokens.length);
-      while (rest.length > 1 && CORPORATE.has(rest[0])) rest = rest.slice(1);
-      return rest;
-    }
-    return tokens;
-  };
+  const modelTokensOf = (record) =>
+    /* Every make spelling strips: a held Chevrolet record blocks a
+       ready «Chevy Optra», and the two spellings are one identity. */
+    stripBrandPrefixTokens(tokensOfValue(record.model), record.make, tokensOfValue);
   const modelPartOf = (record) => modelTokensOf(record).join('') || partOf(record.model);
   const missingPart = (value) => {
     const part = partOf(value);

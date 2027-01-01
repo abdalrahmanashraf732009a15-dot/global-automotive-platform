@@ -13,6 +13,12 @@ interface MyOffer {
   market_name: string;
   manufacturer: string;
   part_model?: string | null;
+  part_type_code?: string;
+  part_type_name_ar?: string | null;
+  part_type_name_en?: string | null;
+  manufacturer_number?: string | null;
+  oem_number?: string | null;
+  alternate_numbers?: string[] | null;
   condition?: string | null;
   city?: string | null;
   last_confirmed_at?: string | null;
@@ -242,8 +248,13 @@ export function MyPartOffers() {
       const haystack = foldSearchText(
         [
           offer.market_name,
+          offer.part_type_name_ar,
+          offer.part_type_name_en,
           offer.manufacturer,
           offer.part_model,
+          offer.manufacturer_number,
+          offer.oem_number,
+          ...(offer.alternate_numbers ?? []),
           offer.city,
           offer.condition,
           offer.condition === 'used' ? t('used') : offer.condition ? t('new') : '',

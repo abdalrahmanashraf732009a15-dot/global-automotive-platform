@@ -885,14 +885,21 @@ test('brand-prefixed model identity collides and prototype body styles count', (
   );
   assert.throws(() => validateLiveModelsExport(prefixed), /normalized model identity collision/);
 
+  /* Prototype-named body styles count safely in a pre-0064 document,
+     where body_style was still free text; under 0064 they are refused
+     by the canonical check above. */
   const proto = buildLiveModelsExport(
     [
       { ...rows[0], body_style: '__proto__' },
       { ...rows[1], body_style: 'constructor' },
     ],
-    [],
+    null,
     '2027-01-01T00:00:00.000Z',
-    meta,
+    {
+      ...meta,
+      appliedMigrations: ['0063_active_catalogue_search'],
+      migrationHead: '0063_active_catalogue_search',
+    },
   );
   assert.equal(proto.counts.modelsByBodyStyle['__proto__'], 1);
   assert.equal(proto.counts.modelsByBodyStyle['constructor'], 1);
@@ -1331,5 +1338,26 @@ test('Arabic identity and alias fields cannot be stripped or contradicted', () =
     const document = base();
     mutate(document);
     assert.throws(() => validateLiveModelsExport(document));
+  }
+});
+
+test('bodyStyle/segment impossible under 0064 are refused', () => {
+  const meta = {
+    migrationHead: '0064_car_spec_nine_schema',
+    appliedMigrations: ['0064_car_spec_nine_schema'],
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
+  };
+  for (const [field, value] of [
+    ['bodyStyle', 'banana'],
+    ['bodyStyle', 'SUV'],
+    ['segment', 'unknown'],
+    ['segment', 'Compact'],
+  ]) {
+    const document = buildLiveModelsExport(rows, [], '2026-12-31T00:00:00.000Z', meta);
+    document.models[0][field] = value;
+    assert.throws(() => validateLiveModelsExport(document), /impossible under 0064/);
   }
 });

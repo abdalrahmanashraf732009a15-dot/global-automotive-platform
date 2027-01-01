@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
+import { foldSearchText } from '@/components/SearchAutocomplete';
 import {
   BRANDS,
   PAGE_SIZE,
@@ -48,7 +49,7 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
   const cities = useMemo(() => citiesOf(workshops), [workshops]);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = foldSearchText(query);
     return workshops.filter((w) => {
       if (city && w.city !== city) return false;
       if (brand && w.brand !== brand) return false;
@@ -62,10 +63,9 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
           w.district ?? '',
           w.street ?? '',
           ...w.servicesStated,
-        ]
-          .join(' ')
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
+        ];
+        const folded = foldSearchText(hay.join(' '));
+        if (!folded.includes(q)) return false;
       }
       return true;
     });

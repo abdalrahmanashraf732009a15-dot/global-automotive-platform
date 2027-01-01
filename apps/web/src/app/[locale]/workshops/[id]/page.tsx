@@ -137,20 +137,10 @@ export default async function Page({
             </p>
           ) : null}
 
-          <h2>
-            {t('servicesLabel')}
-            {workshop.services.length +
-              workshop.dealerServices.length +
-              workshop.servicesStated.length >
-            0
-              ? ` · ${t('servicesCount', {
-                  count:
-                    workshop.services.length +
-                    workshop.dealerServices.length +
-                    workshop.servicesStated.length,
-                })}`
-              : ''}
-          </h2>
+          {/* No total here: services, dealerServices and servicesStated
+              are overlapping representations of the same facts, so
+              summing them counted one service up to three times. */}
+          <h2>{t('servicesLabel')}</h2>
           {workshop.services.length ? (
             <p className="ws-card-tags">
               {workshop.services.map((s) => (

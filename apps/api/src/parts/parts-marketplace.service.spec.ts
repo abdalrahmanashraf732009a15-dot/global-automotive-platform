@@ -138,6 +138,34 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
     expect(calls[3].sql).not.toContain('expires_at =');
   });
 
+  it('incomplete offer changed mid-confirm is a conflict, not a false success', async () => {
+    const future = new Date(Date.now() + 5 * 864e5).toISOString();
+    const incompleteRow = () => [{ ...storedCompleteRow()[0], quantity: 0 }];
+    const { db } = fakeDb([
+      seller,
+      () => [
+        {
+          id: 'offer-1',
+          status: 'published',
+          definition_id: 'def-1',
+          expires_at: future,
+          seller_status: 'approved',
+        },
+      ],
+      () => [],
+      () => [
+        { url: 'https://example.test/a.jpg' },
+        { url: 'https://example.test/b.jpg' },
+        { url: 'https://example.test/c.jpg' },
+      ],
+      incompleteRow,
+      () => [],
+    ]);
+    await expect(
+      new PartsMarketplaceService(db).confirmAvailability('user-1', 'offer-1'),
+    ).rejects.toMatchObject({ response: { code: 'OFFER_CHANGED' } });
+  });
+
   it('refuses to confirm a draft or sold offer', async () => {
     for (const status of ['draft', 'sold', 'suspended', 'in_review']) {
       const { db } = fakeDb([
@@ -637,6 +665,33 @@ describe('review decisions write audit_logs in the same transaction', () => {
       new PartsMarketplaceService(db).reviewDealer('rev-1', 'seller-1', 'approve'),
     ).rejects.toMatchObject({ response: { code: 'INVALID_TRANSITION' } });
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
+  });
+
+  it('reinstate returns a suspended dealer to pending, never approved', async () => {
+    const { db, calls } = fakeDb([
+      () => [{ status: 'suspended', user_id: 'dealer-1', active_penalty: false }],
+      () => [{ id: 'seller-1', slug: 's', display_name: 'S', status: 'pending' }],
+      () => [],
+    ]);
+    const out = (await new PartsMarketplaceService(db).reviewDealer(
+      'rev-1',
+      'seller-1',
+      'reinstate',
+    )) as { status: string };
+    expect(out.status).toBe('pending');
+    expect(calls[2].params).toEqual(['seller-1', 'pending']);
+    expect(calls[3].params[1]).toBe('parts.dealer.reinstate');
+    expect(JSON.parse(calls[3].params[4] as string)).toEqual({
+      before: 'suspended',
+      after: 'pending',
+    });
+
+    const notSuspended = fakeDb([
+      () => [{ status: 'approved', user_id: 'dealer-1', active_penalty: false }],
+    ]);
+    await expect(
+      new PartsMarketplaceService(notSuspended.db).reviewDealer('rev-1', 'seller-1', 'reinstate'),
+    ).rejects.toMatchObject({ response: { code: 'INVALID_TRANSITION' } });
   });
 
   it('a missing dealer rolls back with no audit row', async () => {

@@ -1541,3 +1541,43 @@ live-definition/relations decisions, session-refresh single-flight
 across web replicas, parallel offer spam serialisation, hero image
 direct-link gate, and reviewer merge/publish approval. No batch 184,
 no pending-ten import, no merge/publish.
+
+Next batch (after `f9a08ae2`): community and part photo uploads are
+re-encoded with all EXIF/GPS metadata stripped and orientation applied
+before storage, and a suspended/banned account can no longer like,
+save, report (post or offer) or upload; a moderator cannot penalize a
+staff account nor revoke a staff penalty (admin decision); a suspended
+dealer can be returned to pending for a fresh audited review
+(`reinstate`, never straight to approved, queue and admin UI included);
+availability confirmation of an incomplete offer that changed
+mid-request answers 409 instead of a false success; newsletter
+subscribe answers `received` and never reveals the address's stored
+state. Identity: the full held name after a qualifier in either field
+(«New Chevrolet Optra» under Toyota, Arabic and glued forms) stays
+held; canonical body variants (pickup/van/truck/mpv/sportback/avant/
+combi/variant/targa/spyder/spider) and trim-first spellings
+(«LS Corolla») are configurations of one distinct model in pool,
+export and import lookup, while a lone «Van»/«Pickup» stays a model
+name; alternate identity fields (`model`/`make`/…) join the pool
+collision set; an export claiming migration 0064 with non-canonical
+`bodyStyle`/`segment` is refused. Approved designs: the part page
+shows the market category name («بوجيهات») in page and metadata with
+an explicit image-unavailable state (05), suggested comparisons no
+longer claim popularity, the offline bar stays after reconnect so its
+retry is reachable and dismissible (12), workshop services are not
+triple-counted in the heading (06), catalogue category names are the
+market names (طنابير/مساحات/فلتر تكييف/مساعدين), workshop/dealer
+search folds Arabic (06/07), community save shows only where the
+saved list can be read back (08/09), and «عروضي» search matches the
+market type name and part numbers (03). Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export, partial designs 09/10/15, absent designs 02/13,
+fitment staging provenance, stale guided-field completeness after
+creator eligibility loss, export live-definition/relations decisions,
+session-refresh single-flight across web replicas, parallel offer
+spam serialisation, hero image direct-link gate, access-token
+revocation lag (15 min), unbounded comments/review-queue lists,
+web-proxy request-body caps, studio duplicate exterior options, and
+reviewer merge/publish approval. No batch 184, no pending-ten
+import, no merge/publish.

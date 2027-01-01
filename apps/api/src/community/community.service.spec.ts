@@ -196,9 +196,35 @@ describe('CommunityService', () => {
     });
   });
 
-  it('subscribes newsletter lowercased', async () => {
-    await svc.subscribe('A@B.COM', 'ar');
+  it('subscribes newsletter lowercased without revealing stored state', async () => {
+    const out = (await svc.subscribe('A@B.COM', 'ar')) as { status: string };
     expect(calls.at(-1)?.[1]).toEqual(['a@b.com', 'ar']);
+    /* Never 'subscribed'/'unsubscribed': a stranger submitting someone
+       else's address learns nothing about its stored state. */
+    expect(out.status).toBe('received');
+  });
+
+  it('a suspended account cannot like, save or report', async () => {
+    penaltyRows = [
+      {
+        id: 'pen-1',
+        level: 'suspend',
+        reason: 'spam',
+        starts_at: '2026-12-01T00:00:00Z',
+        expires_at: '2999-01-01T00:00:00Z',
+        revoked_at: null,
+      },
+    ];
+    await expect(svc.like('u2', 'p1')).rejects.toMatchObject({
+      response: { code: 'USER_SUSPENDED' },
+    });
+    await expect(svc.save('u2', 'p1')).rejects.toMatchObject({
+      response: { code: 'USER_SUSPENDED' },
+    });
+    await expect(svc.report('u2', 'p1', 'spam')).rejects.toMatchObject({
+      response: { code: 'USER_SUSPENDED' },
+    });
+    penaltyRows = [];
   });
 
   describe('community viewer surface', () => {

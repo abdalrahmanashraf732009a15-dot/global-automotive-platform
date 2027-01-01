@@ -150,13 +150,15 @@ function identityVariants(value, brandName) {
       base.length > brandTokens.length &&
       brandTokens.every((t, i) => base[base.length - brandTokens.length + i] === t)
     )
-      variants.add(base.slice(0, -brandTokens.length).join(''));
+      /* The head left after a trailing brand («LS Corolla Toyota»)
+         folds its trim/body/year tokens like any other spelling. */
+      variants.add(stripModelIdentityTokens(base.slice(0, -brandTokens.length)).join(''));
   }
   /* A year/trim/body folded into the model field («Corolla 2024»,
      «Corolla LS», «Sedan Corolla», «New Corolla») resolves to the base
      model row instead of seeding a second model, the same fold pool
      and export identity apply. */
-  for (const base of [tokens, rest]) {
+  for (const base of [tokens, rest, qualified]) {
     const stripped = stripModelIdentityTokens(base);
     if (stripped.length && stripped.length < base.length) variants.add(stripped.join(''));
   }

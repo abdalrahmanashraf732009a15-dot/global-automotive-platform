@@ -178,6 +178,38 @@ describe('createPenalty / revokePenalty', () => {
     ).rejects.toMatchObject({ response: { code: 'INVALID_TRANSITION' } });
   });
 
+  it('a moderator cannot penalize staff, nor revoke a staff penalty', async () => {
+    const create = fakeDb([
+      () => [{ id: 'admin-1', actor_is_admin: false, target_is_staff: true }],
+    ]);
+    await expect(
+      new ModerationService(create.db).createPenalty(
+        'mod-1',
+        { userId: 'admin-1', level: 'ban', reason: 'coup' },
+        '',
+      ),
+    ).rejects.toMatchObject({ response: { code: 'STAFF_PENALTY' } });
+
+    const revoke = fakeDb([
+      () => [
+        {
+          id: 'pen-1',
+          user_id: 'admin-1',
+          level: 'ban',
+          reason: 'x',
+          starts_at: new Date(Date.now() - 864e5).toISOString(),
+          expires_at: null,
+          revoked_at: null,
+          actor_is_admin: false,
+          owner_is_staff: true,
+        },
+      ],
+    ]);
+    await expect(
+      new ModerationService(revoke.db).revokePenalty('mod-1', 'pen-1', 'appeal', ''),
+    ).rejects.toMatchObject({ response: { code: 'STAFF_PENALTY' } });
+  });
+
   it('listPenalties defaults to the active set', async () => {
     const { db, calls } = fakeDb([() => [{ count: '1' }], () => [{ id: 'pen-1' }]]);
     const out = await new ModerationService(db).listPenalties({});
@@ -193,6 +225,7 @@ describe('part-offer reports (بلاغات عروض)', () => {
 
   it('creates an open report on a live offer', async () => {
     const { db, calls } = fakeDb([
+      () => [],
       visibleOffer,
       (_sql, params) => [{ id: 'rep-1', offer_id: params[0], category: params[2], status: 'open' }],
     ]);
@@ -201,14 +234,14 @@ describe('part-offer reports (بلاغات عروض)', () => {
       reason: 'طلب تحويل قبل الاستلام',
     })) as { status: string };
     expect(out.status).toBe('open');
-    expect(calls[0].sql).toContain("o.status = 'published'");
-    expect(calls[0].sql).toContain("s.status = 'approved'");
-    expect(calls[0].sql).toContain('FROM user_penalties up');
-    expect(calls[1].sql).toContain('INSERT INTO part_offer_reports');
+    expect(calls[1].sql).toContain("o.status = 'published'");
+    expect(calls[1].sql).toContain("s.status = 'approved'");
+    expect(calls[1].sql).toContain('FROM user_penalties up');
+    expect(calls[2].sql).toContain('INSERT INTO part_offer_reports');
   });
 
   it('refuses own-offer, invisible-offer and duplicate open reports', async () => {
-    const own = fakeDb([visibleOffer]);
+    const own = fakeDb([() => [], visibleOffer]);
     await expect(
       new ModerationService(own.db).createOfferReport('dealer-1', 'offer-1', {
         category: 'other',
@@ -216,7 +249,7 @@ describe('part-offer reports (بلاغات عروض)', () => {
       }),
     ).rejects.toMatchObject({ response: { code: 'OWN_OFFER' } });
 
-    const gone = fakeDb([() => []]);
+    const gone = fakeDb([() => [], () => []]);
     await expect(
       new ModerationService(gone.db).createOfferReport('buyer-1', 'offer-x', {
         category: 'other',
@@ -225,6 +258,7 @@ describe('part-offer reports (بلاغات عروض)', () => {
     ).rejects.toThrow('offer not found');
 
     const dup = fakeDb([
+      () => [],
       visibleOffer,
       () => {
         throw Object.assign(new Error('unique'), { code: '23505' });
@@ -349,5 +383,17 @@ describe('spam assessment queries', () => {
     expect(verdict.held).toBe(false);
     expect(calls[0].sql).toContain('o.id <> $4');
     expect(calls[0].params[3]).toBe('offer-1');
+  });
+});
+
+describe('penalty gate on reports', () => {
+  it('a banned account cannot report an offer', async () => {
+    const { db } = fakeDb([live('ban')]);
+    await expect(
+      new ModerationService(db).createOfferReport('buyer-1', 'offer-1', {
+        category: 'scam',
+        reason: 'flood',
+      }),
+    ).rejects.toMatchObject({ response: { code: 'USER_BANNED' } });
   });
 });

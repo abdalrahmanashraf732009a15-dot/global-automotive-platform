@@ -199,3 +199,14 @@ test('swapped brand/model fields, DFM/MMC and كونتنتال stay held', () =>
   assert.equal(isPendingModel('MMC', 'Colt'), true);
   assert.equal(isPendingModel('Bentley', 'كونتنتال'), true);
 });
+
+test('full held name after a qualifier in either field stays held', () => {
+  assert.equal(isPendingModel('Toyota', 'New Chevrolet Optra'), true);
+  assert.equal(isPendingModel('Toyota', 'LS Chevrolet Optra'), true);
+  assert.equal(isPendingModel('Toyota', '2024 Chevrolet Optra'), true);
+  assert.equal(isPendingModel('Toyota', 'جديد شيفروليه أوبترا'), true);
+  assert.equal(isPendingModel('Toyota', 'NewChevroletOptra'), true);
+  assert.equal(isPendingModel('New Chevrolet Optra', 'LS'), true);
+  assert.equal(isPendingModel('Toyota', 'New Chevrolet Cruze'), false);
+  assert.equal(isPendingModel('Toyota', 'Optra'), false);
+});

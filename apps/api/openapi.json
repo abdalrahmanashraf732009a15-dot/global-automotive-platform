@@ -9349,6 +9349,36 @@
               "null"
             ]
           },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alternate_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "part_type_name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "part_type_name_en": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "photos": {
             "type": "array",
             "items": {
@@ -9373,6 +9403,11 @@
           "market_name",
           "manufacturer",
           "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "alternate_numbers",
+          "part_type_name_ar",
+          "part_type_name_en",
           "photos"
         ]
       },

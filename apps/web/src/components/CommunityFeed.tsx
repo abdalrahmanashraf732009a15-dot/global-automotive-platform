@@ -1216,15 +1216,20 @@ export function CommunityFeed({
                     <button type="button" onClick={() => void share(post)}>
                       {L.communityShare}
                     </button>
-                    <button
-                      type="button"
-                      aria-pressed={saved}
-                      className={saved ? 'is-on' : ''}
-                      disabled={Boolean(busyId) || (saved && !viewerEnabled)}
-                      onClick={() => void act(post, 'save')}
-                    >
-                      {saved ? L.communitySaved : L.communitySave}
-                    </button>
+                    {/* Save only where the saved list can be read back:
+                        with the viewer surface closed a saved post could
+                        never be found or unsaved after a reload. */}
+                    {viewerEnabled ? (
+                      <button
+                        type="button"
+                        aria-pressed={saved}
+                        className={saved ? 'is-on' : ''}
+                        disabled={Boolean(busyId)}
+                        onClick={() => void act(post, 'save')}
+                      >
+                        {saved ? L.communitySaved : L.communitySave}
+                      </button>
+                    ) : null}
                   </div>
 
                   {openComments === post.id ? (

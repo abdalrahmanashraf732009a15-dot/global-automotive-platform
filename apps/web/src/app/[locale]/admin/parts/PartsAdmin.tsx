@@ -286,9 +286,13 @@ export function PartsAdmin({
     }
   }
 
-  async function reviewDealer(dealer: Dealer, kind: 'approve' | 'suspend') {
+  async function reviewDealer(dealer: Dealer, kind: 'approve' | 'suspend' | 'reinstate') {
     const confirmText =
-      kind === 'approve' ? t('dealerApproveConfirm' as never) : t('dealerSuspendConfirm' as never);
+      kind === 'approve'
+        ? t('dealerApproveConfirm' as never)
+        : kind === 'reinstate'
+          ? t('dealerReinstateConfirm' as never)
+          : t('dealerSuspendConfirm' as never);
     if (!window.confirm(confirmText)) return;
     setBusyDealer(dealer.id);
     setNotice(null);
@@ -801,22 +805,38 @@ export function PartsAdmin({
                 <td>{d.city ?? ''}</td>
                 <td>{new Date(d.created_at).toLocaleDateString(locale)}</td>
                 <td>
-                  <Button
-                    disabled={busyDealer === d.id || Boolean(d.active_penalty_level)}
-                    title={
-                      d.active_penalty_level ? t('dealerPenaltyApproveBlocked' as never) : undefined
-                    }
-                    onClick={() => void reviewDealer(d, 'approve')}
-                  >
-                    {t('dealerApprove' as never)}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    disabled={busyDealer === d.id}
-                    onClick={() => void reviewDealer(d, 'suspend')}
-                  >
-                    {t('dealerSuspend' as never)}
-                  </Button>
+                  {d.status === 'suspended' ? (
+                    <>
+                      <Badge tone="warning">{t('dealerSuspended' as never)}</Badge>{' '}
+                      <Button
+                        disabled={busyDealer === d.id}
+                        onClick={() => void reviewDealer(d, 'reinstate')}
+                      >
+                        {t('dealerReinstate' as never)}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button
+                        disabled={busyDealer === d.id || Boolean(d.active_penalty_level)}
+                        title={
+                          d.active_penalty_level
+                            ? t('dealerPenaltyApproveBlocked' as never)
+                            : undefined
+                        }
+                        onClick={() => void reviewDealer(d, 'approve')}
+                      >
+                        {t('dealerApprove' as never)}
+                      </Button>
+                      <Button
+                        variant="secondary"
+                        disabled={busyDealer === d.id}
+                        onClick={() => void reviewDealer(d, 'suspend')}
+                      >
+                        {t('dealerSuspend' as never)}
+                      </Button>
+                    </>
+                  )}
                 </td>
               </tr>
             ))}

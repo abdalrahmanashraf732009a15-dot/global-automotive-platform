@@ -798,10 +798,54 @@ export function validateLiveModelsExport(document, expected = {}) {
         }
       }
     }
+    /* A database that applied 0064 cannot hold free-text bodyStyle/
+       segment: its CHECKs admit only the canonical values (or null).
+       A document claiming 0064 with 'banana'/'SUV'/'Compact' is not an
+       export of that database. Pre-0064 documents keep free text. */
+    const canonical0064 = {
+      bodyStyle: new Set([
+        'hatchback',
+        'sedan',
+        'liftback',
+        'coupe',
+        'convertible',
+        'roadster',
+        'wagon',
+        'suv',
+        'mpv',
+        'van',
+        'pickup',
+        'truck',
+        'micro_kei',
+        'other_documented',
+      ]),
+      segment: new Set([
+        'city',
+        'subcompact',
+        'compact',
+        'midsize',
+        'full_size',
+        'luxury',
+        'sports',
+        'supercar',
+        'off_road',
+        'commercial',
+        'other_documented',
+      ]),
+    };
+    const has0064 =
+      Array.isArray(document.appliedMigrations) &&
+      document.appliedMigrations.some(
+        (name) => typeof name === 'string' && name.startsWith('0064_'),
+      );
     for (const field of ['bodyStyle', 'segment']) {
       if (model[field] != null && typeof model[field] !== 'string')
         throw new Error(
           `live export ${field} is not text or null for ${model.brandSlug}/${model.modelSlug}`,
+        );
+      if (has0064 && model[field] != null && !canonical0064[field].has(model[field]))
+        throw new Error(
+          `live export ${field} '${model[field]}' is impossible under 0064 for ${model.brandSlug}/${model.modelSlug}`,
         );
     }
     if (

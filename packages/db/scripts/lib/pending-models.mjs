@@ -541,6 +541,21 @@ const MODEL_BODY_SUFFIXES = new Set([
   'crossover',
   'minivan',
   'saloon',
+  /* Canonical body_style values (0064) and common body synonyms are
+     configurations too: «Hilux Pickup» / «Transit Van» / «A5 Sportback»
+     beside the base model is one distinct model, not two. A lone
+     «Pickup»/«Van» stays a model name (rest.length > 1 guards). */
+  'mpv',
+  'van',
+  'pickup',
+  'truck',
+  'sportback',
+  'avant',
+  'combi',
+  'variant',
+  'targa',
+  'spyder',
+  'spider',
 ]);
 /* Trim words folded into the model field («Corolla LS») are a
    configuration, not a second model — the same reading the held gate
@@ -570,6 +585,9 @@ export function stripModelIdentityTokens(modelTokens) {
   /* «Sedan Corolla» and «Corolla 2024» are Corolla with a body/year
      folded in, exactly like «Corolla Sedan» and «2024 Corolla». */
   while (rest.length > 1 && MODEL_BODY_SUFFIXES.has(rest[0])) rest = rest.slice(1);
+  /* A trim word in front («LS Corolla») is the same configuration as
+     behind it («Corolla LS»); folding only the suffix counted both. */
+  while (rest.length > 1 && MODEL_TRIM_SUFFIXES.has(rest[0])) rest = rest.slice(1);
   /* Generation and door-count suffixes («Golf Mk8», «Mark 8»,
      «Corolla 5-door») are configurations of the base model, exactly
      like body/trim/year suffixes; counting them apart inflates the
@@ -688,15 +706,20 @@ function isPendingModelFields(rawMake, rawModel, rawTrim) {
         const variantTokens = tokens(variant).filter((token) => !CORPORATE.has(token));
         const fullTokens = [...variantTokens, ...tokens(pendingModel)];
         const fullJoined = variantTokens.join('') + pendingJoined;
+        /* The full held name anywhere in either field, not only at its
+           start: «New Chevrolet Optra» / «2024 Chevrolet Optra» under
+           Toyota, or «New Chevrolet Optra» as the brand field, is the
+           held model with a qualifier in front of the full name. */
+        const containsFull = (fieldTokens) =>
+          fieldTokens.length >= fullTokens.length &&
+          fieldTokens.some((_, i) => fullTokens.every((token, j) => fieldTokens[i + j] === token));
         if (
           variantTokens.length &&
           fullTokens.length &&
-          ((modelTokens.length >= fullTokens.length &&
-            fullTokens.every((token, i) => modelTokens[i] === token)) ||
-            (fullJoined && modelJoined.startsWith(fullJoined)) ||
-            (makeTokens.length >= fullTokens.length &&
-              fullTokens.every((token, i) => makeTokens[i] === token)) ||
-            (fullJoined && makeJoined.startsWith(fullJoined)))
+          (containsFull(modelTokens) ||
+            (fullJoined && modelJoined.includes(fullJoined)) ||
+            containsFull(makeTokens) ||
+            (fullJoined && makeJoined.includes(fullJoined)))
         )
           return true;
         const variantAr = arabicKey(variant);
@@ -705,8 +728,8 @@ function isPendingModelFields(rawMake, rawModel, rawTrim) {
           const heldAr = arEntries.some((entry) =>
             entry[2].some(
               (name) =>
-                modelAr.startsWith(variantAr + arabicKey(name)) ||
-                makeAr.startsWith(variantAr + arabicKey(name)),
+                modelAr.includes(variantAr + arabicKey(name)) ||
+                makeAr.includes(variantAr + arabicKey(name)),
             ),
           );
           if (heldAr) return true;

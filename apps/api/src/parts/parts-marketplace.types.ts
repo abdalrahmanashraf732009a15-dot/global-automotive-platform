@@ -269,6 +269,11 @@ export class MyOffer {
   @ApiProperty() market_name!: string;
   @ApiProperty() manufacturer!: string;
   @ApiProperty({ type: String, nullable: true }) part_model!: string | null;
+  @ApiProperty({ type: String, nullable: true }) manufacturer_number!: string | null;
+  @ApiProperty({ type: String, nullable: true }) oem_number!: string | null;
+  @ApiProperty({ type: [String] }) alternate_numbers!: string[];
+  @ApiProperty({ type: String, nullable: true }) part_type_name_ar!: string | null;
+  @ApiProperty({ type: String, nullable: true }) part_type_name_en!: string | null;
   @ApiProperty({ type: OfferPhotoRef, isArray: true }) photos!: OfferPhotoRef[];
 }
 

@@ -714,3 +714,56 @@ test('alternate identity fields cannot shadow the held ten', () => {
     /pending model candidate is held/,
   );
 });
+
+test('body variants and trim-first spellings are one distinct model', () => {
+  for (const [brand, a, b] of [
+    ['Toyota', 'Hilux', 'Hilux Pickup'],
+    ['Ford', 'Transit', 'Transit Van'],
+    ['Audi', 'A5', 'A5 Sportback'],
+    ['Audi', 'A6', 'A6 Avant'],
+    ['Skoda', 'Octavia', 'Octavia Combi'],
+    ['Volkswagen', 'Golf', 'Golf Variant'],
+    ['Toyota', 'Corolla', 'LS Corolla'],
+  ]) {
+    assert.throws(
+      () =>
+        orderCandidatePool([candidate(a, dims(), { brand }), candidate(b, dims(), { brand })], 2),
+      /duplicate candidate identity/,
+      `${brand} ${a} / ${b}`,
+    );
+  }
+  /* A lone body word is still a model name. */
+  const lone = orderCandidatePool(
+    [
+      candidate('Van', dims(), { brand: 'Fixture' }),
+      candidate('Pickup', dims(), { brand: 'Fixture' }),
+    ],
+    2,
+  );
+  assert.equal(lone.poolSize, 2);
+});
+
+test('alternate identity fields collide instead of inflating the pool', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), { brand: 'Toyota' }),
+          candidate('Camry', dims(), { brand: 'Toyota', model: 'Corolla' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), { brand: 'Toyota' }),
+          candidate('Corolla', dims(), { brand: 'Fixture', make: 'Toyota' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+});

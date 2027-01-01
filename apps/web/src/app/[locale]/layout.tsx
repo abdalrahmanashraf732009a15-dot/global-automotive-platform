@@ -106,7 +106,7 @@ type Messages = {
     langShort: string;
     langLabel: string;
   };
-  states: { offline: string; retry: string };
+  states: { offline: string; backOnline: string; dismiss: string; retry: string };
   vision: {
     navParts: string;
     navCompare: string;
@@ -326,7 +326,12 @@ export default async function LocaleLayout({
               label: w.nav.label,
             }}
           />
-          <OfflineNotice message={m.states.offline} retryLabel={m.states.retry} />
+          <OfflineNotice
+            message={m.states.offline}
+            onlineMessage={m.states.backOnline}
+            retryLabel={m.states.retry}
+            dismissLabel={m.states.dismiss}
+          />
           <ServiceWorkerRegister />
           <SessionRefresh />
         </NextIntlClientProvider>

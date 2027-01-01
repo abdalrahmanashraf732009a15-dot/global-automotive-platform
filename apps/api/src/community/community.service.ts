@@ -198,6 +198,7 @@ export class CommunityService {
   }
 
   async like(userId: string, postId: string) {
+    await this.moderation.gate(userId, 'like');
     await this.mustPost(postId);
     await this.db.query(
       `INSERT INTO likes (user_id, post_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`,
@@ -268,6 +269,7 @@ export class CommunityService {
   }
 
   async save(userId: string, postId: string) {
+    await this.moderation.gate(userId, 'save');
     await this.mustPost(postId);
     await this.db.query(
       `INSERT INTO community_saves (user_id, post_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`,
@@ -277,6 +279,7 @@ export class CommunityService {
   }
 
   async report(userId: string, postId: string, reason: string) {
+    await this.moderation.gate(userId, 'report');
     const post = await this.mustPost(postId);
     if (post.user_id === userId)
       throw new ForbiddenException({
@@ -330,7 +333,11 @@ export class CommunityService {
        RETURNING id, email, status`,
       [email.toLowerCase(), locale ?? null],
     );
-    return rows[0];
+    /* The answer never reveals the address's stored state: anyone can
+       submit anyone's email, so echoing 'unsubscribed' would disclose
+       that the owner had opted out. 'received' is the whole truth a
+       stranger is owed until a signed confirmation flow exists. */
+    return { id: rows[0].id, email: rows[0].email, status: 'received' };
   }
 
   async unsubscribe(_email: string): Promise<never> {

@@ -6,7 +6,7 @@ import PageShell from '@/components/PageShell';
 import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { loadPart } from '@/lib/parts-catalogue';
-import { genericNameKey } from '@/lib/part-labels';
+import { categoryNameKey, genericNameKey } from '@/lib/part-labels';
 
 /* A part can be unpublished after this page is rendered; a cached copy
    would keep a draft/unpublished row public. Read the API per request. */
@@ -36,9 +36,13 @@ export async function generateMetadata({
   if (loaded.state !== 'ok') return {};
   const { part } = loaded;
   const t = await getTranslations({ locale, namespace: 'parts' });
+  const nameKey = genericNameKey(part.name);
+  const catKey = categoryNameKey(part.categoryCode);
   return {
-    title: part.name,
-    description: `${part.brandName} · ${part.categoryName} · ${part.sku}`,
+    title: nameKey && t.has(nameKey as never) ? t(nameKey as never) : part.name,
+    description: `${part.brandName} · ${
+      catKey && t.has(catKey as never) ? t(catKey as never) : part.categoryName
+    } · ${part.sku}`,
     alternates: {
       canonical: `/${locale}/parts/${slug}`,
       languages: { ar: `/ar/parts/${slug}`, en: `/en/parts/${slug}` },
@@ -84,6 +88,10 @@ export default async function PartPage({
      maker wrote it. See lib/part-labels.ts. */
   const nameKey = genericNameKey(part.name);
   const name = nameKey && t.has(nameKey as never) ? t(nameKey as never) : part.name;
+  /* The market category name («بوجيهات»), not the raw stored English
+     category the API carries. */
+  const catKey = categoryNameKey(part.categoryCode);
+  const category = catKey && t.has(catKey as never) ? t(catKey as never) : part.categoryName;
 
   return (
     <PageShell>
@@ -93,7 +101,9 @@ export default async function PartPage({
           <PartStatusBadge label={t('notVerified')} />
         ) : null}
 
-        <div aria-label={t('image')}>{part.hasImage ? null : <p>{t('noImage')}</p>}</div>
+        <div aria-label={t('image')}>
+          <p>{part.hasImage ? t('imageUnavailable') : t('noImage')}</p>
+        </div>
 
         <dl>
           <dt>{t('sku')}</dt>
@@ -101,7 +111,7 @@ export default async function PartPage({
           <dt>{t('brand')}</dt>
           <dd>{part.brandName}</dd>
           <dt>{t('category')}</dt>
-          <dd>{part.categoryName}</dd>
+          <dd>{category}</dd>
           {/* The source is always answered, never left blank: a row whose source is
               not on the allowlist says so, because an empty space where a source
               belongs reads as a defect in the page rather than as a decision. */}

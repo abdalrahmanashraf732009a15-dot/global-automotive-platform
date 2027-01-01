@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
+import { foldSearchText } from '@/components/SearchAutocomplete';
 import {
   approvedDealers,
   DEALER_KINDS,
@@ -43,7 +44,7 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
   const brands = useMemo(() => dealerBrands(dealers), [dealers]);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = foldSearchText(query);
     /* Approval gate: unapproved collected rows never render and never count,
        even if a caller passes the full collected list. */
     return approvedDealers(dealers).filter((d) => {
@@ -51,10 +52,10 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
       if (brand && d.brand !== brand) return false;
       if (kind !== 'all' && d.kind !== kind) return false;
       if (q) {
-        const hay = [d.name, d.nameAr ?? '', d.brand, d.group ?? '', d.city ?? '', d.street ?? '']
-          .join(' ')
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
+        const folded = foldSearchText(
+          [d.name, d.nameAr ?? '', d.brand, d.group ?? '', d.city ?? '', d.street ?? ''].join(' '),
+        );
+        if (!folded.includes(q)) return false;
       }
       return true;
     });

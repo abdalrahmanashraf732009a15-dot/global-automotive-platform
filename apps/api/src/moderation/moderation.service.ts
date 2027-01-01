@@ -67,7 +67,10 @@ export class ModerationService {
    * Refuse posting / commenting / offer creation while suspended or banned.
    * A warn passes with `warned: true` so the caller holds the content.
    */
-  async gate(userId: string, surface: 'post' | 'comment' | 'offer'): Promise<GateResult> {
+  async gate(
+    userId: string,
+    surface: 'post' | 'comment' | 'offer' | 'like' | 'save' | 'report' | 'upload',
+  ): Promise<GateResult> {
     const penalty = await this.activePenalty(userId);
     if (!penalty) return { warned: false, penalty: null };
     if (penalty.level === 'warn') return { warned: true, penalty };
@@ -154,8 +157,29 @@ export class ModerationService {
       });
     const expiresAt = penaltyExpiry(dto.level, dto.durationDays);
     return this.inTransaction(async (client) => {
-      const user = (await client.query(`SELECT id FROM users WHERE id = $1`, [dto.userId])).rows[0];
+      const user = (
+        await client.query(
+          `SELECT u.id,
+                  EXISTS (SELECT 1 FROM user_roles ur JOIN roles r ON r.id = ur.role_id
+                           WHERE ur.user_id = $2 AND r.code IN ('admin', 'super_admin'))
+                    AS actor_is_admin,
+                  EXISTS (SELECT 1 FROM user_roles ur JOIN roles r ON r.id = ur.role_id
+                           WHERE ur.user_id = u.id
+                             AND r.code IN ('admin', 'super_admin', 'moderator'))
+                    AS target_is_staff
+             FROM users u WHERE u.id = $1`,
+          [dto.userId, actorId],
+        )
+      ).rows[0];
       if (!user) throw new NotFoundException({ code: 'USER_NOT_FOUND', message: 'User not found' });
+      /* A moderator must not ban the admin (or another moderator) and
+         lock the staff out of their own queue: penalising staff is an
+         admin decision. */
+      if (user.target_is_staff && !user.actor_is_admin)
+        throw new ForbiddenException({
+          code: 'STAFF_PENALTY',
+          message: 'Only an admin can penalize a staff account',
+        });
       const prior = (
         await client.query<{ n: number }>(
           `SELECT count(*)::int AS n FROM user_penalties WHERE user_id = $1`,
@@ -226,10 +250,19 @@ export class ModerationService {
   async revokePenalty(actorId: string, penaltyId: string, reason: string, actorIp: string) {
     return this.inTransaction(async (client) => {
       const cur = (
-        await client.query<PenaltyRow & { user_id: string }>(
-          `SELECT id, user_id, level, reason, starts_at, expires_at, revoked_at
+        await client.query<
+          PenaltyRow & { user_id: string; actor_is_admin?: boolean; owner_is_staff?: boolean }
+        >(
+          `SELECT id, user_id, level, reason, starts_at, expires_at, revoked_at,
+                  EXISTS (SELECT 1 FROM user_roles ur JOIN roles r ON r.id = ur.role_id
+                           WHERE ur.user_id = $2 AND r.code IN ('admin', 'super_admin'))
+                    AS actor_is_admin,
+                  EXISTS (SELECT 1 FROM user_roles ur JOIN roles r ON r.id = ur.role_id
+                           WHERE ur.user_id = user_penalties.user_id
+                             AND r.code IN ('admin', 'super_admin', 'moderator'))
+                    AS owner_is_staff
              FROM user_penalties WHERE id = $1 FOR UPDATE`,
-          [penaltyId],
+          [penaltyId, actorId],
         )
       ).rows[0];
       if (!cur)
@@ -243,6 +276,13 @@ export class ModerationService {
         throw new BadRequestException({
           code: 'INVALID_TRANSITION',
           message: 'Penalty is already revoked or expired',
+        });
+      /* Mirrors creation: a staff penalty is lifted by an admin, not by
+         the moderator who could never have issued it. */
+      if (cur.owner_is_staff && !cur.actor_is_admin)
+        throw new ForbiddenException({
+          code: 'STAFF_PENALTY',
+          message: 'Only an admin can revoke a staff penalty',
         });
       const rows = (
         await client.query(
@@ -292,6 +332,9 @@ export class ModerationService {
    * by the partial unique index.
    */
   async createOfferReport(reporterId: string, offerId: string, dto: CreateOfferReportDto) {
+    /* A suspended/banned account must not flood the moderation queue
+       with a report on every live offer. */
+    await this.gate(reporterId, 'report');
     const offers = await this.db.query<{ seller_user_id: string }>(
       `SELECT s.user_id AS seller_user_id
          FROM part_offers o JOIN sellers s ON s.id = o.seller_id

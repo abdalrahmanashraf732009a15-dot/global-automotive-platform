@@ -485,9 +485,49 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         ...(brand ? [`${brand}/${modelSlugParts[slugIndex]}`] : splitIdentities(value)),
       );
     });
+    /* Alternate identity fields join the collision set, not only the
+       pending/conflict checks above: {brand:'Toyota', name:'Camry',
+       model:'Corolla'} beside Toyota Corolla, and {brand:'Fixture',
+       make:'Toyota', name:'Corolla'} beside it, are the same distinct
+       model and must not inflate the pool. */
+    const altBrandValues = [
+      candidate.brandSlug,
+      candidate.brand_slug,
+      candidate.make,
+      candidate.manufacturer,
+    ].filter((value) => value != null && String(value).trim() !== '');
+    const altNameValues = [candidate.model, candidate.modelName, candidate.model_name].filter(
+      (value) => value != null && String(value).trim() !== '',
+    );
+    const altBareParts = [];
+    for (const altBrand of altBrandValues) {
+      const altKey =
+        knownBrandKey(altBrand) ||
+        foldBrandAlias(
+          normalizeCandidateTokens(altBrand)
+            .filter((token) => !CORPORATE_SUFFIXES.has(token))
+            .join('') || normalizeCandidateIdentity(altBrand),
+        );
+      if (altKey) keys.push(`${altKey}/${stripBrandPrefix(candidate.name, altBrand)}`);
+      for (const altName of altNameValues)
+        if (altKey) keys.push(`${altKey}/${stripBrandPrefix(altName, altBrand)}`);
+    }
+    for (const altName of altNameValues) {
+      const part = stripBrandPrefix(altName, candidate.brand);
+      if (part) altBareParts.push(part);
+      if (brand) keys.push(`${brand}/${part}`);
+      else keys.push(...splitIdentities(altName));
+    }
     const bareKeys = [
       ...new Set(
-        [namePart, ...nameArParts, ...aliasBareNames, slugPart, ...modelSlugParts].filter(Boolean),
+        [
+          namePart,
+          ...nameArParts,
+          ...aliasBareNames,
+          slugPart,
+          ...modelSlugParts,
+          ...altBareParts,
+        ].filter(Boolean),
       ),
     ];
     /* A brandless one-word candidate («Corolla») is the same pool identity

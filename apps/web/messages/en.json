@@ -840,6 +840,9 @@
       "dealerSuspend": "Suspend dealer",
       "dealerApproveConfirm": "Approve this dealer? Their approved offers will show to buyers.",
       "dealerSuspendConfirm": "Suspend this dealer?",
+      "dealerSuspended": "Suspended",
+      "dealerReinstate": "Return to review",
+      "dealerReinstateConfirm": "Return this dealer to review? They go back to pending, not straight to approved.",
       "dealerPenalty": {
         "suspend": "Active suspension penalty",
         "ban": "Active ban penalty"
@@ -1542,6 +1545,8 @@
   },
   "states": {
     "offline": "No internet connection. Pages already loaded keep working; a new page needs a connection.",
+    "backOnline": "You are back online.",
+    "dismiss": "Dismiss",
     "errorTitle": "Something went wrong",
     "errorBody": "This page did not finish loading. Retrying is safe and loses nothing.",
     "retry": "Try again",
@@ -2304,7 +2309,7 @@
     "upTo": "Compare up to 4 vehicles",
     "needTwo": "Pick at least two cars to start comparing",
     "noDifferences": "No differences between the selected cars in the specs shown",
-    "popular": "Popular comparisons",
+    "popular": "Suggested comparisons",
     "share": "Share Comparison",
     "print": "Export Comparison (PDF)",
     "copied": "Link copied",
@@ -2603,6 +2608,7 @@
     "notVerified": "Not verified yet",
     "image": "Part image",
     "noImage": "No image for this part.",
+    "imageUnavailable": "This part's image is not available to display yet.",
     "sku": "Part number",
     "source": "Source",
     "aboutPart": "About this part",

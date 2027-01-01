@@ -179,7 +179,7 @@ export class DealerProfileDto {
 }
 
 export class ReviewDealerDto {
-  @IsIn(['approve', 'suspend']) action!: 'approve' | 'suspend';
+  @IsIn(['approve', 'suspend', 'reinstate']) action!: 'approve' | 'suspend' | 'reinstate';
 }
 
 /** Admin queue filters: offer state (default the in-review queue) and the

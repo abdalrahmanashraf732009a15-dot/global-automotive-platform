@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -1063,11 +1064,12 @@ export class PartsMarketplaceService implements OnModuleInit {
 
   async myOffers(userId: string) {
     const seller = await this.sellerFor(userId);
-    return this.db.query(
+    const rows = await this.db.query(
       `SELECT o.id, o.status, o.condition, o.price_amount, o.currency_code, o.city,
               o.completeness, o.stricter_review, o.review_note, o.published_at,
               o.last_confirmed_at, o.expires_at, d.part_type_code, d.market_name,
-              d.manufacturer, d.part_model,
+              d.manufacturer, d.part_model, d.manufacturer_number, d.oem_number,
+              d.alternate_numbers,
               COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
                                         ORDER BY ph.sort_order)
                           FROM part_offer_photos ph WHERE ph.offer_id = o.id), '[]'::json) AS photos
@@ -1075,6 +1077,17 @@ export class PartsMarketplaceService implements OnModuleInit {
         WHERE o.seller_id = $1 ORDER BY o.updated_at DESC`,
       [seller.id],
     );
+    /* The market type name («بوجيهات») rides along so the dealer's own
+       search finds an offer by the name buyers use, not only by the
+       market_name the dealer happened to write. */
+    return (rows as Record<string, unknown>[]).map((row) => {
+      const type = partTypeByCode(String(row.part_type_code ?? ''));
+      return {
+        ...row,
+        part_type_name_ar: type?.nameAr ?? null,
+        part_type_name_en: type?.nameEn ?? null,
+      };
+    });
   }
 
   private async ownOffer(userId: string, offerId: string) {
@@ -1318,6 +1331,14 @@ export class PartsMarketplaceService implements OnModuleInit {
           WHERE id = $1 AND status = 'published' RETURNING id, status`,
         [offerId],
       );
+      /* The offer changed under us (e.g. a reviewer suspended it between
+         the completeness check and this update): claiming it was sent
+         back to review would be a false success. */
+      if (!rows[0])
+        throw new ConflictException({
+          code: 'OFFER_CHANGED',
+          message: 'offer changed before availability could be confirmed',
+        });
       return {
         ...rows[0],
         note: 'incomplete offer sent back to review before availability could be confirmed',
@@ -1766,7 +1787,8 @@ export class PartsMarketplaceService implements OnModuleInit {
     });
   }
 
-  /** Dealers awaiting approval (admin). */
+  /** Dealers awaiting approval, plus suspended dealers awaiting a
+   *  reinstate decision (admin). */
   async dealerQueue() {
     return this.db.query(
       `SELECT s.id, s.slug, s.display_name, s.city, s.phone, s.whatsapp, s.status,
@@ -1780,11 +1802,16 @@ export class PartsMarketplaceService implements OnModuleInit {
                   AND (up.expires_at IS NULL OR up.expires_at > now())
                 ORDER BY CASE up.level WHEN 'ban' THEN 0 ELSE 1 END
                 LIMIT 1) AS active_penalty_level
-         FROM sellers s WHERE s.status = 'pending' ORDER BY s.created_at ASC`,
+         FROM sellers s WHERE s.status IN ('pending', 'suspended')
+         ORDER BY CASE s.status WHEN 'pending' THEN 0 ELSE 1 END, s.created_at ASC`,
     );
   }
 
-  async reviewDealer(reviewerId: string, dealerId: string, action: 'approve' | 'suspend') {
+  async reviewDealer(
+    reviewerId: string,
+    dealerId: string,
+    action: 'approve' | 'suspend' | 'reinstate',
+  ) {
     return this.inTransaction(async (client) => {
       const cur = (
         await client.query<{ status: string; user_id: string; active_penalty: boolean }>(
@@ -1828,11 +1855,25 @@ export class PartsMarketplaceService implements OnModuleInit {
           code: 'INVALID_TRANSITION',
           message: `cannot suspend a dealer in state ${cur[0].status}`,
         });
-      const next = action === 'approve' ? 'approved' : 'suspended';
+      /* A mistaken suspension was terminal: no path led back. Reinstate
+         returns the dealer to pending for a fresh review — never
+         straight to approved — and approval still refuses while a
+         suspend/ban penalty is live. */
+      if (action === 'reinstate' && cur[0].status !== 'suspended')
+        throw new BadRequestException({
+          code: 'INVALID_TRANSITION',
+          message: `cannot reinstate a dealer in state ${cur[0].status}`,
+        });
+      const next =
+        action === 'approve' ? 'approved' : action === 'reinstate' ? 'pending' : 'suspended';
       const rows = (
         await client.query(
           `UPDATE sellers
-              SET status = $2, approved_at = CASE WHEN $2::varchar = 'approved' THEN now() ELSE approved_at END,
+              SET status = $2,
+                  approved_at = CASE
+                    WHEN $2::varchar = 'approved' THEN now()
+                    WHEN $2::varchar = 'pending' THEN NULL
+                    ELSE approved_at END,
                   updated_at = now()
             WHERE id = $1 RETURNING id, slug, display_name, status`,
           [dealerId, next],
@@ -1841,7 +1882,11 @@ export class PartsMarketplaceService implements OnModuleInit {
       await this.audit(
         client,
         reviewerId,
-        action === 'approve' ? 'parts.dealer.approve' : 'parts.dealer.suspend',
+        action === 'approve'
+          ? 'parts.dealer.approve'
+          : action === 'reinstate'
+            ? 'parts.dealer.reinstate'
+            : 'parts.dealer.suspend',
         'sellers',
         dealerId,
         { before: cur[0].status, after: next },

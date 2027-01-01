@@ -26,6 +26,8 @@ import { uploadedPhotoRef } from '../media/uploaded-photo';
 import { requireSurfaceOpen, surfaceGuard } from '../config/surface-flags';
 import { completenessScore } from './parts-marketplace.domain';
 import { STORAGE_DRIVER } from '../media/media-upload.service';
+import { stripUploadedPhoto } from '../media/image-processing';
+import { ModerationService } from '../moderation/moderation.service';
 import type { StorageDriver } from '../media/storage';
 const MAX = 8 * 1024 * 1024;
 
@@ -37,6 +39,9 @@ export class PartPhotoController {
   constructor(
     private readonly db: Db,
     @Inject(STORAGE_DRIVER) private readonly store: StorageDriver,
+    // Default keeps direct construction in unit specs working; Nest
+    // injects the shared instance from ModerationModule.
+    private readonly moderation: ModerationService = new ModerationService(db),
   ) {}
 
   @Post('upload')
@@ -59,9 +64,19 @@ export class PartPhotoController {
     // community photos): a renamed file must not become a served "photo".
     const ext = sniffImageExt(file.buffer);
     if (!ext) throw new BadRequestException('photo must be JPEG, PNG or WebP');
-    const hash = createHash('sha256').update(file.buffer).digest('hex').slice(0, 16);
+    /* A suspended/banned account does not consume upload storage. */
+    await this.moderation.gate(req.user.sub, 'upload');
+    /* Never store the raw phone file: EXIF GPS/device data is stripped
+       and orientation applied before anything reaches storage. */
+    let cleaned: Buffer;
+    try {
+      cleaned = await stripUploadedPhoto(file.buffer, ext);
+    } catch {
+      throw new BadRequestException('photo must be a readable JPEG, PNG or WebP');
+    }
+    const hash = createHash('sha256').update(cleaned).digest('hex').slice(0, 16);
     const key = `parts/${req.user.sub}/${randomUUID()}-${hash}.${ext}`;
-    await this.store.put(key, file.buffer);
+    await this.store.put(key, cleaned);
     return { url: `/part-offers/photos/${key}`, key };
   }
 

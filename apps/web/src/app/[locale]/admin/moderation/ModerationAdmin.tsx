@@ -671,7 +671,14 @@ export function ModerationAdmin() {
                   <p style={{ whiteSpace: 'pre-wrap' }}>{action.report.post_body}</p>
                 ) : null}
                 <p>
-                  {t('author' as never)}: <span dir="ltr">{action.report.post_author_id}</span>
+                  {t('author' as never)}:{' '}
+                  <span dir="auto">
+                    {personLabel(
+                      action.report.post_author_name,
+                      action.report.post_author_handle,
+                      action.report.post_author_id,
+                    )}
+                  </span>
                 </p>
               </div>
             )}

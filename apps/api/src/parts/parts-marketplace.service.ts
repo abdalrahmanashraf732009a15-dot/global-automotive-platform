@@ -1596,6 +1596,27 @@ export class PartsMarketplaceService implements OnModuleInit {
           });
         }
         if (reviewedFitmentIds.length > 0) {
+          /* Conflict of interest on the shared definition: raising a
+             claim lifts the trust badge and buyer-filter eligibility of
+             EVERY live offer on the definition, including the reviewer's
+             own dealer offer. A reviewer who sells this same part may
+             approve the offer, but may not raise its fitments. */
+          const ownOffer = (
+            await client.query<{ id: string }>(
+              `SELECT o.id FROM part_offers o
+                 JOIN sellers s ON s.id = o.seller_id
+                WHERE o.definition_id = $1 AND s.user_id = $2::uuid
+                  AND o.status IN ('published', 'in_review', 'suspended')
+                LIMIT 1`,
+              [offer.definition_id, reviewerId],
+            )
+          ).rows;
+          if (ownOffer.length > 0)
+            throw new ForbiddenException({
+              code: 'SELF_REVIEW',
+              message:
+                'a reviewer who sells this part cannot raise its fitment trust; another reviewer must',
+            });
           const eligible = (
             await client.query<{ id: string }>(
               `SELECT id FROM part_fitments

@@ -330,6 +330,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
       inReview(),
       storedComplete,
       () => [{ url: '/part-offers/photos/parts/dealer-1/front.webp' }],
+      () => [],
       () => [{ id: '11111111-1111-4111-8111-111111111111' }],
       storedComplete,
       () => [{ id: 'offer-1', status: 'published' }],
@@ -363,6 +364,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'SELECT',
       'SELECT',
       'SELECT',
+      'SELECT',
       'UPDATE',
       'UPDATE',
       'SELECT',
@@ -378,28 +380,29 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(calls[2].sql).toContain('f.source_note_by_user_id = s.user_id');
     expect(calls[2].sql).toContain('cs.user_id = f.created_by_user_id');
     expect(calls[3].sql).toContain('SELECT url FROM part_offer_photos');
-    expect(calls[7].sql).toContain('UPDATE part_fitments');
+    expect(calls[4].sql).toContain("o.status IN ('published', 'in_review', 'suspended')");
+    expect(calls[8].sql).toContain('UPDATE part_fitments');
     /* Only the exact selected sourced fitment is raised; the rest stay «غير مراجع». */
-    expect(calls[4].sql).toContain('id = ANY($2::uuid[])');
-    expect(calls[4].sql).toContain('NOT is_exclusion OR NOT (id = ANY($3::uuid[]))');
+    expect(calls[5].sql).toContain('id = ANY($2::uuid[])');
+    expect(calls[5].sql).toContain('NOT is_exclusion OR NOT (id = ANY($3::uuid[]))');
     /* Separation of duties on the shared definition: a reviewer-dealer
        cannot raise their own claim through another dealer's offer, and
        unattributed legacy claims are not eligible. */
-    expect(calls[4].sql).toContain('created_by_user_id IS NOT NULL');
-    expect(calls[4].sql).toContain('created_by_user_id <> $4::uuid');
-    expect(calls[4].sql).toContain('source_note_by_user_id <> $4::uuid');
-    expect(calls[4].params[3]).toBe('rev-1');
-    expect(calls[7].sql).toContain("trust_level = 'oem'");
-    expect(calls[7].sql).toContain('source_note IS NOT NULL');
-    expect(calls[7].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);
-    expect(calls[9].sql).toContain('INSERT INTO audit_logs');
-    expect(calls[9].params.slice(0, 4)).toEqual([
+    expect(calls[5].sql).toContain('created_by_user_id IS NOT NULL');
+    expect(calls[5].sql).toContain('created_by_user_id <> $4::uuid');
+    expect(calls[5].sql).toContain('source_note_by_user_id <> $4::uuid');
+    expect(calls[5].params[3]).toBe('rev-1');
+    expect(calls[8].sql).toContain("trust_level = 'oem'");
+    expect(calls[8].sql).toContain('source_note IS NOT NULL');
+    expect(calls[8].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);
+    expect(calls[10].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[10].params.slice(0, 4)).toEqual([
       'rev-1',
       'parts.offer.approve',
       'part_offers',
       'offer-1',
     ]);
-    expect(JSON.parse(calls[9].params[4] as string)).toMatchObject({
+    expect(JSON.parse(calls[10].params[4] as string)).toMatchObject({
       before: 'in_review',
       after: 'published',
       trust_level: 'oem',
@@ -420,6 +423,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
       storedComplete,
       () => [{ url: 'https://example.test/part.webp' }],
       () => [],
+      () => [],
     ]);
     const svc = new PartsMarketplaceService(db);
     await expect(
@@ -430,6 +434,32 @@ describe('review decisions write audit_logs in the same transaction', () => {
         reviewedFitmentIds: ['11111111-1111-4111-8111-111111111111'],
       }),
     ).rejects.toMatchObject({ response: { code: 'FITMENTS_UNVERIFIED' } });
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'SELECT',
+      'SELECT',
+      'SELECT',
+      'SELECT',
+      'ROLLBACK',
+    ]);
+  });
+
+  it('approve refuses fitment raising by a reviewer who sells the same part', async () => {
+    const { db, calls } = fakeDb([
+      inReview(),
+      storedComplete,
+      () => [{ url: 'https://example.test/part.webp' }],
+      () => [{ id: 'own-offer' }],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    await expect(
+      svc.review('rev-1', 'offer-1', {
+        action: 'approve',
+        externalPhotosChecked: true,
+        reviewedFitmentIds: ['11111111-1111-4111-8111-111111111111'],
+      }),
+    ).rejects.toMatchObject({ response: { code: 'SELF_REVIEW' } });
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
       'SELECT',

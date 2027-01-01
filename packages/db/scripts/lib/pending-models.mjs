@@ -119,6 +119,16 @@ function tokens(value) {
     foldHomoglyphs(value)
       .normalize('NFKD')
       .replace(/\p{M}/gu, '')
+      /* «Æolus» is Aeolus: the ligature letters the pool/export/lookup
+         fold must fold here too, or the held model escapes by spelling. */
+      .replace(/æ/gi, 'ae')
+      .replace(/œ/gi, 'oe')
+      .replace(/ß/gi, 'ss')
+      .replace(/ł/gi, 'l')
+      .replace(/ø/gi, 'o')
+      .replace(/đ/gi, 'd')
+      .replace(/ð/gi, 'd')
+      .replace(/þ/gi, 'th')
       .toLowerCase()
       .split(/[^a-z0-9]+/)
       .filter(Boolean)
@@ -138,6 +148,12 @@ function arabicKey(value) {
          the export and pool already fold them, the hold must too. */
       .replace(/ی/g, 'ي')
       .replace(/ک/g, 'ك')
+      /* Extended Arabic letters are the same spelling to a reader:
+         «ڤان» is Van, «بيكاپ» is Pickup, «ارجا چي» is Erga-J. */
+      .replace(/ڤ/g, 'ف')
+      .replace(/پ/g, 'ب')
+      .replace(/چ/g, 'ج')
+      .replace(/گ/g, 'ك')
       .replace(/ة/g, 'ه')
       .replace(/ى/g, 'ي')
       .replace(/ؤ/g, 'و')
@@ -363,7 +379,7 @@ const PENDING_AR = [
   ['Bentley', ['بنتلي', 'بينتلي'], ['كونتيننتال', 'كونتننتال', 'كونتينينتال', 'كونتيننتال']],
   ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['بون']],
   ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['ارجاجي', 'ارجا جي', 'ايرجا جي']],
-  ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['ايه اس اكس', 'ايهاساكس']],
+  ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['ايه اس اكس', 'ايهاساكس', 'اي اس اكس', 'اياساكس']],
   ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['كولت']],
   ['Chevrolet', ['شيفروليه', 'شيفرولية', 'شفروليه', 'شيفروليت'], ['اوبترا', 'اوبتيرا', 'اوبتره']],
   ['Isuzu', ['ايسوزو', 'اسوزو'], ['بيك اب', 'بيكاب']],

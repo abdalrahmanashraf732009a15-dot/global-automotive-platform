@@ -101,7 +101,7 @@ function validateImpossible(doc, label = 'candidate') {
 
 function validateCandidate(candidate, index) {
   const label = candidate?.name ?? candidate?.id ?? `candidate ${index}`;
-  for (const field of ['name', 'brand', 'slug', 'nameAr', 'modelSlug', 'model_slug']) {
+  for (const field of ['name', 'brand', 'slug', 'nameAr', 'name_ar', 'modelSlug', 'model_slug']) {
     const value = candidate?.[field];
     if (value != null && (typeof value !== 'string' || !value.trim())) {
       throw new Error(`candidate ${index}: ${field} must be non-empty text when present`);
@@ -132,7 +132,8 @@ function validateCandidate(candidate, index) {
   if (
     placeholder(candidate?.brand) ||
     placeholder(candidate?.name) ||
-    placeholder(candidate?.nameAr)
+    placeholder(candidate?.nameAr) ||
+    placeholder(candidate?.name_ar)
   ) {
     throw new Error(`candidate ${index}: placeholder brand/name is not a distinct model`);
   }
@@ -186,6 +187,10 @@ function normalizeCandidateIdentity(value) {
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
     .replace(/ی/g, 'ي')
     .replace(/ک/g, 'ك')
+    .replace(/ڤ/g, 'ف')
+    .replace(/پ/g, 'ب')
+    .replace(/چ/g, 'ج')
+    .replace(/گ/g, 'ك')
     .replace(/æ/gi, 'ae')
     .replace(/œ/gi, 'oe')
     .replace(/ß/gi, 'ss')
@@ -213,6 +218,10 @@ function normalizeCandidateTokens(value) {
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
     .replace(/ی/g, 'ي')
     .replace(/ک/g, 'ك')
+    .replace(/ڤ/g, 'ف')
+    .replace(/پ/g, 'ب')
+    .replace(/چ/g, 'ج')
+    .replace(/گ/g, 'ك')
     .replace(/æ/gi, 'ae')
     .replace(/œ/gi, 'oe')
     .replace(/ß/gi, 'ss')
@@ -412,7 +421,13 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     const modelSlugParts = modelSlugValues.map((value) => stripBrandPrefix(value, candidate.brand));
     /* The Arabic name is identity too: Toyota Corolla carrying
        nameAr «كورولا» and Toyota «كورولا» are one model. */
-    const nameArPart = candidate.nameAr ? stripBrandPrefix(candidate.nameAr, candidate.brand) : '';
+    /* Both Arabic-name spellings register: name_ar «أوبترا» must not
+       shadow behind an empty nameAr in identity or the pending hold. */
+    const nameArValues = [candidate.nameAr, candidate.name_ar].filter(
+      (value) => value != null && String(value).trim() !== '',
+    );
+    const nameArParts = nameArValues.map((value) => stripBrandPrefix(value, candidate.brand));
+    const nameArPart = nameArParts[0] ?? '';
     /* UUID case is spelling: the same modelId upper- and lower-case is one
        model, never two pool entries. Both spellings of the field register;
        carrying two different values is a contradiction, not a choice. */
@@ -423,7 +438,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       throw new Error(`candidate ${index}: modelId and model_id disagree`);
     const modelId = modelIds[0] ?? '';
     const keys = [identity, ...(brand ? [] : splitIdentities(candidate.name)), ...aliasNames];
-    if (nameArPart) keys.push(brand ? `${brand}/${nameArPart}` : nameArPart);
+    for (const part of nameArParts) if (part) keys.push(brand ? `${brand}/${part}` : part);
     if (slugIdentity) {
       keys.push(
         brand ? `slug:${brand}/${slugIdentity}` : `slug:${slugIdentity}`,
@@ -441,7 +456,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     });
     const bareKeys = [
       ...new Set(
-        [namePart, nameArPart, ...aliasBareNames, slugPart, ...modelSlugParts].filter(Boolean),
+        [namePart, ...nameArParts, ...aliasBareNames, slugPart, ...modelSlugParts].filter(Boolean),
       ),
     ];
     /* A brandless one-word candidate («Corolla») is the same pool identity
@@ -468,7 +483,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     /* nameAr can carry the full held name under another brand
        («شيفروليه أوبترا» on a Toyota Corolla); the Arabic-only check is
        brand-paired and would miss the field-boundary spelling. */
-    addPendingPair(candidate.brand, candidate.nameAr);
+    for (const value of nameArValues) addPendingPair(candidate.brand, value);
     addPendingPair(candidate.brand, candidate.slug);
     for (const value of modelSlugValues) addPendingPair(candidate.brand, value);
     for (const alias of candidate.aliases ?? []) {
@@ -495,7 +510,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        carrying nameAr «أوبترا LS») are the same held models, paired with
        their brand so a Toyota «فان» is not held by Ram's name. */
     const arabicPairs = [
-      [candidate.brand, candidate.nameAr],
+      ...nameArValues.map((value) => [candidate.brand, value]),
       [candidate.brand, candidate.name],
     ];
     for (const alias of candidate.aliases ?? []) {
@@ -522,7 +537,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         candidate.name,
         candidate.slug,
         ...modelSlugValues,
-        candidate.nameAr,
+        ...nameArValues,
         ...(candidate.aliases ?? []).flatMap((alias) => {
           if (typeof alias === 'string') return [alias];
           if (!alias || typeof alias !== 'object' || Array.isArray(alias)) return [];

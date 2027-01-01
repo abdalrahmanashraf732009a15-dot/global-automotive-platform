@@ -194,6 +194,9 @@ export function CompareBoard({
         .map((item) => ({
           id: item!.id,
           label: [item!.year, item!.make, item!.model, item!.trim].filter(Boolean).join(' '),
+          /* Keep the tray thumbnail the catalogue stored: rewriting the
+             tray here without it erased the photos on the way back. */
+          ...(item!.photo?.src ? { photo: item!.photo.src } : {}),
         }));
       window.sessionStorage.setItem('vision:compare-tray', JSON.stringify(entries));
     } catch {

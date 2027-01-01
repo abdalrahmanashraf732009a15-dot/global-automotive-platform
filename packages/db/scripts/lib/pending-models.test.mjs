@@ -164,3 +164,15 @@ test('small-caps, digit-lookalike and Persian spellings stay held', () => {
   /* A real trailing digit is not folded into a letter. */
   assert.equal(isPendingModel('BMW', 'X1'), false);
 });
+
+test('ligature and extended-Arabic spellings stay held', () => {
+  assert.equal(isPendingModel('Dongfeng', 'Æolus'), true);
+  assert.equal(isPendingBareModel('Æolus'), true);
+  assert.equal(isPendingModel('Ram', 'ڤان'), true);
+  assert.equal(isPendingModel('Chrysler', 'ڤوياجر'), true);
+  assert.equal(isPendingModel('Isuzu', 'بيكاپ'), true);
+  assert.equal(isPendingModel('Daihatsu', 'ارجا چي'), true);
+  assert.equal(isPendingModel('شيڤروليه', 'Optra'), true);
+  assert.equal(isPendingModel('Mitsubishi', 'اي اس اكس'), true);
+  assert.equal(isPendingModel('Toyota', 'ڤان'), false);
+});

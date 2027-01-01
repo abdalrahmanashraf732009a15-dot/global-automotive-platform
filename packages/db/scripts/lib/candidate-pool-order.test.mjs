@@ -667,3 +667,26 @@ test('conflicting slug and alias-brand fields cannot shadow a held model', () =>
     /duplicate candidate identity/,
   );
 });
+
+test('name_ar is identity and extended-Arabic spellings collide', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [candidate('Lacetti', dims(), { brand: 'Chevrolet', name_ar: 'أوبترا' })],
+        1,
+      ),
+    /pending model candidate is held/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Vento', dims(), { brand: 'Volkswagen', nameAr: 'فينتو' }),
+        candidate('ڤينتو', dims(), { brand: 'Volkswagen' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () => orderCandidatePool([candidate('Æolus', dims(), { brand: 'Dongfeng' })], 1),
+    /pending model candidate is held/,
+  );
+});

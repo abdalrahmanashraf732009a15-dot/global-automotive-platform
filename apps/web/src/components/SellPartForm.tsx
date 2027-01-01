@@ -207,7 +207,16 @@ export function SellPartForm({
     ) {
       setPhotoError(t('draftIncomplete'));
       setState('error');
-      setStep(!get('dealerName') || !get('marketName') || !get('manufacturer') ? 0 : 1);
+      /* Fitment brand/model live on step 0: sending the dealer to the
+         photos/sale step for a missing fitment hides the field to fix. */
+      setStep(
+        !get('dealerName') ||
+          !get('marketName') ||
+          !get('manufacturer') ||
+          fitments.some((f) => !f.carBrand.trim() || !f.carModel.trim())
+          ? 0
+          : 1,
+      );
       return;
     }
     if (!validateStep(0) || (!saveAsDraft && !validateStep(1))) {
@@ -497,11 +506,11 @@ export function SellPartForm({
           max: 2100,
           step: 1,
         })}
-        {field(t('otherFitments'), 'otherFitments')}
-        {field(t('notes'), 'notes')}
+        {field(t('otherFitments'), 'otherFitments', false, 'text', { maxLength: 4000 })}
+        {field(t('notes'), 'notes', false, 'text', { maxLength: 4000 })}
         <label>
           {t('description')}
-          <textarea name="description" rows={4} />
+          <textarea name="description" rows={4} maxLength={8000} />
         </label>
       </fieldset>
 
@@ -586,6 +595,7 @@ export function SellPartForm({
               {t('photoUrl')}
               <input
                 type="url"
+                maxLength={1000}
                 value={photo.url}
                 required={
                   ['full', 'label', 'mounting'].includes(photo.kind) ||
@@ -676,8 +686,8 @@ export function SellPartForm({
         <label>
           <input type="checkbox" name="deliveryAvailable" /> {t('delivery')}
         </label>
-        {field(t('deliveryNote'), 'deliveryNote')}
-        {field(t('warranty'), 'warranty')}
+        {field(t('deliveryNote'), 'deliveryNote', false, 'text', { maxLength: 500 })}
+        {field(t('warranty'), 'warranty', false, 'text', { maxLength: 200 })}
         {field(t('contactPhone'), 'contactPhone', true, 'tel', {
           inputMode: 'tel',
           autoComplete: 'tel',

@@ -1444,3 +1444,22 @@ fitment staging provenance, stale guided-field completeness points
 after a definition creator loses eligibility, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `81cab75c`): a reviewer who sells the same part cannot
+raise its fitment trust through another dealer's offer on the shared
+definition (`SELF_REVIEW`), so the reviewed/OEM badge and buyer-filter
+eligibility of their own live offer are never self-awarded; unreviewed
+claims still never display as confirmed or pass any gate. Identity: the
+held ten hold under ligature spelling («Æolus») and extended-Arabic
+letters («ڤان», «بيكاپ», «ارجا چي», «شيڤروليه»), which fold in hold,
+pool, export and lookup alike; `name_ar` registers as identity and in
+the pending hold like `nameAr`, and the cars-pass importer checks every
+alias-brand spelling instead of the first. Approved designs: sell-part
+missing fitment returns to step 0 and field lengths mirror the DTO (04),
+compare board keeps tray thumbnails (10), moderation confirmation names
+the author instead of a raw UUID (16). Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export, partial designs 09/10/15, absent designs 02/13,
+fitment staging provenance, and reviewer merge/publish approval. No
+batch 184, no pending-ten import, no merge/publish.

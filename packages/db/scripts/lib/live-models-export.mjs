@@ -215,16 +215,32 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       market: alias.market ?? null,
     });
   }
+  /* The queries always select the visibility split; a row missing it is
+     not a row the export read, and inventing active/zero would hide
+     invisible rows inside the totals the split exists to expose. */
+  for (const row of modelRows) {
+    for (const [snake, camel] of [
+      ['brand_active', 'brandActive'],
+      ['manufacturer_active', 'manufacturerActive'],
+      ['rejected_deprecated_configurations', 'rejectedDeprecatedConfigurations'],
+      ['unknown_year_configurations', 'unknownYearConfigurations'],
+    ]) {
+      if (row[snake] === undefined && row[camel] === undefined)
+        throw new Error(
+          `live export row ${row.brand_slug}/${row.model_slug} is missing ${snake}; refusing to invent its visibility`,
+        );
+    }
+  }
   const models = modelRows.map((row) => ({
     brand: row.brand_name,
     brandSlug: row.brand_slug,
     model: row.model_name,
     modelSlug: row.model_slug,
     modelId: row.model_id,
-    brandActive: row.brand_active ?? row.brandActive ?? true,
-    manufacturerActive: row.manufacturer_active ?? row.manufacturerActive ?? true,
+    brandActive: row.brand_active ?? row.brandActive,
+    manufacturerActive: row.manufacturer_active ?? row.manufacturerActive,
     rejectedDeprecatedConfigurations:
-      row.rejected_deprecated_configurations ?? row.rejectedDeprecatedConfigurations ?? 0,
+      row.rejected_deprecated_configurations ?? row.rejectedDeprecatedConfigurations,
     bodyStyle: row.body_style ?? null,
     segment: row.segment ?? null,
     status: row.status,
@@ -243,8 +259,7 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       return [...new Set(years)].sort((a, b) => a - b);
     })(),
     configurations: row.configurations,
-    unknownYearConfigurations:
-      row.unknown_year_configurations ?? row.unknownYearConfigurations ?? 0,
+    unknownYearConfigurations: row.unknown_year_configurations ?? row.unknownYearConfigurations,
     aliases: aliasesByModel.get(`${row.brand_slug}/${row.model_slug}`) ?? [],
   }));
   /* Map counters: a bodyStyle/status literally named "__proto__" or
@@ -326,8 +341,20 @@ export function validateLiveModelsExport(document, expected = {}) {
   for (const model of document.models) {
     if (!model || typeof model !== 'object' || Array.isArray(model))
       throw new Error('live export every model must be an object');
-    if (model.aliases != null && !Array.isArray(model.aliases))
-      throw new Error('live export model aliases must be an array when present');
+    if (!Array.isArray(model.aliases))
+      throw new Error('live export model aliases must be an array (present, never deleted)');
+    for (const field of [
+      'brandActive',
+      'manufacturerActive',
+      'rejectedDeprecatedConfigurations',
+      'unknownYearConfigurations',
+      'years',
+      'bodyStyle',
+      'segment',
+    ]) {
+      if (!(field in model))
+        throw new Error(`live export model ${field} is required; deleting it must not pass`);
+    }
     for (const alias of model.aliases ?? []) {
       if (!alias || typeof alias !== 'object' || Array.isArray(alias))
         throw new Error('live export every alias must be an object');
@@ -409,16 +436,15 @@ export function validateLiveModelsExport(document, expected = {}) {
        non-boolean active flag read as active, would hide invisible rows
        inside the 595/3063 totals the split exists to expose. */
     if (
-      model.rejectedDeprecatedConfigurations != null &&
-      (!Number.isInteger(model.rejectedDeprecatedConfigurations) ||
-        model.rejectedDeprecatedConfigurations < 0 ||
-        model.rejectedDeprecatedConfigurations > model.configurations)
+      !Number.isInteger(model.rejectedDeprecatedConfigurations) ||
+      model.rejectedDeprecatedConfigurations < 0 ||
+      model.rejectedDeprecatedConfigurations > model.configurations
     )
       throw new Error(
         `live export rejectedDeprecatedConfigurations invalid for ${model.brandSlug}/${model.modelSlug}`,
       );
     for (const field of ['brandActive', 'manufacturerActive']) {
-      if (model[field] != null && typeof model[field] !== 'boolean')
+      if (typeof model[field] !== 'boolean')
         throw new Error(
           `live export ${field} is not boolean for ${model.brandSlug}/${model.modelSlug}`,
         );
@@ -656,6 +682,10 @@ export function validateLiveModelsExport(document, expected = {}) {
         `live export unknown-year count invalid for ${model.brandSlug}/${model.modelSlug}`,
       );
   }
+  if (!('aliases' in document.counts))
+    throw new Error(
+      'live export counts.aliases is required (explicit null when the table is absent)',
+    );
   const attachedAliases = document.models.reduce(
     (sum, model) => sum + (model.aliases?.length ?? 0),
     0,
@@ -670,21 +700,16 @@ export function validateLiveModelsExport(document, expected = {}) {
       `live export aliases count ${document.counts.aliases} does not match ${attachedAliases} alias(es) attached to models; refusing orphan aliases`,
     );
   }
-  if (
-    document.aliasesTablePresent !== undefined &&
-    document.aliasesTablePresent !== (document.counts.aliases !== null)
-  )
+  if (document.aliasesTablePresent !== (document.counts.aliases !== null))
     throw new Error('live export aliasesTablePresent does not match counts.aliases');
-  if (
-    document.aliasesStatus !== undefined &&
-    document.aliasesStatus !== (document.counts.aliases === null ? 'absent' : 'present')
-  )
+  if (document.aliasesStatus !== (document.counts.aliases === null ? 'absent' : 'present'))
     throw new Error('live export aliasesStatus does not match counts.aliases');
   for (const [field, keyOf] of [
     ['modelsByStatus', (model) => model.status],
     ['modelsByBodyStyle', (model) => model.bodyStyle ?? 'not_recorded'],
   ]) {
-    if (document.counts[field] === undefined) continue;
+    if (document.counts[field] === undefined)
+      throw new Error(`live export counts.${field} is required; deleting it must not pass`);
     const recomputedMap = new Map();
     for (const model of document.models)
       recomputedMap.set(keyOf(model), (recomputedMap.get(keyOf(model)) ?? 0) + 1);
@@ -716,8 +741,12 @@ export function validateLiveModelsExport(document, expected = {}) {
   }
   if (typeof source.commit !== 'string' || !/^[0-9a-f]{40}$/.test(source.commit))
     throw new Error('live export source.commit is not a full commit SHA');
+  if (!('appliedMigrations' in document) || !('migrationHead' in document))
+    throw new Error(
+      'live export appliedMigrations/migrationHead are required (explicit null when no migration record); deleting the provenance must not pass',
+    );
   const applied = document.appliedMigrations;
-  if (applied !== null && applied !== undefined) {
+  if (applied !== null) {
     if (
       !Array.isArray(applied) ||
       applied.length === 0 ||

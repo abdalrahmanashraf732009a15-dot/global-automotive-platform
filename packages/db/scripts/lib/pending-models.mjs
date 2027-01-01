@@ -330,6 +330,63 @@ export function isPendingBareModel(value) {
  */
 export function isPendingModel(make, model, trim) {
   if (isPendingModelAr(make, model)) return true;
+  if (trim != null && String(trim).trim() !== '' && isPendingModelAr(make, `${model} ${trim}`))
+    return true;
+  /* Field boundaries are spelling too: the full held name inside the
+     model field under another declared brand («Toyota» / «Chevrolet
+     Optra»), inside the brand field («Ram Van» / «1500»), or split
+     between model and trim («Daihatsu» / «Erga» / «J») is the held
+     model. The bare model word under an explicit other brand («Toyota
+     Optra») stays free — only the full brand+model name holds here. */
+  {
+    const modelTokens = tokens(model);
+    const modelJoined = modelTokens.join('');
+    const makeTokens = tokens(make);
+    const makeJoined = makeTokens.join('');
+    const modelAr = arabicKey(model);
+    const makeAr = arabicKey(make);
+    for (const [pendingMake, pendingModel] of PENDING_MODELS) {
+      const pendingJoined = tokens(pendingModel).join('');
+      for (const variant of brandPrefixVariants(pendingMake)) {
+        const variantTokens = tokens(variant).filter((token) => !CORPORATE.has(token));
+        const fullTokens = [...variantTokens, ...tokens(pendingModel)];
+        const fullJoined = variantTokens.join('') + pendingJoined;
+        if (
+          variantTokens.length &&
+          fullTokens.length &&
+          ((modelTokens.length >= fullTokens.length &&
+            fullTokens.every((token, i) => modelTokens[i] === token)) ||
+            (fullJoined && modelJoined.startsWith(fullJoined)) ||
+            (makeTokens.length >= fullTokens.length &&
+              fullTokens.every((token, i) => makeTokens[i] === token)) ||
+            (fullJoined && makeJoined.startsWith(fullJoined)))
+        )
+          return true;
+        const variantAr = arabicKey(variant);
+        if (variantAr) {
+          const arEntries = PENDING_AR.filter(([m]) => m === pendingMake);
+          const heldAr = arEntries.some((entry) =>
+            entry[2].some(
+              (name) =>
+                modelAr.startsWith(variantAr + arabicKey(name)) ||
+                makeAr.startsWith(variantAr + arabicKey(name)),
+            ),
+          );
+          if (heldAr) return true;
+        }
+      }
+    }
+    if (trim != null && String(trim).trim() !== '') {
+      const makeKeyForTrim =
+        knownBrandKey(make) ||
+        foldBrandAlias(makeTokens.filter((token) => !CORPORATE.has(token)).join(''));
+      const combinedJoined = [...modelTokens, ...tokens(trim)].join('');
+      for (const pending of PENDING_TOKEN_LISTS) {
+        if (pending.make !== makeKeyForTrim) continue;
+        if (combinedJoined.startsWith(pending.model.join(''))) return true;
+      }
+    }
+  }
   if (PENDING_KEYS.has(identityKey(make, model))) return true;
   const makeKey =
     knownBrandKey(make) ||
@@ -340,7 +397,6 @@ export function isPendingModel(make, model, trim) {
     );
   const rawModelTokens = tokens(model);
   const modelTokens = stripBrandPrefixTokens(rawModelTokens, make, tokens);
-  void trim;
   for (const pending of PENDING_TOKEN_LISTS) {
     if (pending.make !== makeKey) continue;
     const pendingJoined = pending.model.join('');

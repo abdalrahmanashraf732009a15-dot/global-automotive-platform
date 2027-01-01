@@ -24,6 +24,10 @@ const rows = [
     status: 'published',
     years: [2024, 2022, 2024, null],
     configurations: 3,
+    brand_active: true,
+    manufacturer_active: true,
+    rejected_deprecated_configurations: 0,
+    unknown_year_configurations: 0,
   },
   {
     brand_name: 'Fixture',
@@ -36,6 +40,10 @@ const rows = [
     status: 'draft',
     years: [],
     configurations: 0,
+    brand_active: true,
+    manufacturer_active: true,
+    rejected_deprecated_configurations: 0,
+    unknown_year_configurations: 0,
   },
 ];
 
@@ -1093,4 +1101,47 @@ test('Arabic glued brand spelling collides in export identity', () => {
     '2027-01-01T00:00:00.000Z',
   );
   assert.throws(() => validateLiveModelsExport(document), /normalized model identity collision/);
+});
+
+test('deleting visibility or provenance fields refuses, never passes stripped', () => {
+  const base = () =>
+    buildLiveModelsExport(rows, [], '2026-12-31T00:00:00.000Z', {
+      brandSlugs: ['fixture'],
+      migrationHead: '0067_example',
+      appliedMigrations: ['0064_car_spec_nine_schema', '0067_example'],
+      sourceLabel: 'production-db',
+      environment: 'production',
+      commit: 'a'.repeat(40),
+    });
+  assert.doesNotThrow(() => validateLiveModelsExport(base()));
+  for (const mutate of [
+    (d) => delete d.models[0].aliases,
+    (d) => delete d.models[0].brandActive,
+    (d) => delete d.models[0].manufacturerActive,
+    (d) => delete d.models[0].rejectedDeprecatedConfigurations,
+    (d) => delete d.models[0].unknownYearConfigurations,
+    (d) => delete d.counts.modelsByStatus,
+    (d) => delete d.counts.modelsByBodyStyle,
+    (d) => delete d.counts.aliases,
+    (d) => delete d.aliasesTablePresent,
+    (d) => delete d.aliasesStatus,
+    (d) => {
+      delete d.appliedMigrations;
+      d.migrationHead = null;
+    },
+  ]) {
+    const document = base();
+    mutate(document);
+    assert.throws(() => validateLiveModelsExport(document));
+  }
+  /* The builder invents no visibility for a row the query never read. */
+  assert.throws(
+    () =>
+      buildLiveModelsExport(
+        [{ ...rows[0], brand_active: undefined }],
+        [],
+        '2026-12-31T00:00:00.000Z',
+      ),
+    /missing brand_active/,
+  );
 });

@@ -224,6 +224,9 @@ export default async function PartsPage({
               modelLabel={ui('searchModel')}
               recentLabel={ui('recentSearches')}
               clearLabel={ui('clearRecentSearches')}
+              clearInputLabel={ui('clearSearchInput')}
+              removeRecentLabel={ui('removeRecentSearch')}
+              keyboardHintsLabel={ui('searchKeyboardHints')}
               partLabel={ui('searchPart')}
             />
           </label>

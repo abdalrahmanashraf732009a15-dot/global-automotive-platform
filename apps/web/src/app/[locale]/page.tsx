@@ -306,6 +306,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   modelLabel={ui('searchModel')}
                   recentLabel={ui('recentSearches')}
                   clearLabel={ui('clearRecentSearches')}
+                  clearInputLabel={ui('clearSearchInput')}
+                  removeRecentLabel={ui('removeRecentSearch')}
+                  keyboardHintsLabel={ui('searchKeyboardHints')}
                   partLabel={ui('searchPart')}
                 />
               </label>

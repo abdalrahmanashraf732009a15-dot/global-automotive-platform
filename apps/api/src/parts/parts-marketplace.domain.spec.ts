@@ -320,6 +320,34 @@ describe('submission gate details', () => {
       checkSubmission({ ...shock, guidedFields: { mountingPosition: 'front right' } }).ok,
     ).toBe(true);
   });
+  it('non-axial mounting types accept their declared mounting values only', () => {
+    for (const [code, value] of [
+      ['fuel-filter', 'خارجي'],
+      ['fuel-filter', 'داخل التانك'],
+      ['fuel-pump', 'داخل التانك'],
+      ['fuel-pump', 'خارجية'],
+      ['lambda-sensor', 'قبل علبة البيئة'],
+      ['lambda-sensor', 'بعد علبة البيئة'],
+      ['wiper-blade', 'سائق'],
+      ['wiper-blade', 'راكب'],
+      ['wiper-blade', 'خلفية'],
+    ] as const) {
+      expect(normalizeGuidedFields(code, { mountingPosition: value }).errors).toEqual([]);
+      expect(
+        checkSubmission({
+          ...baseOffer,
+          partTypeCode: code,
+          guidedFields: { mountingPosition: value },
+        }).ok,
+      ).toBe(true);
+    }
+    /* Free compatibility prose in the mounting field still refuses. */
+    expect(
+      normalizeGuidedFields('fuel-filter', {
+        mountingPosition: 'يركب على كورولا مؤكد',
+      }).errors.join(' '),
+    ).toMatch(/declared mounting values/);
+  });
   it('refuses invented guided fields and a zero quantity', () => {
     const invented = {
       ...baseOffer,

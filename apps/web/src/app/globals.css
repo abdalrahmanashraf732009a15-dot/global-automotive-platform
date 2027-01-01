@@ -10153,6 +10153,29 @@ body:has(.studio-approved) {
   color: var(--gap-accent-text);
   border-color: var(--gap-accent);
 }
+.studio-dock-changed {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 5px;
+  border-radius: 999px;
+  background: var(--gap-accent);
+  vertical-align: middle;
+}
+.market-expiry-progress {
+  display: block;
+  height: 6px;
+  margin: 6px 0;
+  border-radius: 999px;
+  background: var(--gap-line-2);
+  overflow: hidden;
+}
+.market-expiry-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gap-warning, #d97706);
+}
 .studio-summary-backdrop {
   position: absolute;
   inset: 0;
@@ -11088,4 +11111,45 @@ body:has(.studio-approved) {
 .search-suggestions button.is-active {
   background: var(--gap-accent-soft);
   color: var(--gap-accent-text);
+}
+.search-clear-input {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gap-fg-dim);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.search-clear-input:hover {
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+}
+.search-suggestion-row {
+  display: flex;
+  align-items: center;
+}
+.search-suggestion-row > button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.search-suggestions button.search-suggestion-remove {
+  width: 32px;
+  min-height: 32px;
+  justify-content: center;
+  padding: 4px;
+  color: var(--gap-fg-dim);
+  font-size: 16px;
+}
+.search-suggestion-hints {
+  padding: 6px 10px 2px;
+  border-top: 1px solid var(--gap-line);
+  color: var(--gap-fg-dim);
+  font-size: 11px;
 }

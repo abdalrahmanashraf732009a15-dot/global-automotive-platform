@@ -310,6 +310,9 @@ export function CarsBrowser({
               modelLabel={ui('searchModel')}
               recentLabel={ui('recentSearches')}
               clearLabel={ui('clearRecentSearches')}
+              clearInputLabel={ui('clearSearchInput')}
+              removeRecentLabel={ui('removeRecentSearch')}
+              keyboardHintsLabel={ui('searchKeyboardHints')}
             />
           </label>
           <button type="submit" className="btn primary cat-search-go">

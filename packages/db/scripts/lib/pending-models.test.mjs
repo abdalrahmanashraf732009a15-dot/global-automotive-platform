@@ -103,3 +103,17 @@ test('second held model per brand holds in Arabic, longest brand spelling strips
   assert.equal(gluedBrandRest('شيفروليهكورولا', 'Chevrolet'), 'كورولا');
   assert.equal(gluedBrandRest('كورولا', 'Chevrolet'), '');
 });
+
+test('field boundaries do not release a held model', () => {
+  /* Full held name inside the model field under another brand, inside
+     the brand field, or split between model and trim. */
+  assert.equal(isPendingModel('Toyota', 'Chevrolet Optra'), true);
+  assert.equal(isPendingModel('Toyota', 'Chevy Optra'), true);
+  assert.equal(isPendingModel('Ram Van', '1500'), true);
+  assert.equal(isPendingModel('Daihatsu', 'Erga', 'J'), true);
+  assert.equal(isPendingModel('شيفروليهأوبترا', 'LS'), true);
+  /* The bare model word under an explicit other brand stays free. */
+  assert.equal(isPendingModel('Toyota', 'Optra'), false);
+  assert.equal(isPendingModel('Daihatsu', 'Erga', 'K'), false);
+  assert.equal(isPendingModel('Ram', '1500'), false);
+});

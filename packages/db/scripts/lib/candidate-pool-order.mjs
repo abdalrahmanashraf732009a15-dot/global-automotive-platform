@@ -353,6 +353,11 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         alias && typeof alias === 'object' && !Array.isArray(alias)
           ? (alias.brand ?? alias.brandSlug ?? alias.brand_slug)
           : null;
+      if (
+        aliasBrandRaw != null &&
+        (typeof aliasBrandRaw !== 'string' || aliasBrandRaw.trim() === '')
+      )
+        throw new Error(`candidate ${index}: alias brand must be a non-empty name`);
       const aliasBrand =
         aliasBrandRaw != null
           ? knownBrandKey(aliasBrandRaw) ||

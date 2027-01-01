@@ -1308,3 +1308,29 @@ export, partial designs 09/10/15, absent designs 02/13, newsletter
 ownership proof, fitment staging provenance, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `a26342e8`): an approved dealer re-declaring a pending
+dealer's documented «غير مراجع» claim adopts its authorship (source note
+and its attribution preserved), so the unqualified write no longer blocks
+that dealer's approval gate forever while still never displaying as
+confirmed or passing the buyer filter/ranking; guided fields earn
+completeness and complete the stored approval gate only for a qualified
+creator or the seller, including after photo deletion; non-axial mounting
+types (fuel filter/pump, lambda sensor, wiper) accept their declared
+mounting values and still refuse free compatibility prose. Identity: the
+held ten hold across field boundaries (full name in the model or brand
+field, model+trim split), «Ram Trucks» folds to Ram in model lookup, the
+candidate pool refuses a non-text alias brand, cars-pass holds identity
+fields (aliases/nameAr/slug), and the 595 export validator requires the
+visibility split and provenance fields instead of passing a stripped
+document (builder invents no active/zero visibility). Approved designs:
+alternate numbers copy individually, reviewed fitments fold after four,
+days-left beside expiry (05); stated-services count (06); clear-input,
+per-recent removal and keyboard hints in instant search (11); changed
+category dot on the studio dock (15); expiry progress bar in «عروضي»
+(03). Still open: exact-head CI, publishing settings and client-IP edge
+behaviour, production facts, migrations 0055-0073, GLB disposition,
+visual/moderation preview, the actual 595 export, partial designs
+09/10/15, absent designs 02/13, newsletter ownership proof, fitment
+staging provenance, and reviewer merge/publish approval. No batch 184,
+no pending-ten import, no merge/publish.

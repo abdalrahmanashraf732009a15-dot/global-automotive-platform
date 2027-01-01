@@ -137,7 +137,14 @@ export default async function Page({
             </p>
           ) : null}
 
-          <h2>{t('servicesLabel')}</h2>
+          <h2>
+            {t('servicesLabel')}
+            {workshop.services.length + workshop.dealerServices.length > 0
+              ? ` · ${t('servicesCount', {
+                  count: workshop.services.length + workshop.dealerServices.length,
+                })}`
+              : ''}
+          </h2>
           {workshop.services.length ? (
             <p className="ws-card-tags">
               {workshop.services.map((s) => (

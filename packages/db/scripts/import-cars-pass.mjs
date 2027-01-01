@@ -137,7 +137,29 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
    "missing". */
 {
   /* The held ten never import, whichever file carries them. */
-  const pending = rows.find((c) => isPendingModel(c.make, c.model, c.trim));
+  const pending = rows.find((c) => {
+    if (isPendingModel(c.make, c.model, c.trim)) return true;
+    /* Identity fields beside make/model carry the held name too: a
+       Chevrolet Lacetti aliasing «Optra» (or nameAr «أوبترا», slug
+       «optra») is the held model arriving by its other name, exactly
+       as the candidate pool already holds it. */
+    const identityValues = [c.nameAr, c.slug, c.modelSlug, c.model_slug].filter(
+      (value) => value != null && String(value).trim() !== '',
+    );
+    if (identityValues.some((value) => isPendingModel(c.make, value))) return true;
+    for (const alias of Array.isArray(c.aliases) ? c.aliases : []) {
+      if (typeof alias === 'string') {
+        if (isPendingModel(c.make, alias)) return true;
+      } else if (alias && typeof alias === 'object' && !Array.isArray(alias)) {
+        const aliasBrand = alias.brand ?? alias.brandSlug ?? alias.brand_slug ?? c.make;
+        const values = [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
+          (value) => value != null && String(value).trim() !== '',
+        );
+        if (values.some((value) => isPendingModel(aliasBrand, value))) return true;
+      }
+    }
+    return false;
+  });
   if (pending) {
     console.error(
       `IMPORT FAILED record ${pending.id} is ${pending.make} ${pending.model}, ` +

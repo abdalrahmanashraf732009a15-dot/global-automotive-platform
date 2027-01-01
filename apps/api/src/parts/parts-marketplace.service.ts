@@ -920,9 +920,19 @@ export class PartsMarketplaceService implements OnModuleInit {
               LIMIT 1
            ), updated AS (
              UPDATE part_fitments f
+                /* An attributed source note is never overwritten: adopting
+                   an unqualified documented claim transfers authorship
+                   only, so the pending dealer's evidence stays attributed
+                   to them while the approved re-declarer becomes author. */
                 SET source_note = CASE WHEN $11::text IS NOT NULL AND btrim($11::text) <> ''
+                                            AND ((f.source_note IS NULL OR btrim(f.source_note) = '')
+                                                 OR f.created_by_user_id IS NULL
+                                                 OR f.source_note_by_user_id IS NULL)
                                        THEN $11 ELSE f.source_note END,
                     source_note_by_user_id = CASE WHEN $11::text IS NOT NULL AND btrim($11::text) <> ''
+                                            AND ((f.source_note IS NULL OR btrim(f.source_note) = '')
+                                                 OR f.created_by_user_id IS NULL
+                                                 OR f.source_note_by_user_id IS NULL)
                                                   THEN $13 ELSE f.source_note_by_user_id END,
                     /* Re-declaring an unqualified claim adopts it: the
                        claim becomes this dealer's own «غير مراجع»
@@ -942,7 +952,14 @@ export class PartsMarketplaceService implements OnModuleInit {
                 AND ((($11::text IS NOT NULL AND btrim($11::text) <> '')
                       AND ((f.source_note IS NULL OR btrim(f.source_note) = '')
                            OR f.created_by_user_id IS NULL
-                           OR f.source_note_by_user_id IS NULL))
+                           OR f.source_note_by_user_id IS NULL
+                           /* A documented but unqualified claim (a pending
+                              dealer's write) is adoptable by an approved
+                              re-declarer; without this it blocked that
+                              dealer's approval gate forever, since the
+                              stored check counts neither another's
+                              unqualified claim nor a fresh row. */
+                           OR NOT ${qualifiedClaimExpr('f')}))
                      OR (($11::text IS NULL OR btrim($11::text) = '')
                          AND (f.source_note IS NULL OR btrim(f.source_note) = '')
                          AND NOT ${qualifiedClaimExpr('f')}))
@@ -1087,7 +1104,10 @@ export class PartsMarketplaceService implements OnModuleInit {
       `SELECT o.condition, o.quantity, o.price_amount, o.city, o.contact_phone,
               d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
-              d.no_visible_number, d.guided_fields,
+              d.no_visible_number, d.guided_fields, d.created_by_seller_id,
+              s.id AS seller_id,
+              ${qualifiedOtherFitmentsExpr('d.id', 'd.created_by_seller_id')}
+                AS creator_qualified,
               COALESCE((SELECT json_agg(json_build_object(
                           'carBrand', f.car_brand, 'carModel', f.car_model,
                           'yearFrom', f.year_from, 'yearTo', f.year_to,
@@ -1126,7 +1146,14 @@ export class PartsMarketplaceService implements OnModuleInit {
       priceAmount: r.price_amount === null ? null : Number(r.price_amount),
       city: r.city as string,
       contactPhone: r.contact_phone as string,
-      guidedFields: (r.guided_fields as Record<string, string> | null) ?? {},
+      /* Guided fields complete the approval gate only when their creator
+         is qualified or is this seller — the same rule creation and the
+         public detail apply. A hidden mounting position written by an
+         unqualified first writer must not complete another's gate. */
+      guidedFields:
+        r.creator_qualified || r.created_by_seller_id === r.seller_id
+          ? ((r.guided_fields as Record<string, string> | null) ?? {})
+          : {},
       fitments: (r.fitments as unknown[] | null) ?? [],
       photos: (r.photos as { kind: string; url: string }[]) ?? [],
     } as Parameters<typeof checkSubmission>[0]);

@@ -466,7 +466,23 @@ export function normalizeGuidedFields(
       continue;
     }
     const field = type?.guidedFields.find((g) => g.key === key);
-    if (field?.mounting) {
+    if (field?.mounting && key === 'mountingPosition') {
+      /* Non-axial types (fuel filter/pump, lambda sensor, wiper) declare
+         their own mounting values («داخل التانك», «قبل علبة البيئة»,
+         «سائق»): the axle/side token gate refused the very values the
+         type suggests, so no offer of those types could state its
+         mounting position. Only a declared suggestion, matched after
+         text folding, is accepted — free compatibility prose in this
+         field («يركب على كورولا مؤكد») still refuses. */
+      const declared = field.suggestions.find(
+        (suggestion) => normalizeText(suggestion) === normalizeText(value),
+      );
+      if (!declared) {
+        errors.push(`guided field ${key} must state one of its declared mounting values`);
+        continue;
+      }
+      values[key] = declared;
+    } else if (field?.mounting) {
       const canonical = canonicalMountingValue(key, value);
       if (!canonical) {
         errors.push(`guided field ${key} must state only its mounting components`);

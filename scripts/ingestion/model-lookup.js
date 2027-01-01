@@ -70,6 +70,10 @@ const CORPORATE_SUFFIXES = new Set([
   'ltd',
   'llc',
   'gmbh',
+  /* «Ram Trucks» is Ram, the same fold candidate-pool and the 595
+     export apply; without it the manufacturer seed created a second
+     ram-trucks brand the cars-pass importer then refused as a twin. */
+  'trucks',
   'sa',
   'ag',
   'bv',

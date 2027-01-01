@@ -573,3 +573,19 @@ test('brand-prefix spellings duplicate, Arabic brand unifies, bare held names re
     assert.throws(() => orderCandidatePool([held], 1), /pending model candidate is held/);
   }
 });
+
+test('a non-text alias brand refuses instead of escaping the pending hold', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Lacetti', dims(), {
+            brand: 'Chevrolet',
+            aliases: [{ name: 'Optra', brand: 123 }],
+          }),
+        ],
+        1,
+      ),
+    /alias brand must be a non-empty name/,
+  );
+});

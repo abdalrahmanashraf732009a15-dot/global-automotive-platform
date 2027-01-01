@@ -57,6 +57,9 @@ export function SearchAutocomplete({
   recentLabel,
   clearLabel,
   partLabel = '',
+  clearInputLabel = '',
+  removeRecentLabel = '',
+  keyboardHintsLabel = '',
 }: {
   id: string;
   name?: string;
@@ -70,6 +73,9 @@ export function SearchAutocomplete({
   recentLabel: string;
   clearLabel: string;
   partLabel?: string;
+  clearInputLabel?: string;
+  removeRecentLabel?: string;
+  keyboardHintsLabel?: string;
 }) {
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const listId = `${id}-listbox-${reactId}`;
@@ -116,6 +122,18 @@ export function SearchAutocomplete({
         { value: clean, href },
         ...prev.filter((v) => foldSearchText(v.value) !== foldSearchText(clean)),
       ].slice(0, 6);
+      try {
+        localStorage.setItem('vision-recent-searches', JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }
+
+  function removeRecent(entryValue: string) {
+    setRecent((prev) => {
+      const next = prev.filter((v) => foldSearchText(v.value) !== foldSearchText(entryValue));
       try {
         localStorage.setItem('vision-recent-searches', JSON.stringify(next));
       } catch {
@@ -264,6 +282,22 @@ export function SearchAutocomplete({
           }
         }}
       />
+      {hydrated && value && clearInputLabel ? (
+        <button
+          type="button"
+          className="search-clear-input"
+          aria-label={clearInputLabel}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => {
+            setValue('');
+            setActive(-1);
+            setOpen(true);
+            inputRef.current?.focus();
+          }}
+        >
+          ×
+        </button>
+      ) : null}
       {!hydrated ? (
         <datalist id={`${id}-datalist`}>
           {suggestions
@@ -315,24 +349,41 @@ export function SearchAutocomplete({
                   </button>
                 ) : null}
                 {rows.map(({ suggestion, index }) => (
-                  <button
-                    key={`${group}-${suggestion.value}`}
-                    id={`${listId}-${index}`}
-                    type="button"
-                    role="option"
-                    tabIndex={-1}
-                    aria-selected={index === active}
-                    className={index === active ? 'is-active' : undefined}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onMouseEnter={() => setActive(index)}
-                    onClick={() => choose(suggestion)}
-                  >
-                    <span dir="auto">{suggestion.label}</span>
-                  </button>
+                  <span key={`${group}-${suggestion.value}`} className="search-suggestion-row">
+                    <button
+                      id={`${listId}-${index}`}
+                      type="button"
+                      role="option"
+                      tabIndex={-1}
+                      aria-selected={index === active}
+                      className={index === active ? 'is-active' : undefined}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onMouseEnter={() => setActive(index)}
+                      onClick={() => choose(suggestion)}
+                    >
+                      <span dir="auto">{suggestion.label}</span>
+                    </button>
+                    {group === 'recent' && removeRecentLabel ? (
+                      <button
+                        type="button"
+                        className="search-suggestion-remove"
+                        aria-label={`${removeRecentLabel}: ${suggestion.label}`}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => removeRecent(suggestion.value)}
+                      >
+                        ×
+                      </button>
+                    ) : null}
+                  </span>
                 ))}
               </span>
             );
           })}
+          {keyboardHintsLabel ? (
+            <span className="search-suggestion-hints" aria-hidden="true">
+              {keyboardHintsLabel}
+            </span>
+          ) : null}
         </span>
       ) : null}
     </span>

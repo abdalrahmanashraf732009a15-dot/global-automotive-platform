@@ -439,11 +439,13 @@ export function StudioApproved({
         <nav className="studio-dock" aria-label={L.studioSummary}>
           {STUDIO_CATEGORIES.map((c) => {
             const on = activeCat === c.id && panelOpen;
+            const isChanged = changed.includes(c) || Boolean(customColors[c.id]);
             return (
               <button
                 key={c.id}
                 type="button"
                 aria-pressed={on}
+                aria-label={isChanged ? `${catTitle(c)} — ${L.studioCategoryChanged}` : catTitle(c)}
                 className={on ? 'studio-dock-item is-on' : 'studio-dock-item'}
                 onClick={() => {
                   if (activeCat === c.id) setPanelOpen((o) => !o);
@@ -469,7 +471,10 @@ export function StudioApproved({
                 >
                   <path d={c.icon} />
                 </svg>
-                <span>{catTitle(c)}</span>
+                <span>
+                  {catTitle(c)}
+                  {isChanged ? <span className="studio-dock-changed" aria-hidden="true" /> : null}
+                </span>
               </button>
             );
           })}

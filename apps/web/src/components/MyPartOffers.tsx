@@ -455,14 +455,47 @@ export function MyPartOffers() {
                 <span style={{ width: `${Math.max(0, Math.min(100, offer.completeness))}%` }} />
               </span>
               {offer.status === 'published' && offer.expires_at && !expired ? (
-                <span className="market-days-left">
-                  {t('daysLeft', {
-                    days: Math.max(
+                <>
+                  <span className="market-days-left">
+                    {t('daysLeft', {
+                      days: Math.max(
+                        0,
+                        Math.ceil((new Date(offer.expires_at).getTime() - now) / 86400000),
+                      ),
+                    })}
+                  </span>
+                  <span
+                    className="market-expiry-progress"
+                    role="progressbar"
+                    aria-valuenow={Math.max(
                       0,
-                      Math.ceil((new Date(offer.expires_at).getTime() - now) / 86400000),
-                    ),
-                  })}
-                </span>
+                      Math.min(
+                        30,
+                        Math.ceil((new Date(offer.expires_at).getTime() - now) / 86400000),
+                      ),
+                    )}
+                    aria-valuemin={0}
+                    aria-valuemax={30}
+                    aria-label={t('daysLeft', {
+                      days: Math.max(
+                        0,
+                        Math.ceil((new Date(offer.expires_at).getTime() - now) / 86400000),
+                      ),
+                    })}
+                  >
+                    <span
+                      style={{
+                        width: `${Math.max(
+                          0,
+                          Math.min(
+                            100,
+                            ((new Date(offer.expires_at).getTime() - now) / (30 * 86400000)) * 100,
+                          ),
+                        )}%`,
+                      }}
+                    />
+                  </span>
+                </>
               ) : null}
               {offer.status === 'published' && offer.expires_at && !expired
                 ? ` · ${t('expires', { date: new Date(offer.expires_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB') })}`

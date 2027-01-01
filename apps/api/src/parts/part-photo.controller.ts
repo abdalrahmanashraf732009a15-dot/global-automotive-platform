@@ -250,6 +250,21 @@ export class PartPhotoController {
               `SELECT d.part_type_code, d.market_name, d.manufacturer, d.part_model,
                       d.manufacturer_number, d.oem_number, d.alternate_numbers,
                       d.country_of_origin, d.manufacture_year, d.guided_fields,
+                      d.created_by_seller_id, o.seller_id,
+                      EXISTS (SELECT 1 FROM part_offers co
+                               JOIN sellers cs ON cs.id = co.seller_id
+                              WHERE co.definition_id = d.id
+                                AND cs.id = d.created_by_seller_id
+                                AND cs.status = 'approved'
+                                AND co.status = 'published' AND co.expires_at > now()
+                                AND NOT EXISTS (SELECT 1 FROM user_penalties up
+                                                 WHERE up.user_id = cs.user_id
+                                                   AND up.level IN ('suspend', 'ban')
+                                                   AND up.revoked_at IS NULL
+                                                   AND up.starts_at <= now()
+                                                   AND (up.expires_at IS NULL
+                                                        OR up.expires_at > now())))
+                        AS creator_qualified,
                       o.price_amount, o.city, o.warranty, o.contact_phone,
                       COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url))
                                   FROM part_offer_photos ph WHERE ph.offer_id = o.id),
@@ -270,7 +285,13 @@ export class PartPhotoController {
             alternateNumbers: (state.alternate_numbers as string[] | null) ?? [],
             countryOfOrigin: (state.country_of_origin as string | null) ?? null,
             manufactureYear: (state.manufacture_year as number | null) ?? null,
-            guidedFields: (state.guided_fields as Record<string, string> | null) ?? {},
+            /* Guided fields earn completeness only when their creator is
+               qualified or is this seller, exactly as at creation: hidden
+               unqualified fields must not gain ranking points here. */
+            guidedFields:
+              state.creator_qualified || state.created_by_seller_id === state.seller_id
+                ? ((state.guided_fields as Record<string, string> | null) ?? {})
+                : {},
             priceAmount: state.price_amount === null ? null : Number(state.price_amount),
             city: (state.city as string | null) ?? null,
             warranty: (state.warranty as string | null) ?? null,

@@ -122,7 +122,16 @@ export default async function PartOfferPage({
           {s(o.delivery_note) ? ` · ${t('deliveryNote')}: ${s(o.delivery_note)}` : ''}
         </p>
         {s(o.expires_at) ? (
-          <p>{t('expires', { date: new Date(String(o.expires_at)).toLocaleDateString(locale) })}</p>
+          <p>
+            {t('expires', { date: new Date(String(o.expires_at)).toLocaleDateString(locale) })}
+            {' · '}
+            {t('daysLeft', {
+              days: Math.max(
+                0,
+                Math.ceil((new Date(String(o.expires_at)).getTime() - Date.now()) / 86400000),
+              ),
+            })}
+          </p>
         ) : null}
         {s(o.last_confirmed_at) ? (
           <p>
@@ -215,7 +224,19 @@ export default async function PartOfferPage({
           {Array.isArray(o.alternate_numbers) && o.alternate_numbers.length ? (
             <>
               <dt>{t('alternateNumbers')}</dt>
-              <dd dir="ltr">{(o.alternate_numbers as string[]).join(', ')}</dd>
+              <dd dir="ltr">
+                {(o.alternate_numbers as string[]).map((number, i) => (
+                  <span key={`${number}-${i}`}>
+                    {i > 0 ? ', ' : ''}
+                    {number}{' '}
+                    <CopyTextButton
+                      text={number}
+                      label={t('copyNumber')}
+                      copiedLabel={t('copied')}
+                    />
+                  </span>
+                ))}
+              </dd>
             </>
           ) : null}
           {o.no_visible_number ? (
@@ -271,7 +292,7 @@ export default async function PartOfferPage({
           ) : null}
           {detail.fitments.length === 0 ? <p>{t('noReviewedFitments')}</p> : null}
           <ul className="market-fitments">
-            {detail.fitments.map((fit, i) => (
+            {detail.fitments.slice(0, 4).map((fit, i) => (
               <li key={i}>
                 {fit.is_exclusion ? `${t('exclusion')}: ` : ''}
                 {s(fit.car_brand)} {s(fit.car_model)}
@@ -286,6 +307,27 @@ export default async function PartOfferPage({
               </li>
             ))}
           </ul>
+          {detail.fitments.length > 4 ? (
+            <details>
+              <summary>{t('showAllFitments', { count: detail.fitments.length })}</summary>
+              <ul className="market-fitments">
+                {detail.fitments.slice(4).map((fit, i) => (
+                  <li key={i + 4}>
+                    {fit.is_exclusion ? `${t('exclusion')}: ` : ''}
+                    {s(fit.car_brand)} {s(fit.car_model)}
+                    {s(fit.year_from) || s(fit.year_to)
+                      ? ` ${s(fit.year_from) ?? ''}–${s(fit.year_to) ?? ''}`
+                      : ''}
+                    {s(fit.generation) ? ` · ${s(fit.generation)}` : ''}
+                    {s(fit.engine) ? ` · ${s(fit.engine)}` : ''}
+                    {s(fit.trim) ? ` · ${s(fit.trim)}` : ''}
+                    {s(fit.mounting_position) ? ` · ${s(fit.mounting_position)}` : ''} —{' '}
+                    {trustLabel(fit.trust_level)}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
         </section>
 
         <section className="market-card">

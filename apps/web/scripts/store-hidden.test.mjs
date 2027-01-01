@@ -154,6 +154,9 @@ test('no page and no component draws a price or a cost, not only the components'
     'app/[locale]/admin/moderation/OfferReportsAdmin.tsx',
     'lib/offer-report.ts',
     'lib/api.ts',
+    // Formats a dealer's stated asking amount on the allowed parts surfaces
+    // above; it invents no platform price, finance or installment figure.
+    'lib/money.ts',
   ]);
   const offenders = FILES.filter((path) => /price|cost/i.test(code(path)))
     .map(relative)

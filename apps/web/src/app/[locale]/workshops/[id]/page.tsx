@@ -99,7 +99,12 @@ export default async function Page({
         </a>
       ),
     },
-    { label: t('verifiedAt'), value: workshop.verifiedAt ?? t('notStated') },
+    {
+      label: t('verifiedAt'),
+      value: workshop.verifiedAt
+        ? new Date(workshop.verifiedAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')
+        : t('notStated'),
+    },
   ];
 
   return (

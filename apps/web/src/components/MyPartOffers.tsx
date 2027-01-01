@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
+import { formatPriceAmount } from '@/lib/money';
 
 interface MyOffer {
   id: string;
@@ -225,14 +226,27 @@ export function MyPartOffers() {
     })
     .sort((a, b) => {
       if (sort === 'completeness') return b.completeness - a.completeness;
-      if (sort === 'price-low') return Number(a.price_amount) - Number(b.price_amount);
-      if (sort === 'price-high') return Number(b.price_amount) - Number(a.price_amount);
+      if (sort === 'price-low' || sort === 'price-high') {
+        /* Amounts in different currencies are not comparable numbers:
+           group by currency first, then order inside each group. */
+        const byCurrency = a.currency_code.localeCompare(b.currency_code);
+        if (byCurrency) return byCurrency;
+        return sort === 'price-low'
+          ? Number(a.price_amount) - Number(b.price_amount)
+          : Number(b.price_amount) - Number(a.price_amount);
+      }
       const ax = a.expires_at ? new Date(a.expires_at).getTime() : Number.POSITIVE_INFINITY;
       const bx = b.expires_at ? new Date(b.expires_at).getTime() : Number.POSITIVE_INFINITY;
       return ax - bx;
     });
   function exportCsv() {
-    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const esc = (v: unknown) => {
+      const text = String(v ?? '');
+      /* Dealer-written names reach a spreadsheet: a leading =, +, - or @
+         (after blanks) would execute as a formula on open. */
+      const safe = /^[\t\r\n ]*[=+\-@]/.test(text) ? `'${text}` : text;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
     const rows = [
       [
         'id',
@@ -339,7 +353,8 @@ export function MyPartOffers() {
               <strong>{offer.market_name}</strong> · {offer.manufacturer}
               {offer.part_model ? ` · ${offer.part_model}` : ''}
               {offer.condition ? ` · ${offer.condition === 'used' ? t('used') : t('new')}` : ''}
-              {offer.city ? ` · ${offer.city}` : ''} · {offer.price_amount}{' '}
+              {offer.city ? ` · ${offer.city}` : ''} ·{' '}
+              {formatPriceAmount(offer.price_amount, locale)}{' '}
               {offer.currency_code === 'EGP' ? t('currencyEgp') : offer.currency_code} ·{' '}
               {statusLabel(offer, expired)} · {t('completeness', { score: offer.completeness })}
               <span
@@ -352,7 +367,7 @@ export function MyPartOffers() {
               >
                 <span style={{ width: `${Math.max(0, Math.min(100, offer.completeness))}%` }} />
               </span>
-              {offer.expires_at && !expired ? (
+              {offer.status === 'published' && offer.expires_at && !expired ? (
                 <span className="market-days-left">
                   {t('daysLeft', {
                     days: Math.max(
@@ -362,7 +377,7 @@ export function MyPartOffers() {
                   })}
                 </span>
               ) : null}
-              {offer.expires_at && !expired
+              {offer.status === 'published' && offer.expires_at && !expired
                 ? ` · ${t('expires', { date: new Date(offer.expires_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB') })}`
                 : ''}
               {offer.last_confirmed_at

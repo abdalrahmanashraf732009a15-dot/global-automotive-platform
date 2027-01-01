@@ -90,6 +90,19 @@ if (!Array.isArray(data.cars)) {
   /* Every cited source is stored in data_sources/asset_licenses: a signed
      or private URL must never reach the database through this path either. */
   for (const car of data.cars) {
+    for (const field of ['sources', 'evidence']) {
+      const value = car[field];
+      if (value != null && (typeof value !== 'object' || Array.isArray(value))) {
+        console.error(`IMPORT FAILED record ${car.id} ${field} is not an object`);
+        process.exit(1);
+      }
+    }
+    /* Every stored text field is scanned, not only sources/evidence: a
+       signed URL inside engine.name or trim would be stored verbatim. */
+    if (!evidenceUrlsArePublic(JSON.stringify(car))) {
+      console.error(`IMPORT FAILED record ${car.id} carries a non-public URL in a stored field`);
+      process.exit(1);
+    }
     for (const [field, value] of Object.entries(car.sources ?? {})) {
       if (value != null && !isPublicHttpsSourceUrl(value)) {
         console.error(
@@ -122,7 +135,26 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
     console.error(`IMPORT FAILED record ${badMarket.id} states no market`);
     process.exit(2);
   }
-  const missingMarket = rows.some((c) => placeholderMarkets.has(c.market.trim().toLowerCase()));
+  const isPlaceholderMarket = (market) => {
+    const tokens = market
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z]+/g, ' ')
+      .trim()
+      .split(' ')
+      .filter(Boolean);
+    return (
+      tokens.length === 0 ||
+      tokens.some((token) => placeholderMarkets.has(token)) ||
+      placeholderMarkets.has(
+        market
+          .trim()
+          .toLowerCase()
+          .replace(/[.!]+$/, ''),
+      )
+    );
+  };
+  const missingMarket = rows.some((c) => isPlaceholderMarket(c.market));
   if (manufacturerBatch || missingMarket) {
     let parsedUrl;
     try {
@@ -140,6 +172,7 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
       'dbname',
       'options',
       'service',
+      'servicefile',
     ].filter((name) => parsedUrl.searchParams.has(name));
     const envOverrides = [
       'PGHOST',
@@ -498,7 +531,12 @@ async function engine(r) {
     const fabricated = row.import_key == null && legacyCodes.includes(row.engine_code);
     for (const [field, value] of Object.entries(stated)) {
       if (field === 'engine_code' && fabricated) continue;
-      if (value != null && row[field] != null && String(row[field]) !== String(value)) {
+      const foldFact = (v) => String(v).trim().toLowerCase().replace(/\s+/g, ' ');
+      const differs =
+        field === 'name' || field === 'layout'
+          ? foldFact(row[field]) !== foldFact(value)
+          : String(row[field]) !== String(value);
+      if (value != null && row[field] != null && differs) {
         throw new Error(
           `engine identity conflict for record ${r.id}: ${field} states ${value} ` +
             `but the engine row for this import key holds ${row[field]}`,

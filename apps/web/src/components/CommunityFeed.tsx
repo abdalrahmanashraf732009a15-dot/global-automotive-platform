@@ -905,16 +905,28 @@ export function CommunityFeed({
                 {L.communityWriteFirst}
               </button>
             ) : (
-              <button
-                type="button"
-                className="btn primary"
-                onClick={() => {
-                  setQuery('');
-                  setFilter('all');
-                }}
-              >
-                {L.communityShowAll}
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="btn primary"
+                  onClick={() => {
+                    setQuery('');
+                    setFilter('all');
+                  }}
+                >
+                  {L.communityShowAll}
+                </button>
+                {hasMore && L.communityLoadMore ? (
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={loadingMore}
+                    onClick={() => void loadMore()}
+                  >
+                    {loadingMore ? L.communityLoading : L.communityLoadMore}
+                  </button>
+                ) : null}
+              </>
             )}
           </div>
         ) : (

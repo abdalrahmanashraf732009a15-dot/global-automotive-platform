@@ -349,6 +349,16 @@ export function validateLiveModelsExport(document, expected = {}) {
         throw new Error(`duplicate modelId in live export: ${model.modelId}`);
       seenIds.add(model.modelId);
     }
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(model.modelId))
+      throw new Error(`live export modelId is not a UUID: ${model.brandSlug}/${model.modelSlug}`);
+    const placeholder = (value) =>
+      String(value)
+        .trim()
+        .toLowerCase()
+        .split(/[^a-z]+/)
+        .some((token) => ['unknown', 'missing', 'tbd', 'pending', 'none'].includes(token));
+    if (placeholder(model.brand) || placeholder(model.model))
+      throw new Error(`live export placeholder identity: ${model.brandSlug}/${model.modelSlug}`);
     if (!['draft', 'in_review', 'published', 'archived'].includes(model.status))
       throw new Error(
         `live export status ${JSON.stringify(model.status)} is not a publish_status for ${model.brandSlug}/${model.modelSlug}`,
@@ -389,6 +399,17 @@ export function validateLiveModelsExport(document, expected = {}) {
       throw new Error(`live export brandSlugs carries a non-slug: ${JSON.stringify(slug)}`);
     if (brandSlugSet.has(slug)) throw new Error(`live export brandSlugs duplicates ${slug}`);
     brandSlugSet.add(slug);
+    /* An empty brand that is the same normalized identity as a real one
+       (toyota beside toyota-motor-corporation) must not inflate the brand
+       count toward 61 on paper. */
+    const identity = normalizeBrandIdentity(slug);
+    if (!identity) throw new Error(`live export brandSlug ${slug} has an empty identity`);
+    for (const other of brandSlugSet) {
+      if (other !== slug && normalizeBrandIdentity(other) === identity)
+        throw new Error(
+          `normalized brand identity collision in live export brandSlugs: ${other} and ${slug}`,
+        );
+    }
   }
   if (document.counts.brands !== brandSlugSet.size)
     throw new Error(
@@ -473,6 +494,14 @@ export function validateLiveModelsExport(document, expected = {}) {
       }
       if (typeof alias.name !== 'string' || !alias.name.trim())
         throw new Error(`alias name missing or blank in live export: ${key}`);
+      if (
+        alias.name
+          .trim()
+          .toLowerCase()
+          .split(/[^a-z]+/)
+          .some((token) => ['unknown', 'missing', 'tbd', 'pending', 'none'].includes(token))
+      )
+        throw new Error(`alias placeholder identity in live export: ${key}`);
       if (!['market_name', 'export_name', 'former_name', 'spelling_variant'].includes(alias.type))
         throw new Error(
           `alias type ${JSON.stringify(alias.type)} is not a 0064 alias_type: ${key}`,

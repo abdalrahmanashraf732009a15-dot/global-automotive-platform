@@ -153,6 +153,16 @@ describe('CommunityService', () => {
       expect(calls.length).toBe(before);
     });
 
+    it('refuses attaching a part photo to a community post while open', async () => {
+      process.env.VISION_PART_PHOTO_UPLOAD = 'open';
+      delete process.env.VERCEL_ENV;
+      delete process.env.GAP_PHASE;
+      delete process.env.NODE_ENV;
+      await expect(
+        svc.create('u1', 'بوست', '/api/part-offers/photos/parts/u1/photo.jpg'),
+      ).rejects.toMatchObject({ response: { code: 'PHOTO_KIND_MISMATCH' } });
+    });
+
     it('refuses attaching another user uploaded photo even while open', async () => {
       process.env.VISION_COMMUNITY_PHOTO_UPLOAD = 'open';
       delete process.env.VERCEL_ENV;

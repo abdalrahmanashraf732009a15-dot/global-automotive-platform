@@ -123,10 +123,13 @@ export function SearchAutocomplete({
     const needle = fold(value);
     if (!needle)
       return recent.map((query) => ({ value: query, label: query, group: 'recent' as const }));
+    const words = needle.split(' ').filter(Boolean);
     const ranked = suggestions
       .map((suggestion, index) => {
         const haystack = fold(`${suggestion.value} ${suggestion.label}`);
-        const at = haystack.indexOf(needle);
+        /* Word order must not matter («كورولا تويوتا» finds Toyota Corolla):
+           every query word must appear, ranked by the first word's place. */
+        const at = words.every((word) => haystack.includes(word)) ? haystack.indexOf(words[0]) : -1;
         return { suggestion, index, at };
       })
       .filter((row) => row.at >= 0)
@@ -253,6 +256,7 @@ export function SearchAutocomplete({
                     id={`${listId}-${index}`}
                     type="button"
                     role="option"
+                    tabIndex={-1}
                     aria-selected={index === active}
                     className={index === active ? 'is-active' : undefined}
                     onMouseDown={(event) => event.preventDefault()}

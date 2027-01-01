@@ -627,12 +627,17 @@ export function PartsAdmin({
                                           onChange={(e) => {
                                             setSelectionOfferId(o.id);
                                             setFitmentSelection((prev) => ({
-                                              ...prev,
+                                              /* A selection belongs to one offer:
+                                                 ticking in another offer must not
+                                                 carry the previous offer's ids
+                                                 into this approval. */
+                                              ...(selectionOfferId === o.id ? prev : {}),
                                               [f.id]: {
                                                 reviewed: e.target.checked,
-                                                oem: e.target.checked
-                                                  ? Boolean(prev[f.id]?.oem)
-                                                  : false,
+                                                oem:
+                                                  e.target.checked && selectionOfferId === o.id
+                                                    ? Boolean(prev[f.id]?.oem)
+                                                    : false,
                                               },
                                             }));
                                           }}
@@ -650,7 +655,7 @@ export function PartsAdmin({
                                             onChange={(e) => {
                                               setSelectionOfferId(o.id);
                                               setFitmentSelection((prev) => ({
-                                                ...prev,
+                                                ...(selectionOfferId === o.id ? prev : {}),
                                                 [f.id]: {
                                                   reviewed: true,
                                                   oem: e.target.checked,

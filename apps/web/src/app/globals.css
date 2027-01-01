@@ -10679,7 +10679,8 @@ body:has(.studio-approved) {
   cursor: pointer;
 }
 @media (max-width: 640px) {
-  .catalogue-compare-tray {
+  .catalogue-compare-tray,
+  .garage-compare-tray {
     bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }

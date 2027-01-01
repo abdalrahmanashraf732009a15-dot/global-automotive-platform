@@ -33,6 +33,7 @@ export default function RouteError({
   return (
     <div className="wrap page">
       <StateBlock
+        headingLevel={1}
         kind="error"
         title={t('errorTitle')}
         body={t('errorBody')}

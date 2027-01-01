@@ -16,7 +16,7 @@ const rows = [
   {
     brand_name: 'Fixture',
     brand_slug: 'fixture',
-    model_id: 'm1',
+    model_id: '11111111-1111-4111-8111-111111111111',
     model_name: 'Fixture One',
     model_slug: 'fixture-one',
     body_style: 'suv',
@@ -28,7 +28,7 @@ const rows = [
   {
     brand_name: 'Fixture',
     brand_slug: 'fixture',
-    model_id: 'm2',
+    model_id: '22222222-2222-4222-8222-222222222222',
     model_name: 'Fixture Two',
     model_slug: 'fixture-two',
     body_style: null,
@@ -986,4 +986,38 @@ test('years and configuration counts must agree', () => {
   configsNoYears.counts.modelYears = 0;
   configsNoYears.counts.modelsWithYears = 0;
   assert.throws(() => validateLiveModelsExport(configsNoYears), /unknown-year count invalid/);
+});
+
+test('empty duplicate brand identity, placeholder and non-UUID refuse', () => {
+  const document = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', {
+    brandSlugs: ['fixture', 'fixture-motor-corporation'],
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
+  });
+  assert.throws(() => validateLiveModelsExport(document), /brand identity collision/);
+
+  const placeholder = buildLiveModelsExport(
+    [
+      {
+        ...rows[0],
+        brand_name: 'Unknown',
+        brand_slug: 'unknown',
+        model_name: 'TBD',
+        model_slug: 'tbd',
+      },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    { sourceLabel: 'production-db', environment: 'production', commit: 'a'.repeat(40) },
+  );
+  assert.throws(() => validateLiveModelsExport(placeholder), /placeholder identity/);
+
+  const badId = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', {
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
+  });
+  badId.models[0].modelId = 'not-a-uuid';
+  assert.throws(() => validateLiveModelsExport(badId), /modelId is not a UUID/);
 });

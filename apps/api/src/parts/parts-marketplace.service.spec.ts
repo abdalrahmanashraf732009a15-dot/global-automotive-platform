@@ -257,6 +257,9 @@ describe('expireStale (the scheduled sweep)', () => {
     expect(trustRank).toContain('lower(e.car_brand) = lower(f.car_brand)');
     expect(trustRank).toContain('lower(e.car_model) = lower(f.car_model)');
     expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(5);
+    /* An unreviewed dealer claim keeps its explicit badge rank but buys no
+       buyer ordering: rank 1 maps to 0 in ORDER BY. */
+    expect(calls[0].sql).toContain('CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END');
   });
 });
 

@@ -129,3 +129,35 @@ test('private IPv6 forms and prefixed bare signed evidence refuse', () => {
   ])
     assert.equal(evidenceUrlsArePublic(evidence), false, evidence);
 });
+
+test('nested URLs, fragment paths and bare internal spellings refuse', () => {
+  for (const url of [
+    'https://example.com/spec?redirect=https://127.0.0.1/admin',
+    'https://example.com/spec?redirect=//127.0.0.1/admin',
+    'https://example.com/spec#/sig/abc123',
+    'https://example.com/spec?next=/sig/abc123',
+    'https://example.com/spec?signingKey=abc',
+    'https://example.com/spec?encryptionKey=abc',
+    'https://example.com/spec?passphrase=abc',
+  ])
+    assert.equal(isPublicHttpsSourceUrl(url), false, url);
+  for (const evidence of [
+    'user:pass@example.com/spec',
+    'example.com%2Fspec%3Ftoken%3Dabc',
+    'see [fe80::1%25eth0]/admin',
+    'see fe80::1%eth0/admin',
+    'see 2130706433/admin',
+    'see 0x7f000001/admin',
+    'postgres:5432/db',
+    'intranet/admin',
+    'metadata/admin',
+  ])
+    assert.equal(evidenceUrlsArePublic(evidence), false, evidence);
+  assert.equal(evidenceUrlsArePublic('the spec.pdf states 169 hp'), true);
+});
+
+test('measured decimals in evidence are not shorthand addresses', () => {
+  assert.equal(evidenceUrlsArePublic('Acceleration 0 - 100 km/h 10.1 sec'), true);
+  assert.equal(evidenceUrlsArePublic('Compression ratio 10.5:1'), true);
+  assert.equal(evidenceUrlsArePublic('see 127.1:8080/admin'), false);
+});

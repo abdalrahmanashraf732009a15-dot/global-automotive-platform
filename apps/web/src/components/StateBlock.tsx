@@ -70,6 +70,7 @@ export function StateBlock({
   body,
   hint,
   actions,
+  headingLevel = 2,
 }: {
   kind?: StateKind;
   tone?: 'info' | 'error' | 'warning';
@@ -77,7 +78,9 @@ export function StateBlock({
   body: string;
   hint?: string;
   actions?: ReactNode;
+  headingLevel?: 1 | 2;
 }) {
+  const Heading = headingLevel === 1 ? 'h1' : 'h2';
   const resolvedTone =
     tone ?? (kind === 'error' ? 'error' : kind === 'offline' ? 'warning' : 'info');
   return (
@@ -98,7 +101,7 @@ export function StateBlock({
           {ICONS[kind]}
         </svg>
       </span>
-      <p className="state-title">{title}</p>
+      <Heading className="state-title">{title}</Heading>
       <p className="state-body">{body}</p>
       {actions ? <div className="state-actions">{actions}</div> : null}
       {hint ? <p className="state-hint">{hint}</p> : null}

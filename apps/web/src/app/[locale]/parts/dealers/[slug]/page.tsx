@@ -7,6 +7,7 @@ import { ShareButton } from '@/components/ShareButton';
 import { StateBlock } from '@/components/StateBlock';
 import { getPartDealer } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
+import { formatPriceAmount } from '@/lib/money';
 
 export async function generateMetadata({
   params,
@@ -76,6 +77,7 @@ export default async function PartDealerPage({
           {s(d.phone) ? (
             <>
               {' · '}
+              {t('contactPhone')}:{' '}
               <a dir="ltr" href={`tel:${s(d.phone)}`}>
                 {s(d.phone)}
               </a>
@@ -84,6 +86,7 @@ export default async function PartDealerPage({
           {s(d.whatsapp) ? (
             <>
               {' · '}
+              {t('contactWhatsapp')}:{' '}
               <a dir="ltr" href={`https://wa.me/${String(d.whatsapp).replace(/[^0-9]/g, '')}`}>
                 {s(d.whatsapp)}
               </a>
@@ -115,7 +118,7 @@ export default async function PartDealerPage({
                 {s(offer.manufacturer)} · {s(offer.part_model)} ·{' '}
                 {s(offer.manufacturer_number) ?? s(offer.oem_number)} · {s(offer.city)} ·{' '}
                 <strong>
-                  {s(offer.price_amount)}{' '}
+                  {formatPriceAmount(offer.price_amount, locale)}{' '}
                   {s(offer.currency_code) === 'EGP' ? t('currencyEgp') : s(offer.currency_code)}
                 </strong>{' '}
                 · {s(offer.condition) === 'used' ? t('used') : t('new')} ·{' '}

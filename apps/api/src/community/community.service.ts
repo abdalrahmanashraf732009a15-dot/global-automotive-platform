@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
@@ -117,6 +118,12 @@ export class CommunityService {
       requireSurfaceOpen(
         uploaded.kind === 'community' ? 'communityPhotoUpload' : 'partPhotoUpload',
       );
+      if (uploaded.kind !== 'community') {
+        throw new BadRequestException({
+          code: 'PHOTO_KIND_MISMATCH',
+          message: 'a community post can only attach community photos',
+        });
+      }
       if (uploaded.owner !== userId) {
         throw new ForbiddenException({
           code: 'PHOTO_NOT_OWNED',

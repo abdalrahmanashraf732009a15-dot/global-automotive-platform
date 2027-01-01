@@ -24,6 +24,7 @@ import { DeletedPhoto, UploadedPhoto } from '../media/photo.types';
 import { deleteOwnedPhoto, isPhotoAdmin } from '../media/photo-delete';
 import { uploadedPhotoRef } from '../media/uploaded-photo';
 import { requireSurfaceOpen, surfaceGuard } from '../config/surface-flags';
+import { completenessScore } from './parts-marketplace.domain';
 import { STORAGE_DRIVER } from '../media/media-upload.service';
 import type { StorageDriver } from '../media/storage';
 const MAX = 8 * 1024 * 1024;
@@ -240,6 +241,50 @@ export class PartPhotoController {
             [matched.map((row) => row.id)],
           )
         ).rows;
+        /* Completeness feeds buyer ranking and was scored with the deleted
+           photos counted: recompute it in the same transaction from the
+           photos that remain, or an offer keeps points for gone files. */
+        for (const offerId of [...new Set(matched.map((row) => row.offer_id))]) {
+          const state = (
+            await client.query(
+              `SELECT d.part_type_code, d.market_name, d.manufacturer, d.part_model,
+                      d.manufacturer_number, d.oem_number, d.alternate_numbers,
+                      d.country_of_origin, d.manufacture_year, d.guided_fields,
+                      o.price_amount, o.city, o.warranty, o.contact_phone,
+                      COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url))
+                                  FROM part_offer_photos ph WHERE ph.offer_id = o.id),
+                               '[]'::json) AS photos
+                 FROM part_offers o JOIN part_definitions d ON d.id = o.definition_id
+                WHERE o.id = $1`,
+              [offerId],
+            )
+          ).rows[0] as Record<string, unknown> | undefined;
+          if (!state) continue;
+          const score = completenessScore({
+            partTypeCode: String(state.part_type_code ?? ''),
+            marketName: String(state.market_name ?? ''),
+            manufacturer: String(state.manufacturer ?? ''),
+            partModel: (state.part_model as string | null) ?? null,
+            manufacturerNumber: (state.manufacturer_number as string | null) ?? null,
+            oemNumber: (state.oem_number as string | null) ?? null,
+            alternateNumbers: (state.alternate_numbers as string[] | null) ?? [],
+            countryOfOrigin: (state.country_of_origin as string | null) ?? null,
+            manufactureYear: (state.manufacture_year as number | null) ?? null,
+            guidedFields: (state.guided_fields as Record<string, string> | null) ?? {},
+            priceAmount: state.price_amount === null ? null : Number(state.price_amount),
+            city: (state.city as string | null) ?? null,
+            warranty: (state.warranty as string | null) ?? null,
+            contactPhone: (state.contact_phone as string | null) ?? null,
+            photos:
+              (state.photos as
+                | { kind: 'full' | 'label' | 'mounting' | 'defect' | 'other'; url: string }[]
+                | null) ?? [],
+          });
+          await client.query(
+            'UPDATE part_offers SET completeness = $2, updated_at = now() WHERE id = $1',
+            [offerId, score],
+          );
+        }
         await client.query('COMMIT');
         return rows.length;
       } catch (error) {

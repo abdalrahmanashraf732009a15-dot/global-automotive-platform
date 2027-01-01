@@ -314,11 +314,17 @@ function convertRecord(record, batch) {
       .trim()
       .toLowerCase()
       .replace(/[^a-z]+/g, '');
+    const tokens = record[field]
+      .trim()
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter(Boolean);
     if (
       !folded ||
       ['unknown', 'missing', 'na', 'none', 'tbd', 'pending', 'engine', 'model', 'make'].includes(
         folded,
-      )
+      ) ||
+      tokens.some((token) => ['unknown', 'missing', 'tbd', 'pending', 'none'].includes(token))
     ) {
       throw new Error(
         `manufacturer batch: ready record ${record.make} ${record.model} states placeholder ${field} ` +
@@ -348,6 +354,11 @@ function convertRecord(record, batch) {
     !['missing', 'unknown', 'tbd', 'pending', 'n/a', 'na', 'none', '---'].includes(
       record.trim.trim().toLowerCase(),
     ) &&
+    !record.trim
+      .trim()
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .some((token) => ['missing', 'unknown', 'tbd', 'pending', 'none'].includes(token)) &&
     /[\p{L}\p{N}]/u.test(record.trim)
       ? record.trim.trim()
       : null;
@@ -467,8 +478,12 @@ export function convertManufacturerBatch(batch) {
   /* Held identity folds spelling punctuation: "500 X" held must block
      "500X" ready and "CRV" must block "CR-V". A non-Latin make slugifies
      empty, so fall back to its folded letters instead of matching any make. */
+  const foldDigits = (value) =>
+    String(value ?? '')
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0));
   const partOf = (value) => {
-    const folded = slug(String(value ?? '').trim()).replaceAll('-', '');
+    const folded = slug(foldDigits(value).trim()).replaceAll('-', '');
     return (
       folded ||
       String(value ?? '')
@@ -502,10 +517,7 @@ export function convertManufacturerBatch(batch) {
     'ag',
     'bv',
   ]);
-  const tokensOfValue = (value) =>
-    slug(String(value ?? '').trim())
-      .split('-')
-      .filter(Boolean);
+  const tokensOfValue = (value) => slug(foldDigits(value).trim()).split('-').filter(Boolean);
   /* «Toyota Motor Corporation» held must block «Toyota» ready, and a model
      stated as the full «Toyota Motor Corolla» is Corolla under Toyota. */
   const makePartOf = (value) => {
@@ -577,10 +589,7 @@ export function convertManufacturerBatch(batch) {
   }
   if (Array.isArray(batch.name_unification))
     collectNested(batch.name_unification, 'name_unification');
-  const tokensOf = (value) =>
-    slug(String(value ?? '').trim())
-      .split('-')
-      .filter(Boolean);
+  const tokensOf = (value) => slug(foldDigits(value).trim()).split('-').filter(Boolean);
   const heldKeyFor = (record) => {
     for (const { record: heldRecord, key } of held) {
       if (makePartOf(heldRecord.make) !== makePartOf(record.make)) continue;
@@ -628,9 +637,41 @@ export function convertManufacturerBatch(batch) {
     }
     return null;
   };
+  if (
+    typeof batch.status === 'string' &&
+    ['held', 'pending', 'partial', 'undocumented'].includes(batch.status.trim().toLowerCase())
+  ) {
+    throw new Error(
+      `manufacturer batch: batch status ${batch.status} cannot convert ready records`,
+    );
+  }
+  if (batch.gate && typeof batch.gate === 'object' && batch.gate.documented === false) {
+    throw new Error('manufacturer batch: gate states documented:false; refusing to convert');
+  }
   for (const record of batch.ready) {
     if (!record || typeof record !== 'object' || Array.isArray(record)) {
       throw new Error('manufacturer batch: every ready record must be an object');
+    }
+    if (
+      (typeof record.status === 'string' &&
+        ['held', 'pending', 'partial', 'undocumented'].includes(
+          record.status.trim().toLowerCase(),
+        )) ||
+      record.catalogue_eligible === false ||
+      record.documented === false
+    ) {
+      throw new Error(
+        `manufacturer batch: ready record ${record.make} ${record.model} carries a contradictory held state`,
+      );
+    }
+    const nestedBefore = held.length;
+    for (const value of Object.values(record)) {
+      if (value && typeof value === 'object') collectNested(value, 'ready');
+    }
+    if (held.length > nestedBefore) {
+      throw new Error(
+        `manufacturer batch: ready record ${record.make} ${record.model} hides a nested held record`,
+      );
     }
     const heldIn = heldKeyFor(record);
     if (heldIn) {

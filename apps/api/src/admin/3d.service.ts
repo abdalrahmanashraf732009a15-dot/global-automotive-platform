@@ -117,7 +117,7 @@ export class Models3dService {
 
       // The transition is judged before the licence: an archived model is not
       // published again from here whatever licence it carries.
-      if (dto.status === 'published' && row.status === 'archived')
+      if (row.status === 'archived')
         throw new BadRequestException({
           code: 'INVALID_TRANSITION',
           message: 'An archived model is not published again from this console',

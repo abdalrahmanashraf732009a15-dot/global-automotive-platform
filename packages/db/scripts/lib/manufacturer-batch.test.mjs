@@ -581,3 +581,58 @@ test('signed URLs in converted fields and placeholder identities refuse', () => 
   assert.equal(car.trim, null);
   assert.ok(car.missing.includes('trim'));
 });
+
+test('Arabic-Indic digits, placeholder phrases and contradictory states refuse', () => {
+  const held = structuredClone(batch);
+  held.ready = [
+    {
+      ...structuredClone(batch.ready[0]),
+      make: 'Toyota',
+      model: 'Corolla 2',
+      trim: null,
+      year: 2024,
+    },
+  ];
+  held.partial = [{ make: 'Toyota', model: 'Corolla ٢', year: 2024 }];
+  assert.throws(() => convertManufacturerBatch(held), /also appears in partial/);
+
+  const twin = structuredClone(batch);
+  twin.ready = [
+    {
+      ...structuredClone(batch.ready[0]),
+      make: 'Toyota',
+      model: 'Corolla 2',
+      trim: null,
+      year: 2024,
+    },
+    {
+      ...structuredClone(batch.ready[0]),
+      make: 'Toyota',
+      model: 'Corolla ٢',
+      trim: null,
+      year: 2024,
+    },
+  ];
+  assert.throws(() => convertManufacturerBatch(twin), /one folded identity/);
+
+  for (const patch of [
+    { make: 'Unknown Motors' },
+    { model: 'TBD Edition' },
+    { engine: 'unknown engine petrol' },
+    { status: 'pending' },
+    { catalogue_eligible: false },
+    { documented: false },
+    { held_twin: { make: 'Toyota', model: 'Corolla', year: 2024 } },
+  ]) {
+    const b = structuredClone(batch);
+    b.ready = [{ ...structuredClone(batch.ready[0]), ...patch }];
+    assert.throws(
+      () => convertManufacturerBatch(b),
+      /placeholder|contradictory|nested held/,
+      JSON.stringify(patch),
+    );
+  }
+  const trim = structuredClone(batch);
+  trim.ready = [{ ...structuredClone(batch.ready[0]), trim: 'unknown trim' }];
+  assert.equal(convertManufacturerBatch(trim).file.cars[0].trim, null);
+});

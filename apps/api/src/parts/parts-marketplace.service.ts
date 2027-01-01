@@ -63,7 +63,9 @@ const noActiveSellerPenalty = (userIdExpr: string) => `NOT EXISTS (
    reviewed exclusion for the same brand/model with overlapping scope
    vetoes the positive claim everywhere, not only inside a car filter:
    an excluded OEM claim must not lend its badge or ranking anywhere.
-   Unreviewed dealer claims rank 1 and never raise trust. */
+   Unreviewed dealer claims keep badge/filter rank 1 for explicit labelling,
+   but buyer ordering maps that rank to 0: an unreviewed claim must never
+   outrank an offer with no qualifying claim merely for existing. */
 const trustRankExpr = (definitionExpr: string, extraConds = '') => `COALESCE((
   SELECT max(CASE f.trust_level WHEN 'oem' THEN 3 WHEN 'reviewed' THEN 2 ELSE 1 END)
     FROM part_fitments f
@@ -311,7 +313,9 @@ export class PartsMarketplaceService implements OnModuleInit {
          JOIN part_definitions d ON d.id = o.definition_id
          JOIN sellers s ON s.id = o.seller_id
         WHERE ${where.join(' AND ')}
-        ORDER BY exact_number_match DESC, trust_rank DESC, o.completeness DESC,
+        ORDER BY exact_number_match DESC,
+                 (CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END) DESC,
+                 o.completeness DESC,
                  ${cityParam ? `(lower(o.city) = lower(${cityParam})) DESC,` : ''}
                  COALESCE(o.last_confirmed_at, o.published_at) DESC,
                  o.price_amount ASC, o.id ASC
@@ -401,7 +405,8 @@ export class PartsMarketplaceService implements OnModuleInit {
           WHERE o.definition_id = $1 AND o.id <> $2 AND o.status = 'published'
             AND o.expires_at > now() AND s.status = 'approved'
             AND ${noActiveSellerPenalty('s.user_id')}
-          ORDER BY trust_rank DESC, o.completeness DESC, o.price_amount ASC, o.id ASC`,
+          ORDER BY (CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END) DESC,
+                   o.completeness DESC, o.price_amount ASC, o.id ASC`,
         [offer.definition_id, id],
       ),
     ]);
@@ -553,6 +558,15 @@ export class PartsMarketplaceService implements OnModuleInit {
           message: `The ${surface} surface is not open on this deployment`,
         });
       }
+    }
+    if (uploadedRefs.some((ref) => ref?.kind !== 'parts')) {
+      /* A community upload attached to an offer would be accepted here but
+         refused by the part-photo serving gate (no live offer reference
+         under that kind), so refuse the mismatch at write time. */
+      throw new BadRequestException({
+        code: 'PHOTO_KIND_MISMATCH',
+        message: 'a part offer can only attach part photos',
+      });
     }
     if (uploadedRefs.some((ref) => ref?.owner !== ownerUserId)) {
       throw new ForbiddenException({

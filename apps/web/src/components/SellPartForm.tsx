@@ -575,11 +575,6 @@ export function SellPartForm({
             {photoNotice}
           </p>
         ) : null}
-        {photoError ? (
-          <p role="alert" aria-live="assertive">
-            {photoError}
-          </p>
-        ) : null}
         <button
           type="button"
           disabled={photos.length >= 12}
@@ -767,6 +762,11 @@ export function SellPartForm({
       </button>
       {state === 'review' ? <p role="status">{t('submitted')}</p> : null}
       {state === 'draft' ? <p role="status">{t('savedDraft')}</p> : null}
+      {photoError ? (
+        <p role="alert" aria-live="assertive">
+          {photoError}
+        </p>
+      ) : null}
       {state === 'error' ? <p role="alert">{t('submitError')}</p> : null}
     </form>
   );

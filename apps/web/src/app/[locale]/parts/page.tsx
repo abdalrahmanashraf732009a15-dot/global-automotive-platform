@@ -8,6 +8,7 @@ import { loadParts } from '@/lib/parts-catalogue';
 import { categoryNameKey, genericNameKey } from '@/lib/part-labels';
 import { listPartTypes, searchPartOffers } from '@/lib/api';
 import { hasOfferSearch, parsePartsFilters, partsHref } from '@/lib/parts-filters';
+import { formatPriceAmount } from '@/lib/money';
 
 /** One page of the list. The API's own ceiling is 24 for this route, and the page asks
  *  for exactly that so the pager's arithmetic matches what came back. */
@@ -287,7 +288,7 @@ export default async function PartsPage({
                       {offer.warranty ? ` · ${market('warranty')}: ${offer.warranty}` : ''} ·{' '}
                       {offer.manufacturer_number ?? offer.oem_number} · {offer.city} ·{' '}
                       <strong>
-                        {offer.price_amount}{' '}
+                        {formatPriceAmount(offer.price_amount, locale)}{' '}
                         {offer.currency_code === 'EGP'
                           ? market('currencyEgp')
                           : offer.currency_code}

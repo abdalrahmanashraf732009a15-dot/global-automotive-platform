@@ -1021,3 +1021,38 @@ migrations 0055-0073, GLB disposition, visual/moderation preview, the
 actual 595 export, partial designs 09/10/15, absent designs 02/13,
 newsletter ownership proof, and reviewer merge/publish approval. No batch
 184, no pending-ten import, no merge/publish.
+
+Next batch (after `71a41488`): an unreviewed dealer claim keeps its explicit
+«غير مراجع — ادعاء تاجر» badge/filter rank but maps to zero in buyer search
+and sibling-offer ordering, so it cannot outrank an offer with no qualifying
+claim merely for existing; it still never displays as confirmed and never
+satisfies the car filter, approval, or completeness. Cross-kind uploaded
+photos (community photo on a part offer, part photo on a community post)
+refuse at write time instead of being accepted then 404ing at the serving
+gate, deleting an offer photo recomputes completeness in the same
+transaction, an archived 3D model is terminal from every target state, and
+admin fitment selection no longer carries across offers. Source gates refuse
+nested redirect URLs, fragment credential paths, signing/encryption/
+passphrase parameters, bare userinfo/encoded/zone-id/numeric-IP/single-label
+internal evidence, while measured decimals («10.1 sec», ratio «10.5:1») are
+not shorthand addresses; the importer scans every stored text field, refuses
+non-object sources/evidence, placeholder-market spellings and `servicefile`
+overrides before connecting, and engine re-import folds name/layout case and
+whitespace. Manufacturer identity folds Arabic-Indic digits, placeholder
+phrases and contradictory held states refuse, and the 595 validator refuses
+an empty duplicate brand identity, placeholder brand/model/alias and a
+non-UUID modelId. Approved designs: garage compare tray clears the mobile
+bottom nav and explains the disabled compare at one car (10), community
+load-more stays reachable when loaded pages filter to zero (08/09), sell-part
+errors render beside the actions on every step (04), my-offers CSV is
+formula-injection safe, price sort groups by currency and days-left shows
+only for published offers (03), instant search matches words in any order
+with non-tabbable options (11), maintenance/error states carry an h1 (12),
+moderation details name their row and show type/status (16), market prices
+use thousands separators with labelled dealer phone/WhatsApp (03/05/07), and
+workshop verified dates are locale-formatted (06). Still open: exact-head
+CI, publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the actual
+595 export, partial designs 09/10/15, absent designs 02/13, newsletter
+ownership proof, fitment staging provenance, and reviewer merge/publish
+approval. No batch 184, no pending-ten import, no merge/publish.

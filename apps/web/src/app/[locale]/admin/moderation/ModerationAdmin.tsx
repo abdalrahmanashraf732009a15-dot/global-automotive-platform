@@ -239,7 +239,9 @@ export function ModerationAdmin() {
                 </td>
                 <td>
                   <Badge tone={i.status === 'published' ? 'verified' : 'warning'}>
-                    {t(`status.${i.status}` as never)}
+                    {KNOWN_STATUSES.includes(i.status)
+                      ? t(`status.${i.status}` as never)
+                      : i.status}
                   </Badge>
                 </td>
                 <td>
@@ -253,7 +255,11 @@ export function ModerationAdmin() {
                   {new Date(i.created_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
                 </td>
                 <td>
-                  <Button variant="secondary" onClick={() => setDetail(i)}>
+                  <Button
+                    variant="secondary"
+                    aria-label={`${t('details' as never)}: ${i.title ?? i.body?.slice(0, 60) ?? i.id}`}
+                    onClick={() => setDetail(i)}
+                  >
                     {t('details' as never)}
                   </Button>{' '}
                   <a
@@ -361,7 +367,11 @@ export function ModerationAdmin() {
                   {new Date(r.created_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
                 </td>
                 <td>
-                  <Button variant="secondary" onClick={() => setReportDetail(r)}>
+                  <Button
+                    variant="secondary"
+                    aria-label={`${t('details' as never)}: ${r.post_title ?? r.post_id}`}
+                    onClick={() => setReportDetail(r)}
+                  >
                     {t('details' as never)}
                   </Button>{' '}
                   {r.status === 'open'
@@ -543,6 +553,12 @@ export function ModerationAdmin() {
             ) : null}
             {detail.title ? <h3>{detail.title}</h3> : null}
             {detail.body ? <p style={{ whiteSpace: 'pre-wrap' }}>{detail.body}</p> : null}
+            <p>
+              {detail.type === 'post' ? t('typePost' as never) : t('typeComment' as never)} ·{' '}
+              {KNOWN_STATUSES.includes(detail.status)
+                ? t(`status.${detail.status}` as never)
+                : detail.status}
+            </p>
             <p>
               {t('author' as never)}: <span dir="ltr">{detail.author_id}</span>
             </p>

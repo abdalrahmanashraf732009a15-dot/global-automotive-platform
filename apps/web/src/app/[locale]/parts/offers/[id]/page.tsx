@@ -9,6 +9,7 @@ import { CopyTextButton } from '@/components/CopyTextButton';
 import { StateBlock } from '@/components/StateBlock';
 import { getPartOffer, listPartTypes } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
+import { formatPriceAmount } from '@/lib/money';
 
 export async function generateMetadata({
   params,
@@ -92,7 +93,7 @@ export default async function PartOfferPage({
         </p>
         <p>
           <strong>
-            {s(o.price_amount)}{' '}
+            {formatPriceAmount(o.price_amount, locale)}{' '}
             {s(o.currency_code) === 'EGP' ? t('currencyEgp') : s(o.currency_code)}
           </strong>{' '}
           · {s(o.city)}
@@ -329,7 +330,8 @@ export default async function PartOfferPage({
                 <li key={i}>
                   <Link href={`/${locale}/parts/offers/${s(other.id)}`}>
                     {s(other.dealer_name)} · {s(other.city)} ·{' '}
-                    {s(other.condition) === 'used' ? t('used') : t('new')} · {s(other.price_amount)}{' '}
+                    {s(other.condition) === 'used' ? t('used') : t('new')} ·{' '}
+                    {formatPriceAmount(other.price_amount, locale)}{' '}
                     {s(other.currency_code) === 'EGP' ? t('currencyEgp') : s(other.currency_code)} ·{' '}
                     {s(other.expires_at)
                       ? `${t('expires', {

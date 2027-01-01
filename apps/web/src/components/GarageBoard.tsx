@@ -392,7 +392,7 @@ export function GarageBoard({
                     {v.nickname || carName(v)}
                   </Link>
                 </h3>
-                <p dir="auto">{carName(v)}</p>
+                {v.nickname ? <p dir="auto">{carName(v)}</p> : null}
                 {v.colorName ? <p>{v.colorName}</p> : null}
                 {v.notes ? <p>{v.notes}</p> : null}
                 <p>
@@ -561,9 +561,12 @@ export function GarageBoard({
                 {L.compareNow}
               </Link>
             ) : (
-              <button type="button" className="btn primary" disabled>
-                {L.compareNow}
-              </button>
+              <>
+                <button type="button" className="btn primary" disabled>
+                  {L.compareNow}
+                </button>
+                {compareCars.length === 1 ? <p>{L.compareTrayEmpty}</p> : null}
+              </>
             )}
           </div>
         </section>

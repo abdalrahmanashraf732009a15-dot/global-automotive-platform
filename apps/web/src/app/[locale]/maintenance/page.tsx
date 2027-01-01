@@ -34,6 +34,7 @@ export default async function Maintenance({ params }: { params: Promise<{ locale
   return (
     <PageShell>
       <StateBlock
+        headingLevel={1}
         kind="unavailable"
         title={t('maintenanceTitle')}
         body={t('maintenanceBody')}

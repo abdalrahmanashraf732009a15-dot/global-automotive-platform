@@ -8,7 +8,7 @@
  * on the importer's machine.
  */
 const SENSITIVE_NAME =
-  /(^key$|^sig$|^sign$|^pwd$|^bearer$|^private$|^hmac$|access[-_]?key|token|secret|password|credential|signature|api[-_]?key|private[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
+  /(^key$|^sig$|^sign$|^pwd$|^bearer$|^private$|^hmac$|access[-_]?key|token|secret|password|passphrase|credential|signature|signing|encryption|api[-_]?key|private[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
 const INTERNAL_TLDS = new Set([
   'localhost',
   'local',
@@ -158,6 +158,32 @@ export function isPublicHttpsSourceUrl(value) {
     paramValues.some((value) => /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value))
   )
     return false;
+  /* A nested URL/path in a parameter value is the same leak one level
+     down: ?redirect=https://127.0.0.1/admin, ?next=/sig/<value> and
+     ?x=Bearer <JWT> must refuse like their top-level spellings. */
+  const nestedBad = (value) => {
+    const text = value.trim();
+    if (/\bBearer\s+eyJ[A-Za-z0-9_-]+\./i.test(text)) return true;
+    const nested = text.match(/(?:https?:)?\/\/[^\s"'<>]+/i)?.[0];
+    if (nested && !isPublicHttpsSourceUrl(nested.replace(/^\/\//, 'https://'))) return true;
+    if (text.startsWith('/')) {
+      const parts = text.split(/[/?#]/).filter(Boolean);
+      if (parts.some((part) => SENSITIVE_NAME.test(part.split('=')[0]))) return true;
+    }
+    return false;
+  };
+  if (paramValues.some(nestedBad)) return false;
+  /* A fragment that is itself a path («#/sig/<value>») carries credential
+     segments exactly like the pathname does. */
+  const fragment = url.hash.replace(/^#/, '');
+  if (
+    fragment.startsWith('/') &&
+    fragment
+      .split('/')
+      .filter(Boolean)
+      .some((segment) => SENSITIVE_NAME.test(segment.split('=')[0]))
+  )
+    return false;
   /* A credential can ride in the path itself («/token/<value>»,
      «/download;signature=<value>», a JWT segment); storing that URL leaks
      it exactly like a signed query would. */
@@ -203,9 +229,18 @@ export function evidenceUrlsArePublic(value) {
   if (bare.some((ip) => isPrivateHost(ip.split('/')[0]))) return false;
   /* Shorthand inet_aton forms of private ranges («127.1», «192.168.1»)
      and bare IPv6 literals are the same internal address without a scheme. */
-  const shorthand = value.match(/\b(?:0|10|127)\.\d{1,3}(?:\.\d{1,3})?(?:\/[^\s"'<>]*)?/g) ?? [];
+  /* A path/port must follow: «10.1 sec» is a measured acceleration in an
+     evidence quote, not the shorthand address 10.1. */
+  const shorthand =
+    value.match(
+      /\b(?:0|10|127)\.\d{1,3}(?:\.\d{1,3})?(?:\/[^\s"'<>]*|:\d{2,5}(?:\/[^\s"'<>]*)?)/g,
+    ) ?? [];
   if (shorthand.length) return false;
-  if (/\b(?:192\.168|172\.(?:1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}(?:\/[^\s"'<>]*)?/.test(value))
+  if (
+    /\b(?:192\.168|172\.(?:1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}(?:\/[^\s"'<>]*|:\d{2,5}(?:\/[^\s"'<>]*)?)/.test(
+      value,
+    )
+  )
     return false;
   const bareV6 = value.match(/\[[0-9a-fA-F:]+\](?::\d+)?(?:\/[^\s"'<>]*)?/g) ?? [];
   if (bareV6.some((ip) => isPrivateHost(ip.split('/')[0].replace(/:\d+$/, '')))) return false;
@@ -220,6 +255,19 @@ export function evidenceUrlsArePublic(value) {
   )
     return false;
   if (/\b(?:localhost|[a-z0-9-]+\.(?:local|internal|intranet|corp|lan|home))\b/i.test(value))
+    return false;
+  /* Bare spellings that carry the same internal/credential address without
+     a scheme or dotted host: userinfo, a fully percent-encoded signed
+     path, an IPv6 zone id, inet_aton numeric/hex IPv4, a scheme with a
+     single-label host, and single-label internal hosts. */
+  if (/\b[^\s/:@]+:[^\s/@]+@[a-z0-9.-]+(?:\/|$|\s)/i.test(value)) return false;
+  if (/%2f/i.test(value) && /%3f[^\s]*?(?:token|signature|secret|key)%3d/i.test(value))
+    return false;
+  if (/\b[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,}%(?:25)?[a-z0-9_-]+/i.test(value)) return false;
+  if (/\b(?:0x[0-9a-f]{6,8}|\d{9,10})(?:\/[^\s"'<>]*)?(?=$|[\s"'<>)\],.;])/i.test(value))
+    return false;
+  if (/\b(?:postgres|postgresql|mysql|redis|mongodb|ftp|ssh):[^\s/]+\//i.test(value)) return false;
+  if (/\b(?:intranet|metadata|localhost|postgres|mysql|redis)(?::\d+)?\//i.test(value))
     return false;
   return true;
 }

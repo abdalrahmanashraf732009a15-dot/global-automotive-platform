@@ -298,3 +298,15 @@ test('signed source variants, localhost and held duplicates are refused', () => 
   held.pending_year_evidence = [structuredClone(held.ready[0])];
   assert.throws(() => convertManufacturerBatch(held), /also appears in pending_year_evidence/);
 });
+
+test('accented and unaccented spellings of one make/model are one identity', () => {
+  const dup = structuredClone(batch);
+  const a = structuredClone(dup.ready[0]);
+  a.make = 'Citroën';
+  a.model = 'C3';
+  const b = structuredClone(dup.ready[0]);
+  b.make = 'Citroen';
+  b.model = 'C3';
+  dup.ready = [a, b];
+  assert.throws(() => convertManufacturerBatch(dup), /same id citroen-c3-2026/);
+});

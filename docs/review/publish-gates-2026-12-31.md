@@ -641,3 +641,40 @@ preview, the actual 595 export, absent designs 02/08/13, login-throttle
 account lockout, newsletter ownership proof, fitment staging provenance, and
 reviewer merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `0d458bc0`): the shared part definition can no longer be
+poisoned by a blank draft — identity fields trim and refuse blank even for
+drafts, optional identity text stores absent instead of empty, and a later
+approved dealer's submission fills only blank stored identity fields (never
+dealer prose, never overwriting non-blank identity). Rejected/deprecated
+engine-configuration and dimensions rows leave list/detail/facets instead of
+publishing their figures, and the admin manufacturer switch is real:
+inactive brands/manufacturers leave list, detail, facets and, via migration
+`0070`, search — production facts must therefore report any inactive
+brand/manufacturer rows carrying live cars before apply, because those cars
+leave the public catalogue by design. Role replacement is serialized so two
+admins cannot demote each other into zero admins; a post owner can withdraw
+their own held/hidden post; push endpoints must be https on a public host
+before storage and before every send. Identity folds diacritics
+(Citroën = Citroen) in batch ids, brand/model slugs and model lookup while
+the pre-0051 legacy engine code and import-key stem stay byte-for-byte;
+candidate-pool aliases register every name field, and Arabic-Indic digits
+and Persian ی/ک fold in pool, export and lookup identity. The catalogue
+importer itself now refuses manufacturer-batch / `market: 'missing'` records
+outside a loopback URL authority with no libpq override, so the converted
+file cannot bypass the wrapper gate into production. The 595 export records
+its `countingMode`, refuses one-sided lifecycle drift and migration/schema
+disagreement (0053/0057), refuses to settle a caller transaction, requires
+plain slugs and non-empty brand identity, and can hard-expect
+brands-with-models. Approved design 10 gains the catalogue compare tray:
+card toggle, session-only selection across pages/filters, removable chips,
+clear, and compare-now at two or more; the favorites half stays undrawn
+until a real favorites API exists. Unreviewed compatibility still never
+displays as confirmed and never satisfies the buyer car filter, approval, or
+ranking. Still open: exact-head CI, publishing settings, production facts
+(including inactive brand/manufacturer rows), migrations 0055-0070, GLB
+disposition and direct `public/` files, visual/moderation preview, the
+actual 595 export, absent designs 02/08/13, login-throttle account lockout,
+newsletter ownership proof, fitment staging provenance, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

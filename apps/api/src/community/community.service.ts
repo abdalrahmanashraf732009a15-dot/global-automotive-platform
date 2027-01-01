@@ -122,12 +122,18 @@ export class CommunityService {
     return { ...rows[0], heldForReview: held, spamReasons: reasons };
   }
 
-  private async mustPost(id: string, ownerId?: string) {
+  private async mustPost(id: string, ownerId?: string, ownerAnyStatus = false) {
+    /* The owner may withdraw (and read comments on) their own held/hidden
+       post; everyone else still meets only published public posts, and
+       like/save/report/comment creation stay published-only. */
     const rows = await this.db.query(
       `SELECT id, user_id FROM community_posts
-        WHERE id=$1 AND status='published'
-          AND (visibility='public' OR ($2::uuid IS NOT NULL AND user_id=$2))`,
-      [id, ownerId ?? null],
+        WHERE id=$1
+          AND ((status='published'
+                AND (visibility='public' OR ($2::uuid IS NOT NULL AND user_id=$2)))
+               OR ($3::boolean AND $2::uuid IS NOT NULL AND user_id=$2
+                   AND status NOT IN ('deleted', 'removed')))`,
+      [id, ownerId ?? null, ownerAnyStatus],
     );
     if (!rows[0]) throw new NotFoundException('post not found');
     return rows[0] as { id: string; user_id: string };
@@ -161,7 +167,7 @@ export class CommunityService {
   }
 
   async comments(postId: string, viewerId?: string) {
-    await this.mustPost(postId, viewerId);
+    await this.mustPost(postId, viewerId, true);
     if (!surfaceOpen('communityViewer')) {
       return this.db.query(
         `SELECT id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at`,
@@ -245,11 +251,11 @@ export class CommunityService {
   }
 
   async remove(userId: string, postId: string) {
-    const post = await this.mustPost(postId, userId);
+    const post = await this.mustPost(postId, userId, true);
     if (post.user_id !== userId) throw new NotFoundException('post not found');
     await this.db.query(
-      `UPDATE community_posts SET status='deleted', updated_at=now() WHERE id=$1`,
-      [postId],
+      `UPDATE community_posts SET status='deleted', updated_at=now() WHERE id=$1 AND user_id=$2 AND status NOT IN ('deleted', 'removed')`,
+      [postId, userId],
     );
     return { deleted: true };
   }

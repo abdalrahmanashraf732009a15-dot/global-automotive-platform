@@ -19,12 +19,16 @@ export function VehicleCard({
   locale,
   item: v,
   displayed,
+  compare,
 }: {
   locale: string;
   item: CatalogueItem;
   /** Whether the record allows the catalogue's pictures (order 027): the page
    *  hands the card its decision instead of the record it was decided from. */
   displayed: boolean;
+  /** Compare-tray toggle (design 10): present only where a tray exists, so
+   *  surfaces without one never draw a button with nothing behind it. */
+  compare?: { selected: boolean; disabled: boolean; onToggle: () => void };
 }) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
@@ -111,6 +115,17 @@ export function VehicleCard({
           <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
             {ui('viewDetails')}
           </Link>
+          {compare ? (
+            <button
+              type="button"
+              className="btn ghost vc-compare"
+              aria-pressed={compare.selected}
+              disabled={compare.disabled}
+              onClick={compare.onToggle}
+            >
+              {compare.selected ? t('compareRemove') : t('compareAdd')}
+            </button>
+          ) : null}
         </div>
       </div>
     </li>

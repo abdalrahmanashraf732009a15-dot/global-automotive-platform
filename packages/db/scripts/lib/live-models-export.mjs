@@ -93,6 +93,10 @@ export function normalizeIdentityKey(raw) {
     .replace(/ى/g, 'ي')
     .replace(/ؤ/g, 'و')
     .replace(/ئ/g, 'ي')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+    .replace(/ی/g, 'ي')
+    .replace(/ک/g, 'ك')
     .toLowerCase()
     .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
 }
@@ -184,6 +188,10 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
     },
     migrationHead: metadata.migrationHead ?? null,
     appliedMigrations: metadata.appliedMigrations ?? null,
+    /* Which chain counted configurations: legacy/direct years x all/active
+       lifecycle rows. Recorded so the reviewer can prove the count was
+       active-only when 0057 is applied, not merely trust the total. */
+    countingMode: metadata.countingMode ?? 'legacy_generations_all',
     counts: {
       brands: metadata.brandsTotal ?? new Set(models.map((m) => m.brandSlug)).size,
       brandsWithModels: new Set(models.map((m) => m.brandSlug)).size,
@@ -280,11 +288,20 @@ export function validateLiveModelsExport(document, expected = {}) {
      have exactly one literal owner. */
   const brandIdentityOwner = new Map();
   for (const model of document.models) {
+    for (const slugField of ['brandSlug', 'modelSlug']) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(model[slugField] ?? ''))
+        throw new Error(
+          `live export ${slugField} is not a plain slug: ${model.brandSlug}/${model.modelSlug}`,
+        );
+    }
     for (const identity of [
       normalizeIdentityKey(model.brandSlug),
       normalizeIdentityKey(model.brand),
     ]) {
-      if (!identity) continue;
+      if (!identity)
+        throw new Error(
+          `live export brand has an empty normalized identity: ${model.brandSlug}/${model.modelSlug}`,
+        );
       const owner = brandIdentityOwner.get(identity);
       if (owner && owner !== model.brandSlug)
         throw new Error(
@@ -483,6 +500,39 @@ export function validateLiveModelsExport(document, expected = {}) {
     throw new Error('live export aliasesReport contradicts counts.aliases');
   if (Date.parse(document.exportedAt) > Date.now() + 5 * 60 * 1000)
     throw new Error('live export exportedAt is in the future');
+  const countingModes = [
+    'legacy_generations_all',
+    'direct_years_all',
+    'legacy_generations_active',
+    'direct_years_active',
+  ];
+  if (!countingModes.includes(document.countingMode))
+    throw new Error(`live export countingMode ${document.countingMode} is not a known chain`);
+  if (Array.isArray(applied)) {
+    const has = (prefix) => applied.some((name) => name.startsWith(prefix));
+    if (has('0057_') && !document.countingMode.endsWith('_active'))
+      throw new Error(
+        'live export appliedMigrations includes 0057 but countingMode is not active-only; ' +
+          'retired configurations may be inside the total',
+      );
+    if (has('0053_') && !document.countingMode.startsWith('direct_years'))
+      throw new Error(
+        'live export appliedMigrations includes 0053 but countingMode is not direct-years; ' +
+          'model years may be misattributed through generations',
+      );
+    if (!has('0057_') && document.countingMode.endsWith('_active'))
+      throw new Error('live export countingMode claims active-only without 0057 applied');
+    if (!has('0053_') && document.countingMode.startsWith('direct_years'))
+      throw new Error('live export countingMode claims direct-years without 0053 applied');
+  }
+  if (
+    expected.brandsWithModels !== undefined &&
+    document.counts.brandsWithModels !== expected.brandsWithModels
+  )
+    throw new Error(
+      `live export brands-with-models count ${document.counts.brandsWithModels} ` +
+        `does not match expected ${expected.brandsWithModels}`,
+    );
   for (const [field, label] of [
     ['models', 'models'],
     ['brands', 'brands'],
@@ -507,6 +557,7 @@ export function parseLiveModelsExportArgs(args) {
     ['--out', 'out'],
     ['--expect-models', 'models'],
     ['--expect-brands', 'brands'],
+    ['--expect-brands-with-models', 'brandsWithModels'],
     ['--expect-configurations', 'configurations'],
     ['--source-label', 'sourceLabel'],
     ['--environment', 'environment'],
@@ -526,7 +577,7 @@ export function parseLiveModelsExportArgs(args) {
     if (!field) throw new Error(`unknown option ${arg}; refusing to guess`);
     const value = args[++i];
     if (value === undefined || value.startsWith('--')) throw new Error(`${arg} needs a value`);
-    if (['models', 'brands', 'configurations'].includes(field)) {
+    if (['models', 'brands', 'brandsWithModels', 'configurations'].includes(field)) {
       const number = Number(value);
       if (!Number.isInteger(number) || number < 0)
         throw new Error(`${arg} needs a whole number, 0 or more`);
@@ -587,6 +638,15 @@ export function parseLiveModelsExportArgs(args) {
 }
 
 export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
+  /* A caller's already-open transaction (even read-only) would be settled
+     by this function's COMMIT/ROLLBACK; refuse before BEGIN touches it. */
+  const callerTxn = await client.query(
+    'SELECT pg_current_xact_id_if_assigned() IS NOT NULL AS in_transaction',
+  );
+  if (callerTxn.rows[0]?.in_transaction)
+    throw new Error(
+      'live export requires its own transaction; refusing to settle a caller transaction',
+    );
   await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   /* Inside a caller's open transaction BEGIN is only a warning and the
      transaction stays writable; COMMIT/ROLLBACK here would then settle the
@@ -647,7 +707,40 @@ export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
         WHERE table_schema = 'public' AND column_name = 'lifecycle'
           AND table_name IN ('trims', 'vehicle_configurations')`,
     );
+    /* One lifecycle column without the other is schema drift, not a
+       pre-0057 database: falling back to counting every row would let
+       retired configurations back into the total silently. */
+    if (lifecycle.rows[0]?.present === 1)
+      throw new Error(
+        'only one of trims/vehicle_configurations carries lifecycle; ' +
+          'refusing to count configurations under a drifted schema',
+      );
     const activeOnly = lifecycle.rows[0]?.present === 2;
+    const migrationsPresent = await client.query(
+      `SELECT to_regclass('public.pgmigrations') IS NOT NULL AS present`,
+    );
+    const appliedMigrations = migrationsPresent.rows[0]?.present
+      ? (await client.query('SELECT name FROM public.pgmigrations ORDER BY name')).rows.map(
+          (r) => r.name,
+        )
+      : null;
+    const migrationHead = appliedMigrations?.at(-1) ?? null;
+    /* The migration record and the schema must agree about which chain
+       counts: 0057 recorded without lifecycle columns (or 0053 without
+       production_years.model_id) is drift, and the fallback chain would
+       count retired rows or misattribute years while totals still match. */
+    if (appliedMigrations?.some((name) => name.startsWith('0057_')) && !activeOnly)
+      throw new Error(
+        'appliedMigrations includes 0057 but lifecycle columns are missing; refusing to count',
+      );
+    if (
+      appliedMigrations?.some((name) => name.startsWith('0053_')) &&
+      !directYears.rows[0]?.present
+    )
+      throw new Error(
+        'appliedMigrations includes 0053 but production_years.model_id is missing; refusing to count',
+      );
+    const countingMode = `${directYears.rows[0]?.present ? 'direct_years' : 'legacy_generations'}_${activeOnly ? 'active' : 'all'}`;
     const models = await client.query(
       directYears.rows[0]?.present
         ? activeOnly
@@ -658,15 +751,6 @@ export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
           : LIVE_MODELS_QUERY,
     );
     const brands = await client.query('SELECT count(*)::int AS brands FROM public.brands');
-    const migrationsPresent = await client.query(
-      `SELECT to_regclass('public.pgmigrations') IS NOT NULL AS present`,
-    );
-    const appliedMigrations = migrationsPresent.rows[0]?.present
-      ? (await client.query('SELECT name FROM public.pgmigrations ORDER BY name')).rows.map(
-          (r) => r.name,
-        )
-      : null;
-    const migrationHead = appliedMigrations?.at(-1) ?? null;
     const aliasesPresent = await client.query(
       `SELECT to_regclass('public.model_aliases') IS NOT NULL AS present`,
     );
@@ -678,6 +762,7 @@ export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
       brandsTotal: brands.rows[0]?.brands,
       migrationHead,
       appliedMigrations,
+      countingMode,
       sourceLabel: metadata.sourceLabel,
       environment: metadata.environment,
       commit: metadata.commit,

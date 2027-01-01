@@ -36,8 +36,10 @@ export class CatalogueService {
         JOIN production_years py ON py.id = t.production_year_id
         LEFT JOIN generations g ON g.id = py.generation_id
         JOIN vehicle_models vm ON vm.id = COALESCE(g.model_id, py.model_id)
-        JOIN brands b ON b.id = vm.brand_id
+        JOIN brands b ON b.id = vm.brand_id AND b.is_active
+        JOIN manufacturers mfr ON mfr.id = b.manufacturer_id AND mfr.is_active
         LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+          AND ec.verification_status NOT IN ('rejected', 'deprecated')
         LEFT JOIN engines e ON e.id = ec.engine_id
         LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
         LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id

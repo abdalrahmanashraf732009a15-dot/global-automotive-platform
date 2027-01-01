@@ -17,6 +17,13 @@ import {
   ValidateNested,
 } from 'class-validator';
 
+const trimString = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
+/** Optional identity text: blank means absent, never a stored empty fact
+ *  on the shared part definition. */
+const trimOptional = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() || undefined : value;
+
 export class FitmentDto {
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
@@ -54,20 +61,20 @@ export class PhotoDto {
 /** Dealer submission: basic filters + exact identity fields + separate sale data. */
 export class CreateOfferDto {
   // Basic classification
-  @IsString() @MaxLength(60) partTypeCode!: string;
+  @Transform(trimString) @IsString() @MinLength(1) @MaxLength(60) partTypeCode!: string;
   // Exact identity, each in its own field
-  @IsString() @MaxLength(200) marketName!: string;
-  @IsString() @MaxLength(160) manufacturer!: string;
-  @IsOptional() @IsString() @MaxLength(160) partModel?: string;
-  @IsOptional() @IsString() @MaxLength(120) manufacturerNumber?: string;
-  @IsOptional() @IsString() @MaxLength(120) oemNumber?: string;
+  @Transform(trimString) @IsString() @MinLength(1) @MaxLength(200) marketName!: string;
+  @Transform(trimString) @IsString() @MinLength(1) @MaxLength(160) manufacturer!: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) partModel?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) manufacturerNumber?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) oemNumber?: string;
   @IsOptional() @IsArray() @ArrayMaxSize(20) @IsString({ each: true }) alternateNumbers?: string[];
   @IsOptional() @IsBoolean() noVisibleNumber?: boolean;
-  @IsOptional() @IsString() @MaxLength(80) countryOfOrigin?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(80) countryOfOrigin?: string;
   @IsOptional() @IsInt() @Min(1950) @Max(2100) manufactureYear?: number;
-  @IsOptional() @IsString() @MaxLength(4000) otherFitments?: string;
-  @IsOptional() @IsString() @MaxLength(4000) notes?: string;
-  @IsOptional() @IsString() @MaxLength(8000) description?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(4000) otherFitments?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(4000) notes?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(8000) description?: string;
   /** 3-6 guided fields for the type; values are choose-or-write. */
   @IsOptional() @IsObject() guidedFields?: Record<string, string>;
   @IsArray()
@@ -87,12 +94,12 @@ export class CreateOfferDto {
   /* Egypt is the one published market; a second currency would make the
      price ranking compare unlike amounts with no conversion behind it. */
   @IsOptional() @IsIn(['EGP']) currencyCode?: string;
-  @IsString() @MaxLength(120) city!: string;
+  @Transform(trimString) @IsString() @MinLength(1) @MaxLength(120) city!: string;
   @IsOptional() @IsBoolean() pickupAvailable?: boolean;
   @IsOptional() @IsBoolean() deliveryAvailable?: boolean;
   @IsOptional() @IsString() @MaxLength(500) deliveryNote?: string;
   @IsOptional() @IsString() @MaxLength(200) warranty?: string;
-  @IsString() @MaxLength(60) contactPhone!: string;
+  @Transform(trimString) @IsString() @MinLength(1) @MaxLength(60) contactPhone!: string;
   @IsOptional() @IsString() @MaxLength(60) contactWhatsapp?: string;
   /** true = save as draft only; default submits straight into review. */
   @IsOptional() @IsBoolean() saveAsDraft?: boolean;

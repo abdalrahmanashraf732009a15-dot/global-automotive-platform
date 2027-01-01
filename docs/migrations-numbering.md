@@ -92,6 +92,7 @@ work-package record.
 | 0067   | dimensions check  | official-check kind/scope on field_provenance; dimensions resolution view (documented not_published resolves)                                 | in use on this branch (`0067_dimensions_resolution_official_check.sql`); production applied level not proven from the repo; no model batch, no value invented |
 | 0068   | community reports | one open report per reporter/post (partial unique index) | in use on this branch (`0068_community_report_open_unique.sql`); production applied level not proven from the repo; existing duplicate open rows must be moderator-resolved before apply |
 | 0069   | search gate      | search_catalog excludes rejected/deprecated configurations and published products | in use on this branch (`0069_search_rejected_gate.sql`); production applied level not proven from the repo; unverified rows stay searchable |
+| 0070   | search active gate | search_catalog excludes inactive brands/manufacturers | in use on this branch (`0070_search_active_brand_gate.sql`); production applied level not proven from the repo; deactivating a manufacturer removes its cars from search, list, detail and facets |
 
 In one line, as the orders state it:
 
@@ -286,3 +287,11 @@ the same rejected/deprecated exclusion catalogue list/detail already had,
 in brand/model existence, vehicle hits and part hits, including the bare
 vehicle/part concept answers. Unverified rows stay searchable and labelled.
 It rewrites no row; rollback restores 0064's function body verbatim.
+
+`0070` makes the admin manufacturer switch real in search: `search_catalog`
+gains `brands.is_active`/`manufacturers.is_active` predicates in every
+vehicle branch (0069's body otherwise), matching the API list/detail/facets
+gate. It rewrites no row; rollback restores 0069's function body verbatim.
+Before applying to production, the applied level and any inactive
+brand/manufacturer rows carrying live cars must be reported, because those
+cars leave the public catalogue by design once this lands.

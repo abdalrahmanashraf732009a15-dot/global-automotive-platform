@@ -94,7 +94,8 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
   };
   const document = await readLiveModelsExport(client, '2026-12-31T00:00:00.000Z');
   assert.equal(document.counts.models, 2);
-  assert.equal(queries[0], 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+  assert.match(queries[0], /pg_current_xact_id_if_assigned/);
+  assert.equal(queries[1], 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   assert.equal(queries.at(-1), 'COMMIT');
   assert.ok(
     queries.every((sql) => !/^\s*(INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\b/i.test(sql)),
@@ -549,14 +550,29 @@ test('validation refuses a model whose normalized identity is empty', () => {
   const doc = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z');
   doc.models[0].model = '---';
   doc.models[0].modelSlug = '!!!';
-  assert.throws(() => validateLiveModelsExport(doc), /empty normalized identity/);
+  assert.throws(() => validateLiveModelsExport(doc), /not a plain slug/);
+  const emptyBrand = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z');
+  emptyBrand.models[0].brand = '---';
+  assert.throws(() => validateLiveModelsExport(emptyBrand), /empty normalized identity/);
 });
 
 test('brand split by case and same-model Arabic aliases are judged by identity', () => {
   const split = buildLiveModelsExport(
     [
-      { ...rows[0], brand_name: 'F', brand_slug: 'f', model_name: 'One', model_slug: 'one' },
-      { ...rows[1], brand_name: 'F', brand_slug: 'F', model_name: 'One', model_slug: 'one' },
+      {
+        ...rows[0],
+        brand_name: 'Citroen',
+        brand_slug: 'citroen',
+        model_name: 'One',
+        model_slug: 'one',
+      },
+      {
+        ...rows[1],
+        brand_name: 'Citroën',
+        brand_slug: 'citro-n',
+        model_name: 'One',
+        model_slug: 'one',
+      },
     ],
     null,
     '2026-12-31T00:00:00.000Z',
@@ -637,4 +653,61 @@ test('identity folding, report text and enums are validated', () => {
   badStatus.models[0].status = 'live';
   badStatus.counts.modelsByStatus = { live: 1, draft: 1 };
   assert.throws(() => validateLiveModelsExport(badStatus), /not a publish_status/);
+});
+
+test('counting mode must agree with the applied migration record', () => {
+  const base = {
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
+  };
+  const drifted = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z', {
+    ...base,
+    migrationHead: '0057_example',
+    appliedMigrations: ['0053_example', '0057_example'],
+    countingMode: 'legacy_generations_all',
+  });
+  assert.throws(() => validateLiveModelsExport(drifted), /countingMode is not active-only/);
+  const honest = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z', {
+    ...base,
+    migrationHead: '0057_example',
+    appliedMigrations: ['0053_example', '0057_example'],
+    countingMode: 'direct_years_active',
+  });
+  assert.equal(validateLiveModelsExport(honest, { brandsWithModels: 1 }), honest);
+  assert.throws(
+    () => validateLiveModelsExport(honest, { brandsWithModels: 61 }),
+    /brands-with-models count/,
+  );
+});
+
+test('read refuses a caller transaction and one-sided lifecycle drift', async () => {
+  const inTxn = {
+    async query(sql) {
+      if (sql.includes('pg_current_xact_id_if_assigned'))
+        return { rows: [{ in_transaction: true }] };
+      throw new Error('must not begin');
+    },
+  };
+  await assert.rejects(
+    () => readLiveModelsExport(inTxn, '2027-01-01T00:00:00.000Z'),
+    /refusing to settle a caller transaction/,
+  );
+  const drift = {
+    async query(sql) {
+      if (sql.includes('pg_current_xact_id_if_assigned'))
+        return { rows: [{ in_transaction: false }] };
+      if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
+      if (sql.includes('production_years') && sql.includes('information_schema'))
+        return { rows: [{ present: true }] };
+      if (sql.includes('conflicts')) return { rows: [{ conflicts: 0 }] };
+      if (sql.includes('unreachable')) return { rows: [{ unreachable: 0 }] };
+      if (sql.includes('lifecycle')) return { rows: [{ present: 1 }] };
+      return { rows: [] };
+    },
+  };
+  await assert.rejects(
+    () => readLiveModelsExport(drift, '2027-01-01T00:00:00.000Z'),
+    /only one of trims\/vehicle_configurations carries lifecycle/,
+  );
 });

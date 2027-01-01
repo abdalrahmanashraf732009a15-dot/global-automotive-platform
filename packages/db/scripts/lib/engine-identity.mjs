@@ -17,7 +17,21 @@
  */
 import { createHash } from 'node:crypto';
 
+/* Identity slug: combining marks fold away, so Citroën and Citroen are
+   one brand/model identity (citroen), not citroe-n beside citroen. */
 export const slug = (s) =>
+  String(s)
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60);
+
+/* The pre-fold slug, kept only where byte-for-byte reproduction is the
+   point: the fabricated pre-0051 engine code and the import-key stem a
+   row written before the fold already carries. */
+const legacySlug = (s) =>
   String(s)
     .toLowerCase()
     .normalize('NFKD')
@@ -30,7 +44,7 @@ export const slug = (s) =>
    plus a short hash keeps them unique and inside each column. */
 export const shortCode = (text, max = 40) => {
   const h = createHash('sha1').update(text).digest('hex').slice(0, 6);
-  return `${slug(text).slice(0, Math.max(1, max - 7))}-${h}`;
+  return `${legacySlug(text).slice(0, Math.max(1, max - 7))}-${h}`;
 };
 
 /**
@@ -57,7 +71,7 @@ const engineIdentity = (r) => `${r.make}|${r.model}|${r.engine?.name ?? r.trim ?
  */
 export function engineImportKey(record, sourceSystem) {
   const identity = engineIdentity(record);
-  const stem = slug(identity).slice(0, 40) || 'engine';
+  const stem = legacySlug(identity).slice(0, 40) || 'engine';
   const hash = createHash('sha256').update(identity).digest('hex').slice(0, 16);
   return `${sourceSystem}:${stem}-${hash}`;
 }

@@ -51,7 +51,14 @@
     "yearFrom": "From",
     "yearTo": "to",
     "yearTitle": "Year",
-    "bodyTitle": "Body Type / Category"
+    "bodyTitle": "Body Type / Category",
+    "compareAdd": "Add to compare",
+    "compareRemove": "Remove from compare",
+    "compareTrayTitle": "Compare tray",
+    "compareClear": "Clear selection",
+    "compareNow": "Compare now",
+    "compareNeedTwo": "Choose at least two cars to start comparing",
+    "compareFull": "Compare up to 4 cars"
   },
   "search": {
     "title": "Advanced search",

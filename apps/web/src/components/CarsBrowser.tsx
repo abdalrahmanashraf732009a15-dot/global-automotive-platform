@@ -27,6 +27,13 @@ import {
   type CatalogueSortLabel,
 } from '@/lib/catalogue-filters';
 import { pageWindow } from '@/lib/search-filters';
+import {
+  compareHref,
+  MAX_COMPARE_CARS,
+  parseCompareTray,
+  toggleCompareTray,
+  type CompareTrayEntry,
+} from '@/lib/car-actions';
 import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 
 export type { CatalogueItem };
@@ -100,6 +107,28 @@ export function CarsBrowser({
      too, not leave it showing the previous visit's value. */
   useEffect(() => setPower(filters.minPower), [filters.minPower]);
   const [gearsOpen, setGearsOpen] = useState(false);
+
+  /* Compare tray (design 10): selection survives paging/filtering within
+     the session only — no account, no tracking, labels are what the card
+     showed. Starts empty so SSR and first paint agree; storage is read
+     after mount. The favorites half of design 10 stays undrawn until a
+     real favorites API exists. */
+  const [tray, setTray] = useState<CompareTrayEntry[]>([]);
+  useEffect(() => {
+    try {
+      setTray(parseCompareTray(window.sessionStorage.getItem('vision:compare-tray')));
+    } catch {
+      /* storage unavailable: the tray still works for this page */
+    }
+  }, []);
+  const updateTray = (next: CompareTrayEntry[]) => {
+    setTray(next);
+    try {
+      window.sessionStorage.setItem('vision:compare-tray', JSON.stringify(next));
+    } catch {
+      /* as above */
+    }
+  };
 
   const pages = Math.max(1, Math.ceil(total / CATALOGUE_PAGE_SIZE));
   const current = Math.min(filters.page, pages);
@@ -753,15 +782,81 @@ export function CarsBrowser({
           ) : (
             <>
               <ul className="vehgrid cat-grid">
-                {items.map((item) => (
-                  <VehicleCard key={item.id} locale={locale} item={item} displayed={displayed} />
-                ))}
+                {items.map((item) => {
+                  const selected = tray.some((entry) => entry.id === item.id);
+                  return (
+                    <VehicleCard
+                      key={item.id}
+                      locale={locale}
+                      item={item}
+                      displayed={displayed}
+                      compare={{
+                        selected,
+                        disabled: !selected && tray.length >= MAX_COMPARE_CARS,
+                        onToggle: () =>
+                          updateTray(
+                            toggleCompareTray(tray, {
+                              id: item.id,
+                              label: [item.year, item.make, item.model].filter(Boolean).join(' '),
+                            }),
+                          ),
+                      }}
+                    />
+                  );
+                })}
               </ul>
               {items.some((item) => item.photo) ? (
                 <p className="grid-note">{ui('illustrative')}</p>
               ) : null}
             </>
           )}
+
+          {tray.length ? (
+            <section className="catalogue-compare-tray" aria-labelledby="catalogue-compare-title">
+              <div>
+                <h2 id="catalogue-compare-title">
+                  {t('compareTrayTitle')} ({tray.length}/{MAX_COMPARE_CARS})
+                </h2>
+                <ul className="catalogue-compare-chips">
+                  {tray.map((entry) => (
+                    <li key={entry.id}>
+                      <button
+                        type="button"
+                        className="catalogue-compare-chip"
+                        aria-label={`${t('compareRemove')}: ${entry.label}`}
+                        onClick={() => updateTray(toggleCompareTray(tray, entry))}
+                      >
+                        <bdi>{entry.label}</bdi>
+                        <span aria-hidden="true">×</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {tray.length < 2 ? <p>{t('compareNeedTwo')}</p> : null}
+                {tray.length >= MAX_COMPARE_CARS ? <p>{t('compareFull')}</p> : null}
+              </div>
+              <div className="garage-actions">
+                <button type="button" className="btn ghost" onClick={() => updateTray([])}>
+                  {t('compareClear')}
+                </button>
+                {tray.length >= 2 ? (
+                  <Link
+                    className="btn primary"
+                    href={compareHref(
+                      locale,
+                      tray.map((entry) => entry.id),
+                    )}
+                  >
+                    {t('compareNow')}
+                  </Link>
+                ) : (
+                  <button type="button" className="btn primary" disabled>
+                    {t('compareNow')}
+                  </button>
+                )}
+              </div>
+            </section>
+          ) : null}
 
           {pages > 1 ? (
             <nav className="pager" aria-label={ui('pageLabel')}>

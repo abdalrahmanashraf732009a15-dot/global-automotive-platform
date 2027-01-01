@@ -105,6 +105,52 @@ if (!Array.isArray(data.cars)) {
   }
 }
 const rows = data.cars.filter((c) => c.catalogue_eligible === true);
+/* Manufacturer-batch records carry no assigned market (`market: 'missing'`
+   is a declared absence, not a market) and their import is a loopback-only
+   reviewer gate. That gate must live in this importer, not only in the
+   batch wrapper: running the converted file directly against a shared or
+   production database would import held records and seed a market named
+   "missing". */
+{
+  const manufacturerBatch =
+    typeof data.generated_from === 'string' && data.generated_from.startsWith('manufacturer batch');
+  const missingMarket = rows.some((c) => c.market === 'missing');
+  if (manufacturerBatch || missingMarket) {
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(url);
+    } catch {
+      console.error('IMPORT FAILED DATABASE_URL is not a parseable URL');
+      process.exit(2);
+    }
+    const overrides = [
+      'host',
+      'hostaddr',
+      'port',
+      'user',
+      'password',
+      'dbname',
+      'options',
+      'service',
+    ].filter((name) => parsedUrl.searchParams.has(name));
+    const envOverrides = ['PGOPTIONS', 'PGSERVICE', 'PGSERVICEFILE'].filter(
+      (name) => process.env[name],
+    );
+    if (
+      !['postgres:', 'postgresql:'].includes(parsedUrl.protocol) ||
+      overrides.length ||
+      envOverrides.length ||
+      !['127.0.0.1', 'localhost', '::1'].includes(parsedUrl.hostname)
+    ) {
+      console.error(
+        'IMPORT FAILED manufacturer-batch / market-missing records import only into a ' +
+          'loopback database named in the URL authority, with no libpq override; ' +
+          'importing them into a shared or production database is a reviewer decision',
+      );
+      process.exit(2);
+    }
+  }
+}
 {
   const seenIds = new Set();
   for (const row of rows) {

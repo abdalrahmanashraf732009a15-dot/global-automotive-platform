@@ -95,6 +95,10 @@ function normalizeCandidateIdentity(value) {
     .replace(/ى/g, 'ي')
     .replace(/ؤ/g, 'و')
     .replace(/ئ/g, 'ي')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+    .replace(/ی/g, 'ي')
+    .replace(/ک/g, 'ك')
     .toLowerCase()
     .replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
 }
@@ -153,13 +157,12 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        an alias of another candidate, the same slug, or the same modelId is
        the same distinct model however it is spelled. */
     const aliasNames = (Array.isArray(candidate.aliases) ? candidate.aliases : [])
-      .map((alias) =>
-        normalizeCandidateIdentity(
-          typeof alias === 'string'
-            ? alias
-            : (alias?.name ?? alias?.alias_name ?? alias?.alias_name_ar),
-        ),
+      .flatMap((alias) =>
+        typeof alias === 'string'
+          ? [alias]
+          : [alias?.name, alias?.nameAr, alias?.alias_name, alias?.alias_name_ar],
       )
+      .map((alias) => normalizeCandidateIdentity(alias))
       .filter(Boolean)
       .flatMap((alias) => [alias, brand ? `${brand}/${alias}` : alias]);
     const slugIdentity = normalizeCandidateIdentity(candidate.slug);

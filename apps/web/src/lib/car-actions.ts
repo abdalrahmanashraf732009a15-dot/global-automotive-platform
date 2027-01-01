@@ -50,6 +50,52 @@ export function compareHref(locale: string, ids: string[]): string {
   return `/${locale}/cars/compare${chosen.length ? `?ids=${chosen.map(encodeURIComponent).join(',')}` : ''}`;
 }
 
+/** One catalogue compare-tray entry: the configuration id the compare
+ *  board accepts, plus the label the card actually showed when chosen. */
+export interface CompareTrayEntry {
+  id: string;
+  label: string;
+}
+
+/**
+ * The tray as stored in session storage, read back defensively: anything
+ * that is not a list of {id,label} strings is dropped, duplicates fold,
+ * and the board's cap holds. A stale id is harmless — the compare page
+ * itself drops ids the catalogue no longer carries.
+ */
+export function parseCompareTray(raw: string | null): CompareTrayEntry[] {
+  if (!raw) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  const entries: CompareTrayEntry[] = [];
+  for (const entry of parsed) {
+    if (!entry || typeof entry !== 'object') continue;
+    const { id, label } = entry as { id?: unknown; label?: unknown };
+    if (typeof id !== 'string' || !id.trim()) continue;
+    if (typeof label !== 'string' || !label.trim()) continue;
+    if (entries.some((e) => e.id === id)) continue;
+    entries.push({ id, label: label.trim().slice(0, 120) });
+    if (entries.length === MAX_COMPARE_CARS) break;
+  }
+  return entries;
+}
+
+/** Toggle one car in the tray: deduped, capped, order kept. */
+export function toggleCompareTray(
+  entries: CompareTrayEntry[],
+  entry: CompareTrayEntry,
+): CompareTrayEntry[] {
+  const current = parseCompareTray(JSON.stringify(entries));
+  if (current.some((e) => e.id === entry.id)) return current.filter((e) => e.id !== entry.id);
+  if (current.length >= MAX_COMPARE_CARS) return current;
+  return [...current, entry];
+}
+
 /** Bodies nearer the studio's SUV model than its coupe. Everything else —
  *  including a body the record does not state — opens the coupe, the
  *  studio's own default. */

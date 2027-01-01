@@ -84,7 +84,8 @@ JOIN trims t ON t.id = vc.trim_id
 JOIN production_years py ON py.id = t.production_year_id
 LEFT JOIN generations g ON g.id = py.generation_id
 JOIN vehicle_models vm ON vm.id = COALESCE(g.model_id, py.model_id)
-JOIN brands b ON b.id = vm.brand_id
+JOIN brands b ON b.id = vm.brand_id AND b.is_active
+JOIN manufacturers mfr ON mfr.id = b.manufacturer_id AND mfr.is_active
 JOIN markets mk ON mk.id = py.market_id`;
 
 const SUMMARY_COLUMNS = `
@@ -108,10 +109,12 @@ img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS ima
    never print while the figures lived only on the detail answer. */
 const SUMMARY_JOINS = `
 LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+  AND ec.verification_status NOT IN ('rejected', 'deprecated')
 LEFT JOIN engines e ON e.id = ec.engine_id
 LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
 LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
-LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id`;
+LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
+  AND d.verification_status NOT IN ('rejected', 'deprecated')`;
 
 /* The joins a filter or an order can read, without the summary projection's
    picture work. Same nullable references as SUMMARY_JOINS, so the same LEFT: an
@@ -121,10 +124,12 @@ LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id`;
    and power-order clauses all read those tables. */
 const FILTER_JOINS = `
 LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+  AND ec.verification_status NOT IN ('rejected', 'deprecated')
 LEFT JOIN engines e ON e.id = ec.engine_id
 LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
 LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
-LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id`;
+LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
+  AND d.verification_status NOT IN ('rejected', 'deprecated')`;
 
 /**
  * How many matching ids the catalogue search may hand back for one free-text
@@ -609,8 +614,8 @@ export class VehiclesService {
     >(
       `SELECT ds.name, ds.url, ds.retrieved_at::text AS retrieved_at FROM data_sources ds
        WHERE ds.id IN (SELECT source_id FROM vehicle_configurations WHERE id = $1
-                       UNION SELECT ec.source_id FROM vehicle_configurations vc JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id WHERE vc.id = $1
-                       UNION SELECT source_id FROM dimensions WHERE vehicle_configuration_id = $1
+                       UNION SELECT ec.source_id FROM vehicle_configurations vc JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id AND ec.verification_status NOT IN ('rejected', 'deprecated') WHERE vc.id = $1
+                       UNION SELECT source_id FROM dimensions WHERE vehicle_configuration_id = $1 AND verification_status NOT IN ('rejected', 'deprecated')
                        UNION SELECT source_id FROM vehicle_specifications WHERE vehicle_configuration_id = $1)
        ORDER BY ds.name`,
       [id],

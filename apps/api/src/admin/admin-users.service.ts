@@ -97,6 +97,10 @@ export class AdminUsersService {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
+      /* Serialize role replacement: two admins demoting each other
+         concurrently each counted 2 admins and both deleted, leaving
+         zero despite the LAST_ADMIN guard below. */
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', ['vision:admin-roles']);
       const target = await client.query<{ id: string }>(
         'SELECT id FROM users WHERE id = $1 FOR UPDATE',
         [targetId],

@@ -169,3 +169,31 @@ test('alias, slug and modelId collisions and id-only candidates are refused', ()
     /a model name is required/,
   );
 });
+
+test('alias Arabic name and Arabic digits are identity, not decoration', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), {
+            brand: 'Toyota',
+            aliases: [{ name: 'Uno', nameAr: 'كورولا' }],
+          }),
+          candidate('كورولا', dims(), { brand: 'Toyota' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla 3', dims(), { brand: 'Toyota' }),
+          candidate('Corolla ٣', dims(), { brand: 'Toyota' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+});

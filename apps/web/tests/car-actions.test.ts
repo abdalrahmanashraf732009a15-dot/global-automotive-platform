@@ -39,3 +39,33 @@ test('customize opens the studio model nearer the car body', () => {
   assert.equal(studioModelForBody(null), 'coupe');
   assert.equal(studioModelForBody(undefined), 'coupe');
 });
+
+test('compare tray storage parses defensively and caps at four', async () => {
+  const { parseCompareTray, toggleCompareTray } = await import('../src/lib/car-actions.ts');
+  assert.deepEqual(parseCompareTray(null), []);
+  assert.deepEqual(parseCompareTray('not json'), []);
+  assert.deepEqual(parseCompareTray('{"id":"a"}'), []);
+  assert.deepEqual(
+    parseCompareTray(
+      JSON.stringify([
+        { id: 'a', label: '2024 Fixture One' },
+        { id: 'a', label: 'duplicate' },
+        { id: 'b' },
+        { id: '', label: 'blank' },
+        { id: 'c', label: 'Three' },
+        { id: 'd', label: 'Four' },
+        { id: 'e', label: 'Five' },
+        { id: 'f', label: 'Six' },
+      ]),
+    ).map((entry) => entry.id),
+    ['a', 'c', 'd', 'e'],
+  );
+  const tray = [{ id: 'a', label: 'One' }];
+  assert.deepEqual(
+    toggleCompareTray(tray, { id: 'b', label: 'Two' }).map((e) => e.id),
+    ['a', 'b'],
+  );
+  assert.deepEqual(toggleCompareTray(tray, { id: 'a', label: 'One' }), []);
+  const full = ['a', 'b', 'c', 'd'].map((id) => ({ id, label: id }));
+  assert.deepEqual(toggleCompareTray(full, { id: 'e', label: 'Five' }), full);
+});

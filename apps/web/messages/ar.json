@@ -51,7 +51,14 @@
     "yearFrom": "من",
     "yearTo": "إلى",
     "yearTitle": "السنة",
-    "bodyTitle": "نوع الجسم / الفئة"
+    "bodyTitle": "نوع الجسم / الفئة",
+    "compareAdd": "أضف للمقارنة",
+    "compareRemove": "شيل من المقارنة",
+    "compareTrayTitle": "شريط المقارنة",
+    "compareClear": "امسح الاختيار",
+    "compareNow": "قارن دلوقتي",
+    "compareNeedTwo": "اختر سيارتين على الأقل لبدء المقارنة",
+    "compareFull": "قارن حتى 4 سيارات"
   },
   "search": {
     "title": "بحث متقدم",

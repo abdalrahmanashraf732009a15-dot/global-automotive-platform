@@ -21,7 +21,12 @@ export const MAKE_MISMATCH = 'make_mismatch';
  */
 export function normalizeModelName(value) {
   return value
-    .normalize('NFKC')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+    .replace(/ی/g, 'ي')
+    .replace(/ک/g, 'ك')
     .trim()
     .toLowerCase()
     .replace(/[\s_-]+/g, ' ')

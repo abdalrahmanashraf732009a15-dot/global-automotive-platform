@@ -1,10 +1,10 @@
-// Production-migrate readiness plan for migrations 0055-0069 — files only.
+// Production-migrate readiness plan for migrations 0055-0070 — files only.
 //
 // Why: docs/review/acceptance-gate-schema-2026-12-31.md records that the
-// production applied level of 0055-0069 is not proven from the repository
+// production applied level of 0055-0070 is not proven from the repository
 // and .github/workflows/production-migrate.yml covers 0053/0054 only. This
 // script prepares the safe half of extending that workflow: it proves, from
-// files alone, that the 0055-0069 chain is contiguous, registered, has a
+// files alone, that the 0055-0070 chain is contiguous, registered, has a
 // non-empty down section, is compatible with the workflow's
 // --single-transaction runner, and it fingerprints every file (sha256) and
 // classifies the production risks each up/down section carries.
@@ -18,7 +18,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const RANGE = { from: 55, to: 69 };
+export const RANGE = { from: 55, to: 70 };
 
 // Risk patterns are matched against comment-stripped SQL of one section.
 // `apply` risks can fail or lock production while going up; `rollback`

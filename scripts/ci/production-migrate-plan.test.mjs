@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { buildPlan, classifyRisks, RANGE } from './production-migrate-plan.mjs';
 
 // The planner is the files-only half of extending production-migrate past
-// 0053/0054. These tests pin the real 0055-0069 chain and prove the planner
+// 0053/0054. These tests pin the real 0055-0070 chain and prove the planner
 // refuses the shapes that would make a manual production dispatch unsafe:
 // a gap or duplicate in the range, a register that disagrees with the
 // files, an empty down section, and SQL the --single-transaction runner
@@ -23,7 +23,7 @@ const realPlan = () =>
     register: realRegister,
   });
 
-test('the real 0055-0069 chain plans contiguously with fingerprints', () => {
+test('the real 0055-0070 chain plans contiguously with fingerprints', () => {
   const plan = realPlan();
   assert.equal(plan.length, RANGE.to - RANGE.from + 1);
   assert.deepEqual(
@@ -64,6 +64,11 @@ test('known production risks are flagged, not hidden', () => {
   assert.equal(m69.file, '0069_search_rejected_gate.sql');
   assert.ok(m69.applyRisks.includes('replaces-function'));
   assert.ok(!m69.applyRisks.includes('updates-rows'));
+  // 0070 replaces search_catalog only; no row is rewritten on apply.
+  const m70 = byNumber.get('0070');
+  assert.equal(m70.file, '0070_search_active_brand_gate.sql');
+  assert.ok(m70.applyRisks.includes('replaces-function'));
+  assert.ok(!m70.applyRisks.includes('updates-rows'));
   // No migration in the range may drop a table on the way up.
   for (const step of byNumber.values()) {
     assert.ok(!step.applyRisks.includes('drops-table'), `${step.number} drops a table on apply`);

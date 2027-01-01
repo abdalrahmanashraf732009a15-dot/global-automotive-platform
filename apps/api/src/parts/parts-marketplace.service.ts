@@ -499,7 +499,46 @@ export class PartsMarketplaceService implements OnModuleInit {
             manufacture_year, description, notes, other_fitments, guided_fields,
             no_visible_number, created_by_seller_id)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
-         ON CONFLICT (fingerprint) DO UPDATE SET updated_at = now()
+         ON CONFLICT (fingerprint) DO UPDATE SET
+           /* A draft/pending dealer writes the shared definition before
+              review; if that first write left identity fields blank, a
+              later APPROVED dealer's submission may fill only the blanks.
+              Non-blank stored identity is never overwritten, dealer prose
+              (description/notes/other_fitments) is never filled this way,
+              and an unapproved dealer repairs nothing. */
+           market_name = CASE WHEN $19::boolean AND btrim(part_definitions.market_name) = ''
+                              THEN EXCLUDED.market_name ELSE part_definitions.market_name END,
+           manufacturer = CASE WHEN $19::boolean AND btrim(part_definitions.manufacturer) = ''
+                               THEN EXCLUDED.manufacturer ELSE part_definitions.manufacturer END,
+           part_model = CASE WHEN $19::boolean AND btrim(coalesce(part_definitions.part_model, '')) = ''
+                             THEN EXCLUDED.part_model ELSE part_definitions.part_model END,
+           manufacturer_number = CASE WHEN $19::boolean
+                                        AND btrim(coalesce(part_definitions.manufacturer_number, '')) = ''
+                                      THEN EXCLUDED.manufacturer_number
+                                      ELSE part_definitions.manufacturer_number END,
+           manufacturer_number_norm = CASE WHEN $19::boolean
+                                             AND btrim(coalesce(part_definitions.manufacturer_number, '')) = ''
+                                           THEN EXCLUDED.manufacturer_number_norm
+                                           ELSE part_definitions.manufacturer_number_norm END,
+           oem_number = CASE WHEN $19::boolean AND btrim(coalesce(part_definitions.oem_number, '')) = ''
+                             THEN EXCLUDED.oem_number ELSE part_definitions.oem_number END,
+           oem_number_norm = CASE WHEN $19::boolean AND btrim(coalesce(part_definitions.oem_number, '')) = ''
+                                  THEN EXCLUDED.oem_number_norm ELSE part_definitions.oem_number_norm END,
+           alternate_numbers = CASE WHEN $19::boolean
+                                      AND coalesce(array_length(part_definitions.alternate_numbers, 1), 0) = 0
+                                    THEN EXCLUDED.alternate_numbers
+                                    ELSE part_definitions.alternate_numbers END,
+           country_of_origin = CASE WHEN $19::boolean
+                                      AND btrim(coalesce(part_definitions.country_of_origin, '')) = ''
+                                    THEN EXCLUDED.country_of_origin
+                                    ELSE part_definitions.country_of_origin END,
+           manufacture_year = CASE WHEN $19::boolean AND part_definitions.manufacture_year IS NULL
+                                   THEN EXCLUDED.manufacture_year
+                                   ELSE part_definitions.manufacture_year END,
+           guided_fields = CASE WHEN $19::boolean
+                                  AND coalesce(part_definitions.guided_fields, '{}'::jsonb) = '{}'::jsonb
+                                THEN EXCLUDED.guided_fields ELSE part_definitions.guided_fields END,
+           updated_at = now()
          RETURNING id, (xmax = 0) AS created`,
         [
           fingerprint,
@@ -520,6 +559,7 @@ export class PartsMarketplaceService implements OnModuleInit {
           JSON.stringify(dto.guidedFields ?? {}),
           Boolean(dto.noVisibleNumber),
           seller.id,
+          seller.status === 'approved',
         ],
       );
       const definitionId = def.rows[0].id as string;

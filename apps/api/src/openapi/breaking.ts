@@ -592,6 +592,32 @@ export const ACCEPTED_BREAKING_BASELINE: readonly AcceptedBreakingBaselineEntry[
       'account behind a still-valid token is 401 USER_NOT_ACTIVE, not 404, so ' +
       'GET /api/v1/users/me documents no 404; API_VERSION stays 1.x (1.0.0, matching /api/v1).',
   },
+  {
+    /* Same rule as GET /users/me above, on its profile routes: the guard
+       answers a suspended or deleted account 401 before the handler, so a
+       documented 404 there is unreachable. Surfaces against main and
+       against the previous head dc24fc8b. */
+    baseCommits: [
+      'dc24fc8bfea88be0133ecfb7d6218a955bae889e',
+      '5548aac2820ec5a78d82dbf2f55aea2f0f91b1d8',
+    ],
+    breaking: 'GET /api/v1/users/me/profile: response 404 removed',
+    reason:
+      'Suspended or deleted account behind a still-valid token is 401, not 404 ' +
+      '(same decision as GET /api/v1/users/me, recorded in 526986fe); the profile ' +
+      'routes document no 404. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: [
+      'dc24fc8bfea88be0133ecfb7d6218a955bae889e',
+      '5548aac2820ec5a78d82dbf2f55aea2f0f91b1d8',
+    ],
+    breaking: 'PATCH /api/v1/users/me/profile: response 404 removed',
+    reason:
+      'Suspended or deleted account behind a still-valid token is 401, not 404 ' +
+      '(same decision as GET /api/v1/users/me, recorded in 526986fe); the profile ' +
+      'routes document no 404. API_VERSION stays 1.x.',
+  },
   /* The remaining three intentional pre-launch contract corrections surface
      only against main (5548aac), the merge-base. Each is recorded once,
      verbatim, for that exact base only; API_VERSION stays 1.x. */

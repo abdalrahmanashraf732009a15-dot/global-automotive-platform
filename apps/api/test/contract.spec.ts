@@ -328,6 +328,17 @@ describe('API contract vs apps/api/openapi.json', () => {
 
     // Stage 04 criterion 3: A-B comparison refuses what the SQL function cannot, and
     // (IDOR fix) refuses a caller who is not allowed to read both of the builds.
+    // Saved builds sit behind the garage surface, closed by default: open it
+    // explicitly for this block, as the account/garage block below does, or
+    // every compare answers 403 FEATURE_CLOSED before the service runs.
+    const savedGarageEnv = {
+      garage: process.env.VISION_GARAGE,
+      vercel: process.env.VERCEL_ENV,
+      phase: process.env.GAP_PHASE,
+    };
+    process.env.VISION_GARAGE = 'open';
+    delete process.env.VERCEL_ENV;
+    process.env.GAP_PHASE = 'private';
     const badCompare = await request(http)
       .get(v1(`/builds/not-a-uuid/compare/${randomUUID()}`))
       .set(bearer(userTok))
@@ -355,6 +366,13 @@ describe('API contract vs apps/api/openapi.json', () => {
     check('GET', '/builds/{id}/compare/{otherId}', 200, compare.body);
     expect(compare.body.buildA).toBe(buildIds[0]);
     expect(Array.isArray(compare.body.rows)).toBe(true);
+    const restoreGarage = (key: string, value: string | undefined) => {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    };
+    restoreGarage('VISION_GARAGE', savedGarageEnv.garage);
+    restoreGarage('VERCEL_ENV', savedGarageEnv.vercel);
+    restoreGarage('GAP_PHASE', savedGarageEnv.phase);
 
     const loginRes = await request(http)
       .post(v1('/auth/login'))
@@ -1292,16 +1310,18 @@ describe('API contract vs apps/api/openapi.json', () => {
     delete process.env.VERCEL_ENV;
     process.env.GAP_PHASE = 'private';
     try {
+      /* A suspended account is 401 on the profile routes too, as on
+         GET /users/me: no documented 404 there. */
       fail(
         'GET',
         '/users/me/profile',
-        404,
+        401,
         await request(http).get(v1('/users/me/profile')).set(bearer(goneTok)),
       );
       fail(
         'PATCH',
         '/users/me/profile',
-        404,
+        401,
         await request(http)
           .patch(v1('/users/me/profile'))
           .set(bearer(goneTok))

@@ -132,7 +132,9 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOkResponse({ type: ProfileResponse })
-  @ApiErrors(401, 403, 404)
+  /* No documented 404: the guard answers a suspended or deleted account
+     401 before this handler runs, as on GET /users/me. */
+  @ApiErrors(401, 403)
   profile(@Req() req: AuthedRequest): Promise<ProfileRecord> {
     requireSurfaceOpen('account');
     return this.users.profileOf(req.user.sub);
@@ -142,7 +144,7 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOkResponse({ type: ProfileResponse })
-  @ApiErrors(400, 401, 403, 404, 409)
+  @ApiErrors(400, 401, 403, 409)
   updateProfile(@Req() req: AuthedRequest, @Body() dto: UpdateProfileDto): Promise<ProfileRecord> {
     requireSurfaceOpen('account');
     return this.users.updateProfile(req.user.sub, dto);

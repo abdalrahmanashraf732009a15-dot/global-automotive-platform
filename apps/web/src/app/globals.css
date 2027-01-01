@@ -10723,6 +10723,13 @@ body:has(.studio-approved) {
   font-size: var(--gap-text-sm);
   cursor: pointer;
 }
+.catalogue-compare-thumb {
+  width: 44px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 999px;
+  flex: none;
+}
 @media (max-width: 640px) {
   .catalogue-compare-tray,
   .garage-compare-tray {

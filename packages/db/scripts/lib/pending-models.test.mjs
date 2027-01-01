@@ -135,3 +135,20 @@ test('article, homoglyph and parent-suffix spellings stay held', () => {
   assert.equal(isPendingModel('Chevrolet', 'Оptra'), true);
   assert.equal(isPendingModel('Chevrolet GM', 'Optra'), true);
 });
+
+test('trim/qualifier prefix, leet and Arabic spelling variants stay held', () => {
+  assert.equal(isPendingModel('Chevrolet', 'LS Optra', 'LS'), true);
+  assert.equal(isPendingModel('Chevrolet', 'Classic Optra'), true);
+  assert.equal(isPendingModel('Bentley', 'GT Continental', 'GT'), true);
+  assert.equal(isPendingModel('Daihatsu', 'J Erga', 'J'), true);
+  assert.equal(isPendingModel('Chevrolet', '0ptra'), true);
+  assert.equal(isPendingModel('Chevrolet', 'Optгa'), true);
+  assert.equal(isPendingModel('شيفروليت', 'Optra'), true);
+  assert.equal(isPendingModel('متسوبيشي', 'ASX'), true);
+  assert.equal(isPendingModel('Chevrolet', 'جديد أوبترا'), true);
+  assert.equal(isPendingModel('Chevrolet', 'كلاسيك أوبترا'), true);
+  assert.equal(isPendingModel('Chevrolet', 'أوبتيرا'), true);
+  assert.equal(isPendingBareModel('LS Optra'), true);
+  assert.equal(isPendingModel('Toyota', 'Optra'), false);
+  assert.equal(isPendingModel('Ram', 'Rampage'), false);
+});

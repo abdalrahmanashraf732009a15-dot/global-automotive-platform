@@ -829,6 +829,7 @@ export function CarsBrowser({
                               label: [item.year, item.make, item.model, item.trim]
                                 .filter(Boolean)
                                 .join(' '),
+                              ...(item.photo?.src ? { photo: item.photo.src } : {}),
                             }),
                           ),
                       }}
@@ -857,6 +858,16 @@ export function CarsBrowser({
                         aria-label={`${t('compareRemove')}: ${entry.label}`}
                         onClick={() => updateTray((current) => toggleCompareTray(current, entry))}
                       >
+                        {entry.photo ? (
+                          <img
+                            className="catalogue-compare-thumb"
+                            src={entry.photo}
+                            alt=""
+                            width={44}
+                            height={28}
+                            loading="lazy"
+                          />
+                        ) : null}
                         <bdi>{entry.label}</bdi>
                         <span aria-hidden="true">×</span>
                       </button>

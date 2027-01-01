@@ -33,6 +33,12 @@ interface Report {
   post_body: string | null;
   post_image_url: string | null;
   post_author_id: string;
+  reporter_name?: string | null;
+  reporter_handle?: string | null;
+  post_author_name?: string | null;
+  post_author_handle?: string | null;
+  resolved_by_name?: string | null;
+  resolved_by_handle?: string | null;
   post_status: string;
   created_at: string;
 }
@@ -42,6 +48,16 @@ type Action =
   | { kind: 'report'; report: Report; next: 'resolved' | 'dismissed' };
 
 const STATUSES = ['published', 'hidden', 'removed'] as const;
+/* Design 16: a moderator reads people, not raw UUIDs — profile name and
+   handle when the profile carries them, the id only as fallback. */
+function personLabel(
+  name: string | null | undefined,
+  handle: string | null | undefined,
+  id: string,
+): string {
+  const who = [name?.trim(), handle?.trim() ? `@${handle.trim()}` : ''].filter(Boolean).join(' ');
+  return who || id;
+}
 /* held is a filterable queue state (pre-moderation) but never a target a
    moderator moves an item into, so it is not part of STATUSES. */
 const FILTER_STATUSES = ['held', ...STATUSES] as const;
@@ -491,10 +507,24 @@ export function ModerationAdmin() {
               <p style={{ whiteSpace: 'pre-wrap' }}>{reportDetail.post_body}</p>
             ) : null}
             <p>
-              {t('author' as never)}: <span dir="ltr">{reportDetail.post_author_id}</span>
+              {t('author' as never)}:{' '}
+              <span dir="auto">
+                {personLabel(
+                  reportDetail.post_author_name,
+                  reportDetail.post_author_handle,
+                  reportDetail.post_author_id,
+                )}
+              </span>
             </p>
             <p>
-              {t('reporter' as never)}: <span dir="ltr">{reportDetail.reporter_id}</span>
+              {t('reporter' as never)}:{' '}
+              <span dir="auto">
+                {personLabel(
+                  reportDetail.reporter_name,
+                  reportDetail.reporter_handle,
+                  reportDetail.reporter_id,
+                )}
+              </span>
             </p>
             <p>
               {t('colStatus' as never)}:{' '}
@@ -514,7 +544,14 @@ export function ModerationAdmin() {
                 {reportDetail.resolved_by ? (
                   <>
                     {' · '}
-                    {t('resolvedBy' as never)}: <span dir="ltr">{reportDetail.resolved_by}</span>
+                    {t('resolvedBy' as never)}:{' '}
+                    <span dir="auto">
+                      {personLabel(
+                        reportDetail.resolved_by_name,
+                        reportDetail.resolved_by_handle,
+                        reportDetail.resolved_by,
+                      )}
+                    </span>
                   </>
                 ) : null}
                 {reportDetail.resolved_at ? (

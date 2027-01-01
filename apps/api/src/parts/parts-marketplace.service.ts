@@ -960,8 +960,14 @@ export class PartsMarketplaceService implements OnModuleInit {
                               stored check counts neither another's
                               unqualified claim nor a fresh row. */
                            OR NOT ${qualifiedClaimExpr('f')}))
+                     /* No source of their own: an approved re-declarer
+                        still adopts any unqualified claim, documented
+                        or not — authorship moves, the pending dealer's
+                        source note and its attribution stay (CASEs
+                        above), and separation of duties at raise time
+                        still reads source_note_by_user_id. Without this
+                        the documented claim blocked approval forever. */
                      OR (($11::text IS NULL OR btrim($11::text) = '')
-                         AND (f.source_note IS NULL OR btrim(f.source_note) = '')
                          AND NOT ${qualifiedClaimExpr('f')}))
              RETURNING f.id
            )

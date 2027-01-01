@@ -55,6 +55,10 @@ export function compareHref(locale: string, ids: string[]): string {
 export interface CompareTrayEntry {
   id: string;
   label: string;
+  /** Design 10's tray thumbnail: the catalogue photo the card showed when
+   *  chosen, kept only as a same-site /cars/ path. Absent for garage
+   *  selections, which carry no photo yet — the chip falls back to text. */
+  photo?: string;
 }
 
 /**
@@ -75,11 +79,22 @@ export function parseCompareTray(raw: string | null): CompareTrayEntry[] {
   const entries: CompareTrayEntry[] = [];
   for (const entry of parsed) {
     if (!entry || typeof entry !== 'object') continue;
-    const { id, label } = entry as { id?: unknown; label?: unknown };
+    const { id, label, photo } = entry as { id?: unknown; label?: unknown; photo?: unknown };
     if (typeof id !== 'string' || !id.trim()) continue;
     if (typeof label !== 'string' || !label.trim()) continue;
     if (entries.some((e) => e.id === id)) continue;
-    entries.push({ id, label: label.trim().slice(0, 120) });
+    const safePhoto =
+      typeof photo === 'string' &&
+      photo.length <= 300 &&
+      /^\/cars\/[A-Za-z0-9._/-]+$/.test(photo) &&
+      !photo.includes('..')
+        ? photo
+        : undefined;
+    entries.push({
+      id,
+      label: label.trim().slice(0, 120),
+      ...(safePhoto ? { photo: safePhoto } : {}),
+    });
     if (entries.length === MAX_COMPARE_CARS) break;
   }
   return entries;

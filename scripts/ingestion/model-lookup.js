@@ -17,6 +17,7 @@ import {
   gluedBrandRest,
   isPendingModel,
   stripBrandPrefixTokens,
+  stripModelIdentityTokens,
 } from '../../packages/db/scripts/lib/pending-models.mjs';
 
 export const MAKE_MISMATCH = 'make_mismatch';
@@ -114,6 +115,14 @@ function identityVariants(value, brandName) {
   const tokens = identityTokens(value);
   const rest = stripBrandPrefixTokens(tokens, brandName, identityTokens);
   if (rest.length && rest.length < tokens.length) variants.add(rest.join(''));
+  /* A year/trim/body folded into the model field («Corolla 2024»,
+     «Corolla LS», «Sedan Corolla», «New Corolla») resolves to the base
+     model row instead of seeding a second model, the same fold pool
+     and export identity apply. */
+  for (const base of [tokens, rest]) {
+    const stripped = stripModelIdentityTokens(base);
+    if (stripped.length && stripped.length < base.length) variants.add(stripped.join(''));
+  }
   const glued = gluedBrandRest(normalizeModelIdentity(value), brandName);
   if (glued) variants.add(glued);
   return [...variants].filter(Boolean);

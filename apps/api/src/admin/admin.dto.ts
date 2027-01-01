@@ -175,6 +175,12 @@ export class ReportItemResponse {
   @ApiProperty({ type: String, nullable: true }) post_body!: string | null;
   @ApiProperty({ type: String, nullable: true }) post_image_url!: string | null;
   @ApiProperty({ format: 'uuid' }) post_author_id!: string;
+  @ApiProperty({ type: String, nullable: true }) reporter_name!: string | null;
+  @ApiProperty({ type: String, nullable: true }) reporter_handle!: string | null;
+  @ApiProperty({ type: String, nullable: true }) post_author_name!: string | null;
+  @ApiProperty({ type: String, nullable: true }) post_author_handle!: string | null;
+  @ApiProperty({ type: String, nullable: true }) resolved_by_name!: string | null;
+  @ApiProperty({ type: String, nullable: true }) resolved_by_handle!: string | null;
   @ApiProperty({ example: 'published' }) post_status!: string;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
 }

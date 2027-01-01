@@ -316,7 +316,7 @@ export function SellPartForm({
           : [];
         throw new Error(
           details.length
-            ? details.join('، ')
+            ? new Intl.ListFormat(locale, { style: 'narrow', type: 'conjunction' }).format(details)
             : typeof body?.message === 'string' && body.message
               ? body.message
               : 'offer',

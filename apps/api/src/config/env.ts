@@ -1,7 +1,7 @@
 import { config as loadDotenv } from 'dotenv';
 import { resolve } from 'node:path';
 import { previewLeakedVariables, type Phase } from './phase';
-import { publicRegistrationOpen } from './surface-flags';
+import { isProductionDeployment, publicRegistrationOpen } from './surface-flags';
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
@@ -196,8 +196,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     jwtAccessSecret: secret,
     /* COOKIE_SECURE=false is for local/CI http runs; on a real production
        deployment it must not strip Secure from session cookies. */
-    cookieSecure:
-      env.COOKIE_SECURE !== 'false' || (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production',
+    /* Production is wider than Vercel: GAP_PHASE=public (or an undeclared
+       production runtime) off Vercel is still production, so a copied
+       COOKIE_SECURE=false cannot strip Secure there either. Declared
+       preview/private review on http keeps the local override. */
+    cookieSecure: env.COOKIE_SECURE !== 'false' || isProductionDeployment(env),
     accessTtlSeconds: 15 * 60,
     refreshTtlDays: 30,
     rateLimitPerMinute: intAtLeast('RATE_LIMIT_PER_MINUTE', env.RATE_LIMIT_PER_MINUTE, 60, 1),

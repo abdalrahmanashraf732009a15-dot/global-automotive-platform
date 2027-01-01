@@ -557,6 +557,16 @@ export function GarageBoard({
             <ul className="catalogue-compare-chips">
               {compareCars.map((entry) => (
                 <li key={entry.id}>
+                  {entry.photo ? (
+                    <img
+                      className="catalogue-compare-thumb"
+                      src={entry.photo}
+                      alt=""
+                      width={44}
+                      height={28}
+                      loading="lazy"
+                    />
+                  ) : null}
                   <span dir="auto">{entry.label}</span>
                   <button
                     type="button"

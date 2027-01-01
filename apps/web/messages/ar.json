@@ -2854,7 +2854,7 @@
     "reviewSummary": "راجع البيانات قبل الإرسال. التوافق اللي كتبته هيظهر «غير مراجع» لحد ما المراجع يراجعه.",
     "draftIncomplete": "المسودة محتاجة اسم التاجر واسم القطعة والمصنع والسعر والمدينة ورقم التواصل وعربية واحدة على الأقل.",
     "photoCount": "⁦{count}⁩ صورة",
-    "expiresOn": "ينتهي {date}"
+    "expiresOn": "ينتهي ⁦{date}⁩"
   },
   "vision": {
     "navParts": "قطع الغيار",
@@ -2910,6 +2910,7 @@
     "communityComposerPlaceholder": "شارك تجربتك مع عربيتك…",
     "communityAddImage": "إضافة صورة",
     "communityPublish": "نشر",
+    "communityVisibilityPublic": "عام — يمكن لأي شخص رؤية هذا المنشور",
     "communityRemoveImage": "حذف الصورة",
     "communityReplaceImage": "استبدال",
     "communityAltLabel": "وصف الصورة (لضعاف البصر)",

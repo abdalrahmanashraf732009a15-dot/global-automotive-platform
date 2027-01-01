@@ -60,6 +60,22 @@ test('compare tray storage parses defensively and caps at four', async () => {
     ).map((entry) => entry.id),
     ['a', 'c', 'd', 'e'],
   );
+  /* Design 10 thumbnail: a same-site /cars/ photo survives storage, an
+     external or traversing one is dropped to the text chip. */
+  assert.deepEqual(
+    parseCompareTray(
+      JSON.stringify([
+        { id: 'p', label: 'Photo', photo: '/cars/car-1.jpg' },
+        { id: 'q', label: 'External', photo: 'https://evil.test/x.jpg' },
+        { id: 'r', label: 'Traversal', photo: '/cars/../secret.jpg' },
+      ]),
+    ),
+    [
+      { id: 'p', label: 'Photo', photo: '/cars/car-1.jpg' },
+      { id: 'q', label: 'External' },
+      { id: 'r', label: 'Traversal' },
+    ],
+  );
   const tray = [{ id: 'a', label: 'One' }];
   assert.deepEqual(
     toggleCompareTray(tray, { id: 'b', label: 'Two' }).map((e) => e.id),

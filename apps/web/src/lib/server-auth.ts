@@ -2,6 +2,7 @@ import { cookies, headers } from 'next/headers';
 import { clientAddress } from './client-ip';
 import { apiBase } from './api-base';
 import { apiRequestPolicy, trustedSourceHeaders } from './api-trusted-source';
+import { isProductionDeployment } from './surface-flags';
 
 /**
  * Web-side session handling (Stage 03, J5).
@@ -25,7 +26,7 @@ const base = apiBase;
 // a plain-http origin (WebKit does; Chromium treats localhost as trustworthy) then never
 // presents the session, so the login bounces back to the login page.
 const secure = () =>
-  (process.env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production'
+  isProductionDeployment(process.env)
     ? true
     : process.env.COOKIE_SECURE !== undefined
       ? process.env.COOKIE_SECURE !== 'false'

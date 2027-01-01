@@ -86,6 +86,25 @@ describe('loadConfig', () => {
   });
 });
 
+describe('cookieSecure production lock', () => {
+  it('COOKIE_SECURE=false cannot strip Secure on a public phase off Vercel', () => {
+    const c = loadConfig({
+      JWT_ACCESS_SECRET: GOOD,
+      GAP_PHASE: 'public',
+      COOKIE_SECURE: 'false',
+      DATABASE_URL: 'postgresql://x/y',
+    });
+    expect(c.cookieSecure).toBe(true);
+  });
+  it('declared private review on http keeps the local override', () => {
+    const c = loadConfig({
+      JWT_ACCESS_SECRET: GOOD,
+      GAP_PHASE: 'private',
+      COOKIE_SECURE: 'false',
+    });
+    expect(c.cookieSecure).toBe(false);
+  });
+});
 describe('stripQuery', () => {
   it('removes the query string and tolerates undefined', () => {
     expect(stripQuery('/files?sig=SECRET&x=1')).toBe('/files');

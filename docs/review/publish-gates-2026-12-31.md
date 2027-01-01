@@ -1388,3 +1388,26 @@ settings and client-IP edge behaviour, production facts, migrations
 export, partial designs 09/10/15, absent designs 02/13, fitment staging
 provenance, and reviewer merge/publish approval. No batch 184, no
 pending-ten import, no merge/publish.
+
+Next batch (after `1610bf10`): `COOKIE_SECURE=false` cannot strip
+Secure on any production deployment, not only Vercel (`GAP_PHASE=public`
+off Vercel included), in API and web; an approved dealer re-declaring a
+documented unqualified claim without a source of their own adopts its
+authorship (source and attribution preserved), so it no longer blocks
+approval forever while still never displaying as confirmed or passing
+the buyer filter/ranking. Identity: held ten hold with a trim/qualifier
+in front («LS Optra», «GT Continental», «جديد أوبترا»), leet/homoglyph
+and Arabic spelling variants («0ptra», «شيفروليت», «أوبتيرا»);
+year/trim/body folded into a model name («Corolla 2024», «Corolla LS»,
+«Sedan Corolla») folds to the base model in pool/export/lookup instead
+of inflating the count; manufacturer seeding folds parent-company
+brand spellings like the importer. Approved designs: compare tray
+carries the catalogue thumbnail (10), composer states posts are public
+read-only (09), moderation report detail names reporter/author/resolver
+from profiles instead of raw UUIDs (16); pre-existing i18n/bidi
+violations fixed. Still open: exact-head CI, publishing settings and
+client-IP edge behaviour, production facts, migrations 0055-0073, GLB
+disposition, visual/moderation preview, the actual 595 export, partial
+designs 09/10/15, absent designs 02/13, fitment staging provenance, and
+reviewer merge/publish approval. No batch 184, no pending-ten import,
+no merge/publish.

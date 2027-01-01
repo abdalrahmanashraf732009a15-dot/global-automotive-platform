@@ -73,21 +73,30 @@ const HOMOGLYPHS = {
   υ: 'u',
   χ: 'x',
   ω: 'w',
+  г: 'r',
+  օ: 'o',
+  ᴏ: 'o',
+  ɑ: 'a',
 };
 export function foldHomoglyphs(value) {
   return String(value ?? '').replace(
-    /[аеорсухкмнтвѕіјһԁαβηικμνορτυχὠω]/gi,
+    /[аеорсухкмнтвѕіјһԁαβηικμνορτυχὠωгօᴏɑ]/gi,
     (ch) => HOMOGLYPHS[ch.toLowerCase()] ?? ch,
   );
 }
 
 function tokens(value) {
-  return foldHomoglyphs(value)
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
+  return (
+    foldHomoglyphs(value)
+      .normalize('NFKD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean)
+      /* «0ptra»/«C0rolla» is the same spelling to a reader; a zero inside
+       a letter token folds to o, a purely numeric token («300») stays. */
+      .map((token) => (/[a-z]/.test(token) ? token.replace(/0/g, 'o') : token))
+  );
 }
 
 function arabicKey(value) {
@@ -132,11 +141,11 @@ export function foldBrandAlias(brandKey) {
 const BRAND_AR_NAMES = new Map([
   ['dongfeng', ['دونج فينج', 'دونغ فنغ']],
   ['ram', ['رام']],
-  ['chrysler', ['كرايسلر']],
-  ['bentley', ['بنتلي']],
-  ['daihatsu', ['دايهاتسو']],
-  ['mitsubishi', ['ميتسوبيشي']],
-  ['chevrolet', ['شيفروليه', 'شيفرولية', 'شفروليه']],
+  ['chrysler', ['كرايسلر', 'كرايزلر', 'كرايسلير']],
+  ['bentley', ['بنتلي', 'بينتلي', 'بينتلى']],
+  ['daihatsu', ['دايهاتسو', 'ديهاتسو', 'دايهاتسوا']],
+  ['mitsubishi', ['ميتسوبيشي', 'متسوبيشي', 'ميتسوبيشى']],
+  ['chevrolet', ['شيفروليه', 'شيفرولية', 'شفروليه', 'شيفروليت', 'شيفورليه']],
   ['isuzu', ['ايسوزو', 'اسوزو']],
   ['volkswagen', ['فولكس فاجن', 'فولكس واجن']],
   ['mercedesbenz', ['مرسيدس', 'مرسيدس بنز']],
@@ -317,13 +326,13 @@ function identityKey(make, model) {
 const PENDING_AR = [
   ['Dongfeng', ['دونج فينج', 'دونغ فنغ'], ['ايولوس', 'ايولس']],
   ['Ram', ['رام'], ['فان']],
-  ['Chrysler', ['كرايسلر'], ['فوياجر', 'فويجر']],
-  ['Bentley', ['بنتلي'], ['كونتيننتال', 'كونتننتال']],
-  ['Daihatsu', ['دايهاتسو'], ['بون']],
-  ['Daihatsu', ['دايهاتسو'], ['ارجاجي', 'ارجا جي', 'ايرجا جي']],
-  ['Mitsubishi', ['ميتسوبيشي'], ['ايه اس اكس', 'ايهاساكس']],
-  ['Mitsubishi', ['ميتسوبيشي'], ['كولت']],
-  ['Chevrolet', ['شيفروليه', 'شيفرولية', 'شفروليه'], ['اوبترا']],
+  ['Chrysler', ['كرايسلر', 'كرايزلر'], ['فوياجر', 'فويجر', 'فوياجير', 'فوياجار']],
+  ['Bentley', ['بنتلي', 'بينتلي'], ['كونتيننتال', 'كونتننتال', 'كونتينينتال', 'كونتيننتال']],
+  ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['بون']],
+  ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['ارجاجي', 'ارجا جي', 'ايرجا جي']],
+  ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['ايه اس اكس', 'ايهاساكس']],
+  ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['كولت']],
+  ['Chevrolet', ['شيفروليه', 'شيفرولية', 'شفروليه', 'شيفروليت'], ['اوبترا', 'اوبتيرا', 'اوبتره']],
   ['Isuzu', ['ايسوزو', 'اسوزو'], ['بيك اب', 'بيكاب']],
 ];
 
@@ -361,14 +370,29 @@ export function isPendingModelAr(brand, modelAr) {
       brandMatchesPending(brand, makeKey) ||
       brandNames.some((name) => arabicKey(name) === brandAr);
     if (!brandMatches) continue;
+    /* A trim/qualifier in front («جديد أوبترا», «كلاسيك أوبترا») is the
+       held model with a prefix, like a suffix: any token-boundary suffix
+       of the name that starts with the held name holds, and a long held
+       name glued inside a longer word holds too. */
+    const arTokens = String(modelAr ?? '')
+      .normalize('NFKD')
+      .replace(/[ً-ٰٟـ]/g, '')
+      .toLowerCase()
+      .split(/[^a-z0-9؀-ۿ]+/)
+      .filter(Boolean)
+      .map((token) => arabicKey(token));
+    const suffixes = arTokens.map((_, i) => arTokens.slice(i).join(''));
     if (
-      modelNames.some(
-        (name) =>
-          modelKey.startsWith(arabicKey(name)) ||
-          modelKey.startsWith('الجديده' + arabicKey(name)) ||
-          modelKey.startsWith('الجديد' + arabicKey(name)) ||
-          (/^\d{4}/.test(modelKey) && modelKey.slice(4).startsWith(arabicKey(name))),
-      )
+      modelNames.some((name) => {
+        const held = arabicKey(name);
+        return (
+          suffixes.some((suffix) => suffix.startsWith(held)) ||
+          modelKey.startsWith('الجديده' + held) ||
+          modelKey.startsWith('الجديد' + held) ||
+          (/^\d{4}/.test(modelKey) && modelKey.slice(4).startsWith(held)) ||
+          (held.length >= 5 && modelKey.includes(held))
+        );
+      })
     )
       return true;
   }
@@ -441,11 +465,42 @@ const MODEL_BODY_SUFFIXES = new Set([
   'minivan',
   'saloon',
 ]);
+/* Trim words folded into the model field («Corolla LS») are a
+   configuration, not a second model — the same reading the held gate
+   gives «Optra LS». Only closed trim tokens strip; a word that can be
+   a model («Cross») never does. */
+const MODEL_TRIM_SUFFIXES = new Set([
+  'ls',
+  'lt',
+  'ltz',
+  'gl',
+  'gls',
+  'se',
+  'sel',
+  'xle',
+  'le',
+  'ex',
+  'lx',
+  'dx',
+  'base',
+  'premium',
+  'luxury',
+  'sport',
+  'touring',
+]);
 export function stripModelIdentityTokens(modelTokens) {
   let rest = stripModelQualifiers(modelTokens);
-  while (rest.length > 1 && MODEL_BODY_SUFFIXES.has(rest[rest.length - 1]))
+  /* «Sedan Corolla» and «Corolla 2024» are Corolla with a body/year
+     folded in, exactly like «Corolla Sedan» and «2024 Corolla». */
+  while (rest.length > 1 && MODEL_BODY_SUFFIXES.has(rest[0])) rest = rest.slice(1);
+  while (
+    rest.length > 1 &&
+    (MODEL_BODY_SUFFIXES.has(rest[rest.length - 1]) ||
+      MODEL_TRIM_SUFFIXES.has(rest[rest.length - 1]) ||
+      /^(19|20)\d{2}$/.test(rest[rest.length - 1]))
+  )
     rest = rest.slice(0, -1);
-  return rest;
+  return stripModelQualifiers(rest);
 }
 function stripModelQualifiers(modelTokens) {
   let rest = modelTokens;
@@ -466,9 +521,16 @@ export function isPendingBareModel(value) {
   const joined = stripModelQualifiers(tokens(value)).join('');
   const ar = arabicKey(value);
   if (!joined && !ar) return false;
+  const bareTokens = stripModelQualifiers(tokens(value));
   for (const pending of PENDING_TOKEN_LISTS) {
     const pendingJoined = pending.model.join('');
     if (joined && joined.startsWith(pendingJoined)) return true;
+    /* «LS Optra» brandless is the held name with a trim in front. */
+    if (
+      pending.model.length &&
+      bareTokens.some((_, i) => pending.model.every((token, j) => bareTokens[i + j] === token))
+    )
+      return true;
   }
   /* A brandless name with the brand glued on («ChevroletOptra»,
      «RamVan») is the held model too — the same spelling isPendingModel
@@ -584,6 +646,20 @@ export function isPendingModel(make, model, trim) {
       (joined === pendingJoined || joined.startsWith(pendingJoined))
     )
       return true;
+    /* A trim/qualifier in front («LS Optra», «Classic Optra», «GT
+       Continental») or the held sequence anywhere in the field is the
+       held model, like a suffix; model+trim combined covers «J Erga»
+       with trim J. Brand already matched above, so «Toyota Optra»
+       stays free. */
+    const combinedTokens =
+      trim != null && String(trim).trim() !== '' ? [...modelTokens, ...tokens(trim)] : modelTokens;
+    if (
+      pending.model.length &&
+      combinedTokens.some((_, i) =>
+        pending.model.every((token, j) => combinedTokens[i + j] === token),
+      )
+    )
+      return true;
     const rawJoinedAll = modelTokens.join('');
     if (
       rawJoinedAll.length > pendingJoined.length &&
@@ -595,6 +671,8 @@ export function isPendingModel(make, model, trim) {
     )
       return true;
     if (joined.length > pendingJoined.length && joined.startsWith(pendingJoined)) return true;
+    if (rawJoinedAll.length > pendingJoined.length && rawJoinedAll.endsWith(pendingJoined))
+      return true;
     /* A brand prefix glued to the held name («ChevroletOptra»,
        «ChevyOptra», «RamVan») holds too — checked only against the
        known held names, never as a general glued-strip, so Ram

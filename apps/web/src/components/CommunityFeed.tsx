@@ -860,6 +860,14 @@ export function CommunityFeed({
               </p>
             ) : null}
 
+            {/* Design 09's visibility row, read-only: every post is
+                public today, so the composer states that instead of
+                offering a choice the API does not have. */}
+            {L.communityVisibilityPublic ? (
+              <p className="cm-visibility" role="note">
+                {L.communityVisibilityPublic}
+              </p>
+            ) : null}
             <div className="cm-composer-bar">
               {photoPreviewOffered ? (
                 <>

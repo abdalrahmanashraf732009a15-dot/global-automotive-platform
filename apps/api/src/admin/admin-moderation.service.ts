@@ -207,9 +207,15 @@ export class AdminModerationService {
               r.resolved_by, r.resolved_at, r.resolution_reason, r.resolution_comment,
               p.title AS post_title, p.body AS post_body,
               p.image_url AS post_image_url, p.user_id AS post_author_id,
-              p.status AS post_status
+              p.status AS post_status,
+              rp.display_name AS reporter_name, rp.handle AS reporter_handle,
+              ap.display_name AS post_author_name, ap.handle AS post_author_handle,
+              xp.display_name AS resolved_by_name, xp.handle AS resolved_by_handle
          FROM community_reports r
          JOIN community_posts p ON p.id = r.post_id
+         LEFT JOIN user_profiles rp ON rp.user_id = r.reporter_id
+         LEFT JOIN user_profiles ap ON ap.user_id = p.user_id
+         LEFT JOIN user_profiles xp ON xp.user_id = r.resolved_by
         WHERE r.status = $1
         ORDER BY r.created_at ASC
         LIMIT $2 OFFSET $3`,

@@ -11223,6 +11223,42 @@
             "type": "string",
             "format": "uuid"
           },
+          "reporter_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reporter_handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_author_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_author_handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolved_by_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolved_by_handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "post_status": {
             "type": "string",
             "example": "published"
@@ -11246,6 +11282,12 @@
           "post_body",
           "post_image_url",
           "post_author_id",
+          "reporter_name",
+          "reporter_handle",
+          "post_author_name",
+          "post_author_handle",
+          "resolved_by_name",
+          "resolved_by_handle",
           "post_status",
           "created_at"
         ]

@@ -174,7 +174,9 @@ export function playwrightFailures(report) {
             message
               ? [
                   ...new Set(
-                    [...message.matchAll(/"target":\s*\[\s*"([^"]{1,80})"/g)].map((m) => m[1]),
+                    [...message.matchAll(/"target":\s*\[\s*\n?\s*"([^"]{1,80})"/g)].map(
+                      (m) => m[1],
+                    ),
                   ),
                 ]
                   .slice(0, 4)

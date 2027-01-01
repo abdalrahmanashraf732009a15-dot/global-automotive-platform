@@ -59,7 +59,10 @@ async function axeClean(page: Page, label: string) {
   console.log(
     `axe ${label}: ${serious.length} serious/critical (${JSON.stringify(serious.map((v) => v.id))})`,
   );
-  expect(serious).toEqual([]);
+  expect(
+    serious.map((v) => v.id),
+    `axe serious/critical on ${label}`,
+  ).toEqual([]);
 }
 
 async function shot(page: Page, name: string, locale: string, width: number) {

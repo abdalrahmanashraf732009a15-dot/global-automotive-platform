@@ -73,12 +73,16 @@ export class CommunityService {
        would adopt temporary local disk through the back door. Text posts
        and already-published photos are unaffected. */
     const uploaded = uploadedPhotoRef(imageUrl);
-    if (uploaded?.kind === 'community') {
-      requireSurfaceOpen('communityPhotoUpload');
+    if (uploaded) {
+      /* Either uploaded kind is temporary local disk: a part photo cannot
+         bypass the community lock by changing the surface it attaches to. */
+      requireSurfaceOpen(
+        uploaded.kind === 'community' ? 'communityPhotoUpload' : 'partPhotoUpload',
+      );
       if (uploaded.owner !== userId) {
         throw new ForbiddenException({
           code: 'PHOTO_NOT_OWNED',
-          message: 'an uploaded community photo can only be attached by its owner',
+          message: 'an uploaded photo can only be attached by its owner',
         });
       }
     } else if (imageUrl) {

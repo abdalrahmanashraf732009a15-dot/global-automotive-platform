@@ -5,6 +5,10 @@ describe('external photo URL gate', () => {
     expect(() => assertPublicExternalPhotoUrl('https://example.test/a.jpg')).not.toThrow();
     expect(() => assertPublicExternalPhotoUrl('http://cdn.example.com/a.jpg?x=1')).not.toThrow();
     expect(() => assertPublicExternalPhotoUrl('https://8.8.8.8/a.jpg')).not.toThrow();
+    expect(() =>
+      assertPublicExternalPhotoUrl('https://[2606:4700:4700::1111]/a.jpg'),
+    ).not.toThrow();
+    expect(() => assertPublicExternalPhotoUrl('https://[::ffff:808:808]/a.jpg')).not.toThrow();
   });
 
   it('refuses private, loopback, credentialed and non-http links', () => {
@@ -15,6 +19,17 @@ describe('external photo URL gate', () => {
       'http://172.16.0.9/a.jpg',
       'http://169.254.169.254/latest/meta-data',
       'http://[::1]/a.jpg',
+      'http://[::ffff:127.0.0.1]/a.jpg',
+      'http://[::ffff:7f00:1]/a.jpg',
+      'http://[::127.0.0.1]/a.jpg',
+      'http://[0:0:0:0:0:ffff:a00:1]/a.jpg',
+      'http://[::ffff:a9fe:a9fe]/a.jpg',
+      'http://[64:ff9b::a9fe:a9fe]/a.jpg',
+      'http://[2002:7f00:1::]/a.jpg',
+      'http://[fe80::1]/a.jpg',
+      'http://[fd00::1]/a.jpg',
+      'http://intranet/a.jpg',
+      'http://printer.lan/a.jpg',
       'http://localhost:4000/metrics',
       'https://user:pass@example.test/a.jpg',
       'javascript:alert(1)',

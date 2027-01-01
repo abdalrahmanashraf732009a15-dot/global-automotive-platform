@@ -19,6 +19,33 @@ function text(form: FormData, key: string): string {
   return typeof value === 'string' ? value : '';
 }
 
+const REVIEW_TABLES = new Set([
+  'asset_licenses',
+  'engine_configurations',
+  'vehicle_configurations',
+  'dimensions',
+  'vehicle_specifications',
+  'vehicle_slot_options',
+  'compatibility_records',
+  'media_assets',
+  'vehicle_images',
+  'vehicle_3d_models',
+  'assets_3d',
+]);
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function localeOf(form: FormData): string {
+  return text(form, 'locale') === 'en' ? 'en' : 'ar';
+}
+function tableOf(form: FormData): string | null {
+  const table = text(form, 'table');
+  return REVIEW_TABLES.has(table) ? table : null;
+}
+function idOf(form: FormData): string | null {
+  const id = text(form, 'id');
+  return UUID.test(id) ? id : null;
+}
+
 /** Where the reviewer goes back to: the tab they acted on, with an outcome. */
 function back(locale: string, tab: string, outcome: { ok?: string; error?: string }): string {
   const q = new URLSearchParams({ tab });
@@ -38,9 +65,10 @@ async function call(path: string, method: string, body?: unknown): Promise<strin
 }
 
 export async function reviewAction(form: FormData): Promise<void> {
-  const locale = text(form, 'locale') || 'ar';
-  const table = text(form, 'table');
-  const id = text(form, 'id');
+  const locale = localeOf(form);
+  const table = tableOf(form);
+  const id = idOf(form);
+  if (!table || !id) redirect(back(locale, 'review', { error: 'INVALID_TARGET' }));
   const action = text(form, 'action') === 'reject' ? 'reject' : 'approve';
   const reason = text(form, 'reason').trim();
   const confidence = Number(text(form, 'confidence')) || 100;
@@ -52,13 +80,14 @@ export async function reviewAction(form: FormData): Promise<void> {
 }
 
 export async function bulkApproveAction(form: FormData): Promise<void> {
-  const locale = text(form, 'locale') || 'ar';
-  const table = text(form, 'table');
+  const locale = localeOf(form);
+  const table = tableOf(form);
+  if (!table) redirect(back(locale, 'bulk', { error: 'INVALID_TARGET' }));
   const reason = text(form, 'reason').trim();
   const ids = text(form, 'ids')
     .split(/[\s,]+/)
     .map((value) => value.trim())
-    .filter((value) => value.length > 0);
+    .filter((value) => UUID.test(value));
   if (ids.length === 0) redirect(back(locale, 'bulk', { error: 'NO_IDS' }));
 
   const res = await apiWithAuth(`/admin/review/${table}/bulk-approve`, {
@@ -90,16 +119,18 @@ export async function bulkApproveAction(form: FormData): Promise<void> {
 }
 
 export async function companyStatusAction(form: FormData): Promise<void> {
-  const locale = text(form, 'locale') || 'ar';
-  const id = text(form, 'id');
+  const locale = localeOf(form);
+  const id = idOf(form);
+  if (!id) redirect(back(locale, 'companies', { error: 'INVALID_TARGET' }));
   const active = text(form, 'is_active') === 'true';
   const error = await call(`/admin/companies/${id}`, 'PATCH', { is_active: active });
   redirect(back(locale, 'companies', error ? { error } : { ok: 'companies' }));
 }
 
 export async function imageDisplayAction(form: FormData): Promise<void> {
-  const locale = text(form, 'locale') || 'ar';
-  const id = text(form, 'id');
+  const locale = localeOf(form);
+  const id = idOf(form);
+  if (!id) redirect(back(locale, 'images', { error: 'INVALID_TARGET' }));
   const displayStatus =
     text(form, 'display_status') === 'displayed' ? 'displayed' : 'not_displayed';
   const reason = text(form, 'reason').trim();
@@ -111,8 +142,9 @@ export async function imageDisplayAction(form: FormData): Promise<void> {
 }
 
 export async function modelStatusAction(form: FormData): Promise<void> {
-  const locale = text(form, 'locale') || 'ar';
-  const id = text(form, 'id');
+  const locale = localeOf(form);
+  const id = idOf(form);
+  if (!id) redirect(back(locale, '3d', { error: 'INVALID_TARGET' }));
   const status = text(form, 'status');
   const error = await call(`/admin/3d/${id}`, 'PATCH', { status });
   redirect(back(locale, '3d', error ? { error } : { ok: '3d' }));

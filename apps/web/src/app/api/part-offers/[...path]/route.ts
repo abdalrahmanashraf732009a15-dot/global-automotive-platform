@@ -77,7 +77,9 @@ async function proxy(req: Request, path: string[]) {
       status: res.status,
       headers: {
         'Content-Type': res.headers.get('content-type') ?? 'application/octet-stream',
-        'Cache-Control': res.headers.get('cache-control') ?? 'public, max-age=86400',
+        'Cache-Control': res.headers.get('cache-control') ?? 'private, no-store',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'none'; sandbox",
       },
     });
   }

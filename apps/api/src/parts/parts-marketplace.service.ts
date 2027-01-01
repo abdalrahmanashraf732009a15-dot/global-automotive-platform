@@ -269,6 +269,28 @@ export class PartsMarketplaceService implements OnModuleInit {
          display_name = EXCLUDED.display_name, city = EXCLUDED.city,
          address = EXCLUDED.address, phone = EXCLUDED.phone,
          whatsapp = EXCLUDED.whatsapp, description = EXCLUDED.description,
+         status = CASE
+           WHEN sellers.status = 'approved' AND (
+             sellers.display_name IS DISTINCT FROM EXCLUDED.display_name OR
+             sellers.city IS DISTINCT FROM EXCLUDED.city OR
+             sellers.address IS DISTINCT FROM EXCLUDED.address OR
+             sellers.phone IS DISTINCT FROM EXCLUDED.phone OR
+             sellers.whatsapp IS DISTINCT FROM EXCLUDED.whatsapp OR
+             sellers.description IS DISTINCT FROM EXCLUDED.description
+           ) THEN 'pending'
+           ELSE sellers.status
+         END,
+         approved_at = CASE
+           WHEN sellers.status = 'approved' AND (
+             sellers.display_name IS DISTINCT FROM EXCLUDED.display_name OR
+             sellers.city IS DISTINCT FROM EXCLUDED.city OR
+             sellers.address IS DISTINCT FROM EXCLUDED.address OR
+             sellers.phone IS DISTINCT FROM EXCLUDED.phone OR
+             sellers.whatsapp IS DISTINCT FROM EXCLUDED.whatsapp OR
+             sellers.description IS DISTINCT FROM EXCLUDED.description
+           ) THEN NULL
+           ELSE sellers.approved_at
+         END,
          updated_at = now()
        RETURNING id, slug, display_name, status, city, phone, whatsapp`,
       [
@@ -302,17 +324,20 @@ export class PartsMarketplaceService implements OnModuleInit {
        stay allowed and are verified by the reviewer before approval. */
     const uploadedPhotos = dto.photos
       .map((photo) => uploadedPhotoRef(photo.url))
-      .filter((ref) => ref?.kind === 'parts');
-    if (!surfaceOpen('partPhotoUpload') && uploadedPhotos.length > 0) {
-      throw new ForbiddenException({
-        code: 'FEATURE_CLOSED',
-        message: 'The partPhotoUpload surface is not open on this deployment',
-      });
+      .filter((ref) => ref !== null);
+    for (const ref of uploadedPhotos) {
+      const surface = ref?.kind === 'community' ? 'communityPhotoUpload' : 'partPhotoUpload';
+      if (!surfaceOpen(surface)) {
+        throw new ForbiddenException({
+          code: 'FEATURE_CLOSED',
+          message: `The ${surface} surface is not open on this deployment`,
+        });
+      }
     }
     if (uploadedPhotos.some((ref) => ref?.owner !== userId)) {
       throw new ForbiddenException({
         code: 'PHOTO_NOT_OWNED',
-        message: 'an uploaded part photo can only be attached by its owner',
+        message: 'an uploaded photo can only be attached by its owner',
       });
     }
     for (const photo of dto.photos) {
@@ -479,8 +504,12 @@ export class PartsMarketplaceService implements OnModuleInit {
       definition_id: string;
       seller_id: string;
       expires_at: string | null;
+      seller_status: string;
     }>(
-      `SELECT id, status, definition_id, seller_id, expires_at FROM part_offers WHERE id = $1 AND seller_id = $2`,
+      `SELECT o.id, o.status, o.definition_id, o.seller_id, o.expires_at,
+              s.status AS seller_status
+         FROM part_offers o JOIN sellers s ON s.id = o.seller_id
+        WHERE o.id = $1 AND o.seller_id = $2`,
       [offerId, seller.id],
     );
     if (!rows[0]) throw new NotFoundException('offer not found');
@@ -541,6 +570,9 @@ export class PartsMarketplaceService implements OnModuleInit {
    */
   async confirmAvailability(userId: string, offerId: string) {
     const offer = await this.ownOffer(userId, offerId);
+    await this.moderation.gate(userId, 'offer');
+    if (offer.seller_status !== 'approved')
+      throw new ForbiddenException('dealer is not approved yet');
     const pastWindow =
       offer.status === 'published' &&
       offer.expires_at !== null &&
@@ -749,14 +781,18 @@ export class PartsMarketplaceService implements OnModuleInit {
             [offerId],
           )
         ).rows;
-        const uploadedPhotoCount = photoRows.filter(
-          (photo) => uploadedPhotoRef(photo.url)?.kind === 'parts',
-        ).length;
-        if (uploadedPhotoCount > 0 && !surfaceOpen('partPhotoUpload')) {
-          throw new ForbiddenException({
-            code: 'FEATURE_CLOSED',
-            message: 'The partPhotoUpload surface is not open on this deployment',
-          });
+        const uploadedRefs = photoRows
+          .map((photo) => uploadedPhotoRef(photo.url))
+          .filter((ref) => ref !== null);
+        const uploadedPhotoCount = uploadedRefs.length;
+        for (const ref of uploadedRefs) {
+          const surface = ref?.kind === 'community' ? 'communityPhotoUpload' : 'partPhotoUpload';
+          if (!surfaceOpen(surface)) {
+            throw new ForbiddenException({
+              code: 'FEATURE_CLOSED',
+              message: `The ${surface} surface is not open on this deployment`,
+            });
+          }
         }
         const externalPhotoCount = photoRows.length - uploadedPhotoCount;
         if (externalPhotoCount > 0 && !dto.externalPhotosChecked) {

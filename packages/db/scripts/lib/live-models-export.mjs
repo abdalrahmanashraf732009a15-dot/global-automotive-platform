@@ -14,7 +14,7 @@
  * generation/production-year/trim chain for configuration counts), because
  * the production applied level of the later migrations is not proven from
  * the repository; an export that required 0064 columns could fail against
- * the very database it exists to read. Model aliases are included when the
+ * the very database it exists to read. Active model aliases are included when the
  * 0064 table is present and reported as absent when it is not — never
  * guessed.
  */
@@ -40,6 +40,7 @@ export const LIVE_ALIASES_QUERY = `
     FROM model_aliases a
     JOIN vehicle_models m ON m.id = a.model_id
     JOIN brands b ON b.id = a.brand_id
+   WHERE a.status = 'active'
    ORDER BY b.slug, m.slug, a.alias_name`;
 
 /** Shape the export document from query rows. Pure: no I/O, no clock. */

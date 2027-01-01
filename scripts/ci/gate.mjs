@@ -24,6 +24,7 @@ export const GATE_STEPS = [
         '-c',
         [
           'node tools/3d/verify-lods.mjs',
+          'pnpm test:wave-zero',
           'pnpm build:real-device --check',
           'pnpm lint',
           'pnpm format:check',

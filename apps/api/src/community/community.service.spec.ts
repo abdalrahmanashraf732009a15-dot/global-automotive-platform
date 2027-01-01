@@ -21,7 +21,12 @@ describe('CommunityService', () => {
   const svc = new CommunityService(db as never);
 
   it('creates a post with full photo beside text', async () => {
-    const out = (await svc.create('u1', 'عربيتي', 'https://x/y.jpg', 'صورة')) as unknown as {
+    const out = (await svc.create(
+      'u1',
+      'عربيتي',
+      'https://x.example.test/y.jpg',
+      'صورة',
+    )) as unknown as {
       status: string;
       heldForReview: boolean;
     };
@@ -29,7 +34,7 @@ describe('CommunityService', () => {
     expect(calls.at(-1)?.[1]).toEqual([
       'u1',
       'عربيتي',
-      'https://x/y.jpg',
+      'https://x.example.test/y.jpg',
       'صورة',
       'published',
       0,
@@ -123,8 +128,10 @@ describe('CommunityService', () => {
       '/community/photos/community/u1/photo.jpg',
       '/api/community/photos/community/u1/photo.jpg',
       'https://api.example.test/api/v1/community/photos/community/u1/photo.jpg?x=1',
+      'https://api.example.test/part-offers/photos/parts/u1/photo.jpg',
     ])('refuses attaching an uploaded community photo while closed: %s', async (url) => {
       delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
+      delete process.env.VISION_PART_PHOTO_UPLOAD;
       const before = calls.length;
       await expect(svc.create('u1', 'بوست', url)).rejects.toMatchObject({
         response: { code: 'FEATURE_CLOSED' },

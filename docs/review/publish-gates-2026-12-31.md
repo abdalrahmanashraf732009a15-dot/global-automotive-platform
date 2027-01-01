@@ -126,6 +126,24 @@ already see. The staged order below closes them in the fastest safe order.
   directly addressable and need the reviewer's remove/exclude/accept
   decision (gate 9), and exact-head CI remains gate 1.
 
+- **Gate-hardening batch (after `b6d60255`):** unknown deployment
+  declarations now fail closed in API and web surface flags; Swagger stays
+  off on declared preview/private deployments unless `OPENAPI_DOCS=public`;
+  external-photo IP literals are parsed numerically, including mapped and
+  compatible IPv6 spellings URL normalisation produces; an uploaded photo
+  cannot cross between community and parts to bypass the other storage lock
+  or ownership check, at creation or offer approval; dealer identity/contact
+  edits return an approved dealer to pending, and availability confirmation
+  requires an approved dealer outside suspension/ban; local-disk storage
+  refuses sibling-prefix and symlink escapes and writes atomically; uploaded
+  photos are served `private, no-store` with `nosniff` and a sandbox CSP;
+  admin server actions allowlist locale/table/UUID targets; web responses
+  deny framing and sniffing; Data CI also runs on `main`; the local quality
+  gate includes `test:wave-zero` in CI order; and the 595 export includes
+  active aliases only. Exact-head CI, publishing settings, production facts,
+  migrations, GLB disposition, visual/moderation preview, and reviewer
+  merge/publish decision remain open as listed below.
+
 ## Fastest safe staged order
 
 1. **CI verdict on the exact head** (gate 1). Fix reds on the branch only.

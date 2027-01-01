@@ -33,7 +33,16 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
     const future = new Date(Date.now() + 5 * 864e5).toISOString();
     const { db, calls } = fakeDb([
       seller,
-      () => [{ id: 'offer-1', status: 'published', definition_id: 'def-1', expires_at: future }],
+      () => [
+        {
+          id: 'offer-1',
+          status: 'published',
+          definition_id: 'def-1',
+          expires_at: future,
+          seller_status: 'approved',
+        },
+      ],
+      () => [],
       (_sql, params) => [
         { id: 'offer-1', status: 'published', last_confirmed_at: params[1], expires_at: params[2] },
       ],
@@ -47,28 +56,46 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
     expect(ttlDays).toBeGreaterThan(29.9);
     expect(ttlDays).toBeLessThan(30.1);
     // The update itself refuses a row that expired or was swept mid-request.
-    expect(calls[2].sql).toContain("status = 'published' AND expires_at > now()");
+    expect(calls[3].sql).toContain("status = 'published' AND expires_at > now()");
   });
 
   it('does not resurrect a published offer whose window already passed', async () => {
     const past = new Date(Date.now() - 1000).toISOString();
     const { db, calls } = fakeDb([
       seller,
-      () => [{ id: 'offer-1', status: 'published', definition_id: 'def-1', expires_at: past }],
+      () => [
+        {
+          id: 'offer-1',
+          status: 'published',
+          definition_id: 'def-1',
+          expires_at: past,
+          seller_status: 'approved',
+        },
+      ],
+      () => [],
       () => [{ id: 'offer-1', status: 'in_review' }],
     ]);
     const svc = new PartsMarketplaceService(db);
     const out = (await svc.confirmAvailability('user-1', 'offer-1')) as { status: string };
     expect(out.status).toBe('in_review');
-    expect(calls[2].sql).toContain("status = 'in_review'");
-    expect(calls[2].sql).not.toContain('expires_at =');
+    expect(calls[3].sql).toContain("status = 'in_review'");
+    expect(calls[3].sql).not.toContain('expires_at =');
   });
 
   it('refuses to confirm a draft or sold offer', async () => {
     for (const status of ['draft', 'sold', 'suspended', 'in_review']) {
       const { db } = fakeDb([
         seller,
-        () => [{ id: 'offer-1', status, definition_id: 'def-1', expires_at: null }],
+        () => [
+          {
+            id: 'offer-1',
+            status,
+            definition_id: 'def-1',
+            expires_at: null,
+            seller_status: 'approved',
+          },
+        ],
+        () => [],
       ]);
       const svc = new PartsMarketplaceService(db);
       await expect(svc.confirmAvailability('user-1', 'offer-1')).rejects.toThrow(
@@ -113,7 +140,16 @@ describe('markSold («اتباعت»)', () => {
     for (const status of ['draft', 'sold', 'in_review', 'suspended']) {
       const { db } = fakeDb([
         seller,
-        () => [{ id: 'offer-1', status, definition_id: 'def-1', expires_at: null }],
+        () => [
+          {
+            id: 'offer-1',
+            status,
+            definition_id: 'def-1',
+            expires_at: null,
+            seller_status: 'approved',
+          },
+        ],
+        () => [],
       ]);
       const svc = new PartsMarketplaceService(db);
       await expect(svc.markSold('user-1', 'offer-1')).rejects.toThrow(
@@ -207,9 +243,11 @@ describe('review decisions write audit_logs in the same transaction', () => {
   it.each([
     '/api/part-offers/photos/parts/u1/front.webp',
     'https://api.example.test/api/v1/part-offers/photos/parts/u1/front.webp?x=1',
+    'https://api.example.test/community/photos/community/u1/front.webp',
   ])('approve refuses an uploaded photo while upload is closed: %s', async (url) => {
     const savedEnv = { ...process.env };
     delete process.env.VISION_PART_PHOTO_UPLOAD;
+    delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
     const { db, calls } = fakeDb([inReview(), () => [{ url }]]);
     const svc = new PartsMarketplaceService(db);
     try {
@@ -389,5 +427,18 @@ describe('admin parts queue (واجهة إدارة قطع): state/trust filters,
       );
     }
     expect(calls).toEqual([]);
+  });
+});
+
+describe('dealer profile trust', () => {
+  it('returns an approved dealer to pending when identity/contact fields change', async () => {
+    const { db, calls } = fakeDb([
+      () => [{ id: 'seller-1', slug: 's', display_name: 'S', status: 'pending' }],
+    ]);
+    const svc = new PartsMarketplaceService(db);
+    await svc.upsertDealerProfile('user-1', { displayName: 'S', phone: '0100' } as never);
+    expect(calls[0].sql).toContain("THEN 'pending'");
+    expect(calls[0].sql).toContain('sellers.phone IS DISTINCT FROM EXCLUDED.phone');
+    expect(calls[0].sql).toContain('approved_at = CASE');
   });
 });

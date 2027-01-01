@@ -73,7 +73,7 @@ export class PartPhotoController {
     },
   })
   async serve(@Param('dealer') dealer: string, @Param('name') name: string, @Res() res: Response) {
-    if (!/^[\w-]+$/.test(dealer) || !/^[\w.-]+$/.test(name)) {
+    if (!/^[\w-]+$/.test(dealer) || !/^[\w-]+\.(jpg|png|webp)$/.test(name)) {
       res.status(400).json({ code: 'BAD_KEY' });
       return;
     }
@@ -84,7 +84,9 @@ export class PartPhotoController {
         'Content-Type',
         ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg',
       );
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
       res.send(data);
     } catch {
       res.status(404).json({ code: 'NOT_FOUND' });

@@ -58,8 +58,24 @@ export function isProductionDeployment(env: FlagEnv): boolean {
   const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
   const phase = (env.GAP_PHASE ?? '').trim().toLowerCase();
   if (vercelEnv === 'production' || phase === 'public') return true;
+  const knownVercel = vercelEnv === '' || vercelEnv === 'preview' || vercelEnv === 'development';
+  const knownPhase = phase === '' || phase === 'private' || phase === 'preview';
+  /* Fail closed: a misspelled or invented deployment declaration is not a
+     branch-review declaration. Only the exact preview/private values above
+     can keep a production runtime reviewable. */
+  if (!knownVercel || !knownPhase) return true;
   if (vercelEnv !== '' || phase !== '') return false;
   return (env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
+}
+
+/** A deployment explicitly declared as preview/private branch review. */
+export function isDeclaredReviewDeployment(env: FlagEnv): boolean {
+  const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
+  const phase = (env.GAP_PHASE ?? '').trim().toLowerCase();
+  return (
+    !isProductionDeployment(env) &&
+    (vercelEnv === 'preview' || phase === 'private' || phase === 'preview')
+  );
 }
 
 /**
@@ -86,4 +102,14 @@ export function requireSurfaceOpen(surface: SurfaceName, env: FlagEnv = process.
       message: `The ${surface} surface is not open on this deployment`,
     });
   }
+}
+
+/**
+ * Swagger mounts for local/test work, or anywhere only on the explicit
+ * OPENAPI_DOCS=public opt-in. A declared preview/private review deployment
+ * is reachable by other people, so `off` must really keep docs off there.
+ */
+export function openApiDocsShouldMount(mode: string, env: FlagEnv = process.env): boolean {
+  if (mode === 'public') return true;
+  return !isProductionDeployment(env) && !isDeclaredReviewDeployment(env);
 }

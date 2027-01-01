@@ -68,8 +68,24 @@ export function isProductionDeployment(env: FlagEnv): boolean {
   const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
   const phase = (env.GAP_PHASE ?? '').trim().toLowerCase();
   if (vercelEnv === 'production' || phase === 'public') return true;
+  const knownVercel = vercelEnv === '' || vercelEnv === 'preview' || vercelEnv === 'development';
+  const knownPhase = phase === '' || phase === 'private' || phase === 'preview';
+  /* Fail closed: a misspelled or invented deployment declaration is not a
+     branch-review declaration. Only the exact preview/private values above
+     can keep a production runtime reviewable. */
+  if (!knownVercel || !knownPhase) return true;
   if (vercelEnv !== '' || phase !== '') return false;
   return (env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
+}
+
+/** A deployment explicitly declared as preview/private branch review. */
+export function isDeclaredReviewDeployment(env: FlagEnv): boolean {
+  const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
+  const phase = (env.GAP_PHASE ?? '').trim().toLowerCase();
+  return (
+    !isProductionDeployment(env) &&
+    (vercelEnv === 'preview' || phase === 'private' || phase === 'preview')
+  );
 }
 
 function explicitlyOpen(env: FlagEnv, name: string): boolean {

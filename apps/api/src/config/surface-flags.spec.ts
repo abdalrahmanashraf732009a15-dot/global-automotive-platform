@@ -1,4 +1,10 @@
-import { publicRegistrationOpen, requireSurfaceOpen, surfaceOpen } from './surface-flags';
+import {
+  isDeclaredReviewDeployment,
+  openApiDocsShouldMount,
+  publicRegistrationOpen,
+  requireSurfaceOpen,
+  surfaceOpen,
+} from './surface-flags';
 
 describe('surface flags (branch review, production closed)', () => {
   it('are closed by default and for any value other than open', () => {
@@ -62,6 +68,19 @@ describe('surface flags (branch review, production closed)', () => {
     expect(surfaceOpen('garage', { ...open, NODE_ENV: 'production', GAP_PHASE: 'private' })).toBe(
       true,
     );
+    /* Unknown declarations fail closed instead of impersonating preview. */
+    expect(
+      surfaceOpen('garage', { ...open, NODE_ENV: 'production', VERCEL_ENV: 'prodution' }),
+    ).toBe(false);
+    expect(surfaceOpen('garage', { ...open, GAP_PHASE: 'staging' })).toBe(false);
+    expect(isDeclaredReviewDeployment({ VERCEL_ENV: 'preview' })).toBe(true);
+    expect(isDeclaredReviewDeployment({ GAP_PHASE: 'private' })).toBe(true);
+    expect(isDeclaredReviewDeployment({ VERCEL_ENV: 'prodution' })).toBe(false);
+    expect(openApiDocsShouldMount('off', {})).toBe(true);
+    expect(openApiDocsShouldMount('off', { VERCEL_ENV: 'preview' })).toBe(false);
+    expect(openApiDocsShouldMount('off', { GAP_PHASE: 'private' })).toBe(false);
+    expect(openApiDocsShouldMount('public', { VERCEL_ENV: 'preview' })).toBe(true);
+    expect(openApiDocsShouldMount('off', { VERCEL_ENV: 'production' })).toBe(false);
   });
 
   it('refuse with a named code while closed', () => {

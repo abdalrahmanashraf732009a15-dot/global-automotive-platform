@@ -117,6 +117,13 @@ export default withNextIntl(
           source: '/:path*',
           headers: [
             { key: 'x-gap-build-sha', value: sha },
+            { key: 'X-Frame-Options', value: 'DENY' },
+            { key: 'X-Content-Type-Options', value: 'nosniff' },
+            { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+            {
+              key: 'Permissions-Policy',
+              value: 'camera=(), microphone=(), geolocation=(), payment=()',
+            },
             /* META-011 item 8: the browser headers every route carries. The preview policy
                below comes from scripts/preview-mode.mjs, which carries its own tests, so the
                header a browser gets and the header a test asserts cannot drift apart. */

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   buildLiveModelsExport,
+  LIVE_ALIASES_QUERY,
   LIVE_MODELS_QUERY,
   readLiveModelsExport,
   validateLiveModelsExport,
@@ -105,4 +106,8 @@ test('expected counts and duplicate slugs hard-fail', () => {
   );
   const duplicate = buildLiveModelsExport([rows[0], rows[0]], null, '2026-12-31T00:00:00.000Z');
   assert.throws(() => validateLiveModelsExport(duplicate), /duplicate brand\/model slugs/);
+});
+
+test('only active aliases enter current matching', () => {
+  assert.match(LIVE_ALIASES_QUERY, /WHERE a\.status = 'active'/);
 });

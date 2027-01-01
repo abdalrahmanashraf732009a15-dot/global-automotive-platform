@@ -74,6 +74,11 @@ test('production is hard-closed whatever the variables say', () => {
     surfaceOpen('garage', { ...open, NODE_ENV: 'production', GAP_PHASE: 'private' }),
     true,
   );
+  assert.equal(
+    surfaceOpen('garage', { ...open, NODE_ENV: 'production', VERCEL_ENV: 'prodution' }),
+    false,
+  );
+  assert.equal(surfaceOpen('garage', { ...open, GAP_PHASE: 'staging' }), false);
 });
 
 test('finance never opens by variable, on any deployment', () => {

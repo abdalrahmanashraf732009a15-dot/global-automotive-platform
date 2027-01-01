@@ -21,6 +21,11 @@ function refreshOnce(): Promise<boolean> {
       headers: { 'X-Requested-With': 'XMLHttpRequest' },
       cache: 'no-store',
     }).catch(() => null);
+    /* The body is never read for content, but it must be consumed: an unread
+       chunked response keeps its connection open indefinitely in Chrome, so
+       the page never reaches network idle (which is what timed out every axe
+       navigation) and each tab holds a socket for a 12-byte answer. */
+    await res?.text().catch(() => '');
     if (res?.ok) {
       try {
         sessionStorage.setItem(KEY, String(Date.now()));

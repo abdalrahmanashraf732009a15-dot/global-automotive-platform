@@ -1016,6 +1016,8 @@ function CityBackdrop({ glow }: { glow: string }) {
     <svg
       className="studio-city"
       viewBox="0 0 1000 220"
+      width={1000}
+      height={220}
       preserveAspectRatio="none"
       aria-hidden="true"
       focusable="false"

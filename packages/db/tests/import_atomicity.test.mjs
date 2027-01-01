@@ -430,12 +430,19 @@ test('the import lock is released on the ordinary paths and when the process is 
     const child = spawn(process.execPath, [IMPORTER, many], {
       cwd: process.cwd(),
       env: { ...process.env, DATABASE_URL: url },
-      stdio: 'ignore',
+      stdio: ['ignore', 'ignore', 'pipe'],
+    });
+    let childStderr = '';
+    child.stderr.on('data', (chunk) => {
+      childStderr += chunk;
     });
     /* Poll instead of sleeping a fixed time: the run is long, but how long it takes to take
-       the lock is not fixed, and a fixed sleep makes this test flaky. */
+       the lock is not fixed, and a fixed sleep makes this test flaky. The importer
+       validates all 1500 records before it connects, so on a slow machine the lock can
+       legitimately take well over ten seconds to appear; poll until it does or the child
+       exits, and say which happened. */
     let during = 0;
-    for (let i = 0; i < 100 && during === 0; i += 1) {
+    for (let i = 0; i < 1800 && during === 0 && child.exitCode === null; i += 1) {
       await new Promise((r) => setTimeout(r, 100));
       during = await lockCount();
     }
@@ -446,7 +453,10 @@ test('the import lock is released on the ordinary paths and when the process is 
       setTimeout(r, 5000);
     });
     const after = await lockCount();
-    assert.ok(during >= 1, `the killed run held the lock (saw ${during})`);
+    assert.ok(
+      during >= 1,
+      `the killed run held the lock (saw ${during}, child exit ${child.exitCode}: ${childStderr.slice(-400)})`,
+    );
     assert.equal(after, 0, 'killing the process released the advisory lock');
   } finally {
     await reset(client);

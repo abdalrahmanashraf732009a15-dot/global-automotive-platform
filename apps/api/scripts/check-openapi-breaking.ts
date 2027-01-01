@@ -9,14 +9,15 @@
  * pnpm forwards a bare `--` separator literally instead of stripping it, so
  * the `-- --base <ref>` form is accepted too (see src/openapi/breaking-cli-args.ts).
  *
- * Exit 0: nothing breaking, or breaking with `info.version` bumped.
+ * Exit 0: nothing breaking, breaking with `info.version` bumped, or only the
+ * exact one-time baseline entries in `src/openapi/breaking.ts` for this base.
  * Exit 1: a client-visible break with the version unchanged.
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { OpenAPIObject } from '@nestjs/swagger';
-import { diffContracts } from '../src/openapi/breaking';
+import { applyAcceptedBreakingBaseline, diffContracts } from '../src/openapi/breaking';
 import { parseBaseArgument } from '../src/openapi/breaking-cli-args';
 
 const FILE = 'apps/api/openapi.json';
@@ -36,11 +37,13 @@ function argument(): string {
   return base;
 }
 
-function atRef(ref: string): { document: OpenAPIObject; from: string } | null {
+function atRef(ref: string): { document: OpenAPIObject; from: string; commit: string } | null {
+  let commit: string;
   try {
-    execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {
-      stdio: 'ignore',
-    });
+    commit = execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
   } catch {
     console.error(`openapi breaking check: base ref ${ref} does not resolve to a commit`);
     process.exit(2);
@@ -56,7 +59,7 @@ function atRef(ref: string): { document: OpenAPIObject; from: string } | null {
       continue;
     }
     try {
-      return { document: JSON.parse(raw) as OpenAPIObject, from: path };
+      return { document: JSON.parse(raw) as OpenAPIObject, from: path, commit };
     } catch {
       console.error(`openapi breaking check: ${path} at ${ref} is not valid JSON`);
       process.exit(2);
@@ -78,19 +81,25 @@ function main(): void {
   ) as OpenAPIObject;
   const diff = diffContracts(previous.document, next);
   for (const line of diff.additive) console.log(`additive: ${line}`);
-  for (const line of diff.breaking) console.log(`breaking: ${line}`);
-  if (diff.breaking.length > 0 && !diff.versionMajorBumped) {
+  /* The one-time baseline accepts only its exact lines against its exact
+     base commits; everything else still needs a major version bump. */
+  const { breaking, accepted } = applyAcceptedBreakingBaseline(diff.breaking, previous.commit);
+  for (const line of accepted) console.log(`accepted (one-time baseline): ${line}`);
+  for (const line of breaking) console.log(`breaking: ${line}`);
+  if (breaking.length > 0 && !diff.versionMajorBumped) {
     console.error(
-      `${diff.breaking.length} breaking change(s) without a major info.version bump. ` +
+      `${breaking.length} breaking change(s) without a major info.version bump. ` +
         'Bump API_VERSION in apps/api/src/openapi/spec.ts and the version in apps/api/package.json.',
     );
     process.exit(1);
   }
-  if (diff.breaking.length > 0) {
+  if (breaking.length > 0) {
     console.log(`breaking, and the major version moved: allowed`);
     return;
   }
-  console.log('no breaking change');
+  console.log(
+    accepted.length > 0 ? 'no breaking change beyond the one-time baseline' : 'no breaking change',
+  );
 }
 
 main();

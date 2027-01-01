@@ -1,5 +1,9 @@
 import type { OpenAPIObject } from '@nestjs/swagger';
-import { diffContracts } from './breaking';
+import {
+  ACCEPTED_BREAKING_BASELINE,
+  applyAcceptedBreakingBaseline,
+  diffContracts,
+} from './breaking';
 
 /**
  * The breaking-change gate must see the breaks clients feel, including the
@@ -289,5 +293,49 @@ describe('diffContracts', () => {
 
   it('still passes an unchanged contract', () => {
     expect(diffContracts(doc({ '/x': getOp() }), doc({ '/x': getOp() })).breaking).toEqual([]);
+  });
+});
+
+/**
+ * The one-time baseline is a recorded reviewer decision for one exact break
+ * against exact bases, not a weakening of the gate: every near miss below
+ * must still count as breaking.
+ */
+describe('applyAcceptedBreakingBaseline', () => {
+  const line = 'GET /api/v1/users/me: response 404 removed';
+
+  it('records exactly the four reviewer-decided breaks', () => {
+    expect(ACCEPTED_BREAKING_BASELINE).toHaveLength(4);
+    expect(ACCEPTED_BREAKING_BASELINE[0].breaking).toBe(line);
+    for (const entry of ACCEPTED_BREAKING_BASELINE) {
+      expect(entry.reason).toMatch(/Reviewer decision/);
+      for (const commit of entry.baseCommits) expect(commit).toMatch(/^[0-9a-f]{40}$/);
+    }
+  });
+
+  it('accepts the exact line only against a listed base commit', () => {
+    for (const commit of ACCEPTED_BREAKING_BASELINE[0].baseCommits)
+      expect(applyAcceptedBreakingBaseline([line], commit)).toEqual({
+        breaking: [],
+        accepted: [line],
+      });
+    const otherBase = '0'.repeat(40);
+    expect(applyAcceptedBreakingBaseline([line], otherBase)).toEqual({
+      breaking: [line],
+      accepted: [],
+    });
+  });
+
+  it('accepts one occurrence only and leaves every other break standing', () => {
+    const commit = ACCEPTED_BREAKING_BASELINE[0].baseCommits[0];
+    const other = 'GET /api/v1/users/me: response 403 removed';
+    expect(applyAcceptedBreakingBaseline([line, line, other], commit)).toEqual({
+      breaking: [line, other],
+      accepted: [line],
+    });
+    expect(applyAcceptedBreakingBaseline([other], commit)).toEqual({
+      breaking: [other],
+      accepted: [],
+    });
   });
 });

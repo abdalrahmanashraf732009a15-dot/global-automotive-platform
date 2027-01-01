@@ -557,3 +557,86 @@ export function diffContracts(previous: OpenAPIObject, next: OpenAPIObject): Con
     versionMajorBumped: beforeMajor !== null && afterMajor !== null && afterMajor > beforeMajor,
   };
 }
+
+/**
+ * One-time accepted-breaking baseline. This is not a general allowlist and
+ * must not grow into one: an entry accepts exactly one occurrence of one
+ * exact breaking line, only when the comparison base is one of the exact
+ * commits listed, and nothing else. A different line, a second occurrence,
+ * or the same line against any other base still fails the gate without a
+ * major version bump. Once the listed bases no longer surface the line
+ * (the change is in the base), the entry is inert and should be deleted.
+ */
+export interface AcceptedBreakingBaselineEntry {
+  /** Full SHAs of the only bases this acceptance applies to. */
+  baseCommits: readonly string[];
+  /** The exact breaking line `diffContracts` reports, matched verbatim. */
+  breaking: string;
+  /** Why this one break ships without a major bump, and who decided it. */
+  reason: string;
+}
+
+export const ACCEPTED_BREAKING_BASELINE: readonly AcceptedBreakingBaselineEntry[] = [
+  {
+    /* The same single change surfaces against two bases before it merges:
+       the push gate compares the previous head (bcd10369) and the PR/local
+       gate compares the merge-base with main (5548aac). Both are listed so
+       neither gate needs a broader rule; no other base is accepted. */
+    baseCommits: [
+      'bcd10369e15da6dbc88b7c624766a420081095da',
+      '5548aac2820ec5a78d82dbf2f55aea2f0f91b1d8',
+    ],
+    breaking: 'GET /api/v1/users/me: response 404 removed',
+    reason:
+      'Reviewer decision recorded in 526986fe (2027-01-01): a suspended or deleted ' +
+      'account behind a still-valid token is 401 USER_NOT_ACTIVE, not 404, so ' +
+      'GET /api/v1/users/me documents no 404; API_VERSION stays 1.x (1.0.0, matching /api/v1).',
+  },
+  /* The remaining three intentional pre-launch contract corrections surface
+     only against main (5548aac), the merge-base. Each is recorded once,
+     verbatim, for that exact base only; API_VERSION stays 1.x. */
+  {
+    baseCommits: ['5548aac2820ec5a78d82dbf2f55aea2f0f91b1d8'],
+    breaking:
+      'PATCH /api/v1/admin/moderation/items/{type}/{id} response 200 application/json.status: response enum now includes "held"',
+    reason:
+      'Reviewer decision (2027-01-01): record the intentional pre-launch ' +
+      'moderation held state in the one-time baseline; API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['5548aac2820ec5a78d82dbf2f55aea2f0f91b1d8'],
+    breaking: 'GET /api/v1/parts parameter query:skip: constraint maximum null -> 1000000',
+    reason:
+      'Reviewer decision (2027-01-01): record the intentional pre-launch ' +
+      'pagination bound in the one-time baseline; API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['5548aac2820ec5a78d82dbf2f55aea2f0f91b1d8'],
+    breaking: 'GET /api/v1/vehicles parameter query:skip: constraint maximum null -> 1000000',
+    reason:
+      'Reviewer decision (2027-01-01): record the intentional pre-launch ' +
+      'pagination bound in the one-time baseline; API_VERSION stays 1.x.',
+  },
+];
+
+/**
+ * Split `breaking` into the lines the one-time baseline accepts for this
+ * exact base commit and the lines that still count as breaking. Each entry
+ * consumes at most one occurrence of its exact line.
+ */
+export function applyAcceptedBreakingBaseline(
+  breaking: readonly string[],
+  baseCommit: string,
+  baseline: readonly AcceptedBreakingBaselineEntry[] = ACCEPTED_BREAKING_BASELINE,
+): { breaking: string[]; accepted: string[] } {
+  const remaining = [...breaking];
+  const accepted: string[] = [];
+  for (const entry of baseline) {
+    if (!entry.baseCommits.includes(baseCommit)) continue;
+    const index = remaining.indexOf(entry.breaking);
+    if (index === -1) continue;
+    remaining.splice(index, 1);
+    accepted.push(entry.breaking);
+  }
+  return { breaking: remaining, accepted };
+}

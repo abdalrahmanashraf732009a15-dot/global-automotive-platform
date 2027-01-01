@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
-import { frozenCounters } from './import-fixture.mjs';
+import { frozenCounters, seedBrandsModels } from './import-fixture.mjs';
 
 /**
  * REVIEW-ONLY, SYNTHETIC-LOCAL-ONLY test for model identity (import fix §6).
@@ -186,19 +186,25 @@ test('the importer files each brand under its own model row', async () => {
   const client = await connect();
   try {
     await reset(client);
-    const run = runImport([
+    const records = [
       record('test-renault-duster', 'Renault', 'Duster'),
       record('test-dacia-duster', 'Dacia', 'Duster'),
-    ]);
+    ];
+    /* The importer is lookup-only for models: each brand's Duster row must
+       exist before the import, or the record is refused, never created. */
+    await seedBrandsModels(client, records);
+    const run = runImport(records);
     assert.equal(run.status, 0, run.stderr);
 
+    /* 0053: production_years carries model_id directly and generation_id is
+       nullable — a record with no stated generation imports with no
+       generation row, so the model is read through py.model_id. */
     const rows = await client.query(
       `SELECT b.name AS brand, vm.name AS model, vm.slug, count(*)::int AS configs
          FROM vehicle_configurations vc
          JOIN trims t ON t.id = vc.trim_id
          JOIN production_years py ON py.id = t.production_year_id
-         JOIN generations g ON g.id = py.generation_id
-         JOIN vehicle_models vm ON vm.id = g.model_id
+         JOIN vehicle_models vm ON vm.id = py.model_id
          JOIN brands b ON b.id = vm.brand_id
         GROUP BY 1, 2, 3 ORDER BY 1`,
     );
@@ -225,6 +231,7 @@ test('a second run reuses each brand’s own model row', async () => {
       record('test-renault-duster', 'Renault', 'Duster'),
       record('test-dacia-duster', 'Dacia', 'Duster'),
     ];
+    await seedBrandsModels(client, records);
     assert.equal(runImport(records).status, 0);
     const after1 = await client.query(`SELECT count(*)::int AS n FROM vehicle_models`);
     assert.equal(runImport(records).status, 0);

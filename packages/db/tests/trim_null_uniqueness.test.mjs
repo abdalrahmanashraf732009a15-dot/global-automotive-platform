@@ -69,9 +69,11 @@ async function fixture(client) {
     `T${suffix.slice(0, 4).toUpperCase()}`,
     `Market ${suffix}`,
   ]);
+  /* 0053 made production_years.model_id NOT NULL: the fixture carries the
+     generation's model, as every real row does. */
   const py = await client.query(
-    'INSERT INTO production_years (generation_id, market_id, model_year) VALUES ($1, $2, $3) RETURNING id',
-    [gen.rows[0].id, mk.rows[0].id, 2024],
+    'INSERT INTO production_years (generation_id, market_id, model_year, model_id) VALUES ($1, $2, $3, $4) RETURNING id',
+    [gen.rows[0].id, mk.rows[0].id, 2024, model.rows[0].id],
   );
   return {
     productionYearId: py.rows[0].id,
@@ -97,11 +99,19 @@ async function cleanup(client, f) {
   await client.query('DELETE FROM markets WHERE id = $1', [f.ids.market]);
 }
 
+/* Every client this file opens, so a fixture that throws before a test's
+   finally can still be closed: an open client keeps the test process alive
+   and the suite hangs instead of reporting the failure. */
+const clients = [];
 const connect = async () => {
   const client = new pg.Client({ connectionString: url });
   await client.connect();
+  clients.push(client);
   return client;
 };
+test.after(async () => {
+  for (const client of clients) await client.end().catch(() => {});
+});
 
 test('a NULL-name trim is found on the second lookup instead of inserted again', async () => {
   const client = await connect();

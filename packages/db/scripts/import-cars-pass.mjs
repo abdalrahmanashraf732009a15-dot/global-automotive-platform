@@ -121,7 +121,19 @@ if (!Array.isArray(data.cars)) {
       }
     }
     for (const value of Object.values(car.evidence ?? {})) {
-      if (!evidenceUrlsArePublic(value)) {
+      /* An evidence value is either a quote string or a {quote, source, url}
+         object — both shapes are in the snapshot. The gate scans text, so an
+         object is scanned as its JSON, the same scan the whole record gets
+         above; passing the object itself made the gate refuse every such
+         record whatever URL it carried. Anything else is not an evidence
+         shape this importer understands, so it refuses. */
+      const text =
+        typeof value === 'string'
+          ? value
+          : value !== null && typeof value === 'object' && !Array.isArray(value)
+            ? JSON.stringify(value)
+            : null;
+      if (text === null || !evidenceUrlsArePublic(text)) {
         console.error(`IMPORT FAILED record ${car.id} evidence carries a non-public URL`);
         process.exit(1);
       }

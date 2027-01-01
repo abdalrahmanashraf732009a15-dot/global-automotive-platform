@@ -89,15 +89,33 @@ try {
     console.log(`\n=== ${basename(file)} on fresh ${name} ===`);
     try {
       await admin.query(`CREATE DATABASE "${name}"`);
-      const migrateStatus = run('pnpm', ['--filter', '@gap/db', 'migrate:up'], {
-        ...process.env,
-        DATABASE_URL: url.toString(),
-      });
+      /* The same command @gap/db's migrate:up runs, invoked directly:
+         going through pnpm made this runner fail wherever pnpm is not on
+         PATH, although the migration binary is a @gap/db dependency. */
+      const migrateStatus = run(
+        join(ROOT, 'packages/db/node_modules/.bin/node-pg-migrate'),
+        [
+          'up',
+          '-m',
+          join(ROOT, 'packages/db/migrations'),
+          '--migration-file-language',
+          'sql',
+          '--check-order',
+          'false',
+        ],
+        {
+          ...process.env,
+          DATABASE_URL: url.toString(),
+        },
+      );
       if (migrateStatus !== 0) {
         failures.push(`${basename(file)} (migration exited ${migrateStatus})`);
         continue;
       }
-      const testStatus = run(process.execPath, ['--test', file], {
+      /* --import tsx, as ingest-model-identity's header documents: that
+         suite imports the TypeScript ingestion path, whose .js specifiers
+         plain node cannot resolve to their .ts files. */
+      const testStatus = run(process.execPath, ['--import', 'tsx', '--test', file], {
         ...process.env,
         DATABASE_URL: url.toString(),
         VISION_TEST_DB: 'synthetic-local-only',

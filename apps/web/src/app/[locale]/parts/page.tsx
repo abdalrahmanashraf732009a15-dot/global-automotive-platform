@@ -9,6 +9,7 @@ import { categoryNameKey, genericNameKey } from '@/lib/part-labels';
 import { listPartTypes, searchPartOffers } from '@/lib/api';
 import { hasOfferSearch, parsePartsFilters, partsHref } from '@/lib/parts-filters';
 import { formatPriceAmount } from '@/lib/money';
+import { SearchAutocomplete } from '@/components/SearchAutocomplete';
 
 /** One page of the list. The API's own ceiling is 24 for this route, and the page asks
  *  for exactly that so the pager's arithmetic matches what came back. */
@@ -113,6 +114,7 @@ export default async function PartsPage({
   const { brand, category, page, q, type, carBrand, carModel, year, city, condition, offerPage } =
     filters;
   const market = await getTranslations({ locale, namespace: 'partsMarket' });
+  const ui = await getTranslations({ locale, namespace: 'ui' });
   const searching = hasOfferSearch(filters);
   const [partTypes, offers] = await Promise.all([
     listPartTypes().catch(() => null),
@@ -197,22 +199,33 @@ export default async function PartsPage({
           {page > 1 ? <input type="hidden" name="page" value={page} /> : null}
           <label>
             {market('q')}
-            <input
+            {/* Design 11 instant suggestions: the market name is the only
+                displayed choice («بوجيهات», «تيل فرامل»); synonyms
+                («شمعة احتراق», «فحمات فرامل») and the other locale's name
+                ride as keywords, so typing them matches without ever
+                being shown as the part's name. */}
+            <SearchAutocomplete
+              id="vision-part-search"
               name="q"
               defaultValue={q}
               placeholder={market('qPlaceholder')}
-              list="vision-part-suggestions"
-              autoComplete="off"
+              maxLength={64}
+              dir="auto"
+              suggestions={(partTypes ?? []).map((x) => {
+                const name = locale === 'ar' ? x.nameAr : x.nameEn;
+                return {
+                  value: name,
+                  label: name,
+                  keywords: [...(x.synonyms ?? []), x.nameAr, x.nameEn].join(' '),
+                  group: 'part' as const,
+                };
+              })}
+              makeLabel={ui('searchMake')}
+              modelLabel={ui('searchModel')}
+              recentLabel={ui('recentSearches')}
+              clearLabel={ui('clearRecentSearches')}
+              partLabel={ui('searchPart')}
             />
-            <datalist id="vision-part-suggestions">
-              {/* Suggestions show the market name only («بوجيهات»,
-                  «تيل فرامل»); synonyms («شمعة احتراق», «فحمات فرامل»)
-                  and the other locale's name are search input, never
-                  displayed choices. Typing them still matches. */}
-              {(partTypes ?? []).map((x) => (
-                <option key={x.code} value={locale === 'ar' ? x.nameAr : x.nameEn} />
-              ))}
-            </datalist>
           </label>
           <label>
             {market('type')}

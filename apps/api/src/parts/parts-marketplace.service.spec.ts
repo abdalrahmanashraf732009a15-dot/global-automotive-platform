@@ -260,8 +260,11 @@ describe('expireStale (the scheduled sweep)', () => {
     expect(trustRank).toContain("e.trust_level IN ('reviewed', 'oem')");
     expect(trustRank).toContain('lower(btrim(e.car_brand)) = lower(btrim(f.car_brand))');
     expect(trustRank).toContain('lower(btrim(e.car_model)) = lower(btrim(f.car_model))');
-    expect(calls[0].sql.match(/lower\(btrim\(f\.car_brand\)\)/g)).toHaveLength(3);
-    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(2);
+    expect(calls[0].sql.match(/lower\(btrim\(f\.car_brand\)\)/g)).toHaveLength(5);
+    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toBeNull();
+    /* The public unreviewed count counts positive claims only: an
+       unreviewed exclusion alone is not «توافق غير مراجع (1)». */
+    expect(calls[0].sql).toContain('NOT f.is_reference_only AND NOT f.is_exclusion');
     /* An unreviewed dealer claim keeps its explicit badge rank but buys no
        buyer ordering: rank 1 maps to 0 in ORDER BY. */
     expect(calls[0].sql).toContain('CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END');
@@ -743,5 +746,10 @@ describe('public parts reads', () => {
     expect(calls[0].sql.split('FROM part_offers')[0]).not.toContain('o.seller_id');
     expect(calls[0].sql).toContain('FROM user_penalties up');
     expect(calls[4].sql).toContain('FROM user_penalties up');
+    /* Creator prose/guided fields are qualified like other_fitments, and
+       the unreviewed count excludes exclusions. */
+    expect(calls[0].sql).toContain('THEN d.description END AS description');
+    expect(calls[0].sql).toContain("ELSE '{}'::jsonb END AS guided_fields");
+    expect(calls[2].sql).toContain('NOT f.is_reference_only AND NOT f.is_exclusion');
   });
 });

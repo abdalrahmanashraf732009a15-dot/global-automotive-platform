@@ -30,6 +30,8 @@ export async function communityLabels(locale: string) {
     'communitySend',
     'communitySortNew',
     'communitySortTop',
+    'communityCommentsNewest',
+    'communityCommentsOldest',
     'communityFilterAll',
     'communityFilterPhotos',
     'communityFilterText',

@@ -145,6 +145,33 @@ test('full-name and accented spellings do not inflate the pool', () => {
   assert.equal(mg.poolSize, 2);
 });
 
+test('glued brand spelling does not inflate the pool', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Cruze', dims(), { brand: 'Chevrolet' }),
+        candidate('ChevroletCruze', dims(), { brand: 'Chevrolet' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('كورولا', dims(), { brand: 'Chevrolet' }),
+        candidate('شيفروليهكورولا', dims(), { brand: 'Chevrolet' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('GLC', dims(), { brand: 'Mercedes-Benz' }),
+        candidate('Mercedes-Benz GLC', dims(), { brand: 'Mercedes' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+});
+
 test('alias, slug and modelId collisions and id-only candidates are refused', () => {
   assert.throws(
     () =>

@@ -70,6 +70,12 @@ test('refusal 4: NODE_ENV=production with no GAP_PHASE is refused', () => {
   assert.match(r.stderr, /NODE_ENV=production with no GAP_PHASE set/);
 });
 
+test('refusal 4b: padded/mixed-case NODE_ENV= Production still refuses with no GAP_PHASE', () => {
+  const r = run({ NODE_ENV: ' Production ' });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /NODE_ENV=production with no GAP_PHASE set/);
+});
+
 test('refusal 5: a Vercel production deployment in private phase is refused', () => {
   const r = run({
     NODE_ENV: 'production',
@@ -309,5 +315,5 @@ test('direct next build/start paths also run the phase gate', () => {
   assert.match(config, /assertPhaseGate\(\)/);
   assert.match(config, /VERCEL_ENV/);
   assert.match(instrumentation, /assertPhaseGate\(\)/);
-  assert.match(instrumentation, /NODE_ENV !== 'production'/);
+  assert.match(instrumentation, /trim\(\)\.toLowerCase\(\) !== 'production'/);
 });

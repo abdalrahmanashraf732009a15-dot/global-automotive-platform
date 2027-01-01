@@ -1070,3 +1070,27 @@ test('impossible visibility split values are refused', () => {
   stringFlag.models[0].brandActive = 'false';
   assert.throws(() => validateLiveModelsExport(stringFlag), /brandActive is not boolean/);
 });
+
+test('Arabic glued brand spelling collides in export identity', () => {
+  const document = buildLiveModelsExport(
+    [
+      {
+        ...rows[0],
+        brand_name: 'Chevrolet',
+        brand_slug: 'chevrolet',
+        model_name: 'كورولا',
+        model_slug: 'corolla',
+      },
+      {
+        ...rows[1],
+        brand_name: 'Chevrolet',
+        brand_slug: 'chevrolet',
+        model_name: 'شيفروليهكورولا',
+        model_slug: 'corolla-2',
+      },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+  );
+  assert.throws(() => validateLiveModelsExport(document), /normalized model identity collision/);
+});

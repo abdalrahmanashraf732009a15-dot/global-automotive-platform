@@ -173,7 +173,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
      misconfiguration: the API would start against a database that does not exist, and the
      first request would fail instead of the process refusing to boot. */
   const databaseUrl = (preview ? env.PREVIEW_DATABASE_URL : env.DATABASE_URL)?.trim();
-  if (env.NODE_ENV === 'production' && !databaseUrl) {
+  if ((env.NODE_ENV ?? '').trim().toLowerCase() === 'production' && !databaseUrl) {
     throw new Error(
       preview
         ? 'PREVIEW_DATABASE_URL must be set explicitly in a preview deployment'
@@ -362,7 +362,7 @@ function storeErrorMode(raw: string | undefined): 'open' | 'closed' | null {
  * API cannot see real client IPs, so IP rate limits key on the proxy address instead.
  */
 export function proxyStartupWarnings(cfg: AppConfig, nodeEnv: string | undefined): string[] {
-  if (nodeEnv === 'production' && cfg.trustProxyHops === 0) {
+  if ((nodeEnv ?? '').trim().toLowerCase() === 'production' && cfg.trustProxyHops === 0) {
     return [
       'TRUST_PROXY_HOPS=0 while NODE_ENV=production: if a reverse proxy fronts this API, ' +
         'client IPs resolve to the proxy address and rate limits are shared by all proxied traffic. ' +

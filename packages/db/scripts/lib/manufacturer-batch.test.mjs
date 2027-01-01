@@ -683,3 +683,15 @@ test('a glued brand prefix does not escape the held-twin gate', () => {
   held.partial = [twin];
   assert.throws(() => convertManufacturerBatch(held), /also appears in partial/);
 });
+
+test('held twin blocks glued model with extended trim', () => {
+  const held = structuredClone(batch);
+  held.ready[0].make = 'Chevrolet';
+  held.ready[0].model = 'ChevroletCruze';
+  held.ready[0].trim = 'LS Life';
+  const twin = structuredClone(held.ready[0]);
+  twin.model = 'Cruze';
+  twin.trim = 'LS';
+  held.partial = [twin];
+  assert.throws(() => convertManufacturerBatch(held), /also appears in partial/);
+});

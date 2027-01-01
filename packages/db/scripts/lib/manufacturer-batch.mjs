@@ -572,6 +572,13 @@ export function convertManufacturerBatch(batch) {
     const joined = modelTokensOf(record).join('');
     return gluedBrandRest(joined, record.make) || joined || partOf(record.model);
   };
+  /* Prefix comparison must see the glued-stripped model too: held
+     Chevrolet Cruze/LS blocks ready ChevroletCruze/LS Life. */
+  const effectiveModelTokensOf = (record) => {
+    const tokens = modelTokensOf(record);
+    const glued = gluedBrandRest(tokens.join(''), record.make);
+    return glued ? [glued] : tokens;
+  };
   const missingPart = (value) => {
     const part = partOf(value);
     return part === '' || part === 'missing' || part === 'unknown';
@@ -646,11 +653,11 @@ export function convertManufacturerBatch(batch) {
       const heldTrim = missingPart(heldRecord.trim) ? '' : partOf(heldRecord.trim);
       const readyTrim = missingPart(record.trim) ? '' : partOf(record.trim);
       const heldTokens = [
-        ...modelTokensOf(heldRecord),
+        ...effectiveModelTokensOf(heldRecord),
         ...(missingPart(heldRecord.trim) ? [] : tokensOf(heldRecord.trim)),
       ];
       const readyTokens = [
-        ...modelTokensOf(record),
+        ...effectiveModelTokensOf(record),
         ...(missingPart(record.trim) ? [] : tokensOf(record.trim)),
       ];
       const prefix = (a, b) => a.length <= b.length && a.every((token, i) => token === b[i]);

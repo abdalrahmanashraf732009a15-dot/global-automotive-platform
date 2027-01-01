@@ -1278,3 +1278,33 @@ the actual 595 export, partial designs 09/10/15, absent designs
 02/13, newsletter ownership proof, fitment staging provenance, and
 reviewer merge/publish approval. No batch 184, no pending-ten
 import, no merge/publish.
+
+Next batch (after `d84fd9da`): the buyer car filter trims stored
+brand/model like every other veto comparison, so a padded legacy
+reviewed exclusion cannot be stepped around; creator prose and guided
+fields are qualified like `other_fitments` in the public offer detail
+and earn completeness only for a qualified creator (or the seller
+themselves), so an unqualified first writer cannot ride another
+dealer's published offer or buy its ranking (unreviewed compatibility
+still never displays as confirmed or passes the car filter, approval,
+completeness or ranking); the public unreviewed count counts positive
+claims only, not exclusions. `NODE_ENV` is normalised in every phase
+gate and the session-cookie secure check, matching surface flags.
+Identity: the second held model per brand holds in Arabic (Erga-J,
+Colt), the longest brand spelling strips («Mercedes-Benz GLC» under
+Mercedes is GLC, not «benz glc»), the candidate pool applies glued
+brand stripping like manufacturer/export/lookup, the manufacturer
+held-twin prefix sees the glued-stripped model, and Arabic glued
+brand spellings («شيفروليهكورولا») collide in pool/export identity.
+Approved designs: offer photos render whole (`contain`) with sized
+thumbnails and sibling cards (05), «عروضي» gains an expiry-alerts
+panel with «لسه متوفرة» and 6-per-page pagination (03), community
+comments sort newest/oldest (08), and parts search uses instant
+suggestions with synonyms as keywords only while recent searches stay
+visible while typing (11). Still open: exact-head CI, publishing
+settings and client-IP edge behaviour, production facts, migrations
+0055-0073, GLB disposition, visual/moderation preview, the actual 595
+export, partial designs 09/10/15, absent designs 02/13, newsletter
+ownership proof, fitment staging provenance, and reviewer
+merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

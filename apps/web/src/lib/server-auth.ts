@@ -27,7 +27,7 @@ const base = apiBase;
 const secure = () =>
   process.env.COOKIE_SECURE !== undefined
     ? process.env.COOKIE_SECURE !== 'false'
-    : process.env.NODE_ENV === 'production';
+    : (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 
 export async function setSessionCookies(access: string, refresh: string | null) {
   const jar = await cookies();

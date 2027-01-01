@@ -235,7 +235,7 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
     );
   }
 
-  if (input.nodeEnv === 'production' && rawPhase === '') {
+  if ((input.nodeEnv ?? '').trim().toLowerCase() === 'production' && rawPhase === '') {
     throw new Error(
       'phase gate: NODE_ENV=production with no GAP_PHASE set. Refusing to guess whether this is a ' +
         'public deploy; set GAP_PHASE=private (internal demo) or GAP_PHASE=public with the licensed-assets flag.',

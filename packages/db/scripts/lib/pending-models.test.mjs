@@ -95,3 +95,11 @@ test('glued brand rest strips only long brand spellings', () => {
   assert.equal(gluedBrandRest('rampage', 'Ram'), '');
   assert.equal(gluedBrandRest('cruze', 'Chevrolet'), '');
 });
+
+test('second held model per brand holds in Arabic, longest brand spelling strips', () => {
+  assert.equal(isPendingBareModel('دايهاتسو ارجا جي'), true);
+  assert.equal(isPendingBareModel('ميتسوبيشيكولت'), true);
+  assert.equal(gluedBrandRest('mercedesbenzglc', 'Mercedes'), 'glc');
+  assert.equal(gluedBrandRest('شيفروليهكورولا', 'Chevrolet'), 'كورولا');
+  assert.equal(gluedBrandRest('كورولا', 'Chevrolet'), '');
+});

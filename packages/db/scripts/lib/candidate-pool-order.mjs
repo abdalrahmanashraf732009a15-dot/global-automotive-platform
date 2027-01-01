@@ -35,6 +35,7 @@
 
 import {
   foldBrandAlias,
+  gluedBrandRest,
   isPendingBareModel,
   isPendingModel,
   isPendingModelAr,
@@ -230,11 +231,14 @@ function stripBrandPrefix(value, brandValue) {
   /* Every brand spelling strips, not only the literal one: «Chevy
      Cruze» under Chevrolet and «شيفروليه Cruze» are Cruze, so neither
      duplicates the branded spelling nor escapes the pending hold. */
-  return stripBrandPrefixTokens(
+  const stripped = stripBrandPrefixTokens(
     normalizeCandidateTokens(value),
     brandValue,
     normalizeCandidateTokens,
   ).join('');
+  /* Glued spelling («ChevroletCruze», «شيفروليهكورولا») is the same model
+     as the spaced one, as in manufacturer/export/lookup identity. */
+  return gluedBrandRest(stripped, brandValue) || stripped;
 }
 
 export function candidateTier(candidate) {

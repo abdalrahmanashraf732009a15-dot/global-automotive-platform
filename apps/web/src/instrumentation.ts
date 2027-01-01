@@ -7,6 +7,6 @@ import { assertPhaseGate } from '../scripts/phase-gate.mjs';
  */
 export function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs') return;
-  if (process.env.NODE_ENV !== 'production') return;
+  if ((process.env.NODE_ENV ?? '').trim().toLowerCase() !== 'production') return;
   assertPhaseGate();
 }

@@ -53,6 +53,7 @@ export function MyPartOffers() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('expiry');
+  const [page, setPage] = useState(1);
 
   const load = useCallback(async () => {
     try {
@@ -267,6 +268,17 @@ export function MyPartOffers() {
       const bx = b.expires_at ? new Date(b.expires_at).getTime() : Number.POSITIVE_INFINITY;
       return ax - bx;
     });
+  const expiringOffers = offers.filter(
+    (o) =>
+      o.status === 'published' &&
+      o.expires_at !== null &&
+      new Date(o.expires_at).getTime() > now &&
+      new Date(o.expires_at).getTime() - now <= 7 * 24 * 60 * 60 * 1000,
+  );
+  const PAGE_SIZE = 6;
+  const pageCount = Math.max(1, Math.ceil(visibleOffers.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const pagedOffers = visibleOffers.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   function exportCsv() {
     const esc = (v: unknown) => {
       const text = String(v ?? '');
@@ -319,13 +331,41 @@ export function MyPartOffers() {
             className="market-stat-card"
             key={label}
             aria-pressed={statusFilter === filter}
-            onClick={() => setStatusFilter(filter)}
+            onClick={() => {
+              setStatusFilter(filter);
+              setPage(1);
+            }}
           >
             <strong>{value}</strong>
             <span>{label}</span>
           </button>
         ))}
       </div>
+      {expiringOffers.length ? (
+        <div className="market-expiry-alerts" role="region" aria-label={t('expiryAlerts')}>
+          <h3>{t('expiryAlerts')}</h3>
+          <ul>
+            {expiringOffers.map((offer) => (
+              <li key={offer.id}>
+                {offer.market_name} · {offer.manufacturer} ·{' '}
+                {t('daysLeft', {
+                  days: Math.max(
+                    0,
+                    Math.ceil((new Date(offer.expires_at!).getTime() - now) / 86400000),
+                  ),
+                })}{' '}
+                <button
+                  type="button"
+                  disabled={busyId === offer.id}
+                  onClick={() => act(offer, 'confirm-availability')}
+                >
+                  {busyId === offer.id ? t('actionBusy') : t('confirmAvailability')}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {notice ? (
         <p role="status" aria-live="polite">
           {notice}
@@ -338,7 +378,13 @@ export function MyPartOffers() {
       ) : null}
       <label className="market-filter">
         {t('myOffersFilter')}
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+        <select
+          value={statusFilter}
+          onChange={(e) => {
+            setStatusFilter(e.target.value);
+            setPage(1);
+          }}
+        >
           <option value="all">{t('allOffers')}</option>
           <option value="draft">{t('offerStatusDraft')}</option>
           <option value="in_review">{t('offerStatusInReview')}</option>
@@ -351,11 +397,24 @@ export function MyPartOffers() {
       </label>
       <label className="market-filter">
         {t('myOffersSearch')}
-        <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
+        />
       </label>
       <label className="market-filter">
         {t('myOffersSort')}
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+        <select
+          value={sort}
+          onChange={(e) => {
+            setSort(e.target.value);
+            setPage(1);
+          }}
+        >
           <option value="expiry">{t('sortExpiry')}</option>
           <option value="completeness">{t('sortCompleteness')}</option>
           <option value="price-low">{t('sortPriceLow')}</option>
@@ -372,7 +431,7 @@ export function MyPartOffers() {
       </button>
       {visibleOffers.length === 0 ? <p>{t('myOffersNoMatch')}</p> : null}
       <ul className="market-offer-list">
-        {visibleOffers.map((offer) => {
+        {pagedOffers.map((offer) => {
           const pastWindow = isPastWindow(offer);
           const expired = offer.status === 'expired' || pastWindow;
           const busy = busyId === offer.id;
@@ -484,6 +543,33 @@ export function MyPartOffers() {
           );
         })}
       </ul>
+      {visibleOffers.length > PAGE_SIZE ? (
+        <nav className="part-pager" aria-label={t('myOffers')}>
+          <button
+            type="button"
+            className="btn ghost"
+            disabled={safePage <= 1}
+            onClick={() => setPage(safePage - 1)}
+          >
+            {t('myOffersPrevPage')}
+          </button>
+          <span className="part-pager-status">
+            {t('myOffersShowing', {
+              from: (safePage - 1) * PAGE_SIZE + 1,
+              to: Math.min(safePage * PAGE_SIZE, visibleOffers.length),
+              total: visibleOffers.length,
+            })}
+          </span>
+          <button
+            type="button"
+            className="btn ghost"
+            disabled={safePage >= pageCount}
+            onClick={() => setPage(safePage + 1)}
+          >
+            {t('myOffersNextPage')}
+          </button>
+        </nav>
+      ) : null}
     </section>
   );
 }

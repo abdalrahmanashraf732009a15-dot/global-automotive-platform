@@ -130,6 +130,7 @@ export function CommunityFeed({
   const [commentsLoading, setCommentsLoading] = useState<string | null>(null);
   const [commentsError, setCommentsError] = useState<string | null>(null);
   const [commentTexts, setCommentTexts] = useState<Record<string, string>>({});
+  const [commentSort, setCommentSort] = useState<'newest' | 'oldest'>('newest');
   const [reportOpen, setReportOpen] = useState<string | null>(null);
   const [reportReason, setReportReason] = useState('');
   const [viewerPostId, setViewerPostId] = useState<string | null>(null);
@@ -1215,29 +1216,57 @@ export function CommunityFeed({
                           </button>
                         </p>
                       ) : (
-                        (comments[post.id] ?? []).map((c) => (
-                          <p key={c.id} className="cm-comment">
-                            {viewerEnabled && c.author_name ? (
-                              <b className="cm-author" dir="auto">
-                                {c.author_name}{' '}
-                              </b>
-                            ) : null}
-                            {viewerEnabled && c.author_handle ? (
-                              <span dir="ltr">@{c.author_handle} </span>
-                            ) : null}
-                            {viewerEnabled && c.viewer_mine ? <b>{L.communityYou} </b> : null}
-                            {c.body}{' '}
-                            <span>
-                              {new Date(c.created_at).toLocaleString(
-                                locale === 'ar' ? 'ar-EG' : 'en-GB',
-                                {
-                                  dateStyle: 'medium',
-                                  timeStyle: 'short',
-                                },
-                              )}
-                            </span>
-                          </p>
-                        ))
+                        <>
+                          {(comments[post.id] ?? []).length > 1 ? (
+                            <div className="cm-chips" role="group">
+                              <button
+                                type="button"
+                                aria-pressed={commentSort === 'newest'}
+                                className={commentSort === 'newest' ? 'is-on' : ''}
+                                onClick={() => setCommentSort('newest')}
+                              >
+                                {L.communityCommentsNewest}
+                              </button>
+                              <button
+                                type="button"
+                                aria-pressed={commentSort === 'oldest'}
+                                className={commentSort === 'oldest' ? 'is-on' : ''}
+                                onClick={() => setCommentSort('oldest')}
+                              >
+                                {L.communityCommentsOldest}
+                              </button>
+                            </div>
+                          ) : null}
+                          {[...(comments[post.id] ?? [])]
+                            .sort((a, b) =>
+                              commentSort === 'newest'
+                                ? +new Date(b.created_at) - +new Date(a.created_at)
+                                : +new Date(a.created_at) - +new Date(b.created_at),
+                            )
+                            .map((c) => (
+                              <p key={c.id} className="cm-comment">
+                                {viewerEnabled && c.author_name ? (
+                                  <b className="cm-author" dir="auto">
+                                    {c.author_name}{' '}
+                                  </b>
+                                ) : null}
+                                {viewerEnabled && c.author_handle ? (
+                                  <span dir="ltr">@{c.author_handle} </span>
+                                ) : null}
+                                {viewerEnabled && c.viewer_mine ? <b>{L.communityYou} </b> : null}
+                                {c.body}{' '}
+                                <span>
+                                  {new Date(c.created_at).toLocaleString(
+                                    locale === 'ar' ? 'ar-EG' : 'en-GB',
+                                    {
+                                      dateStyle: 'medium',
+                                      timeStyle: 'short',
+                                    },
+                                  )}
+                                </span>
+                              </p>
+                            ))}
+                        </>
                       )}
                       <form
                         className="cm-comment-form"

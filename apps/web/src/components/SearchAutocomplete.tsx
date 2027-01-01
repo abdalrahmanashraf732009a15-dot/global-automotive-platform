@@ -177,7 +177,21 @@ export function SearchAutocomplete({
     const makes = ranked.filter((s) => s.group === 'make').slice(0, 4);
     const models = ranked.filter((s) => s.group === 'model').slice(0, 6);
     const parts = ranked.filter((s) => s.group === 'part').slice(0, 4);
-    return [...makes, ...models, ...parts];
+    /* Recent searches stay while typing (design 11), filtered by the same
+       needle, instead of vanishing after the first character. */
+    const recentMatches = recent
+      .filter((entry) => {
+        const haystack = foldSearchText(entry.value);
+        return words.every((word) => haystack.includes(word));
+      })
+      .slice(0, 3)
+      .map((entry) => ({
+        value: entry.value,
+        label: entry.value,
+        group: 'recent' as const,
+        href: entry.href,
+      }));
+    return [...recentMatches, ...makes, ...models, ...parts];
   }, [suggestions, value, recent]);
 
   const visible = open && matches.length > 0;

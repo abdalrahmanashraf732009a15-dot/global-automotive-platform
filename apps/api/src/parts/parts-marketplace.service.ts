@@ -239,12 +239,12 @@ export class PartsMarketplaceService implements OnModuleInit {
     const carConds: string[] = [];
     const exclusionConds: string[] = [];
     if (dto.carBrand) {
-      const cond = `lower(f.car_brand) = lower(${push(dto.carBrand)})`;
+      const cond = `lower(btrim(f.car_brand)) = lower(btrim(${push(dto.carBrand)}))`;
       carConds.push(cond);
       exclusionConds.push(cond);
     }
     if (dto.carModel) {
-      const cond = `lower(f.car_model) = lower(${push(dto.carModel)})`;
+      const cond = `lower(btrim(f.car_model)) = lower(btrim(${push(dto.carModel)}))`;
       carConds.push(cond);
       exclusionConds.push(cond);
     }
@@ -365,7 +365,7 @@ export class PartsMarketplaceService implements OnModuleInit {
               ${exactExpr} AS exact_number_match,
               ${trustRankExpr('d.id', carConds.length ? `AND ${carConds.join(' AND ')} AND NOT EXISTS (SELECT 1 FROM part_fitments e WHERE e.definition_id = d.id AND e.is_exclusion AND NOT e.is_reference_only AND e.trust_level IN ('reviewed', 'oem') AND lower(btrim(e.car_brand)) = lower(btrim(f.car_brand)) AND lower(btrim(e.car_model)) = lower(btrim(f.car_model)) AND ${exclusionForCar})` : '', carConds.length ? `AND ${exclusionForCar}` : '')} AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
-                WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                WHERE f.definition_id = d.id AND NOT f.is_reference_only AND NOT f.is_exclusion
                   AND f.trust_level = 'dealer_claim'
                   AND ${qualifiedClaimExpr('f')})
                + ${otherFitmentsCountExpr('d.id', 'd.other_fitments', 'd.created_by_seller_id')})
@@ -413,10 +413,19 @@ export class PartsMarketplaceService implements OnModuleInit {
               o.completeness, o.published_at, o.last_confirmed_at, o.expires_at,
               d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
-              d.country_of_origin, d.manufacture_year, d.description, d.notes,
+              d.country_of_origin, d.manufacture_year,
+              /* Dealer prose and guided fields are dealer claims too: a
+                 pending or penalised creator's text must not ride onto
+                 another dealer's published offer (admin reads keep raw). */
+              CASE WHEN ${qualifiedOtherFitmentsExpr('d.id', 'd.created_by_seller_id')}
+                   THEN d.description END AS description,
+              CASE WHEN ${qualifiedOtherFitmentsExpr('d.id', 'd.created_by_seller_id')}
+                   THEN d.notes END AS notes,
               CASE WHEN ${qualifiedOtherFitmentsExpr('d.id', 'd.created_by_seller_id')}
                    THEN d.other_fitments END AS other_fitments,
-              d.guided_fields, d.no_visible_number, d.fingerprint,
+              CASE WHEN ${qualifiedOtherFitmentsExpr('d.id', 'd.created_by_seller_id')}
+                   THEN d.guided_fields ELSE '{}'::jsonb END AS guided_fields,
+              d.no_visible_number, d.fingerprint,
               s.slug AS dealer_slug, s.display_name AS dealer_name, s.city AS dealer_city,
               s.phone AS dealer_phone, s.whatsapp AS dealer_whatsapp
          FROM part_offers o
@@ -472,7 +481,7 @@ export class PartsMarketplaceService implements OnModuleInit {
       ),
       this.db.query<{ unreviewed_count: string }>(
         `SELECT count(*) AS unreviewed_count FROM part_fitments f
-          WHERE f.definition_id = $1 AND NOT f.is_reference_only
+          WHERE f.definition_id = $1 AND NOT f.is_reference_only AND NOT f.is_exclusion
             AND f.trust_level = 'dealer_claim'
             AND ${qualifiedClaimExpr('f')}`,
         [offer.definition_id],
@@ -489,7 +498,7 @@ export class PartsMarketplaceService implements OnModuleInit {
                 (SELECT ph.url FROM part_offer_photos ph
                   WHERE ph.offer_id = o.id ORDER BY ph.sort_order LIMIT 1) AS photo_url,
                 ((SELECT count(*) FROM part_fitments f
-                  WHERE f.definition_id = o.definition_id AND NOT f.is_reference_only
+                  WHERE f.definition_id = o.definition_id AND NOT f.is_reference_only AND NOT f.is_exclusion
                     AND f.trust_level = 'dealer_claim'
                   AND ${qualifiedClaimExpr('f')})
                  + ${otherFitmentsCountExpr(
@@ -543,7 +552,7 @@ export class PartsMarketplaceService implements OnModuleInit {
               d.manufacturer_number, d.oem_number,
               ${trustRankExpr('d.id')} AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
-                WHERE f.definition_id = d.id AND NOT f.is_reference_only
+                WHERE f.definition_id = d.id AND NOT f.is_reference_only AND NOT f.is_exclusion
                   AND f.trust_level = 'dealer_claim'
                   AND ${qualifiedClaimExpr('f')})
                + ${otherFitmentsCountExpr('d.id', 'd.other_fitments', 'd.created_by_seller_id')})
@@ -858,7 +867,10 @@ export class PartsMarketplaceService implements OnModuleInit {
         const stored = await client.query(
           `SELECT market_name, manufacturer, part_model, manufacturer_number,
                   oem_number, alternate_numbers, country_of_origin,
-                  manufacture_year, description, notes, guided_fields
+                  manufacture_year, description, notes, guided_fields,
+                  created_by_seller_id,
+                  ${qualifiedOtherFitmentsExpr('part_definitions.id', 'part_definitions.created_by_seller_id')}
+                    AS creator_qualified
              FROM part_definitions WHERE id = $1`,
           [definitionId],
         );
@@ -873,9 +885,22 @@ export class PartsMarketplaceService implements OnModuleInit {
           alternateNumbers: (d.alternate_numbers as string[] | null) ?? [],
           countryOfOrigin: (d.country_of_origin as string | null) ?? null,
           manufactureYear: (d.manufacture_year as number | null) ?? null,
-          description: (d.description as string | null) ?? null,
-          notes: (d.notes as string | null) ?? null,
-          guidedFields: (d.guided_fields as Record<string, string> | null) ?? {},
+          /* Stored prose/guided fields earn completeness only when their
+             creator is qualified (or is this seller): an unqualified
+             first writer's guided fields must not buy this offer ranking
+             while the public detail hides them. */
+          description:
+            d.creator_qualified || d.created_by_seller_id === seller.id
+              ? ((d.description as string | null) ?? null)
+              : null,
+          notes:
+            d.creator_qualified || d.created_by_seller_id === seller.id
+              ? ((d.notes as string | null) ?? null)
+              : null,
+          guidedFields:
+            d.creator_qualified || d.created_by_seller_id === seller.id
+              ? ((d.guided_fields as Record<string, string> | null) ?? {})
+              : {},
         });
       }
       for (const fit of dto.fitments) {

@@ -45,7 +45,7 @@ export function assertPhaseGate(env = process.env) {
     .filter((o) => o.length > 0);
 
   // Same rule as assertPhaseAllowed: production must state its phase, never inherit one.
-  if (env.NODE_ENV === 'production' && rawPhase === '') {
+  if ((env.NODE_ENV ?? '').trim().toLowerCase() === 'production' && rawPhase === '') {
     throw new Error(
       'phase gate: NODE_ENV=production with no GAP_PHASE set. Refusing to guess whether this is a ' +
         'public deploy; set GAP_PHASE=private (internal demo) or GAP_PHASE=public with the licensed-assets flag.',

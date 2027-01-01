@@ -362,7 +362,7 @@ export default async function PartOfferPage({
             <h2>{t('samePartOffers')}</h2>
             <ul className="market-offer-list">
               {detail.otherOffersForSamePart.map((other, i) => (
-                <li key={i}>
+                <li key={i} className="market-offer-card">
                   {s(other.photo_url) ? (
                     <img
                       src={photoDisplayUrl(String(other.photo_url))}

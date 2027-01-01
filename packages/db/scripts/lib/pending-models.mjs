@@ -150,10 +150,14 @@ export function brandPrefixVariants(brand) {
    MG keeps its name. Tokenization is the caller's, so each identity
    module keeps its own folding. */
 export function stripBrandPrefixTokens(modelTokens, brand, tokenize) {
-  for (const variant of brandPrefixVariants(brand)) {
-    const variantTokens = tokenize(variant).filter((token) => !CORPORATE.has(token));
+  /* Longest spelling first: «Mercedes-Benz GLC» under Mercedes must strip
+     «mercedes benz», not «mercedes» leaving a phantom «benz glc» model. */
+  const variants = brandPrefixVariants(brand)
+    .map((variant) => tokenize(variant).filter((token) => !CORPORATE.has(token)))
+    .filter((variantTokens) => variantTokens.length)
+    .sort((a, b) => b.length - a.length || b.join('').length - a.join('').length);
+  for (const variantTokens of variants) {
     if (
-      variantTokens.length &&
       modelTokens.length > variantTokens.length &&
       variantTokens.every((token, i) => modelTokens[i] === token)
     ) {
@@ -173,13 +177,27 @@ export function stripBrandPrefixTokens(modelTokens, brand, tokenize) {
    those stay whole. Returns the rest, or '' when nothing strips. */
 export function gluedBrandRest(joined, brand) {
   const value = String(joined ?? '');
-  for (const variant of brandPrefixVariants(brand)) {
-    const variantJoined = tokens(variant).join('');
-    if (
-      variantJoined.length >= 4 &&
-      value.length - variantJoined.length >= 3 &&
-      value.startsWith(variantJoined)
-    ) {
+  /* Arabic glued spelling («شيفروليهكورولا») is the same model as the
+     spaced one; tokens() drops Arabic, so compare on the Arabic key.
+     Longest spelling first, like the token strip. */
+  const arValue = arabicKey(value);
+  if (/[\u0600-\u06FF]/.test(value)) {
+    const arVariants = brandPrefixVariants(brand)
+      .map((variant) => arabicKey(variant))
+      .filter((variantAr) => variantAr.length >= 3)
+      .sort((a, b) => b.length - a.length);
+    for (const variantAr of arVariants) {
+      if (arValue.length - variantAr.length >= 2 && arValue.startsWith(variantAr)) {
+        return arValue.slice(variantAr.length);
+      }
+    }
+  }
+  const variants = brandPrefixVariants(brand)
+    .map((variant) => tokens(variant).join(''))
+    .filter((variantJoined) => variantJoined.length >= 4)
+    .sort((a, b) => b.length - a.length);
+  for (const variantJoined of variants) {
+    if (value.length - variantJoined.length >= 3 && value.startsWith(variantJoined)) {
       return value.slice(variantJoined.length);
     }
   }
@@ -290,8 +308,11 @@ export function isPendingBareModel(value) {
       const variantAr = arabicKey(variant);
       if (variantAr && ar.startsWith(variantAr)) {
         const rest = ar.slice(variantAr.length);
-        const arEntry = PENDING_AR.find(([m]) => m === make);
-        if (arEntry && arEntry[2].some((name) => rest.startsWith(arabicKey(name)))) return true;
+        /* Every held model of this brand, not only the first: Daihatsu
+           Erga-J and Mitsubishi Colt are held in Arabic too. */
+        const arEntries = PENDING_AR.filter(([m]) => m === make);
+        if (arEntries.some((entry) => entry[2].some((name) => rest.startsWith(arabicKey(name)))))
+          return true;
       }
     }
   }

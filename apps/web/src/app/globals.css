@@ -10855,8 +10855,26 @@ body:has(.studio-approved) {
 .market-offer-card > img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  /* Label/defect photos must read whole (design 05): never crop the
+     number or the defect out of the frame. */
+  object-fit: contain;
   border-radius: 14px;
+  background: var(--gap-bg);
+}
+.market-photo-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.market-photo-thumbs img {
+  width: 72px;
+  height: 54px;
+  object-fit: contain;
+  border: 1px solid var(--gap-line);
+  border-radius: 10px;
   background: var(--gap-bg);
 }
 .market-facts {

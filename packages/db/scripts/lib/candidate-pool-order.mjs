@@ -387,9 +387,14 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       const values =
         typeof alias === 'string'
           ? [alias]
-          : [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
-              (value) => value != null,
-            );
+          : [
+              alias.name,
+              alias.nameAr,
+              alias.alias_name,
+              alias.alias_name_ar,
+              alias.slug,
+              alias.alias_slug,
+            ].filter((value) => value != null);
       return values.map((value) =>
         brand ? stripBrandPrefix(value, candidate.brand) : normalizeCandidateIdentity(value),
       );
@@ -446,17 +451,21 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        held model hides a real shortfall. Every identity spelling the
        candidate carries (brand+name, full name, slug, aliases) is checked. */
     const pendingPairs = [];
-    const addPendingPair = (brandValue, modelValue) => {
+    const addPendingPair = (brandValue, modelValue, trimValue) => {
       if (modelValue == null || String(modelValue).trim() === '') return;
       if (brandValue != null && String(brandValue).trim() !== '') {
-        pendingPairs.push([brandValue, modelValue]);
+        pendingPairs.push([brandValue, modelValue, trimValue]);
         return;
       }
       const tokens = normalizeCandidateTokens(modelValue);
       for (let i = 1; i < tokens.length; i++)
-        pendingPairs.push([tokens.slice(0, i).join(' '), tokens.slice(i).join(' ')]);
+        pendingPairs.push([tokens.slice(0, i).join(' '), tokens.slice(i).join(' '), trimValue]);
     };
-    addPendingPair(candidate.brand, candidate.name);
+    addPendingPair(candidate.brand, candidate.name, candidate.trim);
+    /* nameAr can carry the full held name under another brand
+       («شيفروليه أوبترا» on a Toyota Corolla); the Arabic-only check is
+       brand-paired and would miss the field-boundary spelling. */
+    addPendingPair(candidate.brand, candidate.nameAr);
     addPendingPair(candidate.brand, candidate.slug);
     addPendingPair(candidate.brand, candidate.modelSlug ?? candidate.model_slug);
     for (const alias of candidate.aliases ?? []) {
@@ -467,9 +476,14 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       const values =
         typeof alias === 'string'
           ? [alias]
-          : [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
-              (value) => value != null,
-            );
+          : [
+              alias.name,
+              alias.nameAr,
+              alias.alias_name,
+              alias.alias_name_ar,
+              alias.slug,
+              alias.alias_slug,
+            ].filter((value) => value != null);
       for (const value of values) addPendingPair(aliasBrand, value);
     }
     /* The held ten in Arabic spelling («شيفروليه/أوبترا», or a Latin brand
@@ -511,7 +525,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
         }),
       ].some((value) => value != null && isPendingBareModel(value));
     const arabicHeld = arabicPairs.some(([b, m]) => isPendingModelAr(b, m));
-    if (bareHeld || arabicHeld || pendingPairs.some(([b, m]) => isPendingModel(b, m))) {
+    if (bareHeld || arabicHeld || pendingPairs.some(([b, m, tr]) => isPendingModel(b, m, tr))) {
       throw new Error(
         `pending model candidate is held until the live-595 export resolves it: ${candidate.name}`,
       );

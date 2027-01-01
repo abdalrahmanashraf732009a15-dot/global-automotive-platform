@@ -117,3 +117,14 @@ test('field boundaries do not release a held model', () => {
   assert.equal(isPendingModel('Daihatsu', 'Erga', 'K'), false);
   assert.equal(isPendingModel('Ram', '1500'), false);
 });
+
+test('parent-company brand prefix and qualifier prefix stay held', () => {
+  assert.equal(isPendingModel('Dodge Ram', 'Van'), true);
+  assert.equal(isPendingModel('GM Chevrolet', 'Optra'), true);
+  assert.equal(isPendingModel('DodgeRam', 'Van'), true);
+  assert.equal(isPendingModel('Chevrolet', 'New Optra'), true);
+  assert.equal(isPendingModel('Chevrolet', '2024 Optra'), true);
+  assert.equal(isPendingModel('Chevrolet', 'NewOptra'), true);
+  assert.equal(isPendingModel('Ram', 'Rampage'), false);
+  assert.equal(isPendingModel('Toyota', 'Van'), false);
+});

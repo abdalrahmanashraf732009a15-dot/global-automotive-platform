@@ -87,6 +87,9 @@ interface OfferDetail {
     notes?: string | null;
     other_fitments?: string | null;
     guided_fields?: Record<string, string> | null;
+    country_of_origin?: string | null;
+    warranty?: string | null;
+    delivery_note?: string | null;
   };
   fitments: Fitment[];
   photos: OfferPhoto[];
@@ -98,6 +101,8 @@ interface Dealer {
   display_name: string;
   city: string | null;
   phone: string | null;
+  description?: string | null;
+  address?: string | null;
   status: string;
   created_at: string;
   active_penalty_level?: 'suspend' | 'ban' | null;
@@ -575,6 +580,31 @@ export function PartsAdmin({
                                   </dd>
                                 </>
                               ) : null}
+                              {entry.detail.offer.country_of_origin ? (
+                                <>
+                                  <dt>
+                                    {t('countryOfOrigin' as never)} (
+                                    {t('unreviewedFitment' as never)})
+                                  </dt>
+                                  <dd dir="auto">{entry.detail.offer.country_of_origin}</dd>
+                                </>
+                              ) : null}
+                              {entry.detail.offer.warranty ? (
+                                <>
+                                  <dt>
+                                    {t('warranty' as never)} ({t('unreviewedFitment' as never)})
+                                  </dt>
+                                  <dd dir="auto">{entry.detail.offer.warranty}</dd>
+                                </>
+                              ) : null}
+                              {entry.detail.offer.delivery_note ? (
+                                <>
+                                  <dt>
+                                    {t('deliveryNote' as never)} ({t('unreviewedFitment' as never)})
+                                  </dt>
+                                  <dd dir="auto">{entry.detail.offer.delivery_note}</dd>
+                                </>
+                              ) : null}
                               {entry.detail.offer.guided_fields &&
                               Object.keys(entry.detail.offer.guided_fields).length ? (
                                 <>
@@ -747,6 +777,17 @@ export function PartsAdmin({
                       {' · '}
                       <span dir="ltr">{d.phone}</span>
                     </>
+                  ) : null}
+                  {d.description ? (
+                    <p dir="auto">
+                      {t('dealerDescription' as never)} ({t('unreviewedFitment' as never)}):{' '}
+                      {d.description}
+                    </p>
+                  ) : null}
+                  {d.address ? (
+                    <p dir="auto">
+                      {t('dealerAddress' as never)}: {d.address}
+                    </p>
                   ) : null}
                   {d.active_penalty_level ? (
                     <>

@@ -18,6 +18,7 @@
  * 0064 table is present and reported as absent when it is not — never
  * guessed.
  */
+import { createHash } from 'node:crypto';
 import {
   foldBrandAlias,
   gluedBrandRest,
@@ -29,6 +30,10 @@ const modelColumns = (activeOnly) => `
   SELECT b.name AS brand_name, b.slug AS brand_slug,
          b.is_active AS brand_active, mf.is_active AS manufacturer_active,
          m.id::text AS model_id, m.name AS model_name, m.slug AS model_slug,
+         (SELECT COALESCE(array_agg(DISTINCT tr.value ORDER BY tr.value), ARRAY[]::text[])
+            FROM public.translations tr
+           WHERE tr.entity_type = 'vehicle_model' AND tr.entity_id = m.id
+             AND tr.field = 'name' AND tr.locale_code = 'ar') AS name_ar_values,
          m.body_style, m.segment, m.status::text AS status,
          COALESCE(
            array_agg(DISTINCT py.model_year ORDER BY py.model_year)
@@ -162,6 +167,16 @@ function normalizeBrandIdentity(value) {
 function identityKeys(value, brand, brandSlug) {
   const tokens = identityTokens(value);
   const keys = new Set([normalizeIdentityKey(value)]);
+  /* «New Corolla» / «2024 Corolla» beside «Corolla» is one identity for
+     matching, not a second live model inflating the 595. */
+  let qualified = tokens;
+  while (
+    qualified.length > 1 &&
+    (['new', 'all', 'next', 'generation', 'gen', 'my'].includes(qualified[0]) ||
+      /^(19|20)\d{2}$/.test(qualified[0]))
+  )
+    qualified = qualified.slice(1);
+  if (qualified.length && qualified.length < tokens.length) keys.add(qualified.join(''));
   for (const brandValue of [brand, brandSlug]) {
     /* Every brand spelling strips: «Chevy Cruze»/«chevy-cruze» under
        Chevrolet is Cruze, so it collides with the branded spelling
@@ -235,6 +250,16 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
     brand: row.brand_name,
     brandSlug: row.brand_slug,
     model: row.model_name,
+    /* The Arabic name search itself reads (translations vehicle_model/
+       name/ar): without it a candidate carrying that name cannot match
+       and duplicates the live model. */
+    nameAr:
+      (Array.isArray(row.name_ar_values) ? row.name_ar_values[0] : null) ?? row.nameAr ?? null,
+    nameArValues: Array.isArray(row.name_ar_values)
+      ? row.name_ar_values
+      : row.nameAr
+        ? [row.nameAr]
+        : [],
     modelSlug: row.model_slug,
     modelId: row.model_id,
     brandActive: row.brand_active ?? row.brandActive,
@@ -291,6 +316,10 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       label: metadata.sourceLabel ?? null,
       environment: metadata.environment ?? null,
       commit: metadata.commit ?? null,
+      /* Hash of the database instance identity read in the same
+         transaction, so the document is bound to one database and a
+         relabelled export from another instance is visible. */
+      databaseFingerprint: metadata.databaseFingerprint ?? null,
     },
     migrationHead: metadata.migrationHead ?? null,
     appliedMigrations: metadata.appliedMigrations ?? null,
@@ -558,6 +587,10 @@ export function validateLiveModelsExport(document, expected = {}) {
     for (const identity of [
       ...identityKeys(model.model, model.brand, model.brandSlug),
       ...identityKeys(model.modelSlug, model.brand, model.brandSlug),
+      ...(model.nameAr ? identityKeys(model.nameAr, model.brand, model.brandSlug) : []),
+      ...(Array.isArray(model.nameArValues)
+        ? model.nameArValues.flatMap((value) => identityKeys(value, model.brand, model.brandSlug))
+        : []),
     ]) {
       if (!identity) {
         throw new Error(
@@ -798,6 +831,23 @@ export function validateLiveModelsExport(document, expected = {}) {
   ];
   if (!countingModes.includes(document.countingMode))
     throw new Error(`live export countingMode ${document.countingMode} is not a known chain`);
+  if (
+    typeof source.databaseFingerprint !== 'string' ||
+    !/^[0-9a-f]{64}$/.test(source.databaseFingerprint)
+  )
+    throw new Error(
+      'live export source.databaseFingerprint missing; the document is not bound to a database instance',
+    );
+  /* No migration record proves nothing about the chain that counted:
+     only the legacy chain with absent aliases may ride on it, and a
+     document claiming production without the record is refused. */
+  if (
+    applied === null &&
+    (document.countingMode !== 'legacy_generations_all' || source.environment === 'production')
+  )
+    throw new Error(
+      'live export appliedMigrations is absent but countingMode/environment claim more than the legacy chain proves',
+    );
   if (Array.isArray(applied)) {
     const has = (prefix) => applied.some((name) => name.startsWith(prefix));
     if (has('0057_') && !document.countingMode.endsWith('_active'))
@@ -1056,6 +1106,16 @@ async function readLiveModelsExportInOwnTransaction(client, exportedAt, metadata
           : LIVE_MODELS_QUERY,
     );
     const brands = await client.query('SELECT slug FROM public.brands ORDER BY slug');
+    const dbIdentity = await client.query(
+      `SELECT current_database() AS db,
+              current_setting('server_version_num') AS version,
+              (SELECT system_identifier::text FROM pg_catalog.pg_control_system()) AS system_id`,
+    );
+    const databaseFingerprint = createHash('sha256')
+      .update(
+        `${dbIdentity.rows[0]?.system_id ?? ''}/${dbIdentity.rows[0]?.db ?? ''}/${dbIdentity.rows[0]?.version ?? ''}`,
+      )
+      .digest('hex');
     const aliasesPresent = await client.query(
       `SELECT to_regclass('public.model_aliases') IS NOT NULL AS present`,
     );
@@ -1071,6 +1131,7 @@ async function readLiveModelsExportInOwnTransaction(client, exportedAt, metadata
       sourceLabel: metadata.sourceLabel,
       environment: metadata.environment,
       commit: metadata.commit,
+      databaseFingerprint,
     });
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});

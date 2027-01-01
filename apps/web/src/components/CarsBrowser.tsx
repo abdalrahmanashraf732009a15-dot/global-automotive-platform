@@ -768,12 +768,15 @@ export function CarsBrowser({
               </Link>
             </div>
           ) : null}
-          <div className="tabs cat-tabs" role="tablist" aria-label={t('title')}>
+          <div className="tabs cat-tabs" aria-label={t('title')}>
             {CATEGORY_TABS.map((key) => (
               <Link
                 key={key}
-                role="tab"
-                aria-selected={filters.category === key || (key === 'all' && !filters.category)}
+                aria-current={
+                  filters.category === key || (key === 'all' && !filters.category)
+                    ? 'page'
+                    : undefined
+                }
                 className="tab"
                 href={catalogueHref(
                   locale,

@@ -2,6 +2,7 @@
 
 export type ModelLookup =
   | { kind: 'found'; modelId: string }
+  | { kind: 'pending'; modelId: string; normalizedName: string }
   | { kind: 'miss'; brandId: string; normalizedName: string }
   | {
       kind: 'ambiguous';
@@ -15,6 +16,8 @@ export interface ModelRow {
   name: string;
   /** Names the catalogue accepts for this row. They are read inside the same brand. */
   aliases?: readonly string[] | null;
+  brand_name?: string;
+  brandName?: string;
 }
 
 export declare function normalizeModelName(value: string): string;

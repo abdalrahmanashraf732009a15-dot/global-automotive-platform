@@ -193,10 +193,9 @@ export default async function PartsPage({
         </p>
         <form method="get" action={`/${locale}/parts`}>
           {/* The catalogue half of the state rides along, so searching offers
-              does not silently clear the brand/category/page below. */}
+              does not silently clear the brand/category below; the page resets, a new search starts at page one. */}
           {brand ? <input type="hidden" name="brand" value={brand} /> : null}
           {category ? <input type="hidden" name="category" value={category} /> : null}
-          {page > 1 ? <input type="hidden" name="page" value={page} /> : null}
           <label>
             {market('q')}
             {/* Design 11 instant suggestions: the market name is the only

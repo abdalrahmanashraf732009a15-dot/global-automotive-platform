@@ -78,6 +78,11 @@ export function SearchAutocomplete({
   keyboardHintsLabel?: string;
 }) {
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  /* Recent searches are scoped: a parts query («بوجيهات») must not surface
+     in the car search and run as an empty car query, or the reverse. */
+  const recentKey = id.includes('part')
+    ? 'vision-recent-searches:parts'
+    : 'vision-recent-searches:cars';
   const listId = `${id}-listbox-${reactId}`;
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState(defaultValue);
@@ -95,7 +100,7 @@ export function SearchAutocomplete({
   useEffect(() => {
     setHydrated(true);
     try {
-      const stored = JSON.parse(localStorage.getItem('vision-recent-searches') ?? '[]');
+      const stored = JSON.parse(localStorage.getItem(recentKey) ?? '[]');
       if (Array.isArray(stored))
         setRecent(
           stored
@@ -123,7 +128,7 @@ export function SearchAutocomplete({
         ...prev.filter((v) => foldSearchText(v.value) !== foldSearchText(clean)),
       ].slice(0, 6);
       try {
-        localStorage.setItem('vision-recent-searches', JSON.stringify(next));
+        localStorage.setItem(recentKey, JSON.stringify(next));
       } catch {
         /* ignore */
       }
@@ -135,7 +140,7 @@ export function SearchAutocomplete({
     setRecent((prev) => {
       const next = prev.filter((v) => foldSearchText(v.value) !== foldSearchText(entryValue));
       try {
-        localStorage.setItem('vision-recent-searches', JSON.stringify(next));
+        localStorage.setItem(recentKey, JSON.stringify(next));
       } catch {
         /* ignore */
       }
@@ -146,7 +151,7 @@ export function SearchAutocomplete({
   function clearRecent() {
     setRecent([]);
     try {
-      localStorage.removeItem('vision-recent-searches');
+      localStorage.removeItem(recentKey);
     } catch {
       /* ignore */
     }

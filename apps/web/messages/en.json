@@ -864,7 +864,12 @@
       "notes": "Dealer notes",
       "otherFitments": "Other fitments as written by the dealer",
       "guidedFields": "Guided fields",
-      "unreviewedFitment": "Unreviewed — dealer claim"
+      "unreviewedFitment": "Unreviewed — dealer claim",
+      "countryOfOrigin": "Country of origin as written by the dealer",
+      "warranty": "Warranty as written by the dealer",
+      "deliveryNote": "Delivery note as written by the dealer",
+      "dealerDescription": "Dealer description as written",
+      "dealerAddress": "Dealer address as written"
     },
     "users": {
       "title": "Users",

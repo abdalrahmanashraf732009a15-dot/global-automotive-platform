@@ -1073,7 +1073,7 @@ export function CommunityFeed({
                           <button
                             type="button"
                             className="cm-post-delete"
-                            disabled={busyId === post.id}
+                            disabled={Boolean(busyId)}
                             onClick={() => void deletePhoto(post)}
                           >
                             {L.communityDeletePhoto}
@@ -1082,7 +1082,7 @@ export function CommunityFeed({
                         <button
                           type="button"
                           className="cm-post-delete"
-                          disabled={busyId === post.id}
+                          disabled={Boolean(busyId)}
                           onClick={() => {
                             if (
                               !L.communityDeleteConfirm ||
@@ -1162,7 +1162,7 @@ export function CommunityFeed({
                       <button
                         type="submit"
                         className="btn primary"
-                        disabled={!reportReason.trim() || busyId === post.id}
+                        disabled={!reportReason.trim() || Boolean(busyId)}
                       >
                         {L.communitySend}
                       </button>
@@ -1174,7 +1174,7 @@ export function CommunityFeed({
                       type="button"
                       aria-pressed={liked}
                       className={liked ? 'is-on' : ''}
-                      disabled={busyId === post.id || (liked && !viewerEnabled)}
+                      disabled={Boolean(busyId) || (liked && !viewerEnabled)}
                       onClick={() => void act(post, 'like')}
                     >
                       {L.communityLike}
@@ -1195,7 +1195,7 @@ export function CommunityFeed({
                       type="button"
                       aria-pressed={saved}
                       className={saved ? 'is-on' : ''}
-                      disabled={busyId === post.id || (saved && !viewerEnabled)}
+                      disabled={Boolean(busyId) || (saved && !viewerEnabled)}
                       onClick={() => void act(post, 'save')}
                     >
                       {saved ? L.communitySaved : L.communitySave}
@@ -1290,7 +1290,7 @@ export function CommunityFeed({
                         <button
                           type="submit"
                           className="btn primary"
-                          disabled={!(commentTexts[post.id] ?? '').trim() || busyId === post.id}
+                          disabled={!(commentTexts[post.id] ?? '').trim() || Boolean(busyId)}
                         >
                           {L.communitySend}
                         </button>

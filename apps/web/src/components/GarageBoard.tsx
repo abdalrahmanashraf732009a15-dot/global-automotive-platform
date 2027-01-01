@@ -389,13 +389,12 @@ export function GarageBoard({
         ))}
       </ul>
 
-      <div className="gtabs" role="tablist" aria-label={L.tabAll}>
+      <div className="gtabs" aria-label={L.tabAll}>
         {tabs.map(([key, label]) => (
           <button
             key={key}
             type="button"
-            role="tab"
-            aria-selected={tab === key}
+            aria-pressed={tab === key}
             className={tab === key ? 'gtab on' : 'gtab'}
             onClick={() => setTab(key)}
           >

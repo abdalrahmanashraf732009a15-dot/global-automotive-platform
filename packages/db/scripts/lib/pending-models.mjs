@@ -263,9 +263,19 @@ export function isPendingModelAr(brand, modelAr) {
     const brandMatches =
       brandLatin === makeKey ||
       canonical === makeKey ||
+      brandMatchesPending(brand, makeKey) ||
       brandNames.some((name) => arabicKey(name) === brandAr);
     if (!brandMatches) continue;
-    if (modelNames.some((name) => modelKey.startsWith(arabicKey(name)))) return true;
+    if (
+      modelNames.some(
+        (name) =>
+          modelKey.startsWith(arabicKey(name)) ||
+          modelKey.startsWith('الجديده' + arabicKey(name)) ||
+          modelKey.startsWith('الجديد' + arabicKey(name)) ||
+          (/^\d{4}/.test(modelKey) && modelKey.slice(4).startsWith(arabicKey(name))),
+      )
+    )
+      return true;
   }
   return false;
 }
@@ -280,6 +290,49 @@ const PENDING_TOKEN_LISTS = PENDING_MODELS.map(([make, model]) => ({
   model: tokens(model),
 }));
 
+/* A parent-company prefix in the brand field («Dodge Ram», «GM
+   Chevrolet») is still that brand: the held brand as the trailing
+   token sequence (or glued on the end) matches, so the parent spelling
+   cannot seed the held model under a second brand. */
+export function brandMatchesPending(make, pendingMakeKey) {
+  const makeTokens = tokens(make).filter((token) => !CORPORATE.has(token));
+  const makeKey = knownBrandKey(make) || foldBrandAlias(makeTokens.join(''));
+  if (makeKey === pendingMakeKey) return true;
+  for (const [makeName] of PENDING_MODELS) {
+    if (foldBrandAlias(tokens(makeName).join('')) !== pendingMakeKey) continue;
+    for (const variant of brandPrefixVariants(makeName)) {
+      const variantTokens = tokens(variant).filter((token) => !CORPORATE.has(token));
+      if (
+        variantTokens.length &&
+        makeTokens.length > variantTokens.length &&
+        variantTokens.every(
+          (token, i) => makeTokens[makeTokens.length - variantTokens.length + i] === token,
+        )
+      )
+        return true;
+      const variantJoined = variantTokens.join('');
+      const makeJoined = makeTokens.join('');
+      if (
+        variantJoined.length >= 3 &&
+        makeJoined.length > variantJoined.length &&
+        makeJoined.endsWith(variantJoined)
+      )
+        return true;
+    }
+  }
+  return false;
+}
+
+/* A qualifier before the held name («New Optra», «2024 Optra») is the
+   held model with a marketing/year prefix, exactly like a suffix. */
+const MODEL_QUALIFIERS = new Set(['new', 'all', 'next', 'generation', 'gen', 'my']);
+function stripModelQualifiers(modelTokens) {
+  let rest = modelTokens;
+  while (rest.length > 1 && (MODEL_QUALIFIERS.has(rest[0]) || /^(19|20)\d{2}$/.test(rest[0])))
+    rest = rest.slice(1);
+  return rest;
+}
+
 /**
  * True when a brandless name is one of the held model names, in either
  * script («Optra», «أوبترا», «Van», slug «optra»). A bare name carries
@@ -289,7 +342,7 @@ const PENDING_TOKEN_LISTS = PENDING_MODELS.map(([make, model]) => ({
  * is isPendingModel's job.
  */
 export function isPendingBareModel(value) {
-  const joined = tokens(value).join('');
+  const joined = stripModelQualifiers(tokens(value)).join('');
   const ar = arabicKey(value);
   if (!joined && !ar) return false;
   for (const pending of PENDING_TOKEN_LISTS) {
@@ -382,7 +435,7 @@ export function isPendingModel(make, model, trim) {
         foldBrandAlias(makeTokens.filter((token) => !CORPORATE.has(token)).join(''));
       const combinedJoined = [...modelTokens, ...tokens(trim)].join('');
       for (const pending of PENDING_TOKEN_LISTS) {
-        if (pending.make !== makeKeyForTrim) continue;
+        if (!brandMatchesPending(make, pending.make)) continue;
         if (combinedJoined.startsWith(pending.model.join(''))) return true;
       }
     }
@@ -398,11 +451,28 @@ export function isPendingModel(make, model, trim) {
   const rawModelTokens = tokens(model);
   const modelTokens = stripBrandPrefixTokens(rawModelTokens, make, tokens);
   for (const pending of PENDING_TOKEN_LISTS) {
-    if (pending.make !== makeKey) continue;
+    if (!brandMatchesPending(make, pending.make)) continue;
     const pendingJoined = pending.model.join('');
     /* A suffix glued on without a separator («OptraLS», «ASX2024»,
-       «ContinentalGT») is the same held model as the spaced spelling. */
-    const joined = modelTokens.join('');
+       «ContinentalGT») is the same held model as the spaced spelling,
+       and so is a qualifier glued in front («NewOptra», «2024Optra»). */
+    const joined = stripModelQualifiers(modelTokens).join('');
+    if (joined === pendingJoined) return true;
+    if (
+      joined !== modelTokens.join('') &&
+      (joined === pendingJoined || joined.startsWith(pendingJoined))
+    )
+      return true;
+    const rawJoinedAll = modelTokens.join('');
+    if (
+      rawJoinedAll.length > pendingJoined.length &&
+      rawJoinedAll.endsWith(pendingJoined) &&
+      /^(new|allnew|nextgen|my)?(19|20)?\d{0,4}$/.test(
+        rawJoinedAll.slice(0, -pendingJoined.length),
+      ) &&
+      rawJoinedAll.slice(0, -pendingJoined.length) !== ''
+    )
+      return true;
     if (joined.length > pendingJoined.length && joined.startsWith(pendingJoined)) return true;
     /* A brand prefix glued to the held name («ChevroletOptra»,
        «ChevyOptra», «RamVan») holds too — checked only against the

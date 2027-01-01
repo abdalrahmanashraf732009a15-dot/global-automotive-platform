@@ -10,6 +10,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { getPartOffer, listPartTypes } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
+import { whatsappNumber } from '@/lib/phone';
 
 export async function generateMetadata({
   params,
@@ -104,7 +105,11 @@ export default async function PartOfferPage({
         <h1>{s(o.market_name)}</h1>
         <ShareButton title={s(o.market_name) ?? ''} />
         <p>
-          {[s(o.manufacturer), s(o.part_model), o.condition === 'used' ? t('used') : t('new')]
+          {[
+            s(o.manufacturer),
+            s(o.part_model),
+            o.condition === 'used' ? t('used') : o.condition === 'new' ? t('new') : null,
+          ]
             .filter(Boolean)
             .join(' · ')}{' '}
           · {t('completeness', { score: Number(o.completeness ?? 0) })}
@@ -118,8 +123,10 @@ export default async function PartOfferPage({
           {o.pickup_available ? ` · ${t('pickup')}` : ''}
           {o.delivery_available ? ` · ${t('delivery')}` : ''}
           {s(o.quantity) ? ` · ${t('quantity')}: ${s(o.quantity)}` : ''}
-          {s(o.warranty) ? ` · ${t('warranty')}: ${s(o.warranty)}` : ''}
-          {s(o.delivery_note) ? ` · ${t('deliveryNote')}: ${s(o.delivery_note)}` : ''}
+          {s(o.warranty) ? ` · ${t('warranty')} (${t('trustDealerClaim')}): ${s(o.warranty)}` : ''}
+          {s(o.delivery_note)
+            ? ` · ${t('deliveryNote')} (${t('trustDealerClaim')}): ${s(o.delivery_note)}`
+            : ''}
         </p>
         {s(o.expires_at) ? (
           <p>
@@ -247,7 +254,9 @@ export default async function PartOfferPage({
           ) : null}
           {s(o.country_of_origin) ? (
             <>
-              <dt>{t('countryOfOrigin')}</dt>
+              <dt>
+                {t('countryOfOrigin')} ({t('trustDealerClaim')})
+              </dt>
               <dd>{s(o.country_of_origin)}</dd>
             </>
           ) : null}
@@ -350,7 +359,7 @@ export default async function PartOfferPage({
           {s(o.contact_whatsapp) || s(o.dealer_whatsapp) ? (
             <p>
               <a
-                href={`https://wa.me/${String(o.contact_whatsapp ?? o.dealer_whatsapp).replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+                href={`https://wa.me/${whatsappNumber(String(o.contact_whatsapp ?? o.dealer_whatsapp))}?text=${encodeURIComponent(
                   `${s(o.market_name) ?? ''} ${s(o.manufacturer) ?? ''} ${s(o.manufacturer_number) ?? s(o.oem_number) ?? ''}`.trim(),
                 )}`}
               >

@@ -69,6 +69,7 @@ export function SellPartForm({
   // Per-photo upload/delete state: a photo action must never fail silently.
   const [photoBusy, setPhotoBusy] = useState<number | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [apiError, setApiError] = useState<string | null>(null);
   const [photoNotice, setPhotoNotice] = useState<string | null>(null);
   const [condition, setCondition] = useState<'new' | 'used'>('new');
   const [step, setStep] = useState(0);
@@ -245,7 +246,12 @@ export function SellPartForm({
           description: get('dealerDescription') || undefined,
         }),
       });
-      if (!dealer.ok) throw new Error('dealer');
+      if (!dealer.ok) {
+        const body = (await dealer.json().catch(() => null)) as { message?: unknown } | null;
+        throw new Error(
+          typeof body?.message === 'string' && body.message ? body.message : 'dealer',
+        );
+      }
       const offer = await fetch('/api/part-offers/offer', {
         method: 'POST',
         headers,
@@ -298,15 +304,51 @@ export function SellPartForm({
           saveAsDraft,
         }),
       });
-      if (!offer.ok) throw new Error('offer');
+      if (!offer.ok) {
+        /* The API names the refusal (validation, duplicate, incomplete
+           details); swallowing it into a sign-in message misleads. */
+        const body = (await offer.json().catch(() => null)) as {
+          details?: unknown;
+          message?: unknown;
+        } | null;
+        const details = Array.isArray(body?.details)
+          ? body.details.filter((d): d is string => typeof d === 'string')
+          : [];
+        throw new Error(
+          details.length
+            ? details.join('، ')
+            : typeof body?.message === 'string' && body.message
+              ? body.message
+              : 'offer',
+        );
+      }
       setState(saveAsDraft ? 'draft' : 'review');
-    } catch {
+    } catch (error) {
+      setApiError(
+        error instanceof Error && error.message !== 'dealer' && error.message !== 'offer'
+          ? error.message
+          : null,
+      );
       setState('error');
     }
   }
 
   return (
-    <form ref={formRef} noValidate className="market-sell-form" onSubmit={(e) => submit(e, false)}>
+    <form
+      ref={formRef}
+      noValidate
+      className="market-sell-form"
+      onSubmit={(e) => {
+        /* Enter in a field must advance the steps, not submit for review
+           from step one and skip the photos/review the design requires. */
+        if (step < 2) {
+          e.preventDefault();
+          goNext();
+          return;
+        }
+        void submit(e, false);
+      }}
+    >
       <ol aria-label={t('sellTitle')}>
         {[t('stepInfo'), t('stepPhotosPrice'), t('stepReview')].map((label, i) => (
           <li key={label} aria-current={step === i ? 'step' : undefined}>
@@ -318,8 +360,14 @@ export function SellPartForm({
         <legend>{t('dealerProfile')}</legend>
         {field(t('dealerName'), 'dealerName', true)}
         {field(t('dealerCity'), 'dealerCity')}
-        {field(t('dealerPhone'), 'dealerPhone')}
-        {field(t('dealerWhatsapp'), 'dealerWhatsapp')}
+        {field(t('dealerPhone'), 'dealerPhone', false, 'tel', {
+          inputMode: 'tel',
+          autoComplete: 'tel',
+        })}
+        {field(t('dealerWhatsapp'), 'dealerWhatsapp', false, 'tel', {
+          inputMode: 'tel',
+          autoComplete: 'tel',
+        })}
         {field(t('dealerAddress'), 'dealerAddress')}
         {field(t('dealerDescription'), 'dealerDescription')}
       </fieldset>
@@ -630,8 +678,14 @@ export function SellPartForm({
         </label>
         {field(t('deliveryNote'), 'deliveryNote')}
         {field(t('warranty'), 'warranty')}
-        {field(t('contactPhone'), 'contactPhone', true)}
-        {field(t('contactWhatsapp'), 'contactWhatsapp')}
+        {field(t('contactPhone'), 'contactPhone', true, 'tel', {
+          inputMode: 'tel',
+          autoComplete: 'tel',
+        })}
+        {field(t('contactWhatsapp'), 'contactWhatsapp', false, 'tel', {
+          inputMode: 'tel',
+          autoComplete: 'tel',
+        })}
       </fieldset>
 
       <section data-sell-step="2" hidden={step !== 2}>
@@ -792,7 +846,7 @@ export function SellPartForm({
           {photoError}
         </p>
       ) : null}
-      {state === 'error' ? <p role="alert">{t('submitError')}</p> : null}
+      {state === 'error' ? <p role="alert">{apiError ?? t('submitError')}</p> : null}
     </form>
   );
 }

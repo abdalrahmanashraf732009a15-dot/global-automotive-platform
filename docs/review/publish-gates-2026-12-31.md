@@ -1334,3 +1334,35 @@ visual/moderation preview, the actual 595 export, partial designs
 09/10/15, absent designs 02/13, newsletter ownership proof, fitment
 staging provenance, and reviewer merge/publish approval. No batch 184,
 no pending-ten import, no merge/publish.
+
+Next batch (after `a01e4a76`): dealer-written country/warranty/delivery
+note and dealer description/address are shown to the reviewer labelled
+«غير مراجع — ادعاء تاجر» and labelled as dealer claims in public, so a
+compatibility claim cannot hide in free text; completeness is recomputed
+at approval and at «لسه متوفرة» renewal with guided fields counting only
+for a qualified creator or the seller, so stale points stop ranking.
+Approved designs: direct compare visit seeds from the tray instead of
+wiping it (10); studio viewer opens the chosen coupe/SUV (14/15); Enter
+in the sell flow advances a step instead of submitting, API refusal
+reasons surface, phone fields are tel inputs (04); parts search resets
+to page one (11); WhatsApp links normalise Egyptian local numbers and
+unknown condition is no longer shown as new (05/07); community actions
+disable consistently while busy (08/09); moderation confirmation shows
+the content/author and list loads are sequence-guarded (16); recent
+searches are scoped cars vs parts (11); offline retry disabled while
+offline (12); incomplete tab roles removed in catalogue/garage (01/10).
+Identity: held ten hold under parent-company brand prefixes («Dodge
+Ram», «GM Chevrolet») and qualifier prefixes («New Optra», «2024
+Optra»); pool holds nameAr full names, model+trim and alias slugs;
+cars-pass holds alias slugs; a record resolving through an alias onto
+a held row is refused as pending in lookup, cars-pass and manufacturer
+seeding. The 595 export carries Arabic model names from translations,
+binds the document to a database-instance fingerprint, refuses an
+absent migration record claiming production or a non-legacy counting
+chain, and treats «New Corolla»/«Corolla» as one identity. Still open:
+exact-head CI, publishing settings and client-IP edge behaviour,
+production facts, migrations 0055-0073, GLB disposition,
+visual/moderation preview, the actual 595 export, partial designs
+09/10/15, absent designs 02/13, newsletter ownership proof, fitment
+staging provenance, and reviewer merge/publish approval. No batch 184,
+no pending-ten import, no merge/publish.

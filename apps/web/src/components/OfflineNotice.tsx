@@ -48,7 +48,7 @@ export function OfflineNotice({ message, retryLabel }: { message: string; retryL
         <path d="M3 3l18 18" />
       </svg>
       <span>{message}</span>
-      <button type="button" onClick={() => window.location.reload()}>
+      <button type="button" disabled={offline} onClick={() => window.location.reload()}>
         {retryLabel}
       </button>
     </div>

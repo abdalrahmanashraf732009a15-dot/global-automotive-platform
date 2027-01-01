@@ -15,6 +15,7 @@
 
 import {
   gluedBrandRest,
+  isPendingModel,
   stripBrandPrefixTokens,
 } from '../../packages/db/scripts/lib/pending-models.mjs';
 
@@ -151,6 +152,18 @@ export function resolveModelLookup(brandId, name, aliases, rows, brandName) {
     ),
   ];
   if (candidateIds.length === 1) {
+    /* The resolved row itself is checked, not only the record's fields:
+       a record naming «Cruze» that resolves through an alias onto the
+       held Optra row must not write configurations under it. */
+    const row = rows.find((r) => r.id === candidateIds[0]);
+    const resolvedBrand = brandName ?? row?.brand_name ?? row?.brandName;
+    if (
+      row &&
+      resolvedBrand &&
+      [row.name, ...(row.aliases ?? [])].some((value) => isPendingModel(resolvedBrand, value))
+    ) {
+      return { kind: 'pending', modelId: candidateIds[0], normalizedName };
+    }
     return { kind: 'found', modelId: candidateIds[0] };
   }
   if (candidateIds.length === 0) {
@@ -182,18 +195,22 @@ export async function lookupModel(client, brandId, name, aliases = [], brandName
   );
   const { rows } = aliasesTable.rows[0]?.present
     ? await client.query(
-        `SELECT m.id, m.name,
+        `SELECT m.id, m.name, b.name AS brand_name,
                 COALESCE(array_agg(a.alias_name) FILTER (WHERE a.alias_name IS NOT NULL), ARRAY[]::text[])
                   || COALESCE(array_agg(a.alias_name_ar) FILTER (WHERE a.alias_name_ar IS NOT NULL), ARRAY[]::text[])
                   AS aliases
            FROM vehicle_models m
-           LEFT JOIN model_aliases a
+           JOIN brands b ON b.id = m.brand_id
+          LEFT JOIN model_aliases a
              ON a.model_id = m.id AND a.brand_id = $1 AND a.status = 'active'
           WHERE m.brand_id = $1
-          GROUP BY m.id, m.name`,
+          GROUP BY m.id, m.name, b.name`,
         [brandId],
       )
-    : await client.query('SELECT id, name FROM vehicle_models WHERE brand_id = $1', [brandId]);
+    : await client.query(
+        `SELECT m.id, m.name, b.name AS brand_name FROM vehicle_models m JOIN brands b ON b.id = m.brand_id WHERE m.brand_id = $1`,
+        [brandId],
+      );
   return resolveModelLookup(brandId, name, aliases, rows, brandName);
 }
 
@@ -206,6 +223,9 @@ export async function lookupModel(client, brandId, name, aliases = [], brandName
 export function describeLookupRefusal(lookup) {
   if (lookup.kind === 'found') {
     throw new Error('describeLookupRefusal: the lookup found a row, there is nothing to refuse');
+  }
+  if (lookup.kind === 'pending') {
+    return `vehicle_models: "${lookup.normalizedName}" resolves to a model held pending live-595 identity resolution: refused, nothing linked`;
   }
   if (lookup.kind === 'miss') {
     return `vehicle_models: no row named "${lookup.normalizedName}" under brand ${lookup.brandId}: refused, nothing created`;

@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
 import { photoDisplayUrl } from '@/lib/photo-url';
@@ -80,13 +80,19 @@ export function ModerationAdmin() {
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  /* Sequence guards: a slow older response must not overwrite the
+     filter/page the moderator just chose. */
+  const loadSeq = useRef(0);
+  const reportsSeq = useRef(0);
   const load = useCallback(async () => {
+    const seq = ++loadSeq.current;
     setError(null);
     const q = new URLSearchParams({ page: String(page), pageSize: '25' });
     if (type) q.set('type', type);
     if (status) q.set('status', status);
     try {
       const res = await api(`moderation/items?${q}`);
+      if (seq !== loadSeq.current) return;
       if (res.status === 403) return setError('forbidden');
       if (!res.ok) return setError('load');
       const body = (await res.json()) as { total: number; items: Item[] };
@@ -98,6 +104,7 @@ export function ModerationAdmin() {
       }
       setData(body);
     } catch {
+      if (seq !== loadSeq.current) return;
       /* A network failure is a load error with a retry, not a skeleton
          that spins forever on an unhandled rejection. */
       setError('load');
@@ -105,12 +112,14 @@ export function ModerationAdmin() {
   }, [page, type, status]);
 
   const loadReports = useCallback(async () => {
+    const seq = ++reportsSeq.current;
     try {
       /* Reports past the first 25 must stay reachable: the API already
          pages and returns total, the queue just has to ask. */
       const res = await api(
         `moderation/reports?status=${reportsStatus}&page=${reportsPage}&pageSize=25`,
       );
+      if (seq !== reportsSeq.current) return;
       if (res.ok) {
         const body = (await res.json()) as { items: Report[]; total: number };
         if (body.items.length === 0 && body.total > 0 && reportsPage > 1) {
@@ -127,6 +136,7 @@ export function ModerationAdmin() {
         setReportsError(true);
       }
     } catch {
+      if (seq !== reportsSeq.current) return;
       setReports(null);
       setReportsError(true);
     }
@@ -605,6 +615,29 @@ export function ModerationAdmin() {
         {action ? (
           <div>
             {actionError ? <Alert tone="error">{actionError}</Alert> : null}
+            {/* The moderator confirms against the content itself, not a
+                bare action name after the detail modal closed. */}
+            {action.kind === 'item' ? (
+              <div>
+                {action.item.title ? <h3>{action.item.title}</h3> : null}
+                {action.item.body ? (
+                  <p style={{ whiteSpace: 'pre-wrap' }}>{action.item.body}</p>
+                ) : null}
+                <p>
+                  {t('author' as never)}: <span dir="ltr">{action.item.author_id}</span>
+                </p>
+              </div>
+            ) : (
+              <div>
+                {action.report.post_title ? <h3>{action.report.post_title}</h3> : null}
+                {action.report.post_body ? (
+                  <p style={{ whiteSpace: 'pre-wrap' }}>{action.report.post_body}</p>
+                ) : null}
+                <p>
+                  {t('author' as never)}: <span dir="ltr">{action.report.post_author_id}</span>
+                </p>
+              </div>
+            )}
             <p>
               {action.kind === 'item'
                 ? t('reasonRequired' as never)

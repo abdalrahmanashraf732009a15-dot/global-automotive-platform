@@ -350,7 +350,7 @@ export function StudioApproved({
       >
         {viewer ? (
           <div data-studio-viewer="1" className="studio-approved-viewer">
-            <StudioViewer labels={viewerLabels} />
+            <StudioViewer labels={viewerLabels} initialModel={model === 'suv' ? 'suv' : 'coupe'} />
           </div>
         ) : cabinStage ? (
           <CabinArt chosen={chosen} customColors={customColors} />

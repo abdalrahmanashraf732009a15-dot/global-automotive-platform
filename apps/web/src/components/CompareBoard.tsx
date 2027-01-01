@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
@@ -154,10 +154,35 @@ export function CompareBoard({
       .filter((id) => items.some((item) => item.id === id))
       .slice(0, MAX_CARS),
   );
+  /* A direct visit with no ?ids= must not wipe the catalogue/garage tray:
+     seed from the stored tray once, and only write back after that. */
+  const seededFromTray = useRef(false);
+  useEffect(() => {
+    if (seededFromTray.current) return;
+    seededFromTray.current = true;
+    if (initialPicked?.length) return;
+    try {
+      const stored = JSON.parse(window.sessionStorage.getItem('vision:compare-tray') ?? '[]');
+      const ids = (Array.isArray(stored) ? stored : [])
+        .map((entry) => (entry && typeof entry === 'object' ? entry.id : null))
+        .filter((id): id is string => typeof id === 'string' && items.some((i) => i.id === id))
+        .slice(0, MAX_CARS);
+      if (ids.length) setPicked(ids);
+    } catch {
+      /* storage unavailable: board starts empty as before */
+    }
+  }, []);
   /* The address carries the selection, so reload, share and the copied link
      all reproduce the board the visitor built. replaceState, not a
      navigation: picking a car must not refetch the catalogue. */
+  const traySeedPending = useRef(!initialPicked?.length);
   useEffect(() => {
+    /* First write after a direct visit would erase the tray the seed
+       effect just read; skip it, the seeded selection writes next. */
+    if (traySeedPending.current) {
+      traySeedPending.current = false;
+      if (!picked.length) return;
+    }
     window.history.replaceState(null, '', compareHref(locale, picked));
     /* The catalogue/garage tray (design 10) is the same selection: writing
        it here keeps a removal or addition on this board from leaving a

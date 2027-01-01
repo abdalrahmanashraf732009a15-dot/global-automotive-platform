@@ -864,7 +864,12 @@
       "notes": "ملاحظات التاجر",
       "otherFitments": "تركيبات أخرى كما كتبها التاجر",
       "guidedFields": "الخانات الموجهة",
-      "unreviewedFitment": "غير مراجع — ادعاء تاجر"
+      "unreviewedFitment": "غير مراجع — ادعاء تاجر",
+      "countryOfOrigin": "بلد الصنع كما كتبه التاجر",
+      "warranty": "الضمان كما كتبه التاجر",
+      "deliveryNote": "ملاحظة التوصيل كما كتبها التاجر",
+      "dealerDescription": "وصف التاجر كما كتبه",
+      "dealerAddress": "عنوان التاجر كما كتبه"
     },
     "users": {
       "title": "المستخدمون",

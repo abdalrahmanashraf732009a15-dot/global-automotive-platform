@@ -303,6 +303,12 @@ if (!databaseUrl) {
     );
   });
 
+  test('a record resolving through an alias onto a held row is refused as pending', () => {
+    const rows = [{ id: 'row-optra', name: 'Optra', aliases: ['Cruze'], brand_name: 'Chevrolet' }];
+    assert.equal(resolveModelLookup('brand-1', 'Cruze', [], rows, 'Chevrolet').kind, 'pending');
+    assert.equal(resolveModelLookup('brand-1', 'Cruze', [], rows).kind, 'pending');
+  });
+
   test('case, spacing, hyphens and NFKC do not decide a lookup', () => {
     assert.equal(normalizeModelName('  MERCEDES-BENZ  '), 'mercedes benz');
     assert.equal(normalizeModelName('C_Class'), 'c class');

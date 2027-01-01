@@ -152,9 +152,14 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
         if (isPendingModel(c.make, alias)) return true;
       } else if (alias && typeof alias === 'object' && !Array.isArray(alias)) {
         const aliasBrand = alias.brand ?? alias.brandSlug ?? alias.brand_slug ?? c.make;
-        const values = [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
-          (value) => value != null && String(value).trim() !== '',
-        );
+        const values = [
+          alias.name,
+          alias.nameAr,
+          alias.alias_name,
+          alias.alias_name_ar,
+          alias.slug,
+          alias.alias_slug,
+        ].filter((value) => value != null && String(value).trim() !== '');
         if (values.some((value) => isPendingModel(aliasBrand, value))) return true;
       }
     }

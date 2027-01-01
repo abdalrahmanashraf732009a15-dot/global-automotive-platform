@@ -8,6 +8,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { getPartDealer } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
+import { whatsappNumber } from '@/lib/phone';
 
 export async function generateMetadata({
   params,
@@ -87,7 +88,7 @@ export default async function PartDealerPage({
             <>
               {' · '}
               {t('contactWhatsapp')}:{' '}
-              <a dir="ltr" href={`https://wa.me/${String(d.whatsapp).replace(/[^0-9]/g, '')}`}>
+              <a dir="ltr" href={`https://wa.me/${whatsappNumber(String(d.whatsapp))}`}>
                 {s(d.whatsapp)}
               </a>
             </>
@@ -96,7 +97,11 @@ export default async function PartDealerPage({
         {s(d.created_at) ? (
           <p>{t('memberSince', { year: new Date(String(d.created_at)).getFullYear() })}</p>
         ) : null}
-        {s(d.description) ? <p dir="auto">{s(d.description)}</p> : null}
+        {s(d.description) ? (
+          <p dir="auto">
+            {t('dealerDescription')} ({t('trustDealerClaim')}): {s(d.description)}
+          </p>
+        ) : null}
         <ShareButton title={s(d.display_name) ?? ''} />
       </section>
 
@@ -131,7 +136,12 @@ export default async function PartDealerPage({
                   {formatPriceAmount(offer.price_amount, locale)}{' '}
                   {s(offer.currency_code) === 'EGP' ? t('currencyEgp') : s(offer.currency_code)}
                 </strong>{' '}
-                · {s(offer.condition) === 'used' ? t('used') : t('new')} ·{' '}
+                {s(offer.condition) === 'used'
+                  ? ` · ${t('used')}`
+                  : s(offer.condition) === 'new'
+                    ? ` · ${t('new')}`
+                    : ''}{' '}
+                ·{' '}
                 {s(offer.expires_at)
                   ? `${t('expires', {
                       date: new Date(String(offer.expires_at)).toLocaleDateString(

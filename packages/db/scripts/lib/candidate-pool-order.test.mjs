@@ -589,3 +589,16 @@ test('a non-text alias brand refuses instead of escaping the pending hold', () =
     /alias brand must be a non-empty name/,
   );
 });
+
+test('pool identity fields cannot smuggle a held model', () => {
+  for (const held of [
+    candidate('Corolla', dims(), { brand: 'Toyota', nameAr: 'شيفروليه أوبترا' }),
+    candidate('Erga', dims(), { brand: 'Daihatsu', trim: 'J' }),
+    candidate('Cruze', dims(), {
+      brand: 'Chevrolet',
+      aliases: [{ name: 'Cruze', slug: 'optra' }],
+    }),
+  ]) {
+    assert.throws(() => orderCandidatePool([held], 1), /pending model candidate is held/);
+  }
+});

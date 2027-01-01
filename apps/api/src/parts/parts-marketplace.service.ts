@@ -1160,6 +1160,55 @@ export class PartsMarketplaceService implements OnModuleInit {
     return check.errors;
   }
 
+  /** Recompute completeness from stored data with today's qualification:
+      guided fields hidden from the buyer (creator no longer qualified)
+      must stop earning ranking points at approval/renewal, not keep the
+      score frozen at creation. */
+  private async storedCompleteness(
+    run: (sql: string, params: unknown[]) => Promise<Record<string, unknown>[]>,
+    offerId: string,
+  ): Promise<number> {
+    const rows = await run(
+      `SELECT o.price_amount, o.city, o.warranty, o.contact_phone,
+              d.part_type_code, d.market_name, d.manufacturer, d.part_model,
+              d.manufacturer_number, d.oem_number, d.alternate_numbers,
+              d.country_of_origin, d.manufacture_year, d.guided_fields,
+              d.created_by_seller_id, s.id AS seller_id,
+              ${qualifiedOtherFitmentsExpr('d.id', 'd.created_by_seller_id')}
+                AS creator_qualified,
+              COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
+                                        ORDER BY ph.sort_order)
+                          FROM part_offer_photos ph WHERE ph.offer_id = o.id),
+                       '[]'::json) AS photos
+         FROM part_offers o JOIN part_definitions d ON d.id = o.definition_id
+         JOIN sellers s ON s.id = o.seller_id
+        WHERE o.id = $1`,
+      [offerId],
+    );
+    const r = rows[0];
+    if (!r) return 0;
+    return completenessScore({
+      partTypeCode: String(r.part_type_code ?? ''),
+      marketName: r.market_name as string,
+      manufacturer: r.manufacturer as string,
+      partModel: r.part_model as string | null,
+      manufacturerNumber: r.manufacturer_number as string | null,
+      oemNumber: r.oem_number as string | null,
+      alternateNumbers: (r.alternate_numbers as string[] | null) ?? [],
+      countryOfOrigin: r.country_of_origin as string | null,
+      manufactureYear: r.manufacture_year as number | null,
+      guidedFields:
+        r.creator_qualified || r.created_by_seller_id === r.seller_id
+          ? ((r.guided_fields as Record<string, string> | null) ?? {})
+          : {},
+      photos: (r.photos as { kind: string; url: string }[]) ?? [],
+      priceAmount: r.price_amount === null ? null : Number(r.price_amount),
+      city: r.city as string,
+      warranty: r.warranty as string | null,
+      contactPhone: r.contact_phone as string,
+    } as Parameters<typeof completenessScore>[0]);
+  }
+
   async submitForReview(userId: string, offerId: string) {
     const gate = await this.moderation.gate(userId, 'offer');
     const offer = await this.ownOffer(userId, offerId);
@@ -1259,11 +1308,15 @@ export class PartsMarketplaceService implements OnModuleInit {
       };
     }
     const { lastConfirmedAt, expiresAt } = confirmAvailability();
+    const completeness = await this.storedCompleteness(
+      (sql, params) => this.db.query(sql, params),
+      offerId,
+    );
     const rows = await this.db.query(
-      `UPDATE part_offers SET last_confirmed_at = $2, expires_at = $3, updated_at = now()
+      `UPDATE part_offers SET last_confirmed_at = $2, expires_at = $3, completeness = $4, updated_at = now()
         WHERE id = $1 AND status = 'published' AND expires_at > now()
         RETURNING id, status, last_confirmed_at, expires_at`,
-      [offerId, lastConfirmedAt, expiresAt],
+      [offerId, lastConfirmedAt, expiresAt, completeness],
     );
     if (!rows[0])
       throw new BadRequestException('offer expired before availability could be confirmed');
@@ -1560,14 +1613,18 @@ export class PartsMarketplaceService implements OnModuleInit {
           }
         }
         const now = new Date();
+        const completeness = await this.storedCompleteness(
+          async (sql, params) => (await client.query(sql, params)).rows,
+          offerId,
+        );
         const updated = (
           await client.query(
             `UPDATE part_offers
                 SET status = 'published', published_at = $2, last_confirmed_at = $2,
                     expires_at = $3, reviewed_by = $4, reviewed_at = $2,
-                    review_note = $5, updated_at = now()
+                    review_note = $5, completeness = $6, updated_at = now()
               WHERE id = $1 RETURNING id, status, published_at, expires_at`,
-            [offerId, now, offerExpiresAt(now), reviewerId, dto.note ?? null],
+            [offerId, now, offerExpiresAt(now), reviewerId, dto.note ?? null, completeness],
           )
         ).rows;
         /* Raise exactly the selected claims. OEM-selected rows get OEM;
@@ -1673,6 +1730,7 @@ export class PartsMarketplaceService implements OnModuleInit {
   async dealerQueue() {
     return this.db.query(
       `SELECT s.id, s.slug, s.display_name, s.city, s.phone, s.whatsapp, s.status,
+              s.description, s.address,
               s.created_at,
               (SELECT up.level FROM user_penalties up
                 WHERE up.user_id = s.user_id

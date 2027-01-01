@@ -277,6 +277,11 @@ try {
         `vehicle_models: "${car.model}" matches multiple folded identities under ${car.make}; refusing to seed another`,
       );
     }
+    if (lookup.kind === 'pending') {
+      throw new Error(
+        `vehicle_models: "${car.model}" resolves to a model held pending live-595 identity resolution; refusing to seed or import around the hold`,
+      );
+    }
     if (lookup.kind === 'found') continue;
     const inserted = await client.query(
       `INSERT INTO vehicle_models (brand_id, name, slug)

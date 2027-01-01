@@ -127,6 +127,7 @@ test('expected counts and duplicate slugs hard-fail', () => {
     sourceLabel: 'production-db',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
   });
   assert.equal(document.counts.brands, 2);
   assert.equal(document.counts.brandsWithModels, 1);
@@ -296,6 +297,7 @@ test('export arguments are strict and provenance is recorded', () => {
     sourceLabel: 'live-catalogue',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
     migrationHead: '0067_example',
     appliedMigrations: ['0001_a', '0067_example'],
   });
@@ -303,6 +305,7 @@ test('export arguments are strict and provenance is recorded', () => {
     label: 'live-catalogue',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
   });
   assert.deepEqual(document.appliedMigrations, ['0001_a', '0067_example']);
 });
@@ -506,6 +509,7 @@ test('validation refuses missing provenance and inconsistent migrations', () => 
     commit: 'b'.repeat(40),
     appliedMigrations: ['0064_car_spec_nine_schema'],
     migrationHead: '0064_car_spec_nine_schema',
+    databaseFingerprint: 'b'.repeat(64),
   };
   const good = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', meta);
   assert.equal(validateLiveModelsExport(good), good);
@@ -638,6 +642,7 @@ test('brand split by case and same-model Arabic aliases are judged by identity',
       sourceLabel: 'production-db',
       environment: 'production',
       commit: 'a'.repeat(40),
+      databaseFingerprint: 'b'.repeat(64),
       migrationHead: '0064_car_spec_nine_schema',
       appliedMigrations: ['0064_car_spec_nine_schema'],
     },
@@ -671,6 +676,7 @@ test('identity folding, report text and enums are validated', () => {
     sourceLabel: 'production-db',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
   };
   const accented = buildLiveModelsExport(
     [
@@ -697,6 +703,7 @@ test('counting mode must agree with the applied migration record', () => {
     sourceLabel: 'production-db',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
   };
   const drifted = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z', {
     ...base,
@@ -778,6 +785,7 @@ test('same-model alias fields give one verdict in either order', () => {
       sourceLabel: 'live-catalogue',
       environment: 'production',
       commit: 'a'.repeat(40),
+      databaseFingerprint: 'b'.repeat(64),
       migrationHead: '0064_example',
       appliedMigrations: ['0064_example'],
     });
@@ -791,6 +799,7 @@ test('empty migration list and non-text identity fields refuse', () => {
       sourceLabel: 'live-catalogue',
       environment: 'production',
       commit: 'a'.repeat(40),
+      databaseFingerprint: 'b'.repeat(64),
       migrationHead: '0064_example',
       appliedMigrations: ['0064_example'],
     });
@@ -811,8 +820,10 @@ test('brand-prefixed model identity collides and prototype body styles count', (
     sourceLabel: 'production-db',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
     appliedMigrations: ['0064_car_spec_nine_schema'],
     migrationHead: '0064_car_spec_nine_schema',
+    databaseFingerprint: 'b'.repeat(64),
   };
   const prefixed = buildLiveModelsExport(
     [
@@ -887,8 +898,10 @@ test('real dotted migration names and corporate/full-name identity validate', ()
       sourceLabel: 'production-db',
       environment: 'production',
       commit: 'a'.repeat(40),
+      databaseFingerprint: 'b'.repeat(64),
       appliedMigrations,
       migrationHead: appliedMigrations.at(-1),
+      databaseFingerprint: 'b'.repeat(64),
     },
   );
   assert.equal(validateLiveModelsExport(document), document);
@@ -916,6 +929,7 @@ test('real dotted migration names and corporate/full-name identity validate', ()
       sourceLabel: 'production-db',
       environment: 'production',
       commit: 'a'.repeat(40),
+      databaseFingerprint: 'b'.repeat(64),
       appliedMigrations,
       migrationHead: appliedMigrations.at(-1),
     },
@@ -1005,6 +1019,7 @@ test('empty duplicate brand identity, placeholder and non-UUID refuse', () => {
     sourceLabel: 'production-db',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
   });
   assert.throws(() => validateLiveModelsExport(document), /brand identity collision/);
 
@@ -1028,6 +1043,7 @@ test('empty duplicate brand identity, placeholder and non-UUID refuse', () => {
     sourceLabel: 'production-db',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
   });
   badId.models[0].modelId = 'not-a-uuid';
   assert.throws(() => validateLiveModelsExport(badId), /modelId is not a UUID/);
@@ -1054,6 +1070,7 @@ test('Arabic placeholder identity and UUID case refuse', () => {
     sourceLabel: 'production-db',
     environment: 'production',
     commit: 'a'.repeat(40),
+    databaseFingerprint: 'b'.repeat(64),
   });
   const twin = structuredClone(document);
   twin.models.push({
@@ -1112,6 +1129,7 @@ test('deleting visibility or provenance fields refuses, never passes stripped', 
       sourceLabel: 'production-db',
       environment: 'production',
       commit: 'a'.repeat(40),
+      databaseFingerprint: 'b'.repeat(64),
     });
   assert.doesNotThrow(() => validateLiveModelsExport(base()));
   for (const mutate of [
@@ -1144,4 +1162,58 @@ test('deleting visibility or provenance fields refuses, never passes stripped', 
       ),
     /missing brand_active/,
   );
+});
+
+test('export carries Arabic identity, database fingerprint and honest chain proof', () => {
+  assert.match(LIVE_MODELS_QUERY, /public\.translations tr/);
+  assert.match(LIVE_MODELS_QUERY, /tr\.entity_type = 'vehicle_model'/);
+  const withArabic = buildLiveModelsExport(
+    [{ ...rows[0], name_ar_values: ['فيكستشر واحد'] }],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    {
+      brandSlugs: ['fixture'],
+      migrationHead: '0067_example',
+      appliedMigrations: ['0064_car_spec_nine_schema', '0067_example'],
+      sourceLabel: 'production-db',
+      environment: 'production',
+      commit: 'a'.repeat(40),
+      databaseFingerprint: 'b'.repeat(64),
+    },
+  );
+  assert.equal(withArabic.models[0].nameAr, 'فيكستشر واحد');
+  assert.equal(validateLiveModelsExport(withArabic), withArabic);
+
+  const unbound = structuredClone(withArabic);
+  unbound.source.databaseFingerprint = null;
+  assert.throws(() => validateLiveModelsExport(unbound), /databaseFingerprint missing/);
+
+  const unproven = structuredClone(withArabic);
+  unproven.appliedMigrations = null;
+  unproven.migrationHead = null;
+  assert.throws(() => validateLiveModelsExport(unproven), /appliedMigrations is absent/);
+
+  const qualified = buildLiveModelsExport(
+    [
+      { ...rows[0], model_name: 'Corolla', model_slug: 'corolla' },
+      {
+        ...rows[1],
+        model_name: 'New Corolla',
+        model_slug: 'new-corolla',
+        status: 'published',
+      },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    {
+      brandSlugs: ['fixture'],
+      migrationHead: '0067_example',
+      appliedMigrations: ['0064_car_spec_nine_schema', '0067_example'],
+      sourceLabel: 'production-db',
+      environment: 'production',
+      commit: 'a'.repeat(40),
+      databaseFingerprint: 'b'.repeat(64),
+    },
+  );
+  assert.throws(() => validateLiveModelsExport(qualified), /identity collision/);
 });

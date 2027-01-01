@@ -87,6 +87,8 @@ type Props = {
    * than showing two sets of controls for one renderer (WP46).
    */
   chrome?: boolean;
+  /** Body chosen in the studio chooser; the viewer must open on it. */
+  initialModel?: 'coupe' | 'suv';
   labels: {
     model: string;
     lod: string;
@@ -154,9 +156,9 @@ type MeasureData = {
   seconds: number;
 };
 
-export default function StudioViewer({ labels, chrome = true }: Props) {
+export default function StudioViewer({ labels, chrome = true, initialModel }: Props) {
   const mount = useRef<HTMLDivElement>(null);
-  const [model, setModel] = useState<ModelId>('coupe');
+  const [model, setModel] = useState<ModelId>(initialModel ?? 'coupe');
   /* The credit for the model on screen, from the licence register (order 068 §6): a model
      whose licence asks for attribution shows it beside the model, and a model with no
      register record shows nothing rather than an invented credit. */

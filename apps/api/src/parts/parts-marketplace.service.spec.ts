@@ -74,6 +74,7 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
         { url: 'https://example.test/c.jpg' },
       ],
       storedCompleteRow,
+      storedCompleteRow,
       (_sql, params) => [
         { id: 'offer-1', status: 'published', last_confirmed_at: params[1], expires_at: params[2] },
       ],
@@ -87,7 +88,8 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
     expect(ttlDays).toBeGreaterThan(29.9);
     expect(ttlDays).toBeLessThan(30.1);
     // The update itself refuses a row that expired or was swept mid-request.
-    expect(calls[5].sql).toContain("status = 'published' AND expires_at > now()");
+    expect(calls[6].sql).toContain("status = 'published' AND expires_at > now()");
+    expect(calls[6].sql).toContain('completeness = $4');
   });
 
   it('refuses renewal of a local-disk photo offer while upload is closed', async () => {
@@ -329,6 +331,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
       storedComplete,
       () => [{ url: '/part-offers/photos/parts/dealer-1/front.webp' }],
       () => [{ id: '11111111-1111-4111-8111-111111111111' }],
+      storedComplete,
       () => [{ id: 'offer-1', status: 'published' }],
       () => [{ id: '11111111-1111-4111-8111-111111111111' }],
       () => [{ n: '1' }],
@@ -359,6 +362,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'SELECT',
       'SELECT',
       'SELECT',
+      'SELECT',
       'UPDATE',
       'UPDATE',
       'SELECT',
@@ -374,7 +378,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(calls[2].sql).toContain('f.source_note_by_user_id = s.user_id');
     expect(calls[2].sql).toContain('cs.user_id = f.created_by_user_id');
     expect(calls[3].sql).toContain('SELECT url FROM part_offer_photos');
-    expect(calls[6].sql).toContain('UPDATE part_fitments');
+    expect(calls[7].sql).toContain('UPDATE part_fitments');
     /* Only the exact selected sourced fitment is raised; the rest stay «غير مراجع». */
     expect(calls[4].sql).toContain('id = ANY($2::uuid[])');
     expect(calls[4].sql).toContain('NOT is_exclusion OR NOT (id = ANY($3::uuid[]))');
@@ -385,17 +389,17 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(calls[4].sql).toContain('created_by_user_id <> $4::uuid');
     expect(calls[4].sql).toContain('source_note_by_user_id <> $4::uuid');
     expect(calls[4].params[3]).toBe('rev-1');
-    expect(calls[6].sql).toContain("trust_level = 'oem'");
-    expect(calls[6].sql).toContain('source_note IS NOT NULL');
-    expect(calls[6].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);
-    expect(calls[8].sql).toContain('INSERT INTO audit_logs');
-    expect(calls[8].params.slice(0, 4)).toEqual([
+    expect(calls[7].sql).toContain("trust_level = 'oem'");
+    expect(calls[7].sql).toContain('source_note IS NOT NULL');
+    expect(calls[7].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);
+    expect(calls[9].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[9].params.slice(0, 4)).toEqual([
       'rev-1',
       'parts.offer.approve',
       'part_offers',
       'offer-1',
     ]);
-    expect(JSON.parse(calls[8].params[4] as string)).toMatchObject({
+    expect(JSON.parse(calls[9].params[4] as string)).toMatchObject({
       before: 'in_review',
       after: 'published',
       trust_level: 'oem',

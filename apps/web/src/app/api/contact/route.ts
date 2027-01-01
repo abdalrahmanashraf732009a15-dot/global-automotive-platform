@@ -3,6 +3,7 @@ import { apiBase } from '@/lib/api-base';
 import { clientAddress } from '@/lib/client-ip';
 import { csrfOk } from '@/lib/server-auth';
 import { authorizedApiFetch } from '@/lib/api-trusted-source';
+import { FEATURES } from '@/lib/features';
 
 const base = apiBase;
 
@@ -22,6 +23,9 @@ const base = apiBase;
  * unchanged, so a 400 or a 429 arrives with its code and its validation details.
  */
 export async function POST(req: Request) {
+  /* Mirror the page/API kill switch in the proxy itself: a closed contact
+     surface must not forward just because the API env still has it open. */
+  if (!FEATURES.CONTACT) return NextResponse.json({ code: 'FEATURE_CLOSED' }, { status: 404 });
   if (!csrfOk(req)) return NextResponse.json({ code: 'CSRF' }, { status: 403 });
   const body = await req.text();
   const address = clientAddress(req.headers);

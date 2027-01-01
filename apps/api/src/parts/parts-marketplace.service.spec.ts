@@ -248,7 +248,7 @@ describe('expireStale (the scheduled sweep)', () => {
        qualifying EXISTS: an excluded OEM claim cannot lend its badge/rank
        to an offer that qualified through another reviewed fitment. */
     const trustRank = calls[0].sql.slice(
-      calls[0].sql.indexOf('COALESCE((SELECT max'),
+      calls[0].sql.indexOf('AS exact_number_match'),
       calls[0].sql.indexOf('AS trust_rank'),
     );
     expect(trustRank).toContain('AND NOT EXISTS (SELECT 1 FROM part_fitments e');
@@ -256,7 +256,7 @@ describe('expireStale (the scheduled sweep)', () => {
     expect(trustRank).toContain("e.trust_level IN ('reviewed', 'oem')");
     expect(trustRank).toContain('lower(e.car_brand) = lower(f.car_brand)');
     expect(trustRank).toContain('lower(e.car_model) = lower(f.car_model)');
-    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(4);
+    expect(calls[0].sql.match(/lower\(f\.car_brand\)/g)).toHaveLength(5);
   });
 });
 
@@ -552,6 +552,16 @@ describe('review decisions write audit_logs in the same transaction', () => {
     ).resolves.toMatchObject({ status: 'suspended' });
   });
 
+  it('approving a suspended dealer is not a silent unsuspension', async () => {
+    const { db, calls } = fakeDb([
+      () => [{ status: 'suspended', user_id: 'dealer-1', active_penalty: false }],
+    ]);
+    await expect(
+      new PartsMarketplaceService(db).reviewDealer('rev-1', 'seller-1', 'approve'),
+    ).rejects.toMatchObject({ response: { code: 'INVALID_TRANSITION' } });
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
+  });
+
   it('a missing dealer rolls back with no audit row', async () => {
     const { db, calls } = fakeDb([() => []]);
     const svc = new PartsMarketplaceService(db);
@@ -589,7 +599,8 @@ describe('admin parts queue (واجهة إدارة قطع): state/trust filters,
     expect(calls[2].params).toEqual(['published', null]);
     // The trust filter compares the same strongest-non-exclusion rank the
     // queue displays, so an exclusion alone cannot pass a trust filter.
-    expect(calls[1].sql).toContain('AND NOT f.is_exclusion), 1) = $2');
+    expect(calls[1].sql).toContain('e.is_exclusion AND NOT e.is_reference_only');
+    expect(calls[1].sql).toContain(') = $2');
   });
 
   it('admin detail reads an offer in any state, with fitments and photos', async () => {

@@ -407,35 +407,37 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <span>{ui('statBrands')}</span>
                 </span>
               </li>
-              <li>
-                <svg
-                  className="ico"
-                  viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M14.7 6.3a3.6 3.6 0 0 1 4.6 4.6l-8 8-3.4.6.6-3.4 8-8Z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="m4 20 4.5-4.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span>
-                  <b>{HERO_WORKSHOPS}</b>
-                  <span>{ui('statWorkshops')}</span>
-                </span>
-              </li>
+              {FEATURES.WORKSHOPS ? (
+                <li>
+                  <svg
+                    className="ico"
+                    viewBox="0 0 24 24"
+                    width={18}
+                    height={18}
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M14.7 6.3a3.6 3.6 0 0 1 4.6 4.6l-8 8-3.4.6.6-3.4 8-8Z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="m4 20 4.5-4.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span>
+                    <b>{HERO_WORKSHOPS}</b>
+                    <span>{ui('statWorkshops')}</span>
+                  </span>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>

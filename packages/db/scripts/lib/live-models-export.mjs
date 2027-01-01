@@ -344,12 +344,18 @@ export function validateLiveModelsExport(document, expected = {}) {
     ),
   };
   for (const [field, value] of Object.entries(recomputed)) {
-    if (document.counts[field] !== undefined && document.counts[field] !== value)
+    /* Counts are recomputed, never trusted — and never optional: a
+       document that simply deletes its counts must not pass matching. */
+    if (document.counts[field] === undefined)
+      throw new Error(`live export counts.${field} is required`);
+    if (document.counts[field] !== value)
       throw new Error(
         `live export counts.${field} ${document.counts[field]} does not match ${value} recomputed from rows`,
       );
   }
-  if (document.counts.brands !== undefined && document.counts.brands < recomputed.brandsWithModels)
+  if (document.counts.brands === undefined)
+    throw new Error('live export counts.brands is required');
+  if (document.counts.brands < recomputed.brandsWithModels)
     throw new Error(
       `live export counts.brands ${document.counts.brands} is below ${recomputed.brandsWithModels} brands with models`,
     );

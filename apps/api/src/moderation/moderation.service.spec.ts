@@ -203,6 +203,7 @@ describe('part-offer reports (بلاغات عروض)', () => {
     expect(out.status).toBe('open');
     expect(calls[0].sql).toContain("o.status = 'published'");
     expect(calls[0].sql).toContain("s.status = 'approved'");
+    expect(calls[0].sql).toContain('FROM user_penalties up');
     expect(calls[1].sql).toContain('INSERT INTO part_offer_reports');
   });
 

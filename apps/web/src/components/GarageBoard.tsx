@@ -317,6 +317,7 @@ export function GarageBoard({
     [L.statVehicles, data.counts.vehicles],
     [L.statBuilds, data.counts.builds],
     [L.statSaves, data.counts.communitySaves],
+    [L.statFavorites, data.counts.favorites],
   ];
   const tabs: [Tab, string][] = [
     ['all', L.tabAll],
@@ -500,11 +501,34 @@ export function GarageBoard({
             <h2 id="garage-compare-title">
               {L.compareTrayTitle} ({compareCars.length}/{MAX_COMPARE_CARS})
             </h2>
-            <p>
-              {compareCars.length
-                ? compareCars.map((v) => carName(v)).join(' · ')
-                : L.compareTrayEmpty}
-            </p>
+            {compareCars.length ? (
+              <ul className="catalogue-compare-chips">
+                {compareCars.map((v) => (
+                  <li key={v.vehicleConfigurationId}>
+                    <span dir="auto">{carName(v)}</span>
+                    <button
+                      type="button"
+                      className="catalogue-compare-chip"
+                      aria-label={`${L.compareRemove}: ${carName(v)}`}
+                      onClick={() =>
+                        setCompareIds((ids) => ids.filter((id) => id !== v.vehicleConfigurationId))
+                      }
+                    >
+                      ×
+                    </button>
+                  </li>
+                ))}
+                {Array.from({ length: MAX_COMPARE_CARS - compareCars.length }, (_, i) => (
+                  <li key={`empty-${i}`}>
+                    <Link className="catalogue-compare-chip" href={`/${locale}/cars`}>
+                      {L.compareAddCar}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>{L.compareTrayEmpty}</p>
+            )}
           </div>
           <div className="garage-actions">
             {compareCars.length ? (

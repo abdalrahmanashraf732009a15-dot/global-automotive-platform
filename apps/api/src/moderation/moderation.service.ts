@@ -296,7 +296,13 @@ export class ModerationService {
       `SELECT s.user_id AS seller_user_id
          FROM part_offers o JOIN sellers s ON s.id = o.seller_id
         WHERE o.id = $1 AND o.status = 'published' AND o.expires_at > now()
-          AND s.status = 'approved'`,
+          AND s.status = 'approved'
+          AND NOT EXISTS (SELECT 1 FROM user_penalties up
+                           WHERE up.user_id = s.user_id
+                             AND up.level IN ('suspend', 'ban')
+                             AND up.revoked_at IS NULL
+                             AND up.starts_at <= now()
+                             AND (up.expires_at IS NULL OR up.expires_at > now()))`,
       [offerId],
     );
     if (!offers[0]) throw new NotFoundException('offer not found');

@@ -57,7 +57,7 @@
         "power_hp": "95 PS",
         "engine.name": "1.3 litre four-cylinder 16-valve DOHC VVT engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-e (read 2026-12-31), Egypt-demand rank 175. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-e (read 2026-12-31), source-list rank 175. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -95,7 +95,7 @@
         "code": null,
         "displacement_cc": null,
         "displacement_l": 3.7,
-        "cylinders": null,
+        "cylinders": 6,
         "layout": null,
         "fuel_type": null,
         "hybrid": null
@@ -132,7 +132,7 @@
         "power_hp": "210 horsepower",
         "engine.name": "3.7-liter V-6 engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-e (read 2026-12-31), Egypt-demand rank 180. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-e (read 2026-12-31), source-list rank 180. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -150,7 +150,6 @@
         "market",
         "image",
         "engine.displacement_cc",
-        "engine.cylinders",
         "fuel_type",
         "torque_nm"
       ],
@@ -172,7 +171,7 @@
         "displacement_l": 3,
         "cylinders": 6,
         "layout": null,
-        "fuel_type": "electric",
+        "fuel_type": null,
         "hybrid": true
       },
       "power_hp": 429,
@@ -189,7 +188,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": "electric",
+      "fuel_type": null,
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -207,7 +206,7 @@
         "power_hp": "429 hp",
         "engine.name": "3.0L Inline-6 Turbo with 48-Volt Mild Hybrid system and Electric Auxiliary Compressor"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-e (read 2026-12-31), Egypt-demand rank 186. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-e (read 2026-12-31), source-list rank 186. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -225,6 +224,7 @@
         "market",
         "image",
         "engine.displacement_cc",
+        "fuel_type",
         "torque_nm"
       ],
       "catalogue_eligible": true
@@ -280,7 +280,7 @@
         "power_hp": "115ps",
         "engine.name": "Smartstream G1.5 gasoline"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-e (read 2026-12-31), Egypt-demand rank 194. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-e (read 2026-12-31), source-list rank 194. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",

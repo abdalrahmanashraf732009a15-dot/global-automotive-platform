@@ -5,6 +5,7 @@ import { BrandMark } from '@/components/BrandMark';
 import { SignInCard } from './SignInCard';
 import { publicRegistrationOpen } from '@/lib/surface-flags';
 import workshops from '@/data/workshops.json';
+import { FEATURES } from '@/lib/features';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -53,12 +54,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <em>{t('panelLine2')}</em>
         </h1>
         <p className="auth-lede">{t('panelLede')}</p>
-        <ul className="auth-stats">
-          <li>
-            <b dir="ltr">{workshopCount.toLocaleString('en-US')}</b>
-            <span>{t('statWorkshops')}</span>
-          </li>
-        </ul>
+        {FEATURES.WORKSHOPS ? (
+          <ul className="auth-stats">
+            <li>
+              <b dir="ltr">{workshopCount.toLocaleString('en-US')}</b>
+              <span>{t('statWorkshops')}</span>
+            </li>
+          </ul>
+        ) : null}
       </aside>
 
       <section className="auth-card" aria-labelledby="signin-title">

@@ -926,3 +926,33 @@ actual 595 export, partial designs 09/10/15, absent designs 02/13,
 newsletter ownership proof, fitment staging provenance, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `0701c4cc`): the trust badge/rank derivation is one
+shared expression, so a reviewed exclusion with overlapping scope vetoes
+the positive claim in no-car-filter search, sibling offers, the dealer
+page and the admin queue too — not only inside a car filter. Approving a
+suspended dealer is refused as an invalid transition instead of silently
+lifting the suspension, and reporting an offer now applies the same
+seller-penalty gate as every buyer read. Closed workshops/contact
+surfaces no longer leak their counts/categories through home, sign-in or
+services, and the contact proxy checks its own kill switch. Approved
+designs: the garage shows its real favorites count and removable
+compare chips with empty slots (10), and dealer-dashboard stat cards
+filter the list including expiring-soon (03). Manufacturer batches: a
+pure EV is electric and not hybrid, component «electric» states no fuel,
+negated electric motors and diesel-electric parse honestly, `Gas I4` /
+`V-6` / spelled inline cylinders state their figures, decimal-cc and
+cross-unit alternatives state no size, and converted batches were
+regenerated. Source gates refuse credential-shaped parameter values and
+bare/protocol-relative signed evidence; identity folding agrees on œ
+across engine/model lookup; the 595 validator requires its counts; a
+candidate alias declaring another brand collides under that brand; an
+over-long import source URL refuses instead of truncating provenance.
+Unreviewed compatibility still never displays as confirmed and never
+satisfies the buyer car filter, approval, completeness, or ranking.
+Still open: exact-head CI, publishing settings and client-IP edge
+behaviour, production facts, migrations 0055-0070, GLB disposition,
+visual/moderation preview, the actual 595 export, partial designs
+09/10/15, absent designs 02/13, newsletter ownership proof, fitment
+staging provenance, and reviewer merge/publish approval. No batch 184,
+no pending-ten import, no merge/publish.

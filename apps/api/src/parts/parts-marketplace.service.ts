@@ -58,6 +58,41 @@ const noActiveSellerPenalty = (userIdExpr: string) => `NOT EXISTS (
      AND up.starts_at <= now()
      AND (up.expires_at IS NULL OR up.expires_at > now()))`;
 
+/* Trust badge/rank derivation, shared by buyer search (with or without a
+   car filter), sibling offers, the dealer page and the admin queue. A
+   reviewed exclusion for the same brand/model with overlapping scope
+   vetoes the positive claim everywhere, not only inside a car filter:
+   an excluded OEM claim must not lend its badge or ranking anywhere.
+   Unreviewed dealer claims rank 1 and never raise trust. */
+const trustRankExpr = (definitionExpr: string, extraConds = '') => `COALESCE((
+  SELECT max(CASE f.trust_level WHEN 'oem' THEN 3 WHEN 'reviewed' THEN 2 ELSE 1 END)
+    FROM part_fitments f
+   WHERE f.definition_id = ${definitionExpr}
+     AND NOT f.is_reference_only AND NOT f.is_exclusion
+     ${extraConds}
+     AND NOT EXISTS (
+       SELECT 1 FROM part_fitments e
+        WHERE e.definition_id = f.definition_id
+          AND e.is_exclusion AND NOT e.is_reference_only
+          AND e.trust_level IN ('reviewed', 'oem')
+          AND lower(e.car_brand) = lower(f.car_brand)
+          AND lower(e.car_model) = lower(f.car_model)
+          AND (e.year_from IS NULL OR f.year_to IS NULL OR e.year_from <= f.year_to)
+          AND (e.year_to IS NULL OR f.year_from IS NULL OR e.year_to >= f.year_from)
+          AND (e.generation IS NULL OR btrim(e.generation) = ''
+               OR f.generation IS NULL OR btrim(f.generation) = ''
+               OR lower(btrim(e.generation)) = lower(btrim(f.generation)))
+          AND (e.engine IS NULL OR btrim(e.engine) = ''
+               OR f.engine IS NULL OR btrim(f.engine) = ''
+               OR lower(btrim(e.engine)) = lower(btrim(f.engine)))
+          AND (e.trim IS NULL OR btrim(e.trim) = ''
+               OR f.trim IS NULL OR btrim(f.trim) = ''
+               OR lower(btrim(e.trim)) = lower(btrim(f.trim)))
+          AND (e.mounting_position IS NULL OR btrim(e.mounting_position) = ''
+               OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
+               OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
+                  && string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')))), 1)`;
+
 @Injectable()
 export class PartsMarketplaceService implements OnModuleInit {
   private expiryTimer?: NodeJS.Timeout;
@@ -263,23 +298,7 @@ export class PartsMarketplaceService implements OnModuleInit {
               d.part_model, d.manufacturer_number, d.oem_number, d.no_visible_number,
               s.slug AS dealer_slug, s.display_name AS dealer_name,
               ${exactExpr} AS exact_number_match,
-              COALESCE((SELECT max(CASE f.trust_level WHEN 'oem' THEN 3
-                                        WHEN 'reviewed' THEN 2 ELSE 1 END)
-                          FROM part_fitments f
-                         WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                           AND NOT f.is_exclusion
-                           ${
-                             carConds.length
-                               ? `AND ${carConds.join(' AND ')}
-                                  AND NOT EXISTS (SELECT 1 FROM part_fitments e
-                                                   WHERE e.definition_id = d.id
-                                                     AND e.is_exclusion AND NOT e.is_reference_only
-                                                     AND e.trust_level IN ('reviewed', 'oem')
-                                                     AND lower(e.car_brand) = lower(f.car_brand)
-                                                     AND lower(e.car_model) = lower(f.car_model)
-                                                     AND ${exclusionForCar})`
-                               : ''
-                           }), 1) AS trust_rank,
+              ${trustRankExpr('d.id', carConds.length ? `AND ${carConds.join(' AND ')} AND NOT EXISTS (SELECT 1 FROM part_fitments e WHERE e.definition_id = d.id AND e.is_exclusion AND NOT e.is_reference_only AND e.trust_level IN ('reviewed', 'oem') AND lower(e.car_brand) = lower(f.car_brand) AND lower(e.car_model) = lower(f.car_model) AND ${exclusionForCar})` : '')} AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim')
@@ -364,11 +383,7 @@ export class PartsMarketplaceService implements OnModuleInit {
       this.db.query(
         `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
                 o.expires_at, s.slug AS dealer_slug, s.display_name AS dealer_name,
-                COALESCE((SELECT max(CASE f.trust_level WHEN 'oem' THEN 3
-                                          WHEN 'reviewed' THEN 2 ELSE 1 END)
-                            FROM part_fitments f
-                           WHERE f.definition_id = o.definition_id
-                             AND NOT f.is_reference_only AND NOT f.is_exclusion), 1) AS trust_rank,
+                ${trustRankExpr('o.definition_id')} AS trust_rank,
                 ((SELECT count(*) FROM part_fitments f
                   WHERE f.definition_id = o.definition_id AND NOT f.is_reference_only
                     AND f.trust_level = 'dealer_claim')
@@ -411,11 +426,7 @@ export class PartsMarketplaceService implements OnModuleInit {
       `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
               o.expires_at, d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number,
-              COALESCE((SELECT max(CASE f.trust_level WHEN 'oem' THEN 3
-                                        WHEN 'reviewed' THEN 2 ELSE 1 END)
-                          FROM part_fitments f
-                         WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                           AND NOT f.is_exclusion), 1) AS trust_rank,
+              ${trustRankExpr('d.id')} AS trust_rank,
               ((SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim')
@@ -1021,11 +1032,7 @@ export class PartsMarketplaceService implements OnModuleInit {
   async reviewQueue(q: ReviewQueueQueryDto = {}) {
     const status = q.status === 'all' ? null : (q.status ?? 'in_review');
     const trustRank = q.trust === 'oem' ? 3 : q.trust === 'reviewed' ? 2 : q.trust ? 1 : null;
-    const trustExpr = `COALESCE((SELECT max(CASE f.trust_level WHEN 'oem' THEN 3
-                                        WHEN 'reviewed' THEN 2 ELSE 1 END)
-                          FROM part_fitments f
-                         WHERE f.definition_id = d.id AND NOT f.is_reference_only
-                           AND NOT f.is_exclusion), 1)`;
+    const trustExpr = trustRankExpr('d.id');
     const rows = await this.db.query(
       `SELECT o.id, o.status, o.condition, o.quantity, o.price_amount, o.currency_code,
               o.city, o.completeness, o.stricter_review, o.spam_score, o.spam_reasons,
@@ -1423,6 +1430,20 @@ export class PartsMarketplaceService implements OnModuleInit {
         throw new ForbiddenException({
           code: 'DEALER_PENALIZED',
           message: 'a dealer under an active suspend/ban penalty cannot be approved',
+        });
+      /* Approval is the pending -> approved transition only. Re-approving
+         a suspended dealer through this endpoint would silently lift a
+         suspension with no reason on record; that needs its own audited
+         transition. Suspension likewise only from a live state. */
+      if (action === 'approve' && cur[0].status !== 'pending')
+        throw new BadRequestException({
+          code: 'INVALID_TRANSITION',
+          message: `cannot approve a dealer in state ${cur[0].status}`,
+        });
+      if (action === 'suspend' && !['pending', 'approved'].includes(cur[0].status))
+        throw new BadRequestException({
+          code: 'INVALID_TRANSITION',
+          message: `cannot suspend a dealer in state ${cur[0].status}`,
         });
       const next = action === 'approve' ? 'approved' : 'suspended';
       const rows = (

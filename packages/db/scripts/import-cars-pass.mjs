@@ -641,7 +641,11 @@ function hostOf(url) {
 async function figureSource(r) {
   const field = FIGURE_FIELDS.find((f) => r[f] != null && r.sources?.[f]);
   if (!field) return null;
-  const url = String(r.sources[field]).slice(0, 500);
+  const url = String(r.sources[field]);
+  /* Half a provenance URL stored as the cited document is worse than a
+     refusal: the column holds 500 chars, so a longer source refuses. */
+  if (url.length > 500)
+    throw new Error(`import: source URL for ${field} exceeds 500 chars and would be truncated`);
   const existing = await client.query('SELECT id FROM data_sources WHERE url = $1 LIMIT 1', [url]);
   if (existing.rows[0]) return existing.rows[0].id;
   const quotes = FIGURE_FIELDS.filter((f) => r[f] != null && r.sources?.[f] === r.sources[field])

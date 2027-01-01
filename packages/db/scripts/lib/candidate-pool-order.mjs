@@ -332,8 +332,27 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
       /* Alias identity is brand-scoped: the same alias under two brands
          is two models. A brandless alias registers its token splits, which
          is how it can still collide with a branded full name. */
+      /* An alias that declares its own brand registers under THAT brand:
+         {name:'Civic', brand:'Honda'} under a Toyota candidate is Honda's
+         Civic identity, not a Toyota alias, and must collide with it. */
+      const aliasBrand =
+        alias && typeof alias === 'object' && !Array.isArray(alias) && alias.brand != null
+          ? normalizeCandidateIdentity(alias.brand)
+          : null;
+      if (
+        alias &&
+        typeof alias === 'object' &&
+        !Array.isArray(alias) &&
+        alias.brand != null &&
+        !aliasBrand
+      )
+        throw new Error(`candidate ${index}: alias brand must be a non-empty name`);
       return values.flatMap((value) =>
-        brand ? [`${brand}/${stripBrandPrefix(value, candidate.brand)}`] : splitIdentities(value),
+        aliasBrand
+          ? [`${aliasBrand}/${stripBrandPrefix(value, alias.brand)}`]
+          : brand
+            ? [`${brand}/${stripBrandPrefix(value, candidate.brand)}`]
+            : splitIdentities(value),
       );
     });
     const aliasBareNames = (candidate.aliases ?? []).flatMap((alias) => {

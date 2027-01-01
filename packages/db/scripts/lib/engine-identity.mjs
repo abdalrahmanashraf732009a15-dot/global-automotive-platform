@@ -77,6 +77,7 @@ const foldIdentityPart = (value) =>
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/æ/gi, 'ae')
+    .replace(/œ/gi, 'oe')
     .replace(/ß/g, 'ss')
     .replace(/ł/gi, 'l')
     .replace(/ø/gi, 'o')

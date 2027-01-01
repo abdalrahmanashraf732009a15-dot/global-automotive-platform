@@ -142,6 +142,9 @@ test('counts are recomputed from rows, never trusted', () => {
     () => validateLiveModelsExport(lying, { models: 595, brands: 61, configurations: 3063 }),
     /counts\.models 595 does not match 2 recomputed/,
   );
+  const deleted = structuredClone(document);
+  delete deleted.counts.models;
+  assert.throws(() => validateLiveModelsExport(deleted), /counts\.models is required/);
   const dupId = structuredClone(document);
   dupId.models[1].modelId = dupId.models[0].modelId;
   dupId.models[1].modelSlug = 'another-slug';

@@ -57,7 +57,7 @@
         "power_hp": "130 horsepower",
         "engine.name": "Gamma 1.6-liter GDI four-cylinder"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25 (read 2026-12-31), Egypt-demand rank 76. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25 (read 2026-12-31), source-list rank 76. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -97,7 +97,7 @@
         "displacement_l": null,
         "cylinders": null,
         "layout": null,
-        "fuel_type": "Petrol",
+        "fuel_type": "petrol",
         "hybrid": null
       },
       "power_hp": 123,
@@ -114,7 +114,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": "Petrol",
+      "fuel_type": "petrol",
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -132,7 +132,7 @@
         "power_hp": "123.0 ps @6,300 rpm",
         "engine.name": "1.6 MPi gasoline engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25 (read 2026-12-31), Egypt-demand rank 89. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25 (read 2026-12-31), source-list rank 89. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",

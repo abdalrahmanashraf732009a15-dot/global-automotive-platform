@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import workshops from '@/data/workshops.json';
+import { FEATURES } from '@/lib/features';
 
 /**
  * Automotive Services.
@@ -39,8 +40,12 @@ export default async function Services({ params }: { params: Promise<{ locale: s
      counted from the same file the directory reads. The page used to print an
      approved-looking list that no data stood behind: a category with no workshop is a
      service the site cannot offer, and saying otherwise is a promise nobody keeps. */
+  /* The categories/counts are workshop-directory data: with the workshops
+     surface closed they must not leak here or link to a 404. */
   const supported = new Map<string, number>();
-  for (const workshop of workshops as { services?: Record<string, boolean> }[]) {
+  for (const workshop of (FEATURES.WORKSHOPS ? workshops : []) as {
+    services?: Record<string, boolean>;
+  }[]) {
     for (const [key, on] of Object.entries(workshop.services ?? {})) {
       if (on) supported.set(key, (supported.get(key) ?? 0) + 1);
     }
@@ -70,9 +75,11 @@ export default async function Services({ params }: { params: Promise<{ locale: s
       </ul>
       <div style={{ marginTop: 'var(--gap-space-6)' }}>
         <p>
-          <Link className="services-workshops-link" href={`/${locale}/workshops`}>
-            {state.body}
-          </Link>
+          {FEATURES.WORKSHOPS ? (
+            <Link className="services-workshops-link" href={`/${locale}/workshops`}>
+              {state.body}
+            </Link>
+          ) : null}
         </p>
         {/* The state block's row: flex, wrapped, 10px apart — but aligned to the
             start of the line, not centred. Centring came from the block, which was

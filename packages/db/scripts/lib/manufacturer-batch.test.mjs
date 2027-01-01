@@ -518,3 +518,28 @@ test('malformed or contradictory printed figures are refused', () => {
   nominal.ready[0].engine = '2.0L, 1998 cc petrol';
   assert.equal(convertManufacturerBatch(nominal).file.cars[0].engine.displacement_cc, 1998);
 });
+
+test('pure EVs are not hybrid, component electric states no fuel, stated forms parse', () => {
+  const cases = [
+    ['Electric motor', 'electric', null, null, null],
+    ['3.0L mild hybrid petrol, Electric Auxiliary Compressor', 'petrol', true, null, null],
+    ['petrol engine, no electric motor', 'petrol', null, null, null],
+    ['diesel-electric hybrid', 'diesel', true, null, null],
+    ['Gas I4', 'petrol', null, null, 4],
+    ['2.0L V-6 petrol', 'petrol', null, null, 6],
+    ['inline four cylinder petrol', 'petrol', null, null, 4],
+    ['1998.500 cc petrol', 'petrol', null, null, null],
+    ['1.6L or 1600 cc petrol', 'petrol', null, null, null],
+    ['1.6L (1600 cc) or 2.0L petrol', 'petrol', null, null, null],
+  ];
+  for (const [engine, fuel, hybrid, cc, cylinders] of cases) {
+    const b = structuredClone(batch);
+    b.ready = [structuredClone(b.ready[0])];
+    b.ready[0].engine = engine;
+    const car = convertManufacturerBatch(b).file.cars[0];
+    assert.equal(car.engine.fuel_type, fuel, engine);
+    assert.equal(car.engine.hybrid, hybrid, engine);
+    assert.equal(car.engine.displacement_cc, cc, engine);
+    assert.equal(car.engine.cylinders, cylinders, engine);
+  }
+});

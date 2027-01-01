@@ -66,12 +66,17 @@ const ALWAYS_MISSING = [
 /* "horsepower" is hp spelled out (batch B's Kia Rio: "130 horsepower"); it is
    the same printed unit, not a conversion. */
 const POWER = /(?<![\d.,eE])(\d+(?:[.,]\d+)?)\s*(horsepower|hp|ps|kw)\b/i;
-const CC = /(?<![\d,])(\d{1,3}(?:,\d{3})+|\d{3,5})(?![\d,])\s*cc\b/i;
+const CC = /(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d{3,5})(?![\d.,])\s*cc\b/i;
 /* "1.6-liter" states the same litres as "1.6L"; a bare "1.6" with no unit
    (batch B's Hyundai Accent "1.6 MPi") states no displacement unit and
    stays null. */
 const LITRES = /(?<![\d.,])(\d+(?:[.,]\d+)?)[-\s]?(?:liters?|litres?|L)\b/i;
-const CYLINDERS = [/(?<![\d.,])(\d+)-cylinder/i, /inline-(\d+)\b/i, /\bV(\d+)\b/];
+const CYLINDERS = [
+  /(?<![\d.,])(\d+)[-\s]cylinder/i,
+  /inline[-\s]?(\d+)\b/i,
+  /\bV-?(\d+)\b/,
+  /\bI-?(\d+)\b/,
+];
 /* A cylinder count spelled out ("four-cylinder", batch B's Kia Rio) is the
    same stated figure as "4-cylinder". */
 const CYLINDER_WORDS = { three: 3, four: 4, five: 5, six: 6, eight: 8, twelve: 12 };
@@ -177,8 +182,17 @@ function parseEngine(record) {
       .filter((v) => v > 0);
     return new Set(values).size === 1 ? values[0] : null;
   };
-  const ccValue = distinct(CC, (m) => Number(m[1].replaceAll(',', '')));
-  const litresValue = distinct(LITRES, (m) => Number(m[1].replace(',', '.')));
+  /* Alternatives across units state no single size either. */
+  const displacementAlternative =
+    /\d[\d.,]*\s*(?:cc|liters?|litres?|L)\b[^.]*\bor\b[^.]*\d[\d.,]*\s*(?:cc|liters?|litres?|L)\b/i.test(
+      text,
+    );
+  const ccValue = displacementAlternative
+    ? null
+    : distinct(CC, (m) => Number(m[1].replaceAll(',', '')));
+  const litresValue = displacementAlternative
+    ? null
+    : distinct(LITRES, (m) => Number(m[1].replace(',', '.')));
   const cc = ccValue != null ? [null, String(ccValue)] : null;
   const litres = litresValue != null ? [null, String(litresValue)] : null;
   let cylinders = null;
@@ -188,7 +202,9 @@ function parseEngine(record) {
       for (const match of text.matchAll(new RegExp(pattern.source, 'gi')))
         stated.add(Number(match[1]));
     }
-    for (const match of text.matchAll(/\b(three|four|five|six|eight|twelve)-cylinder\b/gi))
+    for (const match of text.matchAll(
+      /\b(?:inline[-\s])?(three|four|five|six|eight|twelve)[-\s]cylinder\b/gi,
+    ))
       stated.add(CYLINDER_WORDS[match[1].toLowerCase()]);
     if (stated.size === 1) cylinders = [...stated][0];
   }
@@ -205,6 +221,37 @@ function parseEngine(record) {
   ) {
     throw new Error(`manufacturer batch: engine litres and cc contradict each other: "${text}"`);
   }
+  /* Fuel/hybrid from stated words only, negations stripped first.
+     A pure EV ("electric motor", no combustion fuel) is electric and NOT
+     hybrid; hybrid needs the word hybrid or an electric motor beside a
+     stated combustion fuel. "Electric" naming a component (auxiliary
+     compressor, pump...) states no fuel. "Gas" alone is petrol; natural
+     gas is not. */
+  const fuelCleaned = text
+    .replace(
+      /\b(?:non|not|anti|no|without)[-\s]?(?:petrol|gasoline|diesel|electric(?:[-\s]?(?:motor))?|e-motor|hydrogen|hybrid)\b/gi,
+      '',
+    )
+    .replace(/\b(?:petrol|gasoline|diesel|electric|hydrogen|hybrid)-free\b/gi, '')
+    .replace(
+      /\belectric\s+(?:auxiliary\s+)?(?:compressor|turbo(?:charger)?|supercharger|pump|fan|heater|steering|brake|water pump|oil pump)\b/gi,
+      '',
+    );
+  const combustionFuels = [
+    /\bdiesel\b/i.test(fuelCleaned) ? 'diesel' : null,
+    /\bhydrogen\b/i.test(fuelCleaned) ? 'hydrogen' : null,
+    /petrol|gasoline|(?<!natural\s)\bgas\b/i.test(fuelCleaned) ? 'petrol' : null,
+  ].filter(Boolean);
+  const electricStated = /\belectric\b|\be-motor\b/i.test(fuelCleaned);
+  const hybridStated =
+    /\bhybrid\b/i.test(fuelCleaned) ||
+    (/electric motor|e-motor/i.test(fuelCleaned) && combustionFuels.length > 0);
+  const fuelType =
+    combustionFuels.length === 1
+      ? combustionFuels[0]
+      : combustionFuels.length === 0 && electricStated
+        ? 'electric'
+        : null;
   return {
     /* The engine identity exactly as the batch records the document stating
        it. Shortening it would be an editorial act on a sourced string. */
@@ -228,34 +275,10 @@ function parseEngine(record) {
     /* Stated fuel only, negations stripped first: "non-hybrid petrol" is
        petrol, "petrol-free electric" is electric, a bare "Diesel" is diesel
        (it used to fall to null and be reported missing though stated). */
-    fuel_type: (() => {
-      const cleaned = text
-        .replace(
-          /\b(?:non|not|anti|no|without)[-\s]?(?:petrol|gasoline|diesel|electric|hydrogen)\b/gi,
-          '',
-        )
-        .replace(/\b(?:petrol|gasoline|diesel|electric|hydrogen)-free\b/gi, '');
-      const stated = [
-        /\bdiesel\b/i.test(cleaned) ? 'diesel' : null,
-        /\bhydrogen\b/i.test(cleaned) ? 'hydrogen' : null,
-        /\belectric\b/i.test(cleaned) ? 'electric' : null,
-        /petrol|gasoline/i.test(cleaned) ? 'petrol' : null,
-      ].filter(Boolean);
-      /* A petrol engine with an electric motor is a petrol hybrid, not an
-         electric car. Any other mixture states no single fuel. */
-      if (stated.includes('petrol') && /electric motor|e-motor|hybrid/i.test(cleaned))
-        return 'petrol';
-      return stated.length === 1 ? stated[0] : null;
-    })(),
+    fuel_type: fuelType,
     /* The engine text states hybrid; a trim merely named Hybrid is a name,
        not a drivetrain fact (the same rule as xDrive in the header). */
-    hybrid: /hybrid|e-motor|electric motor/i.test(
-      text
-        .replace(/\b(?:non|not|anti|no|without)[-\s]?hybrid\b/gi, '')
-        .replace(/\bhybrid-free\b/gi, ''),
-    )
-      ? true
-      : null,
+    hybrid: hybridStated ? true : null,
   };
 }
 

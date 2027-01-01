@@ -20,7 +20,7 @@
         "code": null,
         "displacement_cc": null,
         "displacement_l": 2,
-        "cylinders": null,
+        "cylinders": 4,
         "layout": null,
         "fuel_type": null,
         "hybrid": null
@@ -57,7 +57,7 @@
         "power_hp": "147 horsepower",
         "engine.name": "2.0-liter inline four cylinder"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), Egypt-demand rank 136. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), source-list rank 136. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -76,7 +76,6 @@
         "image",
         "trim",
         "engine.displacement_cc",
-        "engine.cylinders",
         "fuel_type",
         "torque_nm"
       ],
@@ -96,7 +95,7 @@
         "code": null,
         "displacement_cc": null,
         "displacement_l": 2,
-        "cylinders": null,
+        "cylinders": 4,
         "layout": null,
         "fuel_type": null,
         "hybrid": null
@@ -133,7 +132,7 @@
         "power_hp": "270 horsepower",
         "engine.name": "2.0-liter turbocharged I-4 engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), Egypt-demand rank 139. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), source-list rank 139. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -152,7 +151,6 @@
         "image",
         "trim",
         "engine.displacement_cc",
-        "engine.cylinders",
         "fuel_type",
         "torque_nm"
       ],
@@ -174,7 +172,7 @@
         "displacement_l": null,
         "cylinders": null,
         "layout": null,
-        "fuel_type": "Petrol",
+        "fuel_type": "petrol",
         "hybrid": null
       },
       "power_hp": 69,
@@ -191,7 +189,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": "Petrol",
+      "fuel_type": "petrol",
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -209,7 +207,7 @@
         "power_hp": "69hp",
         "engine.name": "1.2 8-valve petrol"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), Egypt-demand rank 149. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), source-list rank 149. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -284,7 +282,7 @@
         "power_hp": "161 horsepower",
         "engine.name": "2.0 liter 4-cylinder turbo engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), Egypt-demand rank 151. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), source-list rank 151. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -359,7 +357,7 @@
         "power_hp": "148 horsepower",
         "engine.name": "2.0-liter BOXER engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), Egypt-demand rank 155. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), source-list rank 155. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -400,7 +398,7 @@
         "displacement_l": null,
         "cylinders": null,
         "layout": null,
-        "fuel_type": "Petrol",
+        "fuel_type": "petrol",
         "hybrid": null
       },
       "power_hp": null,
@@ -417,7 +415,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": "Petrol",
+      "fuel_type": "petrol",
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -435,7 +433,7 @@
         "power_kw": "66 kW @6000 rpm",
         "engine.name": "K-series Dual Jet, Dual VVT BS6 petrol engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), Egypt-demand rank 168. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-d (read 2026-12-31), source-list rank 168. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",

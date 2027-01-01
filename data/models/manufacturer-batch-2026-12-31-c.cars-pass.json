@@ -57,7 +57,7 @@
         "power_hp": "191 horsepower",
         "engine.name": "2.5-liter GDI 4-cylinder"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-c (read 2026-12-31), Egypt-demand rank 95. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-c (read 2026-12-31), source-list rank 95. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -132,7 +132,7 @@
         "power_hp": "270 horsepower",
         "engine.name": "2.0-liter direct injection turbocharged inline four-cylinder engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-c (read 2026-12-31), Egypt-demand rank 110. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-c (read 2026-12-31), source-list rank 110. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -170,9 +170,9 @@
         "code": null,
         "displacement_cc": null,
         "displacement_l": 2,
-        "cylinders": null,
+        "cylinders": 4,
         "layout": null,
-        "fuel_type": null,
+        "fuel_type": "petrol",
         "hybrid": null
       },
       "power_hp": 246,
@@ -189,7 +189,7 @@
       "weight_kg": null,
       "seats": null,
       "doors": null,
-      "fuel_type": null,
+      "fuel_type": "petrol",
       "price": null,
       "price_currency": null,
       "price_type": null,
@@ -207,7 +207,7 @@
         "power_hp": "246hp",
         "engine.name": "2.0L Turbocharged Ingenium Gas I4"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-c (read 2026-12-31), Egypt-demand rank 112. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-c (read 2026-12-31), source-list rank 112. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -225,8 +225,6 @@
         "market",
         "image",
         "engine.displacement_cc",
-        "engine.cylinders",
-        "fuel_type",
         "torque_nm"
       ],
       "catalogue_eligible": true
@@ -282,7 +280,7 @@
         "power_hp": "158 horsepower",
         "engine.name": "1.5-liter turbocharged and direct-injection EA211 engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-c (read 2026-12-31), Egypt-demand rank 133. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-c (read 2026-12-31), source-list rank 133. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",

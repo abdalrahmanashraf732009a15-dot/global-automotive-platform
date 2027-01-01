@@ -170,7 +170,7 @@
         "code": null,
         "displacement_cc": null,
         "displacement_l": null,
-        "cylinders": null,
+        "cylinders": 5,
         "layout": null,
         "fuel_type": "electric",
         "hybrid": null
@@ -225,7 +225,6 @@
         "market",
         "image",
         "engine.displacement_cc",
-        "engine.cylinders",
         "torque_nm"
       ],
       "catalogue_eligible": true

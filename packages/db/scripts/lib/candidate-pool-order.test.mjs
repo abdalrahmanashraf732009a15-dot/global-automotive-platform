@@ -362,3 +362,20 @@ test('corporate suffixes, full names and Latin specials do not inflate the pool'
   );
   assert.equal(distinct.poolSize, 2);
 });
+
+test('an alias declaring another brand collides with that brand model', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), {
+            brand: 'Toyota',
+            aliases: [{ name: 'Civic', brand: 'Honda' }],
+          }),
+          candidate('Civic', dims(), { brand: 'Honda' }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+});

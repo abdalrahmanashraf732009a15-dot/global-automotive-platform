@@ -182,18 +182,30 @@ export function MyPartOffers() {
       new Date(o.expires_at).getTime() > now &&
       new Date(o.expires_at).getTime() - now <= 7 * 24 * 60 * 60 * 1000,
   ).length;
-  const stats: [string, number][] = [
-    [t('statTotal'), offers.length],
-    [t('statPublished'), offers.filter((o) => o.status === 'published' && !isPastWindow(o)).length],
-    [t('statInReview'), offers.filter((o) => o.status === 'in_review').length],
-    [t('statDraft'), offers.filter((o) => o.status === 'draft').length],
-    [t('statSold'), offers.filter((o) => o.status === 'sold').length],
-    [t('statExpiringSoon'), expiringSoon],
+  const stats: [string, number, string][] = [
+    [t('statTotal'), offers.length, 'all'],
+    [
+      t('statPublished'),
+      offers.filter((o) => o.status === 'published' && !isPastWindow(o)).length,
+      'published',
+    ],
+    [t('statInReview'), offers.filter((o) => o.status === 'in_review').length, 'in_review'],
+    [t('statDraft'), offers.filter((o) => o.status === 'draft').length, 'draft'],
+    [t('statSold'), offers.filter((o) => o.status === 'sold').length, 'sold'],
+    [t('statExpiringSoon'), expiringSoon, 'expiring'],
   ];
   const needle = search.trim().toLowerCase();
   const visibleOffers = offers
     .filter((offer) => {
-      if (statusFilter === 'expired') {
+      if (statusFilter === 'expiring') {
+        if (!(
+          offer.status === 'published' &&
+          offer.expires_at !== null &&
+          new Date(offer.expires_at).getTime() > now &&
+          new Date(offer.expires_at).getTime() - now <= 7 * 24 * 60 * 60 * 1000
+        ))
+          return false;
+      } else if (statusFilter === 'expired') {
         if (!(offer.status === 'expired' || isPastWindow(offer))) return false;
       } else if (statusFilter !== 'all' && !(offer.status === statusFilter && !isPastWindow(offer)))
         return false;
@@ -250,11 +262,17 @@ export function MyPartOffers() {
     <section className="market-card market-my-offers">
       <h2>{t('myOffers')}</h2>
       <div className="market-stat-grid">
-        {stats.map(([label, value]) => (
-          <div className="market-stat-card" key={label}>
+        {stats.map(([label, value, filter]) => (
+          <button
+            type="button"
+            className="market-stat-card"
+            key={label}
+            aria-pressed={statusFilter === filter}
+            onClick={() => setStatusFilter(filter)}
+          >
             <strong>{value}</strong>
             <span>{label}</span>
-          </div>
+          </button>
         ))}
       </div>
       {notice ? (
@@ -277,6 +295,7 @@ export function MyPartOffers() {
           <option value="sold">{t('offerStatusSold')}</option>
           <option value="suspended">{t('offerStatusSuspended')}</option>
           <option value="expired">{t('offerStatusExpired')}</option>
+          <option value="expiring">{t('statExpiringSoon')}</option>
         </select>
       </label>
       <label className="market-filter">

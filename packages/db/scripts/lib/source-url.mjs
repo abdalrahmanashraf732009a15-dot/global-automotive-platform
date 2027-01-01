@@ -132,10 +132,25 @@ export function isPublicHttpsSourceUrl(value) {
           return name;
         }
       });
+  const rawParams = [url.search.replace(/^\?/, ''), url.hash.replace(/^#/, '')];
+  if (rawParams.flatMap(paramNames).some((param) => SENSITIVE_NAME.test(param))) return false;
+  /* A credential-shaped VALUE is a credential whatever the parameter is
+     called: ?x=<JWT> leaks exactly like /<JWT> in the path. */
+  const paramValues = rawParams.flatMap((raw) =>
+    raw
+      .split(/[&;]/)
+      .map((pair) => pair.split('=').slice(1).join('='))
+      .filter(Boolean)
+      .map((value) => {
+        try {
+          return decodeURIComponent(value.replace(/\+/g, ' '));
+        } catch {
+          return value;
+        }
+      }),
+  );
   if (
-    [...paramNames(url.search.replace(/^\?/, '')), ...paramNames(url.hash.replace(/^#/, ''))].some(
-      (param) => SENSITIVE_NAME.test(param),
-    )
+    paramValues.some((value) => /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value))
   )
     return false;
   /* A credential can ride in the path itself («/token/<value>»,
@@ -165,6 +180,18 @@ export function evidenceUrlsArePublic(value) {
      private IP/host is not made public by lacking one. */
   const urls = value.match(/[a-z][a-z0-9+.-]*:\/\/[^\s"'<>]+/gi) ?? [];
   if (!urls.every((url) => isPublicHttpsSourceUrl(url.replace(/[),.;]+$/, '')))) return false;
+  /* Protocol-relative and bare host/path spellings carry the same signed
+     URL without a scheme: //host/spec?token=… and host/token/… must pass
+     the same gate as https://host/… . */
+  const bareUrls =
+    value.match(
+      /(?:^|[\s"'(])((?:\/\/)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{2,}(?:\/[^\s"'<>]*)?)/gi,
+    ) ?? [];
+  for (const raw of bareUrls) {
+    const candidate = raw.replace(/^[\s"'(]+/, '').replace(/[),.;]+$/, '');
+    if (urls.some((url) => url.includes(candidate.replace(/^\/\//, '')))) continue;
+    if (!isPublicHttpsSourceUrl(`https://${candidate.replace(/^\/\//, '')}`)) return false;
+  }
   const bare = value.match(/\b\d{1,3}(?:\.\d{1,3}){3}(?:\/[^\s"'<>]*)?/g) ?? [];
   if (bare.some((ip) => isPrivateHost(ip.split('/')[0]))) return false;
   /* Shorthand inet_aton forms of private ranges («127.1», «192.168.1»)

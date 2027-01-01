@@ -100,3 +100,12 @@ test('credential path segments and bare internal evidence forms refuse', () => {
   assert.equal(isPublicHttpsSourceUrl('https://www.example.com/docs/corolla.pdf'), true);
   assert.equal(evidenceUrlsArePublic('read at 12:30:45 from https://www.example.com/spec'), true);
 });
+
+test('credential-shaped values and bare signed evidence refuse', () => {
+  const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signature';
+  assert.equal(isPublicHttpsSourceUrl(`https://www.example.com/spec?x=${jwt}`), false);
+  assert.equal(isPublicHttpsSourceUrl(`https://www.example.com/spec#x=${jwt}`), false);
+  assert.equal(evidenceUrlsArePublic('see //www.example.com/spec?token=abc'), false);
+  assert.equal(evidenceUrlsArePublic('see www.example.com/token/abc'), false);
+  assert.equal(evidenceUrlsArePublic('see www.example.com/spec'), true);
+});

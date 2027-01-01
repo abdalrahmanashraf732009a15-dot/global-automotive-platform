@@ -57,7 +57,7 @@
         "power_hp": "201 horsepower",
         "engine.name": "1.6-liter GDI turbocharged four-cylinder engine"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-f (read 2026-12-31), Egypt-demand rank 203. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-f (read 2026-12-31), source-list rank 203. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",
@@ -131,7 +131,7 @@
         "power_hp": "1000 horsepower",
         "engine.name": "three electric drive motors within Ultium Drive"
       },
-      "notes": "Manufacturer batch egypt-demand-next-25-f (read 2026-12-31), Egypt-demand rank 221. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
+      "notes": "Manufacturer batch egypt-demand-next-25-f (read 2026-12-31), source-list rank 221. Only the manufacturer source, model year, power figure and engine identity are stated; every other field is missing, not estimated.",
       "missing": [
         "body",
         "segment",

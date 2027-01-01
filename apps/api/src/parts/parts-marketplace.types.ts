@@ -114,10 +114,16 @@ export class OfferFitment {
   /** Admin detail only: the documented source a reviewer must inspect
    *  before a dealer claim can be raised to reviewed/OEM. */
   @ApiPropertyOptional({ type: String, nullable: true }) source_note?: string | null;
+  /** Admin detail only: who wrote the claim and who wrote its source note. */
+  @ApiPropertyOptional({ format: 'uuid' }) id?: string;
+  @ApiPropertyOptional({ type: String, nullable: true, format: 'uuid' })
+  created_by_user_id?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true, format: 'uuid' })
+  source_note_by_user_id?: string | null;
 }
 
-/** The full offer row joined with its definition and dealer, as detail reads return it. */
-export class OfferDetailRow {
+/** The full offer row joined with its definition and dealer, as the admin detail returns it. */
+export class AdminOfferDetailRow {
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty({ format: 'uuid' }) definition_id!: string;
   @ApiProperty({ format: 'uuid' }) seller_id!: string;
@@ -172,6 +178,50 @@ export class OfferDetailRow {
   @ApiProperty({ type: String, nullable: true }) dealer_whatsapp!: string | null;
 }
 
+/** The public offer row: no seller id, review or spam internals ever leave
+ *  through the buyer detail. */
+export class PublicOfferDetailRow {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ format: 'uuid' }) definition_id!: string;
+  @ApiProperty() condition!: string;
+  @ApiProperty() quantity!: number;
+  @ApiProperty() price_amount!: string;
+  @ApiProperty() currency_code!: string;
+  @ApiProperty() city!: string;
+  @ApiProperty() pickup_available!: boolean;
+  @ApiProperty() delivery_available!: boolean;
+  @ApiProperty({ type: String, nullable: true }) delivery_note!: string | null;
+  @ApiProperty({ type: String, nullable: true }) warranty!: string | null;
+  @ApiProperty() contact_phone!: string;
+  @ApiProperty({ type: String, nullable: true }) contact_whatsapp!: string | null;
+  @ApiProperty() completeness!: number;
+  @ApiProperty({ type: String, format: 'date-time', nullable: true }) published_at!: string | null;
+  @ApiProperty({ type: String, format: 'date-time', nullable: true }) last_confirmed_at!:
+    string | null;
+  @ApiProperty({ type: String, format: 'date-time', nullable: true }) expires_at!: string | null;
+  @ApiProperty() part_type_code!: string;
+  @ApiProperty() market_name!: string;
+  @ApiProperty() manufacturer!: string;
+  @ApiProperty({ type: String, nullable: true }) part_model!: string | null;
+  @ApiProperty({ type: String, nullable: true }) manufacturer_number!: string | null;
+  @ApiProperty({ type: String, nullable: true }) oem_number!: string | null;
+  @ApiProperty({ type: [String] }) alternate_numbers!: string[];
+  @ApiProperty({ type: String, nullable: true }) country_of_origin!: string | null;
+  @ApiProperty({ type: Number, nullable: true }) manufacture_year!: number | null;
+  @ApiProperty({ type: String, nullable: true }) description!: string | null;
+  @ApiProperty({ type: String, nullable: true }) notes!: string | null;
+  @ApiProperty({ type: String, nullable: true }) other_fitments!: string | null;
+  @ApiProperty({ type: 'object', additionalProperties: { type: 'string' } })
+  guided_fields!: Record<string, string>;
+  @ApiProperty() no_visible_number!: boolean;
+  @ApiProperty() fingerprint!: string;
+  @ApiProperty() dealer_slug!: string;
+  @ApiProperty() dealer_name!: string;
+  @ApiProperty({ type: String, nullable: true }) dealer_city!: string | null;
+  @ApiProperty({ type: String, nullable: true }) dealer_phone!: string | null;
+  @ApiProperty({ type: String, nullable: true }) dealer_whatsapp!: string | null;
+}
+
 export class SiblingOffer {
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty() condition!: string;
@@ -188,7 +238,7 @@ export class SiblingOffer {
 }
 
 export class OfferDetail {
-  @ApiProperty({ type: OfferDetailRow }) offer!: OfferDetailRow;
+  @ApiProperty({ type: PublicOfferDetailRow }) offer!: PublicOfferDetailRow;
   @ApiProperty({ type: OfferFitment, isArray: true }) fitments!: OfferFitment[];
   /** Unreviewed («غير مراجع») claims on the definition: counted, never
    *  presented as confirmed compatibility for a named car. */
@@ -199,7 +249,7 @@ export class OfferDetail {
 }
 
 export class AdminOfferDetail {
-  @ApiProperty({ type: OfferDetailRow }) offer!: OfferDetailRow;
+  @ApiProperty({ type: AdminOfferDetailRow }) offer!: AdminOfferDetailRow;
   @ApiProperty({ type: OfferFitment, isArray: true }) fitments!: OfferFitment[];
   @ApiProperty({ type: OfferPhoto, isArray: true }) photos!: OfferPhoto[];
 }

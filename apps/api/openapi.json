@@ -6263,7 +6263,7 @@
         "type": "object",
         "properties": {
           "offer": {
-            "$ref": "#/components/schemas/OfferDetailRow"
+            "$ref": "#/components/schemas/AdminOfferDetailRow"
           },
           "fitments": {
             "type": "array",
@@ -6282,6 +6282,295 @@
           "offer",
           "fitments",
           "photos"
+        ]
+      },
+      "AdminOfferDetailRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "seller_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "pickup_available": {
+            "type": "boolean"
+          },
+          "delivery_available": {
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warranty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "contact_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewed_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "sold_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "spam_score": {
+            "type": "number"
+          },
+          "spam_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alternate_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country_of_origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacture_year": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "other_fitments": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guided_fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "dealer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_status": {
+            "type": "string"
+          },
+          "dealer_city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "definition_id",
+          "seller_id",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "pickup_available",
+          "delivery_available",
+          "delivery_note",
+          "warranty",
+          "contact_phone",
+          "contact_whatsapp",
+          "status",
+          "completeness",
+          "stricter_review",
+          "review_note",
+          "reviewed_by",
+          "reviewed_at",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "sold_at",
+          "created_at",
+          "updated_at",
+          "spam_score",
+          "spam_reasons",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "alternate_numbers",
+          "country_of_origin",
+          "manufacture_year",
+          "description",
+          "notes",
+          "other_fitments",
+          "guided_fields",
+          "no_visible_number",
+          "fingerprint",
+          "dealer_slug",
+          "dealer_name",
+          "dealer_city",
+          "dealer_phone",
+          "dealer_whatsapp"
         ]
       },
       "AdminSummary": {
@@ -9572,7 +9861,7 @@
         "type": "object",
         "properties": {
           "offer": {
-            "$ref": "#/components/schemas/OfferDetailRow"
+            "$ref": "#/components/schemas/PublicOfferDetailRow"
           },
           "fitments": {
             "type": "array",
@@ -9602,295 +9891,6 @@
           "unreviewedFitmentCount",
           "photos",
           "otherOffersForSamePart"
-        ]
-      },
-      "OfferDetailRow": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "definition_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "seller_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "condition": {
-            "type": "string"
-          },
-          "quantity": {
-            "type": "number"
-          },
-          "price_amount": {
-            "type": "string"
-          },
-          "currency_code": {
-            "type": "string"
-          },
-          "city": {
-            "type": "string"
-          },
-          "pickup_available": {
-            "type": "boolean"
-          },
-          "delivery_available": {
-            "type": "boolean"
-          },
-          "delivery_note": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "warranty": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "contact_phone": {
-            "type": "string"
-          },
-          "contact_whatsapp": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "status": {
-            "type": "string"
-          },
-          "completeness": {
-            "type": "number"
-          },
-          "stricter_review": {
-            "type": "boolean"
-          },
-          "review_note": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "reviewed_by": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid"
-          },
-          "reviewed_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "published_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "last_confirmed_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "expires_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "sold_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "spam_score": {
-            "type": "number"
-          },
-          "spam_reasons": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "part_type_code": {
-            "type": "string"
-          },
-          "market_name": {
-            "type": "string"
-          },
-          "manufacturer": {
-            "type": "string"
-          },
-          "part_model": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "manufacturer_number": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "oem_number": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "alternate_numbers": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "country_of_origin": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "manufacture_year": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "description": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "other_fitments": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "guided_fields": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
-          "no_visible_number": {
-            "type": "boolean"
-          },
-          "fingerprint": {
-            "type": "string"
-          },
-          "dealer_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "dealer_slug": {
-            "type": "string"
-          },
-          "dealer_name": {
-            "type": "string"
-          },
-          "dealer_status": {
-            "type": "string"
-          },
-          "dealer_city": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "dealer_phone": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "dealer_whatsapp": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "definition_id",
-          "seller_id",
-          "condition",
-          "quantity",
-          "price_amount",
-          "currency_code",
-          "city",
-          "pickup_available",
-          "delivery_available",
-          "delivery_note",
-          "warranty",
-          "contact_phone",
-          "contact_whatsapp",
-          "status",
-          "completeness",
-          "stricter_review",
-          "review_note",
-          "reviewed_by",
-          "reviewed_at",
-          "published_at",
-          "last_confirmed_at",
-          "expires_at",
-          "sold_at",
-          "created_at",
-          "updated_at",
-          "spam_score",
-          "spam_reasons",
-          "part_type_code",
-          "market_name",
-          "manufacturer",
-          "part_model",
-          "manufacturer_number",
-          "oem_number",
-          "alternate_numbers",
-          "country_of_origin",
-          "manufacture_year",
-          "description",
-          "notes",
-          "other_fitments",
-          "guided_fields",
-          "no_visible_number",
-          "fingerprint",
-          "dealer_slug",
-          "dealer_name",
-          "dealer_city",
-          "dealer_phone",
-          "dealer_whatsapp"
         ]
       },
       "OfferFitment": {
@@ -9949,6 +9949,24 @@
               "string",
               "null"
             ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_by_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "source_note_by_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
           }
         },
         "required": [
@@ -10978,6 +10996,223 @@
           "countryCode",
           "units",
           "isPublic"
+        ]
+      },
+      "PublicOfferDetailRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "pickup_available": {
+            "type": "boolean"
+          },
+          "delivery_available": {
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warranty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "contact_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alternate_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country_of_origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacture_year": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "other_fitments": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guided_fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "definition_id",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "pickup_available",
+          "delivery_available",
+          "delivery_note",
+          "warranty",
+          "contact_phone",
+          "contact_whatsapp",
+          "completeness",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "alternate_numbers",
+          "country_of_origin",
+          "manufacture_year",
+          "description",
+          "notes",
+          "other_fitments",
+          "guided_fields",
+          "no_visible_number",
+          "fingerprint",
+          "dealer_slug",
+          "dealer_name",
+          "dealer_city",
+          "dealer_phone",
+          "dealer_whatsapp"
         ]
       },
       "PushSubscriptionKeysDto": {

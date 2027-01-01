@@ -643,6 +643,201 @@ export const ACCEPTED_BREAKING_BASELINE: readonly AcceptedBreakingBaselineEntry[
       'Reviewer decision (2027-01-01): record the intentional pre-launch ' +
       'pagination bound in the one-time baseline; API_VERSION stays 1.x.',
   },
+  /* The public offer detail never returned seller/review/spam internals;
+     its documented row now says so (PublicOfferDetailRow), while the admin
+     detail keeps the full row. One exact entry per line, previous head only. */
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field seller_id is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field status is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field stricter_review is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field review_note is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field reviewed_by is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field reviewed_at is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field sold_at is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field created_at is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field updated_at is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field spam_score is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field spam_reasons is no longer guaranteed in the response',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field created_at removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field dealer_id removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field dealer_status removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field review_note removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field reviewed_at removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field reviewed_by removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field seller_id removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field sold_at removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field spam_reasons removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field spam_score removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field status removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field stricter_review removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
+  {
+    baseCommits: ['70678f83654eaa334f3737eeafdfa40b7f77361d'],
+    breaking:
+      'GET /api/v1/part-offers/{id} response 200 application/json.offer: field updated_at removed',
+    reason:
+      'Reviewer decision: public offer detail documents only the fields it returns; ' +
+      'seller/review/spam internals stay admin-only. API_VERSION stays 1.x.',
+  },
 ];
 
 /**

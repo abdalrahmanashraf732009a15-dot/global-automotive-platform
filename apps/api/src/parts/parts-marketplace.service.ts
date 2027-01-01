@@ -399,7 +399,8 @@ export class PartsMarketplaceService implements OnModuleInit {
     }
     const cityParam = dto.city ? push(dto.city) : null;
     const rows = await this.db.query(
-      `SELECT o.id, o.condition, o.quantity, o.price_amount, o.currency_code, o.city,
+      `SELECT * FROM (
+         SELECT o.id, o.condition, o.quantity, o.price_amount, o.currency_code, o.city,
               o.pickup_available, o.delivery_available, o.warranty, o.completeness,
               o.published_at, o.last_confirmed_at, o.expires_at,
               d.id AS definition_id, d.part_type_code, d.market_name, d.manufacturer,
@@ -419,12 +420,13 @@ export class PartsMarketplaceService implements OnModuleInit {
          JOIN part_definitions d ON d.id = o.definition_id
          JOIN sellers s ON s.id = o.seller_id
         WHERE ${where.join(' AND ')}
+       ) ranked
         ORDER BY exact_number_match DESC,
                  (CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END) DESC,
-                 o.completeness DESC,
-                 ${cityParam ? `(lower(o.city) = lower(${cityParam})) DESC,` : ''}
-                 COALESCE(o.last_confirmed_at, o.published_at) DESC,
-                 o.price_amount ASC, o.id ASC
+                 completeness DESC,
+                 ${cityParam ? `(lower(city) = lower(${cityParam})) DESC,` : ''}
+                 COALESCE(last_confirmed_at, published_at) DESC,
+                 price_amount ASC, id ASC
         LIMIT ${push(take)} OFFSET ${push(skip)}`,
       params,
     );
@@ -532,7 +534,8 @@ export class PartsMarketplaceService implements OnModuleInit {
         [id],
       ),
       this.db.query(
-        `SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
+        `SELECT * FROM (
+           SELECT o.id, o.condition, o.price_amount, o.currency_code, o.city, o.completeness,
                 o.expires_at, s.slug AS dealer_slug, s.display_name AS dealer_name,
                 ${trustRankExpr('o.definition_id')} AS trust_rank,
                 (SELECT ph.url FROM part_offer_photos ph
@@ -550,8 +553,9 @@ export class PartsMarketplaceService implements OnModuleInit {
           WHERE o.definition_id = $1 AND o.id <> $2 AND o.status = 'published'
             AND o.expires_at > now() AND s.status = 'approved'
             AND ${noActiveSellerPenalty('s.user_id')}
+         ) ranked
           ORDER BY (CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END) DESC,
-                   o.completeness DESC, o.price_amount ASC, o.id ASC`,
+                   completeness DESC, price_amount ASC, id ASC`,
         [offer.definition_id, id],
       ),
     ]);

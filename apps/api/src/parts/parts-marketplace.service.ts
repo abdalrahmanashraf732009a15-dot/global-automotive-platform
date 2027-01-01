@@ -450,10 +450,13 @@ export class PartsMarketplaceService implements OnModuleInit {
   /** One published offer, its definition, fitments, photos and sibling offers. */
   async offerDetail(id: string) {
     const offers = await this.db.query(
-      `SELECT o.id, o.definition_id, o.condition, o.quantity, o.price_amount,
+      `SELECT o.id, o.definition_id, o.seller_id, o.condition, o.quantity, o.price_amount,
               o.currency_code, o.city, o.pickup_available, o.delivery_available,
               o.delivery_note, o.warranty, o.contact_phone, o.contact_whatsapp,
-              o.completeness, o.published_at, o.last_confirmed_at, o.expires_at,
+              o.status, o.completeness, o.stricter_review, o.review_note,
+              o.reviewed_by, o.reviewed_at, o.published_at, o.last_confirmed_at,
+              o.expires_at, o.sold_at, o.created_at, o.updated_at,
+              o.spam_score, o.spam_reasons,
               d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
               d.country_of_origin, d.manufacture_year,
@@ -1545,10 +1548,13 @@ export class PartsMarketplaceService implements OnModuleInit {
   /** One offer for the admin, whatever its state (buyer detail is published-only). */
   async adminOfferDetail(id: string) {
     const offers = await this.db.query(
-      `SELECT o.id, o.definition_id, o.condition, o.quantity, o.price_amount,
+      `SELECT o.id, o.definition_id, o.seller_id, o.condition, o.quantity, o.price_amount,
               o.currency_code, o.city, o.pickup_available, o.delivery_available,
               o.delivery_note, o.warranty, o.contact_phone, o.contact_whatsapp,
-              o.completeness, o.published_at, o.last_confirmed_at, o.expires_at,
+              o.status, o.completeness, o.stricter_review, o.review_note,
+              o.reviewed_by, o.reviewed_at, o.published_at, o.last_confirmed_at,
+              o.expires_at, o.sold_at, o.created_at, o.updated_at,
+              o.spam_score, o.spam_reasons,
               d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
               d.country_of_origin, d.manufacture_year, d.description, d.notes,

@@ -26,7 +26,11 @@ export class CameraPresetsService {
     if (kind !== undefined && kind !== 'exterior' && kind !== 'interior') {
       throw new BadRequestException(`kind must be exterior or interior, not ${kind}`);
     }
-    const model = await this.db.query('SELECT 1 FROM vehicle_3d_models WHERE id = $1', [modelId]);
+    const model = await this.db.query(
+      `SELECT 1 FROM vehicle_3d_models
+        WHERE id = $1 AND status = 'published' AND license_is_approved(license_id)`,
+      [modelId],
+    );
     if (model.length !== 1) throw new NotFoundException(`3D model ${modelId} does not exist`);
 
     const params: unknown[] = [modelId];

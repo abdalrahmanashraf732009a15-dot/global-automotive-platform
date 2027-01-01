@@ -559,7 +559,13 @@ describe('dealer profile trust', () => {
     const svc = new PartsMarketplaceService(db);
     await svc.upsertDealerProfile('user-1', { displayName: 'S', phone: '0100' } as never);
     expect(calls[0].sql).toContain("THEN 'pending'");
-    expect(calls[0].sql).toContain('sellers.phone IS DISTINCT FROM EXCLUDED.phone');
+    expect(calls[0].sql).toContain(
+      'sellers.phone IS DISTINCT FROM COALESCE(EXCLUDED.phone, sellers.phone)',
+    );
+    expect(calls[0].sql).toContain('address = COALESCE(EXCLUDED.address, sellers.address)');
+    expect(calls[0].sql).toContain(
+      'description = COALESCE(EXCLUDED.description, sellers.description)',
+    );
     expect(calls[0].sql).toContain('approved_at = CASE');
   });
 });

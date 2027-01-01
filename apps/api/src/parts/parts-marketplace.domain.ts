@@ -639,7 +639,10 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
   if (offer.condition === 'used' && !photos.some((p) => p.kind === 'defect'))
     errors.push('a used part needs a defect photo');
   const namedFitments = (offer.fitments ?? []).filter((f) => {
-    const fit = f as { carBrand?: unknown; carModel?: unknown } | null;
+    const fit = f as { carBrand?: unknown; carModel?: unknown; isExclusion?: unknown } | null;
+    /* An exclusion alone states where a part does NOT fit; it is not a
+       positive compatibility and cannot satisfy the one-fitment gate. */
+    if (fit?.isExclusion) return false;
     /* Stored rows re-checked here carry no names (count-only placeholders);
        a submitted fitment with blank brand/model names no car at all and
        must not satisfy the one-fitment gate. */

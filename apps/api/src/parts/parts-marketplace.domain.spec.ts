@@ -236,6 +236,21 @@ describe('submission gate details', () => {
     expect(normalizeGuidedFields('spark-plug', { gap: 'x'.repeat(121) }).errors.join(' ')).toMatch(
       /too long/,
     );
+    expect(
+      checkSubmission({
+        ...baseOffer,
+        fitments: [{ carBrand: 'Honda', carModel: 'Accord', isExclusion: true }],
+      }).errors.join(' '),
+    ).toMatch(/at least one car fitment/);
+    expect(
+      checkSubmission({
+        ...baseOffer,
+        fitments: [
+          { carBrand: 'Honda', carModel: 'Accord' },
+          { carBrand: 'Honda', carModel: 'Civic', isExclusion: true },
+        ],
+      }).ok,
+    ).toBe(true);
     expect(checkSubmission({ ...baseOffer, quantity: 0 }).errors.join(' ')).toMatch(
       /positive quantity/,
     );

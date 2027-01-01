@@ -35,6 +35,7 @@ export class MediaService {
       `SELECT i.id, i.view_type, i.angle, i.color_name, m.alt_text, i.is_primary, i.license_id
        FROM vehicle_images i JOIN media_assets m ON m.id = i.media_asset_id
        WHERE i.production_year_id = $1 AND (i.trim_id IS NULL OR i.trim_id = $2) AND i.status = 'published'
+         AND i.display_status = 'displayed' AND m.display_status = 'displayed'
        ORDER BY i.is_primary DESC, i.sort_order, i.created_at`,
       [productionYearId, trimId],
     );

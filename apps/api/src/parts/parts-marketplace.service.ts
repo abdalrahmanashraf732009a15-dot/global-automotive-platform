@@ -369,28 +369,35 @@ export class PartsMarketplaceService implements OnModuleInit {
       `INSERT INTO sellers (user_id, display_name, slug, city, address, phone, whatsapp, description, status)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'pending')
        ON CONFLICT (user_id) DO UPDATE SET
-         display_name = EXCLUDED.display_name, city = EXCLUDED.city,
-         address = EXCLUDED.address, phone = EXCLUDED.phone,
-         whatsapp = EXCLUDED.whatsapp, description = EXCLUDED.description,
+         /* Partial update: an omitted field (NULL parameter) keeps the
+            stored value. Selling a part re-sends only name/city/phone/
+            whatsapp; it must not erase address/description or bounce an
+            approved dealer back to pending for fields never sent. */
+         display_name = EXCLUDED.display_name,
+         city = COALESCE(EXCLUDED.city, sellers.city),
+         address = COALESCE(EXCLUDED.address, sellers.address),
+         phone = COALESCE(EXCLUDED.phone, sellers.phone),
+         whatsapp = COALESCE(EXCLUDED.whatsapp, sellers.whatsapp),
+         description = COALESCE(EXCLUDED.description, sellers.description),
          status = CASE
            WHEN sellers.status = 'approved' AND (
              sellers.display_name IS DISTINCT FROM EXCLUDED.display_name OR
-             sellers.city IS DISTINCT FROM EXCLUDED.city OR
-             sellers.address IS DISTINCT FROM EXCLUDED.address OR
-             sellers.phone IS DISTINCT FROM EXCLUDED.phone OR
-             sellers.whatsapp IS DISTINCT FROM EXCLUDED.whatsapp OR
-             sellers.description IS DISTINCT FROM EXCLUDED.description
+             sellers.city IS DISTINCT FROM COALESCE(EXCLUDED.city, sellers.city) OR
+             sellers.address IS DISTINCT FROM COALESCE(EXCLUDED.address, sellers.address) OR
+             sellers.phone IS DISTINCT FROM COALESCE(EXCLUDED.phone, sellers.phone) OR
+             sellers.whatsapp IS DISTINCT FROM COALESCE(EXCLUDED.whatsapp, sellers.whatsapp) OR
+             sellers.description IS DISTINCT FROM COALESCE(EXCLUDED.description, sellers.description)
            ) THEN 'pending'
            ELSE sellers.status
          END,
          approved_at = CASE
            WHEN sellers.status = 'approved' AND (
              sellers.display_name IS DISTINCT FROM EXCLUDED.display_name OR
-             sellers.city IS DISTINCT FROM EXCLUDED.city OR
-             sellers.address IS DISTINCT FROM EXCLUDED.address OR
-             sellers.phone IS DISTINCT FROM EXCLUDED.phone OR
-             sellers.whatsapp IS DISTINCT FROM EXCLUDED.whatsapp OR
-             sellers.description IS DISTINCT FROM EXCLUDED.description
+             sellers.city IS DISTINCT FROM COALESCE(EXCLUDED.city, sellers.city) OR
+             sellers.address IS DISTINCT FROM COALESCE(EXCLUDED.address, sellers.address) OR
+             sellers.phone IS DISTINCT FROM COALESCE(EXCLUDED.phone, sellers.phone) OR
+             sellers.whatsapp IS DISTINCT FROM COALESCE(EXCLUDED.whatsapp, sellers.whatsapp) OR
+             sellers.description IS DISTINCT FROM COALESCE(EXCLUDED.description, sellers.description)
            ) THEN NULL
            ELSE sellers.approved_at
          END,

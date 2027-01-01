@@ -358,15 +358,18 @@ async function engineConfig(engineId, r) {
       WHERE engine_id = $1
         AND power_hp IS NOT DISTINCT FROM $2
         AND (power_kw IS NOT DISTINCT FROM $3 OR power_kw IS NULL)
-      ORDER BY (power_kw IS NULL)
+        AND (torque_nm IS NOT DISTINCT FROM $4 OR torque_nm IS NULL)
+      ORDER BY (power_kw IS NULL), (torque_nm IS NULL)
       LIMIT 1`,
-    [engineId, r.power_hp ?? null, r.power_kw ?? null],
+    [engineId, r.power_hp ?? null, r.power_kw ?? null, r.torque_nm ?? null],
   );
   if (existing.rows[0]) {
-    if (r.power_kw != null) {
+    if (r.power_kw != null || r.torque_nm != null) {
       await client.query(
-        'UPDATE engine_configurations SET power_kw = COALESCE(power_kw, $2) WHERE id = $1',
-        [existing.rows[0].id, r.power_kw],
+        `UPDATE engine_configurations
+            SET power_kw = COALESCE(power_kw, $2), torque_nm = COALESCE(torque_nm, $3)
+          WHERE id = $1`,
+        [existing.rows[0].id, r.power_kw ?? null, r.torque_nm ?? null],
       );
     }
     return existing.rows[0].id;
@@ -496,12 +499,30 @@ async function figureSource(r) {
    reported as duplicate_structure and not inserted. */
 async function configuration(tr, ec, tx, dt, r) {
   const byRecord = await client.query(
-    `SELECT id FROM vehicle_configurations
+    `SELECT id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, body_style
+       FROM vehicle_configurations
       WHERE source_system = $1 AND source_record_id = $2 AND lifecycle = 'active' LIMIT 1`,
     [SOURCE_SYSTEM, r.id],
   );
   if (byRecord.rows[0]) {
-    return { id: byRecord.rows[0].id, created: false, matched: 'source_record' };
+    /* Identity is not a blank cheque: the same source record arriving with a
+       changed structure is a different configuration (0045 policy), not a
+       silent recognition. Refuse the whole run (rollback) until a reviewer
+       decides supersede-and-insert; never report it imported as-is. */
+    const row = byRecord.rows[0];
+    const same = (a, b) => (a ?? null) === (b ?? null);
+    if (
+      !same(row.trim_id, tr) ||
+      !same(row.engine_configuration_id, ec) ||
+      !same(row.transmission_id, tx) ||
+      !same(row.drivetrain_id, dt) ||
+      row.body_style !== null
+    ) {
+      throw new Error(
+        `identity_structure_mismatch: record ${r.id} already owns configuration ${row.id} with a different structure`,
+      );
+    }
+    return { id: row.id, created: false, matched: 'source_record' };
   }
   /* Active rows only (0057): a retired configuration frees its source record
      and structural key for the replacement. This importer states no

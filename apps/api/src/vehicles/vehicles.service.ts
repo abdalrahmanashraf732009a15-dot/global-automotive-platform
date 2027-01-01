@@ -60,9 +60,11 @@ const EFFECTIVE_LEVEL_SQL = `
 LEAST(vc.content_level,
   CASE
     WHEN NOT EXISTS (SELECT 1 FROM vehicle_images i
+                     JOIN media_assets mi ON mi.id = i.media_asset_id
                      JOIN asset_licenses li ON li.id = i.license_id
                      WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
-                       AND i.status = 'published' AND license_is_approved(i.license_id)
+                       AND i.status = 'published' AND i.display_status = 'displayed'
+                       AND mi.display_status = 'displayed' AND license_is_approved(i.license_id)
                        AND ${servablePictureSql('li')}) THEN 1
     WHEN NOT EXISTS (SELECT 1 FROM vehicle_3d_models m
                      WHERE m.generation_id = py.generation_id AND (m.trim_id IS NULL OR m.trim_id = vc.trim_id)
@@ -217,7 +219,9 @@ LEFT JOIN LATERAL (
   JOIN media_assets m ON m.id = i.media_asset_id
   LEFT JOIN asset_licenses l ON l.id = i.license_id
   WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
-    AND i.status = 'published' AND i.license_id IS NOT NULL AND license_is_approved(i.license_id)
+    AND i.status = 'published' AND i.display_status = 'displayed'
+    AND m.display_status = 'displayed'
+    AND i.license_id IS NOT NULL AND license_is_approved(i.license_id)
     AND ${servablePictureSql('l')}
   ORDER BY i.is_primary DESC, i.sort_order, i.created_at
   LIMIT 1

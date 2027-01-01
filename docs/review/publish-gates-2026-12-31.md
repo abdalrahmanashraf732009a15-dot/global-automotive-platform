@@ -527,3 +527,25 @@ Exact-head CI, publishing settings, production facts, migrations
 0055-0069, GLB disposition, visual/moderation preview, the actual 595
 export, absent designs 02/08/13, and reviewer merge/publish approval
 remain open. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `09e40d7f`): dealer profile update is partial — an omitted
+field keeps its stored value, so selling a part no longer erases
+address/description or bounces an approved dealer to pending for fields the
+sell form never sent. An exclusion-only fitment no longer satisfies the
+one-fitment submission/approval gate; unreviewed compatibility still never
+displays as confirmed and never satisfies the buyer car filter. The public
+vehicle-image gate now requires `display_status='displayed'` on both the
+vehicle image and its media asset in list/detail level, the image join, and
+trim media, so a published licensed but withheld picture leaks no storage
+key and raises no content level. Camera presets answer only for a published,
+licence-approved 3D model. The catalogue importer refuses
+`identity_structure_mismatch` when a known source record returns with a
+changed trim/engine-configuration/transmission/drivetrain/body structure
+(whole-run rollback), and engine-configuration matching now compares torque.
+Still open and documented, not claimed fixed: manufacturer seeding commits
+outside the importer transaction, four divergent identity normalizations
+with aliases not yet wired into import lookup, stale admin JWT after role
+revocation, absent designs 02/08/13, exact-head CI, publishing settings,
+production facts, migrations 0055-0069, GLB disposition, visual/moderation
+preview, the actual 595 export, and reviewer merge/publish approval. No
+batch 184, no pending-ten import, no merge/publish.

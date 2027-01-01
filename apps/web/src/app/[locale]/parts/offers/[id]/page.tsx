@@ -90,17 +90,20 @@ export default async function PartOfferPage({
     <PageShell>
       <article className="market-offer">
         <nav aria-label={t('breadcrumb')}>
-          <Link href={`/${locale}`}>{nav('home')}</Link> {'›'}{' '}
+          <Link href={`/${locale}`}>{nav('home')}</Link>{' '}
+          {<span aria-hidden="true">{locale === 'ar' ? '‹' : '›'}</span>}{' '}
           <Link href={`/${locale}/parts`}>{t('searchTitle')}</Link>
           {partTypeName ? (
             <>
-              {' › '}
+              {' '}
+              <span aria-hidden="true">{locale === 'ar' ? '‹' : '›'}</span>{' '}
               <Link href={`/${locale}/parts?q=${encodeURIComponent(partTypeName)}`}>
                 {partTypeName}
               </Link>
             </>
           ) : null}{' '}
-          {'›'} <span aria-current="page">{s(o.market_name)}</span>
+          {<span aria-hidden="true">{locale === 'ar' ? '‹' : '›'}</span>}{' '}
+          <span aria-current="page">{s(o.market_name)}</span>
         </nav>
         <h1>{s(o.market_name)}</h1>
         <ShareButton title={s(o.market_name) ?? ''} />
@@ -130,7 +133,11 @@ export default async function PartOfferPage({
         </p>
         {s(o.expires_at) ? (
           <p>
-            {t('expires', { date: new Date(String(o.expires_at)).toLocaleDateString(locale) })}
+            {t('expires', {
+              date: new Date(String(o.expires_at)).toLocaleDateString(
+                locale === 'ar' ? 'ar-EG' : 'en-GB',
+              ),
+            })}
             {' · '}
             {t('daysLeft', {
               days: Math.max(
@@ -143,7 +150,9 @@ export default async function PartOfferPage({
         {s(o.last_confirmed_at) ? (
           <p>
             {t('lastConfirmed', {
-              date: new Date(String(o.last_confirmed_at)).toLocaleDateString(locale),
+              date: new Date(String(o.last_confirmed_at)).toLocaleDateString(
+                locale === 'ar' ? 'ar-EG' : 'en-GB',
+              ),
             })}
           </p>
         ) : null}

@@ -24,6 +24,11 @@ const CORPORATE = new Set([
   'motors',
   'automobile',
   'automobiles',
+  'automotive',
+  'auto',
+  'cars',
+  'vehicles',
+  'mobility',
   'company',
   'co',
   'corporation',
@@ -181,6 +186,8 @@ export const BRAND_ALIASES = new Map([
   ['benz', 'mercedesbenz'],
   ['alfa', 'alfaromeo'],
   ['gwm', 'greatwall'],
+  ['dfm', 'dongfeng'],
+  ['mmc', 'mitsubishi'],
 ]);
 
 export function foldBrandAlias(brandKey) {
@@ -382,7 +389,7 @@ const PENDING_AR = [
   ['Dongfeng', ['دونج فينج', 'دونغ فنغ'], ['ايولوس', 'ايولس']],
   ['Ram', ['رام'], ['فان']],
   ['Chrysler', ['كرايسلر', 'كرايزلر'], ['فوياجر', 'فويجر', 'فوياجير', 'فوياجار']],
-  ['Bentley', ['بنتلي', 'بينتلي'], ['كونتيننتال', 'كونتننتال', 'كونتينينتال', 'كونتيننتال']],
+  ['Bentley', ['بنتلي', 'بينتلي'], ['كونتيننتال', 'كونتننتال', 'كونتينينتال', 'كونتنتال']],
   ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['بون']],
   ['Daihatsu', ['دايهاتسو', 'ديهاتسو'], ['ارجاجي', 'ارجا جي', 'ايرجا جي']],
   ['Mitsubishi', ['ميتسوبيشي', 'متسوبيشي'], ['ايه اس اكس', 'ايهاساكس', 'اي اس اكس', 'اياساكس']],
@@ -563,13 +570,33 @@ export function stripModelIdentityTokens(modelTokens) {
   /* «Sedan Corolla» and «Corolla 2024» are Corolla with a body/year
      folded in, exactly like «Corolla Sedan» and «2024 Corolla». */
   while (rest.length > 1 && MODEL_BODY_SUFFIXES.has(rest[0])) rest = rest.slice(1);
-  while (
-    rest.length > 1 &&
-    (MODEL_BODY_SUFFIXES.has(rest[rest.length - 1]) ||
-      MODEL_TRIM_SUFFIXES.has(rest[rest.length - 1]) ||
-      /^(19|20)\d{2}$/.test(rest[rest.length - 1]))
-  )
-    rest = rest.slice(0, -1);
+  /* Generation and door-count suffixes («Golf Mk8», «Mark 8»,
+     «Corolla 5-door») are configurations of the base model, exactly
+     like body/trim/year suffixes; counting them apart inflates the
+     distinct-model total. */
+  for (;;) {
+    if (rest.length <= 1) break;
+    const last = rest[rest.length - 1];
+    const prev = rest[rest.length - 2];
+    if (
+      MODEL_BODY_SUFFIXES.has(last) ||
+      MODEL_TRIM_SUFFIXES.has(last) ||
+      /^(19|20)\d{2}$/.test(last) ||
+      /^(mk|mark)\d+$/.test(last) ||
+      /^\d+doors?$/.test(last)
+    ) {
+      rest = rest.slice(0, -1);
+      continue;
+    }
+    if (
+      rest.length > 2 &&
+      ((prev === 'mark' && /^\d+$/.test(last)) || (/^\d+$/.test(prev) && /^doors?$/.test(last)))
+    ) {
+      rest = rest.slice(0, -2);
+      continue;
+    }
+    break;
+  }
   return stripModelQualifiers(rest);
 }
 function stripModelQualifiers(modelTokens) {
@@ -635,7 +662,7 @@ export function isPendingBareModel(rawValue) {
  * «ASX 2024», «Optra Sedan», «Continental GT») is the held model until the
  * export resolves it, whatever trim the record states beside it.
  */
-export function isPendingModel(rawMake, rawModel, rawTrim) {
+function isPendingModelFields(rawMake, rawModel, rawTrim) {
   const make = foldDigitLookalike(rawMake);
   const model = foldDigitLookalike(rawModel);
   const trim = rawTrim == null ? rawTrim : foldDigitLookalike(rawTrim);
@@ -772,4 +799,19 @@ export function isPendingModel(rawMake, rawModel, rawTrim) {
     return true;
   }
   return false;
+}
+
+/**
+ * Swapped fields are spelling too: make «Optra» / model «Chevrolet» is
+ * the held Chevrolet Optra with its two fields transposed, and seeding
+ * it would create a brand «Optra» carrying a model «Chevrolet». Check
+ * the pair both ways; the bare model word under an explicit other
+ * brand («Toyota Optra») stays free because the swapped pair
+ * («Optra Toyota») matches no held brand+model.
+ */
+export function isPendingModel(rawMake, rawModel, rawTrim) {
+  return (
+    isPendingModelFields(rawMake, rawModel, rawTrim) ||
+    isPendingModelFields(rawModel, rawMake, rawTrim)
+  );
 }

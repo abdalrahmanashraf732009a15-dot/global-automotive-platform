@@ -1124,7 +1124,9 @@ export function CommunityFeed({
                           setReportReason('');
                         }}
                       >
-                        {L.communityReport}
+                        {reported
+                          ? (L.communityReportDone ?? L.communityReport)
+                          : L.communityReport}
                       </button>
                     ) : null}
                   </header>
@@ -1260,6 +1262,9 @@ export function CommunityFeed({
                               </button>
                             </div>
                           ) : null}
+                          {(comments[post.id] ?? []).length === 0 ? (
+                            <p className="cm-notice">{L.communityNoComments}</p>
+                          ) : null}
                           {[...(comments[post.id] ?? [])]
                             .sort((a, b) =>
                               commentSort === 'newest'
@@ -1267,7 +1272,7 @@ export function CommunityFeed({
                                 : +new Date(a.created_at) - +new Date(b.created_at),
                             )
                             .map((c) => (
-                              <p key={c.id} className="cm-comment">
+                              <p key={c.id} className="cm-comment" dir="auto">
                                 {viewerEnabled && c.author_name ? (
                                   <b className="cm-author" dir="auto">
                                     {c.author_name}{' '}

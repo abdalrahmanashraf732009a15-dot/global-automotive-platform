@@ -2940,6 +2940,8 @@
     "communityReport": "Report",
     "communityReportPlaceholder": "Reason for the report",
     "communityReported": "Report sent, thank you.",
+    "communityReportDone": "Reported",
+    "communityNoComments": "No comments yet — be the first to comment.",
     "communityEmpty": "No posts here yet",
     "communityEmptyLead": "Write the first post or add a full uncropped photo of your car.",
     "communityWriteFirst": "Write the first post",

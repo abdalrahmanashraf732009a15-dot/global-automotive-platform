@@ -1511,3 +1511,33 @@ session-refresh single-flight across web replicas, parallel offer
 spam serialisation, hero image direct-link gate, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `bf5d356c`): the reviewed-exclusion veto in buyer
+search no longer compares the exclusion with the mounting-position
+filter itself, only with the qualifying claim's own scope, so a
+front-only exclusion vetoes a front-right claim in a right-only search
+and an exact front-right exclusion vetoes in a front-only search; the
+excluded claim cannot show a reviewed/OEM badge. Identity: swapped
+brand/model fields («Optra»/«Chevrolet») stay held, DFM/MMC fold to
+Dongfeng/Mitsubishi, «كونتنتال» is held, corporate suffixes
+automotive/auto/cars/vehicles/mobility fold in every identity list,
+generation/door suffixes («Golf Mk8», «Corolla 5-door») are
+configurations not second models, and `--expect-brands-with-models`
+is a required hard count so empty brands cannot inflate the 61.
+Approved designs: an uploaded part photo's relative path no longer
+fails the sell form's URL check (04), the offline retry cannot reload
+away a working page while still offline (12), member-since year has
+no thousands separator and breadcrumb separators point with the
+reading direction (05/07), offer dates use ar-EG consistently (05),
+maintenance's home button says home (12), and community shows
+«تم الإبلاغ», an empty-comments state and auto-direction comments
+(08/09). Still open: exact-head CI, publishing settings and
+client-IP edge behaviour, production facts, migrations 0055-0073,
+GLB disposition, visual/moderation preview, the actual 595 export
+(now also `--expect-brands-with-models`), partial designs 09/10/15,
+absent designs 02/13, fitment staging provenance, stale guided-field
+completeness after creator eligibility loss, export
+live-definition/relations decisions, session-refresh single-flight
+across web replicas, parallel offer spam serialisation, hero image
+direct-link gate, and reviewer merge/publish approval. No batch 184,
+no pending-ten import, no merge/publish.

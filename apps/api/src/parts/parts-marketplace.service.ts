@@ -292,9 +292,12 @@ export class PartsMarketplaceService implements OnModuleInit {
       const tokens = (expr: string) =>
         `string_to_array(regexp_replace(lower(btrim(${expr})), '[^[:alnum:]]+', ' ', 'g'), ' ')`;
       carConds.push(`${tokens('f.mounting_position')} @> ${tokens(p)}`);
-      exclusionConds.push(
-        `(f.mounting_position IS NULL OR btrim(f.mounting_position) = '' OR ${tokens(p)} @> ${tokens('f.mounting_position')})`,
-      );
+      /* No mounting condition against the filter itself: the veto
+         compares the exclusion with the qualifying claim's own scope
+         (scopeOverlap below). Requiring the filter to contain the
+         exclusion let a front-only exclusion miss a front-right claim
+         in a right-only search, and an exact front-right exclusion miss
+         in a front-only search — the excluded claim showed reviewed. */
     }
     /* The exclusion veto is tied to the same brand/model as a qualifying
        positive fitment: a Camry exclusion must not hide a Corolla offer
@@ -324,7 +327,10 @@ export class PartsMarketplaceService implements OnModuleInit {
                OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
                OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
                   <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' '))`;
-    const exclusionForCar = `${exclusionConds.join(' AND ').replaceAll('f.', 'e.')} AND ${scopeOverlap}`;
+    const exclusionForCar = [
+      ...exclusionConds.map((c) => c.replaceAll('f.', 'e.')),
+      scopeOverlap,
+    ].join(' AND ');
     if (carConds.length) {
       where.push(
         `EXISTS (SELECT 1 FROM part_fitments f WHERE f.definition_id = d.id

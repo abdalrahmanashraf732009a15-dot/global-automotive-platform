@@ -134,6 +134,11 @@ const CORPORATE_SUFFIXES = new Set([
   'motors',
   'automobile',
   'automobiles',
+  'automotive',
+  'auto',
+  'cars',
+  'vehicles',
+  'mobility',
   'company',
   'co',
   'corporation',
@@ -1028,10 +1033,11 @@ export function parseLiveModelsExportArgs(args) {
       parsed[field] = value.trim();
     }
   }
-  for (const field of ['models', 'brands', 'configurations']) {
+  for (const field of ['models', 'brands', 'brandsWithModels', 'configurations']) {
     if (parsed.expected[field] === undefined) {
       throw new Error(
-        `--expect-${field} is required; refusing an export without its hard count check`,
+        `--expect-${field.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)} is required; ` +
+          'refusing an export without its hard count check (empty brands must not inflate the brand count)',
       );
     }
   }

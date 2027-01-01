@@ -2933,6 +2933,8 @@
     "communityReport": "إبلاغ",
     "communityReportPlaceholder": "سبب الإبلاغ",
     "communityReported": "تم إرسال الإبلاغ، شكرًا لك.",
+    "communityReportDone": "تم الإبلاغ",
+    "communityNoComments": "لا تعليقات بعد — كن أول من يعلّق.",
     "communityEmpty": "لا منشورات هنا بعد",
     "communityEmptyLead": "اكتب أول منشور أو أضف صورة عربيتك كاملة من غير قص.",
     "communityWriteFirst": "اكتب أول منشور",

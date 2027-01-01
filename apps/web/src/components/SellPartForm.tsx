@@ -594,7 +594,9 @@ export function SellPartForm({
             <label>
               {t('photoUrl')}
               <input
-                type="url"
+                type="text"
+                inputMode="url"
+                pattern="(https?://.+|/.*)"
                 maxLength={1000}
                 value={photo.url}
                 required={

@@ -190,3 +190,12 @@ test('parent company alone in the brand field stays held', () => {
   assert.equal(isPendingModel('GM', 'Sierra'), false);
   assert.equal(isPendingModel('Stellantis', 'Compass'), false);
 });
+
+test('swapped brand/model fields, DFM/MMC and كونتنتال stay held', () => {
+  assert.equal(isPendingModel('Optra', 'Chevrolet'), true);
+  assert.equal(isPendingModel('Van', 'Ram'), true);
+  assert.equal(isPendingModel('Toyota', 'Optra'), false);
+  assert.equal(isPendingModel('DFM', 'Aeolus'), true);
+  assert.equal(isPendingModel('MMC', 'Colt'), true);
+  assert.equal(isPendingModel('Bentley', 'كونتنتال'), true);
+});

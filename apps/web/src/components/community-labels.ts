@@ -62,6 +62,8 @@ export async function communityLabels(locale: string) {
     'communityReport',
     'communityReportPlaceholder',
     'communityReported',
+    'communityReportDone',
+    'communityNoComments',
     'communityDeletePhoto',
     'communityDeletePhotoConfirm',
     'communityPhotoDeleted',

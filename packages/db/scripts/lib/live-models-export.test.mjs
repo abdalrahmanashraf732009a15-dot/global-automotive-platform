@@ -274,10 +274,29 @@ test('export arguments are strict and provenance is recorded', () => {
     '595',
     '--expect-brands',
     '61',
+    '--expect-brands-with-models',
+    '61',
     '--expect-configurations',
     '3063',
   ]);
-  assert.deepEqual(parsed.expected, { models: 595, brands: 61, configurations: 3063 });
+  assert.deepEqual(parsed.expected, {
+    models: 595,
+    brands: 61,
+    brandsWithModels: 61,
+    configurations: 3063,
+  });
+  assert.throws(
+    () =>
+      parseLiveModelsExportArgs([
+        '--expect-models',
+        '595',
+        '--expect-brands',
+        '61',
+        '--expect-configurations',
+        '3063',
+      ]),
+    /--expect-brands-with-models is required/,
+  );
   assert.equal(parsed.sourceLabel, 'live-catalogue');
   assert.throws(() => parseLiveModelsExportArgs(['--out', '--force']), /--out needs a value/);
   assert.throws(
@@ -362,6 +381,8 @@ test('export destination and metadata cannot leak the internal file', () => {
     '595',
     '--expect-brands',
     '61',
+    '--expect-brands-with-models',
+    '61',
     '--expect-configurations',
     '3063',
   ];
@@ -391,6 +412,8 @@ test('export destination and metadata cannot leak the internal file', () => {
         '--expect-models',
         '1',
         '--expect-brands',
+        '1',
+        '--expect-brands-with-models',
         '1',
         '--expect-configurations',
         '1',
@@ -453,6 +476,8 @@ test('normalized alias collisions and missing provenance hard-fail', () => {
         '--expect-models',
         '595',
         '--expect-brands',
+        '61',
+        '--expect-brands-with-models',
         '61',
         '--expect-configurations',
         '3063',

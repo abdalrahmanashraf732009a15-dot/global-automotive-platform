@@ -76,8 +76,10 @@ export default async function PartDealerPage({
   return (
     <PageShell>
       <nav aria-label={t('breadcrumb')}>
-        <Link href={`/${locale}`}>{nav('home')}</Link> {'›'}{' '}
-        <Link href={`/${locale}/parts`}>{t('searchTitle')}</Link> {'›'}{' '}
+        <Link href={`/${locale}`}>{nav('home')}</Link>{' '}
+        {<span aria-hidden="true">{locale === 'ar' ? '‹' : '›'}</span>}{' '}
+        <Link href={`/${locale}/parts`}>{t('searchTitle')}</Link>{' '}
+        {<span aria-hidden="true">{locale === 'ar' ? '‹' : '›'}</span>}{' '}
         <span aria-current="page" dir="auto">
           {s(d.display_name)}
         </span>
@@ -112,7 +114,7 @@ export default async function PartDealerPage({
           ) : null}
         </p>
         {s(d.created_at) ? (
-          <p>{t('memberSince', { year: new Date(String(d.created_at)).getFullYear() })}</p>
+          <p>{t('memberSince', { year: String(new Date(String(d.created_at)).getFullYear()) })}</p>
         ) : null}
         {s(d.description) ? (
           <p>

@@ -43,7 +43,7 @@ export default async function Maintenance({ params }: { params: Promise<{ locale
             {/* Retry goes home, not back to this page: once maintenance ends
                 a self-link would trap the visitor on the maintenance state. */}
             <Link className="btn primary" href={`/${currentLocale}`}>
-              {t('retry')}
+              {t('home')}
             </Link>
             {FEATURES.CONTACT ? (
               <Link className="btn ghost" href={`/${currentLocale}/contact`}>

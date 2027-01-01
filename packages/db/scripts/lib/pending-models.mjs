@@ -304,6 +304,13 @@ const BRAND_AR_NAMES = new Map([
   ['lincoln', ['لينكولن']],
   ['mini', ['ميني']],
   ['alpine', ['البين']],
+  /* Alias-brand targets and BYD in Arabic: «ألفا روميو Giulia» beside
+     Alfa Romeo Giulia, «جريت وول Jolion» beside Great Wall Jolion and
+     «بي واي دي Atto 3» beside BYD Atto 3 are one model each, not two
+     brands inflating the count. */
+  ['alfaromeo', ['ألفا روميو', 'الفا روميو']],
+  ['greatwall', ['جريت وول', 'جريت وول موتورز']],
+  ['byd', ['بي واي دي']],
 ]);
 
 const KNOWN_BRAND_KEYS = new Set([
@@ -649,6 +656,34 @@ export function stripModelIdentityTokens(modelTokens) {
   /* A trim word in front («LS Corolla») is the same configuration as
      behind it («Corolla LS»); folding only the suffix counted both. */
   while (rest.length > 1 && MODEL_TRIM_SUFFIXES.has(rest[0])) rest = rest.slice(1);
+  /* Generation/door/body configurations in front («Mk8 Golf»,
+     «Mark 8 Golf», «5-Door Corolla», «Double Cab Hilux») fold exactly
+     like their suffix spellings; folding only the suffix counted the
+     prefix form as a second model. */
+  for (;;) {
+    if (rest.length <= 1) break;
+    const first = rest[0];
+    const second = rest[1];
+    if (
+      /^(mk|mark|gen)\d+$/.test(first) ||
+      /^my(19|20)\d{2}$/.test(first) ||
+      /^\d+doors?$/.test(first)
+    ) {
+      rest = rest.slice(1);
+      continue;
+    }
+    if (
+      rest.length > 2 &&
+      ((['mark', 'mk', 'gen', 'my'].includes(first) && /^\d+$/.test(second)) ||
+        (first === 'pick' && second === 'up') ||
+        (first === 'double' && second === 'cab') ||
+        (/^\d+$/.test(first) && /^doors?$/.test(second)))
+    ) {
+      rest = rest.slice(2);
+      continue;
+    }
+    break;
+  }
   /* Generation and door-count suffixes («Golf Mk8», «Mark 8»,
      «Corolla 5-door») are configurations of the base model, exactly
      like body/trim/year suffixes; counting them apart inflates the
@@ -781,13 +816,20 @@ function isPendingModelFields(rawMake, rawModel, rawTrim) {
         const containsFull = (fieldTokens) =>
           fieldTokens.length >= fullTokens.length &&
           fieldTokens.some((_, i) => fullTokens.every((token, j) => fieldTokens[i + j] === token));
+        /* The boundary itself can sit one token inside the full name:
+           «Daihatsu Erga» / «J», «Mitsubishi AS» / «X» and «Chevrolet
+           Op» / «tra» are the held name split across the fields, so
+           the concatenated fields are searched too. «Toyota Optra»
+           stays free: the full brand+model name is not in it. */
         if (
           variantTokens.length &&
           fullTokens.length &&
           (containsFull(modelTokens) ||
             (fullJoined && modelJoined.includes(fullJoined)) ||
             containsFull(makeTokens) ||
-            (fullJoined && makeJoined.includes(fullJoined)))
+            (fullJoined && makeJoined.includes(fullJoined)) ||
+            containsFull([...makeTokens, ...modelTokens]) ||
+            (fullJoined && (makeJoined + modelJoined).includes(fullJoined)))
         )
           return true;
         const variantAr = arabicKey(variant);
@@ -797,7 +839,8 @@ function isPendingModelFields(rawMake, rawModel, rawTrim) {
             entry[2].some(
               (name) =>
                 modelAr.includes(variantAr + arabicKey(name)) ||
-                makeAr.includes(variantAr + arabicKey(name)),
+                makeAr.includes(variantAr + arabicKey(name)) ||
+                (makeAr + modelAr).includes(variantAr + arabicKey(name)),
             ),
           );
           if (heldAr) return true;

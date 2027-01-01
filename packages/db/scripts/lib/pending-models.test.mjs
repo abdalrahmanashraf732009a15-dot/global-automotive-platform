@@ -233,3 +233,11 @@ test('Coptic/Greek lookalikes, Mitsu/Merc and Arabic long-vowel spellings stay h
   assert.equal(isPendingModel('دونغفينغ', 'Aeolus'), true);
   assert.equal(isPendingModel('Toyota', 'Ⲥorolla'), false);
 });
+
+test('boundary shifted one token into the full held name stays held', () => {
+  assert.equal(isPendingModel('Daihatsu Erga', 'J'), true);
+  assert.equal(isPendingModel('Mitsubishi AS', 'X'), true);
+  assert.equal(isPendingModel('Chevrolet Op', 'tra'), true);
+  assert.equal(isPendingModel('Toyota', 'Optra'), false);
+  assert.equal(isPendingModel('Daihatsu Erga', 'Something'), false);
+});

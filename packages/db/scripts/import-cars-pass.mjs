@@ -146,7 +146,7 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
     const identityValues = [c.nameAr, c.name_ar, c.slug, c.modelSlug, c.model_slug].filter(
       (value) => value != null && String(value).trim() !== '',
     );
-    if (identityValues.some((value) => isPendingModel(c.make, value))) return true;
+    if (identityValues.some((value) => isPendingModel(c.make, value, c.trim))) return true;
     if (c.aliases != null && !Array.isArray(c.aliases)) return true;
     for (const alias of Array.isArray(c.aliases) ? c.aliases : []) {
       if (
@@ -155,16 +155,23 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
       )
         return true;
       if (typeof alias === 'string') {
-        if (isPendingModel(c.make, alias)) return true;
+        if (isPendingModel(c.make, alias, c.trim)) return true;
       } else if (alias && typeof alias === 'object' && !Array.isArray(alias)) {
         /* Every alias-brand spelling is checked: brand:'Toyota' must not
            shadow brandSlug:'chevrolet' carrying the held Optra. */
-        const aliasBrands = [alias.brand, alias.brandSlug, alias.brand_slug].filter(
-          (value) => value != null && String(value).trim() !== '',
-        );
+        const aliasBrands = [
+          alias.brand,
+          alias.brandSlug,
+          alias.brand_slug,
+          alias.brandName,
+          alias.brand_name,
+          alias.make,
+          alias.manufacturer,
+        ].filter((value) => value != null && String(value).trim() !== '');
         const values = [
           alias.name,
           alias.nameAr,
+          alias.name_ar,
           alias.alias_name,
           alias.alias_name_ar,
           alias.slug,
@@ -173,7 +180,7 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
         if (
           values.some((value) =>
             (aliasBrands.length ? aliasBrands : [c.make]).some((aliasBrand) =>
-              isPendingModel(aliasBrand, value),
+              isPendingModel(aliasBrand, value, c.trim),
             ),
           )
         )

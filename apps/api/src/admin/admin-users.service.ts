@@ -167,6 +167,13 @@ export class AdminUsersService {
       ]);
       if (!target.rows[0])
         throw new NotFoundException({ code: 'USER_NOT_FOUND', message: 'User not found' });
+      /* Same per-user session lock refresh/logout/issue take: without
+         it a rotation that locked the old row first inserted a fresh
+         session outside this UPDATE's row set, leaving a live refresh
+         token after revoke-all. */
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+        `vision:user-sessions:${targetId}`,
+      ]);
       const res = await client.query(
         'UPDATE auth_sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL',
         [targetId],

@@ -157,9 +157,13 @@ export class ModerationService {
       });
     const expiresAt = penaltyExpiry(dto.level, dto.durationDays);
     return this.inTransaction(async (client) => {
-      /* Serialise against offer approval, which takes the same lock
-         before re-reading the seller's penalty state: a penalty that
-         commits mid-approval must not be read as absent. */
+      /* Serialise the staff-eligibility read against role replacement
+         (setRoles takes vision:admin-roles): a target promoted to
+         staff mid-create, or an actor demoted from admin, must not be
+         read with stale roles. Then serialise against offer approval,
+         which takes the penalty lock before re-reading the seller's
+         penalty state. */
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', ['vision:admin-roles']);
       await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
         `vision:user-penalty:${dto.userId}`,
       ]);
@@ -255,6 +259,9 @@ export class ModerationService {
   /** Revoke a live penalty early; history stays, enforcement stops at once. */
   async revokePenalty(actorId: string, penaltyId: string, reason: string, actorIp: string) {
     return this.inTransaction(async (client) => {
+      /* Staff-eligibility read serialises against role replacement,
+         same lock createPenalty and setRoles take. */
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', ['vision:admin-roles']);
       const cur = (
         await client.query<
           PenaltyRow & { user_id: string; actor_is_admin?: boolean; owner_is_staff?: boolean }

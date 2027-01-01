@@ -77,6 +77,7 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
 
 export function ModerationAdmin() {
   const t = useTranslations('admin.moderation' as never);
+  const tc = useTranslations('admin.common' as never);
   const locale = useLocale();
   const [type, setType] = useState('');
   const [status, setStatus] = useState('');
@@ -467,6 +468,7 @@ export function ModerationAdmin() {
       ) : null}
 
       <Modal
+        closeLabel={tc('close' as never)}
         open={!!reportDetail}
         title={t('details' as never)}
         onClose={() => setReportDetail(null)}
@@ -621,7 +623,12 @@ export function ModerationAdmin() {
           </div>
         ) : null}
       </Modal>
-      <Modal open={!!detail} title={t('details' as never)} onClose={() => setDetail(null)}>
+      <Modal
+        closeLabel={tc('close' as never)}
+        open={!!detail}
+        title={t('details' as never)}
+        onClose={() => setDetail(null)}
+      >
         {detail ? (
           <div>
             {detail.image_url ? (
@@ -654,7 +661,7 @@ export function ModerationAdmin() {
                           ? t(`spamReason.${reason}` as never)
                           : reason,
                       )
-                      .join('، ')}`
+                      .join(locale === 'ar' ? '، ' : ', ')}`
                   : ''}
               </p>
             ) : null}
@@ -662,6 +669,7 @@ export function ModerationAdmin() {
         ) : null}
       </Modal>
       <Modal
+        closeLabel={tc('close' as never)}
         open={!!action}
         title={
           action
@@ -670,7 +678,11 @@ export function ModerationAdmin() {
               : t(`reportAction.${action.next}` as never)
             : ''
         }
-        onClose={() => setAction(null)}
+        onClose={() => {
+          /* Closing mid-request would look like a cancel while the
+             action still applies and its result never shows. */
+          if (!busy) setAction(null);
+        }}
       >
         {action ? (
           <div>

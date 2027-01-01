@@ -291,8 +291,11 @@ export class MediaUploadService {
         `UPDATE vehicle_images SET status = 'draft', updated_at = now() WHERE license_id = $1`,
         [licId],
       );
+      /* display_status too: the web image gates read it (with the
+         licence family), not status, so a displayed registry record
+         kept being served after its licence was revoked. */
       await client.query(
-        `UPDATE media_assets SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+        `UPDATE media_assets SET status = 'draft', display_status = 'not_displayed', updated_at = now() WHERE license_id = $1`,
         [licId],
       );
       await client.query(

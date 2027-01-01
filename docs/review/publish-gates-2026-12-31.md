@@ -1648,3 +1648,41 @@ direct-link gate, access-token revocation lag (15 min), unbounded
 comments/review-queue lists, web-proxy request-body caps, studio
 duplicate exterior options, and reviewer merge/publish approval. No
 batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `78ce1d78`): dealer approval serialises against a
+parallel penalty creation (owner read unlocked, penalty advisory lock,
+then seller row lock and gated re-read), availability renewal
+(«لسه متوفرة») re-reads seller eligibility under the same locks
+before extending the 30-day window, penalty create/revoke take the
+`vision:admin-roles` lock so staff eligibility cannot be read stale
+against a parallel role change, and refresh/logout/issue/revoke-all
+share a per-user session advisory lock so no live refresh token
+survives revoke-all. Revoking or rejecting a licence now also sets
+`media_assets.display_status='not_displayed'` (and drafts vehicle
+images), so displayed registry records stop being served. Identity:
+alias `make`/`manufacturer` and `name_ar` fields cannot hide a held
+model in the pool or the cars-pass importer, the candidate trim pairs
+with slug/alias spellings (Erga + trim J), a field boundary shifted
+one token into the full held name («Daihatsu Erga»/«J») stays held,
+prefix generation/door/body configurations («Mk8 Golf», «5-Door
+Corolla», «Double Cab Hilux») count once, and Arabic Alfa Romeo /
+Great Wall / BYD brand spellings fold to one brand. Approved designs:
+the shared Modal no longer re-runs its focus effect on every render
+(onClose in a ref) and its close button carries a translated label,
+the moderation action modal cannot close mid-request, a draft alt
+text restored without its photo is not inherited by the next photo,
+comment loads are sequence-guarded per post, electrification /
+body-subtype / other_documented values resolve to labels in compare,
+home body chips/options print labels while submitting raw values,
+workshop/dealer search matches words in any order, and list
+separators follow the page locale. Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export (validator proves internal consistency, not
+origin), partial designs 09/10/15, absent designs 02/13, fitment
+staging provenance, stale guided-field completeness after creator
+eligibility loss, session-refresh single-flight across web replicas,
+hero image direct-link gate, access-token revocation lag (15 min),
+unbounded comments/review-queue lists, web-proxy request-body caps,
+studio duplicate exterior options, and reviewer merge/publish
+approval. No batch 184, no pending-ten import, no merge/publish.

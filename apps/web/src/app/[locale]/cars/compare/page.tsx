@@ -70,6 +70,8 @@ export default async function Compare({
       bodyStyle: specText('body', item.bodyStyle),
       segment: specText('segment', item.segment),
       fuelType: specText('fuel', item.fuelType),
+      electrification: specText('electrification', item.electrification),
+      bodySubtype: specText('bodySubtype', item.bodySubtype),
       drivetrain: specText('drive', item.drivetrain),
       photo: item.photo ?? vehiclePhoto(item, display),
     };

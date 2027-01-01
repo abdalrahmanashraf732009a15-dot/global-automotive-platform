@@ -114,13 +114,17 @@ describe('createPenalty / revokePenalty', () => {
       'SELECT',
       'SELECT',
       'SELECT',
+      'SELECT',
       'INSERT',
       'INSERT',
       'COMMIT',
     ]);
-    expect(calls[5].sql).toContain('INSERT INTO audit_logs');
-    expect(calls[5].params[1]).toBe('admin.moderation.penalty_suspend');
-    expect(JSON.parse(calls[5].params[4] as string).ip_sha256).not.toContain('1.2.3.4');
+    // Role lock before penalty lock, both before the eligibility read.
+    expect(calls[1].params[0]).toBe('vision:admin-roles');
+    expect(calls[2].params[0]).toBe('vision:user-penalty:u1');
+    expect(calls[6].sql).toContain('INSERT INTO audit_logs');
+    expect(calls[6].params[1]).toBe('admin.moderation.penalty_suspend');
+    expect(JSON.parse(calls[6].params[4] as string).ip_sha256).not.toContain('1.2.3.4');
   });
 
   it('refuses self-penalty and unknown users', async () => {
@@ -139,6 +143,7 @@ describe('createPenalty / revokePenalty', () => {
     ).rejects.toMatchObject({ response: { code: 'USER_NOT_FOUND' } });
     expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
+      'SELECT',
       'SELECT',
       'SELECT',
       'ROLLBACK',
@@ -163,8 +168,8 @@ describe('createPenalty / revokePenalty', () => {
     ]);
     const svc = new ModerationService(db);
     await svc.revokePenalty('mod-1', 'pen-1', 'appeal accepted', '');
-    expect(calls[2].sql).toContain('SET revoked_at = now()');
-    expect(calls[3].params[1]).toBe('admin.moderation.penalty_revoked');
+    expect(calls[3].sql).toContain('SET revoked_at = now()');
+    expect(calls[4].params[1]).toBe('admin.moderation.penalty_revoked');
 
     const dead = fakeDb([
       () => [

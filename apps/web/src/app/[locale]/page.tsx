@@ -10,6 +10,7 @@ import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
 import { SearchAutocomplete, type SearchSuggestion } from '@/components/SearchAutocomplete';
 import { FEATURES } from '@/lib/features';
+import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -198,6 +199,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const brands = topMarques(vehicles, 8);
   const bodies = [...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))] as string[];
+  /* Display label only: the submitted/filter value stays the record's
+     own body string, but «sedan»/«suv» are not Arabic page words. */
+  const bodyLabel = (b: string) =>
+    resolveSpecLabel(specLabel('body', b, locale === 'ar' ? 'ar' : 'en'), ui)?.text ?? b;
 
   /* The frame's band is one row of four cards, chosen for variety; the rest of
      the catalogue sits behind View All. */
@@ -320,7 +325,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     <option value="">{ui('searchBody')}</option>
                     {bodies.map((b) => (
                       <option key={b} value={b}>
-                        {b}
+                        {bodyLabel(b)}
                       </option>
                     ))}
                   </select>
@@ -533,7 +538,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <ul className="body-chips">
               {bodies.map((b) => (
                 <li key={b}>
-                  <Link href={`/${locale}/cars?body=${encodeURIComponent(b)}`}>{b}</Link>
+                  <Link href={`/${locale}/cars?body=${encodeURIComponent(b)}`}>{bodyLabel(b)}</Link>
                 </li>
               ))}
             </ul>

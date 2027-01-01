@@ -1389,19 +1389,47 @@ export class PartsMarketplaceService implements OnModuleInit {
       };
     }
     const { lastConfirmedAt, expiresAt } = confirmAvailability();
-    const completeness = await this.storedCompleteness(
-      (sql, params) => this.db.query(sql, params),
-      offerId,
-    );
-    const rows = await this.db.query(
-      `UPDATE part_offers SET last_confirmed_at = $2, expires_at = $3, completeness = $4, updated_at = now()
-        WHERE id = $1 AND status = 'published' AND expires_at > now()
-        RETURNING id, status, last_confirmed_at, expires_at`,
-      [offerId, lastConfirmedAt, expiresAt, completeness],
-    );
-    if (!rows[0])
-      throw new BadRequestException('offer expired before availability could be confirmed');
-    return rows[0];
+    /* Renewal is continued publication, so the final write serialises
+       against a parallel dealer suspension/penalty like approval does:
+       penalty advisory lock first, then the seller row, then re-read
+       eligibility. Checking once at the top let a suspension committed
+       mid-confirm still renew the offer for 30 days, live again after
+       reinstatement with no fresh review. */
+    return this.inTransaction(async (client) => {
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+        `vision:user-penalty:${userId}`,
+      ]);
+      const gated = (
+        await client.query<{ seller_status: string; seller_penalized: boolean }>(
+          `SELECT s.status AS seller_status,
+                  NOT ${noActiveSellerPenalty('s.user_id')} AS seller_penalized
+             FROM sellers s WHERE s.id = $1 FOR UPDATE OF s`,
+          [offer.seller_id],
+        )
+      ).rows[0];
+      if (!gated || gated.seller_status !== 'approved')
+        throw new ForbiddenException('dealer is not approved yet');
+      if (gated.seller_penalized)
+        throw new ForbiddenException({
+          code: 'SELLER_PENALIZED',
+          message: 'dealer is suspended or banned; availability cannot be confirmed',
+        });
+      const completeness = await this.storedCompleteness(
+        async (sql, params) => (await client.query(sql, params)).rows,
+        offerId,
+      );
+      const rows = (
+        await client.query(
+          `UPDATE part_offers SET last_confirmed_at = $2, expires_at = $3, completeness = $4, updated_at = now()
+            WHERE id = $1 AND status = 'published' AND expires_at > now()
+            RETURNING id, status, last_confirmed_at, expires_at`,
+          [offerId, lastConfirmedAt, expiresAt, completeness],
+        )
+      ).rows;
+      if (!rows[0])
+        throw new BadRequestException('offer expired before availability could be confirmed');
+      return rows[0];
+    });
   }
 
   /** «اتباعت»: terminal, quantity zeroed, out of search immediately. */
@@ -1900,6 +1928,21 @@ export class PartsMarketplaceService implements OnModuleInit {
     action: 'approve' | 'suspend' | 'reinstate',
   ) {
     return this.inTransaction(async (client) => {
+      /* Serialise against a parallel penalty creation: read the owner
+         unlocked, take the penalty advisory lock createPenalty takes,
+         then lock the seller row and re-read the gated state. Locking
+         the seller first read active_penalty=false while a suspend/ban
+         committed mid-approval, silently approving the dealer for the
+         moment the penalty expires. */
+      const owner = (
+        await client.query<{ user_id: string }>('SELECT user_id FROM sellers WHERE id = $1', [
+          dealerId,
+        ])
+      ).rows[0];
+      if (!owner) throw new NotFoundException('dealer not found');
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+        `vision:user-penalty:${owner.user_id}`,
+      ]);
       const cur = (
         await client.query<{ status: string; user_id: string; active_penalty: boolean }>(
           `SELECT status, user_id,

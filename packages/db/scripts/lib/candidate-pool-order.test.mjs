@@ -797,3 +797,47 @@ test('brandName alternate field cannot hide a held pair', () => {
     /held/,
   );
 });
+
+test('alias make/manufacturer and name_ar cannot hide a held model', () => {
+  for (const [brand, name, aliases] of [
+    ['Toyota', 'Corolla', [{ make: 'Chevrolet', name: 'Optra' }]],
+    ['Toyota', 'Corolla', [{ manufacturer: 'Chevrolet', name: 'Optra' }]],
+    ['Chevrolet', 'Lacetti', [{ name: 'Lacetti', name_ar: 'أوبترا' }]],
+  ]) {
+    assert.throws(
+      () => orderCandidatePool([candidate(name, dims(), { brand, aliases })], 1),
+      /held/,
+    );
+  }
+  /* slug split from its trim: Erga alone is free, Erga + trim J is held. */
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [candidate('Something', dims(), { brand: 'Daihatsu', slug: 'erga', trim: 'J' })],
+        1,
+      ),
+    /held/,
+  );
+});
+
+test('prefix generation/door/body configurations and Arabic alias brands count once', () => {
+  for (const [brand, a, b] of [
+    ['Volkswagen', 'Golf', 'Mk8 Golf'],
+    ['Volkswagen', 'Golf', 'Mark 8 Golf'],
+    ['Toyota', 'Corolla', '5-Door Corolla'],
+    ['Toyota', 'Hilux', 'Double Cab Hilux'],
+    ['Alfa Romeo', 'Giulia', null],
+    ['Great Wall', 'Jolion', null],
+    ['BYD', 'Atto 3', null],
+  ]) {
+    const pool = [candidate(a, dims(), { brand })];
+    if (b) pool.push(candidate(b, dims(), { brand }));
+    else {
+      const arBrand = { 'Alfa Romeo': 'ألفا روميو', 'Great Wall': 'جريت وول', BYD: 'بي واي دي' }[
+        brand
+      ];
+      pool.push(candidate(a, dims(), { brand: arBrand }));
+    }
+    assert.throws(() => orderCandidatePool(pool, 2), /duplicate candidate identity/);
+  }
+});

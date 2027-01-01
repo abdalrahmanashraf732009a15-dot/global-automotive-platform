@@ -30,6 +30,7 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
 
 export function UsersAdmin() {
   const t = useTranslations('admin.users' as never);
+  const tc = useTranslations('admin.common' as never);
   const [search, setSearch] = useState('');
   const [role, setRole] = useState('');
   const [page, setPage] = useState(1);
@@ -195,7 +196,12 @@ export function UsersAdmin() {
         </Button>
       </div>
 
-      <Modal open={!!detail} title={detail?.email ?? ''} onClose={() => setDetail(null)}>
+      <Modal
+        closeLabel={tc('close' as never)}
+        open={!!detail}
+        title={detail?.email ?? ''}
+        onClose={() => setDetail(null)}
+      >
         {detail ? (
           <div>
             {detailError ? <Alert tone="error">{detailError}</Alert> : null}

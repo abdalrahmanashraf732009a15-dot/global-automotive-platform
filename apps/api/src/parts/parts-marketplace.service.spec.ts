@@ -15,7 +15,7 @@ function fakeDb(handlers: ((sql: string, params: unknown[]) => unknown[])[]) {
     if (/^(BEGIN|COMMIT|ROLLBACK)/.test(sql) || sql.includes('pg_advisory_xact_lock')) return [];
     /* Approval re-reads the gated seller state under lock and checks
        seller-raised fitments; echo the offer row the test staged. */
-    if (sql.includes('FOR UPDATE OF s, d'))
+    if (sql.includes('FOR UPDATE OF s'))
       return [
         {
           seller_status: lastOfferRow?.seller_status ?? 'approved',
@@ -101,8 +101,40 @@ describe('confirmAvailability («لسه متوفرة»)', () => {
     expect(ttlDays).toBeGreaterThan(29.9);
     expect(ttlDays).toBeLessThan(30.1);
     // The update itself refuses a row that expired or was swept mid-request.
-    expect(calls[6].sql).toContain("status = 'published' AND expires_at > now()");
-    expect(calls[6].sql).toContain('completeness = $4');
+    const renewal = calls.find((c) => c.sql.includes('expires_at = $3'));
+    expect(renewal?.sql).toContain("status = 'published' AND expires_at > now()");
+    expect(renewal?.sql).toContain('completeness = $4');
+    // Renewal re-reads eligibility under the penalty lock.
+    expect(calls.some((c) => c.params[0] === 'vision:user-penalty:user-1')).toBe(true);
+  });
+
+  it('refuses renewal when a penalty lands before the gated re-read', async () => {
+    const future = new Date(Date.now() + 5 * 864e5).toISOString();
+    const { db, calls } = fakeDb([
+      seller,
+      () => [
+        {
+          id: 'offer-1',
+          status: 'published',
+          definition_id: 'def-1',
+          seller_id: 'seller-1',
+          expires_at: future,
+          seller_status: 'approved',
+          seller_penalized: true,
+        },
+      ],
+      () => [],
+      () => [
+        { url: 'https://example.test/a.jpg' },
+        { url: 'https://example.test/b.jpg' },
+        { url: 'https://example.test/c.jpg' },
+      ],
+      storedCompleteRow,
+    ]);
+    await expect(
+      new PartsMarketplaceService(db).confirmAvailability('user-1', 'offer-1'),
+    ).rejects.toMatchObject({ response: { code: 'SELLER_PENALIZED' } });
+    expect(calls.some((c) => c.sql.includes('expires_at = $3'))).toBe(false);
   });
 
   it('refuses renewal of a local-disk photo offer while upload is closed', async () => {
@@ -622,7 +654,10 @@ describe('review decisions write audit_logs in the same transaction', () => {
     await expect(
       new PartsMarketplaceService(db).review('dealer-1', 'offer-1', { action: 'approve' }),
     ).rejects.toMatchObject({ response: { code: 'SELF_REVIEW' } });
-    const dealerDb = fakeDb([() => [{ status: 'pending', user_id: 'rev-1' }]]).db;
+    const dealerDb = fakeDb([
+      () => [{ user_id: 'rev-1' }],
+      () => [{ status: 'pending', user_id: 'rev-1' }],
+    ]).db;
     await expect(
       new PartsMarketplaceService(dealerDb).reviewDealer('rev-1', 'seller-1', 'approve'),
     ).rejects.toMatchObject({ response: { code: 'SELF_REVIEW' } });
@@ -634,7 +669,8 @@ describe('review decisions write audit_logs in the same transaction', () => {
       ['suspend', 'suspended', 'parts.dealer.suspend'],
     ] as const) {
       const { db, calls } = fakeDb([
-        () => [{ status: 'pending' }],
+        () => [{ user_id: 'dealer-1' }],
+        () => [{ status: 'pending', user_id: 'dealer-1' }],
         () => [{ id: 'seller-1', slug: 's', display_name: 'S', status: next }],
         () => [],
       ]);
@@ -644,12 +680,16 @@ describe('review decisions write audit_logs in the same transaction', () => {
       expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
         'BEGIN',
         'SELECT',
+        'SELECT',
+        'SELECT',
         'UPDATE',
         'INSERT',
         'COMMIT',
       ]);
-      expect(calls[3].params.slice(0, 4)).toEqual(['rev-1', auditAction, 'sellers', 'seller-1']);
-      expect(JSON.parse(calls[3].params[4] as string)).toEqual({
+      // Penalty lock taken before the seller row lock.
+      expect(calls[2].params[0]).toBe('vision:user-penalty:dealer-1');
+      expect(calls[5].params.slice(0, 4)).toEqual(['rev-1', auditAction, 'sellers', 'seller-1']);
+      expect(JSON.parse(calls[5].params[4] as string)).toEqual({
         before: 'pending',
         after: next,
       });
@@ -669,6 +709,7 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(queueDb.calls[0].sql).toContain("up.level IN ('suspend', 'ban')");
 
     const penalized = fakeDb([
+      () => [{ user_id: 'dealer-1' }],
       () => [{ status: 'pending', user_id: 'dealer-1', active_penalty: true }],
     ]);
     await expect(
@@ -677,11 +718,14 @@ describe('review decisions write audit_logs in the same transaction', () => {
     expect(penalized.calls.map((c) => c.sql.split(' ')[0])).toEqual([
       'BEGIN',
       'SELECT',
+      'SELECT',
+      'SELECT',
       'ROLLBACK',
     ]);
-    expect(penalized.calls[1].sql).toContain('AS active_penalty');
+    expect(penalized.calls[3].sql).toContain('AS active_penalty');
 
     const suspend = fakeDb([
+      () => [{ user_id: 'dealer-1' }],
       () => [{ status: 'pending', user_id: 'dealer-1', active_penalty: true }],
       () => [{ id: 'seller-1', slug: 's', display_name: 'S', status: 'suspended' }],
       () => [],
@@ -693,16 +737,24 @@ describe('review decisions write audit_logs in the same transaction', () => {
 
   it('approving a suspended dealer is not a silent unsuspension', async () => {
     const { db, calls } = fakeDb([
+      () => [{ user_id: 'dealer-1' }],
       () => [{ status: 'suspended', user_id: 'dealer-1', active_penalty: false }],
     ]);
     await expect(
       new PartsMarketplaceService(db).reviewDealer('rev-1', 'seller-1', 'approve'),
     ).rejects.toMatchObject({ response: { code: 'INVALID_TRANSITION' } });
-    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual(['BEGIN', 'SELECT', 'ROLLBACK']);
+    expect(calls.map((c) => c.sql.split(' ')[0])).toEqual([
+      'BEGIN',
+      'SELECT',
+      'SELECT',
+      'SELECT',
+      'ROLLBACK',
+    ]);
   });
 
   it('reinstate returns a suspended dealer to pending, never approved', async () => {
     const { db, calls } = fakeDb([
+      () => [{ user_id: 'dealer-1' }],
       () => [{ status: 'suspended', user_id: 'dealer-1', active_penalty: false }],
       () => [{ id: 'seller-1', slug: 's', display_name: 'S', status: 'pending' }],
       () => [],
@@ -713,14 +765,15 @@ describe('review decisions write audit_logs in the same transaction', () => {
       'reinstate',
     )) as { status: string };
     expect(out.status).toBe('pending');
-    expect(calls[2].params).toEqual(['seller-1', 'pending']);
-    expect(calls[3].params[1]).toBe('parts.dealer.reinstate');
-    expect(JSON.parse(calls[3].params[4] as string)).toEqual({
+    expect(calls[4].params).toEqual(['seller-1', 'pending']);
+    expect(calls[5].params[1]).toBe('parts.dealer.reinstate');
+    expect(JSON.parse(calls[5].params[4] as string)).toEqual({
       before: 'suspended',
       after: 'pending',
     });
 
     const notSuspended = fakeDb([
+      () => [{ user_id: 'dealer-1' }],
       () => [{ status: 'approved', user_id: 'dealer-1', active_penalty: false }],
     ]);
     await expect(

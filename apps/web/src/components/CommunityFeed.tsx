@@ -142,6 +142,11 @@ export function CommunityFeed({
      visitor already replaced (designs 08/09). */
   const feedSeq = useRef(0);
   const fileSeq = useRef(0);
+  /* Alt restored from a draft described a photo the draft cannot carry:
+     the first photo picked after restore must not inherit it. Editing
+     the alt field makes it this session's own text again. */
+  const restoredAlt = useRef(false);
+  const commentsSeq = useRef(new Map<string, number>());
   const latestText = useRef('');
   useEffect(() => {
     latestText.current = text;
@@ -239,7 +244,10 @@ export function CommunityFeed({
       if (draft) {
         const d = JSON.parse(draft) as { text?: string; alt?: string };
         if (d.text) setText(d.text);
-        if (d.alt) setAlt(d.alt);
+        if (d.alt) {
+          setAlt(d.alt);
+          restoredAlt.current = true;
+        }
         if (d.text || d.alt) setDraftState('restored');
       }
     } catch {
@@ -285,7 +293,7 @@ export function CommunityFeed({
       return;
     }
     const seq = ++fileSeq.current;
-    const replacing = Boolean(imageFile && imageFile !== file);
+    const replacing = Boolean((imageFile && imageFile !== file) || restoredAlt.current);
     const reader = new FileReader();
     reader.onload = () => {
       if (seq !== fileSeq.current) return;
@@ -293,6 +301,7 @@ export function CommunityFeed({
          text or uploaded URL. The draft keeps the newest text, not the
          text captured when the file was picked. */
       if (replacing) {
+        restoredAlt.current = false;
         setAlt('');
         setAltOpen(false);
         saveDraft(latestText.current, '');
@@ -535,19 +544,27 @@ export function CommunityFeed({
   }
 
   async function fetchComments(post: ApiPost) {
+    /* Sequence guard per post: closing and reopening during a load
+       starts a second request, and the slower one's failure must not
+       hide the list the faster one already loaded. */
+    const seq = (commentsSeq.current.get(post.id) ?? 0) + 1;
+    commentsSeq.current.set(post.id, seq);
+    const current = () => commentsSeq.current.get(post.id) === seq;
     setCommentsError(null);
     setCommentsLoading(post.id);
     try {
       const res = await fetch(`/api/community/posts/${post.id}/comments`, {
         cache: 'no-store',
       });
+      if (!current()) return;
       if (!res.ok) throw new Error(`comments ${res.status}`);
       const rows = (await res.json()) as ApiComment[];
+      if (!current()) return;
       setComments((prev) => ({ ...prev, [post.id]: Array.isArray(rows) ? rows : [] }));
     } catch {
-      setCommentsError(post.id);
+      if (current()) setCommentsError(post.id);
     } finally {
-      setCommentsLoading(null);
+      if (current()) setCommentsLoading(null);
     }
   }
 
@@ -867,6 +884,7 @@ export function CommunityFeed({
                     placeholder={L.communityAltPlaceholder}
                     value={alt}
                     onChange={(e) => {
+                      restoredAlt.current = false;
                       setAlt(e.target.value);
                       saveDraft(text, e.target.value);
                     }}

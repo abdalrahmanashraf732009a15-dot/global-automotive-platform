@@ -137,6 +137,7 @@ export function PartsAdmin({
   types: { code: string; nameAr: string; nameEn: string }[];
 }) {
   const t = useTranslations('admin.parts' as never);
+  const tc = useTranslations('admin.common' as never);
   const locale = useLocale();
   const [status, setStatus] = useState('in_review');
   const [trust, setTrust] = useState('');
@@ -845,6 +846,7 @@ export function PartsAdmin({
       )}
 
       <Modal
+        closeLabel={tc('close' as never)}
         open={!!action}
         title={action ? t(`action.${action.kind}` as never) : ''}
         onClose={() => setAction(null)}

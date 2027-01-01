@@ -37,6 +37,7 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
  */
 export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string }) {
   const t = useTranslations('admin.penalties' as never);
+  const tc = useTranslations('admin.common' as never);
   const locale = useLocale();
   const [status, setStatus] = useState<PenaltyStatusFilter>('active');
   const [filterUserId, setFilterUserId] = useState(initialUserId);
@@ -361,7 +362,12 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
         </>
       )}
 
-      <Modal open={!!revoking} title={t('revokeTitle' as never)} onClose={() => setRevoking(null)}>
+      <Modal
+        closeLabel={tc('close' as never)}
+        open={!!revoking}
+        title={t('revokeTitle' as never)}
+        onClose={() => setRevoking(null)}
+      >
         {revoking ? (
           <div>
             {revokeError ? <Alert tone="error">{revokeError}</Alert> : null}

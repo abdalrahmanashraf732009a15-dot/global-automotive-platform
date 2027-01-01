@@ -29,7 +29,15 @@
  *    real data.
  */
 
-export type SpecKind = 'body' | 'fuel' | 'drive' | 'transmission' | 'aspiration' | 'segment';
+export type SpecKind =
+  | 'body'
+  | 'fuel'
+  | 'drive'
+  | 'transmission'
+  | 'aspiration'
+  | 'segment'
+  | 'electrification'
+  | 'bodySubtype';
 export type Locale = 'ar' | 'en';
 
 /**
@@ -65,6 +73,7 @@ const BODY: Record<string, Keyed> = {
   pickup: { key: 'spec_body_pickup' },
   truck: { key: 'spec_body_truck' },
   micro_kei: { key: 'spec_body_micro_kei' },
+  other_documented: { key: 'spec_other_documented' },
 };
 
 /* SUV has no key and no translation: the ruling is Latin capitals, isolated. */
@@ -116,6 +125,24 @@ const SEGMENT: Record<string, Keyed> = {
   supercar: { key: 'spec_segment_supercar' },
   off_road: { key: 'spec_segment_off_road' },
   commercial: { key: 'spec_segment_commercial' },
+  other_documented: { key: 'spec_other_documented' },
+};
+
+/* Closed electrification enum (0064): the raw snake_case value is not a
+   label a visitor should read («mild_hybrid» in the Arabic compare). */
+const ELECTRIFICATION: Record<string, Keyed> = {
+  none: { key: 'spec_electrification_none' },
+  mild_hybrid: { key: 'spec_electrification_mild_hybrid' },
+  full_hybrid: { key: 'spec_electrification_full_hybrid' },
+  plug_in_hybrid: { key: 'spec_electrification_plug_in_hybrid' },
+  battery_electric: { key: 'spec_electrification_battery_electric' },
+  fuel_cell: { key: 'spec_electrification_fuel_cell' },
+  range_extender: { key: 'spec_electrification_range_extender' },
+};
+
+/* body_subtype is a sub-description of suv, never a body of its own. */
+const BODY_SUBTYPE: Record<string, Keyed> = {
+  crossover: { key: 'spec_body_subtype_crossover' },
 };
 
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -149,7 +176,11 @@ export function specLabel(
           ? ASPIRATION
           : kind === 'segment'
             ? SEGMENT
-            : DRIVE;
+            : kind === 'electrification'
+              ? ELECTRIFICATION
+              : kind === 'bodySubtype'
+                ? BODY_SUBTYPE
+                : DRIVE;
   const hit = table[key];
   if (hit) return { key: hit.key, ltr: hit.ltr === true };
 
@@ -173,7 +204,11 @@ export function unlabelled(kind: SpecKind, values: Iterable<string | null | unde
             ? new Set(Object.keys(ASPIRATION))
             : kind === 'segment'
               ? new Set(Object.keys(SEGMENT))
-              : new Set<string>();
+              : kind === 'electrification'
+                ? new Set(Object.keys(ELECTRIFICATION))
+                : kind === 'bodySubtype'
+                  ? new Set(Object.keys(BODY_SUBTYPE))
+                  : new Set<string>();
   if (kind === 'transmission') return [];
   return [...new Set([...values].filter((v): v is string => !!v && !known.has(normalise(v))))];
 }

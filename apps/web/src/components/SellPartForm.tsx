@@ -745,22 +745,23 @@ export function SellPartForm({
           <dd>
             {photos.filter((p) => p.url.trim()).length}
             {photos.some((p) => p.url.trim())
-              ? ` (${photos
-                  .filter((p) => p.url.trim())
-                  .map((p) =>
-                    t(
-                      (
-                        {
-                          full: 'photoFull',
-                          label: 'photoLabel',
-                          mounting: 'photoMounting',
-                          defect: 'photoDefect',
-                          other: 'photoOther',
-                        } as const
-                      )[p.kind as 'full'] ?? 'photoOther',
+              ? ` (${new Intl.ListFormat(locale, { style: 'narrow', type: 'conjunction' }).format(
+                  photos
+                    .filter((p) => p.url.trim())
+                    .map((p) =>
+                      t(
+                        (
+                          {
+                            full: 'photoFull',
+                            label: 'photoLabel',
+                            mounting: 'photoMounting',
+                            defect: 'photoDefect',
+                            other: 'photoOther',
+                          } as const
+                        )[p.kind as 'full'] ?? 'photoOther',
+                      ),
                     ),
-                  )
-                  .join('، ')})`
+                )})`
               : ''}
           </dd>
           <dt>{t('condition')}</dt>

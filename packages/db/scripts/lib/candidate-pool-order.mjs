@@ -392,6 +392,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
             ? [
                 alias.name,
                 alias.nameAr,
+                alias.name_ar,
                 alias.alias_name,
                 alias.alias_name_ar,
                 /* An alias slug declares the same identity as its name:
@@ -424,6 +425,8 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
               alias.brand_slug,
               alias.brandName,
               alias.brand_name,
+              alias.make,
+              alias.manufacturer,
             ].filter((value) => value != null)
           : [];
       const aliasBrands = aliasBrandRaws.map((aliasBrandRaw) => {
@@ -454,6 +457,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
           : [
               alias.name,
               alias.nameAr,
+              alias.name_ar,
               alias.alias_name,
               alias.alias_name_ar,
               alias.slug,
@@ -578,9 +582,9 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     /* nameAr can carry the full held name under another brand
        («شيفروليه أوبترا» on a Toyota Corolla); the Arabic-only check is
        brand-paired and would miss the field-boundary spelling. */
-    for (const value of nameArValues) addPendingPair(candidate.brand, value);
-    addPendingPair(candidate.brand, candidate.slug);
-    for (const value of modelSlugValues) addPendingPair(candidate.brand, value);
+    for (const value of nameArValues) addPendingPair(candidate.brand, value, candidate.trim);
+    addPendingPair(candidate.brand, candidate.slug, candidate.trim);
+    for (const value of modelSlugValues) addPendingPair(candidate.brand, value, candidate.trim);
     for (const alias of candidate.aliases ?? []) {
       const aliasBrands =
         alias && typeof alias === 'object' && !Array.isArray(alias)
@@ -590,6 +594,8 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
               alias.brand_slug,
               alias.brandName,
               alias.brand_name,
+              alias.make,
+              alias.manufacturer,
             ].filter((value) => value != null)
           : [];
       const values =
@@ -598,6 +604,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
           : [
               alias.name,
               alias.nameAr,
+              alias.name_ar,
               alias.alias_name,
               alias.alias_name_ar,
               alias.slug,
@@ -605,7 +612,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
             ].filter((value) => value != null);
       for (const value of values)
         for (const aliasBrand of aliasBrands.length ? aliasBrands : [candidate.brand])
-          addPendingPair(aliasBrand, value);
+          addPendingPair(aliasBrand, value, candidate.trim);
     }
     /* The held ten in Arabic spelling («شيفروليه/أوبترا», or a Latin brand
        carrying nameAr «أوبترا LS») are the same held models, paired with
@@ -623,10 +630,13 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
           alias.brand_slug,
           alias.brandName,
           alias.brand_name,
+          alias.make,
+          alias.manufacturer,
         ].filter((value) => value != null);
         for (const aliasBrand of aliasBrands.length ? aliasBrands : [candidate.brand])
           arabicPairs.push(
             [aliasBrand, alias.nameAr],
+            [aliasBrand, alias.name_ar],
             [aliasBrand, alias.alias_name_ar],
             [aliasBrand, alias.name],
           );
@@ -651,12 +661,15 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
             alias.brandSlug ??
             alias.brand_slug ??
             alias.brandName ??
-            alias.brand_name
+            alias.brand_name ??
+            alias.make ??
+            alias.manufacturer
           )
             return [];
           return [
             alias.name,
             alias.nameAr,
+            alias.name_ar,
             alias.alias_name,
             alias.alias_name_ar,
             alias.slug,

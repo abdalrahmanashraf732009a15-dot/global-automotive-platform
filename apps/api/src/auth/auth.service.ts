@@ -138,6 +138,20 @@ export class AuthService {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
+      /* Serialise against revoke-all/logout for this user: find the
+         owner unlocked, take the per-user session advisory lock, then
+         lock and re-read the row. Locking the row first let a
+         revoke-all wait on it while the rotation inserted a fresh
+         session outside its UPDATE's row set, leaving a live refresh
+         token after "revoke every session". */
+      const owner = await client.query<{ user_id: string }>(
+        'SELECT user_id FROM auth_sessions WHERE token_hash = $1',
+        [sha256(token)],
+      );
+      if (owner.rows[0])
+        await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+          `vision:user-sessions:${owner.rows[0].user_id}`,
+        ]);
       const found = await client.query<
         Pick<Selectable<AuthSessions>, 'id' | 'user_id' | 'family_id' | 'expires_at' | 'revoked_at'>
       >(
@@ -210,25 +224,59 @@ export class AuthService {
 
   async logout(token: string | undefined): Promise<void> {
     if (!token) return;
-    await this.db.query(
-      'UPDATE auth_sessions SET revoked_at = now() WHERE token_hash = $1 AND revoked_at IS NULL',
-      [sha256(token)],
-    );
+    /* Same per-user session lock as refresh/revoke-all, so a rotation
+       in another tab cannot insert a live session after this revoke. */
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const owner = await client.query<{ user_id: string }>(
+        'SELECT user_id FROM auth_sessions WHERE token_hash = $1',
+        [sha256(token)],
+      );
+      if (owner.rows[0]) {
+        await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+          `vision:user-sessions:${owner.rows[0].user_id}`,
+        ]);
+        await client.query(
+          'UPDATE auth_sessions SET revoked_at = now() WHERE token_hash = $1 AND revoked_at IS NULL',
+          [sha256(token)],
+        );
+      }
+      await client.query('COMMIT');
+    } catch (e) {
+      await client.query('ROLLBACK').catch(() => undefined);
+      throw e;
+    } finally {
+      client.release();
+    }
   }
 
   private async issue(userId: string, familyId: string, userAgent?: string): Promise<IssuedTokens> {
     const refresh = randomBytes(48).toString('base64url');
-    await this.db.query(
-      `INSERT INTO auth_sessions (user_id, family_id, token_hash, expires_at, user_agent)
-       VALUES ($1,$2,$3, now() + make_interval(days => $4), $5)`,
-      [
-        userId,
-        familyId,
-        sha256(refresh),
-        this.cfg.refreshTtlDays,
-        userAgent?.slice(0, 300) ?? null,
-      ],
-    );
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
+        `vision:user-sessions:${userId}`,
+      ]);
+      await client.query(
+        `INSERT INTO auth_sessions (user_id, family_id, token_hash, expires_at, user_agent)
+         VALUES ($1,$2,$3, now() + make_interval(days => $4), $5)`,
+        [
+          userId,
+          familyId,
+          sha256(refresh),
+          this.cfg.refreshTtlDays,
+          userAgent?.slice(0, 300) ?? null,
+        ],
+      );
+      await client.query('COMMIT');
+    } catch (e) {
+      await client.query('ROLLBACK').catch(() => undefined);
+      throw e;
+    } finally {
+      client.release();
+    }
     return { ...(await this.accessFor(userId)), refresh };
   }
 

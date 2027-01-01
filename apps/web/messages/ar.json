@@ -1176,7 +1176,8 @@
       "saved": "تم الحفظ.",
       "total": "الإجمالي",
       "apply": "تطبيق",
-      "pager": "ترقيم الصفحات"
+      "pager": "ترقيم الصفحات",
+      "close": "إغلاق"
     },
     "review": {
       "title": "المراجعة",
@@ -2290,6 +2291,15 @@
     "spec_segment_supercar": "سوبر كار",
     "spec_segment_off_road": "طرق وعرة",
     "spec_segment_commercial": "تجارية",
+    "spec_other_documented": "أخرى موثقة",
+    "spec_electrification_none": "بدون كهربة",
+    "spec_electrification_mild_hybrid": "هايبرد خفيف",
+    "spec_electrification_full_hybrid": "هايبرد كامل",
+    "spec_electrification_plug_in_hybrid": "هايبرد قابل للشحن",
+    "spec_electrification_battery_electric": "كهربائية بالبطارية",
+    "spec_electrification_fuel_cell": "خلية وقود",
+    "spec_electrification_range_extender": "موسّع مدى",
+    "spec_body_subtype_crossover": "كروس أوفر",
     "share": "مشاركة",
     "shareCopied": "اتنسخ الرابط",
     "searchNoSuggestions": "لا توجد اقتراحات مطابقة — اضغط بحث للبحث الحر"

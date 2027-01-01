@@ -162,6 +162,11 @@ export function Modal({
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<Element | null>(null);
+  /* Callers pass onClose inline, so depending on it re-ran the effect
+     (and its focus restore) on every render — typing in a modal field
+     threw focus back to the opener behind the backdrop. */
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     restoreRef.current = document.activeElement;
@@ -176,7 +181,7 @@ export function Modal({
         : [];
     (focusables()[0] ?? box)?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
       if (e.key !== 'Tab') return;
       const items = focusables();
       if (!items.length) return;
@@ -195,7 +200,7 @@ export function Modal({
       document.removeEventListener('keydown', onKey);
       if (restoreRef.current instanceof HTMLElement) restoreRef.current.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return (
     <div className="gap-modal-backdrop" onClick={onClose}>

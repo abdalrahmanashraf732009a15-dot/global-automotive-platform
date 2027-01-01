@@ -65,7 +65,9 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
           ...w.servicesStated,
         ];
         const folded = foldSearchText(hay.join(' '));
-        if (!folded.includes(q)) return false;
+        /* Every word, any order («القاهرة تويوتا» finds the Toyota
+           workshop in Cairo), like community and parts search. */
+        if (!q.split(/\s+/).every((word) => folded.includes(word))) return false;
       }
       return true;
     });

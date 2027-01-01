@@ -422,6 +422,21 @@ export class AdminService {
     }
     await this.setContext(client, actor, reason, null);
     if (spec.kind === 'verification') {
+      /* Rejecting a licence must also withdraw what it displayed: the
+         web image gates read media_assets.display_status, so a
+         displayed record kept being served under a rejected licence. */
+      if (spec.table === 'asset_licenses') {
+        await client.query(
+          `UPDATE public.vehicle_images SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+          [id],
+        );
+        await client.query(
+          `UPDATE public.media_assets
+              SET status = 'draft', display_status = 'not_displayed', updated_at = now()
+            WHERE license_id = $1`,
+          [id],
+        );
+      }
       await client.query(
         `UPDATE public.${spec.table}
             SET verification_status = 'rejected', updated_at = now()

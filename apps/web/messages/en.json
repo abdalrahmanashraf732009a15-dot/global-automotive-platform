@@ -1176,7 +1176,8 @@
       "saved": "Saved.",
       "total": "Total",
       "apply": "Apply",
-      "pager": "Pagination"
+      "pager": "Pagination",
+      "close": "Close"
     },
     "review": {
       "title": "Review",
@@ -2297,6 +2298,15 @@
     "spec_segment_supercar": "supercar",
     "spec_segment_off_road": "off-road",
     "spec_segment_commercial": "commercial",
+    "spec_other_documented": "other (documented)",
+    "spec_electrification_none": "none",
+    "spec_electrification_mild_hybrid": "mild hybrid",
+    "spec_electrification_full_hybrid": "full hybrid",
+    "spec_electrification_plug_in_hybrid": "plug-in hybrid",
+    "spec_electrification_battery_electric": "battery electric",
+    "spec_electrification_fuel_cell": "fuel cell",
+    "spec_electrification_range_extender": "range extender",
+    "spec_body_subtype_crossover": "crossover",
     "share": "Share",
     "shareCopied": "Link copied",
     "searchNoSuggestions": "No matching suggestions — press search for a free search"

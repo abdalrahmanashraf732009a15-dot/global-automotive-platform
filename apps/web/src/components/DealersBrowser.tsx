@@ -55,7 +55,9 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
         const folded = foldSearchText(
           [d.name, d.nameAr ?? '', d.brand, d.group ?? '', d.city ?? '', d.street ?? ''].join(' '),
         );
-        if (!folded.includes(q)) return false;
+        /* Every word, any order («القاهرة تويوتا» finds the Toyota
+           workshop in Cairo), like community and parts search. */
+        if (!q.split(/\s+/).every((word) => folded.includes(word))) return false;
       }
       return true;
     });

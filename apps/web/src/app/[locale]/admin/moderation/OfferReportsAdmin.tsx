@@ -63,6 +63,7 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
  */
 export function OfferReportsAdmin() {
   const t = useTranslations('admin.moderation' as never);
+  const tc = useTranslations('admin.common' as never);
   const locale = useLocale();
   const [status, setStatus] = useState<OfferReportStatus>('open');
   const [page, setPage] = useState(1);
@@ -330,6 +331,7 @@ export function OfferReportsAdmin() {
       )}
 
       <Modal
+        closeLabel={tc('close' as never)}
         open={!!action}
         title={action ? t(`reportAction.${action.next}` as never) : ''}
         onClose={() => {

@@ -214,3 +214,13 @@ test('aspiration and segment resolve to approved labels in both locales', () => 
   assert.equal(ar(specLabel('segment', 'supercar', 'ar')), 'سوبر كار');
   assert.deepEqual(unlabelled('segment', ['mid', 'supercar']), []);
 });
+
+test('electrification, body subtype and other_documented resolve, never raw', () => {
+  assert.equal(ar(specLabel('electrification', 'mild_hybrid', 'ar')), 'هايبرد خفيف');
+  assert.equal(en(specLabel('electrification', 'battery_electric', 'en')), 'battery electric');
+  assert.equal(ar(specLabel('bodySubtype', 'crossover', 'ar')), 'كروس أوفر');
+  assert.equal(ar(specLabel('body', 'other_documented', 'ar')), 'أخرى موثقة');
+  assert.equal(en(specLabel('segment', 'other_documented', 'en')), 'other (documented)');
+  assert.deepEqual(unlabelled('electrification', ['mild_hybrid', 'none']), []);
+  assert.deepEqual(unlabelled('bodySubtype', ['crossover']), []);
+});

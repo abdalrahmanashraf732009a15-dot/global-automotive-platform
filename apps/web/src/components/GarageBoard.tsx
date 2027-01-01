@@ -1,7 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { MAX_COMPARE_CARS, compareHref, toggleCompareSelection } from '@/lib/car-actions';
+import {
+  MAX_COMPARE_CARS,
+  compareHref,
+  parseCompareTray,
+  toggleCompareTray,
+  type CompareTrayEntry,
+} from '@/lib/car-actions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type GarageLabels = Record<string, string>;
@@ -92,7 +98,25 @@ export function GarageBoard({
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
-  const [compareIds, setCompareIds] = useState<string[]>([]);
+  /* Design 10 tray is one selection shared with the catalogue (same
+     session-storage key): cars picked there show here and vice versa. */
+  const [tray, setTray] = useState<CompareTrayEntry[]>([]);
+  useEffect(() => {
+    try {
+      setTray(parseCompareTray(window.sessionStorage.getItem('vision:compare-tray')));
+    } catch {
+      /* storage unavailable: the tray still works for this page */
+    }
+  }, []);
+  const updateTray = (next: CompareTrayEntry[]) => {
+    setTray(next);
+    try {
+      window.sessionStorage.setItem('vision:compare-tray', JSON.stringify(next));
+    } catch {
+      /* as above */
+    }
+  };
+  const compareIds = tray.map((entry) => entry.id);
   const searchSeq = useRef(0);
   const initialSelectionDone = useRef(false);
   const exactCandidate = useRef<Candidate | null>(null);
@@ -332,12 +356,7 @@ export function GarageBoard({
         ? L.visibilityUnlisted
         : L.visibilityPrivate;
 
-  /* Design 10 compare tray: selection keys on the configuration id, so
-     duplicate garage rows for one car count once, and a removed car drops
-     out of the tray with its row. */
-  const compareCars = [...new Map(data.vehicles.map((v) => [v.vehicleConfigurationId, v])).values()]
-    .filter((v) => compareIds.includes(v.vehicleConfigurationId))
-    .slice(0, MAX_COMPARE_CARS);
+  const compareCars = tray.slice(0, MAX_COMPARE_CARS);
   const compareFull = compareCars.length >= MAX_COMPARE_CARS;
 
   return (
@@ -457,8 +476,11 @@ export function GarageBoard({
                       aria-pressed={compareIds.includes(v.vehicleConfigurationId)}
                       disabled={!compareIds.includes(v.vehicleConfigurationId) && compareFull}
                       onClick={() =>
-                        setCompareIds((ids) =>
-                          toggleCompareSelection(ids, v.vehicleConfigurationId),
+                        updateTray(
+                          toggleCompareTray(tray, {
+                            id: v.vehicleConfigurationId,
+                            label: carName(v),
+                          }),
                         )
                       }
                     >
@@ -506,7 +528,7 @@ export function GarageBoard({
         </section>
       ) : null}
 
-      {data.vehicles.length ? (
+      {data.vehicles.length || compareCars.length ? (
         <section className="garage-compare-tray" aria-labelledby="garage-compare-title">
           <div>
             <h2 id="garage-compare-title">
@@ -514,16 +536,14 @@ export function GarageBoard({
             </h2>
             {compareCars.length ? (
               <ul className="catalogue-compare-chips">
-                {compareCars.map((v) => (
-                  <li key={v.vehicleConfigurationId}>
-                    <span dir="auto">{carName(v)}</span>
+                {compareCars.map((entry) => (
+                  <li key={entry.id}>
+                    <span dir="auto">{entry.label}</span>
                     <button
                       type="button"
                       className="catalogue-compare-chip"
-                      aria-label={`${L.compareRemove}: ${carName(v)}`}
-                      onClick={() =>
-                        setCompareIds((ids) => ids.filter((id) => id !== v.vehicleConfigurationId))
-                      }
+                      aria-label={`${L.compareRemove}: ${entry.label}`}
+                      onClick={() => updateTray(toggleCompareTray(tray, entry))}
                     >
                       ×
                     </button>
@@ -543,7 +563,7 @@ export function GarageBoard({
           </div>
           <div className="garage-actions">
             {compareCars.length ? (
-              <button type="button" className="btn ghost" onClick={() => setCompareIds([])}>
+              <button type="button" className="btn ghost" onClick={() => updateTray([])}>
                 {L.compareClear}
               </button>
             ) : null}
@@ -555,7 +575,7 @@ export function GarageBoard({
                 className="btn primary"
                 href={compareHref(
                   locale,
-                  compareCars.map((v) => v.vehicleConfigurationId),
+                  compareCars.map((entry) => entry.id),
                 )}
               >
                 {L.compareNow}

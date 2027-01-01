@@ -53,6 +53,14 @@ export default function GlobalError({
           >
             إعادة المحاولة / Try again
           </button>
+          <p style={{ marginTop: 16, display: 'flex', gap: 16, justifyContent: 'center' }}>
+            <a href="/ar" style={{ color: '#266AE9', fontWeight: 600 }}>
+              الصفحة الرئيسية
+            </a>
+            <a href="/en" lang="en" dir="ltr" style={{ color: '#266AE9', fontWeight: 600 }}>
+              Home
+            </a>
+          </p>
           <p style={{ marginTop: 16, fontSize: 12, color: '#5B6472' }}>
             {error.digest ? `ref: ${error.digest}` : ''}
           </p>

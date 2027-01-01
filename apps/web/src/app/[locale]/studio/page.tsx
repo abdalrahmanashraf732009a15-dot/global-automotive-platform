@@ -61,6 +61,7 @@ export default async function Studio({
     'studioCatalogNote',
     'studioBrowseCatalog',
     'studioViewer3d',
+    'studioBackToDesign',
     'studioResetSection',
     'studioCustomColor',
     'studioSummaryEmpty',

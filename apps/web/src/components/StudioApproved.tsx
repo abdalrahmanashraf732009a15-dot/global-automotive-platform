@@ -268,31 +268,56 @@ export function StudioApproved({
           </button>
         </div>
         <div className="studio-approved-tools">
-          <button type="button" className="studio-bar-btn" disabled={!past.length} onClick={undo}>
-            {L.studioUndo}
-          </button>
-          <button type="button" className="studio-bar-btn" disabled={!future.length} onClick={redo}>
-            {L.studioRedo}
-          </button>
-          <button type="button" className="studio-bar-btn" onClick={() => apply(emptyDesign())}>
-            {L.studioReset}
-          </button>
-          <button type="button" className="studio-bar-btn" onClick={() => setSummaryOpen(true)}>
-            {L.studioSummary}
-            {changedCount ? <span dir="ltr"> ({changedCount})</span> : null}
-          </button>
+          {/* In viewer mode the stage shows the real 3D viewer, which does
+              not receive design selections: design tools would be dead
+              buttons there, so only the way back is offered. */}
+          {viewer ? null : (
+            <>
+              <button
+                type="button"
+                className="studio-bar-btn"
+                disabled={!past.length}
+                onClick={undo}
+              >
+                {L.studioUndo}
+              </button>
+              <button
+                type="button"
+                className="studio-bar-btn"
+                disabled={!future.length}
+                onClick={redo}
+              >
+                {L.studioRedo}
+              </button>
+              <button type="button" className="studio-bar-btn" onClick={() => apply(emptyDesign())}>
+                {L.studioReset}
+              </button>
+              <button type="button" className="studio-bar-btn" onClick={() => setSummaryOpen(true)}>
+                {L.studioSummary}
+                {changedCount ? <span dir="ltr"> ({changedCount})</span> : null}
+              </button>
+            </>
+          )}
           <Link
             className="studio-bar-btn"
-            href={`/${locale}/studio?car=${model ?? 'coupe'}&viewer=1`}
+            href={
+              viewer
+                ? `/${locale}/studio?car=${model ?? 'coupe'}`
+                : `/${locale}/studio?car=${model ?? 'coupe'}&viewer=1`
+            }
           >
-            {L.studioViewer3d}
+            {viewer ? L.studioBackToDesign : L.studioViewer3d}
           </Link>
-          <button type="button" className="studio-bar-btn" onClick={() => void share()}>
-            {L.studioShare}
-          </button>
-          <button type="button" className="btn primary studio-save-btn" onClick={save}>
-            {L.studioSave}
-          </button>
+          {viewer ? null : (
+            <>
+              <button type="button" className="studio-bar-btn" onClick={() => void share()}>
+                {L.studioShare}
+              </button>
+              <button type="button" className="btn primary studio-save-btn" onClick={save}>
+                {L.studioSave}
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -315,7 +340,7 @@ export function StudioApproved({
         <span className="home-studio-badge studio-stage-badge">3D</span>
       </div>
 
-      {panelOpen && cat ? (
+      {!viewer && panelOpen && cat ? (
         <aside className="studio-panel" aria-label={catTitle(cat)}>
           <div className="studio-panel-head">
             <div>
@@ -390,44 +415,46 @@ export function StudioApproved({
         </aside>
       ) : null}
 
-      <nav className="studio-dock" aria-label={L.studioSummary}>
-        {STUDIO_CATEGORIES.map((c) => {
-          const on = activeCat === c.id && panelOpen;
-          return (
-            <button
-              key={c.id}
-              type="button"
-              aria-pressed={on}
-              className={on ? 'studio-dock-item is-on' : 'studio-dock-item'}
-              onClick={() => {
-                if (activeCat === c.id) setPanelOpen((o) => !o);
-                else {
-                  setActiveCat(c.id);
-                  setPanelOpen(true);
-                  setQuery('');
-                }
-              }}
-            >
-              <svg
-                className="ico"
-                viewBox="0 0 24 24"
-                width={22}
-                height={22}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.6}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                focusable="false"
+      {viewer ? null : (
+        <nav className="studio-dock" aria-label={L.studioSummary}>
+          {STUDIO_CATEGORIES.map((c) => {
+            const on = activeCat === c.id && panelOpen;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={on}
+                className={on ? 'studio-dock-item is-on' : 'studio-dock-item'}
+                onClick={() => {
+                  if (activeCat === c.id) setPanelOpen((o) => !o);
+                  else {
+                    setActiveCat(c.id);
+                    setPanelOpen(true);
+                    setQuery('');
+                  }
+                }}
               >
-                <path d={c.icon} />
-              </svg>
-              <span>{catTitle(c)}</span>
-            </button>
-          );
-        })}
-      </nav>
+                <svg
+                  className="ico"
+                  viewBox="0 0 24 24"
+                  width={22}
+                  height={22}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d={c.icon} />
+                </svg>
+                <span>{catTitle(c)}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
 
       {summaryOpen ? (
         <div

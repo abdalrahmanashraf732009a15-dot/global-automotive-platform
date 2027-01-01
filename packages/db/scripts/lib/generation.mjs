@@ -74,6 +74,8 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
   const { facelift, source_url: sourceUrl, retrieved_at: retrievedAt } = generation;
 
   if (typeof code !== 'string' || code.length === 0) problems.push('code is empty');
+  else if (/^(missing|unknown|n\/?a|none|tbd|tba|pending|unassigned)$/i.test(code.trim()))
+    problems.push('code is a placeholder, not a generation');
   else if (code.length > MAX_CODE_LENGTH) problems.push(`code is longer than ${MAX_CODE_LENGTH}`);
   else if (!CODE.test(code)) problems.push('code is not an identifier (letters, digits, . _ -)');
 
@@ -109,7 +111,9 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
     new Date(`${retrievedAt}T00:00:00Z`).toISOString().slice(0, 10) !== retrievedAt
   )
     problems.push('retrieved_at is not a YYYY-MM-DD date');
-  else if (Number.isInteger(currentYear) && retrievedAt > `${currentYear + 1}-12-31`)
+  else if (Number.isInteger(currentYear) && retrievedAt > `${currentYear}-12-31`)
+    /* Retrieval cannot postdate the current year; model years may run one
+       year ahead, documents already read may not. */
     problems.push('retrieved_at is in the future');
 
   if (problems.length > 0) return { ok: false, problems, notes };

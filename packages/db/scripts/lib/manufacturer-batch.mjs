@@ -637,15 +637,23 @@ export function convertManufacturerBatch(batch) {
     }
     return null;
   };
+  const heldStates = ['held', 'pending', 'partial', 'undocumented', 'rejected', 'not_ready'];
+  const statesFalse = (value) =>
+    value === false || (typeof value === 'string' && value.trim().toLowerCase() === 'false');
   if (
     typeof batch.status === 'string' &&
-    ['held', 'pending', 'partial', 'undocumented'].includes(batch.status.trim().toLowerCase())
+    heldStates.includes(
+      batch.status
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, '_'),
+    )
   ) {
     throw new Error(
       `manufacturer batch: batch status ${batch.status} cannot convert ready records`,
     );
   }
-  if (batch.gate && typeof batch.gate === 'object' && batch.gate.documented === false) {
+  if (batch.gate && typeof batch.gate === 'object' && statesFalse(batch.gate.documented)) {
     throw new Error('manufacturer batch: gate states documented:false; refusing to convert');
   }
   for (const record of batch.ready) {
@@ -654,11 +662,14 @@ export function convertManufacturerBatch(batch) {
     }
     if (
       (typeof record.status === 'string' &&
-        ['held', 'pending', 'partial', 'undocumented'].includes(
-          record.status.trim().toLowerCase(),
+        heldStates.includes(
+          record.status
+            .trim()
+            .toLowerCase()
+            .replace(/[\s-]+/g, '_'),
         )) ||
-      record.catalogue_eligible === false ||
-      record.documented === false
+      statesFalse(record.catalogue_eligible) ||
+      statesFalse(record.documented)
     ) {
       throw new Error(
         `manufacturer batch: ready record ${record.make} ${record.model} carries a contradictory held state`,

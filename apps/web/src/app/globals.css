@@ -6325,14 +6325,18 @@ body:has(.hero) .top .inner {
   font-size: 12px;
 }
 /* The frame's catalogue page runs wider than the rest: 1278 of content, so the
-   rail is 292, the gap 32 and the three cards 302 each. */
+   rail is 292, the gap 32 and the three cards 302 each. Scoped to tablet and
+   up: unscoped, this later rule cancelled the mobile single-column rule
+   above and crushed the results beside a 292px toggle on phones. */
 body:has(.cat) .wrap.page {
   max-width: 1374px;
 }
-.cat {
-  grid-template-columns: 292px minmax(0, 1fr);
-  gap: 32px;
-  margin-top: 0;
+@media (min-width: 768px) {
+  .cat {
+    grid-template-columns: 292px minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 0;
+  }
 }
 .cat-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));

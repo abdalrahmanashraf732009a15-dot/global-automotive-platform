@@ -31,6 +31,7 @@ import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-k
 import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
 import { mapDrivetrainCode, mapFuelType, mapSegment } from './lib/car-spec-schema.mjs';
 import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './lib/source-url.mjs';
+import { isPendingModel } from './lib/pending-models.mjs';
 /* The eight governed transmission types. The normaliser is TypeScript and this file is
    not, so the importer runs through tsx (`node --import tsx`, the header's documented
    command), the same runner the ingestion tests use: tsx resolves the `.ts` import, so
@@ -78,6 +79,12 @@ if (!Array.isArray(data.cars)) {
     count: data.cars.length,
     catalogue_count: eligible,
     draft_count: data.cars.length - eligible,
+    /* Complete = eligible with nothing declared missing; a file claiming
+       999 complete over one eligible record refuses like any other
+       frozen counter. */
+    complete_count: data.cars.filter(
+      (c) => c.catalogue_eligible === true && !(Array.isArray(c.missing) && c.missing.length),
+    ).length,
   };
   for (const [field, value] of Object.entries(expected)) {
     if (data[field] !== undefined && data[field] !== value) {
@@ -127,9 +134,41 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
    production database would import held records and seed a market named
    "missing". */
 {
+  /* The held ten never import, whichever file carries them. */
+  const pending = rows.find((c) => isPendingModel(c.make, c.model));
+  if (pending) {
+    console.error(
+      `IMPORT FAILED record ${pending.id} is ${pending.make} ${pending.model}, ` +
+        'one of the ten pending identity resolution; held from import',
+    );
+    process.exit(2);
+  }
+  /* Batch likeness is not one literal prefix: a converted file that lost
+     generated_from still declares itself in its notes and its missing
+     list, and a record declaring market missing while naming a market is
+     the same contradiction either way. */
   const manufacturerBatch =
-    typeof data.generated_from === 'string' && data.generated_from.startsWith('manufacturer batch');
-  const placeholderMarkets = new Set(['missing', 'unknown', 'n/a', 'na', 'none', 'tbd', 'pending']);
+    (typeof data.generated_from === 'string' && /manufacturer batch/i.test(data.generated_from)) ||
+    rows.some(
+      (c) =>
+        (typeof c.notes === 'string' && /manufacturer batch/i.test(c.notes)) ||
+        (Array.isArray(c.missing) && c.missing.includes('market')),
+    );
+  const placeholderMarkets = new Set([
+    'missing',
+    'unknown',
+    'n/a',
+    'na',
+    'none',
+    'tbd',
+    'tba',
+    'pending',
+    'unassigned',
+    'unspecified',
+    'undetermined',
+    'notstated',
+    'notassigned',
+  ]);
   const badMarket = rows.find((c) => typeof c.market !== 'string' || !c.market.trim());
   if (badMarket) {
     console.error(`IMPORT FAILED record ${badMarket.id} states no market`);
@@ -145,6 +184,7 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
       .filter(Boolean);
     return (
       tokens.length === 0 ||
+      placeholderMarkets.has(tokens.join('')) ||
       tokens.some((token) => placeholderMarkets.has(token)) ||
       placeholderMarkets.has(
         market
@@ -621,7 +661,9 @@ async function engineConfig(engineId, r) {
    of eight gearboxes into a column a filter reads. */
 async function transmission(r) {
   const stated = typeof r.transmission === 'string' ? r.transmission.trim() : '';
-  if (!stated) return null;
+  /* A declared absence is NULL, never a row named «missing». */
+  if (!stated || /^(missing|unknown|n\/?a|none|tbd|tba|pending|unassigned)$/i.test(stated))
+    return null;
   /* Case/whitespace are spelling, not identity: «Automatic» and
      «automatic» are one gearbox. Lookup also accepts the literal-spelling
      code an earlier import wrote, and refuses if both exist. */
@@ -658,7 +700,9 @@ async function transmission(r) {
 }
 async function drivetrain(r) {
   const stated = typeof r.drivetrain === 'string' ? r.drivetrain.trim() : '';
-  if (!stated) return null;
+  /* A declared absence is NULL, never a row named «missing». */
+  if (!stated || /^(missing|unknown|n\/?a|none|tbd|tba|pending|unassigned)$/i.test(stated))
+    return null;
   /* Same folding as transmission: «FWD» and «fwd» are one drivetrain, the
      legacy literal-spelling code is adopted, both rows together refuse. */
   const folded = stated.toLowerCase().replace(/\s+/g, ' ');

@@ -122,22 +122,26 @@ export default async function PartOfferPage({
                 .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0))
                 .map((photo, i) => (
                   <li key={i}>
-                    {/* Dealer-supplied photo URL; plain img because the host is the dealer's. */}
-                    <img
-                      src={photoDisplayUrl(photo.url)}
-                      alt={
-                        photo.kind === 'full'
-                          ? t('photoFull')
-                          : photo.kind === 'label'
-                            ? t('photoLabel')
-                            : photo.kind === 'mounting'
-                              ? t('photoMounting')
-                              : photo.kind === 'defect'
-                                ? t('photoDefect')
-                                : t('photoOther')
-                      }
-                      loading="lazy"
-                    />
+                    {/* Dealer-supplied photo URL; plain img because the host is
+                        the dealer's. Wrapped in a link so the label/defect
+                        photo can be opened full-size. */}
+                    <a href={photoDisplayUrl(photo.url)} target="_blank" rel="noreferrer">
+                      <img
+                        src={photoDisplayUrl(photo.url)}
+                        alt={
+                          photo.kind === 'full'
+                            ? t('photoFull')
+                            : photo.kind === 'label'
+                              ? t('photoLabel')
+                              : photo.kind === 'mounting'
+                                ? t('photoMounting')
+                                : photo.kind === 'defect'
+                                  ? t('photoDefect')
+                                  : t('photoOther')
+                        }
+                        loading="lazy"
+                      />
+                    </a>
                   </li>
                 ))}
             </ul>

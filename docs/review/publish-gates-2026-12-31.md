@@ -1056,3 +1056,37 @@ migrations 0055-0073, GLB disposition, visual/moderation preview, the actual
 595 export, partial designs 09/10/15, absent designs 02/13, newsletter
 ownership proof, fitment staging provenance, and reviewer merge/publish
 approval. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `066d7846`): part-definition fingerprints keep number
+namespaces apart — an alternate (cross-reference) number equal to another
+part's manufacturer number no longer inherits that definition's reviewed
+fitments, OEM and manufacturer numbers are distinct identities, and guided
+discriminators (mounting side above all) count in numbered identities too,
+so front/rear variants sharing a number never merge; existing definitions
+keep their stored fingerprints and old offers stay on them. The public offer
+page applies the reviewed-exclusion veto to its fitment list like the badge,
+filter and ranking already did. Legacy/imported hidden posts with no recorded
+publication re-run the first-publication photo gate even when never held.
+The ten pending-identity models are now held in code at both importers
+(seeding included), not only by instruction; the catalogue importer's
+loopback gate recognises batch likeness in notes/missing lists and wider
+placeholder-market spellings, its frozen `complete_count` is recomputed, and
+placeholder trim/transmission/drivetrain/generation values import as declared
+absence, never invented rows; generation retrieval dates cannot postdate the
+current year. Manufacturer batches refuse explicit rejection states
+(including string "false"), candidate-pool and 595-export identities fold
+UUID case and refuse placeholder brand/model in Arabic or English. Approved
+designs: catalogue mobile single-column cascade fixed (01), studio viewer
+mode hides dead design tools with a way back (14/15), community detail empty
+state links back instead of focusing a missing composer, post deletion
+confirms, dates follow page language and the draft warns its photo is not
+kept (08/09), garage and catalogue share one compare tray (10), sell-part
+success links to my-offers and sell-another (04), instant search follows the
+URL (11), share/copy fall back to showing the value (05/06/07), offer photos
+open full-size (05), my-offers search folds Arabic spelling (03), and the
+root error page links home in both languages (12). Still open: exact-head
+CI, publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the actual
+595 export, partial designs 09/10/15, absent designs 02/13, newsletter
+ownership proof, fitment staging provenance, and reviewer merge/publish
+approval. No batch 184, no pending-ten import, no merge/publish.

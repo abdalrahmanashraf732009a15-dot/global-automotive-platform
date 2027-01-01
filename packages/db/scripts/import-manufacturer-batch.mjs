@@ -38,6 +38,7 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { slug } from './lib/engine-identity.mjs';
 import { convertManufacturerBatch } from './lib/manufacturer-batch.mjs';
+import { isPendingModel } from './lib/pending-models.mjs';
 import {
   normalizeModelIdentity,
   resolveModelLookup,
@@ -160,6 +161,19 @@ for (const car of file.cars) {
 if (CONVERT_ONLY) {
   console.log('convert-only: no database written');
   process.exit(0);
+}
+
+/* The held ten never seed: identity resolution against the live 595 comes
+   first, even when a batch file lists one as ready. */
+{
+  const pending = file.cars.find((car) => isPendingModel(car.make, car.model));
+  if (pending) {
+    console.error(
+      `IMPORT FAILED ${pending.make} ${pending.model} is one of the ten pending ` +
+        'identity resolution; held from import',
+    );
+    process.exit(2);
+  }
 }
 
 /* Step 2: the model keys, and nothing else. One transaction; an existing

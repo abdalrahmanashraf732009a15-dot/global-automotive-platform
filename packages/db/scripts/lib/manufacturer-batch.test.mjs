@@ -636,3 +636,22 @@ test('Arabic-Indic digits, placeholder phrases and contradictory states refuse',
   trim.ready = [{ ...structuredClone(batch.ready[0]), trim: 'unknown trim' }];
   assert.equal(convertManufacturerBatch(trim).file.cars[0].trim, null);
 });
+
+test('explicit rejection states in ready refuse, string false included', () => {
+  for (const patch of [
+    { status: 'rejected' },
+    { status: 'not ready' },
+    { catalogue_eligible: 'false' },
+    { documented: 'false' },
+  ]) {
+    const b = structuredClone(batch);
+    b.ready = [{ ...structuredClone(batch.ready[0]), ...patch }];
+    assert.throws(() => convertManufacturerBatch(b), /contradictory/, JSON.stringify(patch));
+  }
+  const rejectedBatch = structuredClone(batch);
+  rejectedBatch.status = 'rejected';
+  assert.throws(() => convertManufacturerBatch(rejectedBatch), /cannot convert/);
+  const gateFalse = structuredClone(batch);
+  gateFalse.gate = { documented: 'false' };
+  assert.throws(() => convertManufacturerBatch(gateFalse), /documented:false/);
+});

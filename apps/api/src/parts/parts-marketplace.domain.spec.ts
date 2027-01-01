@@ -130,6 +130,32 @@ describe('fingerprint', () => {
       }),
     ).not.toBe(partFingerprint(unnumbered));
   });
+  it('keeps number namespaces apart so an alternate cannot inherit a definition', () => {
+    const numbered = partFingerprint(baseOffer);
+    const alternateOnly = partFingerprint({
+      ...baseOffer,
+      manufacturerNumber: null,
+      oemNumber: null,
+      alternateNumbers: ['ILZKR7B-11'],
+    });
+    expect(alternateOnly).not.toBe(numbered);
+    const oemOnly = partFingerprint({
+      ...baseOffer,
+      manufacturerNumber: null,
+      oemNumber: 'ILZKR7B-11',
+      alternateNumbers: [],
+    });
+    expect(oemOnly).not.toBe(numbered);
+    expect(oemOnly).not.toBe(alternateOnly);
+  });
+  it('separates guided variants of the same numbered part', () => {
+    expect(
+      partFingerprint({
+        ...baseOffer,
+        guidedFields: { ...baseOffer.guidedFields, gap: '0.8' },
+      }),
+    ).not.toBe(partFingerprint(baseOffer));
+  });
   it('normalizes numbers separator-free', () => {
     expect(normalizePartNumber('03.0137-0150.2')).toBe('03013701502');
   });

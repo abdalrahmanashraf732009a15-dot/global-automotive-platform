@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
+import { foldSearchText } from '@/components/SearchAutocomplete';
 
 interface MyOffer {
   id: string;
@@ -204,7 +205,7 @@ export function MyPartOffers() {
     ],
     [t('offerStatusSuspended'), offers.filter((o) => o.status === 'suspended').length, 'suspended'],
   ];
-  const needle = search.trim().toLowerCase();
+  const needle = foldSearchText(search);
   const visibleOffers = offers
     .filter((offer) => {
       if (statusFilter === 'expiring') {
@@ -222,7 +223,7 @@ export function MyPartOffers() {
       if (!needle) return true;
       return [offer.market_name, offer.manufacturer, offer.part_model, offer.city, offer.condition]
         .filter(Boolean)
-        .some((v) => String(v).toLowerCase().includes(needle));
+        .some((v) => foldSearchText(String(v)).includes(needle));
     })
     .sort((a, b) => {
       if (sort === 'completeness') return b.completeness - a.completeness;

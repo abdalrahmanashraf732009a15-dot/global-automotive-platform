@@ -13,16 +13,27 @@ export function CopyTextButton({
   copiedLabel: string;
 }) {
   const [copied, setCopied] = useState(false);
+  const [fallback, setFallback] = useState(false);
   return (
     <>
       <button
         type="button"
         className="btn ghost"
         onClick={() => {
+          if (!navigator.clipboard?.writeText) {
+            setFallback(true);
+            return;
+          }
           void navigator.clipboard
-            ?.writeText(text)
-            .then(() => setCopied(true))
-            .catch(() => setCopied(false));
+            .writeText(text)
+            .then(() => {
+              setCopied(true);
+              setFallback(false);
+            })
+            .catch(() => {
+              setCopied(false);
+              setFallback(true);
+            });
         }}
       >
         {label}
@@ -31,6 +42,12 @@ export function CopyTextButton({
         <span role="status" aria-live="polite">
           {' '}
           {copiedLabel}
+        </span>
+      ) : null}
+      {fallback ? (
+        <span role="status" aria-live="polite" dir="auto">
+          {' '}
+          {text}
         </span>
       ) : null}
     </>

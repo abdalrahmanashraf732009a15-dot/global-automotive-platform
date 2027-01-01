@@ -345,9 +345,11 @@ export function validateLiveModelsExport(document, expected = {}) {
         throw new Error(`live export model identity field ${field} missing or blank`);
     }
     if (model.modelId !== undefined && model.modelId !== null) {
-      if (seenIds.has(model.modelId))
+      /* UUID case is spelling, not identity. */
+      const foldedId = String(model.modelId).trim().toLowerCase();
+      if (seenIds.has(foldedId))
         throw new Error(`duplicate modelId in live export: ${model.modelId}`);
-      seenIds.add(model.modelId);
+      seenIds.add(foldedId);
     }
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(model.modelId))
       throw new Error(`live export modelId is not a UUID: ${model.brandSlug}/${model.modelSlug}`);
@@ -355,8 +357,20 @@ export function validateLiveModelsExport(document, expected = {}) {
       String(value)
         .trim()
         .toLowerCase()
-        .split(/[^a-z]+/)
-        .some((token) => ['unknown', 'missing', 'tbd', 'pending', 'none'].includes(token));
+        .split(/[^\p{L}\p{N}]+/u)
+        .some((token) =>
+          [
+            'unknown',
+            'missing',
+            'tbd',
+            'tba',
+            'pending',
+            'none',
+            'unassigned',
+            'مجهول',
+            'معروف',
+          ].includes(token),
+        );
     if (placeholder(model.brand) || placeholder(model.model))
       throw new Error(`live export placeholder identity: ${model.brandSlug}/${model.modelSlug}`);
     if (!['draft', 'in_review', 'published', 'archived'].includes(model.status))

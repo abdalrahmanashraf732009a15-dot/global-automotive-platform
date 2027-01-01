@@ -34,7 +34,13 @@ export async function upsertTrim(client, productionYearId, rawName) {
   if (rawName != null && typeof rawName !== 'string') {
     throw new Error(`trim name must be text or null, got ${typeof rawName}`);
   }
-  const name = typeof rawName === 'string' && rawName.trim() ? rawName.trim() : null;
+  /* A declared absence («missing» trim) is NULL, not a trim named missing. */
+  const name =
+    typeof rawName === 'string' &&
+    rawName.trim() &&
+    !/^(missing|unknown|n\/?a|none|tbd|tba|pending|unassigned)$/i.test(rawName.trim())
+      ? rawName.trim()
+      : null;
   const find = async () => {
     const { rows } = await client.query(
       `SELECT id FROM trims

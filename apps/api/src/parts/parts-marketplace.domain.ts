@@ -646,19 +646,21 @@ export interface PartIdentity {
 
 /**
  * The fingerprint that links offers of the same part under one definition.
- * Identity is type + manufacturer + the strongest number available
- * (manufacturer number, else OEM, else an alternate). With no visible number
- * the model plus the guided discriminators carry the identity, so two dealers
- * describing the same unnumbered part the same way still meet — and a
- * different guided value (front vs rear) never merges.
+ * Identity is type + manufacturer + the strongest number available, with
+ * number namespaces kept apart: a manufacturer number, an OEM number and an
+ * alternate (cross-reference) number are different claims, so an alternate
+ * that merely equals another part's manufacturer number must never inherit
+ * that definition's reviewed fitments. An alternate-only identity therefore
+ * falls back to model + guided discriminators + the alternate itself. The
+ * guided discriminators (mounting side above all) always count, numbered or
+ * not, so a front and a rear variant sharing a number never merge.
  */
 export function partFingerprint(identity: PartIdentity): string {
-  const number =
-    normalizePartNumber(identity.manufacturerNumber ?? '') ||
-    normalizePartNumber(identity.oemNumber ?? '') ||
-    normalizePartNumber(
-      (identity.alternateNumbers ?? []).find((n) => normalizePartNumber(n)) ?? '',
-    );
+  const manufacturerNumber = normalizePartNumber(identity.manufacturerNumber ?? '');
+  const oemNumber = normalizePartNumber(identity.oemNumber ?? '');
+  const alternateNumber = normalizePartNumber(
+    (identity.alternateNumbers ?? []).find((n) => normalizePartNumber(n)) ?? '',
+  );
   const guided = Object.entries(
     normalizeGuidedFields(identity.partTypeCode, identity.guidedFields).values,
   )
@@ -666,14 +668,17 @@ export function partFingerprint(identity: PartIdentity): string {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, v]) => `${k}=${normalizeText(v)}`)
     .join(';');
-  const basis = number
-    ? [identity.partTypeCode, normalizeText(identity.manufacturer), `num:${number}`]
-    : [
-        identity.partTypeCode,
-        normalizeText(identity.manufacturer),
-        `model:${normalizeText(identity.partModel ?? identity.marketName)}`,
-        guided,
-      ];
+  const head = [identity.partTypeCode, normalizeText(identity.manufacturer)];
+  const basis = manufacturerNumber
+    ? [...head, `mfr:${manufacturerNumber}`, guided]
+    : oemNumber
+      ? [...head, `oem:${oemNumber}`, guided]
+      : [
+          ...head,
+          `model:${normalizeText(identity.partModel ?? identity.marketName)}`,
+          guided,
+          ...(alternateNumber ? [`alt:${alternateNumber}`] : []),
+        ];
   return createHash('sha256').update(basis.join('|')).digest('hex');
 }
 

@@ -139,10 +139,11 @@ export class AdminModerationService {
          cannot be first-published while its upload surface is hard-closed
          (production, until durable storage is proven), and a
          legacy/imported external link must still be a public http(s) host.
-         Held -> hidden -> published must not skip the gate: a post that
-         was held (held_at set) and has no recorded publication in the
-         audit log has never been public, whichever state it sits in now.
-         Re-publishing a post that was public before is unaffected. */
+         Held -> hidden -> published must not skip the gate: a post with no
+         recorded publication in the audit log has never been public,
+         whichever state it sits in now — including legacy/imported hidden
+         rows that were never held (held_at NULL). Re-publishing a post
+         with a recorded prior publication is unaffected. */
       let firstPublication = row.status === 'held';
       if (status === 'published' && row.status === 'hidden') {
         const prior = await client.query(
@@ -151,7 +152,7 @@ export class AdminModerationService {
               AND action = 'admin.moderation.published' LIMIT 1`,
           [table, id],
         );
-        firstPublication = row.held_at != null && prior.rows.length === 0;
+        firstPublication = prior.rows.length === 0;
       }
       if (firstPublication && status === 'published' && row.image_url) {
         const uploaded = uploadedPhotoRef(row.image_url);

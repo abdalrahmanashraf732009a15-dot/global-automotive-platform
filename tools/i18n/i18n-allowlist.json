@@ -106,6 +106,18 @@
       "file": "packages/ui/src/palette.stories.tsx",
       "rule": "*",
       "reason": "Storybook documentation of the palette: the labels name design tokens and measured contrast ratios, and the file is not part of the site."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-text",
+      "text": "الصفحة الرئيسية",
+      "reason": "Same boundary: the Arabic way home when retry cannot recover."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-text",
+      "text": "Home",
+      "reason": "Same boundary: the English way home when retry cannot recover."
     }
   ]
 }

@@ -8,7 +8,7 @@ export interface SearchSuggestion {
   group: 'make' | 'model' | 'recent';
 }
 
-function fold(value: string): string {
+export function foldSearchText(value: string): string {
   return value
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -69,6 +69,10 @@ export function SearchAutocomplete({
   const listId = `${id}-listbox-${reactId}`;
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState(defaultValue);
+  /* The URL is the state: clearing the q chip or pressing Back changes
+     defaultValue, and the field must follow instead of showing the old
+     query over unfiltered results. */
+  useEffect(() => setValue(defaultValue), [defaultValue]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [hydrated, setHydrated] = useState(false);
@@ -91,7 +95,10 @@ export function SearchAutocomplete({
     const clean = query.trim().slice(0, 64);
     if (!clean) return;
     setRecent((prev) => {
-      const next = [clean, ...prev.filter((v) => fold(v) !== fold(clean))].slice(0, 6);
+      const next = [
+        clean,
+        ...prev.filter((v) => foldSearchText(v) !== foldSearchText(clean)),
+      ].slice(0, 6);
       try {
         localStorage.setItem('vision-recent-searches', JSON.stringify(next));
       } catch {
@@ -120,13 +127,13 @@ export function SearchAutocomplete({
   }, [hydrated]);
 
   const matches = useMemo(() => {
-    const needle = fold(value);
+    const needle = foldSearchText(value);
     if (!needle)
       return recent.map((query) => ({ value: query, label: query, group: 'recent' as const }));
     const words = needle.split(' ').filter(Boolean);
     const ranked = suggestions
       .map((suggestion, index) => {
-        const haystack = fold(`${suggestion.value} ${suggestion.label}`);
+        const haystack = foldSearchText(`${suggestion.value} ${suggestion.label}`);
         /* Word order must not matter («كورولا تويوتا» finds Toyota Corolla):
            every query word must appear, ranked by the first word's place. */
         const at = words.every((word) => haystack.includes(word)) ? haystack.indexOf(words[0]) : -1;

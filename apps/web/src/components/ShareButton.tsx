@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 export function ShareButton({ title }: { title?: string }) {
   const t = useTranslations('ui');
   const [copied, setCopied] = useState(false);
+  const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
   async function share() {
     const url = window.location.href;
     try {
@@ -23,8 +24,12 @@ export function ShareButton({ title }: { title?: string }) {
       try {
         await navigator.clipboard.writeText(url);
         setCopied(true);
+        setFallbackUrl(null);
       } catch {
+        /* No clipboard (insecure context / denied permission): show the
+           link itself instead of failing silently like a dead button. */
         setCopied(false);
+        setFallbackUrl(url);
       }
     }
   }
@@ -37,6 +42,12 @@ export function ShareButton({ title }: { title?: string }) {
         <span role="status" aria-live="polite">
           {' '}
           {t('shareCopied')}
+        </span>
+      ) : null}
+      {fallbackUrl ? (
+        <span role="status" aria-live="polite" dir="ltr">
+          {' '}
+          {fallbackUrl}
         </span>
       ) : null}
     </>

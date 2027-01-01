@@ -833,6 +833,11 @@ export function CommunityFeed({
                   </button>
                 </>
               ) : null}
+              {image && L.communityDraftPhotoNotSaved ? (
+                <span className="cm-draft-state" role="status">
+                  {L.communityDraftPhotoNotSaved}
+                </span>
+              ) : null}
               {draftState ? (
                 <span className="cm-draft-state" role="status">
                   {draftState === 'restored'
@@ -897,13 +902,21 @@ export function CommunityFeed({
             </h2>
             {postNotFound ? null : <p>{L.communityEmptyLead}</p>}
             {postNotFound ? null : (posts ?? []).length === 0 ? (
-              <button
-                type="button"
-                className="btn primary"
-                onClick={() => textRef.current?.focus()}
-              >
-                {L.communityWriteFirst}
-              </button>
+              postId ? (
+                /* Detail view has no composer to focus (e.g. after deleting
+                   your own post): offer the way back instead of a dead button. */
+                <a className="btn primary" href={`/${locale}/community`}>
+                  {L.communityBackToCommunity ?? L.communityWriteFirst}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="btn primary"
+                  onClick={() => textRef.current?.focus()}
+                >
+                  {L.communityWriteFirst}
+                </button>
+              )
             ) : (
               <>
                 <button
@@ -969,10 +982,13 @@ export function CommunityFeed({
                       ) : null}
                       {mine ? <b>{L.communityYou}</b> : null}
                       <span>
-                        {new Date(post.created_at).toLocaleString(undefined, {
-                          dateStyle: 'medium',
-                          timeStyle: 'short',
-                        })}
+                        {new Date(post.created_at).toLocaleString(
+                          locale === 'ar' ? 'ar-EG' : 'en-GB',
+                          {
+                            dateStyle: 'medium',
+                            timeStyle: 'short',
+                          },
+                        )}
                       </span>
                     </div>
                     {mine ? (
@@ -993,7 +1009,13 @@ export function CommunityFeed({
                           type="button"
                           className="cm-post-delete"
                           disabled={busyId === post.id}
-                          onClick={() => void act(post, 'delete')}
+                          onClick={() => {
+                            if (
+                              !L.communityDeleteConfirm ||
+                              window.confirm(L.communityDeleteConfirm)
+                            )
+                              void act(post, 'delete');
+                          }}
                         >
                           {L.communityDelete}
                         </button>
@@ -1133,10 +1155,13 @@ export function CommunityFeed({
                             {viewerEnabled && c.viewer_mine ? <b>{L.communityYou} </b> : null}
                             {c.body}{' '}
                             <span>
-                              {new Date(c.created_at).toLocaleString(undefined, {
-                                dateStyle: 'medium',
-                                timeStyle: 'short',
-                              })}
+                              {new Date(c.created_at).toLocaleString(
+                                locale === 'ar' ? 'ar-EG' : 'en-GB',
+                                {
+                                  dateStyle: 'medium',
+                                  timeStyle: 'short',
+                                },
+                              )}
                             </span>
                           </p>
                         ))

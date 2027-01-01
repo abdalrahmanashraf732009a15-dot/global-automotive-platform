@@ -405,3 +405,22 @@ test('legal suffix in alias brand and brandless full name still collides', () =>
     assert.throws(() => orderCandidatePool(candidates, 2), /duplicate candidate identity/);
   }
 });
+
+test('placeholder identity and UUID case do not inflate the pool', () => {
+  assert.throws(
+    () => orderCandidatePool([candidate('Unknown', dims(), { brand: 'Unknown' })], 1),
+    /placeholder/,
+  );
+  const id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [
+          candidate('Corolla', dims(), { brand: 'Toyota', modelId: id }),
+          candidate('Camry', dims(), { brand: 'Toyota', modelId: id.toUpperCase() }),
+        ],
+        2,
+      ),
+    /duplicate candidate identity/,
+  );
+});

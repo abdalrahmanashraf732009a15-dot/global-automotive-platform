@@ -762,6 +762,16 @@ export function SellPartForm({
       </button>
       {state === 'review' ? <p role="status">{t('submitted')}</p> : null}
       {state === 'draft' ? <p role="status">{t('savedDraft')}</p> : null}
+      {done ? (
+        <p className="garage-actions">
+          <a className="btn primary" href={`/${locale}/parts/my-offers`}>
+            {t('myOffers')}
+          </a>
+          <a className="btn" href={`/${locale}/parts/sell`}>
+            {t('sellAnother')}
+          </a>
+        </p>
+      ) : null}
       {photoError ? (
         <p role="alert" aria-live="assertive">
           {photoError}

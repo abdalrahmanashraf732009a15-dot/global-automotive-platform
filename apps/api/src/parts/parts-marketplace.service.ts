@@ -370,14 +370,39 @@ export class PartsMarketplaceService implements OnModuleInit {
     const [fitments, unreviewed, photos, siblings] = await Promise.all([
       /* Public detail shows reviewed compatibility only. Unreviewed claims
          stay recorded as «غير مراجع» and are reported as a count, never as
-         a confirmed fitment for a named car. */
+         a confirmed fitment for a named car. A positive claim vetoed by a
+         reviewed exclusion of overlapping scope is not shown as confirmed
+         here either — the same veto the badge, filter and ranking apply —
+         while the exclusion row itself stays visible. */
       this.db.query(
-        `SELECT id, car_brand, car_model, year_from, year_to, generation, engine, trim,
-                mounting_position, is_exclusion, trust_level
-           FROM part_fitments
-          WHERE definition_id = $1 AND NOT is_reference_only
-            AND trust_level IN ('reviewed', 'oem')
-          ORDER BY is_exclusion, car_brand, car_model`,
+        `SELECT f.id, f.car_brand, f.car_model, f.year_from, f.year_to, f.generation,
+                f.engine, f.trim, f.mounting_position, f.is_exclusion, f.trust_level
+           FROM part_fitments f
+          WHERE f.definition_id = $1 AND NOT f.is_reference_only
+            AND f.trust_level IN ('reviewed', 'oem')
+            AND (f.is_exclusion OR NOT EXISTS (
+              SELECT 1 FROM part_fitments e
+               WHERE e.definition_id = f.definition_id
+                 AND e.is_exclusion AND NOT e.is_reference_only
+                 AND e.trust_level IN ('reviewed', 'oem')
+                 AND lower(e.car_brand) = lower(f.car_brand)
+                 AND lower(e.car_model) = lower(f.car_model)
+                 AND (e.year_from IS NULL OR f.year_to IS NULL OR e.year_from <= f.year_to)
+                 AND (e.year_to IS NULL OR f.year_from IS NULL OR e.year_to >= f.year_from)
+                 AND (e.generation IS NULL OR btrim(e.generation) = ''
+                      OR f.generation IS NULL OR btrim(f.generation) = ''
+                      OR lower(btrim(e.generation)) = lower(btrim(f.generation)))
+                 AND (e.engine IS NULL OR btrim(e.engine) = ''
+                      OR f.engine IS NULL OR btrim(f.engine) = ''
+                      OR lower(btrim(e.engine)) = lower(btrim(f.engine)))
+                 AND (e.trim IS NULL OR btrim(e.trim) = ''
+                      OR f.trim IS NULL OR btrim(f.trim) = ''
+                      OR lower(btrim(e.trim)) = lower(btrim(f.trim)))
+                 AND (e.mounting_position IS NULL OR btrim(e.mounting_position) = ''
+                      OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
+                      OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
+                         <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' '))))
+          ORDER BY f.is_exclusion, f.car_brand, f.car_model`,
         [offer.definition_id],
       ),
       this.db.query<{ unreviewed_count: string }>(

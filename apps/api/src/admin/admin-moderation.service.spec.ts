@@ -160,6 +160,24 @@ describe('setStatus first publication', () => {
     ).rejects.toMatchObject({ response: { code: 'FEATURE_CLOSED' } });
   });
 
+  it('refuses hidden -> published for a legacy never-held, never-published upload', async () => {
+    const { db } = fakeDb([
+      () => [
+        {
+          status: 'hidden',
+          user_id: 'author-1',
+          image_url: '/community/photos/community/author-1/photo.jpg',
+          held_at: null,
+        },
+      ],
+      () => [], // no prior publication in the audit log
+    ]);
+    const svc = new AdminModerationService(db);
+    await expect(
+      svc.setStatus('mod-1', 'post', 'post-1', 'published', 'ok', ''),
+    ).rejects.toMatchObject({ response: { code: 'FEATURE_CLOSED' } });
+  });
+
   it('publishes a held text post and re-publishes a hidden photo post', async () => {
     const held = fakeDb([
       () => [{ status: 'held', user_id: 'author-1', image_url: null }],

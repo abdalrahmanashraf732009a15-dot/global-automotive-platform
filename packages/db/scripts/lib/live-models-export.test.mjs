@@ -1021,3 +1021,35 @@ test('empty duplicate brand identity, placeholder and non-UUID refuse', () => {
   badId.models[0].modelId = 'not-a-uuid';
   assert.throws(() => validateLiveModelsExport(badId), /modelId is not a UUID/);
 });
+
+test('Arabic placeholder identity and UUID case refuse', () => {
+  const arabic = buildLiveModelsExport(
+    [
+      {
+        ...rows[0],
+        brand_name: 'غير معروف',
+        brand_slug: 'ghayr-maruf',
+        model_name: 'غير معروف',
+        model_slug: 'ghayr-maruf-model',
+      },
+    ],
+    [],
+    '2027-01-01T00:00:00.000Z',
+    { sourceLabel: 'production-db', environment: 'production', commit: 'a'.repeat(40) },
+  );
+  assert.throws(() => validateLiveModelsExport(arabic), /placeholder identity/);
+
+  const document = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', {
+    sourceLabel: 'production-db',
+    environment: 'production',
+    commit: 'a'.repeat(40),
+  });
+  const twin = structuredClone(document);
+  twin.models.push({
+    ...structuredClone(twin.models[0]),
+    model: 'Other',
+    modelSlug: 'other',
+    modelId: twin.models[0].modelId.toUpperCase(),
+  });
+  assert.throws(() => validateLiveModelsExport(twin), /duplicate modelId/);
+});

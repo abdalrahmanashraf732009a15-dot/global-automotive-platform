@@ -94,6 +94,29 @@ function validateCandidate(candidate, index) {
       throw new Error(`candidate ${index}: ${field} must be non-empty text when present`);
     }
   }
+  /* A placeholder identity is not a model: counting «Unknown Unknown»
+     would shrink the shortfall on paper. */
+  const placeholder = (value) =>
+    String(value ?? '')
+      .trim()
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .some((token) =>
+        [
+          'unknown',
+          'missing',
+          'tbd',
+          'tba',
+          'pending',
+          'none',
+          'unassigned',
+          'مجهول',
+          'معروف',
+        ].includes(token),
+      );
+  if (placeholder(candidate?.brand) || placeholder(candidate?.name)) {
+    throw new Error(`candidate ${index}: placeholder brand/name is not a distinct model`);
+  }
   for (const field of ['id', 'modelId', 'model_id']) {
     const value = candidate?.[field];
     if (value != null && typeof value !== 'string' && typeof value !== 'number') {
@@ -341,7 +364,11 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     });
     const slugIdentity = normalizeCandidateIdentity(candidate.slug);
     const slugPart = stripBrandPrefix(candidate.slug, candidate.brand);
-    const modelId = String(candidate.modelId ?? candidate.model_id ?? '').trim();
+    /* UUID case is spelling: the same modelId upper- and lower-case is one
+       model, never two pool entries. */
+    const modelId = String(candidate.modelId ?? candidate.model_id ?? '')
+      .trim()
+      .toLowerCase();
     const keys = [identity, ...(brand ? [] : splitIdentities(candidate.name)), ...aliasNames];
     if (slugIdentity) {
       keys.push(

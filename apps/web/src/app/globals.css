@@ -11160,3 +11160,28 @@ body:has(.studio-approved) {
   color: var(--gap-fg-dim);
   font-size: 11px;
 }
+
+/* Approved-design state fixes: hidden sell steps, selected tabs/stat cards,
+   offline bar above the mobile bottom nav. */
+.market-sell-form fieldset[hidden] {
+  display: none;
+}
+.cat-tabs .tab[aria-current='page'] {
+  background: var(--gap-accent, #266ae9);
+  color: #fff;
+  border-color: transparent;
+}
+button.market-stat-card {
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+.market-stat-card[aria-pressed='true'] {
+  border-color: var(--gap-accent, #266ae9);
+  box-shadow: inset 0 0 0 1px var(--gap-accent, #266ae9);
+}
+@media (max-width: 860px) {
+  .offline-bar {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}

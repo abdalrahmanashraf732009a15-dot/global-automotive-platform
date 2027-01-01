@@ -203,7 +203,7 @@ export default async function PartOfferPage({
 
         <dl className="market-facts">
           {s(o.manufacturer_number) ? (
-            <>
+            <div>
               <dt>{t('manufacturerNumber')}</dt>
               <dd dir="ltr">
                 {s(o.manufacturer_number)}{' '}
@@ -213,10 +213,10 @@ export default async function PartOfferPage({
                   copiedLabel={t('copied')}
                 />
               </dd>
-            </>
+            </div>
           ) : null}
           {s(o.oem_number) ? (
-            <>
+            <div>
               <dt>{t('oemNumber')}</dt>
               <dd dir="ltr">
                 {s(o.oem_number)}{' '}
@@ -226,10 +226,10 @@ export default async function PartOfferPage({
                   copiedLabel={t('copied')}
                 />
               </dd>
-            </>
+            </div>
           ) : null}
           {Array.isArray(o.alternate_numbers) && o.alternate_numbers.length ? (
-            <>
+            <div>
               <dt>{t('alternateNumbers')}</dt>
               <dd dir="ltr">
                 {(o.alternate_numbers as string[]).map((number, i) => (
@@ -244,27 +244,27 @@ export default async function PartOfferPage({
                   </span>
                 ))}
               </dd>
-            </>
+            </div>
           ) : null}
           {o.no_visible_number ? (
-            <>
+            <div>
               <dt>{t('manufacturerNumber')}</dt>
               <dd>{t('noVisibleNumber')}</dd>
-            </>
+            </div>
           ) : null}
           {s(o.country_of_origin) ? (
-            <>
+            <div>
               <dt>
                 {t('countryOfOrigin')} ({t('trustDealerClaim')})
               </dt>
               <dd>{s(o.country_of_origin)}</dd>
-            </>
+            </div>
           ) : null}
           {s(o.manufacture_year) ? (
-            <>
+            <div>
               <dt>{t('manufactureYear')}</dt>
               <dd>{s(o.manufacture_year)}</dd>
-            </>
+            </div>
           ) : null}
           {Object.entries(guided)
             .filter(([key]) => guidedLabels.has(key))

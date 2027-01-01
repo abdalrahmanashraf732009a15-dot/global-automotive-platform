@@ -1463,3 +1463,24 @@ migrations 0055-0073, GLB disposition, visual/moderation preview, the
 actual 595 export, partial designs 09/10/15, absent designs 02/13,
 fitment staging provenance, and reviewer merge/publish approval. No
 batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `680123e3`): saved-build comparison is behind the
+garage surface in API and web proxy, so production closure has no side
+door; service-worker flagged navigations include sell-part and
+cars-compare (cache v8). Identity: qualifier/body before the brand and
+trailing brand («2024 Toyota Corolla», «Corolla Toyota») resolve to the
+base model in export and import lookup, so a held alias row cannot be
+bypassed by seeding a second model; short brand abbreviations
+(Chev/Benz/Alfa/GWM) fold to one brand; candidate-pool alternate
+brand/model fields and malformed cars-pass aliases fail closed instead
+of shadowing the held ten. Approved designs: sell-part steps actually
+hide (04), selected catalog tab and dealer stat card are visible
+(01/03), part-offer facts keep label/value pairs together (05),
+offline bar sits above the mobile bottom nav (12). Still open:
+exact-head CI, publishing settings and client-IP edge behaviour,
+production facts, migrations 0055-0073, GLB disposition,
+visual/moderation preview, the actual 595 export, partial designs
+09/10/15, absent designs 02/13, fitment staging provenance, stale
+guided-field completeness after creator eligibility loss, export
+live-definition/relations decisions, and reviewer merge/publish
+approval. No batch 184, no pending-ten import, no merge/publish.

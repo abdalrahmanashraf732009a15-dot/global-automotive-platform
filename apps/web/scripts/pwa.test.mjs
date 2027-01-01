@@ -104,10 +104,10 @@ test('the admin and login pages are never intercepted (order 052 A)', () => {
 });
 
 test('flagged surface pages are network-only and old flag-state copies are cleared', () => {
-  assert.match(worker, /const CACHE_VERSION = 'v7';/);
+  assert.match(worker, /const CACHE_VERSION = 'v8';/);
   assert.ok(
     worker.includes(
-      'const FLAGGED_SURFACE_NAVIGATION = /^\\/(?:en|ar)\\/(?:account|garage|community|sign-in|sign-up)(?:\\/|$)/;',
+      'const FLAGGED_SURFACE_NAVIGATION = /^\\/(?:en|ar)\\/(?:account|garage|community|sign-in|sign-up|parts\\/sell|cars\\/compare)(?:\\/|$)/;',
     ),
     'the flagged-surface path list is the compiled one',
   );

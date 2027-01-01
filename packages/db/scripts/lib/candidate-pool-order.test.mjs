@@ -690,3 +690,19 @@ test('name_ar is identity and extended-Arabic spellings collide', () => {
     /pending model candidate is held/,
   );
 });
+
+test('alternate identity fields cannot shadow the held ten', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [candidate('Optra', dims(), { brand: 'Toyota', brandSlug: 'chevrolet' })],
+        1,
+      ),
+    /pending model held|conflicting brand/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool([candidate('Lacetti', dims(), { brand: 'Chevrolet', model: 'Optra' })], 1),
+    /pending model held/,
+  );
+});

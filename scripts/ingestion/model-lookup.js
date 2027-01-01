@@ -120,8 +120,33 @@ function identityVariants(value, brandName) {
   /* Every brand spelling strips: «Chevy Optra» under Chevrolet resolves
      to the existing Optra row instead of seeding a second model. */
   const tokens = identityTokens(value);
-  const rest = stripBrandPrefixTokens(tokens, brandName, identityTokens);
-  if (rest.length && rest.length < tokens.length) variants.add(rest.join(''));
+  /* «2024 Toyota Corolla» / «Sedan Toyota Corolla»: qualifier or body
+     before the brand must not hide the brand prefix, or the record
+     misses the existing row (and a held alias row) and seeds a second. */
+  let qualified = tokens;
+  while (
+    qualified.length > 1 &&
+    (['new', 'all', 'next', 'generation', 'gen', 'my', 'the'].includes(qualified[0]) ||
+      /^(19|20)\d{2}$/.test(qualified[0]))
+  )
+    qualified = qualified.slice(1);
+  const bases = [tokens, qualified, stripModelIdentityTokens(qualified)];
+  let rest = tokens;
+  for (const base of bases) {
+    const stripped = stripBrandPrefixTokens(base, brandName, identityTokens);
+    if (stripped.length && stripped.length < base.length) {
+      variants.add(stripped.join(''));
+      rest = stripped;
+    }
+    /* «Corolla Toyota»: trailing brand is the same identity. */
+    const brandTokens = identityTokens(brandName ?? '');
+    if (
+      brandTokens.length &&
+      base.length > brandTokens.length &&
+      brandTokens.every((t, i) => base[base.length - brandTokens.length + i] === t)
+    )
+      variants.add(base.slice(0, -brandTokens.length).join(''));
+  }
   /* A year/trim/body folded into the model field («Corolla 2024»,
      «Corolla LS», «Sedan Corolla», «New Corolla») resolves to the base
      model row instead of seeding a second model, the same fold pool

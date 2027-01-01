@@ -175,8 +175,12 @@ function arabicKey(value) {
    count Chevy Cruze beside Chevrolet Cruze. */
 export const BRAND_ALIASES = new Map([
   ['chevy', 'chevrolet'],
+  ['chev', 'chevrolet'],
   ['vw', 'volkswagen'],
   ['mercedes', 'mercedesbenz'],
+  ['benz', 'mercedesbenz'],
+  ['alfa', 'alfaromeo'],
+  ['gwm', 'greatwall'],
 ]);
 
 export function foldBrandAlias(brandKey) {
@@ -245,6 +249,8 @@ const KNOWN_BRAND_KEYS = new Set([
   ...BRAND_ALIASES.keys(),
   ...BRAND_ALIASES.values(),
   ...BRAND_AR_NAMES.keys(),
+  'alfaromeo',
+  'greatwall',
 ]);
 
 /**

@@ -189,10 +189,26 @@ function identityKeys(value, brand, brandSlug) {
     /* Every brand spelling strips: «Chevy Cruze»/«chevy-cruze» under
        Chevrolet is Cruze, so it collides with the branded spelling
        instead of passing as a second live model. */
-    const rest = stripBrandPrefixTokens(tokens, brandValue, identityTokens);
-    if (rest.length && rest.length < tokens.length) keys.add(rest.join(''));
-    const restBodiless = stripModelIdentityTokens(rest);
-    if (restBodiless.length && restBodiless.length < rest.length) keys.add(restBodiless.join(''));
+    for (const base of [tokens, qualified, bodiless]) {
+      const rest = stripBrandPrefixTokens(base, brandValue, identityTokens);
+      if (rest.length && rest.length < base.length) keys.add(rest.join(''));
+      const restBodiless = stripModelIdentityTokens(rest);
+      if (restBodiless.length && restBodiless.length < rest.length) keys.add(restBodiless.join(''));
+      /* «Corolla Toyota» / «corolla-toyota»: the brand trailing the model
+         is the same identity, not a second live model. */
+      const brandTokens = identityTokens(brandValue);
+      if (
+        brandTokens.length &&
+        base.length > brandTokens.length &&
+        brandTokens.every((t, i) => base[base.length - brandTokens.length + i] === t)
+      ) {
+        const head = base.slice(0, -brandTokens.length);
+        keys.add(head.join(''));
+        const headBodiless = stripModelIdentityTokens(head);
+        if (headBodiless.length && headBodiless.length < head.length)
+          keys.add(headBodiless.join(''));
+      }
+    }
     const glued = gluedBrandRest(normalizeIdentityKey(value), brandValue);
     if (glued) keys.add(glued);
   }

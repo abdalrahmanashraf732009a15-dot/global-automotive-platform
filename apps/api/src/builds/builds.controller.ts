@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { ApiErrors } from '../common/error-response';
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { BuildsService } from './builds.service';
+import { requireSurfaceOpen } from '../config/surface-flags';
 import { BuildComparison } from './builds.types';
 
 @ApiTags('builds')
@@ -25,6 +26,9 @@ export class BuildsController {
     @Param('otherId', ParseUUIDPipe) otherId: string,
     @Req() req: AuthedRequest,
   ): Promise<BuildComparison> {
+    /* Saved builds live behind the garage surface: while it is closed in
+       production, comparing them is closed too, not a side door. */
+    requireSurfaceOpen('garage');
     return this.builds.compare(req.user.sub, id, otherId);
   }
 }

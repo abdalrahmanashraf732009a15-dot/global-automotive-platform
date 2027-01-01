@@ -147,7 +147,13 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
       (value) => value != null && String(value).trim() !== '',
     );
     if (identityValues.some((value) => isPendingModel(c.make, value))) return true;
+    if (c.aliases != null && !Array.isArray(c.aliases)) return true;
     for (const alias of Array.isArray(c.aliases) ? c.aliases : []) {
+      if (
+        typeof alias !== 'string' &&
+        !(alias && typeof alias === 'object' && !Array.isArray(alias))
+      )
+        return true;
       if (typeof alias === 'string') {
         if (isPendingModel(c.make, alias)) return true;
       } else if (alias && typeof alias === 'object' && !Array.isArray(alias)) {

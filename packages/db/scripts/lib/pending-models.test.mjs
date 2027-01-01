@@ -176,3 +176,8 @@ test('ligature and extended-Arabic spellings stay held', () => {
   assert.equal(isPendingModel('Mitsubishi', 'اي اس اكس'), true);
   assert.equal(isPendingModel('Toyota', 'ڤان'), false);
 });
+
+test('short brand abbreviations stay held / one brand', () => {
+  assert.equal(isPendingModel('Chev', 'Optra'), true);
+  assert.equal(isPendingModel('Chev', 'Cruze'), false);
+});

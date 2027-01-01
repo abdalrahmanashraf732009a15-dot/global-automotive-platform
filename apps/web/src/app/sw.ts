@@ -69,7 +69,7 @@
  * surface or public registration is open in that deployment. The bump clears
  * any v3 copy that could otherwise answer offline with yesterday's flag state.
  */
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 
 const PRECACHE = `vision-precache-${CACHE_VERSION}`;
 const RUNTIME = `vision-runtime-${CACHE_VERSION}`;
@@ -148,7 +148,7 @@ const NEVER_CACHE_NAVIGATION = /^\/(?:en|ar)\/(?:admin|login)(?:\/|$)/;
  * cache; offline, only the generic offline page may answer.
  */
 const FLAGGED_SURFACE_NAVIGATION =
-  /^\/(?:en|ar)\/(?:account|garage|community|sign-in|sign-up)(?:\/|$)/;
+  /^\/(?:en|ar)\/(?:account|garage|community|sign-in|sign-up|parts\/sell|cars\/compare)(?:\/|$)/;
 
 const worker = self as unknown as ServiceWorkerGlobalScope;
 

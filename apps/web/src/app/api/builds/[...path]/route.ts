@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { safeProxyPath } from '@/lib/proxy-path';
 import { apiWithAuth } from '@/lib/server-auth';
+import { closedSurfaceBody } from '@/lib/surface-flags';
 
 /**
  * Read-only proxy for the build comparison the compare page fetches after it has
@@ -10,6 +11,8 @@ import { apiWithAuth } from '@/lib/server-auth';
  * CSRF surface; the API decides who may read both builds.
  */
 async function proxy(req: Request, path: string[]) {
+  const closed = closedSurfaceBody('garage');
+  if (closed) return NextResponse.json(closed, { status: 403 });
   const safe = safeProxyPath(path);
   if (safe === null) return NextResponse.json({ code: 'BAD_PROXY_PATH' }, { status: 400 });
   const url = new URL(req.url);

@@ -285,6 +285,32 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
   const bareOwners = new Map();
   const annotated = candidates.map((candidate, index) => {
     validateCandidate(candidate, index);
+    /* Alternate identity fields must not shadow the held ten or a second
+       brand: {brand:'Toyota', brandSlug:'chevrolet', name:'Optra'} and
+       {brand:'Chevrolet', name:'Lacetti', model:'Optra'} are held. */
+    for (const altBrand of [
+      candidate.brandSlug,
+      candidate.brand_slug,
+      candidate.make,
+      candidate.manufacturer,
+    ]) {
+      if (altBrand == null || String(altBrand).trim() === '') continue;
+      if (typeof altBrand !== 'string')
+        throw new Error(`candidate ${index}: alternate brand identity must be a name`);
+      if (isPendingModel(altBrand, candidate.name))
+        throw new Error(`candidate ${index}: pending model held from the pool`);
+      const altKey = knownBrandKey(altBrand);
+      const mainKey = knownBrandKey(candidate.brand);
+      if (altKey && mainKey && altKey !== mainKey)
+        throw new Error(`candidate ${index}: conflicting brand identity fields`);
+    }
+    for (const altName of [candidate.model, candidate.modelName, candidate.model_name]) {
+      if (altName == null || String(altName).trim() === '') continue;
+      if (typeof altName !== 'string')
+        throw new Error(`candidate ${index}: alternate model identity must be a name`);
+      if (isPendingModel(candidate.brand, altName))
+        throw new Error(`candidate ${index}: pending model held from the pool`);
+    }
     /* An opaque id is not model identity: two rows for Toyota Corolla with
        different ids are still one distinct model and must not inflate the
        pool or suppress a genuinely needed batch. Identity is brand + name

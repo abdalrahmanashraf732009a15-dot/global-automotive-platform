@@ -139,59 +139,108 @@ export class PartPhotoController {
     @Param('name') name: string,
   ) {
     return deleteOwnedPhoto(this.store, 'parts', dealer, name, req.user, async (_urls, isAdmin) => {
-      const candidates = await this.db.query<{
-        id: string;
-        offer_id: string;
-        url: string;
-        kind: string;
-        status: string;
-        seller_user_id: string;
-      }>(
-        `SELECT ph.id, ph.offer_id, ph.url, ph.kind, o.status, s.user_id::text AS seller_user_id
-           FROM part_offer_photos ph
-           JOIN part_offers o ON o.id = ph.offer_id
-           JOIN sellers s ON s.id = o.seller_id
-          WHERE ph.url LIKE $1`,
-        [`%${name}%`],
-      );
-      const matched = candidates.filter((row) => {
-        const ref = uploadedPhotoRef(row.url);
-        return (
-          ref?.kind === 'parts' &&
-          ref.owner === dealer &&
-          ref.name === name &&
-          (isAdmin || row.seller_user_id === dealer)
+      const client = await this.db.pool.connect();
+      try {
+        await client.query('BEGIN');
+        const candidateRows = (
+          await client.query<{
+            id: string;
+            offer_id: string;
+            url: string;
+            kind: string;
+            status: string;
+            seller_user_id: string;
+          }>(
+            `SELECT ph.id, ph.offer_id, ph.url, ph.kind, o.status, s.user_id::text AS seller_user_id
+               FROM part_offer_photos ph
+               JOIN part_offers o ON o.id = ph.offer_id
+               JOIN sellers s ON s.id = o.seller_id
+              WHERE ph.url LIKE $1`,
+            [`%${name}%`],
+          )
+        ).rows;
+        const matches = (rows: typeof candidateRows) =>
+          rows.filter((row) => {
+            const ref = uploadedPhotoRef(row.url);
+            return (
+              ref?.kind === 'parts' &&
+              ref.owner === dealer &&
+              ref.name === name &&
+              (isAdmin || row.seller_user_id === dealer)
+            );
+          });
+        const offerIds = [...new Set(matches(candidateRows).map((row) => row.offer_id))].sort();
+        if (offerIds.length) {
+          /* Lock offers in one order before re-reading status/photos. Offer
+             approval locks its offer first too, so approval and mandatory
+             photo deletion cannot both pass on the same stale state. */
+          await client.query(
+            'SELECT id FROM part_offers WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE',
+            [offerIds],
+          );
+        }
+        const matched = matches(
+          (
+            await client.query<{
+              id: string;
+              offer_id: string;
+              url: string;
+              kind: string;
+              status: string;
+              seller_user_id: string;
+            }>(
+              `SELECT ph.id, ph.offer_id, ph.url, ph.kind, o.status, s.user_id::text AS seller_user_id
+                 FROM part_offer_photos ph
+                 JOIN part_offers o ON o.id = ph.offer_id
+                 JOIN sellers s ON s.id = o.seller_id
+                WHERE ph.offer_id = ANY($1::uuid[]) AND ph.url LIKE $2
+                FOR UPDATE OF ph`,
+              [offerIds, `%${name}%`],
+            )
+          ).rows,
         );
-      });
-      if (
-        !isAdmin &&
-        matched.some(
+        if (
+          !isAdmin &&
+          matched.some(
+            (row) =>
+              row.status === 'published' &&
+              ['full', 'label', 'mounting', 'defect'].includes(row.kind),
+          )
+        )
+          throw new BadRequestException({
+            code: 'PHOTO_REQUIRED_BY_PUBLISHED_OFFER',
+            message: 'a mandatory photo of a published offer cannot be deleted',
+          });
+        if (!matched.length) {
+          await client.query('COMMIT');
+          return 0;
+        }
+        const mandatoryPublished = matched.filter(
           (row) =>
             row.status === 'published' &&
             ['full', 'label', 'mounting', 'defect'].includes(row.kind),
-        )
-      )
-        throw new BadRequestException({
-          code: 'PHOTO_REQUIRED_BY_PUBLISHED_OFFER',
-          message: 'a mandatory photo of a published offer cannot be deleted',
-        });
-      if (!matched.length) return 0;
-      const mandatoryPublished = matched.filter(
-        (row) =>
-          row.status === 'published' && ['full', 'label', 'mounting', 'defect'].includes(row.kind),
-      );
-      if (mandatoryPublished.length) {
-        await this.db.query(
-          `UPDATE part_offers SET status = 'suspended', updated_at = now()
-            WHERE id = ANY($1::uuid[]) AND status = 'published'`,
-          [[...new Set(mandatoryPublished.map((row) => row.offer_id))]],
         );
+        if (mandatoryPublished.length) {
+          await client.query(
+            `UPDATE part_offers SET status = 'suspended', updated_at = now()
+              WHERE id = ANY($1::uuid[]) AND status = 'published'`,
+            [[...new Set(mandatoryPublished.map((row) => row.offer_id))]],
+          );
+        }
+        const rows = (
+          await client.query(
+            'DELETE FROM part_offer_photos WHERE id = ANY($1::uuid[]) RETURNING id',
+            [matched.map((row) => row.id)],
+          )
+        ).rows;
+        await client.query('COMMIT');
+        return rows.length;
+      } catch (error) {
+        await client.query('ROLLBACK').catch(() => {});
+        throw error;
+      } finally {
+        client.release();
       }
-      const rows = await this.db.query(
-        `DELETE FROM part_offer_photos WHERE id = ANY($1::uuid[]) RETURNING id`,
-        [matched.map((row) => row.id)],
-      );
-      return rows.length;
     });
   }
 }

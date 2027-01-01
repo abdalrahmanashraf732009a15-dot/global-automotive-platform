@@ -38,6 +38,10 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { slug } from './lib/engine-identity.mjs';
 import { convertManufacturerBatch } from './lib/manufacturer-batch.mjs';
+import {
+  normalizeModelIdentity,
+  resolveModelLookup,
+} from '../../../scripts/ingestion/model-lookup.js';
 
 const args = process.argv.slice(2);
 const unknownFlags = args.filter((arg) => arg.startsWith('--') && arg !== '--convert-only');
@@ -98,9 +102,17 @@ if (!CONVERT_ONLY) {
     );
     process.exit(2);
   }
-  const envOverrides = ['PGOPTIONS', 'PGSERVICE', 'PGSERVICEFILE'].filter(
-    (name) => process.env[name],
-  );
+  const envOverrides = [
+    'PGHOST',
+    'PGHOSTADDR',
+    'PGPORT',
+    'PGDATABASE',
+    'PGUSER',
+    'PGPASSWORD',
+    'PGOPTIONS',
+    'PGSERVICE',
+    'PGSERVICEFILE',
+  ].filter((name) => process.env[name]);
   if (envOverrides.length) {
     console.error(
       `REFUSED: ${envOverrides.join(', ')} in the environment can redirect the connection ` +
@@ -159,20 +171,50 @@ try {
     await client.query("SELECT to_regclass('public.model_aliases') IS NOT NULL AS present")
   ).rows[0]?.present;
   for (const car of file.cars) {
-    const brandSlug = slug(car.make);
-    const manufacturer = await client.query(
-      `INSERT INTO manufacturers (name, slug) VALUES ($1::text, $2::text)
-       ON CONFLICT (slug) DO NOTHING RETURNING id`,
-      [car.make, brandSlug],
+    let brandSlug = slug(car.make);
+    const wantedBrand = normalizeModelIdentity(car.make);
+    const existingBrands = (await client.query('SELECT id, name, slug FROM brands')).rows.filter(
+      (row) =>
+        normalizeModelIdentity(row.name) === wantedBrand ||
+        normalizeModelIdentity(row.slug) === wantedBrand,
     );
-    if (manufacturer.rows[0]) seeded.manufacturers.push(manufacturer.rows[0].id);
-    const brand = await client.query(
-      `INSERT INTO brands (manufacturer_id, name, slug)
-       SELECT id, $1::text, $2::text FROM manufacturers WHERE slug = $2::text
-       ON CONFLICT (slug) DO NOTHING RETURNING id`,
-      [car.make, brandSlug],
-    );
-    if (brand.rows[0]) seeded.brands.push(brand.rows[0].id);
+    if (existingBrands.length > 1) {
+      throw new Error(
+        `brands: "${car.make}" matches multiple folded identities; refusing to guess`,
+      );
+    }
+    if (existingBrands[0]) {
+      brandSlug = existingBrands[0].slug;
+    } else {
+      const existingManufacturers = (
+        await client.query('SELECT id, name, slug FROM manufacturers')
+      ).rows.filter(
+        (row) =>
+          normalizeModelIdentity(row.name) === wantedBrand ||
+          normalizeModelIdentity(row.slug) === wantedBrand,
+      );
+      if (existingManufacturers.length > 1) {
+        throw new Error(
+          `manufacturers: "${car.make}" matches multiple folded identities; refusing to guess`,
+        );
+      }
+      const manufacturerSlug = existingManufacturers[0]?.slug ?? brandSlug;
+      if (!existingManufacturers[0]) {
+        const manufacturer = await client.query(
+          `INSERT INTO manufacturers (name, slug) VALUES ($1::text, $2::text)
+           ON CONFLICT (slug) DO NOTHING RETURNING id`,
+          [car.make, manufacturerSlug],
+        );
+        if (manufacturer.rows[0]) seeded.manufacturers.push(manufacturer.rows[0].id);
+      }
+      const brand = await client.query(
+        `INSERT INTO brands (manufacturer_id, name, slug)
+         SELECT id, $1::text, $2::text FROM manufacturers WHERE slug = $3::text
+         ON CONFLICT (slug) DO NOTHING RETURNING id`,
+        [car.make, brandSlug, manufacturerSlug],
+      );
+      if (brand.rows[0]) seeded.brands.push(brand.rows[0].id);
+    }
     /* A name that is an active alias of a model this brand already holds is
        that model, not a new distinct one: seeding it would duplicate the
        identity the alias exists to prevent. The importer resolves the alias. */
@@ -190,6 +232,35 @@ try {
         )
       : { rows: [{ present: false }] };
     if (aliasHit.rows[0]?.present) continue;
+    const brandRow = (await client.query('SELECT id FROM brands WHERE slug = $1', [brandSlug]))
+      .rows[0];
+    const modelRows = aliasesPresent
+      ? (
+          await client.query(
+            `SELECT m.id, m.name,
+                    COALESCE(array_agg(a.alias_name) FILTER (WHERE a.alias_name IS NOT NULL), ARRAY[]::text[])
+                      || COALESCE(array_agg(a.alias_name_ar) FILTER (WHERE a.alias_name_ar IS NOT NULL), ARRAY[]::text[])
+                      AS aliases
+               FROM vehicle_models m
+               LEFT JOIN model_aliases a
+                 ON a.model_id = m.id AND a.brand_id = $1 AND a.status = 'active'
+              WHERE m.brand_id = $1
+              GROUP BY m.id, m.name`,
+            [brandRow.id],
+          )
+        ).rows
+      : (
+          await client.query('SELECT id, name FROM vehicle_models WHERE brand_id = $1', [
+            brandRow.id,
+          ])
+        ).rows;
+    const lookup = resolveModelLookup(brandRow.id, car.model, [], modelRows);
+    if (lookup.kind === 'ambiguous') {
+      throw new Error(
+        `vehicle_models: "${car.model}" matches multiple folded identities under ${car.make}; refusing to seed another`,
+      );
+    }
+    if (lookup.kind === 'found') continue;
     const inserted = await client.query(
       `INSERT INTO vehicle_models (brand_id, name, slug)
        SELECT id, $1::text, $2::text FROM brands WHERE slug = $3::text

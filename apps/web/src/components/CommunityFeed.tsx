@@ -113,6 +113,7 @@ export function CommunityFeed({
   const [filter, setFilter] = useState<'all' | 'photos' | 'text'>('all');
   const [query, setQuery] = useState('');
   const [publishing, setPublishing] = useState(false);
+  const [draftState, setDraftState] = useState<'restored' | 'saved' | 'failed' | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [myPostIds, setMyPostIds] = useState<ReadonlySet<string>>(new Set());
   const [likedIds, setLikedIds] = useState<ReadonlySet<string>>(new Set());
@@ -214,18 +215,37 @@ export function CommunityFeed({
         const d = JSON.parse(draft) as { text?: string; alt?: string };
         if (d.text) setText(d.text);
         if (d.alt) setAlt(d.alt);
+        if (d.text || d.alt) setDraftState('restored');
       }
     } catch {
-      /* storage unavailable: the composer simply starts empty */
+      setDraftState('failed');
     }
   }, []);
 
   function saveDraft(nextText: string, nextAlt: string) {
     try {
+      if (!nextText && !nextAlt) {
+        localStorage.removeItem(DRAFT_KEY);
+        setDraftState(null);
+        return;
+      }
       localStorage.setItem(DRAFT_KEY, JSON.stringify({ text: nextText, alt: nextAlt }));
+      setDraftState('saved');
     } catch {
-      /* draft is best-effort */
+      setDraftState('failed');
     }
+  }
+
+  function deleteDraft() {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      setDraftState('failed');
+      return;
+    }
+    setText('');
+    setAlt('');
+    setDraftState(null);
   }
 
   function acceptFile(file: File | undefined) {
@@ -338,8 +358,9 @@ export function CommunityFeed({
       } else if (L.communityPublishedServer) setNotice(L.communityPublishedServer);
       try {
         localStorage.removeItem(DRAFT_KEY);
+        setDraftState(null);
       } catch {
-        /* ignore */
+        setDraftState('failed');
       }
     } catch {
       setError(L.communityActionError ?? null);
@@ -684,6 +705,7 @@ export function CommunityFeed({
                 maxLength={MAX_CHARS}
                 placeholder={L.communityComposerPlaceholder}
                 aria-label={L.communityComposerPlaceholder}
+                disabled={publishing}
                 onChange={(e) => {
                   setText(e.target.value);
                   saveDraft(e.target.value, alt);
@@ -706,12 +728,17 @@ export function CommunityFeed({
                 It is not uploaded — the note below says so before publishing. */}
                 <img src={image} alt={alt} />
                 <div className="cm-preview-tools">
-                  <button type="button" onClick={() => fileRef.current?.click()}>
+                  <button
+                    type="button"
+                    disabled={publishing}
+                    onClick={() => fileRef.current?.click()}
+                  >
                     {L.communityReplaceImage}
                   </button>
                   <button
                     type="button"
                     aria-label={L.communityRemoveImage}
+                    disabled={publishing}
                     onClick={() => {
                       setImage(null);
                       setImageFile(null);
@@ -773,6 +800,7 @@ export function CommunityFeed({
                     accept="image/jpeg,image/png,image/webp"
                     className="sr-only"
                     aria-label={L.communityAddImage}
+                    disabled={publishing}
                     onChange={(e) => {
                       acceptFile(e.target.files?.[0]);
                       e.target.value = '';
@@ -780,6 +808,7 @@ export function CommunityFeed({
                   />
                   <button
                     type="button"
+                    disabled={publishing}
                     className="cm-add-photo"
                     onClick={() => fileRef.current?.click()}
                   >
@@ -803,6 +832,20 @@ export function CommunityFeed({
                     {L.communityAddImage}
                   </button>
                 </>
+              ) : null}
+              {draftState ? (
+                <span className="cm-draft-state" role="status">
+                  {draftState === 'restored'
+                    ? L.communityDraftRestored
+                    : draftState === 'saved'
+                      ? L.communityDraftSaved
+                      : L.communityDraftSaveFailed}
+                  {draftState !== 'failed' && L.communityDraftDelete ? (
+                    <button type="button" disabled={publishing} onClick={deleteDraft}>
+                      {L.communityDraftDelete}
+                    </button>
+                  ) : null}
+                </span>
               ) : null}
               <span className="cm-counter" dir="ltr">
                 {text.length}/{MAX_CHARS}

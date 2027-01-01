@@ -64,6 +64,10 @@ export async function communityLabels(locale: string) {
     'communityDeletePhotoConfirm',
     'communityPhotoDeleted',
     'communityPhotoDeleteError',
+    'communityDraftSaved',
+    'communityDraftRestored',
+    'communityDraftSaveFailed',
+    'communityDraftDelete',
   ] as const;
   for (const k of optionalKeys) {
     if (v.has(k as never)) labels[k] = v(k as never);

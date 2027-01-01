@@ -609,11 +609,14 @@ export class PartsMarketplaceService implements OnModuleInit {
         await client.query(
           `WITH existing AS (
              SELECT id, trust_level FROM part_fitments
-              WHERE definition_id = $1 AND car_brand = $2 AND car_model = $3
+              WHERE definition_id = $1
+                AND lower(btrim(car_brand)) = lower(btrim($2))
+                AND lower(btrim(car_model)) = lower(btrim($3))
                 AND year_from IS NOT DISTINCT FROM $4 AND year_to IS NOT DISTINCT FROM $5
-                AND engine IS NOT DISTINCT FROM $7 AND trim IS NOT DISTINCT FROM $8
-                AND generation IS NOT DISTINCT FROM $6
-                AND mounting_position IS NOT DISTINCT FROM $9
+                AND nullif(lower(btrim(engine)), '') IS NOT DISTINCT FROM nullif(lower(btrim($7)), '')
+                AND nullif(lower(btrim(trim)), '') IS NOT DISTINCT FROM nullif(lower(btrim($8)), '')
+                AND nullif(lower(btrim(generation)), '') IS NOT DISTINCT FROM nullif(lower(btrim($6)), '')
+                AND nullif(lower(btrim(mounting_position)), '') IS NOT DISTINCT FROM nullif(lower(btrim($9)), '')
                 AND is_exclusion = $10 AND NOT is_reference_only
               ORDER BY CASE trust_level WHEN 'oem' THEN 3 WHEN 'reviewed' THEN 2 ELSE 1 END DESC
               LIMIT 1

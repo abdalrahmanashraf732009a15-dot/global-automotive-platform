@@ -189,7 +189,7 @@ export function SellPartForm({
       setStep(!get('dealerName') || !get('marketName') || !get('manufacturer') ? 0 : 1);
       return;
     }
-    if (!validateStep(0) || !validateStep(1)) {
+    if (!validateStep(0) || (!saveAsDraft && !validateStep(1))) {
       setState('error');
       return;
     }

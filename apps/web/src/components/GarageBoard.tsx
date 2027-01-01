@@ -117,8 +117,11 @@ export function GarageBoard({
   useEffect(() => {
     const q = query.trim();
     if (q.length < 2) {
+      searchSeq.current++;
       setCandidates([]);
       setSearched(false);
+      setSearching(false);
+      setSearchError(false);
       return;
     }
     const seq = ++searchSeq.current;

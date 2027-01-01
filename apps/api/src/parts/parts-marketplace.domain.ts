@@ -665,6 +665,17 @@ export function checkSubmission(offer: OfferDraft): SubmissionCheck {
     const named = fitments.filter((fit) => fit && !fit.isExclusion);
     const everyFitment = named.length > 0 && named.every((fit) => has(fit.mountingPosition));
     if (!guided && !everyFitment) errors.push('mounting position is required for this part type');
+    if (
+      guided &&
+      named.some(
+        (fit) =>
+          has(fit.mountingPosition) &&
+          normalizeText(String(fit.mountingPosition)) !==
+            normalizeText(String(offer.guidedFields?.mountingPosition)),
+      )
+    ) {
+      errors.push('guided mounting position contradicts a fitment mounting position');
+    }
   }
   for (const fit of (offer.fitments ?? []) as { yearFrom?: unknown; yearTo?: unknown }[]) {
     const from = Number(fit?.yearFrom);

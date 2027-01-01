@@ -209,6 +209,31 @@ test('same slug or alias under different brands stays distinct', () => {
   assert.equal(ordered.selected.length, 2);
 });
 
+test('slug collides with name and alias identity, malformed aliases fail closed', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Corolla', dims(), { brand: 'Toyota' }),
+        candidate('Altis', dims(), { brand: 'Toyota', slug: 'corolla' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Corolla', dims(), { brand: 'Toyota', aliases: ['Altis'] }),
+        candidate('Altis Sedan', dims(), { brand: 'Toyota', slug: 'altis' }),
+      ]),
+    /duplicate candidate identity/,
+  );
+  for (const aliases of [[null], [{}], [{ aliasName: 'Uno' }], ['']]) {
+    assert.throws(
+      () => orderCandidatePool([candidate('Corolla', dims(), { brand: 'Toyota', aliases })]),
+      /every alias must carry/,
+    );
+  }
+});
+
 test('non-array aliases fail closed instead of being ignored', () => {
   assert.throws(
     () => orderCandidatePool([candidate('Toyota Corolla', dims(), { aliases: 'Uno' })]),

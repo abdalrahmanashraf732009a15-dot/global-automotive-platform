@@ -644,24 +644,35 @@ export function parseLiveModelsExportArgs(args) {
 }
 
 export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
-  /* A caller's already-open transaction (even read-only) would be settled
-     by this function's COMMIT/ROLLBACK; refuse before BEGIN touches it. */
-  const callerTxn = await client.query(
-    'SELECT pg_current_xact_id_if_assigned() IS NOT NULL AS in_transaction',
+  /* A caller's already-open transaction (even read-only, with no XID yet)
+     would be settled by this function's COMMIT/ROLLBACK. A savepoint probe
+     distinguishes it without touching it: outside a transaction SAVEPOINT
+     fails 25P01; inside one it succeeds and is rolled back/released before
+     refusing. */
+  const probe = `vision_export_probe_${Math.random().toString(16).slice(2, 10)}`;
+  try {
+    await client.query(`SAVEPOINT ${probe}`);
+  } catch (error) {
+    if (error?.code !== '25P01') throw error;
+    await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    return readLiveModelsExportInOwnTransaction(client, exportedAt, metadata);
+  }
+  await client.query(`ROLLBACK TO SAVEPOINT ${probe}`);
+  await client.query(`RELEASE SAVEPOINT ${probe}`);
+  throw new Error(
+    'live export requires its own transaction; refusing to settle a caller transaction',
   );
-  if (callerTxn.rows[0]?.in_transaction)
-    throw new Error(
-      'live export requires its own transaction; refusing to settle a caller transaction',
-    );
-  await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
-  /* Inside a caller's open transaction BEGIN is only a warning and the
-     transaction stays writable; COMMIT/ROLLBACK here would then settle the
-     caller's own writes. Verify read-only actually took effect, and refuse
-     without touching the caller's transaction when it did not. */
+}
+
+async function readLiveModelsExportInOwnTransaction(client, exportedAt, metadata) {
+  /* The savepoint probe proved this transaction is ours. Verify read-only
+     actually took effect before reading; if it did not, roll back only the
+     transaction this function began. */
   const readOnly = await client.query(
     "SELECT current_setting('transaction_read_only') AS read_only",
   );
   if (readOnly.rows[0]?.read_only !== 'on') {
+    await client.query('ROLLBACK').catch(() => {});
     throw new Error(
       'live export requires its own read-only transaction; refusing to read inside a writable one',
     );

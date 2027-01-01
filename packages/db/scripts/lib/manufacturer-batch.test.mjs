@@ -258,6 +258,13 @@ test('qualified or contradictory power and alternative engines state nothing inv
     'up to 200 hp',
     '>200 hp approx',
     'not 200 hp',
+    '200 hp approx.',
+    'around 200 hp',
+    'circa 200 hp',
+    'estimated 200 hp',
+    '~200 hp',
+    '200 hp minimum',
+    '200 hp or so',
     '200 hp, 100 kW',
   ]) {
     const broken = structuredClone(batch);
@@ -335,5 +342,13 @@ test('held spelling variants with spaces or hyphens still block ready', () => {
     twin.model = heldModel;
     held.pending_year_evidence = [twin];
     assert.throws(() => convertManufacturerBatch(held), /also appears in pending_year_evidence/);
+  }
+});
+
+test('malformed held records fail closed instead of being ignored', () => {
+  for (const held of ['Hyundai IONIQ 5 N', { make: 'Hyundai' }, { model: 'IONIQ 5 N' }, null]) {
+    const broken = structuredClone(batch);
+    broken.partial = [held];
+    assert.throws(() => convertManufacturerBatch(broken), /held record in partial/);
   }
 });

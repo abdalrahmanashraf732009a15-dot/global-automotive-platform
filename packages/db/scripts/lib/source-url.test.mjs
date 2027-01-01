@@ -35,6 +35,30 @@ test('signed URLs and non-https are refused', () => {
   assert.equal(evidenceUrlsArePublic('see https://[::1]/internal for details'), false);
 });
 
+test('internal host shapes and credential-shaped params are refused', () => {
+  for (const url of [
+    'https://intranet/doc',
+    'https://metadata/doc',
+    'https://postgres/doc',
+    'https://localhost../doc',
+    'https://example..com/doc',
+    'https://.example.com/doc',
+    'https://foo.lan/doc',
+    'https://foo.corp/doc',
+    'https://foo.localdomain/doc',
+    'https://www.example.com/spec?access_key=abc',
+    'https://www.example.com/spec?sign=abc',
+    'https://www.example.com/spec?pwd=abc',
+    'https://www.example.com/spec?bearer=abc',
+    'https://www.example.com/spec?private=abc',
+    'https://www.example.com/spec?hmac=abc',
+  ]) {
+    assert.equal(isPublicHttpsSourceUrl(url), false, url);
+  }
+  assert.equal(evidenceUrlsArePublic({ url: 'https://www.example.com/spec?token=abc' }), false);
+  assert.equal(evidenceUrlsArePublic(null), true);
+});
+
 test('documentation, local NAT64, 6to4 and private-key params are refused', () => {
   for (const url of [
     'https://192.0.2.1/spec',

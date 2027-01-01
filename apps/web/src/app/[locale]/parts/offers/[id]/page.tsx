@@ -105,29 +105,36 @@ export default async function PartOfferPage({
           <section className="market-card" aria-label={t('photos')}>
             <h2>{t('photos')}</h2>
             <ul className="market-photos">
-              {detail.photos.map((photo, i) => (
-                <li key={i}>
-                  {/* Dealer-supplied photo URL; plain img because the host is the dealer's. */}
-                  <img
-                    src={photoDisplayUrl(photo.url)}
-                    alt={
-                      photo.kind === 'full'
-                        ? t('photoFull')
-                        : photo.kind === 'label'
-                          ? t('photoLabel')
-                          : photo.kind === 'mounting'
-                            ? t('photoMounting')
-                            : photo.kind === 'defect'
-                              ? t('photoDefect')
-                              : t('photoOther')
-                    }
-                    loading="lazy"
-                  />
-                </li>
-              ))}
+              {[...detail.photos]
+                .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0))
+                .map((photo, i) => (
+                  <li key={i}>
+                    {/* Dealer-supplied photo URL; plain img because the host is the dealer's. */}
+                    <img
+                      src={photoDisplayUrl(photo.url)}
+                      alt={
+                        photo.kind === 'full'
+                          ? t('photoFull')
+                          : photo.kind === 'label'
+                            ? t('photoLabel')
+                            : photo.kind === 'mounting'
+                              ? t('photoMounting')
+                              : photo.kind === 'defect'
+                                ? t('photoDefect')
+                                : t('photoOther')
+                      }
+                      loading="lazy"
+                    />
+                  </li>
+                ))}
             </ul>
           </section>
-        ) : null}
+        ) : (
+          <section className="market-card" aria-label={t('photos')}>
+            <h2>{t('photos')}</h2>
+            <p>{t('noPhotos')}</p>
+          </section>
+        )}
 
         <dl className="market-facts">
           {s(o.manufacturer_number) ? (

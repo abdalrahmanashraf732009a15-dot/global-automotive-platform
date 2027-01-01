@@ -8,7 +8,20 @@
  * on the importer's machine.
  */
 const SENSITIVE_NAME =
-  /(^key$|^sig$|token|secret|password|credential|signature|api[-_]?key|private[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
+  /(^key$|^sig$|^sign$|^pwd$|^bearer$|^private$|^hmac$|access[-_]?key|token|secret|password|credential|signature|api[-_]?key|private[-_]?key|auth|session|jwt|^policy$|key-pair-id|^expires$|^x-amz-|^x-goog-)/i;
+const INTERNAL_TLDS = new Set([
+  'localhost',
+  'local',
+  'internal',
+  'intranet',
+  'corp',
+  'lan',
+  'home',
+  'localdomain',
+  'invalid',
+  'test',
+  'example',
+]);
 
 function isPrivateV4(a, b, c) {
   return (
@@ -83,6 +96,17 @@ function isPrivateHost(hostname) {
   return isPrivateV4(a, b, c);
 }
 
+function isPublicHostShape(hostname) {
+  const host = hostname.toLowerCase().replace(/\.$/, '');
+  if (host.includes(':')) return !isPrivateHost(host);
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) return !isPrivateHost(host);
+  const labels = host.split('.');
+  if (labels.length < 2) return false;
+  if (labels.some((label) => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) return false;
+  const tld = labels.at(-1);
+  return /^[a-z]{2,63}$/.test(tld) && !INTERNAL_TLDS.has(tld);
+}
+
 /** True only for a public https URL carrying no credential-shaped parameter. */
 export function isPublicHttpsSourceUrl(value) {
   if (typeof value !== 'string' || !value.trim() || /\s/.test(value.trim())) return false;
@@ -93,7 +117,7 @@ export function isPublicHttpsSourceUrl(value) {
     return false;
   }
   if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) return false;
-  if (isPrivateHost(url.hostname)) return false;
+  if (!isPublicHostShape(url.hostname)) return false;
   const fragmentParams = new URLSearchParams(url.hash.replace(/^#/, ''));
   return ![...url.searchParams.keys(), ...fragmentParams.keys()].some((param) =>
     SENSITIVE_NAME.test(param),
@@ -102,7 +126,8 @@ export function isPublicHttpsSourceUrl(value) {
 
 /** Every http(s) URL embedded in a free-text evidence quote must pass the same gate. */
 export function evidenceUrlsArePublic(value) {
-  if (typeof value !== 'string') return true;
+  if (value == null) return true;
+  if (typeof value !== 'string') return false;
   const urls = value.match(/https?:\/\/[^\s"'<>]+/gi) ?? [];
   return urls.every((url) => isPublicHttpsSourceUrl(url.replace(/[),.;]+$/, '')));
 }

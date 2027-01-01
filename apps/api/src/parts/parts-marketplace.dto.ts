@@ -37,10 +37,10 @@ export class FitmentDto {
   carModel!: string;
   @IsOptional() @IsInt() @Min(1950) @Max(2100) yearFrom?: number;
   @IsOptional() @IsInt() @Min(1950) @Max(2100) yearTo?: number;
-  @IsOptional() @IsString() @MaxLength(120) generation?: string;
-  @IsOptional() @IsString() @MaxLength(160) engine?: string;
-  @IsOptional() @IsString() @MaxLength(160) trim?: string;
-  @IsOptional() @IsString() @MaxLength(120) mountingPosition?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) generation?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) engine?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) trim?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) mountingPosition?: string;
   @IsOptional() @IsBoolean() isExclusion?: boolean;
   /** Evidence the reviewer can inspect before raising this exact claim
    *  (including an exclusion) out of «غير مراجع». Dealer-written, never
@@ -111,9 +111,9 @@ export class SearchOffersDto {
   @IsOptional() @IsString() @MaxLength(120) carBrand?: string;
   @IsOptional() @IsString() @MaxLength(160) carModel?: string;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1950) @Max(2100) year?: number;
-  @IsOptional() @IsString() @MaxLength(160) engine?: string;
-  @IsOptional() @IsString() @MaxLength(160) trim?: string;
-  @IsOptional() @IsString() @MaxLength(120) mountingPosition?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) engine?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(160) trim?: string;
+  @Transform(trimOptional) @IsOptional() @IsString() @MaxLength(120) mountingPosition?: string;
   @IsOptional() @IsString() @MaxLength(120) city?: string;
   @IsOptional() @IsIn(['new', 'used']) condition?: 'new' | 'used';
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) take?: number;

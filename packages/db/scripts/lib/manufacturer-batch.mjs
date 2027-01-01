@@ -100,7 +100,11 @@ function parsePower(text, id) {
      "150 to 200 hp" and "not 200 hp" state a bound or a denial, and storing
      200 would invent the exact power the document declined to state. */
   if (
-    /\b(?:up to|over|under|approx\w*|about|nearly|more than|less than|at least|at most|between|not|no|without|anti)\b[^.]*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(
+    /\b(?:up to|over|under|approx\w*|about|around|circa|estimated?|nearly|more than|less than|at least|at most|between|not|no|without|anti)\b[^.]*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(
+      text,
+    ) ||
+    /(?:^|[^\d])~\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
+    /\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b\s*(?:approx\w*|around|circa|estimated?|minimum|maximum|or so)\b/i.test(
       text,
     ) ||
     /[<>]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
@@ -383,7 +387,19 @@ export function convertManufacturerBatch(batch) {
   for (const key of knownArrays) {
     if (key === 'ready' || key === 'name_unification' || !Array.isArray(batch[key])) continue;
     for (const record of batch[key]) {
-      if (record && typeof record === 'object') held.push({ record, key });
+      if (key === 'configurations_not_counted' && typeof record === 'string') continue;
+      if (
+        !record ||
+        typeof record !== 'object' ||
+        Array.isArray(record) ||
+        !String(record.make ?? '').trim() ||
+        !String(record.model ?? '').trim()
+      ) {
+        throw new Error(
+          `manufacturer batch: held record in ${key} must be an object naming make and model`,
+        );
+      }
+      held.push({ record, key });
     }
   }
   const heldKeyFor = (record) => {

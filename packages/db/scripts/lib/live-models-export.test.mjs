@@ -86,6 +86,8 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
   const client = {
     async query(sql) {
       queries.push(sql);
+      if (sql.startsWith('SAVEPOINT'))
+        throw Object.assign(new Error('no transaction'), { code: '25P01' });
       if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
       if (sql.includes('to_regclass')) return { rows: [{ present: false }] };
       if (sql === LIVE_MODELS_QUERY) return { rows };
@@ -94,7 +96,7 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
   };
   const document = await readLiveModelsExport(client, '2026-12-31T00:00:00.000Z');
   assert.equal(document.counts.models, 2);
-  assert.match(queries[0], /pg_current_xact_id_if_assigned/);
+  assert.match(queries[0], /^SAVEPOINT vision_export_probe_/);
   assert.equal(queries[1], 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   assert.equal(queries.at(-1), 'COMMIT');
   assert.ok(
@@ -175,6 +177,8 @@ test('read uses direct years and exports aliases when both tables/columns exist'
   const client = {
     async query(sql) {
       queries.push(sql);
+      if (sql.startsWith('SAVEPOINT'))
+        throw Object.assign(new Error('no transaction'), { code: '25P01' });
       if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
       if (sql.includes("'lifecycle'")) return { rows: [{ present: 2 }] };
       if (sql.includes('information_schema.columns')) return { rows: [{ present: true }] };
@@ -209,6 +213,8 @@ test('read uses direct years and exports aliases when both tables/columns exist'
 test('read refuses production years whose model disagrees with their generation', async () => {
   const client = {
     async query(sql) {
+      if (sql.startsWith('SAVEPOINT'))
+        throw Object.assign(new Error('no transaction'), { code: '25P01' });
       if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
       if (sql.includes('information_schema.columns')) return { rows: [{ present: true }] };
       if (sql.includes('AS conflicts')) return { rows: [{ conflicts: 2 }] };
@@ -615,6 +621,8 @@ test('read refuses a writable caller transaction without settling it', async () 
   const client = {
     async query(sql) {
       queries.push(sql);
+      if (sql.startsWith('SAVEPOINT'))
+        throw Object.assign(new Error('no transaction'), { code: '25P01' });
       if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'off' }] };
       return { rows: [] };
     },
@@ -623,7 +631,7 @@ test('read refuses a writable caller transaction without settling it', async () 
     readLiveModelsExport(client, '2027-01-01T00:00:00.000Z'),
     /own read-only transaction/,
   );
-  assert.ok(!queries.includes('COMMIT') && !queries.includes('ROLLBACK'));
+  assert.ok(!queries.includes('COMMIT') && queries.at(-1) === 'ROLLBACK');
 });
 
 test('identity folding, report text and enums are validated', () => {
@@ -682,10 +690,11 @@ test('counting mode must agree with the applied migration record', () => {
 });
 
 test('read refuses a caller transaction and one-sided lifecycle drift', async () => {
+  const callerQueries = [];
   const inTxn = {
     async query(sql) {
-      if (sql.includes('pg_current_xact_id_if_assigned'))
-        return { rows: [{ in_transaction: true }] };
+      callerQueries.push(sql);
+      if (sql.startsWith('SAVEPOINT') || sql.includes('SAVEPOINT')) return { rows: [] };
       throw new Error('must not begin');
     },
   };
@@ -693,10 +702,14 @@ test('read refuses a caller transaction and one-sided lifecycle drift', async ()
     () => readLiveModelsExport(inTxn, '2027-01-01T00:00:00.000Z'),
     /refusing to settle a caller transaction/,
   );
+  assert.ok(
+    callerQueries.every((sql) => !/^(BEGIN|COMMIT|ROLLBACK)$/.test(sql)),
+    'caller transaction is never settled',
+  );
   const drift = {
     async query(sql) {
-      if (sql.includes('pg_current_xact_id_if_assigned'))
-        return { rows: [{ in_transaction: false }] };
+      if (sql.startsWith('SAVEPOINT'))
+        throw Object.assign(new Error('no transaction'), { code: '25P01' });
       if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
       if (sql.includes('production_years') && sql.includes('information_schema'))
         return { rows: [{ present: true }] };

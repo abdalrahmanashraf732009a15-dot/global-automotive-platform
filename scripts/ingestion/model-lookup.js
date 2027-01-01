@@ -35,6 +35,24 @@ export function normalizeModelName(value) {
 }
 
 /**
+ * Identity comparison key: spelling punctuation and Arabic letter variants
+ * do not create a second distinct model. "500 X" and "500X", "CR-V" and
+ * "CRV", and كورولة/كوروله are one identity; if both spellings already exist
+ * as separate rows the lookup is ambiguous and refuses.
+ */
+export function normalizeModelIdentity(value) {
+  return normalizeModelName(value)
+    .replace(/[ً-ٰٟ]/g, '')
+    .replace(/ـ/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ /g, '');
+}
+
+/**
  * What the brand-scoped rows say about `name`.
  *
  * The caller passes only rows that belong to `brandId`: this function cannot widen the
@@ -52,7 +70,7 @@ export function normalizeModelName(value) {
  */
 export function resolveModelLookup(brandId, name, aliases, rows) {
   const wanted = new Set(
-    [name, ...aliases].map(normalizeModelName).filter((value) => value.length > 0),
+    [name, ...aliases].map(normalizeModelIdentity).filter((value) => value.length > 0),
   );
   const normalizedName = normalizeModelName(name);
   const candidateIds = [
@@ -60,7 +78,7 @@ export function resolveModelLookup(brandId, name, aliases, rows) {
       rows
         .filter((row) =>
           [row.name, ...(row.aliases ?? [])]
-            .map(normalizeModelName)
+            .map(normalizeModelIdentity)
             .some((candidate) => wanted.has(candidate)),
         )
         .map((row) => row.id),

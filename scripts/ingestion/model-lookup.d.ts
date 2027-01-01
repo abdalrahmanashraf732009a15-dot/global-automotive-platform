@@ -18,6 +18,7 @@ export interface ModelRow {
 }
 
 export declare function normalizeModelName(value: string): string;
+export declare function normalizeModelIdentity(value: string): string;
 
 export declare function resolveModelLookup(
   brandId: string,

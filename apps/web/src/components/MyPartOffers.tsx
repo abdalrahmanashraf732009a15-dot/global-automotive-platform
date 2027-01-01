@@ -85,6 +85,7 @@ export function MyPartOffers() {
         setError(t('actionError'));
         return;
       }
+      if (action === 'submit') setNotice(t('submitted'));
       if (action === 'confirm-availability') setNotice(t('confirmDone'));
       if (action === 'sold') setNotice(t('soldDone'));
       await load();

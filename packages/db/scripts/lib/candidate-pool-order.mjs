@@ -158,22 +158,45 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        the same distinct model however it is spelled. */
     if (candidate.aliases != null && !Array.isArray(candidate.aliases))
       throw new Error(`candidate ${index}: aliases must be an array when present`);
-    const aliasNames = (candidate.aliases ?? [])
-      .flatMap((alias) =>
+    const aliasNames = (candidate.aliases ?? []).flatMap((alias) => {
+      const values =
         typeof alias === 'string'
           ? [alias]
-          : [alias?.name, alias?.nameAr, alias?.alias_name, alias?.alias_name_ar],
-      )
-      .map((alias) => normalizeCandidateIdentity(alias))
-      .filter(Boolean)
-      /* Alias identity is brand-scoped: the same alias under two brands
-         is two models. A brandless candidate keeps the bare alias, which
-         is how it can still collide with a branded full name. */
-      .flatMap((alias) => [brand ? `${brand}/${alias}` : alias]);
+          : alias && typeof alias === 'object' && !Array.isArray(alias)
+            ? [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
+                (value) => value != null,
+              )
+            : [];
+      if (
+        values.length === 0 ||
+        values.some((value) => typeof value !== 'string' || !normalizeCandidateIdentity(value))
+      ) {
+        throw new Error(`candidate ${index}: every alias must carry a known non-empty name`);
+      }
+      return (
+        values
+          .map((value) => normalizeCandidateIdentity(value))
+          /* Alias identity is brand-scoped: the same alias under two brands
+           is two models. A brandless candidate keeps the bare alias, which
+           is how it can still collide with a branded full name. */
+          .flatMap((value) => [
+            brand ? `${brand}/${value}` : value,
+            brand ? `${brand}${value}` : value,
+          ])
+      );
+    });
     const slugIdentity = normalizeCandidateIdentity(candidate.slug);
+    const slugPart =
+      brand && slugIdentity.startsWith(brand) ? slugIdentity.slice(brand.length) : slugIdentity;
     const modelId = String(candidate.modelId ?? candidate.model_id ?? '').trim();
     const keys = [identity, fullIdentity, ...aliasNames];
-    if (slugIdentity) keys.push(brand ? `slug:${brand}/${slugIdentity}` : `slug:${slugIdentity}`);
+    if (slugIdentity) {
+      keys.push(
+        brand ? `slug:${brand}/${slugIdentity}` : `slug:${slugIdentity}`,
+        brand ? `${brand}/${slugPart}` : slugIdentity,
+        brand ? `${brand}${slugPart}` : slugIdentity,
+      );
+    }
     if (keys.some((key) => identities.has(key)) || (modelId && ids.has(`model:${modelId}`))) {
       throw new Error(`duplicate candidate identity in pool: ${candidate.name}`);
     }

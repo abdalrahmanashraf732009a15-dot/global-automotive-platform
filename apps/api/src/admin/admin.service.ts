@@ -293,7 +293,7 @@ export class AdminService {
     const spec = this.spec(table);
     return this.transaction(async (client) => {
       const before = await this.lockRow(client, spec, id);
-      const status = await this.applyRejection(client, spec, id, dto.reason, actor);
+      const status = await this.applyRejection(client, spec, id, before, dto.reason, actor);
       await this.audit(client, actor, 'admin.review.reject', spec.table, id, {
         before: before.status,
         after: status,
@@ -393,9 +393,25 @@ export class AdminService {
     client: PoolClient,
     spec: ReviewTableSpec,
     id: string,
+    before: RowState,
     reason: string,
     actor: Actor,
   ): Promise<string> {
+    /* Rejection is a live-state transition (pending review or an explicit
+       takedown of a live row), never a no-op audit on a terminal row and
+       never a rewrite of deprecated/archived history. */
+    const rejectable =
+      spec.kind === 'verification'
+        ? ['unverified', 'in_review', 'verified']
+        : spec.kind === 'display'
+          ? ['displayed']
+          : ['draft', 'in_review', 'published'];
+    if (!rejectable.includes(before.status)) {
+      throw new ConflictException({
+        code: 'INVALID_TRANSITION',
+        message: `Cannot reject a ${spec.table} row from ${before.status}`,
+      });
+    }
     await this.setContext(client, actor, reason, null);
     if (spec.kind === 'verification') {
       await client.query(

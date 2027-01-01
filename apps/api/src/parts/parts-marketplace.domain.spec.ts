@@ -223,6 +223,13 @@ describe('submission gate details', () => {
         fitments: [{ carBrand: 'Honda', carModel: 'Accord', mountingPosition: 'أمامي' }],
       }).ok,
     ).toBe(true);
+    expect(
+      checkSubmission({
+        ...pads,
+        guidedFields: { mountingPosition: 'أمامي' },
+        fitments: [{ carBrand: 'Honda', carModel: 'Accord', mountingPosition: 'خلفي' }],
+      }).errors.join(' '),
+    ).toMatch(/contradicts/);
   });
   it('refuses invented guided fields and a zero quantity', () => {
     const invented = {

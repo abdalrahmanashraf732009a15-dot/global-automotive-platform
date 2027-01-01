@@ -37,6 +37,7 @@ import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './lib/source-url.
    lives here. `--experimental-strip-types` would do the same job only from Node 22.6
    onward, and `engines` promises 22.0, so the flag is not used. */
 import { normalizeTransmission } from '../../../scripts/ingestion/normalize-transmission.ts';
+import { normalizeModelIdentity } from '../../../scripts/ingestion/model-lookup.js';
 
 const args = process.argv.slice(2);
 const unknownFlags = args.filter(
@@ -135,9 +136,17 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
       'options',
       'service',
     ].filter((name) => parsedUrl.searchParams.has(name));
-    const envOverrides = ['PGOPTIONS', 'PGSERVICE', 'PGSERVICEFILE'].filter(
-      (name) => process.env[name],
-    );
+    const envOverrides = [
+      'PGHOST',
+      'PGHOSTADDR',
+      'PGPORT',
+      'PGDATABASE',
+      'PGUSER',
+      'PGPASSWORD',
+      'PGOPTIONS',
+      'PGSERVICE',
+      'PGSERVICEFILE',
+    ].filter((name) => process.env[name]);
     if (
       !['postgres:', 'postgresql:'].includes(parsedUrl.protocol) ||
       overrides.length ||
@@ -237,7 +246,20 @@ await client.query('BEGIN');
 
 const id = async (sql, params) => (await client.query(sql, params)).rows[0].id;
 
+async function foldedIdentityRow(table, name) {
+  const wanted = normalizeModelIdentity(name);
+  const rows = (await client.query(`SELECT id, name, slug FROM ${table}`)).rows.filter(
+    (row) =>
+      normalizeModelIdentity(row.name) === wanted || normalizeModelIdentity(row.slug) === wanted,
+  );
+  if (rows.length > 1) {
+    throw new Error(`${table}: "${name}" matches multiple folded identities; refusing to guess`);
+  }
+  return rows[0] ?? null;
+}
 async function manufacturer(name) {
+  const existing = await foldedIdentityRow('manufacturers', name);
+  if (existing) return existing.id;
   const s = slug(name);
   return id(
     `WITH ins AS (
@@ -248,6 +270,8 @@ async function manufacturer(name) {
   );
 }
 async function brand(name, manufacturerId) {
+  const existing = await foldedIdentityRow('brands', name);
+  if (existing) return existing.id;
   const s = slug(name);
   return id(
     `WITH ins AS (

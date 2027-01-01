@@ -67,17 +67,26 @@ export class PartsMarketplaceService implements OnModuleInit {
     const like = q ? `%${q}%` : '%';
     const [manufacturers, marketNames, cities] = await Promise.all([
       this.db.query<{ v: string }>(
-        `SELECT DISTINCT manufacturer AS v FROM part_definitions
-          WHERE manufacturer ILIKE $1 ORDER BY 1 LIMIT 20`,
+        `SELECT DISTINCT d.manufacturer AS v FROM part_definitions d
+          JOIN part_offers o ON o.definition_id=d.id
+          JOIN sellers s ON s.id=o.seller_id
+          WHERE d.manufacturer ILIKE $1 AND o.status='published' AND o.expires_at > now()
+            AND s.status='approved' ORDER BY 1 LIMIT 20`,
         [like],
       ),
       this.db.query<{ v: string }>(
-        `SELECT DISTINCT market_name AS v FROM part_definitions
-          WHERE market_name ILIKE $1 ORDER BY 1 LIMIT 20`,
+        `SELECT DISTINCT d.market_name AS v FROM part_definitions d
+          JOIN part_offers o ON o.definition_id=d.id
+          JOIN sellers s ON s.id=o.seller_id
+          WHERE d.market_name ILIKE $1 AND o.status='published' AND o.expires_at > now()
+            AND s.status='approved' ORDER BY 1 LIMIT 20`,
         [like],
       ),
       this.db.query<{ v: string }>(
-        `SELECT DISTINCT city AS v FROM part_offers WHERE city ILIKE $1 ORDER BY 1 LIMIT 20`,
+        `SELECT DISTINCT o.city AS v FROM part_offers o
+          JOIN sellers s ON s.id=o.seller_id
+          WHERE o.city ILIKE $1 AND o.status='published' AND o.expires_at > now()
+            AND s.status='approved' ORDER BY 1 LIMIT 20`,
         [like],
       ),
     ]);
@@ -193,7 +202,11 @@ export class PartsMarketplaceService implements OnModuleInit {
   /** One published offer, its definition, fitments, photos and sibling offers. */
   async offerDetail(id: string) {
     const offers = await this.db.query(
-      `SELECT o.*, d.part_type_code, d.market_name, d.manufacturer, d.part_model,
+      `SELECT o.id, o.definition_id, o.condition, o.quantity, o.price_amount,
+              o.currency_code, o.city, o.pickup_available, o.delivery_available,
+              o.delivery_note, o.warranty, o.contact_phone, o.contact_whatsapp,
+              o.completeness, o.published_at, o.last_confirmed_at, o.expires_at,
+              d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
               d.country_of_origin, d.manufacture_year, d.description, d.notes,
               d.other_fitments, d.guided_fields, d.no_visible_number, d.fingerprint,
@@ -660,7 +673,11 @@ export class PartsMarketplaceService implements OnModuleInit {
   /** One offer for the admin, whatever its state (buyer detail is published-only). */
   async adminOfferDetail(id: string) {
     const offers = await this.db.query(
-      `SELECT o.*, d.part_type_code, d.market_name, d.manufacturer, d.part_model,
+      `SELECT o.id, o.definition_id, o.condition, o.quantity, o.price_amount,
+              o.currency_code, o.city, o.pickup_available, o.delivery_available,
+              o.delivery_note, o.warranty, o.contact_phone, o.contact_whatsapp,
+              o.completeness, o.published_at, o.last_confirmed_at, o.expires_at,
+              d.part_type_code, d.market_name, d.manufacturer, d.part_model,
               d.manufacturer_number, d.oem_number, d.alternate_numbers,
               d.country_of_origin, d.manufacture_year, d.description, d.notes,
               d.other_fitments, d.guided_fields, d.no_visible_number, d.fingerprint,

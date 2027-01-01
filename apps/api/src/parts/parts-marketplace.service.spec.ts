@@ -442,3 +442,30 @@ describe('dealer profile trust', () => {
     expect(calls[0].sql).toContain('approved_at = CASE');
   });
 });
+
+describe('public parts reads', () => {
+  it('suggestions come only from live offers by approved dealers', async () => {
+    const { db, calls } = fakeDb([() => [], () => [], () => []]);
+    await new PartsMarketplaceService(db).suggestions('x');
+    expect(calls).toHaveLength(3);
+    for (const call of calls) {
+      expect(call.sql).toContain("status='published'");
+      expect(call.sql).toContain('expires_at > now()');
+      expect(call.sql).toContain("status='approved'");
+    }
+  });
+
+  it('offer detail selects public columns, never review or spam internals', async () => {
+    const { db, calls } = fakeDb([
+      () => [{ id: 'offer-1', definition_id: 'def-1' }],
+      () => [],
+      () => [],
+      () => [],
+    ]);
+    await new PartsMarketplaceService(db).offerDetail('offer-1');
+    expect(calls[0].sql).not.toContain('o.*');
+    expect(calls[0].sql).not.toContain('review_note');
+    expect(calls[0].sql).not.toContain('spam');
+    expect(calls[0].sql.split('FROM part_offers')[0]).not.toContain('o.seller_id');
+  });
+});

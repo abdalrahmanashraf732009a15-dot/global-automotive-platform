@@ -163,6 +163,26 @@ export function classifyDatabaseUrl(rawUrl, options = {}) {
   if (!/^postgres(ql)?:$/.test(url.protocol)) {
     return { ok: false, reason: 'the connection string is not a postgres URL' };
   }
+  const overrideKeys = new Set([
+    'host',
+    'hostaddr',
+    'port',
+    'dbname',
+    'user',
+    'password',
+    'passfile',
+    'service',
+    'servicefile',
+    'options',
+    'channel_binding',
+    'load_balance_mode',
+  ]);
+  for (const key of url.searchParams.keys()) {
+    if (overrideKeys.has(key.toLowerCase())) {
+      return { ok: false, reason: 'connection parameters must not override the preview host' };
+    }
+  }
+  if (url.hash) return { ok: false, reason: 'the connection string must not carry a fragment' };
   const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '');
   if (LOCAL_HOSTS.has(host))
     return { ok: false, reason: 'a local host is never the preview database' };

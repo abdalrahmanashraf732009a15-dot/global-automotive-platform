@@ -5,6 +5,7 @@ import {
   LIVE_ALIASES_QUERY,
   LIVE_MODELS_DIRECT_YEARS_QUERY,
   LIVE_MODELS_QUERY,
+  parseLiveModelsExportArgs,
   readLiveModelsExport,
   validateLiveModelsExport,
 } from './live-models-export.mjs';
@@ -170,4 +171,48 @@ test('validation refuses duplicate or unsorted years', () => {
   const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z');
   document.models[0].years = [2024, 2024];
   assert.throws(() => validateLiveModelsExport(document), /not distinct sorted model years/);
+});
+
+test('export arguments are strict and provenance is recorded', () => {
+  const parsed = parseLiveModelsExportArgs([
+    '--out',
+    'x.json',
+    '--source-label',
+    'live-catalogue',
+    '--environment',
+    'production',
+    '--commit',
+    'abc123',
+    '--expect-models',
+    '595',
+    '--expect-brands',
+    '61',
+    '--expect-configurations',
+    '3063',
+  ]);
+  assert.deepEqual(parsed.expected, { models: 595, brands: 61, configurations: 3063 });
+  assert.equal(parsed.sourceLabel, 'live-catalogue');
+  assert.throws(() => parseLiveModelsExportArgs(['--out', '--force']), /--out needs a value/);
+  assert.throws(
+    () => parseLiveModelsExportArgs(['--out', 'x', '--out', 'y']),
+    /duplicate option --out/,
+  );
+  assert.throws(() => parseLiveModelsExportArgs(['positional']), /unknown option positional/);
+  assert.throws(
+    () => parseLiveModelsExportArgs(['--out', 'x', '--source-label', 'live']),
+    /--expect-models is required/,
+  );
+  const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z', {
+    sourceLabel: 'live-catalogue',
+    environment: 'production',
+    commit: 'abc123',
+    migrationHead: '0067_example',
+    appliedMigrations: ['0001_a', '0067_example'],
+  });
+  assert.deepEqual(document.source, {
+    label: 'live-catalogue',
+    environment: 'production',
+    commit: 'abc123',
+  });
+  assert.deepEqual(document.appliedMigrations, ['0001_a', '0067_example']);
 });

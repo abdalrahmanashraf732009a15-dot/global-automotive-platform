@@ -56,6 +56,9 @@ export const GATE_STEPS = [
           'pnpm test:models',
           'pnpm validate:models',
           'pnpm test:parts',
+          'pnpm --filter @gap/db test:candidate-pool',
+          'pnpm test:generations',
+          'pnpm validate:generations',
           'pnpm test:centers',
           'pnpm check:legal',
           'node tools/legal/check-legal.mjs --self-test',
@@ -137,7 +140,10 @@ export const GATE_STEPS = [
   {
     id: 'api',
     ci: { workflow: 'ci.yml', job: 'API tests with coverage gate (80%)' },
-    local: { command: 'pnpm', args: ['--filter', '@gap/api', 'test'] },
+    local: {
+      command: 'sh',
+      args: ['-c', 'pnpm --filter @gap/api openapi:breaking && pnpm --filter @gap/api test'],
+    },
   },
   {
     id: 'web-build',

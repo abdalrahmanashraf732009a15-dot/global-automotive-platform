@@ -144,6 +144,19 @@ already see. The staged order below closes them in the fastest safe order.
   migrations, GLB disposition, visual/moderation preview, and reviewer
   merge/publish decision remain open as listed below.
 
+- **Gate-hardening batch (after `32755d17`):** the preview-migration guard
+  refuses connection-string query parameters that could override the
+  allowlisted host; the 595 export requires all three expected counts and a
+  non-secret source label, rejects duplicate/missing/positional arguments,
+  and records source/environment/commit plus the full applied-migration list;
+  CI now runs the candidate-pool/595 contracts, generation validation, and
+  the OpenAPI breaking-change check (mirrored in the local gate); non-public
+  community posts are no longer interactable by UUID (the owner can still
+  read comments and delete); public part suggestions come only from live
+  offers by approved dealers and offer detail no longer returns review/spam
+  internals; logout deletes both session cookies at their real paths.
+  Exact-head CI is still not claimed green from local runs.
+
 ## Fastest safe staged order
 
 1. **CI verdict on the exact head** (gate 1). Fix reds on the branch only.
@@ -158,8 +171,12 @@ already see. The staged order below closes them in the fastest safe order.
    hard-closed in production; durable-store proof (free, with supervision,
    deletion and backup) is required only to open it later, and parts-photo
    upload likewise; external part-photo links are verified at approval.
-6. **Visual pass** (gate 10) and moderation pass (gate 8) on the preview
-   deployment of the exact head.
+6. **GLB disposition** (gate 9): remove/build-exclude unapproved public
+   GLBs or record explicit reviewer acceptance. **Visual pass** (gate 10)
+   and moderation pass (gate 8) on the preview deployment of the exact head.
+   Backup operations proof: the daily timer, off-host copy and missing-backup
+   alert named in `docs/ops/backup-policy.md` are running, or the reviewer
+   explicitly accepts stage 1 without them.
 7. **Reviewer decision**: merge and publish stage 1 (approved design,
    catalogue, comparison, parts/dealers, workshops, community base;
    account/garage/community-viewer/community-photo-upload/registration/
@@ -179,5 +196,10 @@ already see. The staged order below closes them in the fastest safe order.
   photo uploads stay hard-closed in production and external part-photo
   links are verified at approval; opening upload later needs the durable
   proof named in gate 7.
-- Current-head visual pass accepted by the reviewer (gate 10).
+- Reviewer GLB disposition for unapproved files under `public/models/`
+  (gate 9): remove/build-exclude or explicit acceptance.
+- Current-head visual pass and moderation pass (report -> resolve ->
+  penalty) accepted by the reviewer (gates 10 and 8).
+- Daily backup timer, off-host copy and missing-backup alert proven
+  running, or explicit reviewer acceptance without them.
 - Reviewer merge/publish approval, with notification before either.

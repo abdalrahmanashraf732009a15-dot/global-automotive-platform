@@ -4,7 +4,7 @@
  *
  * Usage (internal only, by whoever holds the live database):
  *   DATABASE_URL=... node packages/db/scripts/export-live-models.mjs \
- *     --out data/internal/live-models.json
+ *     --out data/internal/live-models.json --source-label live-catalogue --expect-models 595 --expect-brands 61 --expect-configurations 3063
  *
  * Read-only: a READ ONLY transaction, baseline columns only, no write to
  * the database, and the connection string is never printed or written into
@@ -16,54 +16,26 @@
 import { existsSync, linkSync, mkdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import pg from 'pg';
-import { readLiveModelsExport, validateLiveModelsExport } from './lib/live-models-export.mjs';
+import {
+  parseLiveModelsExportArgs,
+  readLiveModelsExport,
+  validateLiveModelsExport,
+} from './lib/live-models-export.mjs';
 
-const args = process.argv.slice(2);
-const KNOWN = new Set([
-  '--out',
-  '--force',
-  '--expect-models',
-  '--expect-brands',
-  '--expect-configurations',
-]);
-for (let i = 0; i < args.length; i++) {
-  const arg = args[i];
-  if (arg.startsWith('--')) {
-    if (!KNOWN.has(arg)) {
-      console.error(
-        `unknown option ${arg}; refusing to guess (a typo would silently drop a hard check)`,
-      );
-      process.exit(2);
-    }
-    if (arg !== '--force') i++; // skip its value
-  }
-}
-const outIndex = args.indexOf('--out');
-const out = outIndex === -1 ? null : args[outIndex + 1];
-const force = args.includes('--force');
-const expected = {};
-for (const [flag, field] of [
-  ['--expect-models', 'models'],
-  ['--expect-brands', 'brands'],
-  ['--expect-configurations', 'configurations'],
-]) {
-  const index = args.indexOf(flag);
-  if (index !== -1) {
-    const value = Number(args[index + 1]);
-    if (!Number.isInteger(value) || value < 0) {
-      console.error(`${flag} needs a whole number, 0 or more`);
-      process.exit(2);
-    }
-    expected[field] = value;
-  }
-}
-
-if (!out) {
+let parsed;
+try {
+  parsed = parseLiveModelsExportArgs(process.argv.slice(2));
+} catch (error) {
+  console.error(error.message);
   console.error(
-    'usage: export-live-models.mjs --out <path> [--force] [--expect-models N] [--expect-brands N] [--expect-configurations N]',
+    'usage: export-live-models.mjs --out <path> --source-label <non-secret-name> ' +
+      '--expect-models N --expect-brands N --expect-configurations N ' +
+      '[--environment NAME] [--commit SHA] [--force]',
   );
   process.exit(2);
 }
+const { out, force, expected } = parsed;
+
 if (!process.env.DATABASE_URL) {
   console.error(
     'DATABASE_URL is not set: this internal export reads the live database ' +
@@ -80,7 +52,7 @@ const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 try {
   const document = validateLiveModelsExport(
-    await readLiveModelsExport(client, new Date().toISOString()),
+    await readLiveModelsExport(client, new Date().toISOString(), parsed),
     expected,
   );
   mkdirSync(dirname(out), { recursive: true });

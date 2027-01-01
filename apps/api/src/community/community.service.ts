@@ -111,10 +111,12 @@ export class CommunityService {
     return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
   }
 
-  private async mustPost(id: string) {
+  private async mustPost(id: string, ownerId?: string) {
     const rows = await this.db.query(
-      `SELECT id, user_id FROM community_posts WHERE id=$1 AND status='published'`,
-      [id],
+      `SELECT id, user_id FROM community_posts
+        WHERE id=$1 AND status='published'
+          AND (visibility='public' OR ($2::uuid IS NOT NULL AND user_id=$2))`,
+      [id, ownerId ?? null],
     );
     if (!rows[0]) throw new NotFoundException('post not found');
     return rows[0] as { id: string; user_id: string };
@@ -148,7 +150,7 @@ export class CommunityService {
   }
 
   async comments(postId: string, viewerId?: string) {
-    await this.mustPost(postId);
+    await this.mustPost(postId, viewerId);
     if (!surfaceOpen('communityViewer')) {
       return this.db.query(
         `SELECT id, user_id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at`,
@@ -207,7 +209,7 @@ export class CommunityService {
   }
 
   async remove(userId: string, postId: string) {
-    const post = await this.mustPost(postId);
+    const post = await this.mustPost(postId, userId);
     if (post.user_id !== userId) throw new NotFoundException('post not found');
     await this.db.query(
       `UPDATE community_posts SET status='deleted', updated_at=now() WHERE id=$1`,

@@ -49,8 +49,8 @@ export async function setSessionCookies(access: string, refresh: string | null) 
 
 export async function clearSessionCookies() {
   const jar = await cookies();
-  jar.delete(ACCESS_COOKIE);
-  jar.delete(REFRESH_COOKIE_WEB);
+  jar.delete({ name: ACCESS_COOKIE, path: '/' });
+  jar.delete({ name: REFRESH_COOKIE_WEB, path: '/api/auth' });
 }
 
 export function parseRefreshFromSetCookie(setCookie: string | null): string | null {

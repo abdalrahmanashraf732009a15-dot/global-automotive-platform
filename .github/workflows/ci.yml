@@ -123,6 +123,10 @@ jobs:
 
       - name: The parts pipeline's own tests
         run: pnpm test:parts
+      - name: The 595 export and candidate-pool contracts
+        run: pnpm --filter @gap/db test:candidate-pool
+      - name: Generation validation refuses invalid rows
+        run: pnpm test:generations && pnpm validate:generations
       - name: The service-centre rules
         run: pnpm test:centers
 
@@ -306,6 +310,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @gap/api openapi:breaking
       - run: pnpm --filter @gap/api test
       - uses: actions/upload-artifact@v4
         if: always()

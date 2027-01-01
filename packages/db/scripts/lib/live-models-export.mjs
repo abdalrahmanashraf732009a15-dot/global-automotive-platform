@@ -105,7 +105,13 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
     kind: 'vision-live-models-export',
     internal: true,
     exportedAt,
+    source: {
+      label: metadata.sourceLabel ?? null,
+      environment: metadata.environment ?? null,
+      commit: metadata.commit ?? null,
+    },
     migrationHead: metadata.migrationHead ?? null,
+    appliedMigrations: metadata.appliedMigrations ?? null,
     counts: {
       brands: metadata.brandsTotal ?? new Set(models.map((m) => m.brandSlug)).size,
       brandsWithModels: new Set(models.map((m) => m.brandSlug)).size,
@@ -171,7 +177,53 @@ export function validateLiveModelsExport(document, expected = {}) {
  * transaction with a statement timeout. The caller owns connecting (and the
  * credential); this function never sees or logs a connection string.
  */
-export async function readLiveModelsExport(client, exportedAt) {
+export function parseLiveModelsExportArgs(args) {
+  const valueFlags = new Map([
+    ['--out', 'out'],
+    ['--expect-models', 'models'],
+    ['--expect-brands', 'brands'],
+    ['--expect-configurations', 'configurations'],
+    ['--source-label', 'sourceLabel'],
+    ['--environment', 'environment'],
+    ['--commit', 'commit'],
+  ]);
+  const parsed = { force: false, expected: {} };
+  const seen = new Set();
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (seen.has(arg)) throw new Error(`duplicate option ${arg}; refusing to guess`);
+    seen.add(arg);
+    if (arg === '--force') {
+      parsed.force = true;
+      continue;
+    }
+    const field = valueFlags.get(arg);
+    if (!field) throw new Error(`unknown option ${arg}; refusing to guess`);
+    const value = args[++i];
+    if (value === undefined || value.startsWith('--')) throw new Error(`${arg} needs a value`);
+    if (['models', 'brands', 'configurations'].includes(field)) {
+      const number = Number(value);
+      if (!Number.isInteger(number) || number < 0)
+        throw new Error(`${arg} needs a whole number, 0 or more`);
+      parsed.expected[field] = number;
+    } else {
+      if (!value.trim()) throw new Error(`${arg} needs a non-empty value`);
+      parsed[field] = value.trim();
+    }
+  }
+  for (const field of ['models', 'brands', 'configurations']) {
+    if (parsed.expected[field] === undefined) {
+      throw new Error(
+        `--expect-${field} is required; refusing an export without its hard count check`,
+      );
+    }
+  }
+  if (!parsed.out) throw new Error('--out is required');
+  if (!parsed.sourceLabel) throw new Error('--source-label is required (a non-secret source name)');
+  return parsed;
+}
+
+export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
   await client.query('BEGIN READ ONLY');
   try {
     await client.query("SET LOCAL statement_timeout = '60s'");
@@ -190,10 +242,10 @@ export async function readLiveModelsExport(client, exportedAt) {
     const migrationsPresent = await client.query(
       `SELECT to_regclass('public.pgmigrations') IS NOT NULL AS present`,
     );
-    const migrationHead = migrationsPresent.rows[0]?.present
-      ? ((await client.query('SELECT name FROM pgmigrations ORDER BY run_on DESC, id DESC LIMIT 1'))
-          .rows[0]?.name ?? null)
+    const appliedMigrations = migrationsPresent.rows[0]?.present
+      ? (await client.query('SELECT name FROM pgmigrations ORDER BY name')).rows.map((r) => r.name)
       : null;
+    const migrationHead = appliedMigrations?.at(-1) ?? null;
     const aliasesPresent = await client.query(
       `SELECT to_regclass('public.model_aliases') IS NOT NULL AS present`,
     );
@@ -204,6 +256,10 @@ export async function readLiveModelsExport(client, exportedAt) {
     return buildLiveModelsExport(models.rows, aliases, exportedAt, {
       brandsTotal: brands.rows[0]?.brands,
       migrationHead,
+      appliedMigrations,
+      sourceLabel: metadata.sourceLabel,
+      environment: metadata.environment,
+      commit: metadata.commit,
     });
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});

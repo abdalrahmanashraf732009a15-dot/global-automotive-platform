@@ -70,6 +70,9 @@ describe('CommunityService', () => {
   });
   it('likes idempotently and returns count', async () => {
     await expect(svc.like('u2', 'p1')).resolves.toEqual({ liked: true, likeCount: 3 });
+    const [sql, params] = calls.at(-3) as [string, unknown[]];
+    expect(sql).toContain("visibility='public'");
+    expect(params).toEqual(['p1', null]);
   });
   it('pages the feed with limit/offset and reports hasMore', async () => {
     await expect(svc.feed('new', 2, 0)).resolves.toMatchObject({

@@ -172,6 +172,23 @@ test('the database allowlist accepts only its own hosts', () => {
   );
 });
 
+test('query parameters cannot override the allowlisted preview host', () => {
+  const allowedHosts = [PREVIEW_HOST];
+  for (const query of ['host=prod-db.internal', 'hostaddr=10.0.0.1', 'port=6432', 'service=prod']) {
+    assert.equal(
+      classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db?${query}`, { allowedHosts }).ok,
+      false,
+      query,
+    );
+  }
+  assert.equal(
+    classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db?sslmode=require`, {
+      allowedHosts,
+    }).ok,
+    true,
+  );
+});
+
 test('an empty allowlist refuses every host, including a plausible preview host', () => {
   const verdict = classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db`, {
     allowedHosts: [],

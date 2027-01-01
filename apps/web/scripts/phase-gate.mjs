@@ -75,7 +75,10 @@ export function assertPhaseGate(env = process.env) {
   if (vercelEnv === 'preview' && phase !== 'preview') {
     throw new Error(
       `phase gate: VERCEL_ENV=preview requires GAP_PHASE=preview (got "${phase}"). ` +
-        'A preview deployment must not run under private or public rules; set GAP_PHASE=preview there.',
+        'A preview deployment must not run under private or public rules; set GAP_PHASE=preview there. ' +
+        'On Vercel scope that value to the Preview environment only (not All Environments) and set ' +
+        "WEB_ORIGIN to this deployment's own https preview origin (the VERCEL_URL or VERCEL_BRANCH_URL host); " +
+        'production keeps its own phase and stays fail-closed.',
     );
   }
 

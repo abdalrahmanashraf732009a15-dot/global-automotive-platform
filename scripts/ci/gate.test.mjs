@@ -343,3 +343,31 @@ test('the ci.yml database job runs test:db against a postgres:16 service', () =>
     'root test:db no longer maps to the @gap/db constraint suite',
   );
 });
+
+test('every database-job step that runs model-brand-lookup carries the service identity', () => {
+  const ci = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  const databaseJob = ci.split(/^ {2}database:/m)[1]?.split(/^ {2}[a-z0-9-]+:/m)[0];
+  assert.ok(databaseJob, 'ci.yml has no database job');
+  // `pnpm --filter @gap/db test` globs tests/*.test.ts, so it runs
+  // model-brand-lookup.test.ts just as the dedicated test:model-lookup step
+  // does. In CI that file refuses to run without the runner-assigned service
+  // container/network, so any step running either command must pass both from
+  // the job context; job-level env cannot (the job context is step-scoped).
+  const steps = databaseJob.split(/^ {6}- /m).slice(1);
+  const lookupSteps = steps.filter((step) =>
+    /run:\s*pnpm --filter @gap\/db test(?::model-lookup)?\s*$/m.test(step),
+  );
+  assert.ok(lookupSteps.length > 0, 'no database-job step runs the model-brand-lookup suite');
+  for (const step of lookupSteps) {
+    assert.match(
+      step,
+      /CATALOGUE_SERVICE_CONTAINER_ID:\s*\$\{\{ job\.services\.postgres\.id \}\}/,
+      'a step running model-brand-lookup does not pass the service container id',
+    );
+    assert.match(
+      step,
+      /CATALOGUE_SERVICE_NETWORK:\s*\$\{\{ job\.services\.postgres\.network \}\}/,
+      'a step running model-brand-lookup does not pass the service network',
+    );
+  }
+});

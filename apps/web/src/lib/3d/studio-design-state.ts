@@ -8,11 +8,14 @@ export interface StudioDesignState {
   /** One custom colour per category — an interior colour must never repaint
    *  the body, so these are never collapsed into a single value. */
   customColors: Record<string, string>;
+  /** Exterior paint finish id (gloss/metallic/pearl/satin/matte). */
+  finish: string;
 }
 
 export const emptyDesign = (): StudioDesignState => ({
   selections: { ...STUDIO_DEFAULTS },
   customColors: {},
+  finish: 'gloss',
 });
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -55,6 +58,12 @@ export function sanitizeDesign(raw: unknown): StudioDesignState {
   ) {
     design.customColors.paint = record.customColor.toLowerCase();
   }
+  if (
+    typeof record.finish === 'string' &&
+    ['gloss', 'metallic', 'pearl', 'satin', 'matte'].includes(record.finish)
+  ) {
+    design.finish = record.finish;
+  }
   return design;
 }
 
@@ -87,7 +96,10 @@ export function parseSavedDesigns(raw: string | null): SavedDesign[] {
     return list
       .filter((e): e is Record<string, unknown> => Boolean(e) && typeof e === 'object')
       .map((e) => ({
-        model: e.model === 'suv' || e.model === 'coupe' ? e.model : null,
+        model:
+          e.model === 'suv' || e.model === 'coupe' || e.model === 'mazda-3-hatchback'
+            ? e.model
+            : null,
         savedAt: typeof e.savedAt === 'number' ? e.savedAt : 0,
         design: sanitizeDesign(e.design ?? e),
       }))

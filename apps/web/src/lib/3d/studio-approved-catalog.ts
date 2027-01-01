@@ -102,12 +102,13 @@ export const STUDIO_CATEGORIES: StudioCategory[] = [
   {
     id: 'wheels',
     icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM12 3.5v5.9M4.6 16.3l5-2.9M19.4 16.3l-5-2.9',
-    options: series(
-      'wheel',
-      24,
-      ['#c8ccd2', '#15171a', '#b08d57', '#e8eaec'],
-      [17, 18, 19, 20, 21, 22],
-    ),
+    /* 24 = 3 real designs (original/aero/spoke) × 4 rim colours × 2 rim
+       finishes, matching the option names and the stage mapping. */
+    options: Array.from({ length: 24 }, (_, i) => ({
+      id: `wheel-${i + 1}`,
+      color: ['#c8ccd2', '#15171a', '#b08d57', '#e8eaec'][Math.floor(i / 3) % 4],
+      variant: i,
+    })),
   },
   {
     id: 'tyres',
@@ -247,6 +248,9 @@ export const STUDIO_CATEGORIES: StudioCategory[] = [
   },
 ];
 
-export const STUDIO_DEFAULTS: Record<string, string> = Object.fromEntries(
-  STUDIO_CATEGORIES.map((c) => [c.id, c.options[0].id]),
-);
+export const STUDIO_DEFAULTS: Record<string, string> = {
+  ...Object.fromEntries(STUDIO_CATEGORIES.map((c) => [c.id, c.options[0].id])),
+  /* The approved design opens on the dark night-city studio, so the
+     environment default is city night (env-8), not the white studio. */
+  environment: 'env-8',
+};

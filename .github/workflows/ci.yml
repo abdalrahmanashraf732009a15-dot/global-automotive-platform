@@ -227,8 +227,15 @@ jobs:
       # Every db test file runs here, not a named subset: the migration suites
       # (0061 reference-only marking of the 9,521 transferred fitment claims,
       # 0063-0067 behaviour, 0009 rollback) and the import-identity suites are
-      # publish gates, and a suite nobody runs cannot turn this job red.
-      - run: pnpm --filter @gap/db test
+      # publish gates, and a suite nobody runs cannot turn this job red. The glob
+      # includes model-brand-lookup.test.ts, which in CI refuses to run unless the
+      # step carries this job's service identity (see the dedicated step below),
+      # so this step passes the same runner-assigned container and network.
+      - name: Every db test file (tests/*.test.ts)
+        env:
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
+        run: pnpm --filter @gap/db test
       - run: node --test packages/db/tests/*.test.mjs
       - run: pnpm test:backup
       # The model lookup is brand-scoped: the same slug under two brands must answer each
@@ -336,7 +343,10 @@ jobs:
             echo "No base commit is available for the OpenAPI breaking check" >&2
             exit 2
           fi
-          pnpm --filter @gap/api openapi:breaking -- --base "$OPENAPI_BASE"
+          # No bare `--` separator: pnpm forwards it literally to the script
+          # (unlike npm). The script accepts that form too, but the canonical
+          # invocation keeps the doubled separator from coming back.
+          pnpm --filter @gap/api openapi:breaking --base "$OPENAPI_BASE"
       - run: pnpm --filter @gap/api test
       - uses: actions/upload-artifact@v4
         if: always()
@@ -413,11 +423,7 @@ jobs:
           CI_QUOTA_PROFILE: ${{ github.workspace }}/ops/ci/rate-limits.ci.json
         run: |
           (pnpm --filter @gap/api run start:ci > /tmp/api.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
-            sleep 2
-          done
-          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+          node tools/ci/wait-for-http.mjs "API health" http://localhost:4000/health 180 /tmp/api.log
       - name: The catalogue client reads the API, never a data file (its own tests)
         env:
           TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.test.json
@@ -483,20 +489,12 @@ jobs:
           CI_QUOTA_PROFILE: ${{ github.workspace }}/ops/ci/rate-limits.ci.json
         run: |
           (pnpm --filter @gap/api run start:ci > /tmp/api.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
-            sleep 2
-          done
-          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+          node tools/ci/wait-for-http.mjs "API health" http://localhost:4000/health 180 /tmp/api.log
       - run: pnpm --filter @gap/web build
       - name: Start web and wait
         run: |
           (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
-            sleep 2
-          done
-          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+          node tools/ci/wait-for-http.mjs "web /ar" http://localhost:3000/ar 180 /tmp/web.log
       - run: pnpm --filter @gap/ui build-storybook
       - name: Serve Storybook static build
         run: |
@@ -571,20 +569,12 @@ jobs:
           CI_QUOTA_PROFILE: ${{ github.workspace }}/ops/ci/rate-limits.ci.json
         run: |
           (pnpm --filter @gap/api run start:ci > /tmp/api.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
-            sleep 2
-          done
-          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+          node tools/ci/wait-for-http.mjs "API health" http://localhost:4000/health 180 /tmp/api.log
       - run: pnpm --filter @gap/web build
       - name: Start web and wait
         run: |
           (pnpm --filter @gap/web start > /tmp/web-${{ github.run_id }}-${{ github.run_attempt }}.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
-            sleep 2
-          done
-          echo "web did not start"; tail -50 /tmp/web-${{ github.run_id }}-${{ github.run_attempt }}.log; exit 1
+          node tools/ci/wait-for-http.mjs "web /ar" http://localhost:3000/ar 180 /tmp/web-${{ github.run_id }}-${{ github.run_attempt }}.log
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
       - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
         id: chromium

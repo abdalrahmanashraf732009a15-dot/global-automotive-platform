@@ -389,7 +389,7 @@ export function GarageBoard({
         ))}
       </ul>
 
-      <div className="gtabs" aria-label={L.tabAll}>
+      <div className="gtabs" role="group" aria-label={L.tabAll}>
         {tabs.map(([key, label]) => (
           <button
             key={key}
@@ -492,6 +492,11 @@ export function GarageBoard({
                       type="button"
                       className="btn ghost"
                       aria-pressed={compareIds.includes(v.vehicleConfigurationId)}
+                      aria-describedby={
+                        !compareIds.includes(v.vehicleConfigurationId) && compareFull
+                          ? 'garage-compare-full'
+                          : undefined
+                      }
                       disabled={!compareIds.includes(v.vehicleConfigurationId) && compareFull}
                       onClick={() =>
                         updateTray((current) =>
@@ -552,8 +557,14 @@ export function GarageBoard({
         <section className="garage-compare-tray" aria-labelledby="garage-compare-title">
           <div>
             <h2 id="garage-compare-title">
-              {L.compareTrayTitle} ({compareCars.length}/{MAX_COMPARE_CARS})
+              {L.compareTrayTitle}{' '}
+              <span dir="ltr">
+                ({compareCars.length}/{MAX_COMPARE_CARS})
+              </span>
             </h2>
+            <p className="sr-only" role="status">
+              {L.compareTrayTitle} ({compareCars.length}/{MAX_COMPARE_CARS})
+            </p>
             <ul className="catalogue-compare-chips">
               {compareCars.map((entry) => (
                 <li key={entry.id}>
@@ -580,13 +591,18 @@ export function GarageBoard({
               ))}
               {Array.from({ length: MAX_COMPARE_CARS - compareCars.length }, (_, i) => (
                 <li key={`empty-${i}`}>
-                  <Link className="catalogue-compare-chip" href={`/${locale}/cars`}>
-                    {L.compareAddCar}
+                  <Link
+                    className="catalogue-compare-chip"
+                    href={`/${locale}/cars`}
+                    aria-label={`${L.compareAddCar} (${compareCars.length + i + 1}/${MAX_COMPARE_CARS})`}
+                  >
+                    + {L.compareAddCar}
                   </Link>
                 </li>
               ))}
             </ul>
-            {compareCars.length === 0 ? <p>{L.compareTrayEmpty}</p> : null}
+            {compareCars.length === 0 ? <p id="garage-compare-hint">{L.compareTrayEmpty}</p> : null}
+            {compareFull && L.compareFull ? <p id="garage-compare-full">{L.compareFull}</p> : null}
           </div>
           <div className="garage-actions">
             {compareCars.length ? (
@@ -609,10 +625,17 @@ export function GarageBoard({
               </Link>
             ) : (
               <>
-                <button type="button" className="btn primary" disabled>
+                <button
+                  type="button"
+                  className="btn primary"
+                  disabled
+                  aria-describedby="garage-compare-hint"
+                >
                   {L.compareNow}
                 </button>
-                {compareCars.length === 1 ? <p>{L.compareNeedOne}</p> : null}
+                {compareCars.length === 1 ? (
+                  <p id="garage-compare-hint">{L.compareNeedOne}</p>
+                ) : null}
               </>
             )}
           </div>

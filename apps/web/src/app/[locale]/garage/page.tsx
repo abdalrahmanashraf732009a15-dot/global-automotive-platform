@@ -132,6 +132,7 @@ export default async function Page({
       'compareTrayTitle',
       'compareTrayEmpty',
       'compareNeedOne',
+      'compareFull',
       'compareClear',
       'compareAddCar',
       'compareNow',

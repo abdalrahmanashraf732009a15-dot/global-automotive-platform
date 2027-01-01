@@ -16,11 +16,19 @@ import {
   emptyDesign,
   encodeDesign,
   parseSavedDesigns,
+  sanitizeDesign,
   type SavedDesign,
   type StudioDesignState,
 } from '@/lib/3d/studio-design-state';
+import {
+  PAINT_FINISHES,
+  stageFromDesign,
+  unavailableCategories,
+  type StudioModelKey,
+} from '@/lib/3d/studio-stage';
 
 const SAVE_KEY = 'vision.studio.designs.v2';
+const FAVOURITE_KEY = 'vision.studio.favourite.v1';
 
 const StudioViewer = dynamic(() => import('./StudioViewer'), {
   ssr: false,
@@ -40,13 +48,36 @@ function optionOf(cat: StudioCategory, id: string | undefined): StudioOption {
   return cat.options.find((o) => o.id === id) ?? cat.options[0];
 }
 
+/** Licence facts from docs/licenses/3d-models.json, shown beside the model. */
+const MODEL_CREDIT: Record<StudioModelKey, { author: string; licence: string; url: string }> = {
+  'mazda-3-hatchback': {
+    author: 'Antonis_zks',
+    licence: 'CC-BY-4.0',
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  coupe: {
+    author: 'mk2design',
+    licence: 'CC-BY-4.0',
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  suv: {
+    author: 'Comrade1280',
+    licence: 'CC-BY-4.0',
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+};
+
 /**
- * Approved 3D Studio (2026-12-31): a separate full-screen section with no
- * site header/footer, modification categories in a bottom dock, and the
- * selected category's details in a panel on the physical left (a bottom
- * sheet on mobile). No car-photo strip anywhere. Every category offers
- * many options and choosing one changes the car on the stage immediately.
- * The real three.js viewer stays available at ?viewer=1.
+ * Approved 3D Studio, design-match build (2027-01-01): dark luxury studio
+ * with a generated night-city backdrop, VISION header, the selected
+ * category's options in a panel on the physical left (exterior colour +
+ * finish first), model name / quick look / 360 views / section list on the
+ * right, modification categories in a bottom dock, and working actions
+ * (details, save, compare, favourite, download, share). The stage is the
+ * real GLB model: every option changes the model itself, and a category
+ * the model has no part for says so instead of pretending. No catalogue
+ * specs are claimed from the model; the right panel shows model facts
+ * (triangles, file size, licence) only.
  */
 export function StudioApproved({
   locale,
@@ -68,6 +99,7 @@ export function StudioApproved({
   const modelName = (id: string | null) =>
     id === 'suv' ? L.studioSuv : id === 'mazda-3-hatchback' ? L.studioMazda3 : L.studioCoupe;
   const optionLabel = (c: StudioCategory, o: StudioOption) => catalog[c.id]?.options[o.id] ?? o.id;
+  const finishLabel = (id: string) => L[`studioFinish${id[0].toUpperCase()}${id.slice(1)}`] ?? id;
   /* Arabic-folded like community/market search: «الكانتارا» finds
      «ألكانتارا», and ة/ه or ى/ي spellings match either way. */
   const matchesQuery = (c: StudioCategory, o: StudioOption, q: string) =>
@@ -78,8 +110,10 @@ export function StudioApproved({
   const [viewer, setViewer] = useState(false);
   const [activeCat, setActiveCat] = useState<string | null>('paint');
   const [panelOpen, setPanelOpen] = useState(true);
+  const [infoOpen, setInfoOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [compareOpen, setCompareOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [design, setDesign] = useState<StudioDesignState>(emptyDesign);
   const selections = design.selections;
@@ -87,6 +121,8 @@ export function StudioApproved({
   const [past, setPast] = useState<StudioDesignState[]>([]);
   const [future, setFuture] = useState<StudioDesignState[]>([]);
   const [saved, setSaved] = useState<SavedDesign[]>([]);
+  const [favourite, setFavourite] = useState<string | null>(null);
+  const [modelStats, setModelStats] = useState<{ triangles: number; bytes: number } | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -105,6 +141,7 @@ export function StudioApproved({
     }
     try {
       setSaved(parseSavedDesigns(localStorage.getItem(SAVE_KEY)));
+      setFavourite(localStorage.getItem(FAVOURITE_KEY));
     } catch {
       /* storage unavailable: the saved list simply starts empty */
     }
@@ -113,13 +150,25 @@ export function StudioApproved({
   }, []);
 
   useEffect(() => {
-    if (!summaryOpen) return;
+    if (summaryOpen || compareOpen || !panelOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSummaryOpen(false);
+      if (e.key === 'Escape') setPanelOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [summaryOpen]);
+  }, [summaryOpen, compareOpen, panelOpen]);
+
+  useEffect(() => {
+    if (!summaryOpen && !compareOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSummaryOpen(false);
+        setCompareOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [summaryOpen, compareOpen]);
 
   const cat = STUDIO_CATEGORIES.find((c) => c.id === activeCat) ?? null;
   const chosen = useMemo(() => {
@@ -127,6 +176,11 @@ export function StudioApproved({
     for (const c of STUDIO_CATEGORIES) map[c.id] = optionOf(c, selections[c.id]);
     return map;
   }, [selections]);
+  const stage = useMemo(() => stageFromDesign(design), [design]);
+  const modelKey = (
+    model === 'suv' || model === 'mazda-3-hatchback' ? model : 'coupe'
+  ) as StudioModelKey;
+  const unavailable = unavailableCategories(modelKey);
 
   const lastCustomColour = useRef<{ catId: string; at: number } | null>(null);
 
@@ -143,7 +197,15 @@ export function StudioApproved({
     lastCustomColour.current = null;
     const nextCustom = { ...customColors };
     delete nextCustom[catId];
-    apply({ selections: { ...selections, [catId]: optionId }, customColors: nextCustom });
+    apply({
+      ...design,
+      selections: { ...selections, [catId]: optionId },
+      customColors: nextCustom,
+    });
+  }
+
+  function pickFinish(finish: string) {
+    apply({ ...design, finish });
   }
 
   function pickCustomColour(catId: string, colour: string) {
@@ -153,7 +215,7 @@ export function StudioApproved({
     const last = lastCustomColour.current;
     const coalesce = Boolean(last && last.catId === catId && now - last.at < 1000);
     lastCustomColour.current = { catId, at: now };
-    apply({ selections, customColors: { ...customColors, [catId]: colour } }, coalesce);
+    apply({ ...design, customColors: { ...customColors, [catId]: colour } }, coalesce);
   }
 
   function undo() {
@@ -212,7 +274,7 @@ export function StudioApproved({
 
   function loadSaved(entry: SavedDesign) {
     if (entry.model) setModel(entry.model);
-    apply(entry.design);
+    apply(sanitizeDesign(entry.design));
     setSummaryOpen(false);
     setNotice(L.studioSavedLoaded);
   }
@@ -227,12 +289,87 @@ export function StudioApproved({
     }
   }
 
+  const favouriteToken = `${model ?? 'coupe'}:${encodeDesign(design)}`;
+  const isFavourite = favourite === favouriteToken;
+  function toggleFavourite() {
+    try {
+      if (isFavourite) {
+        localStorage.removeItem(FAVOURITE_KEY);
+        setFavourite(null);
+      } else {
+        localStorage.setItem(FAVOURITE_KEY, favouriteToken);
+        setFavourite(favouriteToken);
+      }
+    } catch {
+      setNotice(L.studioSaveFailed);
+    }
+  }
+
+  function camera(code: string) {
+    window.dispatchEvent(new CustomEvent('gap:set-design', { detail: { camera: code } }));
+  }
+
+  function download() {
+    const onResult = (e: Event) => {
+      window.removeEventListener('gap:snapshot:result', onResult);
+      const detail = (e as CustomEvent<{ dataUrl: string; error: string }>).detail;
+      if (!detail?.dataUrl) {
+        setNotice(L.studioSnapshotFailed);
+        return;
+      }
+      /* The canvas is transparent over the generated backdrop, so the
+         download composites the same gradient + credit under the car. */
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          setNotice(L.studioSnapshotFailed);
+          return;
+        }
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, stage.env.sky[0]);
+        grad.addColorStop(1, stage.env.sky[1]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = `${Math.max(14, canvas.width / 60)}px sans-serif`;
+        const credit = MODEL_CREDIT[modelKey];
+        ctx.fillText(
+          `VISION 3D Studio · ${modelName(model)} · ${credit.author} · ${credit.licence}`,
+          16,
+          canvas.height - 16,
+        );
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `vision-studio-${model ?? 'coupe'}.png`;
+        a.click();
+      };
+      img.onerror = () => setNotice(L.studioSnapshotFailed);
+      img.src = detail.dataUrl;
+    };
+    window.addEventListener('gap:snapshot:result', onResult);
+    window.dispatchEvent(new CustomEvent('gap:snapshot'));
+  }
+
+  function openCategory(id: string) {
+    setActiveCat(id);
+    setPanelOpen(true);
+    setQuery('');
+    setInfoOpen(false);
+  }
+
   /* ---- Car selection first (entry from home / header) ---- */
   if (!model && !viewer) {
     return (
       <div className="studio-approved studio-chooser">
         <div className="studio-chooser-bar">
-          <b>VISION 3D</b>
+          <b className="studio-wordmark">
+            VISION <span>3D Studio</span>
+          </b>
           <Link className="btn ghost" href={`/${locale}`}>
             {L.studioExit}
           </Link>
@@ -242,9 +379,9 @@ export function StudioApproved({
           <p className="lead">{L.studioChooseLead}</p>
           <div className="studio-chooser-grid">
             {[
+              { id: 'mazda-3-hatchback', name: L.studioMazda3 },
               { id: 'coupe', name: L.studioCoupe },
               { id: 'suv', name: L.studioSuv },
-              { id: 'mazda-3-hatchback', name: L.studioMazda3 },
             ].map((m) => (
               <button
                 key={m.id}
@@ -277,8 +414,42 @@ export function StudioApproved({
   const changed = STUDIO_CATEGORIES.filter((c) => selections[c.id] !== STUDIO_DEFAULTS[c.id]);
   /* A category with both a non-default selection and a custom colour is
      one changed category, not two. */
-  const changedCount = new Set([...changed.map((c) => c.id), ...Object.keys(customColors)]).size;
-  const cabinStage = activeCat === 'interior' || activeCat === 'seats' || activeCat === 'lighting';
+  const changedCount = new Set([
+    ...changed.map((c) => c.id),
+    ...Object.keys(customColors),
+    ...(design.finish !== 'gloss' ? ['finish'] : []),
+  ]).size;
+  const credit = MODEL_CREDIT[modelKey];
+  const catUnavailable = cat ? unavailable.has(cat.id) : false;
+
+  const actions = (
+    <>
+      <button type="button" className="studio-action" onClick={() => setSummaryOpen(true)}>
+        {L.studioViewDetails}
+      </button>
+      <button type="button" className="studio-action is-primary" onClick={save}>
+        {L.studioSave}
+      </button>
+      <button type="button" className="studio-action" onClick={() => setCompareOpen(true)}>
+        {L.studioCompare}
+      </button>
+      <button
+        type="button"
+        className="studio-action"
+        aria-pressed={isFavourite}
+        onClick={toggleFavourite}
+      >
+        {isFavourite ? '♥ ' : '♡ '}
+        {isFavourite ? L.studioFavourited : L.studioFavourite}
+      </button>
+      <button type="button" className="studio-action" onClick={download}>
+        {L.studioDownload}
+      </button>
+      <button type="button" className="studio-action" onClick={() => void share()}>
+        {L.studioShare}
+      </button>
+    </>
+  );
 
   return (
     <div className="studio-approved">
@@ -286,6 +457,9 @@ export function StudioApproved({
         <Link className="studio-bar-btn" href={`/${locale}`}>
           {ar ? '→' : '←'} {L.studioExit}
         </Link>
+        <b className="studio-wordmark">
+          VISION <span>3D Studio</span>
+        </b>
         <div className="studio-approved-title">
           <b>{modelName(model)}</b>
           <button type="button" className="studio-linklike" onClick={() => setModel(null)}>
@@ -293,9 +467,6 @@ export function StudioApproved({
           </button>
         </div>
         <div className="studio-approved-tools">
-          {/* In viewer mode the stage shows the real 3D viewer, which does
-              not receive design selections: design tools would be dead
-              buttons there, so only the way back is offered. */}
           {viewer ? null : (
             <>
               <button
@@ -321,6 +492,14 @@ export function StudioApproved({
                 {L.studioSummary}
                 {changedCount ? <span dir="ltr"> ({changedCount})</span> : null}
               </button>
+              <button
+                type="button"
+                className="studio-bar-btn studio-info-btn"
+                aria-expanded={infoOpen}
+                onClick={() => setInfoOpen((o) => !o)}
+              >
+                {L.studioInfoToggle}
+              </button>
             </>
           )}
           <Link
@@ -333,16 +512,6 @@ export function StudioApproved({
           >
             {viewer ? L.studioBackToDesign : L.studioViewer3d}
           </Link>
-          {viewer ? null : (
-            <>
-              <button type="button" className="studio-bar-btn" onClick={() => void share()}>
-                {L.studioShare}
-              </button>
-              <button type="button" className="btn primary studio-save-btn" onClick={save}>
-                {L.studioSave}
-              </button>
-            </>
-          )}
         </div>
       </div>
 
@@ -354,50 +523,173 @@ export function StudioApproved({
 
       <div
         className={`studio-approved-stage${!viewer && panelOpen ? ' is-panel-open' : ''}`}
-        style={{ background: chosen.environment.color }}
+        style={
+          viewer
+            ? undefined
+            : {
+                background: `linear-gradient(180deg, ${stage.env.sky[0]} 0%, ${stage.env.sky[1]} 78%)`,
+              }
+        }
       >
+        {!viewer && stage.env.city ? <CityBackdrop glow={stage.env.glow} /> : null}
         {viewer ? (
           <div data-studio-viewer="1" className="studio-approved-viewer">
+            <StudioViewer key={modelKey} labels={viewerLabels} initialModel={modelKey} />
+          </div>
+        ) : (
+          <div data-studio-viewer="1" className="studio-approved-viewer studio-design-viewer">
             <StudioViewer
+              key={modelKey}
               labels={viewerLabels}
-              initialModel={model === 'suv' || model === 'mazda-3-hatchback' ? model : 'coupe'}
+              chrome={false}
+              initialModel={modelKey}
+              stage={stage}
+              onModelStats={setModelStats}
             />
           </div>
-        ) : cabinStage ? (
-          <CabinArt chosen={chosen} customColors={customColors} />
-        ) : (
-          <CarArt model={model ?? 'coupe'} chosen={chosen} customColors={customColors} />
         )}
         <span className="home-studio-badge studio-stage-badge">3D</span>
+        {!viewer ? <span className="studio-drag-hint">{L.studioDrag360}</span> : null}
       </div>
       {model === 'mazda-3-hatchback' ? (
         <p className="studio-model-credit" data-model-credit="mazda-3-hatchback">
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/"
-            rel="license noopener noreferrer"
-            target="_blank"
-          >
+          <a href={credit.url} rel="license noopener noreferrer" target="_blank">
             {L.studioMazdaCredit}
           </a>
         </p>
       ) : null}
 
+      {!viewer ? (
+        <aside
+          className={`studio-info${infoOpen ? ' is-open' : ''}`}
+          aria-label={L.studioModelInfo}
+        >
+          <h2>{modelName(model)}</h2>
+          <p className="studio-info-note">{L.studioModelOnlyNote}</p>
+          <h3>{L.studioQuickSpecs}</h3>
+          <dl className="studio-quick">
+            <div>
+              <dt>{catTitle(STUDIO_CATEGORIES[0])}</dt>
+              <dd>
+                <span
+                  className="studio-quick-swatch"
+                  style={{ background: paint }}
+                  aria-hidden="true"
+                />
+                {customColors.paint ? (
+                  <span dir="ltr">{customColors.paint}</span>
+                ) : (
+                  optionLabel(STUDIO_CATEGORIES[0], chosen.paint)
+                )}{' '}
+                · {finishLabel(design.finish)}
+              </dd>
+            </div>
+            <div>
+              <dt>{catTitle(STUDIO_CATEGORIES[1])}</dt>
+              <dd>{optionLabel(STUDIO_CATEGORIES[1], chosen.wheels)}</dd>
+            </div>
+            <div>
+              <dt>{catTitle(STUDIO_CATEGORIES[14])}</dt>
+              <dd>{optionLabel(STUDIO_CATEGORIES[14], chosen.environment)}</dd>
+            </div>
+          </dl>
+          <h3>{L.studioView360}</h3>
+          <div className="studio-views">
+            <button type="button" onClick={() => camera('360')}>
+              360°
+            </button>
+            <button type="button" onClick={() => camera('exterior_front_quarter')}>
+              {L.studioFrontView}
+            </button>
+            <button type="button" onClick={() => camera('exterior_side')}>
+              {L.studioSideView}
+            </button>
+            <button type="button" onClick={() => camera('exterior_rear')}>
+              {L.studioRearView}
+            </button>
+          </div>
+          <ul className="studio-sections">
+            <li>
+              <button type="button" onClick={() => openCategory('paint')}>
+                {L.studioExterior}
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={() => openCategory('interior')}>
+                {catTitle(STUDIO_CATEGORIES[12])}
+              </button>
+            </li>
+            <li>
+              <button type="button" disabled title={L.studioEngineSoundNote}>
+                {L.studioEngine} · {L.studioNotAvailable}
+              </button>
+            </li>
+            <li>
+              <button type="button" disabled title={L.studioEngineSoundNote}>
+                {L.studioSound} · {L.studioNotAvailable}
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={() => openCategory('environment')}>
+                {L.studioDimensions}
+              </button>
+            </li>
+          </ul>
+          <p className="studio-info-note">{L.studioEngineSoundNote}</p>
+          <div className="studio-actions">{actions}</div>
+          <h3>{L.studioModelInfo}</h3>
+          <dl className="studio-quick">
+            <div>
+              <dt>{L.studioTriangles}</dt>
+              <dd dir="ltr">{modelStats ? modelStats.triangles.toLocaleString('en-US') : '…'}</dd>
+            </div>
+            <div>
+              <dt>{L.studioFileSize}</dt>
+              <dd dir="ltr">
+                {modelStats ? `${(modelStats.bytes / 1_000_000).toFixed(2)} MB` : '…'}
+              </dd>
+            </div>
+            <div>
+              <dt>{L.studioLicence}</dt>
+              <dd dir="ltr">
+                {credit.author} ·{' '}
+                <a href={credit.url} rel="license noopener noreferrer" target="_blank">
+                  {credit.licence}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      ) : null}
+
       {!viewer && panelOpen && cat ? (
-        <aside className="studio-panel" aria-label={catTitle(cat)}>
+        <aside id="studio-panel" className="studio-panel" aria-label={catTitle(cat)}>
           <div className="studio-panel-head">
             <div>
               <h2>{catTitle(cat)}</h2>
-              <span dir="ltr">
-                {cat.options.length} {L.studioOptionsCount}
+              {!catUnavailable ? (
+                <span dir="ltr">
+                  {cat.options.length} {L.studioOptionsCount}
+                </span>
+              ) : null}
+              <span className="studio-panel-current" role="status">
+                {catUnavailable
+                  ? L.studioUnavailableTitle
+                  : customColors[cat.id]
+                    ? customColors[cat.id]
+                    : optionLabel(cat, chosen[cat.id])}
               </span>
             </div>
-            <button
-              type="button"
-              className="studio-linklike"
-              onClick={() => pick(cat.id, cat.options[0].id)}
-            >
-              {L.studioResetSection}
-            </button>
+            {!catUnavailable ? (
+              <button
+                type="button"
+                className="studio-linklike"
+                disabled={selections[cat.id] === cat.options[0].id && !customColors[cat.id]}
+                onClick={() => pick(cat.id, cat.options[0].id)}
+              >
+                {L.studioResetSection}
+              </button>
+            ) : null}
             <button
               type="button"
               className="studio-panel-close"
@@ -407,53 +699,81 @@ export function StudioApproved({
               ×
             </button>
           </div>
-          <label className="studio-panel-search">
-            <span className="sr-only">{L.studioSearchOptions}</span>
-            <input
-              type="search"
-              placeholder={L.studioSearchOptions}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <div className="studio-options">
-            {cat.options
-              .filter((o) => matchesQuery(cat, o, foldSearchText(query.trim())))
-              .map((o) => {
-                const selected = selections[cat.id] === o.id && !customColors[cat.id];
-                return (
-                  <button
-                    key={o.id}
-                    type="button"
-                    aria-pressed={selected}
-                    className={selected ? 'studio-option is-on' : 'studio-option'}
-                    onClick={() => pick(cat.id, o.id)}
-                  >
-                    <span
-                      className="studio-option-swatch"
-                      style={{ background: o.color ?? paint }}
-                      aria-hidden="true"
-                    />
-                    <span>{optionLabel(cat, o)}</span>
-                    {selected ? <span aria-hidden="true">✓</span> : null}
-                  </button>
-                );
-              })}
-            {cat.options.every((o) => !matchesQuery(cat, o, foldSearchText(query.trim()))) &&
-            query.trim() ? (
-              <p className="studio-no-options">{L.studioNoOptions}</p>
-            ) : null}
-          </div>
-          {(CUSTOM_COLOUR_CATEGORIES as readonly string[]).includes(cat.id) ? (
-            <label className="studio-custom-color">
-              <span>{L.studioCustomColor}</span>
-              <input
-                type="color"
-                value={customColors[cat.id] ?? chosen[cat.id].color ?? paint}
-                onChange={(e) => pickCustomColour(cat.id, e.target.value)}
-              />
-            </label>
-          ) : null}
+          {catUnavailable ? (
+            <p className="studio-unavailable">{L.studioUnavailableBody}</p>
+          ) : (
+            <>
+              {cat.id === 'paint' ? (
+                <div className="studio-finish" role="group" aria-label={L.studioFinish}>
+                  <span>{L.studioFinish}</span>
+                  <div className="studio-finish-row">
+                    {PAINT_FINISHES.map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        aria-pressed={design.finish === f.id}
+                        className={design.finish === f.id ? 'is-on' : undefined}
+                        onClick={() => pickFinish(f.id)}
+                      >
+                        {finishLabel(f.id)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+              <label className="studio-panel-search">
+                <span className="sr-only">{L.studioSearchOptions}</span>
+                <input
+                  type="search"
+                  placeholder={L.studioSearchOptions}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              </label>
+              <div className="studio-options">
+                {cat.options
+                  .filter((o) => matchesQuery(cat, o, foldSearchText(query.trim())))
+                  .map((o) => {
+                    const selected = selections[cat.id] === o.id && !customColors[cat.id];
+                    return (
+                      <button
+                        key={o.id}
+                        type="button"
+                        aria-pressed={selected}
+                        className={selected ? 'studio-option is-on' : 'studio-option'}
+                        onClick={() => pick(cat.id, o.id)}
+                      >
+                        <span
+                          className="studio-option-swatch"
+                          style={{ background: o.color ?? paint }}
+                          aria-hidden="true"
+                        />
+                        <span>{optionLabel(cat, o)}</span>
+                        {selected ? <span aria-hidden="true">✓</span> : null}
+                      </button>
+                    );
+                  })}
+                {cat.options.every((o) => !matchesQuery(cat, o, foldSearchText(query.trim()))) &&
+                query.trim() ? (
+                  <p className="studio-no-options">{L.studioNoOptions}</p>
+                ) : null}
+              </div>
+              {(CUSTOM_COLOUR_CATEGORIES as readonly string[]).includes(cat.id) ? (
+                <label className="studio-custom-color">
+                  <span>
+                    {L.studioCustomColor} — {catTitle(cat)}
+                    {customColors[cat.id] ? <span dir="ltr"> {customColors[cat.id]}</span> : null}
+                  </span>
+                  <input
+                    type="color"
+                    aria-label={`${L.studioCustomColor} — ${catTitle(cat)}`}
+                    value={customColors[cat.id] ?? chosen[cat.id].color ?? paint}
+                    onChange={(e) => pickCustomColour(cat.id, e.target.value)}
+                  />
+                </label>
+              ) : null}
+            </>
+          )}
         </aside>
       ) : null}
 
@@ -462,20 +782,25 @@ export function StudioApproved({
           {STUDIO_CATEGORIES.map((c) => {
             const on = activeCat === c.id && panelOpen;
             const isChanged = changed.includes(c) || Boolean(customColors[c.id]);
+            const off = unavailable.has(c.id);
             return (
               <button
                 key={c.id}
                 type="button"
                 aria-pressed={on}
-                aria-label={isChanged ? `${catTitle(c)} — ${L.studioCategoryChanged}` : catTitle(c)}
-                className={on ? 'studio-dock-item is-on' : 'studio-dock-item'}
+                aria-expanded={on}
+                aria-controls="studio-panel"
+                aria-label={
+                  off
+                    ? `${catTitle(c)} — ${L.studioUnavailableTitle}`
+                    : isChanged
+                      ? `${catTitle(c)} — ${L.studioCategoryChanged}`
+                      : catTitle(c)
+                }
+                className={`studio-dock-item${on ? ' is-on' : ''}${off ? ' is-off' : ''}`}
                 onClick={() => {
                   if (activeCat === c.id) setPanelOpen((o) => !o);
-                  else {
-                    setActiveCat(c.id);
-                    setPanelOpen(true);
-                    setQuery('');
-                  }
+                  else openCategory(c.id);
                 }}
               >
                 <svg
@@ -503,6 +828,58 @@ export function StudioApproved({
         </nav>
       )}
 
+      {compareOpen ? (
+        <div
+          className="studio-summary-backdrop"
+          role="presentation"
+          onClick={() => setCompareOpen(false)}
+        >
+          <div
+            className="studio-summary"
+            role="dialog"
+            aria-modal="true"
+            aria-label={L.studioCompareTitle}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="studio-panel-head">
+              <h2>{L.studioCompareTitle}</h2>
+              <button
+                type="button"
+                className="studio-panel-close"
+                aria-label={L.studioClose}
+                onClick={() => setCompareOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <ul>
+              <li>
+                <span>{L.studioFinish}</span>
+                <b>
+                  {finishLabel('gloss')} ← {finishLabel(design.finish)}
+                </b>
+              </li>
+              {STUDIO_CATEGORIES.map((c) => {
+                const def = optionOf(c, STUDIO_DEFAULTS[c.id]);
+                return (
+                  <li key={c.id}>
+                    <span>{catTitle(c)}</span>
+                    <b>
+                      {optionLabel(c, def)} ←{' '}
+                      {customColors[c.id] ? (
+                        <span dir="ltr">{customColors[c.id]}</span>
+                      ) : (
+                        optionLabel(c, chosen[c.id])
+                      )}
+                    </b>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      ) : null}
+
       {summaryOpen ? (
         <div
           className="studio-summary-backdrop"
@@ -527,13 +904,28 @@ export function StudioApproved({
                 ×
               </button>
             </div>
-            {changed.length === 0 && Object.keys(customColors).length === 0 ? (
+            {changed.length === 0 &&
+            Object.keys(customColors).length === 0 &&
+            design.finish === 'gloss' ? (
               <p>{L.studioSummaryEmpty}</p>
             ) : (
               <ul>
-                {/* One row per changed category: a custom colour is the
-                    effective value of its category, not a second row
-                    beside the selection it recolours. */}
+                {design.finish !== 'gloss' ? (
+                  <li>
+                    <span>{L.studioFinish}</span>
+                    <b>{finishLabel(design.finish)}</b>
+                    <button
+                      type="button"
+                      className="studio-linklike"
+                      onClick={() => {
+                        openCategory('paint');
+                        setSummaryOpen(false);
+                      }}
+                    >
+                      {L.studioEdit}
+                    </button>
+                  </li>
+                ) : null}
                 {STUDIO_CATEGORIES.filter((c) => changed.includes(c) || customColors[c.id]).map(
                   (c) => (
                     <li key={c.id}>
@@ -547,13 +939,8 @@ export function StudioApproved({
                         type="button"
                         className="studio-linklike"
                         onClick={() => {
-                          setActiveCat(c.id);
-                          setPanelOpen(true);
+                          openCategory(c.id);
                           setSummaryOpen(false);
-                          /* The dock switch clears the option search; the
-                             summary edit must too, or the previous
-                             category's query hides this one's options. */
-                          setQuery('');
                         }}
                       >
                         {L.studioEdit}
@@ -599,74 +986,67 @@ export function StudioApproved({
   );
 }
 
-/** Design 15: the cabin itself is the stage while interior/seats are edited,
- *  drawn from the same chosen colours — no invented trim data. */
-function CabinArt({
-  chosen,
-  customColors,
-}: {
-  chosen: Record<string, StudioOption>;
-  customColors: Record<string, string>;
-}) {
-  const interior = customColors.interior ?? chosen.interior.color ?? '#1c2a3b';
-  const seats = customColors.seats ?? chosen.seats.color ?? '#5b6472';
-  const light = chosen.lighting.value ?? 1;
+/**
+ * Generated night-city backdrop (CSS/SVG silhouette + lit windows) drawn
+ * behind the transparent canvas. It is decoration generated in code, not a
+ * photograph, and is labelled as such by being part of the studio scene.
+ */
+function CityBackdrop({ glow }: { glow: string }) {
+  const buildings = [
+    [0, 46, 90],
+    [52, 34, 130],
+    [92, 58, 78],
+    [156, 40, 150],
+    [202, 66, 104],
+    [274, 38, 168],
+    [318, 54, 92],
+    [378, 44, 138],
+    [428, 70, 84],
+    [504, 40, 156],
+    [550, 58, 108],
+    [614, 36, 176],
+    [656, 62, 96],
+    [724, 44, 142],
+    [774, 56, 88],
+    [836, 40, 160],
+    [882, 64, 102],
+    [952, 48, 128],
+  ] as const;
   return (
     <svg
-      className="studio-car-art"
-      viewBox="0 0 600 280"
-      width={600}
-      height={280}
-      role="img"
-      aria-label="VISION 3D"
+      className="studio-city"
+      viewBox="0 0 1000 220"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
     >
-      <rect x="30" y="24" width="540" height="232" rx="26" fill={interior} />
-      <rect x="30" y="24" width="540" height="232" rx="26" fill="#ffffff" opacity={0.08 * light} />
-      {/* Ambient cabin lighting: the chosen colour at the chosen
-          intensity, so lighting options that differ only by colour
-          visibly differ (design 15's ambient strip). */}
-      <rect
-        x="54"
-        y="128"
-        width="492"
-        height="5"
-        rx="2.5"
-        fill={chosen.lighting.color ?? '#266ae9'}
-        opacity={Math.min(1, 0.35 + 0.45 * light)}
-      />
-      <path d="M70 44 L530 44 L486 118 L114 118 Z" fill="#0b1b33" opacity="0.55" />
-      <path
-        d="M54 150 C180 122 420 122 546 150 L546 196 L54 196 Z"
-        fill={interior}
-        stroke="#0b1b33"
-        strokeOpacity="0.35"
-        strokeWidth="2"
-      />
-      <rect x="258" y="138" width="84" height="34" rx="6" fill="#0b1b33" opacity="0.8" />
-      <circle cx="168" cy="168" r="34" fill="none" stroke={seats} strokeWidth="9" />
-      <circle cx="168" cy="168" r="8" fill={seats} />
-      <g fill={seats}>
-        <rect x="96" y="196" width="128" height="52" rx="14" />
-        <rect x="376" y="196" width="128" height="52" rx="14" />
-        <rect x="118" y="168" width="84" height="40" rx="12" opacity="0.85" />
-        <rect x="398" y="168" width="84" height="40" rx="12" opacity="0.85" />
-      </g>
-      <rect
-        x="272"
-        y="196"
-        width="56"
-        height="52"
-        rx="10"
-        fill={interior}
-        stroke="#0b1b33"
-        strokeOpacity="0.35"
-        strokeWidth="2"
-      />
+      <ellipse cx="500" cy="215" rx="520" ry="60" fill={glow} opacity="0.22" />
+      {buildings.map(([x, w, h], i) => (
+        <g key={i}>
+          <rect x={x} y={220 - h} width={w} height={h} fill="#070d1d" opacity="0.88" />
+          {Array.from({ length: Math.floor(h / 22) }, (_, r) =>
+            Array.from({ length: Math.max(1, Math.floor(w / 16)) }, (_, c) =>
+              (i * 7 + r * 3 + c * 5) % 3 === 0 ? (
+                <rect
+                  key={`${r}-${c}`}
+                  x={x + 6 + c * 16}
+                  y={220 - h + 10 + r * 22}
+                  width="6"
+                  height="8"
+                  fill="#ffd9a0"
+                  opacity={0.55 + ((i + r + c) % 3) * 0.18}
+                />
+              ) : null,
+            ),
+          )}
+        </g>
+      ))}
+      <rect x="0" y="214" width="1000" height="6" fill="#04070f" />
     </svg>
   );
 }
 
-/** The stage car: every category selection is drawn on it immediately. */
+/** Chooser silhouette only; the stage itself is the real GLB model. */
 function CarArt({
   model,
   chosen,
@@ -677,12 +1057,6 @@ function CarArt({
   customColors: Record<string, string>;
 }) {
   const paint = customColors.paint ?? chosen.paint.color ?? '#266ae9';
-  const tint = chosen.tint.value ?? 0;
-  const spoilerH = (chosen.spoiler.value ?? 0) * 26;
-  const wheelSize = 30 + ((chosen.wheels.value ?? 19) - 17) * 2.2;
-  const tyreW = chosen.tyres.value ?? 1;
-  const exhaustCount = Math.round(chosen.exhaust.value ?? 1);
-  const light = chosen.lighting.value ?? 1;
   const suv = model === 'suv';
   const hatch = model === 'mazda-3-hatchback';
   const body = hatch
@@ -690,12 +1064,6 @@ function CarArt({
     : suv
       ? 'M40 190 C60 178 84 172 112 168 L150 104 C162 84 186 72 224 70 L392 70 C436 70 468 92 496 126 L536 146 C556 156 564 168 560 190 L552 208 L486 208 A48 48 0 0 0 390 208 L206 208 A48 48 0 0 0 110 208 L52 208 C40 208 34 198 40 190 Z'
       : 'M30 192 C72 182 116 176 158 168 L216 112 C238 92 272 82 320 82 L402 82 C446 82 480 102 510 132 L548 150 C566 160 570 176 564 192 L556 208 L488 208 A48 48 0 0 0 392 208 L208 208 A48 48 0 0 0 112 208 L44 208 C32 208 24 198 30 192 Z';
-  const glass = hatch
-    ? 'M222 118 L262 94 L330 94 L330 130 L206 138 Z M344 94 L424 94 C458 94 486 110 508 130 L344 130 Z'
-    : suv
-      ? 'M168 110 L196 84 L300 84 L300 128 L156 136 Z M314 84 L394 84 C428 84 452 100 472 124 L314 128 Z'
-      : 'M228 116 L268 94 L330 94 L330 128 L212 136 Z M344 94 L404 94 C436 94 462 108 484 128 L344 128 Z';
-
   return (
     <svg
       className="studio-car-art"
@@ -705,124 +1073,15 @@ function CarArt({
       role="img"
       aria-label="VISION 3D"
     >
-      <ellipse cx="300" cy="248" rx="260" ry="16" fill="#0b1b33" opacity={0.14 * light} />
-      {spoilerH > 0 ? (
-        <g stroke={chosen.spoiler.color} strokeWidth="7" strokeLinecap="round">
-          <line x1="52" y1={150 - spoilerH} x2="118" y2={142 - spoilerH} />
-          <line x1="82" y1={146 - spoilerH} x2="88" y2="168" strokeWidth="5" />
-        </g>
-      ) : null}
-      <path d={body} fill={paint} stroke="#0b1b33" strokeOpacity="0.18" strokeWidth="2" />
-      <path d={body} fill="#ffffff" opacity={0.1 * light} />
-      {/* interior + seats seen through the glass */}
-      <path d={glass} fill={customColors.interior ?? chosen.interior.color} opacity="0.85" />
-      <g fill={customColors.seats ?? chosen.seats.color}>
-        <rect x="252" y="104" width="26" height="30" rx="7" />
-        <rect x="356" y="104" width="26" height="30" rx="7" />
-      </g>
-      <path d={glass} fill="#0b1b33" opacity={tint} />
-      <path d={glass} fill="none" stroke="#0b1b33" strokeOpacity="0.25" strokeWidth="2" />
-      {/* roof */}
-      <path
-        d={suv ? 'M196 76 L420 76' : hatch ? 'M252 88 L442 88' : 'M262 88 L420 88'}
-        stroke={chosen.roof.color}
-        strokeWidth="9"
-        strokeLinecap="round"
-      />
-      {/* grille + lights (front, right side) */}
-      <rect x="540" y="158" width="20" height="30" rx="6" fill={chosen.grille.color} />
-      <path d="M516 150 L552 160 L548 172 L514 164 Z" fill={chosen.lights.color} />
-      <path d="M38 162 L66 156 L68 170 L40 176 Z" fill={chosen.lights.color} opacity="0.9" />
-      {/* mirror */}
-      <rect x="466" y="122" width="26" height="15" rx="6" fill={chosen.mirrors.color} />
-      {/* splitters + bumpers */}
-      <rect
-        x="520"
-        y="202"
-        width="42"
-        height={7 * (chosen.splitters.value ?? 1)}
-        rx="3"
-        fill={chosen.splitters.color}
-      />
-      <rect
-        x="34"
-        y="202"
-        width="36"
-        height={7 * (chosen.splitters.value ?? 1)}
-        rx="3"
-        fill={chosen.splitters.color}
-      />
-      <rect
-        x="532"
-        y="184"
-        width="28"
-        height={10 * (chosen.bumpers.value ?? 1)}
-        rx="5"
-        fill={chosen.bumpers.color}
-        opacity="0.85"
-      />
-      {/* exhaust */}
-      {Array.from({ length: exhaustCount }, (_, i) => (
-        <rect
-          key={i}
-          x={26 - i * 2}
-          y={214 + i * 9}
-          width="22"
-          height="7"
-          rx="3.5"
-          fill={chosen.exhaust.color}
-          stroke="#0b1b33"
-          strokeOpacity="0.3"
-        />
-      ))}
-      {/* wheels + tyres */}
+      <ellipse cx="300" cy="248" rx="260" ry="16" fill="#000000" opacity="0.35" />
+      <path d={body} fill={paint} stroke="#ffffff" strokeOpacity="0.25" strokeWidth="2" />
       {[160, 440].map((cx) => (
         <g key={cx}>
-          <circle cx={cx} cy="208" r={wheelSize * tyreW} fill="#14171c" />
-          <circle
-            cx={cx}
-            cy="208"
-            r={wheelSize * tyreW}
-            fill="none"
-            stroke={chosen.tyres.color}
-            strokeWidth="2"
-            strokeDasharray="5 7"
-            opacity="0.8"
-          />
-          <circle
-            cx={cx}
-            cy="208"
-            r={wheelSize * 0.58}
-            fill="none"
-            stroke={chosen.wheels.color}
-            strokeWidth="6"
-          />
-          {Array.from({ length: 3 + ((chosen.wheels.variant ?? 0) % 4) }, (_, i) => {
-            const a = (i / (3 + ((chosen.wheels.variant ?? 0) % 4))) * Math.PI * 2;
-            return (
-              <line
-                key={i}
-                x1={cx}
-                y1="208"
-                x2={cx + Math.cos(a) * wheelSize * 0.55}
-                y2={208 + Math.sin(a) * wheelSize * 0.55}
-                stroke={chosen.wheels.color}
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-            );
-          })}
-          <circle cx={cx} cy="208" r="6" fill={chosen.wheels.color} />
+          <circle cx={cx} cy="208" r="34" fill="#14171c" />
+          <circle cx={cx} cy="208" r="19" fill="none" stroke="#c8ccd2" strokeWidth="6" />
+          <circle cx={cx} cy="208" r="6" fill="#c8ccd2" />
         </g>
       ))}
-      <rect
-        x="0"
-        y="0"
-        width="600"
-        height="280"
-        fill="#ffd9a0"
-        opacity={Math.max(0, (1 - light) * 0.18)}
-      />
     </svg>
   );
 }

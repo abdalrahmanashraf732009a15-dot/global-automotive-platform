@@ -48,24 +48,18 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
-      - run: pnpm --filter @gap/api build
+      - run: pnpm --filter @gap/api run build:ci
       - name: Start API and wait for health
+        env:
+          CI_QUOTA_PROFILE: ${{ github.workspace }}/ops/ci/rate-limits.ci.json
         run: |
-          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
-            sleep 2
-          done
-          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+          (pnpm --filter @gap/api run start:ci > /tmp/api.log 2>&1 &)
+          node tools/ci/wait-for-http.mjs "API health" http://localhost:4000/health 180 /tmp/api.log
       - run: pnpm --filter @gap/web build
       - name: Start web and wait
         run: |
           (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
-            sleep 2
-          done
-          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+          node tools/ci/wait-for-http.mjs "web /ar" http://localhost:3000/ar 180 /tmp/web.log
       - name: axe over every page (ar + en), report to docs/reports/a11y-audit.json
         run: |
           pnpm --filter @gap/web exec tsx ../../scripts/a11y/audit.ts \

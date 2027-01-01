@@ -87,6 +87,31 @@ export default withNextIntl(
      `pg` is a Node package with a native-free but dynamic require path, so Next
      keeps it out of the bundle and loads it from node_modules at run time. */
     serverExternalPackages: ['pg'],
+    /**
+     * The image optimizer may only fetch loopback sources that are not behind
+     * the display gate. Catalogue pictures (`/cars/*`), section cards, AI
+     * renders and the world map are answered by the gate route handlers,
+     * which 404 a withheld picture; an optimizer request for one (the CI
+     * failure was `/_next/image?url=/cars/840/car-audi-a6-....jpg` with a
+     * WebP Accept header) made Next fetch its own origin over loopback,
+     * receive the gate's refusal, and log an upstream-image failure for a
+     * picture that was correctly withheld — and a served copy would sit in
+     * the optimizer cache after the record withheld it. `localPatterns` is
+     * an allowlist, so gated prefixes are refused before any fetch, while
+     * optimization stays enabled for the ungated public artwork. No remote
+     * source is allowed at all: every picture this site shows is its own
+     * file or an uploaded photo served through the same-origin proxies.
+     */
+    images: {
+      remotePatterns: [],
+      localPatterns: [
+        { pathname: '/icons/**' },
+        { pathname: '/images/hero/**' },
+        { pathname: '/models/**' },
+        { pathname: '/studio/**' },
+        { pathname: '/hdri/**' },
+      ],
+    },
     env: { NEXT_PUBLIC_GAP_BUILD_SHA: sha },
     /**
      * Every user agent gets its metadata in <head>, not streamed after the shell.

@@ -1743,3 +1743,93 @@ still the closing evidence); (e) partial designs 09/10/15 and absent
 decision after notification. No batch 184, no pending-ten import, no
 merge/publish, no money, no secret; sensitive surfaces stay hard-closed
 in production.
+
+Local batch after `eb8dc431` (NOT pushed — head pinned while exact-head CI
+is read, so cancel-in-progress cannot cancel it; one later push carries
+this batch): reviewer GLB clarification recorded in
+`docs/licenses/3d-models.json` (`productionApprovalPolicy` + Mazda
+`approvalStatus`). No blanket GLB approval: a production GLB asset is
+approved for studio publish only with a complete per-asset licence and
+source record; any asset with an incomplete record or a
+spike/candidate/not-approved status is out of studio publish until its
+record is completed and the reviewer approves that asset individually.
+Mazda 3 Hatchback (CC-BY-4.0, Antonis_zks) is studio-only with clear
+visible attribution beside the model and no catalogue-vehicle claim;
+local load/render proof exists at `eb8dc431`, exact-head preview
+load/render/performance proof is still required, and missing attribution
+or proof means the studio does not publish with it. A draft PR is being
+opened from the browser with no merge. Still open: exact-head CI read on
+`eb8dc431`, production-owner facts (595 export, publishing source/live
+commit/auto-publish, applied migrations + 0061 state, backup+restore
+proof), migrations 0055–0073 one per dispatch after those facts,
+exact-head preview visual/moderation pass, partial designs 09/10/15 and
+absent 02/13 pending backend decisions, reviewer merge/publish decision
+after notification. No batch 184, no pending-ten import, no
+merge/publish, no money, no secret; sensitive surfaces stay hard-closed
+in production; unreviewed compatibility never displays as confirmed.
+
+CI/Vercel evidence read on exact head `eb8dc431` (2027-01-01, Draft PR
+#346; checks at read time: 8 failed, 13 running, 1 skipped, 9 passed;
+Data/3D/Governance green, Visual skipped). Failed: Accessibility, Admin
+e2e, API coverage (Required), axe/Lighthouse, Database (Required),
+Lint/format/types (Required), Web+Storybook, Vercel web deployment.
+Log causes, each being fixed locally in one batch with no gate weakened
+and no push until the batch is complete, then one push: Lint =
+Prettier on `docs/migrations-numbering.md`; Database = 13
+model-brand-lookup failures, container id not passed; API =
+`openapi:breaking` doubled `--`, so the breaking check/tests never ran;
+Web build = next/image loopback fetch of audi-a6.webp; axe/Admin =
+API health not ready in 60s (level-50 log); Accessibility = web not
+ready in 90s on port 3100. Vercel facts now read: production branch is
+`main` for both projects and pushing/merging to `main` auto-publishes
+Production; other branches get previews. Web preview at `eb8dc431`
+failed because `GAP_PHASE=private` is not allowed on a preview
+deployment (preview requires `GAP_PHASE=preview`); API preview is
+Ready. API publishing source is this same repo, `apps/api`, build
+`pnpm build`, install frozen; web is `apps/web` Next. Production web
+and API are both on `main` (`5548aac` for web). Consequence recorded:
+merge to `main` IS publish, so no merge before reviewer approval and
+notification, and the preview `GAP_PHASE` environment must be corrected
+(owner/Vercel setting, or a code guardrail that keeps production
+fail-closed) before preview evidence can close. Still open after the
+fix batch: green CI read on the new exact head, production-owner facts
+(595 export, applied migrations + 0061 state, backup+restore proof,
+client-IP edge), migrations 0055–0073 one per dispatch after those
+facts, exact-head preview visual/moderation pass, partial designs
+09/10/15 and absent 02/13 pending backend decisions, reviewer
+merge/publish decision. No merge/publish, no money, no secret.
+
+Studio design-match (2027-01-01, local only, no push/commit): the owner
+compared the Mazda GLB proof with the approved studio design («يعني ده هو
+ده؟؟») and it was not a match — the design stage was a light SVG
+illustration and the real GLB sat behind ?viewer=1 with no design
+controls. The studio is now the approved dark luxury layout on the real
+model: generated night-city backdrop (code-drawn, no photo claim), VISION
+header, left panel with 42 exterior colours + 5 finishes + custom colour
+applied to the GLB body material (the Mazda's generic Material.023 shell,
+previously unrecognised by the paint detector), right panel with the
+Mazda 3 Hatchback name, quick look, 360/front/side/rear cameras,
+exterior/interior section list, engine/sound honestly disabled (no data
+linked to the model, no catalogue specs claimed), and real model facts
+(186,811 triangles, 1.60 MB, Antonis_zks CC-BY-4.0 with the visible
+credit line kept). Bottom dock keeps all 16 categories; paint, wheels
+(3 real designs × rim colours/finishes, corner-anchored swap), tyres,
+tint, lights, interior, grille, splitters, bumpers, exhaust, environment
+and lighting change the GLB/scene for real (unit-tested: no dead option),
+while spoiler/mirrors/roof/seats — and trim/interior on coupe/SUV — show
+an honest "not available on this model" panel because the shipped GLBs
+have no separate geometry for them; they need licensed part geometry or
+a model that separates those parts. Actions all work: view details
+(summary), save configuration (localStorage + saved list), compare
+(current vs default, in-page), favourite (localStorage), download PNG
+snapshot composited over the backdrop with credit, share link encoding
+the full design including finish. Verified locally at 1440 and 390
+(RTL Arabic screenshots, red paint + aero wheels, side camera, drag
+rotate, download, favourite persistence; typecheck clean; studio-stage +
+studio-design-state unit tests 12/12). Remaining gaps vs the design
+reference: the reference car (BMW M4 Competition) is not the shipped
+model and is never claimed — a licensed BMW-class GLB would be a new
+asset decision; engine/sound/dimensions need real catalogue linkage the
+licence record forbids asserting from this model; spoiler/mirrors/roof/
+seats need part geometry; exact-head preview proof still required
+before publish. No production hard-close was weakened, no merge/publish.

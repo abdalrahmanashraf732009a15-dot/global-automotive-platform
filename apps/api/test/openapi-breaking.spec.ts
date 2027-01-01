@@ -4,6 +4,8 @@ import { diffContracts } from '../src/openapi/breaking';
 /**
  * WP39: the breaking-change detector behind `pnpm --filter @gap/api openapi:breaking`. Each case
  * is a change a client can feel, so the rules in README are tested and not just described.
+ * Labels name the media type (`response 200 application/json.state`): every media type is
+ * contract, not just JSON, so the expectations below carry it.
  */
 
 function doc(paths: Record<string, unknown>, version = '0.2.0'): OpenAPIObject {
@@ -95,7 +97,7 @@ describe('diffContracts', () => {
       },
     });
     expect(diffContracts(before, after).breaking).toEqual([
-      'POST /a request: field q is now required',
+      'POST /a request application/json: field q is now required',
     ]);
   });
 
@@ -150,7 +152,7 @@ describe('diffContracts', () => {
       },
     });
     expect(diffContracts(before, after).breaking).toEqual([
-      'POST /a request.state: no longer accepts "b"',
+      'POST /a request application/json.state: no longer accepts "b"',
     ]);
   });
 
@@ -160,8 +162,8 @@ describe('diffContracts', () => {
     });
     const after = doc({ '/a': { get: op(objectSchema({ id: { type: 'number' } })) } });
     expect(diffContracts(before, after).breaking).toEqual([
-      'GET /a response 200: field gone removed',
-      'GET /a response 200.id: type string -> number',
+      'GET /a response 200 application/json: field gone removed',
+      'GET /a response 200 application/json.id: type string -> number',
     ]);
   });
 
@@ -196,7 +198,7 @@ describe('diffContracts', () => {
         },
       }) as unknown as OpenAPIObject;
     expect(diffContracts(make('string'), make('number')).breaking).toEqual([
-      'GET /a response 200.items[]: type string -> number',
+      'GET /a response 200 application/json.items[]: type string -> number',
     ]);
   });
 
@@ -264,7 +266,7 @@ describe('diffContracts', () => {
     });
     expect(diffContracts(before, after).breaking).toEqual([
       'GET /a: parameter header:tenant is now required',
-      'GET /a response 200.state: response enum now includes "b"',
+      'GET /a response 200 application/json.state: response enum now includes "b"',
     ]);
   });
 

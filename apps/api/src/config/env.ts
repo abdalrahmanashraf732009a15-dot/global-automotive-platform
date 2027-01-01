@@ -1,7 +1,41 @@
 import { config as loadDotenv } from 'dotenv';
-import { resolve } from 'node:path';
+import { existsSync, readdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { previewLeakedVariables, type Phase } from './phase';
 import { isProductionDeployment, publicRegistrationOpen } from './surface-flags';
+
+/**
+ * Where this build's migration files live, found by walking up from this
+ * module instead of counting `..` segments. The count differed by build
+ * layout: the production build emits `dist/config/env.js` (four levels below
+ * the repository root) while the CI build emits `dist-ci/src/config/env.js`
+ * (five), so a fixed `../../../../packages/db/migrations` resolved to the
+ * nonexistent `apps/packages/db/migrations` under the CI entrypoint. The
+ * health check then reported the shipped migration set unreadable and
+ * `/health` answered 503 MIGRATIONS_MISMATCH forever, however healthy the
+ * database was — every CI job that waits on `/health` timed out. Walking up
+ * to the first ancestor that actually holds `packages/db/migrations` with
+ * migration files in it is correct for `src`, `dist` and `dist-ci` alike.
+ * When no ancestor holds it (a deployment shipping only the built API), the
+ * historical fixed path is returned and readiness fails closed exactly as
+ * before unless MIGRATIONS_DIR/MIGRATIONS_EXPECTED is set.
+ */
+export function resolveMigrationsDir(fromDir: string = __dirname): string {
+  let dir = resolve(fromDir);
+  for (let depth = 0; depth < 10; depth += 1) {
+    const candidate = join(dir, 'packages', 'db', 'migrations');
+    try {
+      if (existsSync(candidate) && readdirSync(candidate).some((f) => /^\d{4}_.+\.sql$/.test(f)))
+        return candidate;
+    } catch {
+      /* unreadable ancestor: keep walking, the fallback below fails closed */
+    }
+    const parent = dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return resolve(fromDir, '../../../../packages/db/migrations');
+}
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
@@ -260,8 +294,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     expectedMigrations: env.MIGRATIONS_EXPECTED?.trim()
       ? intAtLeast('MIGRATIONS_EXPECTED', env.MIGRATIONS_EXPECTED, 1, 1)
       : null,
-    migrationsDir:
-      env.MIGRATIONS_DIR?.trim() || resolve(__dirname, '../../../../packages/db/migrations'),
+    migrationsDir: env.MIGRATIONS_DIR?.trim() || resolveMigrationsDir(),
     metricsScrapeToken: scrapeToken(env.METRICS_SCRAPE_TOKEN),
     openApiDocs: openApiDocsMode(env.OPENAPI_DOCS),
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),

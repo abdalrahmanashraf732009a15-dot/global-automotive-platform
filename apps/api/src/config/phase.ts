@@ -142,7 +142,9 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
   if (vercelEnv === 'preview' && phase !== 'preview') {
     throw new Error(
       `phase gate: VERCEL_ENV=preview requires GAP_PHASE=preview (got GAP_PHASE=${phase}). ` +
-        'A preview deployment must use its isolated preview database and session secret, never production variables.',
+        'A preview deployment must use its isolated preview database and session secret, never production variables. ' +
+        'On Vercel set GAP_PHASE=preview scoped to the Preview environment only (not All Environments), ' +
+        "with WEB_ORIGIN set to this deployment's own preview origin; production keeps its own phase.",
     );
   }
   const origins = input.webOrigins.filter((o) => o && o.trim().length > 0);

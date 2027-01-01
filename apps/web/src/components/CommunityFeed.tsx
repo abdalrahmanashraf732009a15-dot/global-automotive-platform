@@ -796,6 +796,9 @@ export function CommunityFeed({
               acceptFile(e.dataTransfer.files?.[0]);
             }}
           >
+            {L.communityNewPost ? (
+              <h2 className="cm-composer-title">{L.communityNewPost}</h2>
+            ) : null}
             {dragging ? <p className="cm-drop">{L.communityDrop}</p> : null}
             <div className="cm-composer-row">
               <span className="cm-avatar" aria-hidden="true">
@@ -805,8 +808,10 @@ export function CommunityFeed({
                 ref={textRef}
                 value={text}
                 maxLength={MAX_CHARS}
+                dir="auto"
                 placeholder={L.communityComposerPlaceholder}
                 aria-label={L.communityComposerPlaceholder}
+                aria-describedby="cm-char-counter"
                 disabled={publishing}
                 onChange={(e) => {
                   setText(e.target.value);
@@ -854,7 +859,7 @@ export function CommunityFeed({
                       saveDraft(text, '');
                     }}
                   >
-                    ×
+                    {L.communityRemoveImage}
                   </button>
                 </div>
               </figure>
@@ -909,7 +914,22 @@ export function CommunityFeed({
                 offering a choice the API does not have. */}
             {L.communityVisibilityPublic ? (
               <p className="cm-visibility" role="note">
-                {L.communityVisibilityPublic}
+                <svg
+                  className="ico"
+                  viewBox="0 0 24 24"
+                  width={20}
+                  height={20}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.7}
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" />
+                </svg>
+                <span>{L.communityVisibilityPublic}</span>
               </p>
             ) : null}
             <div className="cm-composer-bar">
@@ -957,6 +977,9 @@ export function CommunityFeed({
                       {L.communityAddImage}
                     </button>
                   )}
+                  {!image && L.communityPhotoOptional ? (
+                    <span className="cm-photo-optional">{L.communityPhotoOptional}</span>
+                  ) : null}
                 </>
               ) : null}
               {image && L.communityDraftPhotoNotSaved ? (
@@ -978,8 +1001,14 @@ export function CommunityFeed({
                   ) : null}
                 </span>
               ) : null}
-              <span className="cm-counter" dir="ltr">
-                {text.length}/{MAX_CHARS}
+              <span
+                id="cm-char-counter"
+                className={
+                  text.length >= MAX_CHARS * 0.9 ? 'cm-counter is-near-limit' : 'cm-counter'
+                }
+                dir="ltr"
+              >
+                {text.length} / {MAX_CHARS}
               </span>
               <button
                 type="button"

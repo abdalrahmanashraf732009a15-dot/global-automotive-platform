@@ -24,6 +24,7 @@ import {
   interiorColourAt,
 } from '@/lib/3d/studio-config';
 import { RENDER_SETTINGS } from '@/lib/3d/part-catalog';
+import { materialGroup, type MaterialGroup, type StageParams } from '@/lib/3d/studio-stage';
 
 declare global {
   interface Window {
@@ -89,6 +90,15 @@ type Props = {
   chrome?: boolean;
   /** Body chosen in the studio chooser; the viewer must open on it. */
   initialModel?: 'coupe' | 'suv' | 'mazda-3-hatchback';
+  /**
+   * Approved-design stage parameters: when present the design panel drives
+   * the real model (paint/finish/glass/lights/wheels/environment/lighting)
+   * and the canvas is transparent so the page's generated backdrop shows
+   * through. Null/absent keeps the viewer's own controls in charge.
+   */
+  stage?: StageParams | null;
+  /** Real model facts for the info panel: triangles and GLB bytes as loaded. */
+  onModelStats?: (stats: { triangles: number; bytes: number }) => void;
   labels: {
     model: string;
     lod: string;
@@ -157,7 +167,17 @@ type MeasureData = {
   seconds: number;
 };
 
-export default function StudioViewer({ labels, chrome = true, initialModel }: Props) {
+export default function StudioViewer({
+  labels,
+  chrome = true,
+  initialModel,
+  stage = null,
+  onModelStats,
+}: Props) {
+  const stageRef = useRef<StageParams | null>(stage);
+  stageRef.current = stage;
+  const statsRef = useRef(onModelStats);
+  statsRef.current = onModelStats;
   const mount = useRef<HTMLDivElement>(null);
   const [model, setModel] = useState<ModelId>(initialModel ?? 'coupe');
   /* The credit for the model on screen, from the licence register (order 068 §6): a model
@@ -228,7 +248,10 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
     paintMats: import('three').MeshPhysicalMaterial[];
     /** Materials whose mesh or material name says interior: the interior tint recolours these. */
     interiorMats: import('three').Material[];
+    /** Stage material groups (glass/tyre/rim/lights/trim…) for the design panel. */
+    groupMats: Partial<Record<MaterialGroup, import('three').Material[]>>;
     origWheelNodes: import('three').Object3D[];
+    hiddenByWheelSwap?: import('three').Object3D[];
     wheelClones?: import('three').Object3D;
     envTex?: import('three').Texture;
     tris: number;
@@ -248,6 +271,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
   }>({
     paintMats: [],
     interiorMats: [],
+    groupMats: {},
     origWheelNodes: [],
     tris: 0,
     loadMs: 0,
@@ -316,7 +340,9 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
       const w = el.clientWidth;
       const h = el.clientHeight;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true });
+        /* alpha so the design stage can show the page backdrop through the
+           canvas; with a scene background set (viewer mode) it stays opaque. */
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       } catch {
         setGlState('unsupported');
         return;
@@ -344,7 +370,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
       rnd.domElement.addEventListener('webglcontextrestored', onRestored);
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#1A1D24');
+      scene.background = stageRef.current ? null : new THREE.Color('#1A1D24');
       scene.add(new THREE.HemisphereLight('#ffffff', '#2B303A', 0.6));
       const sun = new THREE.DirectionalLight('#ffffff', 2.4);
       sun.position.set(4, 6, 3);
@@ -358,8 +384,14 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
       scene.add(sun);
       // ground: dark disc + a shadow-catcher plane just above it
       const floor = new THREE.Mesh(
-        new THREE.CircleGeometry(7, 48),
-        new THREE.MeshStandardMaterial({ color: '#0A0C10', roughness: 0.9 }),
+        new THREE.CircleGeometry(stageRef.current ? 3.4 : 7, 48),
+        new THREE.MeshStandardMaterial({
+          color: stageRef.current ? '#0d1730' : '#0A0C10',
+          roughness: stageRef.current ? 0.35 : 0.9,
+          metalness: stageRef.current ? 0.4 : 0,
+          transparent: Boolean(stageRef.current),
+          opacity: stageRef.current ? 0.58 : 1,
+        }),
       );
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
@@ -533,6 +565,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
   // The configuration lives in the query string, so a design survives a reload, a Back
   // and a link sent to someone else. replaceState, so it adds no history entries.
   useEffect(() => {
+    if (stageRef.current) return; // design share links own the URL there
     if (!hydrated.current) return;
     if (!wroteOnce.current) {
       wroteOnce.current = true;
@@ -598,6 +631,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
         disposeObjectDeep(R.current.car);
         R.current.car = undefined;
         R.current.paintMats = [];
+        R.current.groupMats = {};
         R.current.origWheelNodes = [];
       }
       if (R.current.wheelClones) {
@@ -664,6 +698,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
       let tris = 0;
       const paintMats: import('three').MeshPhysicalMaterial[] = [];
       const interiorMats: import('three').Material[] = [];
+      const groupMats: Partial<Record<MaterialGroup, import('three').Material[]>> = {};
       const wheelNodes: import('three').Object3D[] = [];
       car.traverse((o) => {
         const m = o as import('three').Mesh;
@@ -675,12 +710,21 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
         const meshName = (m.name || '').toLowerCase();
         for (const mat of mats) {
           const n = (mat.name || '').toLowerCase();
+          /* Stage groups: recorded per model in studio-stage (the Mazda's
+             generic Material.xxx names included). A material shared by
+             several meshes is tinted once, through every mesh it paints. */
+          const group = materialGroup(model, mat.name || '');
+          if (group && group !== 'paint') {
+            const list = (groupMats[group] ??= []);
+            if (!list.includes(mat)) list.push(mat);
+          }
           /* The interior tint targets the interior material by name: the coupe ships
              Interior_Azura_Black_0, the test vehicles a material called interior. */
-          if (/interior/.test(n) || /interior/.test(meshName)) interiorMats.push(mat);
+          if (/interior/.test(n) || /interior/.test(meshName) || group === 'interior')
+            interiorMats.push(mat);
           if (/shadow/.test(n)) {
             m.visible = false; // baked shadow quad replaced by real shadows
-          } else if (/body/.test(n) && !/glass|optics/.test(n)) {
+          } else if (group === 'paint' || (/body/.test(n) && !/glass|optics/.test(n))) {
             // normalise to MeshPhysicalMaterial so clearcoat always works
             let phys = mat as import('three').MeshPhysicalMaterial;
             if (!(phys as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) {
@@ -706,7 +750,11 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
         // Some exports group the whole car under a "Wheel_" node (suv.lod*). A mesh is
         // only a wheel when its material is not a body/glass/optics material.
         const matNames = mats.map((x) => (x.name || '').toLowerCase()).join(' ');
-        if (namedLikeWheel && !/body|glass|optics/.test(matNames)) {
+        /* The Mazda names nothing: its four tyre meshes are the wheel
+           anchors (rim/hub meshes at the same corners hide with them via
+           the corner test in the wheel-swap effect). */
+        const isTyreMesh = mats.some((x) => materialGroup(model, x.name || '') === 'tyre');
+        if ((namedLikeWheel && !/body|glass|optics/.test(matNames)) || isTyreMesh) {
           wheelNodes.push(m);
         }
       });
@@ -714,6 +762,8 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.interiorMats = interiorMats;
+      R.current.groupMats = groupMats;
+      statsRef.current?.({ triangles: Math.round(tris), bytes: loaded.bytes });
       R.current.car = car;
       /* The declared box in the manifest and the model on screen are not the same
          size: the viewer normalises every model to the same longest side. Meshes only,
@@ -779,6 +829,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
 
   // ---------- paint ----------
   useEffect(() => {
+    if (stageRef.current) return; // the design stage owns paint there
     const p = PAINTS[paint];
     for (const m of R.current.paintMats) {
       m.color.set(p.color);
@@ -800,6 +851,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
      shader, and writing it unconditionally cost two recompiles per model switch — most of
      the time the 20-switch leak test spends, which timed out in CI at 180 s. */
   useEffect(() => {
+    if (stageRef.current) return; // the design stage owns the interior tint
     const colour = interiorColourAt(interiorColour);
     const wantedKey = colour?.key ?? null;
     for (const m of R.current.interiorMats) {
@@ -824,12 +876,94 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
 
   // ---------- exposure (WP46) ----------
   useEffect(() => {
+    if (stageRef.current) return; // the design stage owns exposure
     const { renderer } = R.current;
     if (!renderer) return;
     renderer.toneMappingExposure = clampExposure(exposure);
   }, [exposure, rendererReady, glEpoch]);
 
+  // ---------- design stage (approved studio) ----------
+  /* Applies the panel's design to the real model: paint colour + finish,
+     glass opacity, lamp emissive, interior/trim tints, rim/tyre shades,
+     exposure, key light and reflection intensity. Runs on every design
+     change and again after a model load (busy flips false). */
+  useEffect(() => {
+    const st = stage;
+    if (!st) return;
+    const { renderer, scene, sun, paintMats, groupMats } = R.current;
+    for (const m of paintMats) {
+      m.color.set(st.paintColor);
+      m.metalness = st.finish.metal;
+      m.roughness = st.finish.rough;
+      m.clearcoat = st.finish.clearcoat;
+      m.clearcoatRoughness = st.finish.clearcoatRough;
+      m.needsUpdate = true;
+    }
+    const tint = (
+      group: MaterialGroup,
+      color: string,
+      opts: { rough?: number; opacity?: number; emissive?: number } = {},
+    ) => {
+      for (const mat of groupMats[group] ?? []) {
+        const m = mat as import('three').MeshStandardMaterial;
+        if (opts.emissive !== undefined) {
+          if (m.emissive) {
+            m.emissive.set(color);
+            m.emissiveIntensity = opts.emissive;
+          }
+        } else if (m.color) {
+          m.color.set(color);
+        }
+        if (opts.rough !== undefined && 'roughness' in m) m.roughness = opts.rough;
+        if (opts.opacity !== undefined) {
+          m.transparent = opts.opacity < 0.99;
+          m.opacity = opts.opacity;
+        }
+        m.needsUpdate = true;
+      }
+    };
+    tint('rim', st.rimColor, { rough: st.rimRough });
+    tint('tyre', st.tyreColor, { rough: st.tyreRough });
+    tint('glass', '#10161f', { opacity: st.glassOpacity, rough: 0.08 });
+    tint('lights', st.lightsColor, { emissive: st.lightsIntensity });
+    tint('interior', st.interiorColor, { rough: 0.8 });
+    tint('grille', st.grilleColor, { rough: st.grilleRough });
+    tint('splitter', st.splitterColor, { rough: st.splitterRough });
+    tint('bumper', st.bumperColor, { rough: st.bumperRough });
+    tint('exhaust', st.exhaustColor, { rough: st.exhaustRough });
+    if (renderer) renderer.toneMappingExposure = st.lighting.exposure;
+    if (sun) {
+      sun.intensity = st.lighting.sunIntensity * st.env.sun;
+      sun.color.set(st.lighting.sunColor);
+    }
+    if (scene) {
+      scene.background = null;
+      scene.environmentIntensity = st.env.envIntensity;
+    }
+    /* Replacement-wheel clones carry their own rim material. */
+    R.current.wheelClones?.traverse((o) => {
+      const m = o as import('three').Mesh;
+      if (!m.isMesh) return;
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      for (const mat of mats) {
+        if (/rim/i.test(mat.name)) {
+          const std = mat as import('three').MeshStandardMaterial;
+          std.color.set(st.rimColor);
+          std.roughness = st.rimRough;
+          std.needsUpdate = true;
+        }
+        if (/tire|tyre/i.test(mat.name)) {
+          const std = mat as import('three').MeshStandardMaterial;
+          std.color.set(st.tyreColor);
+          std.roughness = st.tyreRough;
+          std.needsUpdate = true;
+        }
+      }
+    });
+  }, [stage, busy, rendererReady]);
+
   // ---------- wheels ----------
+  const wheelDesign = stage ? stage.wheelDesign : wheels;
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -841,44 +975,86 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
         disposeObjectDeep(R.current.wheelClones);
         R.current.wheelClones = undefined;
       }
+      for (const n of R.current.hiddenByWheelSwap ?? []) n.visible = true;
+      R.current.hiddenByWheelSwap = [];
       origWheelNodes.forEach((n) => (n.visible = true));
-      if (wheels === 'original' || origWheelNodes.length === 0) return;
+      if (wheelDesign === 'original' || origWheelNodes.length === 0) return;
       const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
       const loader = new GLTFLoader();
-      // anchors from the original wheel meshes (world space, after normalisation)
+      /* One anchor per original tyre mesh: its world centre and diameter.
+         (The old code mirrored the combined box centre, which sits at the
+         car's middle, so replacement wheels landed inside the body.) */
       car.updateMatrixWorld(true);
-      const box = new THREE.Box3();
-      origWheelNodes.forEach((n) => box.expandByObject(n));
-      const c = box.getCenter(new THREE.Vector3());
-      const diameter = box.getSize(new THREE.Vector3()).y;
-      const scale = diameter / 2 / 0.415;
-      origWheelNodes.forEach((n) => (n.visible = false));
-      const gltf = await loader.loadAsync(`/models/wheel-${wheels}.glb`);
+      const anchors = origWheelNodes.map((n) => {
+        const box = new THREE.Box3().setFromObject(n);
+        return {
+          center: box.getCenter(new THREE.Vector3()),
+          diameter: box.getSize(new THREE.Vector3()).y,
+        };
+      });
+      const diameter = Math.max(...anchors.map((a) => a.diameter));
+      if (!diameter) return;
+      const scale = diameter / 0.83; // wheel GLBs are 0.83 units across
+      /* Hide the original corner hardware (tyre, rim, hub, disc) so it does
+         not poke through the replacement wheel. */
+      const hidden: import('three').Object3D[] = [];
+      car.traverse((o) => {
+        const m = o as import('three').Mesh;
+        if (!m.isMesh || !m.visible) return;
+        const box = new THREE.Box3().setFromObject(m);
+        const c = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const atCorner = anchors.some(
+          (a) => Math.hypot(c.x - a.center.x, c.z - a.center.z) < diameter * 0.42,
+        );
+        if (atCorner && size.y < diameter * 1.15 && c.y < diameter * 1.05) {
+          m.visible = false;
+          hidden.push(m);
+        }
+      });
+      R.current.hiddenByWheelSwap = hidden;
+      const gltf = await loader.loadAsync(`/models/wheel-${wheelDesign}.glb`);
       if (cancelled) {
         disposeObjectDeep(gltf.scene);
         return;
       }
+      /* The wheel GLB's axle is +x; a car whose length runs along x (the
+         Mazda) needs the axle turned to z. */
+      const carSize = new THREE.Box3().setFromObject(car).getSize(new THREE.Vector3());
+      const axleAlongZ = carSize.x > carSize.z;
       const group = new THREE.Group();
-      // mirror the single anchor across x=0 and z=0 to get all four corners
-      for (const sx of [1, -1])
-        for (const sz of [1, -1]) {
-          const w = gltf.scene.clone(true);
-          w.scale.setScalar(scale);
-          w.position.set(c.x * sx, c.y, c.z * sz);
-          if (sx < 0) w.rotation.y = Math.PI;
-          w.traverse((o) => {
-            const m = o as import('three').Mesh;
-            if (m.isMesh) m.castShadow = true;
-          });
-          group.add(w);
-        }
+      for (const a of anchors) {
+        const w = gltf.scene.clone(true);
+        w.scale.setScalar(scale);
+        w.position.copy(a.center);
+        if (axleAlongZ) w.rotation.y = Math.PI / 2;
+        w.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (m.isMesh) m.castShadow = true;
+        });
+        group.add(w);
+      }
       R.current.wheelClones = group;
       scene.add(group);
+      /* Re-apply rim/tyre colours to the fresh clones. */
+      if (stageRef.current) {
+        const st = stageRef.current;
+        group.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (!m.isMesh) return;
+          const mats = Array.isArray(m.material) ? m.material : [m.material];
+          for (const mat of mats) {
+            const std = mat as import('three').MeshStandardMaterial;
+            if (/rim/i.test(mat.name)) std.color.set(st.rimColor);
+            if (/tire|tyre/i.test(mat.name)) std.color.set(st.tyreColor);
+          }
+        });
+      }
     })().catch((e) => console.error('wheel swap failed', e));
     return () => {
       cancelled = true;
     };
-  }, [wheels, busy]);
+  }, [wheelDesign, busy]);
 
   // ---------- HDRI environment ----------
   useEffect(() => {
@@ -902,10 +1078,17 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
       }
       tex.mapping = THREE.EquirectangularReflectionMapping;
       scene.environment = tex;
-      scene.background = tex;
-      scene.backgroundBlurriness = 0.4;
-      scene.backgroundIntensity = 0.3;
-      scene.environmentIntensity = 0.9;
+      if (stageRef.current) {
+        /* Design stage: the HDRI is reflections only; the visible backdrop
+           is the page's generated night-city scene behind the canvas. */
+        scene.background = null;
+        scene.environmentIntensity = stageRef.current.env.envIntensity;
+      } else {
+        scene.background = tex;
+        scene.backgroundBlurriness = 0.4;
+        scene.backgroundIntensity = 0.3;
+        scene.environmentIntensity = 0.9;
+      }
       R.current.envTex?.dispose();
       R.current.envTex = tex;
       setEnvError(false);
@@ -1022,14 +1205,10 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
       if (preset.kind === 'interior' && !hasInterior) return;
       setPresetCode(code);
       presetRef.current = code;
-      const b = boundsRef.current;
-      if (!b) return;
-      const cam = resolveCamera(preset, b);
-      window.dispatchEvent(
-        new CustomEvent('gap:preset', {
-          detail: { position: cam.position, target: cam.target, fov: cam.fov },
-        }),
-      );
+      /* Fit from the measured mesh box (fitCamera), not the manifest box:
+         the manifest bounds are the file's raw units, and resolving a
+         preset from them put the camera inside the normalised Mazda. */
+      fitRef.current();
     },
     [hasInterior],
   );
@@ -1142,8 +1321,13 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
       const { camera, controls } = R.current;
       const b = R.current.fitBounds ?? boundsRef.current;
       if (!camera || !controls || !b) return false;
-      const preset =
+      const found =
         DEFAULT_CAMERA_PRESETS.find((p) => p.code === code) ?? DEFAULT_CAMERA_PRESETS[0];
+      /* Preset azimuths assume the car's length runs along z. A model whose
+         length runs along x (the Mazda) needs every azimuth turned a
+         quarter, or "side" lands on the rear bumper at close range. */
+      const preset =
+        b.size[0] > b.size[2] ? { ...found, azimuthDeg: found.azimuthDeg - 90 } : found;
       const aspect = stageAspect();
       const cam = refitCamera(resolveCamera(preset, b, undefined, aspect), b, aspect);
       /* A car is bottom heavy in frame: the sills and the near wheel project below the
@@ -1285,7 +1469,7 @@ export default function StudioViewer({ labels, chrome = true, initialModel }: Pr
           })}
         </ul>
       )}
-      {!labels.storedPresets && !hasInterior && (
+      {chrome && !labels.storedPresets && !hasInterior && (
         <p id="studio-no-interior" className="note" data-no-interior="1">
           {labels.noInterior}
         </p>

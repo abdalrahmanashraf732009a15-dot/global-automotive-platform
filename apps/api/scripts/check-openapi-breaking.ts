@@ -4,7 +4,10 @@
  * ref, so the run happens after regenerating and before committing.
  *
  *   pnpm --filter @gap/api openapi
- *   pnpm --filter @gap/api openapi:breaking -- --base origin/feat/vision-phase-a
+ *   pnpm --filter @gap/api openapi:breaking --base origin/feat/vision-phase-a
+ *
+ * pnpm forwards a bare `--` separator literally instead of stripping it, so
+ * the `-- --base <ref>` form is accepted too (see src/openapi/breaking-cli-args.ts).
  *
  * Exit 0: nothing breaking, or breaking with `info.version` bumped.
  * Exit 1: a client-visible break with the version unchanged.
@@ -14,6 +17,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { OpenAPIObject } from '@nestjs/swagger';
 import { diffContracts } from '../src/openapi/breaking';
+import { parseBaseArgument } from '../src/openapi/breaking-cli-args';
 
 const FILE = 'apps/api/openapi.json';
 
@@ -23,13 +27,13 @@ const FILE = 'apps/api/openapi.json';
  */
 const EARLIER_PATHS = ['docs/api/openapi.json'];
 
-function argument(name: string): string {
-  const args = process.argv.slice(2);
-  if (args.length !== 2 || args[0] !== name || !args[1] || args[1].startsWith('--')) {
-    console.error(`usage: openapi:breaking -- --base <git-ref>`);
+function argument(): string {
+  const base = parseBaseArgument(process.argv.slice(2));
+  if (base === null) {
+    console.error(`usage: openapi:breaking --base <git-ref>`);
     process.exit(2);
   }
-  return args[1];
+  return base;
 }
 
 function atRef(ref: string): { document: OpenAPIObject; from: string } | null {
@@ -62,7 +66,7 @@ function atRef(ref: string): { document: OpenAPIObject; from: string } | null {
 }
 
 function main(): void {
-  const base = argument('--base');
+  const base = argument();
   const previous = atRef(base);
   if (!previous) {
     console.log(`no ${FILE} at ${base}: nothing to compare, this is the first publication`);

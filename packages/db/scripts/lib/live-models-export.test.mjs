@@ -968,3 +968,22 @@ test('brand total is recomputed from exported slugs and shapes refuse cleanly', 
   badAliases.models[0].aliases = {};
   assert.throws(() => validateLiveModelsExport(badAliases), /aliases must be an array/);
 });
+
+test('years and configuration counts must agree', () => {
+  const document = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', {
+    brandSlugs: ['fixture'],
+  });
+  const yearsNoConfigs = structuredClone(document);
+  yearsNoConfigs.models[0].configurations = 0;
+  yearsNoConfigs.models[0].unknownYearConfigurations = 0;
+  yearsNoConfigs.counts.configurations = 0;
+  yearsNoConfigs.counts.unknownYearConfigurations = 0;
+  assert.throws(() => validateLiveModelsExport(yearsNoConfigs), /unknown-year count invalid/);
+  const configsNoYears = structuredClone(document);
+  configsNoYears.models[0].years = [];
+  configsNoYears.models[0].unknownYearConfigurations = 0;
+  configsNoYears.counts.unknownYearConfigurations = 0;
+  configsNoYears.counts.modelYears = 0;
+  configsNoYears.counts.modelsWithYears = 0;
+  assert.throws(() => validateLiveModelsExport(configsNoYears), /unknown-year count invalid/);
+});

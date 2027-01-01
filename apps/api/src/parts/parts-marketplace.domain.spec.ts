@@ -428,3 +428,23 @@ describe('search ranking', () => {
     expect(sorted[6].priceAmount).toBe(10);
   });
 });
+
+describe('guided mounting values state components only', () => {
+  it('refuses a compatibility claim smuggled into a mounting field', () => {
+    const out = normalizeGuidedFields('shock-absorber', {
+      mountingAxle: 'أمامي يركب كورولا 2020 توافق مؤكد',
+      mountingSide: 'يمين',
+    });
+    expect(out.errors.join(' ')).toMatch(/mounting components/);
+    expect(out.values.mountingAxle).toBeUndefined();
+    expect(out.values.mountingSide).toBe('يمين');
+  });
+  it('canonicalizes English mounting components', () => {
+    expect(
+      normalizeGuidedFields('shock-absorber', {
+        mountingAxle: 'front',
+        mountingSide: 'right',
+      }).values,
+    ).toEqual({ mountingAxle: 'أمامي', mountingSide: 'يمين' });
+  });
+});

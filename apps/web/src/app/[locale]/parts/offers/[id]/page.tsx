@@ -68,7 +68,9 @@ export default async function PartOfferPage({
       ? t('trustOem')
       : level === 'reviewed'
         ? t('trustReviewed')
-        : t('trustDealerClaim');
+        : level === 'dealer_claim'
+          ? t('trustDealerClaim')
+          : t('noReviewedFitments');
   const guided = (o.guided_fields ?? {}) as Record<string, string>;
   const guidedLabels = new Map<string, string>();
   try {
@@ -201,7 +203,9 @@ export default async function PartOfferPage({
             .filter(([key]) => guidedLabels.has(key))
             .map(([key, value]) => (
               <div key={key}>
-                <dt>{guidedLabels.get(key)}</dt>
+                <dt>
+                  {guidedLabels.get(key)} ({t('trustDealerClaim')})
+                </dt>
                 <dd>{value}</dd>
               </div>
             ))}

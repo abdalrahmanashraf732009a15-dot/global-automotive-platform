@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { buildPlan, classifyRisks, RANGE } from './production-migrate-plan.mjs';
 
 // The planner is the files-only half of extending production-migrate past
-// 0053/0054. These tests pin the real 0055-0072 chain and prove the planner
+// 0053/0054. These tests pin the real 0055-0073 chain and prove the planner
 // refuses the shapes that would make a manual production dispatch unsafe:
 // a gap or duplicate in the range, a register that disagrees with the
 // files, an empty down section, and SQL the --single-transaction runner
@@ -23,7 +23,7 @@ const realPlan = () =>
     register: realRegister,
   });
 
-test('the real 0055-0072 chain plans contiguously with fingerprints', () => {
+test('the real 0055-0073 chain plans contiguously with fingerprints', () => {
   const plan = realPlan();
   assert.equal(plan.length, RANGE.to - RANGE.from + 1);
   assert.deepEqual(
@@ -78,6 +78,12 @@ test('known production risks are flagged, not hidden', () => {
   const m72 = byNumber.get('0072');
   assert.equal(m72.file, '0072_dimensions_single_category.sql');
   assert.ok(!m72.applyRisks.includes('updates-rows'));
+  // 0073 replaces fn_approve_verified only; no row is rewritten on apply.
+  const m73 = byNumber.get('0073');
+  assert.equal(m73.file, '0073_approve_verified_pending_only.sql');
+  assert.ok(m73.applyRisks.includes('replaces-function'));
+  // The UPDATE lives inside the function body; the classifier flags it.
+  assert.ok(m73.applyRisks.includes('updates-rows'));
   // No migration in the range may drop a table on the way up.
   for (const step of byNumber.values()) {
     assert.ok(!step.applyRisks.includes('drops-table'), `${step.number} drops a table on apply`);

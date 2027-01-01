@@ -58,8 +58,8 @@ test('the flags are the order: store/dealers off, workshops/contact on unless ki
   const features = read(join(SRC, 'lib/features.ts'));
   assert.match(features, /STORE:\s*false/);
   assert.match(features, /DEALERS:\s*false/);
-  assert.match(features, /WORKSHOPS:\s*envFeature\('FEATURE_WORKSHOPS'\)/);
-  assert.match(features, /CONTACT:\s*envFeature\('FEATURE_CONTACT'\)/);
+  assert.match(features, /get WORKSHOPS\(\) \{\s*return envFeature\('FEATURE_WORKSHOPS'\);/);
+  assert.match(features, /get CONTACT\(\) \{\s*return envFeature\('FEATURE_CONTACT'\);/);
 });
 
 test('the dealer page is hidden behind its flag rather than deleted', () => {

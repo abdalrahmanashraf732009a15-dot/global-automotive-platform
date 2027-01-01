@@ -48,7 +48,7 @@ interface QueueOffer {
   no_visible_number: boolean;
   dealer_name: string;
   dealer_status: string;
-  trustLevel: 'oem' | 'reviewed' | 'dealer_claim';
+  trustLevel: 'oem' | 'reviewed' | 'dealer_claim' | 'none';
   unreviewed_fitment_count?: string;
   documented_unreviewed_fitment_count?: string;
   photo_count: string;
@@ -68,6 +68,8 @@ interface Fitment {
   is_exclusion: boolean;
   trust_level: string;
   source_note?: string | null;
+  created_by_user_id?: string | null;
+  source_note_by_user_id?: string | null;
 }
 
 interface AuditRow {
@@ -613,7 +615,9 @@ export function PartsAdmin({
                                   ) : null}
                                   {o.status === 'in_review' &&
                                   f.trust_level === 'dealer_claim' &&
-                                  f.source_note ? (
+                                  f.source_note &&
+                                  f.created_by_user_id &&
+                                  f.source_note_by_user_id ? (
                                     <>
                                       {' '}
                                       <label>

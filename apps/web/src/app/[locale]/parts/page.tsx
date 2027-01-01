@@ -297,7 +297,9 @@ export default async function PartsPage({
                         ? market('trustOem')
                         : offer.trustLevel === 'reviewed'
                           ? market('trustReviewed')
-                          : market('trustDealerClaim')}
+                          : offer.trustLevel === 'dealer_claim'
+                            ? market('trustDealerClaim')
+                            : market('noReviewedFitments')}
                       {Number(offer.unreviewed_fitment_count ?? 0) > 0
                         ? ` · ${market('unreviewedFitmentsShort')}`
                         : ''}

@@ -95,6 +95,7 @@ work-package record.
 | 0070   | search active gate | search_catalog excludes inactive brands/manufacturers | in use on this branch (`0070_search_active_brand_gate.sql`); production applied level not proven from the repo; deactivating a manufacturer removes its cars from search, list, detail and facets |
 | 0071   | fitment attribution | part_fitments creator/source-note user attribution for separation of duties | in use on this branch (`0071_fitment_creator_attribution.sql`); production applied level not proven from the repo; legacy unattributed claims are not raisable until re-declared |
 | 0072   | dimensions category | car_spec_dimensions_resolution single category per field, conflict first | in use on this branch (`0072_dimensions_single_category.sql`); production applied level not proven from the repo; category counts sum to eight |
+| 0073   | approve gate | fn_approve_verified pending-only (unverified/in_review) with a non-empty reason | in use on this branch (`0073_approve_verified_pending_only.sql`); production applied level not proven from the repo; rejected/deprecated rows can no longer be resurrected to verified |
 
 In one line, as the orders state it:
 
@@ -308,3 +309,9 @@ Rollback drops only the two attribution columns.
 `car_spec_dimensions_resolution` (conflict first), so category counts sum
 to eight and `officially_complete` cannot stand beside an open conflict.
 It rewrites no row; rollback restores the 0067 view body verbatim.
+
+`0073` closes the database approval door: `fn_approve_verified` approves
+only pending rows (`unverified`/`in_review`) and requires a non-empty
+reason, matching the API rule, so a rejected or deprecated row cannot be
+resurrected to `verified` by another caller. It rewrites no row; rollback
+restores the 0023 function body verbatim.

@@ -537,7 +537,10 @@ export function validateLiveModelsExport(document, expected = {}) {
     if (
       !Number.isInteger(model.unknownYearConfigurations ?? 0) ||
       (model.unknownYearConfigurations ?? 0) < 0 ||
-      (model.unknownYearConfigurations ?? 0) > model.configurations
+      (model.unknownYearConfigurations ?? 0) > model.configurations ||
+      (model.years?.length ?? 0) > model.configurations - (model.unknownYearConfigurations ?? 0) ||
+      (model.configurations - (model.unknownYearConfigurations ?? 0) === 0) !==
+        ((model.years?.length ?? 0) === 0)
     )
       throw new Error(
         `live export unknown-year count invalid for ${model.brandSlug}/${model.modelSlug}`,

@@ -14,6 +14,8 @@ import { FEATURES } from '@/lib/features';
  * not claim the site is down while it is up, so it is noindex and unlinked
  * from navigation.
  */
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {

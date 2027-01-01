@@ -116,9 +116,13 @@ const rows = data.cars.filter((c) => c.catalogue_eligible === true);
 {
   const manufacturerBatch =
     typeof data.generated_from === 'string' && data.generated_from.startsWith('manufacturer batch');
-  const missingMarket = rows.some(
-    (c) => typeof c.market === 'string' && c.market.trim().toLowerCase() === 'missing',
-  );
+  const placeholderMarkets = new Set(['missing', 'unknown', 'n/a', 'na', 'none', 'tbd', 'pending']);
+  const badMarket = rows.find((c) => typeof c.market !== 'string' || !c.market.trim());
+  if (badMarket) {
+    console.error(`IMPORT FAILED record ${badMarket.id} states no market`);
+    process.exit(2);
+  }
+  const missingMarket = rows.some((c) => placeholderMarkets.has(c.market.trim().toLowerCase()));
   if (manufacturerBatch || missingMarket) {
     let parsedUrl;
     try {

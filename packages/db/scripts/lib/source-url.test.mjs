@@ -113,3 +113,19 @@ test('credential-shaped values and bare signed evidence refuse', () => {
   assert.equal(evidenceUrlsArePublic('read at example.com/spec'), true);
   assert.equal(evidenceUrlsArePublic('the spec.pdf states 169 hp'), true);
 });
+
+test('private IPv6 forms and prefixed bare signed evidence refuse', () => {
+  for (const url of [
+    'https://[::127.0.0.1]/spec',
+    'https://[::ffff:0:7f00:1]/spec',
+    'https://[fec0::1]/spec',
+    'https://[100::1]/spec',
+  ])
+    assert.equal(isPublicHttpsSourceUrl(url), false, url);
+  for (const evidence of [
+    'see:example.com/spec?token=abc',
+    '=example.com/spec?token=abc',
+    '<example.com/spec?token=abc>',
+  ])
+    assert.equal(evidenceUrlsArePublic(evidence), false, evidence);
+});

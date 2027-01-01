@@ -196,6 +196,12 @@ export function MyPartOffers() {
     [t('statDraft'), offers.filter((o) => o.status === 'draft').length, 'draft'],
     [t('statSold'), offers.filter((o) => o.status === 'sold').length, 'sold'],
     [t('statExpiringSoon'), expiringSoon, 'expiring'],
+    [
+      t('expiredLabel'),
+      offers.filter((o) => o.status === 'expired' || isPastWindow(o)).length,
+      'expired',
+    ],
+    [t('offerStatusSuspended'), offers.filter((o) => o.status === 'suspended').length, 'suspended'],
   ];
   const needle = search.trim().toLowerCase();
   const visibleOffers = offers
@@ -213,7 +219,7 @@ export function MyPartOffers() {
       } else if (statusFilter !== 'all' && !(offer.status === statusFilter && !isPastWindow(offer)))
         return false;
       if (!needle) return true;
-      return [offer.market_name, offer.manufacturer, offer.part_model]
+      return [offer.market_name, offer.manufacturer, offer.part_model, offer.city, offer.condition]
         .filter(Boolean)
         .some((v) => String(v).toLowerCase().includes(needle));
     })

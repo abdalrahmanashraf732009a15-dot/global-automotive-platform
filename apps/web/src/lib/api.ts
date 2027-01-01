@@ -448,7 +448,7 @@ export interface PartOfferSummary {
   dealer_slug: string | null;
   dealer_name: string;
   exact_number_match: boolean;
-  trustLevel: 'oem' | 'reviewed' | 'dealer_claim';
+  trustLevel: 'oem' | 'reviewed' | 'dealer_claim' | 'none';
   unreviewed_fitment_count?: string;
   photo_count: string;
 }

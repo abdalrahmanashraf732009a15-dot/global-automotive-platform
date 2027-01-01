@@ -204,7 +204,7 @@ test('malformed power, slugless identity and credentialed source are refused', (
   const slugless = structuredClone(batch);
   slugless.ready[0].make = '!!!';
   slugless.ready[0].model = '???';
-  assert.throws(() => convertManufacturerBatch(slugless), /no slug identity/);
+  assert.throws(() => convertManufacturerBatch(slugless), /placeholder|no slug identity/);
   const credentialed = structuredClone(batch);
   credentialed.ready[0].source_url = 'https://example.com/doc?token=abc';
   assert.throws(() => convertManufacturerBatch(credentialed), /https manufacturer document/);
@@ -558,4 +558,26 @@ test('placeholder identity and non-object ready records refuse', () => {
   const b = structuredClone(batch);
   b.ready = [null];
   assert.throws(() => convertManufacturerBatch(b), /every ready record must be an object/);
+});
+
+test('signed URLs in converted fields and placeholder identities refuse', () => {
+  for (const patch of [
+    { power: '200 hp https://example.com/spec?token=abc' },
+    { engine: '---' },
+    { engine: 'TBD' },
+    { model: 'TBD' },
+  ]) {
+    const b = structuredClone(batch);
+    b.ready = [{ ...structuredClone(b.ready[0]), ...patch }];
+    assert.throws(
+      () => convertManufacturerBatch(b),
+      /non-public URL|placeholder/,
+      JSON.stringify(patch),
+    );
+  }
+  const b = structuredClone(batch);
+  b.ready = [{ ...structuredClone(b.ready[0]), trim: 'N/A' }];
+  const car = convertManufacturerBatch(b).file.cars[0];
+  assert.equal(car.trim, null);
+  assert.ok(car.missing.includes('trim'));
 });

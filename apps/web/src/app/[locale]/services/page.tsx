@@ -14,6 +14,8 @@ import { FEATURES } from '@/lib/features';
  * supports rather than an approved-looking list. The two buttons keep the paths the
  * page has always offered.
  */
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {

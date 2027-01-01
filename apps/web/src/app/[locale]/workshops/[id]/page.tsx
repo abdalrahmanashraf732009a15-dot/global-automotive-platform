@@ -219,6 +219,25 @@ export default async function Page({
                     <p className="ws-card-place" dir="auto">
                       {[w.district, w.city].filter(Boolean).join(', ')}
                     </p>
+                    {w.services.length ? (
+                      <p className="ws-card-tags">
+                        {w.services.map((s) => (
+                          <span key={s}>{t(`service.${s}` as never)}</span>
+                        ))}
+                      </p>
+                    ) : null}
+                    {w.hours ? (
+                      <p className="ws-note" dir="auto">
+                        {w.hours}
+                      </p>
+                    ) : null}
+                    {w.phone ? (
+                      <p>
+                        <a dir="ltr" href={`tel:${w.phone}`}>
+                          {w.phone}
+                        </a>
+                      </p>
+                    ) : null}
                     <div className="ws-card-actions">
                       <Link className="btn ghost" href={`/${locale}/workshops/${w.id}`}>
                         {t('viewProfile')}

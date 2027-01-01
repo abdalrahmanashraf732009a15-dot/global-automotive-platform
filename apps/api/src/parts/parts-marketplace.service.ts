@@ -91,7 +91,7 @@ const trustRankExpr = (definitionExpr: string, extraConds = '') => `COALESCE((
           AND (e.mounting_position IS NULL OR btrim(e.mounting_position) = ''
                OR f.mounting_position IS NULL OR btrim(f.mounting_position) = ''
                OR string_to_array(regexp_replace(lower(btrim(e.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')
-                  && string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')))), 1)`;
+                  <@ string_to_array(regexp_replace(lower(btrim(f.mounting_position)), '[^[:alnum:]]+', ' ', 'g'), ' ')))), 0)`;
 
 @Injectable()
 export class PartsMarketplaceService implements OnModuleInit {
@@ -321,7 +321,14 @@ export class PartsMarketplaceService implements OnModuleInit {
     return {
       items: rows.map((r: Record<string, unknown>) => ({
         ...r,
-        trustLevel: r.trust_rank === 3 ? 'oem' : r.trust_rank === 2 ? 'reviewed' : 'dealer_claim',
+        trustLevel:
+          r.trust_rank === 3
+            ? 'oem'
+            : r.trust_rank === 2
+              ? 'reviewed'
+              : r.trust_rank === 1
+                ? 'dealer_claim'
+                : 'none',
       })),
       total: rows.length ? Number((rows[0] as Record<string, unknown>).total_count) : 0,
       take,
@@ -407,7 +414,14 @@ export class PartsMarketplaceService implements OnModuleInit {
       photos,
       otherOffersForSamePart: siblings.map((r: Record<string, unknown>) => ({
         ...r,
-        trustLevel: r.trust_rank === 3 ? 'oem' : r.trust_rank === 2 ? 'reviewed' : 'dealer_claim',
+        trustLevel:
+          r.trust_rank === 3
+            ? 'oem'
+            : r.trust_rank === 2
+              ? 'reviewed'
+              : r.trust_rank === 1
+                ? 'dealer_claim'
+                : 'none',
       })),
     };
   }
@@ -442,7 +456,14 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
     const offers = rows.map((r: Record<string, unknown>) => ({
       ...r,
-      trustLevel: r.trust_rank === 3 ? 'oem' : r.trust_rank === 2 ? 'reviewed' : 'dealer_claim',
+      trustLevel:
+        r.trust_rank === 3
+          ? 'oem'
+          : r.trust_rank === 2
+            ? 'reviewed'
+            : r.trust_rank === 1
+              ? 'dealer_claim'
+              : 'none',
     }));
     return { dealer, offers, offerCount: offers.length };
   }
@@ -1061,7 +1082,9 @@ export class PartsMarketplaceService implements OnModuleInit {
               (SELECT count(*) FROM part_fitments f
                 WHERE f.definition_id = d.id AND NOT f.is_reference_only
                   AND f.trust_level = 'dealer_claim'
-                  AND f.source_note IS NOT NULL AND btrim(f.source_note) <> '')
+                  AND f.source_note IS NOT NULL AND btrim(f.source_note) <> ''
+                  AND f.created_by_user_id IS NOT NULL
+                  AND f.source_note_by_user_id IS NOT NULL)
                 AS documented_unreviewed_fitment_count,
               COALESCE((SELECT json_agg(json_build_object('kind', ph.kind, 'url', ph.url)
                                         ORDER BY ph.sort_order)
@@ -1076,7 +1099,14 @@ export class PartsMarketplaceService implements OnModuleInit {
     );
     return rows.map((r: Record<string, unknown>) => ({
       ...r,
-      trustLevel: r.trust_rank === 3 ? 'oem' : r.trust_rank === 2 ? 'reviewed' : 'dealer_claim',
+      trustLevel:
+        r.trust_rank === 3
+          ? 'oem'
+          : r.trust_rank === 2
+            ? 'reviewed'
+            : r.trust_rank === 1
+              ? 'dealer_claim'
+              : 'none',
     }));
   }
 
@@ -1109,7 +1139,8 @@ export class PartsMarketplaceService implements OnModuleInit {
     const [fitments, photos] = await Promise.all([
       this.db.query(
         `SELECT id, car_brand, car_model, year_from, year_to, generation, engine, trim,
-                mounting_position, is_exclusion, trust_level, source_note
+                mounting_position, is_exclusion, trust_level, source_note,
+                created_by_user_id, source_note_by_user_id
            FROM part_fitments
           WHERE definition_id = $1 AND NOT is_reference_only
           ORDER BY is_exclusion, car_brand, car_model`,

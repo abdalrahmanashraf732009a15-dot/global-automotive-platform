@@ -314,7 +314,12 @@ function convertRecord(record, batch) {
       .trim()
       .toLowerCase()
       .replace(/[^a-z]+/g, '');
-    if (['unknown', 'missing', 'na', 'none', 'engine', 'model', 'make'].includes(folded)) {
+    if (
+      !folded ||
+      ['unknown', 'missing', 'na', 'none', 'tbd', 'pending', 'engine', 'model', 'make'].includes(
+        folded,
+      )
+    ) {
       throw new Error(
         `manufacturer batch: ready record ${record.make} ${record.model} states placeholder ${field} ` +
           `«${record[field]}»; the gate refuses it`,
@@ -340,7 +345,10 @@ function convertRecord(record, batch) {
   const trim =
     typeof record.trim === 'string' &&
     record.trim.trim() &&
-    !['missing', 'unknown'].includes(record.trim.trim().toLowerCase())
+    !['missing', 'unknown', 'tbd', 'pending', 'n/a', 'na', 'none', '---'].includes(
+      record.trim.trim().toLowerCase(),
+    ) &&
+    /[\p{L}\p{N}]/u.test(record.trim)
       ? record.trim.trim()
       : null;
   const id = slug([record.make, record.model, trim, record.year].filter(Boolean).join('-'));
@@ -355,7 +363,7 @@ function convertRecord(record, batch) {
   missing.push('torque_nm');
 
   const powerField = power.power_kw != null ? 'power_kw' : 'power_hp';
-  return {
+  const row = {
     id,
     make: record.make,
     model: record.model,
@@ -408,6 +416,12 @@ function convertRecord(record, batch) {
     missing,
     catalogue_eligible: true,
   };
+  if (!evidenceUrlsArePublic(JSON.stringify(row))) {
+    throw new Error(
+      `manufacturer batch: ready record ${record.make} ${record.model} carries a non-public URL in its converted fields; the gate refuses it`,
+    );
+  }
+  return row;
 }
 
 /**

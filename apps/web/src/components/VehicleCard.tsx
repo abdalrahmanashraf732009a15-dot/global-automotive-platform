@@ -6,6 +6,7 @@ import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { ASSET_CARS } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
 import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
+import { studioModelForBody } from '@/lib/car-actions';
 
 /**
  * One car in a grid, as the catalogue draws it.
@@ -32,6 +33,7 @@ export function VehicleCard({
 }) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
+  const vision = useTranslations('vision');
   /* The card prints the site's word for the body style, not the record's own value
      (import fix §4); a Latin acronym is isolated so an Arabic paragraph keeps it
      left-to-right. */
@@ -39,6 +41,11 @@ export function VehicleCard({
      card resolves it with the `ui` translator it already holds, so the label module imports
      no catalogue. */
   const body = resolveSpecLabel(specLabel('body', v.bodyStyle, locale === 'ar' ? 'ar' : 'en'), ui);
+  const fuel = resolveSpecLabel(specLabel('fuel', v.fuelType, locale === 'ar' ? 'ar' : 'en'), ui);
+  const transmission = resolveSpecLabel(
+    specLabel('transmission', v.transmission, locale === 'ar' ? 'ar' : 'en'),
+    ui,
+  );
   const bodyText = body?.text ?? null;
   const bodyLtr = body?.ltr === true;
   return (
@@ -88,6 +95,12 @@ export function VehicleCard({
         <p className="vc-by">
           <bdi>{t('byMaker', { make: v.make })}</bdi>
           <span dir="ltr">{v.year ?? '—'}</span>
+          {v.trim ? (
+            <>
+              {' · '}
+              <bdi>{v.trim}</bdi>
+            </>
+          ) : null}
         </p>
         {/* Numbers carrying Latin units are isolated runs: inside the Arabic page
             the surrounding direction used to reorder them, so "150 HP" read "HP
@@ -110,10 +123,30 @@ export function VehicleCard({
               {v.displacementCc == null ? '—' : `${v.displacementCc} ${ui('unitCc')}`}
             </bdi>
           </li>
+          {fuel?.text ? (
+            <li>
+              <bdi>{fuel.ltr ? `\u2066${fuel.text}\u2069` : fuel.text}</bdi>
+            </li>
+          ) : null}
+          {transmission?.text ? (
+            <li>
+              <bdi>{transmission.ltr ? `\u2066${transmission.text}\u2069` : transmission.text}</bdi>
+            </li>
+          ) : v.transmission ? (
+            <li>
+              <bdi dir="auto">{v.transmission}</bdi>
+            </li>
+          ) : null}
         </ul>
         <div className="vc-buy">
           <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
             {ui('viewDetails')}
+          </Link>
+          <Link
+            className="btn ghost vc-studio"
+            href={`/${locale}/studio?car=${studioModelForBody(v.bodyStyle)}`}
+          >
+            {vision('navStudio3d')}
           </Link>
           {compare ? (
             <button

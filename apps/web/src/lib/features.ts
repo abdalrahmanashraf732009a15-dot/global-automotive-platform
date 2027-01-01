@@ -19,9 +19,13 @@ export const FEATURES = {
   /** The dealer directory and "contact dealer": off. */
   DEALERS: false,
   /** Service centres: on. */
-  WORKSHOPS: envFeature('FEATURE_WORKSHOPS'),
+  get WORKSHOPS() {
+    return envFeature('FEATURE_WORKSHOPS');
+  },
   /** The general contact form: on. */
-  CONTACT: envFeature('FEATURE_CONTACT'),
+  get CONTACT() {
+    return envFeature('FEATURE_CONTACT');
+  },
   /**
    * The market browser. Off because the site publishes one market (Egypt, order
    * 060 WP55): a page whose whole subject is choosing between markets has nothing

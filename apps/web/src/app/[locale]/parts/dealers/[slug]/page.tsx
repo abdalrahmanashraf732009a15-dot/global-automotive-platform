@@ -63,7 +63,9 @@ export default async function PartDealerPage({
       ? t('trustOem')
       : level === 'reviewed'
         ? t('trustReviewed')
-        : t('trustDealerClaim');
+        : level === 'dealer_claim'
+          ? t('trustDealerClaim')
+          : t('noReviewedFitments');
 
   return (
     <PageShell>
@@ -102,7 +104,11 @@ export default async function PartDealerPage({
           {page.offers.map((offer, i) => (
             <li className="market-offer-card" key={i}>
               {s(offer.photo_url) ? (
-                <img src={photoDisplayUrl(String(offer.photo_url))} alt="" loading="lazy" />
+                <img
+                  src={photoDisplayUrl(String(offer.photo_url))}
+                  alt={s(offer.market_name) ?? ''}
+                  loading="lazy"
+                />
               ) : null}
               <Link href={`/${locale}/parts/offers/${s(offer.id)}`}>{s(offer.market_name)}</Link>
               <p>

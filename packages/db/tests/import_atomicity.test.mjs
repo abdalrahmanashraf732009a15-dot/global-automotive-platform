@@ -143,7 +143,7 @@ function record(id, make, model, overrides = {}) {
     price: 30000,
     dimensions_mm: { length: 4500 },
     image: null,
-    sources: { 'engine.displacement_cc': 'https://example.invalid/spec.pdf' },
+    sources: { 'engine.displacement_cc': 'https://example.com/spec.pdf' },
     catalogue_eligible: true,
     ...overrides,
   };

@@ -78,6 +78,11 @@ function isPrivateHost(hostname) {
       g.every((n) => n === 0) || // :: unspecified
       (g.slice(0, 7).every((n) => n === 0) && g[7] === 1) || // ::1 loopback
       (g[0] & 0xfe00) === 0xfc00 || // fc00::/7 unique-local
+      (g[0] & 0xffc0) === 0xfec0 || // fec0::/10 site-local (deprecated)
+      (g[0] === 0x0100 && (g[1] & 0xffc0) === 0) || // 100::/64 discard-only
+      (g.slice(0, 6).every((n) => n === 0) && embeddedV4()) || // ::a.b.c.d compatible
+      (g.slice(0, 5).every((n) => n === 0) && g[5] === 0 && embeddedV4()) ||
+      (g.slice(0, 4).every((n) => n === 0) && g[4] === 0xffff && g[5] === 0 && embeddedV4()) || // translated
       (g[0] & 0xffc0) === 0xfe80 || // fe80::/10 link-local
       (g[0] & 0xff00) === 0xff00 || // ff00::/8 multicast
       (g[0] === 0x2001 && g[1] === 0x0db8) || // documentation
@@ -187,10 +192,10 @@ export function evidenceUrlsArePublic(value) {
      leak as the www spelling), with an optional port. */
   const bareUrls =
     value.match(
-      /(?:^|[\s"'(])((?:\/\/)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?::\d+)?(?:[/?#][^\s"'<>]*)?)/gi,
+      /(?<![A-Za-z0-9.-])((?:\/\/)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?::\d+)?(?:[/?#][^\s"'<>]*)?)/gi,
     ) ?? [];
   for (const raw of bareUrls) {
-    const candidate = raw.replace(/^[\s"'(]+/, '').replace(/[),.;]+$/, '');
+    const candidate = raw.replace(/[),.;]+$/, '');
     if (urls.some((url) => url.includes(candidate.replace(/^\/\//, '')))) continue;
     if (!isPublicHttpsSourceUrl(`https://${candidate.replace(/^\/\//, '')}`)) return false;
   }

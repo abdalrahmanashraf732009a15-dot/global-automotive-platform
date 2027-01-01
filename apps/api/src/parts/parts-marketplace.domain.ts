@@ -396,6 +396,29 @@ export const GUIDED_FIELD_VALUE_MAX = 120;
  * blank values dropped, and overlong values refused rather than truncated
  * into a different fact.
  */
+
+const MOUNTING_TOKENS = new Set([
+  'امامي',
+  'خلفي',
+  'يمين',
+  'شمال',
+  'يسار',
+  'و',
+  'front',
+  'rear',
+  'right',
+  'left',
+  'and',
+]);
+function canonicalMountingValue(key: string, value: string): string | null {
+  const tokens = normalizeText(value).split(/\s+/).filter(Boolean);
+  if (!tokens.length || tokens.some((token) => !MOUNTING_TOKENS.has(token))) return null;
+  const components = mountingComponents(value);
+  if (key === 'mountingAxle') return components.axle;
+  if (key === 'mountingSide') return components.side;
+  return [components.axle, components.side].filter(Boolean).join(' ') || null;
+}
+
 export function normalizeGuidedFields(
   partTypeCode: string,
   input: Record<string, unknown> | null | undefined,
@@ -421,6 +444,10 @@ export function normalizeGuidedFields(
         errors.push('guided field mountingPosition is too long');
         continue;
       }
+      if (!canonicalMountingValue('mountingPosition', value)) {
+        errors.push('guided field mountingPosition must state only its mounting components');
+        continue;
+      }
       legacyMounting = value;
       continue;
     }
@@ -438,7 +465,17 @@ export function normalizeGuidedFields(
       errors.push(`guided field ${key} is too long`);
       continue;
     }
-    values[key] = value;
+    const field = type?.guidedFields.find((g) => g.key === key);
+    if (field?.mounting) {
+      const canonical = canonicalMountingValue(key, value);
+      if (!canonical) {
+        errors.push(`guided field ${key} must state only its mounting components`);
+        continue;
+      }
+      values[key] = canonical;
+    } else {
+      values[key] = value;
+    }
   }
   if (legacyMounting && type) {
     const components = mountingComponents(legacyMounting);

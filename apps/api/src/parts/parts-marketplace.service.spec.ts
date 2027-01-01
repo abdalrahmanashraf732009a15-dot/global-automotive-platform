@@ -585,6 +585,7 @@ describe('admin parts queue (واجهة إدارة قطع): state/trust filters,
       () => [
         { id: 'offer-1', status: 'in_review', trust_rank: 1 },
         { id: 'offer-2', status: 'in_review', trust_rank: 3 },
+        { id: 'offer-3', status: 'in_review', trust_rank: 0 },
       ],
     ]);
     const svc = new PartsMarketplaceService(db);
@@ -592,7 +593,8 @@ describe('admin parts queue (واجهة إدارة قطع): state/trust filters,
     expect(calls[0].params).toEqual(['in_review', null]);
     expect(calls[0].sql).toContain('o.status');
     expect(calls[0].sql).toContain('NOT f.is_reference_only');
-    expect(out.map((r) => r.trustLevel)).toEqual(['dealer_claim', 'oem']);
+    expect(out.map((r) => r.trustLevel)).toEqual(['dealer_claim', 'oem', 'none']);
+    expect(calls[0].sql).toContain('<@ string_to_array');
   });
 
   it('filters by any state (اتباعت = sold) and by trust', async () => {

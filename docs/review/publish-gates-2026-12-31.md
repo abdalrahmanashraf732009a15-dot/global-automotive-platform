@@ -987,3 +987,37 @@ disposition, visual/moderation preview, the actual 595 export, partial
 designs 09/10/15, absent designs 02/13, newsletter ownership proof, and
 reviewer merge/publish approval. No batch 184, no pending-ten import, no
 merge/publish.
+
+Next batch (after `ec0021a0`): trust derivation now has an explicit
+`none` state — an offer whose only reviewed claim is vetoed by a reviewed
+exclusion, with no dealer claim, no longer wears the «غير مراجع — ادعاء
+تاجر» badge, and the admin dealer_claim filter requires an actual claim.
+The mounting veto uses token containment, matching the buyer filter, so a
+front-left claim is not vetoed by a front-right exclusion. Guided mounting
+values state only their axle/side components (a compatibility claim
+smuggled into a mounting field refuses), and guided fields on the offer
+page are labelled dealer claim like description/notes. Migration `0073`
+closes the database approval door: `fn_approve_verified` approves pending
+rows only (`unverified`/`in_review`) with a non-empty reason, so
+rejected/deprecated rows cannot be resurrected to verified. Admin fitment
+raise checkboxes disable for unattributed claims. Source gates refuse
+private IPv6 compatible/translated/site-local/discard forms and bare
+signed evidence after any prefix; manufacturer conversion scans every
+converted field for non-public URLs and refuses placeholder identities
+(`---`, `TBD`), trim placeholders fold to missing; the importer treats
+placeholder markets as declared absence under the loopback gate and
+refuses empty markets; the 595 validator requires years/configuration
+counts to agree. Workshop/contact kill switches read per request and
+services/maintenance are dynamic. Approved designs: catalogue cards show
+trim/fuel/transmission from the record and a 3D Studio entry (01),
+my-offers stats include expired/suspended and search covers city/condition
+(03), workshop related cards show services/hours/phone when stated (06),
+dealer offer images carry the market name as alt (07), offline page links
+home/cars in both languages with one h1 (12). Unreviewed compatibility
+still never displays as confirmed and never satisfies the buyer car
+filter, approval, completeness, or ranking. Still open: exact-head CI,
+publishing settings and client-IP edge behaviour, production facts,
+migrations 0055-0073, GLB disposition, visual/moderation preview, the
+actual 595 export, partial designs 09/10/15, absent designs 02/13,
+newsletter ownership proof, and reviewer merge/publish approval. No batch
+184, no pending-ten import, no merge/publish.

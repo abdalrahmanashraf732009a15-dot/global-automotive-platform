@@ -770,7 +770,8 @@
       "trust": {
         "oem": "OEM-backed",
         "reviewed": "Reviewed",
-        "dealer_claim": "Unreviewed — dealer claim"
+        "dealer_claim": "Unreviewed — dealer claim",
+        "none": "No reviewed compatibility shown"
       },
       "dealerStatus": {
         "pending": "Dealer awaiting approval",

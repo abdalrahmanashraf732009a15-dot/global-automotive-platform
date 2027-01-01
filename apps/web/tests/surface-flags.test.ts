@@ -263,15 +263,26 @@ test('garage deep link carries the exact configuration and capped picker text', 
 
 test('sign-up entry points are drawn only while registration is open', () => {
   const layout = readFileSync(new URL('../src/app/[locale]/layout.tsx', import.meta.url), 'utf8');
-  assert.match(layout, /const registrationOpen = publicRegistrationOpen\(\);/);
-  assert.ok(
-    layout.indexOf('...(registrationOpen ?') < layout.indexOf('href: `/${locale}/sign-up`'),
-    'mobile sign-up link is inside the registration-open branch',
+  /* The layout is static: registration state must arrive per request
+     (SurfaceGate), never baked from a preview build into production HTML. */
+  assert.doesNotMatch(layout, /publicRegistrationOpen\(\)/);
+  assert.match(layout, /<RegistrationHeaderLink /);
+  assert.match(layout, /registrationLink=\{\{ href: `\/\$\{locale\}\/sign-up`/);
+  const gate = readFileSync(new URL('../src/components/SurfaceGate.tsx', import.meta.url), 'utf8');
+  assert.match(gate, /registrationOpen: false/);
+  assert.match(gate, /if \(!registrationOpen\) return null;/);
+  const stateRoute = readFileSync(
+    new URL('../src/app/api/surface-state/route.ts', import.meta.url),
+    'utf8',
   );
-  assert.ok(
-    layout.indexOf('{registrationOpen ? (') < layout.lastIndexOf('href={`/${locale}/sign-up`}'),
-    'desktop sign-up link is inside the registration-open branch',
+  assert.match(stateRoute, /force-dynamic/);
+  assert.match(stateRoute, /no-store/);
+  const carPage = readFileSync(
+    new URL('../src/app/[locale]/cars/[id]/page.tsx', import.meta.url),
+    'utf8',
   );
+  assert.doesNotMatch(carPage, /surfaceOpen\('garage'\)/);
+  assert.match(carPage, /<GarageGate\s/);
 
   const signIn = readFileSync(
     new URL('../src/app/[locale]/sign-in/SignInCard.tsx', import.meta.url),

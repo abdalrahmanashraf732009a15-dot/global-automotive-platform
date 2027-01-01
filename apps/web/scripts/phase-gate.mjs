@@ -30,7 +30,10 @@ export function assertPhaseGate(env = process.env) {
     }
   };
 
-  const rawPhase = (env.GAP_PHASE ?? '').trim();
+  /* Case-insensitive like surface flags: `VERCEL_ENV=Preview` must meet
+     the same preview isolation, not slip past it into production rules. */
+  const rawPhase = (env.GAP_PHASE ?? '').trim().toLowerCase();
+  const vercelEnv = (env.VERCEL_ENV ?? '').trim().toLowerCase();
   const phase = rawPhase === '' ? 'private' : rawPhase;
   const confirmed = (env.GAP_LICENSED_ASSETS_CONFIRMED ?? '').toLowerCase();
   // The API splits WEB_ORIGIN on commas (apps/api/src/config/env.ts), so the web mirror has
@@ -62,14 +65,14 @@ export function assertPhaseGate(env = process.env) {
   // Mirror of the API rule: a Vercel production deployment is the public site, so it
   // must state GAP_PHASE=public (with the licensed-assets flag checked below). Running
   // it as private would serve the placeholder-asset site publicly by env labelling.
-  if ((env.VERCEL_ENV ?? '').trim() === 'production' && phase !== 'public') {
+  if (vercelEnv === 'production' && phase !== 'public') {
     throw new Error(
       `phase gate: VERCEL_ENV=production requires GAP_PHASE=public (got "${phase}"). ` +
         'A production deployment must not run under private or preview rules.',
     );
   }
 
-  if ((env.VERCEL_ENV ?? '').trim() === 'preview' && phase !== 'preview') {
+  if (vercelEnv === 'preview' && phase !== 'preview') {
     throw new Error(
       `phase gate: VERCEL_ENV=preview requires GAP_PHASE=preview (got "${phase}"). ` +
         'A preview deployment must not run under private or public rules; set GAP_PHASE=preview there.',
@@ -85,7 +88,6 @@ export function assertPhaseGate(env = process.env) {
     const fail = (message) => {
       throw new Error(message);
     };
-    const vercelEnv = (env.VERCEL_ENV ?? '').trim();
     if (vercelEnv !== 'preview') {
       fail(
         'phase gate: GAP_PHASE=preview is refused here. This mode exists for a Vercel preview ' +
@@ -120,7 +122,7 @@ export function assertPhaseGate(env = process.env) {
     }
     return `phase gate: ok (GAP_PHASE=preview, origin ${given}, noindex on)`;
   } else if (phase === 'public') {
-    if ((env.VERCEL_ENV ?? '').trim() === 'preview') {
+    if (vercelEnv === 'preview') {
       throw new Error(
         'phase gate: GAP_PHASE=public is refused on a Vercel preview deployment (VERCEL_ENV=preview). ' +
           'A preview is not the public site; use GAP_PHASE=preview there.',

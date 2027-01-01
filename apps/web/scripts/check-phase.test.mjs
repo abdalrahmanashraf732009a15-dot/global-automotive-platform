@@ -270,6 +270,25 @@ test('preview deployment refuses GAP_PHASE=private even with a localhost origin'
   assert.match(r.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview \(got "private"\)/);
 });
 
+test('deployment declarations are case-insensitive like surface flags', () => {
+  const refused = run({
+    VERCEL_ENV: 'Preview',
+    GAP_PHASE: 'private',
+    PUBLIC_REGISTRATION: 'open',
+    WEB_ORIGIN: 'http://localhost:3000',
+    NODE_ENV: 'production',
+  });
+  assert.equal(refused.code, 1);
+  assert.match(refused.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview/);
+  const ok = run({
+    VERCEL_ENV: 'PREVIEW',
+    GAP_PHASE: ' Preview ',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: PREVIEW_ORIGIN,
+  });
+  assert.equal(ok.code, 0, ok.stderr);
+});
+
 test('build and start run the phase gate explicitly (pnpm skips pre/post scripts)', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.match(

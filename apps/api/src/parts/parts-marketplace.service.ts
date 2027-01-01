@@ -716,18 +716,25 @@ export class PartsMarketplaceService implements OnModuleInit {
               LIMIT 1
            ), updated AS (
              UPDATE part_fitments f
-                SET source_note = $11, updated_at = now()
+                SET source_note = $11, source_note_by_user_id = $13,
+                    created_by_user_id = COALESCE(f.created_by_user_id, $13),
+                    updated_at = now()
                FROM existing e
               WHERE f.id = e.id AND e.trust_level = 'dealer_claim' AND $12::boolean
-                AND (f.source_note IS NULL OR btrim(f.source_note) = '')
+                /* Fill an empty source, or re-declare an unattributed legacy
+                   claim (adopting its attribution); never overwrite another
+                   dealer's attributed source note. */
+                AND ((f.source_note IS NULL OR btrim(f.source_note) = '')
+                     OR f.created_by_user_id IS NULL
+                     OR f.source_note_by_user_id IS NULL)
                 AND $11::text IS NOT NULL AND btrim($11::text) <> ''
              RETURNING f.id
            )
            INSERT INTO part_fitments
              (definition_id, car_brand, car_model, year_from, year_to, generation,
               engine, trim, mounting_position, is_exclusion, trust_level,
-              is_reference_only, source_note)
-           SELECT $1,$2::varchar,$3::varchar,$4::smallint,$5::smallint,$6::varchar,$7::varchar,$8::varchar,$9::varchar,$10::boolean,'dealer_claim',false,CASE WHEN $12::boolean THEN NULLIF(btrim($11::text),'') ELSE NULL END
+              is_reference_only, source_note, created_by_user_id, source_note_by_user_id)
+           SELECT $1,$2::varchar,$3::varchar,$4::smallint,$5::smallint,$6::varchar,$7::varchar,$8::varchar,$9::varchar,$10::boolean,'dealer_claim',false,CASE WHEN $12::boolean THEN NULLIF(btrim($11::text),'') ELSE NULL END,$13::uuid,CASE WHEN $12::boolean AND NULLIF(btrim($11::text),'') IS NOT NULL THEN $13::uuid ELSE NULL END
             WHERE NOT EXISTS (SELECT 1 FROM existing)`,
           [
             definitionId,
@@ -744,6 +751,7 @@ export class PartsMarketplaceService implements OnModuleInit {
             Boolean(fit.isExclusion),
             fit.sourceNote?.trim() || null,
             seller.status === 'approved',
+            userId,
           ],
         );
       }
@@ -1266,8 +1274,16 @@ export class PartsMarketplaceService implements OnModuleInit {
                   AND NOT is_reference_only
                   AND trust_level = 'dealer_claim'
                   AND source_note IS NOT NULL AND btrim(source_note) <> ''
+                  /* Separation of duties on the shared definition: the
+                     reviewer cannot raise a claim they declared or whose
+                     source note they wrote, and unattributed legacy claims
+                     wait for re-declaration by another dealer. */
+                  AND created_by_user_id IS NOT NULL
+                  AND created_by_user_id <> $4::uuid
+                  AND source_note_by_user_id IS NOT NULL
+                  AND source_note_by_user_id <> $4::uuid
                   AND (NOT is_exclusion OR NOT (id = ANY($3::uuid[])))`,
-              [offer.definition_id, reviewedFitmentIds, oemFitmentIds],
+              [offer.definition_id, reviewedFitmentIds, oemFitmentIds, reviewerId],
             )
           ).rows;
           if (eligible.length !== reviewedFitmentIds.length) {
@@ -1302,7 +1318,9 @@ export class PartsMarketplaceService implements OnModuleInit {
               WHERE definition_id = $1 AND id = ANY($2::uuid[])
                 AND NOT is_reference_only
                 AND trust_level = 'dealer_claim'
-                AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
+                AND source_note IS NOT NULL AND btrim(source_note) <> ''
+                AND created_by_user_id IS NOT NULL AND created_by_user_id <> $3::uuid
+                AND source_note_by_user_id IS NOT NULL AND source_note_by_user_id <> $3::uuid`,
             [offer.definition_id, reviewedOnlyIds, reviewerId],
           );
           upgradedCount += upgraded.rowCount ?? 0;
@@ -1315,7 +1333,9 @@ export class PartsMarketplaceService implements OnModuleInit {
               WHERE definition_id = $1 AND id = ANY($2::uuid[])
                 AND NOT is_reference_only AND NOT is_exclusion
                 AND trust_level = 'dealer_claim'
-                AND source_note IS NOT NULL AND btrim(source_note) <> ''`,
+                AND source_note IS NOT NULL AND btrim(source_note) <> ''
+                AND created_by_user_id IS NOT NULL AND created_by_user_id <> $3::uuid
+                AND source_note_by_user_id IS NOT NULL AND source_note_by_user_id <> $3::uuid`,
             [offer.definition_id, oemFitmentIds, reviewerId],
           );
           upgradedCount += upgraded.rowCount ?? 0;

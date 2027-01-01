@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 export interface SearchSuggestion {
   value: string;
   label: string;
-  group: 'make' | 'model';
+  group: 'make' | 'model' | 'recent';
 }
 
 function fold(value: string): string {
@@ -50,6 +50,8 @@ export function SearchAutocomplete({
   suggestions,
   makeLabel,
   modelLabel,
+  recentLabel,
+  clearLabel,
 }: {
   id: string;
   name?: string;
@@ -60,6 +62,8 @@ export function SearchAutocomplete({
   suggestions: SearchSuggestion[];
   makeLabel: string;
   modelLabel: string;
+  recentLabel: string;
+  clearLabel: string;
 }) {
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const listId = `${id}-listbox-${reactId}`;
@@ -68,12 +72,57 @@ export function SearchAutocomplete({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [hydrated, setHydrated] = useState(false);
+  /* Design 11 recent searches: local only, the visitor's own past queries,
+     shown on an empty field with a clear action. Nothing leaves the device. */
+  const [recent, setRecent] = useState<string[]>([]);
 
-  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    setHydrated(true);
+    try {
+      const stored = JSON.parse(localStorage.getItem('vision-recent-searches') ?? '[]');
+      if (Array.isArray(stored))
+        setRecent(stored.filter((v) => typeof v === 'string' && v.trim()).slice(0, 6));
+    } catch {
+      /* storage unavailable: no recent list, search still works */
+    }
+  }, []);
+
+  function remember(query: string) {
+    const clean = query.trim().slice(0, 64);
+    if (!clean) return;
+    setRecent((prev) => {
+      const next = [clean, ...prev.filter((v) => fold(v) !== fold(clean))].slice(0, 6);
+      try {
+        localStorage.setItem('vision-recent-searches', JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }
+
+  function clearRecent() {
+    setRecent([]);
+    try {
+      localStorage.removeItem('vision-recent-searches');
+    } catch {
+      /* ignore */
+    }
+  }
+
+  /* A plain form submit (button or Enter) is a search too. */
+  useEffect(() => {
+    const form = inputRef.current?.form;
+    if (!form) return;
+    const onSubmit = () => remember(inputRef.current?.value ?? '');
+    form.addEventListener('submit', onSubmit);
+    return () => form.removeEventListener('submit', onSubmit);
+  }, [hydrated]);
 
   const matches = useMemo(() => {
     const needle = fold(value);
-    if (!needle) return [];
+    if (!needle)
+      return recent.map((query) => ({ value: query, label: query, group: 'recent' as const }));
     const ranked = suggestions
       .map((suggestion, index) => {
         const haystack = fold(`${suggestion.value} ${suggestion.label}`);
@@ -94,11 +143,12 @@ export function SearchAutocomplete({
     const makes = ranked.filter((s) => s.group === 'make').slice(0, 4);
     const models = ranked.filter((s) => s.group === 'model').slice(0, 6);
     return [...makes, ...models];
-  }, [suggestions, value]);
+  }, [suggestions, value, recent]);
 
   const visible = open && matches.length > 0;
 
   function choose(suggestion: SearchSuggestion) {
+    remember(suggestion.value);
     setValue(suggestion.value);
     setOpen(false);
     setActive(-1);
@@ -170,7 +220,7 @@ export function SearchAutocomplete({
       ) : null}
       {visible ? (
         <span className="search-suggestions" id={listId} role="listbox">
-          {(['make', 'model'] as const).map((group) => {
+          {(['recent', 'make', 'model'] as const).map((group) => {
             const rows = matches
               .map((suggestion, index) => ({ suggestion, index }))
               .filter((row) => row.suggestion.group === group);
@@ -180,11 +230,23 @@ export function SearchAutocomplete({
                 className="search-suggestion-group"
                 key={group}
                 role="group"
-                aria-label={group === 'make' ? makeLabel : modelLabel}
+                aria-label={
+                  group === 'make' ? makeLabel : group === 'model' ? modelLabel : recentLabel
+                }
               >
                 <span className="search-suggestion-heading" aria-hidden="true">
-                  {group === 'make' ? makeLabel : modelLabel}
+                  {group === 'make' ? makeLabel : group === 'model' ? modelLabel : recentLabel}
                 </span>
+                {group === 'recent' ? (
+                  <button
+                    type="button"
+                    className="search-suggestion-clear"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={clearRecent}
+                  >
+                    {clearLabel}
+                  </button>
+                ) : null}
                 {rows.map(({ suggestion, index }) => (
                   <button
                     key={`${group}-${suggestion.value}`}

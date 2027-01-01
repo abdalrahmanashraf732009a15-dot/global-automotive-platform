@@ -21,7 +21,7 @@ function present(value: string | undefined): boolean {
 }
 
 export function resolveDisplayDbUrl(env: Record<string, string | undefined>): DisplayDbUrlDecision {
-  const previewDeployment = (env.VERCEL_ENV ?? '').trim() === 'preview';
+  const previewDeployment = (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'preview';
   const productionUrl = env.DATABASE_URL;
   const previewUrl = env.PREVIEW_DATABASE_URL;
 

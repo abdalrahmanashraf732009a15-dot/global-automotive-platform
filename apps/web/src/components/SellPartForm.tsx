@@ -154,6 +154,8 @@ export function SellPartForm({
       for (const key of [
         'dealerName',
         'dealerCity',
+        'dealerPhone',
+        'dealerWhatsapp',
         'marketName',
         'manufacturer',
         'partModel',
@@ -176,6 +178,11 @@ export function SellPartForm({
         const value = String(data.get(key) ?? '').trim();
         if (value) snapshot[key] = value;
       }
+      /* Checkboxes are submitted too: the review summary must show them,
+         not only the text fields (design 04). */
+      snapshot.noVisibleNumber = data.get('noVisibleNumber') === 'on' ? t('yes') : t('no');
+      snapshot.pickup = data.get('pickupAvailable') === 'on' ? t('yes') : t('no');
+      snapshot.delivery = data.get('deliveryAvailable') === 'on' ? t('yes') : t('no');
       setReviewFields(snapshot);
     }
     setStep(Math.min(2, step + 1));
@@ -684,6 +691,8 @@ export function SellPartForm({
           {(
             [
               'dealerName',
+              'dealerPhone',
+              'dealerWhatsapp',
               'dealerCity',
               'marketName',
               'manufacturer',
@@ -703,6 +712,9 @@ export function SellPartForm({
               'warranty',
               'contactPhone',
               'contactWhatsapp',
+              'noVisibleNumber',
+              'pickup',
+              'delivery',
             ] as const
           )
             .filter((key) => reviewFields[key])
@@ -711,7 +723,11 @@ export function SellPartForm({
                 <dt>{t(key)}</dt>
                 <dd
                   dir={
-                    key === 'contactPhone' || key === 'contactWhatsapp' || key === 'oemNumber'
+                    key === 'contactPhone' ||
+                    key === 'contactWhatsapp' ||
+                    key === 'dealerPhone' ||
+                    key === 'dealerWhatsapp' ||
+                    key === 'oemNumber'
                       ? 'ltr'
                       : undefined
                   }

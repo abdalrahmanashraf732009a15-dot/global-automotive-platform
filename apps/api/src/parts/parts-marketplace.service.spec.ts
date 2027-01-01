@@ -345,6 +345,13 @@ describe('review decisions write audit_logs in the same transaction', () => {
     /* Only the exact selected sourced fitment is raised; the rest stay «غير مراجع». */
     expect(calls[4].sql).toContain('id = ANY($2::uuid[])');
     expect(calls[4].sql).toContain('NOT is_exclusion OR NOT (id = ANY($3::uuid[]))');
+    /* Separation of duties on the shared definition: a reviewer-dealer
+       cannot raise their own claim through another dealer's offer, and
+       unattributed legacy claims are not eligible. */
+    expect(calls[4].sql).toContain('created_by_user_id IS NOT NULL');
+    expect(calls[4].sql).toContain('created_by_user_id <> $4::uuid');
+    expect(calls[4].sql).toContain('source_note_by_user_id <> $4::uuid');
+    expect(calls[4].params[3]).toBe('rev-1');
     expect(calls[6].sql).toContain("trust_level = 'oem'");
     expect(calls[6].sql).toContain('source_note IS NOT NULL');
     expect(calls[6].params[1]).toEqual(['11111111-1111-4111-8111-111111111111']);

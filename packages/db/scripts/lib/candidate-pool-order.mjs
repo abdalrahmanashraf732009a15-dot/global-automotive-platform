@@ -35,6 +35,32 @@
 
 export const POOL_NEED_2000 = 1405;
 
+/* The 0067 dimensions view resolves exactly these 8 fields. A candidate
+   claiming any other total (1/1 «complete») would invent officially_complete
+   and hide a real shortfall, so the total is not caller-chosen. */
+export const DIMENSION_FIELDS_0067 = 8;
+
+const CORPORATE_SUFFIXES = new Set([
+  'motor',
+  'motors',
+  'automobile',
+  'automobiles',
+  'company',
+  'co',
+  'corporation',
+  'corp',
+  'limited',
+  'group',
+  'holdings',
+  'inc',
+  'ltd',
+  'llc',
+  'gmbh',
+  'sa',
+  'ag',
+  'bv',
+]);
+
 const COUNT_FIELDS = [
   'dimensionFields',
   'valueFields',
@@ -83,8 +109,10 @@ function validateCandidate(candidate, index) {
       throw new Error(`${label}: dimensions.${field} must be a non-negative integer`);
     }
   }
-  if (r.dimensionFields === 0) {
-    throw new Error(`${label}: dimensions.dimensionFields must be positive`);
+  if (r.dimensionFields !== DIMENSION_FIELDS_0067) {
+    throw new Error(
+      `${label}: dimensions.dimensionFields must be ${DIMENSION_FIELDS_0067} (the 0067 view), got ${r.dimensionFields}`,
+    );
   }
   const accounted =
     r.valueFields +
@@ -162,27 +190,7 @@ function normalizeCandidateTokens(value) {
 function stripBrandPrefix(value, brandValue) {
   const tokens = normalizeCandidateTokens(value);
   const brandTokens = normalizeCandidateTokens(brandValue).filter(
-    (token) =>
-      ![
-        'motor',
-        'motors',
-        'automobile',
-        'automobiles',
-        'company',
-        'co',
-        'corporation',
-        'corp',
-        'limited',
-        'ltd',
-        'llc',
-        'inc',
-        'group',
-        'holdings',
-        'gmbh',
-        'sa',
-        'ag',
-        'bv',
-      ].includes(token),
+    (token) => !CORPORATE_SUFFIXES.has(token),
   );
   if (
     brandTokens.length &&
@@ -190,30 +198,7 @@ function stripBrandPrefix(value, brandValue) {
     brandTokens.every((token, i) => tokens[i] === token)
   ) {
     let rest = tokens.slice(brandTokens.length);
-    while (
-      rest.length > 1 &&
-      [
-        'motor',
-        'motors',
-        'automobile',
-        'automobiles',
-        'company',
-        'co',
-        'corporation',
-        'corp',
-        'limited',
-        'ltd',
-        'llc',
-        'inc',
-        'group',
-        'holdings',
-        'gmbh',
-        'sa',
-        'ag',
-        'bv',
-      ].includes(rest[0])
-    )
-      rest = rest.slice(1);
+    while (rest.length > 1 && CORPORATE_SUFFIXES.has(rest[0])) rest = rest.slice(1);
     return rest.join('');
   }
   return tokens.join('');
@@ -264,27 +249,7 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     /* «Toyota Motor» is Toyota: corporate suffixes are not a second brand
        whose duplicate hides a shortfall. */
     const brandTokens = normalizeCandidateTokens(candidate.brand).filter(
-      (token) =>
-        ![
-          'motor',
-          'motors',
-          'automobile',
-          'automobiles',
-          'company',
-          'co',
-          'corporation',
-          'corp',
-          'limited',
-          'group',
-          'holdings',
-          'inc',
-          'ltd',
-          'llc',
-          'gmbh',
-          'sa',
-          'ag',
-          'bv',
-        ].includes(token),
+      (token) => !CORPORATE_SUFFIXES.has(token),
     );
     const brand = brandTokens.join('') || normalizeCandidateIdentity(candidate.brand);
     /* "Toyota Corolla" with no separate brand and brand Toyota + name
@@ -299,8 +264,14 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
     const splitIdentities = (value) => {
       const tokens = normalizeCandidateTokens(value);
       const keys = [normalizeCandidateIdentity(value)];
-      for (let i = 1; i < tokens.length; i++)
+      for (let i = 1; i < tokens.length; i++) {
         keys.push(`${tokens.slice(0, i).join('')}/${tokens.slice(i).join('')}`);
+        /* «Toyota Motor Corolla» brandless is Toyota + Corolla: the legal
+           suffix inside the brand part is not a second brand either. */
+        const brandPart = tokens.slice(0, i).filter((token) => !CORPORATE_SUFFIXES.has(token));
+        if (brandPart.length && brandPart.length < i)
+          keys.push(`${brandPart.join('')}/${tokens.slice(i).join('')}`);
+      }
       return keys;
     };
     const id = String(candidate.id ?? '').trim();
@@ -337,7 +308,9 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
          Civic identity, not a Toyota alias, and must collide with it. */
       const aliasBrand =
         alias && typeof alias === 'object' && !Array.isArray(alias) && alias.brand != null
-          ? normalizeCandidateIdentity(alias.brand)
+          ? normalizeCandidateTokens(alias.brand)
+              .filter((token) => !CORPORATE_SUFFIXES.has(token))
+              .join('') || normalizeCandidateIdentity(alias.brand)
           : null;
       if (
         alias &&

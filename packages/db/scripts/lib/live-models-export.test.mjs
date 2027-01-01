@@ -93,6 +93,7 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
       if (sql.includes('transaction_read_only')) return { rows: [{ read_only: 'on' }] };
       if (sql.includes('to_regclass')) return { rows: [{ present: false }] };
       if (sql === LIVE_MODELS_QUERY) return { rows };
+      if (sql.includes('FROM public.brands')) return { rows: [{ slug: 'fixture' }] };
       return { rows: [] };
     },
   };
@@ -109,7 +110,7 @@ test('the read runs in a read-only transaction and writes nothing', async () => 
 
 test('expected counts and duplicate slugs hard-fail', () => {
   const document = buildLiveModelsExport(rows, [], '2026-12-31T00:00:00.000Z', {
-    brandsTotal: 2,
+    brandSlugs: ['fixture', 'model-less'],
     migrationHead: '0067_example',
     appliedMigrations: ['0064_car_spec_nine_schema', '0067_example'],
     sourceLabel: 'production-db',
@@ -133,7 +134,7 @@ test('expected counts and duplicate slugs hard-fail', () => {
 
 test('counts are recomputed from rows, never trusted', () => {
   const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z', {
-    brandsTotal: 61,
+    brandSlugs: ['fixture', ...Array.from({ length: 60 }, (_, i) => `brand-${i}`)],
   });
   const lying = structuredClone(document);
   lying.counts.models = 595;
@@ -653,7 +654,7 @@ test('read refuses a writable caller transaction without settling it', async () 
 
 test('identity folding, report text and enums are validated', () => {
   const meta = {
-    brandsTotal: 1,
+    brandSlugs: ['fixture'],
     migrationHead: '0064_example',
     appliedMigrations: ['0064_example'],
     sourceLabel: 'production-db',
@@ -943,4 +944,27 @@ test('Latin special letters are one export identity', () => {
       `${a} / ${b}`,
     );
   }
+});
+
+test('brand total is recomputed from exported slugs and shapes refuse cleanly', () => {
+  const document = buildLiveModelsExport(rows, [], '2027-01-01T00:00:00.000Z', {
+    brandSlugs: ['fixture'],
+  });
+  const inflated = structuredClone(document);
+  inflated.counts.brands = 61;
+  assert.throws(
+    () => validateLiveModelsExport(inflated, { brands: 61 }),
+    /counts\.brands 61 does not match 1 exported brand slugs/,
+  );
+  const missingList = structuredClone(document);
+  delete missingList.brandSlugs;
+  assert.throws(() => validateLiveModelsExport(missingList), /brandSlugs is required/);
+  assert.throws(() => validateLiveModelsExport(null), /document must be an object/);
+  assert.throws(
+    () => validateLiveModelsExport({ models: [null], counts: {} }),
+    /every model must be an object/,
+  );
+  const badAliases = structuredClone(document);
+  badAliases.models[0].aliases = {};
+  assert.throws(() => validateLiveModelsExport(badAliases), /aliases must be an array/);
 });

@@ -147,13 +147,13 @@ export interface AppConfig {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const phase = ((env.GAP_PHASE ?? '').trim() || 'private') as Phase;
+  const phase = ((env.GAP_PHASE ?? '').trim().toLowerCase() || 'private') as Phase;
   const preview = phase === 'preview';
   /* META-011: a preview deployment reads its own database and its own session secret, and
      refuses to boot when the production names are present at all. That is structural rather
      than a promise: the preview cannot fall back to the production values, because it is
      never given them. The gate in assertPhaseAllowed then checks the rest of the mode. */
-  if (preview || (env.VERCEL_ENV ?? '').trim() === 'preview') {
+  if (preview || (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'preview') {
     const leaked = previewLeakedVariables(env);
     if (leaked.length > 0) {
       throw new Error(

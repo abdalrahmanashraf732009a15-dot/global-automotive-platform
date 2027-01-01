@@ -956,3 +956,34 @@ visual/moderation preview, the actual 595 export, partial designs
 09/10/15, absent designs 02/13, newsletter ownership proof, fitment
 staging provenance, and reviewer merge/publish approval. No batch 184,
 no pending-ten import, no merge/publish.
+
+Next batch (after `3ca941ba`): deployment declarations are case-insensitive
+in every gate (`VERCEL_ENV=Preview`/`GAP_PHASE=Preview` meet the same preview
+isolation surface flags already applied, instead of opening review surfaces
+on production variables). Registration and garage doors on static/ISR pages
+(layout, car page) now read per-request surface state, so a preview build
+cannot bake open doors into production HTML. Fitment claims carry creator
+and source-note attribution (migration `0071`): a reviewer who also deals
+cannot raise their own claim through another dealer's offer on the shared
+definition, and unattributed legacy claims wait for re-declaration.
+Dimensions resolution classifies each field once, conflict first (migration
+`0072`), so category counts sum to eight. Identity: legal suffixes and
+brand prefixes fold in model lookup/seeding/import, candidate-pool
+dimension totals are the fixed 0067 eight, alias-brand suffixes collide,
+manufacturer placeholder identities refuse, bare two-label signed evidence
+refuses, the 595 brand total is recomputed from exported brand slugs, and
+drivetrain/market/generation case folds in the importer. Approved designs:
+sell-part review shows dealer phone/WhatsApp, no-visible-number and
+pickup/delivery (04); offer and my-offers show last availability
+confirmation and part identity (05/03); garage cars/builds link to their
+car page (10); comment handle and «أنت» both show (08); dealer page shows
+the unreviewed count (07); studio cabin is the stage for interior/seats and
+the summary counter no longer double-counts (15); recent searches with
+clear on an empty field (11). Unreviewed compatibility still never displays
+as confirmed and never satisfies the buyer car filter, approval,
+completeness, or ranking. Still open: exact-head CI, publishing settings
+and client-IP edge behaviour, production facts, migrations 0055-0072, GLB
+disposition, visual/moderation preview, the actual 595 export, partial
+designs 09/10/15, absent designs 02/13, newsletter ownership proof, and
+reviewer merge/publish approval. No batch 184, no pending-ten import, no
+merge/publish.

@@ -1114,9 +1114,11 @@ export function CommunityFeed({
                               <b className="cm-author" dir="auto">
                                 {c.author_name}{' '}
                               </b>
-                            ) : viewerEnabled && c.viewer_mine ? (
-                              <b>{L.communityYou} </b>
                             ) : null}
+                            {viewerEnabled && c.author_handle ? (
+                              <span dir="ltr">@{c.author_handle} </span>
+                            ) : null}
+                            {viewerEnabled && c.viewer_mine ? <b>{L.communityYou} </b> : null}
                             {c.body}{' '}
                             <span>
                               {new Date(c.created_at).toLocaleString(undefined, {

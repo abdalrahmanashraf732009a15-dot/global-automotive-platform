@@ -22,6 +22,7 @@ type Vehicle = {
 
 type Build = {
   id: string;
+  vehicleConfigurationId?: string | null;
   name: string;
   visibility: string;
   updatedAt: string;
@@ -386,7 +387,11 @@ export function GarageBoard({
           <ul className="garage-grid">
             {data.vehicles.map((v) => (
               <li key={v.id} className="garage-card">
-                <h3 dir="auto">{v.nickname || carName(v)}</h3>
+                <h3 dir="auto">
+                  <Link href={`/${locale}/cars/${v.vehicleConfigurationId}`}>
+                    {v.nickname || carName(v)}
+                  </Link>
+                </h3>
                 <p dir="auto">{carName(v)}</p>
                 {v.colorName ? <p>{v.colorName}</p> : null}
                 {v.notes ? <p>{v.notes}</p> : null}
@@ -483,7 +488,13 @@ export function GarageBoard({
             <ul className="garage-builds">
               {data.builds.map((b) => (
                 <li key={b.id}>
-                  <b dir="auto">{b.name}</b>{' '}
+                  {b.vehicleConfigurationId ? (
+                    <Link dir="auto" href={`/${locale}/cars/${b.vehicleConfigurationId}`}>
+                      <b>{b.name}</b>
+                    </Link>
+                  ) : (
+                    <b dir="auto">{b.name}</b>
+                  )}{' '}
                   <span className="garage-badge">{visibility(b.visibility)}</span>{' '}
                   <time dateTime={b.updatedAt}>
                     {new Date(b.updatedAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}

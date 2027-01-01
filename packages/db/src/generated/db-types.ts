@@ -946,6 +946,7 @@ export interface PartFitments {
   car_brand: string;
   car_model: string;
   created_at: Generated<Timestamp>;
+  created_by_user_id: string | null;
   definition_id: string;
   engine: string | null;
   generation: string | null;
@@ -956,6 +957,7 @@ export interface PartFitments {
   reviewed_at: Timestamp | null;
   reviewed_by: string | null;
   source_note: string | null;
+  source_note_by_user_id: string | null;
   trim: string | null;
   trust_level: Generated<string>;
   updated_at: Generated<Timestamp>;

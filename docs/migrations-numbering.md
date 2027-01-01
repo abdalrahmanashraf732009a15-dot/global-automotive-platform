@@ -93,6 +93,8 @@ work-package record.
 | 0068   | community reports | one open report per reporter/post (partial unique index) | in use on this branch (`0068_community_report_open_unique.sql`); production applied level not proven from the repo; existing duplicate open rows must be moderator-resolved before apply |
 | 0069   | search gate      | search_catalog excludes rejected/deprecated configurations and published products | in use on this branch (`0069_search_rejected_gate.sql`); production applied level not proven from the repo; unverified rows stay searchable |
 | 0070   | search active gate | search_catalog excludes inactive brands/manufacturers | in use on this branch (`0070_search_active_brand_gate.sql`); production applied level not proven from the repo; deactivating a manufacturer removes its cars from search, list, detail and facets |
+| 0071   | fitment attribution | part_fitments creator/source-note user attribution for separation of duties | in use on this branch (`0071_fitment_creator_attribution.sql`); production applied level not proven from the repo; legacy unattributed claims are not raisable until re-declared |
+| 0072   | dimensions category | car_spec_dimensions_resolution single category per field, conflict first | in use on this branch (`0072_dimensions_single_category.sql`); production applied level not proven from the repo; category counts sum to eight |
 
 In one line, as the orders state it:
 
@@ -295,3 +297,14 @@ gate. It rewrites no row; rollback restores 0069's function body verbatim.
 Before applying to production, the applied level and any inactive
 brand/manufacturer rows carrying live cars must be reported, because those
 cars leave the public catalogue by design once this lands.
+
+`0071` attributes every part fitment claim and its source note to the user
+who declared them, so a reviewer who also deals cannot raise their own
+claim through another dealer's offer on the shared definition. Legacy rows
+stay unattributed and unraisable until another dealer re-declares them.
+Rollback drops only the two attribution columns.
+
+`0072` gives each dimension field one category in
+`car_spec_dimensions_resolution` (conflict first), so category counts sum
+to eight and `officially_complete` cannot stand beside an open conflict.
+It rewrites no row; rollback restores the 0067 view body verbatim.

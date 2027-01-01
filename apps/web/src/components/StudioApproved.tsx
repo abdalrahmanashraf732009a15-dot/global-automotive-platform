@@ -250,6 +250,10 @@ export function StudioApproved({
 
   const paint = customColors.paint ?? chosen.paint.color ?? '#266ae9';
   const changed = STUDIO_CATEGORIES.filter((c) => selections[c.id] !== STUDIO_DEFAULTS[c.id]);
+  /* A category with both a non-default selection and a custom colour is
+     one changed category, not two. */
+  const changedCount = new Set([...changed.map((c) => c.id), ...Object.keys(customColors)]).size;
+  const cabinStage = activeCat === 'interior' || activeCat === 'seats';
 
   return (
     <div className="studio-approved">
@@ -275,9 +279,7 @@ export function StudioApproved({
           </button>
           <button type="button" className="studio-bar-btn" onClick={() => setSummaryOpen(true)}>
             {L.studioSummary}
-            {changed.length + Object.keys(customColors).length ? (
-              <span dir="ltr"> ({changed.length + Object.keys(customColors).length})</span>
-            ) : null}
+            {changedCount ? <span dir="ltr"> ({changedCount})</span> : null}
           </button>
           <Link
             className="studio-bar-btn"
@@ -305,6 +307,8 @@ export function StudioApproved({
           <div data-studio-viewer="1" className="studio-approved-viewer">
             <StudioViewer labels={viewerLabels} />
           </div>
+        ) : cabinStage ? (
+          <CabinArt chosen={chosen} customColors={customColors} />
         ) : (
           <CarArt model={model ?? 'coupe'} chosen={chosen} customColors={customColors} />
         )}
@@ -511,6 +515,61 @@ export function StudioApproved({
         </div>
       ) : null}
     </div>
+  );
+}
+
+/** Design 15: the cabin itself is the stage while interior/seats are edited,
+ *  drawn from the same chosen colours — no invented trim data. */
+function CabinArt({
+  chosen,
+  customColors,
+}: {
+  chosen: Record<string, StudioOption>;
+  customColors: Record<string, string>;
+}) {
+  const interior = customColors.interior ?? chosen.interior.color ?? '#1c2a3b';
+  const seats = customColors.seats ?? chosen.seats.color ?? '#5b6472';
+  const light = chosen.lighting.value ?? 1;
+  return (
+    <svg
+      className="studio-car-art"
+      viewBox="0 0 600 280"
+      width={600}
+      height={280}
+      role="img"
+      aria-label="VISION 3D"
+    >
+      <rect x="30" y="24" width="540" height="232" rx="26" fill={interior} />
+      <rect x="30" y="24" width="540" height="232" rx="26" fill="#ffffff" opacity={0.08 * light} />
+      <path d="M70 44 L530 44 L486 118 L114 118 Z" fill="#0b1b33" opacity="0.55" />
+      <path
+        d="M54 150 C180 122 420 122 546 150 L546 196 L54 196 Z"
+        fill={interior}
+        stroke="#0b1b33"
+        strokeOpacity="0.35"
+        strokeWidth="2"
+      />
+      <rect x="258" y="138" width="84" height="34" rx="6" fill="#0b1b33" opacity="0.8" />
+      <circle cx="168" cy="168" r="34" fill="none" stroke={seats} strokeWidth="9" />
+      <circle cx="168" cy="168" r="8" fill={seats} />
+      <g fill={seats}>
+        <rect x="96" y="196" width="128" height="52" rx="14" />
+        <rect x="376" y="196" width="128" height="52" rx="14" />
+        <rect x="118" y="168" width="84" height="40" rx="12" opacity="0.85" />
+        <rect x="398" y="168" width="84" height="40" rx="12" opacity="0.85" />
+      </g>
+      <rect
+        x="272"
+        y="196"
+        width="56"
+        height="52"
+        rx="10"
+        fill={interior}
+        stroke="#0b1b33"
+        strokeOpacity="0.35"
+        strokeWidth="2"
+      />
+    </svg>
   );
 }
 

@@ -543,3 +543,19 @@ test('pure EVs are not hybrid, component electric states no fuel, stated forms p
     assert.equal(car.engine.cylinders, cylinders, engine);
   }
 });
+
+test('placeholder identity and non-object ready records refuse', () => {
+  for (const patch of [
+    { engine: 'unknown' },
+    { engine: 'missing' },
+    { make: 'unknown' },
+    { model: 'n/a' },
+  ]) {
+    const b = structuredClone(batch);
+    b.ready = [{ ...structuredClone(b.ready[0]), ...patch }];
+    assert.throws(() => convertManufacturerBatch(b), /placeholder/, JSON.stringify(patch));
+  }
+  const b = structuredClone(batch);
+  b.ready = [null];
+  assert.throws(() => convertManufacturerBatch(b), /every ready record must be an object/);
+});

@@ -108,4 +108,8 @@ test('credential-shaped values and bare signed evidence refuse', () => {
   assert.equal(evidenceUrlsArePublic('see //www.example.com/spec?token=abc'), false);
   assert.equal(evidenceUrlsArePublic('see www.example.com/token/abc'), false);
   assert.equal(evidenceUrlsArePublic('see www.example.com/spec'), true);
+  assert.equal(evidenceUrlsArePublic('read at example.com/spec?token=abc'), false);
+  assert.equal(evidenceUrlsArePublic('read at example.com:8080/spec?token=abc'), false);
+  assert.equal(evidenceUrlsArePublic('read at example.com/spec'), true);
+  assert.equal(evidenceUrlsArePublic('the spec.pdf states 169 hp'), true);
 });

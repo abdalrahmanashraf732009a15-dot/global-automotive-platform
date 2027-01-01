@@ -379,3 +379,29 @@ test('an alias declaring another brand collides with that brand model', () => {
     /duplicate candidate identity/,
   );
 });
+
+test('dimension total is the fixed 0067 eight, not caller-chosen', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool(
+        [candidate('Corolla', dims({ dimensionFields: 1, valueFields: 1 }), { brand: 'Toyota' })],
+        1,
+      ),
+    /dimensionFields must be 8/,
+  );
+});
+
+test('legal suffix in alias brand and brandless full name still collides', () => {
+  for (const candidates of [
+    [
+      candidate('Corolla', dims(), {
+        brand: 'Toyota',
+        aliases: [{ name: 'Civic', brand: 'Honda Motor' }],
+      }),
+      candidate('Civic', dims(), { brand: 'Honda' }),
+    ],
+    [candidate('Toyota Motor Corolla', dims()), candidate('Corolla', dims(), { brand: 'Toyota' })],
+  ]) {
+    assert.throws(() => orderCandidatePool(candidates, 2), /duplicate candidate identity/);
+  }
+});

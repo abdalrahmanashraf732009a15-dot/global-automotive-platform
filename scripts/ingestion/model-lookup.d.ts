@@ -25,6 +25,7 @@ export declare function resolveModelLookup(
   name: string,
   aliases: readonly string[],
   rows: readonly ModelRow[],
+  brandName?: string,
 ): ModelLookup;
 
 /** Read-only: the same decision, taken from the brand's rows. Never writes. */
@@ -33,6 +34,7 @@ export declare function lookupModel(
   brandId: string,
   name: string,
   aliases?: readonly string[],
+  brandName?: string,
 ): Promise<ModelLookup>;
 
 export declare function describeLookupRefusal(lookup: ModelLookup): string;

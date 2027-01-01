@@ -7,7 +7,7 @@ import { getAllVehicles, getVehicleById, queryVehicles, type VehicleDetail } fro
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { FEATURES } from '@/lib/features';
-import { surfaceOpen } from '@/lib/surface-flags';
+import { GarageGate } from '@/components/SurfaceGate';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
@@ -622,16 +622,14 @@ export default async function Car({ params }: P) {
                 the add itself happens there); while closed it is shown
                 disabled with the reason, never a button that leads nowhere.
                 Compare and customize are real either way. */}
-            {surfaceOpen('garage') ? (
-              <>
-                <Link className="btn primary" href={garageAddHref(locale, car)}>
-                  {t('addGarage')}
-                </Link>
-                <p className="car-rail-line">{t('garageOpenNote')}</p>
-              </>
-            ) : (
-              <p className="car-rail-line">{t('garageNote')}</p>
-            )}
+            {/* Per-request state, not baked into this ISR page: a preview
+                build's open garage must not leak into production HTML. */}
+            <GarageGate
+              href={garageAddHref(locale, car)}
+              label={t('addGarage')}
+              openNote={t('garageOpenNote')}
+              closedNote={t('garageNote')}
+            />
             <Link className="btn ghost" href={compareHref(locale, [car.id])}>
               {t('compare')}
             </Link>

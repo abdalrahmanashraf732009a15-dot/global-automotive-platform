@@ -306,6 +306,21 @@ function convertRecord(record, batch) {
     );
   }
 
+  /* A placeholder is not an identity: engine «unknown» converted to an
+     eligible row whose engine name was literally unknown. The trim
+     placeholder folds to missing; make/model/engine placeholders refuse. */
+  for (const field of ['make', 'model', 'engine']) {
+    const folded = record[field]
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z]+/g, '');
+    if (['unknown', 'missing', 'na', 'none', 'engine', 'model', 'make'].includes(folded)) {
+      throw new Error(
+        `manufacturer batch: ready record ${record.make} ${record.model} states placeholder ${field} ` +
+          `«${record[field]}»; the gate refuses it`,
+      );
+    }
+  }
   record = {
     ...record,
     make: record.make.trim(),
@@ -600,6 +615,9 @@ export function convertManufacturerBatch(batch) {
     return null;
   };
   for (const record of batch.ready) {
+    if (!record || typeof record !== 'object' || Array.isArray(record)) {
+      throw new Error('manufacturer batch: every ready record must be an object');
+    }
     const heldIn = heldKeyFor(record);
     if (heldIn) {
       throw new Error(

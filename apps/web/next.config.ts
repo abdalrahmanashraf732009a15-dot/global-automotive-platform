@@ -12,8 +12,8 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
    config loads, before any page is built. Local/private builds keep using
    the package-script gate and are not forced to declare a phase. */
 if (
-  ['production', 'preview'].includes((process.env.VERCEL_ENV ?? '').trim()) ||
-  ['public', 'preview'].includes((process.env.GAP_PHASE ?? '').trim())
+  ['production', 'preview'].includes((process.env.VERCEL_ENV ?? '').trim().toLowerCase()) ||
+  ['public', 'preview'].includes((process.env.GAP_PHASE ?? '').trim().toLowerCase())
 ) {
   assertPhaseGate();
 }

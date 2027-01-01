@@ -18,7 +18,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const RANGE = { from: 55, to: 70 };
+export const RANGE = { from: 55, to: 72 };
 
 // Risk patterns are matched against comment-stripped SQL of one section.
 // `apply` risks can fail or lock production while going up; `rollback`

@@ -123,7 +123,7 @@ export default async function PartDealerPage({
                 {t('completeness', { score: Number(offer.completeness ?? 0) })} ·{' '}
                 {trustLabel(offer.trustLevel)}
                 {Number(offer.unreviewed_fitment_count ?? 0) > 0
-                  ? ` · ${t('unreviewedFitmentsShort')}`
+                  ? ` · ${t('unreviewedFitmentsShort')} (${Number(offer.unreviewed_fitment_count)})`
                   : ''}
               </p>
             </li>

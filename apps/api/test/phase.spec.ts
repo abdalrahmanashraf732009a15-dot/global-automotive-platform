@@ -115,6 +115,20 @@ describe('assertPhaseAllowed: preview (the restricted third mode)', () => {
     );
   });
 
+  it('reads deployment declarations case-insensitively, like surface flags', () => {
+    /* `VERCEL_ENV=Preview` used to open review surfaces (flags lowercase)
+       while skipping preview isolation (this gate compared literally). */
+    expect(assertPhaseAllowed(preview({ phase: ' Preview ', vercelEnv: 'PREVIEW' }))).toBe(
+      'preview',
+    );
+    expect(() =>
+      assertPhaseAllowed({ phase: 'private', webOrigins: [LOCAL], vercelEnv: 'Preview' }),
+    ).toThrow(/VERCEL_ENV=preview requires GAP_PHASE=preview/);
+    expect(() =>
+      assertPhaseAllowed({ phase: 'private', webOrigins: [LOCAL], vercelEnv: 'Production' }),
+    ).toThrow(/VERCEL_ENV=production requires GAP_PHASE=public/);
+  });
+
   it('refuses preview with no VERCEL_ENV at all', () => {
     expect(() => assertPhaseAllowed(preview({ vercelEnv: undefined }))).toThrow(
       /VERCEL_ENV=preview \(got nothing\)/,

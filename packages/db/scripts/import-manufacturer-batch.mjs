@@ -256,7 +256,7 @@ try {
             brandRow.id,
           ])
         ).rows;
-    const lookup = resolveModelLookup(brandRow.id, car.model, [], modelRows);
+    const lookup = resolveModelLookup(brandRow.id, car.model, [], modelRows, car.make);
     if (lookup.kind === 'ambiguous') {
       throw new Error(
         `vehicle_models: "${car.model}" matches multiple folded identities under ${car.make}; refusing to seed another`,

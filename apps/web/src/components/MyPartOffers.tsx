@@ -11,6 +11,9 @@ interface MyOffer {
   market_name: string;
   manufacturer: string;
   part_model?: string | null;
+  condition?: string | null;
+  city?: string | null;
+  last_confirmed_at?: string | null;
   price_amount: string;
   currency_code: string;
   completeness: number;
@@ -327,7 +330,10 @@ export function MyPartOffers() {
           const busy = busyId === offer.id;
           return (
             <li className="market-offer-card" key={offer.id}>
-              <strong>{offer.market_name}</strong> · {offer.manufacturer} · {offer.price_amount}{' '}
+              <strong>{offer.market_name}</strong> · {offer.manufacturer}
+              {offer.part_model ? ` · ${offer.part_model}` : ''}
+              {offer.condition ? ` · ${offer.condition === 'used' ? t('used') : t('new')}` : ''}
+              {offer.city ? ` · ${offer.city}` : ''} · {offer.price_amount}{' '}
               {offer.currency_code === 'EGP' ? t('currencyEgp') : offer.currency_code} ·{' '}
               {statusLabel(offer, expired)} · {t('completeness', { score: offer.completeness })}
               <span
@@ -352,6 +358,9 @@ export function MyPartOffers() {
               ) : null}
               {offer.expires_at && !expired
                 ? ` · ${t('expires', { date: new Date(offer.expires_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB') })}`
+                : ''}
+              {offer.last_confirmed_at
+                ? ` · ${t('lastConfirmed', { date: new Date(offer.last_confirmed_at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB') })}`
                 : ''}
               {offer.review_note ? ` · ${offer.review_note}` : ''}
               {offer.photos?.length ? (

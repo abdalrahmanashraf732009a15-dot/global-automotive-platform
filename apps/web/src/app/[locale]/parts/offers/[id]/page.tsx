@@ -103,6 +103,13 @@ export default async function PartOfferPage({
         {s(o.expires_at) ? (
           <p>{t('expires', { date: new Date(String(o.expires_at)).toLocaleDateString(locale) })}</p>
         ) : null}
+        {s(o.last_confirmed_at) ? (
+          <p>
+            {t('lastConfirmed', {
+              date: new Date(String(o.last_confirmed_at)).toLocaleDateString(locale),
+            })}
+          </p>
+        ) : null}
 
         {detail.photos.length ? (
           <section className="market-card" aria-label={t('photos')}>

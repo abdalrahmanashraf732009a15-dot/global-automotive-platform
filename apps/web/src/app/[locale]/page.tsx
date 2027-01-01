@@ -284,6 +284,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   suggestions={searchSuggestions}
                   makeLabel={ui('searchMake')}
                   modelLabel={ui('searchModel')}
+                  recentLabel={ui('recentSearches')}
+                  clearLabel={ui('clearRecentSearches')}
                 />
               </label>
               <div className="hs-row">

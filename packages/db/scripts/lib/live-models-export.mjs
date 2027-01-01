@@ -247,6 +247,16 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
   }
   const byStatus = Object.fromEntries(byStatusMap);
   const byBodyStyle = Object.fromEntries(byBodyStyleMap);
+  /* The brand total is recomputed from the exported brand slug list, never
+     trusted as a bare number: a document claiming 61 brands over one
+     brand's models must not pass matching. Brands without models ride as
+     slugs so the total stays provable. */
+  const brandSlugs = [...new Set(metadata.brandSlugs ?? models.map((m) => m.brandSlug))].sort();
+  if (metadata.brandsTotal != null && metadata.brandsTotal !== brandSlugs.length) {
+    throw new Error(
+      `live export brandsTotal ${metadata.brandsTotal} does not match ${brandSlugs.length} exported brand slugs; refusing an unprovable brand count`,
+    );
+  }
   return {
     kind: 'vision-live-models-export',
     internal: true,
@@ -263,7 +273,7 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
        active-only when 0057 is applied, not merely trust the total. */
     countingMode: metadata.countingMode ?? 'legacy_generations_all',
     counts: {
-      brands: metadata.brandsTotal ?? new Set(models.map((m) => m.brandSlug)).size,
+      brands: brandSlugs.length,
       brandsWithModels: new Set(models.map((m) => m.brandSlug)).size,
       models: models.length,
       configurations: models.reduce((sum, m) => sum + m.configurations, 0),
@@ -280,12 +290,28 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
       aliasRows === null
         ? 'model_aliases table absent (0064 not applied); aliases were not exported and must not be treated as empty'
         : `model_aliases table present; ${aliasRows.length} active alias(es) exported`,
+    brandSlugs,
     models,
   };
 }
 
 /** Hard-fail assertions for the internal matching input. */
 export function validateLiveModelsExport(document, expected = {}) {
+  if (!document || typeof document !== 'object' || Array.isArray(document))
+    throw new Error('live export document must be an object');
+  if (!Array.isArray(document.models)) throw new Error('live export models must be an array');
+  if (!document.counts || typeof document.counts !== 'object' || Array.isArray(document.counts))
+    throw new Error('live export counts must be an object');
+  for (const model of document.models) {
+    if (!model || typeof model !== 'object' || Array.isArray(model))
+      throw new Error('live export every model must be an object');
+    if (model.aliases != null && !Array.isArray(model.aliases))
+      throw new Error('live export model aliases must be an array when present');
+    for (const alias of model.aliases ?? []) {
+      if (!alias || typeof alias !== 'object' || Array.isArray(alias))
+        throw new Error('live export every alias must be an object');
+    }
+  }
   const seen = new Set();
   const duplicates = [];
   for (const model of document.models) {
@@ -355,10 +381,25 @@ export function validateLiveModelsExport(document, expected = {}) {
   }
   if (document.counts.brands === undefined)
     throw new Error('live export counts.brands is required');
-  if (document.counts.brands < recomputed.brandsWithModels)
+  if (!Array.isArray(document.brandSlugs))
+    throw new Error('live export brandSlugs is required so counts.brands can be recomputed');
+  const brandSlugSet = new Set();
+  for (const slug of document.brandSlugs) {
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+      throw new Error(`live export brandSlugs carries a non-slug: ${JSON.stringify(slug)}`);
+    if (brandSlugSet.has(slug)) throw new Error(`live export brandSlugs duplicates ${slug}`);
+    brandSlugSet.add(slug);
+  }
+  if (document.counts.brands !== brandSlugSet.size)
     throw new Error(
-      `live export counts.brands ${document.counts.brands} is below ${recomputed.brandsWithModels} brands with models`,
+      `live export counts.brands ${document.counts.brands} does not match ${brandSlugSet.size} exported brand slugs`,
     );
+  for (const model of document.models) {
+    if (!brandSlugSet.has(model.brandSlug))
+      throw new Error(
+        `live export model ${model.brandSlug}/${model.modelSlug} brand is absent from brandSlugs`,
+      );
+  }
   /* A brand split by case/form (f vs F) would split its models and still
      match the 595/61/3063 totals on paper; normalized brand identity must
      have exactly one literal owner. */
@@ -872,7 +913,7 @@ async function readLiveModelsExportInOwnTransaction(client, exportedAt, metadata
           ? LIVE_MODELS_ACTIVE_QUERY
           : LIVE_MODELS_QUERY,
     );
-    const brands = await client.query('SELECT count(*)::int AS brands FROM public.brands');
+    const brands = await client.query('SELECT slug FROM public.brands ORDER BY slug');
     const aliasesPresent = await client.query(
       `SELECT to_regclass('public.model_aliases') IS NOT NULL AS present`,
     );
@@ -881,7 +922,7 @@ async function readLiveModelsExportInOwnTransaction(client, exportedAt, metadata
       : null;
     await client.query('COMMIT');
     return buildLiveModelsExport(models.rows, aliases, exportedAt, {
-      brandsTotal: brands.rows[0]?.brands,
+      brandSlugs: brands.rows.map((row) => row.slug),
       migrationHead,
       appliedMigrations,
       countingMode,

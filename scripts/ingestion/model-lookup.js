@@ -20,6 +20,7 @@ export const MAKE_MISMATCH = 'make_mismatch';
  * @returns {string}
  */
 export function normalizeModelName(value) {
+  if (typeof value !== 'string') return '';
   return value
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -48,7 +49,28 @@ export function normalizeModelName(value) {
  * "CRV", and كورولة/كوروله are one identity; if both spellings already exist
  * as separate rows the lookup is ambiguous and refuses.
  */
-export function normalizeModelIdentity(value) {
+const CORPORATE_SUFFIXES = new Set([
+  'motor',
+  'motors',
+  'automobile',
+  'automobiles',
+  'company',
+  'co',
+  'corporation',
+  'corp',
+  'limited',
+  'group',
+  'holdings',
+  'inc',
+  'ltd',
+  'llc',
+  'gmbh',
+  'sa',
+  'ag',
+  'bv',
+]);
+
+function identityTokens(value) {
   return normalizeModelName(value)
     .replace(/[ً-ٰٟ]/g, '')
     .replace(/ـ/g, '')
@@ -57,7 +79,38 @@ export function normalizeModelIdentity(value) {
     .replace(/ى/g, 'ي')
     .replace(/ؤ/g, 'و')
     .replace(/ئ/g, 'ي')
-    .replace(/ /g, '');
+    .split(' ')
+    .filter(Boolean);
+}
+
+export function normalizeModelIdentity(value) {
+  const tokens = identityTokens(value);
+  /* «Toyota Motor Corporation» / «Kia Corporation» / «Great Wall Motors»
+     are the brand, not a second one: trailing legal suffixes are not
+     identity, the same rule candidate-pool and the 595 export apply. */
+  while (tokens.length > 1 && CORPORATE_SUFFIXES.has(tokens[tokens.length - 1])) tokens.pop();
+  return tokens.join('');
+}
+
+/* Identity variants of a model name inside its brand: the full spelling
+   and, when the brand is known, the spelling with the brand prefix (and
+   any legal suffix after it) stripped at a token boundary — «Toyota
+   Corolla» and «Toyota Motor Corolla» under Toyota are Corolla, while
+   MG5 under MG keeps its name. */
+function identityVariants(value, brandName) {
+  const variants = new Set([normalizeModelIdentity(value)]);
+  const brandTokens = identityTokens(brandName).filter((token) => !CORPORATE_SUFFIXES.has(token));
+  const tokens = identityTokens(value);
+  if (
+    brandTokens.length &&
+    tokens.length > brandTokens.length &&
+    brandTokens.every((token, i) => tokens[i] === token)
+  ) {
+    let rest = tokens.slice(brandTokens.length);
+    while (rest.length > 1 && CORPORATE_SUFFIXES.has(rest[0])) rest = rest.slice(1);
+    variants.add(rest.join(''));
+  }
+  return [...variants].filter(Boolean);
 }
 
 /**
@@ -76,9 +129,9 @@ export function normalizeModelIdentity(value) {
  *   | { kind: 'miss', brandId: string, normalizedName: string }
  *   | { kind: 'ambiguous', brandId: string, normalizedName: string, candidateIds: string[] }}
  */
-export function resolveModelLookup(brandId, name, aliases, rows) {
+export function resolveModelLookup(brandId, name, aliases, rows, brandName) {
   const wanted = new Set(
-    [name, ...aliases].map(normalizeModelIdentity).filter((value) => value.length > 0),
+    [name, ...(aliases ?? [])].flatMap((value) => identityVariants(value, brandName)),
   );
   const normalizedName = normalizeModelName(name);
   const candidateIds = [
@@ -86,7 +139,7 @@ export function resolveModelLookup(brandId, name, aliases, rows) {
       rows
         .filter((row) =>
           [row.name, ...(row.aliases ?? [])]
-            .map(normalizeModelIdentity)
+            .flatMap((value) => identityVariants(value, brandName))
             .some((candidate) => wanted.has(candidate)),
         )
         .map((row) => row.id),
@@ -114,7 +167,7 @@ export function resolveModelLookup(brandId, name, aliases, rows) {
  * @param {readonly string[]} aliases
  * @returns {Promise<import('./model-lookup.js').ModelLookup>}
  */
-export async function lookupModel(client, brandId, name, aliases = []) {
+export async function lookupModel(client, brandId, name, aliases = [], brandName) {
   /* Active aliases (0064) are identity too: a record naming a model by its
      market/export/former name must resolve to that model, not miss and be
      seeded as a second distinct model. The table may not exist yet on a
@@ -136,7 +189,7 @@ export async function lookupModel(client, brandId, name, aliases = []) {
         [brandId],
       )
     : await client.query('SELECT id, name FROM vehicle_models WHERE brand_id = $1', [brandId]);
-  return resolveModelLookup(brandId, name, aliases, rows);
+  return resolveModelLookup(brandId, name, aliases, rows, brandName);
 }
 
 /**

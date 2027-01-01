@@ -117,7 +117,12 @@ function hostOf(origin: string): string | null {
  * Returns the resolved phase when it is.
  */
 export function assertPhaseAllowed(input: PhaseInput): Phase {
-  const rawPhase = (input.phase ?? '').trim();
+  /* Deployment declarations are case-insensitive everywhere or nowhere:
+     surface flags already lowercase VERCEL_ENV/GAP_PHASE, so a gate that
+     compared literally let `VERCEL_ENV=Preview` open review surfaces on
+     production variables while skipping preview isolation. Normalize once. */
+  const rawPhase = (input.phase ?? '').trim().toLowerCase();
+  const vercelEnv = (input.vercelEnv ?? '').trim().toLowerCase();
   const phase = (rawPhase === '' ? 'private' : rawPhase) as Phase;
   if (!PHASES.includes(phase)) {
     throw new Error(
@@ -126,7 +131,7 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
     );
   }
 
-  if ((input.vercelEnv ?? '').trim() === 'production' && phase !== 'public') {
+  if (vercelEnv === 'production' && phase !== 'public') {
     throw new Error(
       `phase gate: VERCEL_ENV=production requires GAP_PHASE=public (got GAP_PHASE=${phase}). ` +
         'A production deployment is the public site; private/preview labelling must not ' +
@@ -134,7 +139,7 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
     );
   }
 
-  if ((input.vercelEnv ?? '').trim() === 'preview' && phase !== 'preview') {
+  if (vercelEnv === 'preview' && phase !== 'preview') {
     throw new Error(
       `phase gate: VERCEL_ENV=preview requires GAP_PHASE=preview (got GAP_PHASE=${phase}). ` +
         'A preview deployment must use its isolated preview database and session secret, never production variables.',
@@ -147,7 +152,6 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
   });
 
   if (phase === 'preview') {
-    const vercelEnv = (input.vercelEnv ?? '').trim();
     if (vercelEnv !== 'preview') {
       throw new Error(
         'phase gate: GAP_PHASE=preview is refused here. This mode exists for a Vercel preview ' +
@@ -186,7 +190,7 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
   }
 
   if (phase === 'public') {
-    if ((input.vercelEnv ?? '').trim() === 'preview') {
+    if (vercelEnv === 'preview') {
       throw new Error(
         'phase gate: GAP_PHASE=public is refused on a Vercel preview deployment (VERCEL_ENV=preview). ' +
           'A preview is not the public site; use GAP_PHASE=preview there.',

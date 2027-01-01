@@ -307,13 +307,13 @@ async function brand(name, manufacturerId) {
     [manufacturerId, name, slug(name)],
   );
 }
-async function model(brandId, name, segment) {
+async function model(brandId, name, segment, brandName) {
   /* A model slug is unique inside its brand, not across the catalogue (0046): Renault
      and Dacia both sell a Duster, Seat and Cupra both a Leon. The decision comes from the
      same module the NHTSA ingestion path uses, so the two cannot drift: found only inside
      this brand, and a miss or an ambiguity is a refusal. The lookup writes nothing; this
      importer creates no model on the way to finding out that it does not hold one. */
-  const lookup = await lookupModel(client, brandId, name);
+  const lookup = await lookupModel(client, brandId, name, [], brandName);
   if (lookup.kind !== 'found') {
     throw new Error(describeLookupRefusal(lookup));
   }
@@ -338,10 +338,17 @@ async function model(brandId, name, segment) {
    already recorded. */
 async function generation(modelId, written) {
   /* start_year is nullable since 0007: a record without a year passes null. */
+  /* Generation code case is spelling: «Gen1» and «gen1» are one generation;
+     two folded rows refuse rather than guess. */
   const existing = await client.query(
-    'SELECT id FROM generations WHERE model_id = $1 AND code = $2 LIMIT 1',
+    'SELECT id FROM generations WHERE model_id = $1 AND lower(code) = lower($2)',
     [modelId, written.code],
   );
+  if (existing.rows.length > 1) {
+    throw new Error(
+      `generations: code "${written.code}" matches multiple folded rows; refusing to guess`,
+    );
+  }
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
     `INSERT INTO generations (model_id, code, name, start_year, end_year, source_url, retrieved_at)
@@ -357,8 +364,16 @@ async function generation(modelId, written) {
     ],
   );
 }
-async function market(code, name) {
-  const existing = await client.query('SELECT id FROM markets WHERE code = $1 LIMIT 1', [code]);
+async function market(rawCode, name) {
+  /* Market code case is spelling: «EG» and «eg» are one market, stored in
+     the canonical upper form; two folded rows refuse rather than guess. */
+  const code = String(rawCode ?? '')
+    .trim()
+    .toUpperCase();
+  const existing = await client.query('SELECT id FROM markets WHERE upper(code) = $1', [code]);
+  if (existing.rows.length > 1) {
+    throw new Error(`markets: code "${code}" matches multiple folded rows; refusing to guess`);
+  }
   if (existing.rows[0]) return existing.rows[0].id;
   return id('INSERT INTO markets (code, name) VALUES ($1, $2) RETURNING id', [code, name]);
 }
@@ -602,8 +617,19 @@ async function transmission(r) {
 async function drivetrain(r) {
   const stated = typeof r.drivetrain === 'string' ? r.drivetrain.trim() : '';
   if (!stated) return null;
-  const code = shortCode(stated, 10);
-  const existing = await client.query('SELECT id FROM drivetrains WHERE code = $1 LIMIT 1', [code]);
+  /* Same folding as transmission: «FWD» and «fwd» are one drivetrain, the
+     legacy literal-spelling code is adopted, both rows together refuse. */
+  const folded = stated.toLowerCase().replace(/\s+/g, ' ');
+  const code = shortCode(folded, 10);
+  const existing = await client.query(
+    'SELECT id FROM drivetrains WHERE code = ANY($1::text[]) ORDER BY code = $2 DESC',
+    [[...new Set([code, shortCode(stated, 10)])], code],
+  );
+  if (existing.rows.length > 1) {
+    throw new Error(
+      'drivetrains: folded and legacy codes for "' + stated + '" are two rows; refusing to guess',
+    );
+  }
   const drivetrainCode = mapDrivetrainCode(stated);
   if (existing.rows[0]) {
     if (drivetrainCode) {
@@ -975,7 +1001,7 @@ for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
     const br = await brand(r.make, mf);
-    const md = await model(br, r.model, r.segment ?? null);
+    const md = await model(br, r.model, r.segment ?? null, r.make);
     /* The generation comes from the row's source. There is no code to build here:
        `gen-<model>-<year>` was a generation nobody documented, and a fabricated
        generation reads downstream exactly like a real one. A row whose source generation

@@ -183,9 +183,11 @@ export function evidenceUrlsArePublic(value) {
   /* Protocol-relative and bare host/path spellings carry the same signed
      URL without a scheme: //host/spec?token=… and host/token/… must pass
      the same gate as https://host/… . */
+  /* Two-label hosts count too («toyota.com/spec?token=…» is the same signed
+     leak as the www spelling), with an optional port. */
   const bareUrls =
     value.match(
-      /(?:^|[\s"'(])((?:\/\/)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{2,}(?:\/[^\s"'<>]*)?)/gi,
+      /(?:^|[\s"'(])((?:\/\/)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?::\d+)?(?:[/?#][^\s"'<>]*)?)/gi,
     ) ?? [];
   for (const raw of bareUrls) {
     const candidate = raw.replace(/^[\s"'(]+/, '').replace(/[),.;]+$/, '');

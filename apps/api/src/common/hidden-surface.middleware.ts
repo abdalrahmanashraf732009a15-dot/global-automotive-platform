@@ -35,8 +35,18 @@ const HIDDEN_SURFACES: readonly {
 /** The request path without its query string and without a trailing slash. */
 function requestPath(req: Request): string {
   const raw = req.originalUrl || req.url || '/';
-  const path = raw.split('?')[0] || '/';
-  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+  const path = (raw.split('?')[0] || '/').toLowerCase();
+  /* Express routing is case-insensitive and resolves dot segments, so the
+     gate must match the path the router will actually serve: /API/V1/CONTACT
+     and /api/v1/./contact reach the contact handler and must not slip past
+     a literal lowercase prefix match. */
+  const segments: string[] = [];
+  for (const segment of path.split('/')) {
+    if (!segment || segment === '.') continue;
+    if (segment === '..') segments.pop();
+    else segments.push(segment);
+  }
+  return `/${segments.join('/')}`;
 }
 
 function isUnder(path: string, prefix: string): boolean {

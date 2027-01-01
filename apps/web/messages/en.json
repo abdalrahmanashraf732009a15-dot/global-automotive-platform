@@ -983,7 +983,8 @@
       "reportComment": "Resolution comment (optional)",
       "reportCommentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type.",
       "reportsLoading": "Loading reports…",
-      "reportsError": "Could not load the reports. This is not an empty queue — try again."
+      "reportsError": "Could not load the reports. This is not an empty queue — try again.",
+      "reporter": "Reporter"
     },
     "penalties": {
       "title": "Penalties",

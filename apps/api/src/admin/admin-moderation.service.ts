@@ -151,7 +151,7 @@ export class AdminModerationService {
               AND action = 'admin.moderation.published' LIMIT 1`,
           [table, id],
         );
-        firstPublication = prior.rows.length === 0;
+        firstPublication = row.held_at != null && prior.rows.length === 0;
       }
       if (firstPublication && status === 'published' && row.image_url) {
         const uploaded = uploadedPhotoRef(row.image_url);

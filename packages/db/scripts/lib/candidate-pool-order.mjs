@@ -86,7 +86,8 @@ function validateCandidate(candidate, index) {
 
 function normalizeCandidateIdentity(value) {
   return String(value ?? '')
-    .normalize('NFKC')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[ً-ٰٟ]/g, '')
     .replace(/ـ/g, '')
     .replace(/[أإآٱ]/g, 'ا')
@@ -137,16 +138,23 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        separately. Same model name under different brands stays distinct. */
     const name = normalizeCandidateIdentity(candidate.name);
     const brand = normalizeCandidateIdentity(candidate.brand);
-    const identity = name ? `${brand}/${name}` : '';
+    /* "Toyota Corolla" with no separate brand and brand Toyota + name
+       Corolla are one model; register both spellings of the identity. */
+    const namePart = brand && name.startsWith(brand) ? name.slice(brand.length) : name;
+    const identity = name ? `${brand}/${namePart}` : '';
+    const fullIdentity = name ? (brand ? `${brand}${namePart}` : name) : '';
     const id = String(candidate.id ?? '').trim();
     if (!identity && !id) throw new Error(`candidate ${index}: a stable id or name is required`);
-    if (identity && identities.has(identity)) {
+    if (identity && (identities.has(identity) || identities.has(fullIdentity))) {
       throw new Error(`duplicate candidate identity in pool: ${candidate.name}`);
     }
     if (id && ids.has(id)) {
       throw new Error(`duplicate candidate id in pool: ${id}`);
     }
-    if (identity) identities.add(identity);
+    if (identity) {
+      identities.add(identity);
+      identities.add(fullIdentity);
+    }
     if (id) ids.add(id);
     const tier = candidateTier(candidate);
     return { ...candidate, tier, tierName: TIER_NAMES[tier], poolIndex: index };

@@ -528,3 +528,43 @@ test('validation refuses a model whose normalized identity is empty', () => {
   doc.models[0].modelSlug = '!!!';
   assert.throws(() => validateLiveModelsExport(doc), /empty normalized identity/);
 });
+
+test('brand split by case and same-model Arabic aliases are judged by identity', () => {
+  const split = buildLiveModelsExport(
+    [
+      { ...rows[0], brand_name: 'F', brand_slug: 'f', model_name: 'One', model_slug: 'one' },
+      { ...rows[1], brand_name: 'F', brand_slug: 'F', model_name: 'One', model_slug: 'one' },
+    ],
+    null,
+    '2026-12-31T00:00:00.000Z',
+  );
+  assert.throws(() => validateLiveModelsExport(split), /normalized brand identity collision/);
+  const sameModel = buildLiveModelsExport(
+    rows,
+    [
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-one',
+        alias_name: 'Uno',
+        alias_name_ar: 'كورولة',
+        market: 'EG',
+      },
+      {
+        brand_slug: 'fixture',
+        model_slug: 'fixture-one',
+        alias_name: 'Dos',
+        alias_name_ar: 'كوروله',
+        market: 'SA',
+      },
+    ],
+    '2026-12-31T00:00:00.000Z',
+    {
+      sourceLabel: 'production-db',
+      environment: 'production',
+      commit: 'a'.repeat(40),
+      migrationHead: '0064_car_spec_nine_schema',
+      appliedMigrations: ['0064_car_spec_nine_schema'],
+    },
+  );
+  assert.equal(validateLiveModelsExport(sameModel), sameModel);
+});

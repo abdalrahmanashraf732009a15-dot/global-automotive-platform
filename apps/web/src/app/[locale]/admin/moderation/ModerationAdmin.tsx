@@ -60,6 +60,9 @@ export function ModerationAdmin() {
   const [action, setAction] = useState<Action | null>(null);
   const [detail, setDetail] = useState<Item | null>(null);
   const [reports, setReports] = useState<Report[] | null>(null);
+  const [reportsPage, setReportsPage] = useState(1);
+  const [reportsTotal, setReportsTotal] = useState(0);
+  const [reportDetail, setReportDetail] = useState<Report | null>(null);
   const [reportsError, setReportsError] = useState(false);
   const [reason, setReason] = useState('');
   const [actionError, setActionError] = useState<string | null>(null);
@@ -84,9 +87,13 @@ export function ModerationAdmin() {
 
   const loadReports = useCallback(async () => {
     try {
-      const res = await api('moderation/reports?status=open&pageSize=25');
+      /* Reports past the first 25 must stay reachable: the API already
+         pages and returns total, the queue just has to ask. */
+      const res = await api(`moderation/reports?status=open&page=${reportsPage}&pageSize=25`);
       if (res.ok) {
-        setReports(((await res.json()) as { items: Report[] }).items);
+        const body = (await res.json()) as { items: Report[]; total: number };
+        setReports(body.items);
+        setReportsTotal(body.total);
         setReportsError(false);
       } else {
         /* A failed load is not an empty queue: keep the error visible
@@ -98,7 +105,7 @@ export function ModerationAdmin() {
       setReports(null);
       setReportsError(true);
     }
-  }, []);
+  }, [reportsPage]);
 
   useEffect(() => {
     void load();
@@ -313,6 +320,9 @@ export function ModerationAdmin() {
                 </td>
                 <td>{new Date(r.created_at).toLocaleDateString()}</td>
                 <td>
+                  <Button variant="secondary" onClick={() => setReportDetail(r)}>
+                    {t('details' as never)}
+                  </Button>{' '}
                   {(['resolved', 'dismissed'] as const).map((next) => (
                     <Button
                       key={next}
@@ -332,7 +342,51 @@ export function ModerationAdmin() {
           </tbody>
         </table>
       )}
+      {reports !== null && reportsTotal > 25 ? (
+        <div className="admin-pager">
+          <Button
+            variant="secondary"
+            disabled={reportsPage <= 1}
+            onClick={() => setReportsPage(reportsPage - 1)}
+          >
+            {t('prev' as never)}
+          </Button>
+          <span>
+            {reportsPage} / {Math.max(1, Math.ceil(reportsTotal / 25))}
+          </span>
+          <Button
+            variant="secondary"
+            disabled={reportsPage * 25 >= reportsTotal}
+            onClick={() => setReportsPage(reportsPage + 1)}
+          >
+            {t('next' as never)}
+          </Button>
+        </div>
+      ) : null}
 
+      <Modal
+        open={!!reportDetail}
+        title={t('details' as never)}
+        onClose={() => setReportDetail(null)}
+      >
+        {reportDetail ? (
+          <div>
+            <p>
+              {t('colReportReason' as never)}: {reportDetail.reason}
+            </p>
+            <p>
+              {t('colReportedPost' as never)}: {reportDetail.post_title ?? reportDetail.post_id}
+            </p>
+            <p>
+              {t('reporter' as never)}: {reportDetail.reporter_id}
+            </p>
+            <p>
+              {t('colStatus' as never)}: {t(`status.${reportDetail.post_status}` as never)} ·{' '}
+              {new Date(reportDetail.created_at).toLocaleString()}
+            </p>
+          </div>
+        ) : null}
+      </Modal>
       <Modal open={!!detail} title={t('details' as never)} onClose={() => setDetail(null)}>
         {detail ? (
           <div>

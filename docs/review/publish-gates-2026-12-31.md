@@ -576,3 +576,27 @@ production facts, migrations 0055-0069, GLB disposition and direct
 `public/` not-displayed files, visual/moderation preview, the actual 595
 export, absent designs 02/08/13, fitment staging provenance, and reviewer
 merge/publish approval. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `bc177aad`): hidden-surface matching now normalizes case
+and dot segments the way Express routing serves them, so
+`/API/V1/CONTACT` and `/api/v1/./contact` cannot bypass a closed
+contact/workshops surface. First-publication photo gating applies to
+hidden posts only when they were actually held (`held_at` set) with no
+recorded publication; a post that was public, hidden, and republished is
+not misclassified. A pending dealer can no longer plant a documented
+`source_note` on a new shared-definition fitment — new rows store it only
+for approved dealers, mirroring the existing-row rule; unreviewed
+compatibility still never displays as confirmed and never satisfies the
+buyer car filter, approval, or ranking. The 595 validator refuses a brand
+split by case/form into two literal slugs, while same-model Arabic aliases
+in different markets pass. Manufacturer source URLs refuse bare `key`/`sig`
+parameters, signed/zero/negated engine figures stay unstated instead of
+becoming positive facts, candidate-pool identity folds accents and
+full-name vs brand+name spellings, and trim identity trims whitespace and
+folds blank to NULL. Approved design 16 community reports now page past
+the first 25 and open a report detail view from loaded fields. Still
+open: exact-head CI, publishing settings, production facts, migrations
+0055-0069, GLB disposition and direct `public/` files, visual/moderation
+preview, the actual 595 export, absent designs 02/08/13, login-throttle
+account lockout, newsletter ownership proof, and reviewer merge/publish
+approval. No batch 184, no pending-ten import, no merge/publish.

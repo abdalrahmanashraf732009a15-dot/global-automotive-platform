@@ -216,6 +216,31 @@ test('malformed power, slugless identity and credentialed source are refused', (
     signed.ready[0].source_url = source_url;
     assert.throws(() => convertManufacturerBatch(signed), /https manufacturer document/);
   }
+  for (const source_url of [
+    'https://example.com/doc?key=abc',
+    'https://example.com/doc?sig=abc',
+    'https://example.com/doc#key=abc',
+  ]) {
+    const signed = structuredClone(batch);
+    signed.ready[0].source_url = source_url;
+    assert.throws(() => convertManufacturerBatch(signed), /https manufacturer document/);
+  }
+  const monkey = structuredClone(batch);
+  monkey.ready[0].source_url = 'https://example.com/doc?monkey=abc';
+  assert.doesNotThrow(() => convertManufacturerBatch(monkey));
+  const negated = structuredClone(batch);
+  negated.ready[0].engine = '-1600 cc, -4-cylinder, non-hybrid petrol';
+  const negatedCar = convertManufacturerBatch(negated).file.cars[0];
+  assert.equal(negatedCar.engine.displacement_cc, null);
+  assert.equal(negatedCar.engine.cylinders, null);
+  assert.equal(negatedCar.engine.hybrid, null);
+  assert.equal(negatedCar.engine.fuel_type, 'petrol');
+  const zero = structuredClone(batch);
+  zero.ready[0].engine = '0L 0-cylinder non-petrol';
+  const zeroCar = convertManufacturerBatch(zero).file.cars[0];
+  assert.equal(zeroCar.engine.displacement_l, null);
+  assert.equal(zeroCar.engine.cylinders, null);
+  assert.equal(zeroCar.engine.fuel_type, null);
   const blankTrim = structuredClone(batch);
   blankTrim.ready[0].trim = '   ';
   blankTrim.ready[0].engine = '100000 cc petrol';

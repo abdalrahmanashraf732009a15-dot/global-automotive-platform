@@ -239,6 +239,24 @@ export function validateLiveModelsExport(document, expected = {}) {
     throw new Error(
       `live export counts.brands ${document.counts.brands} is below ${recomputed.brandsWithModels} brands with models`,
     );
+  /* A brand split by case/form (f vs F) would split its models and still
+     match the 595/61/3063 totals on paper; normalized brand identity must
+     have exactly one literal owner. */
+  const brandIdentityOwner = new Map();
+  for (const model of document.models) {
+    for (const identity of [
+      normalizeModelAlias(model.brandSlug),
+      normalizeModelAlias(model.brand),
+    ]) {
+      if (!identity) continue;
+      const owner = brandIdentityOwner.get(identity);
+      if (owner && owner !== model.brandSlug)
+        throw new Error(
+          `normalized brand identity collision in live export: ${identity} on ${owner} and ${model.brandSlug}`,
+        );
+      brandIdentityOwner.set(identity, model.brandSlug);
+    }
+  }
   const aliasSeen = new Set();
   /* One identity map for both alias fields: «Uno» in name and «uno» in
      nameAr are the same normalized key inside a brand, whichever field
@@ -294,12 +312,18 @@ export function validateLiveModelsExport(document, expected = {}) {
           throw new Error(`alias normalizedNameAr mismatch in live export: ${key}`);
         const normalizedArKey = `${model.brandSlug}/${normalizedAr}`;
         const priorAr = normalizedAliasSeen.get(normalizedArKey);
-        if (priorAr && priorAr.aliasKey !== key)
+        /* Same Arabic name on two aliases of the SAME model (different
+           markets) is no identity ambiguity: the owner is one model. */
+        if (priorAr && priorAr.aliasKey !== key && priorAr.modelSlug !== model.modelSlug)
           throw new Error(
             `normalized Arabic alias collision in live export: ${normalizedArKey} on ${priorAr.modelSlug} and ${model.modelSlug}`,
           );
-        normalizedAliasSeen.set(normalizedArKey, { modelSlug: model.modelSlug, aliasKey: key });
-        if (modelIdentityByBrand.get(model.brandSlug)?.has(normalizedAr))
+        if (!priorAr)
+          normalizedAliasSeen.set(normalizedArKey, { modelSlug: model.modelSlug, aliasKey: key });
+        if (
+          modelIdentityByBrand.get(model.brandSlug)?.has(normalizedAr) &&
+          modelIdentityOwner.get(normalizedArKey) !== model.modelSlug
+        )
           throw new Error(
             `Arabic alias collides with a model name/slug in live export: ${normalizedArKey}`,
           );

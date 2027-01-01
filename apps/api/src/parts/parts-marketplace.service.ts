@@ -578,7 +578,7 @@ export class PartsMarketplaceService implements OnModuleInit {
              (definition_id, car_brand, car_model, year_from, year_to, generation,
               engine, trim, mounting_position, is_exclusion, trust_level,
               is_reference_only, source_note)
-           SELECT $1,$2::varchar,$3::varchar,$4::smallint,$5::smallint,$6::varchar,$7::varchar,$8::varchar,$9::varchar,$10::boolean,'dealer_claim',false,NULLIF(btrim($11::text),'')
+           SELECT $1,$2::varchar,$3::varchar,$4::smallint,$5::smallint,$6::varchar,$7::varchar,$8::varchar,$9::varchar,$10::boolean,'dealer_claim',false,CASE WHEN $12::boolean THEN NULLIF(btrim($11::text),'') ELSE NULL END
             WHERE NOT EXISTS (SELECT 1 FROM existing)`,
           [
             definitionId,

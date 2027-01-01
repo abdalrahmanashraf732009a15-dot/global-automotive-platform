@@ -121,10 +121,14 @@ function parsePower(text, id) {
 
 function parseEngine(record) {
   const text = record.engine;
+  /* A signed or negated figure is not the positive fact it contains:
+     "-1600 cc, -4-cylinder, non-hybrid petrol" must not become
+     1600 cc / 4 cylinders / hybrid. Signed/zero figures stay unstated. */
+  const signed = (unit) => new RegExp(`[-+\\u2212]\\s*\\d[\\d.,]*\\s*(?:${unit})`, 'i').test(text);
   const cc = CC.exec(text);
   const litres = LITRES.exec(text);
   let cylinders = null;
-  for (const pattern of CYLINDERS) {
+  for (const pattern of signed('-?cylinder|inline-|V\\d') ? [] : CYLINDERS) {
     const match = pattern.exec(text);
     if (match) {
       cylinders = Number(match[1]);
@@ -135,7 +139,7 @@ function parseEngine(record) {
     const word = /\b(three|four|five|six|eight|twelve)-cylinder\b/i.exec(text);
     if (word) cylinders = CYLINDER_WORDS[word[1].toLowerCase()];
   }
-  const parsedCc = cc ? Number(cc[1].replaceAll(',', '')) : null;
+  const parsedCc = cc && !signed('cc') ? Number(cc[1].replaceAll(',', '')) : null;
   const displacementCc = parsedCc > 0 ? parsedCc : null;
   return {
     /* The engine identity exactly as the batch records the document stating
@@ -149,16 +153,25 @@ function parseEngine(record) {
     /* Litres only when printed, or exact arithmetic on a printed cc figure.
        A printed "3.6L" never becomes 3600 cc: the real capacity is not a
        round number and the document did not state it. */
-    displacement_l: litres
-      ? Number(litres[1].replace(',', '.'))
-      : displacementCc != null
-        ? displacementCc / 1000
-        : null,
-    cylinders,
+    displacement_l:
+      litres && !signed('liters?|litres?|L') && Number(litres[1].replace(',', '.')) > 0
+        ? Number(litres[1].replace(',', '.'))
+        : displacementCc != null
+          ? displacementCc / 1000
+          : null,
+    cylinders: cylinders > 0 ? cylinders : null,
     layout: null,
     /* "gasoline" is the same fuel named in the maker's other English. */
-    fuel_type: /petrol|gasoline/i.test(text) ? 'petrol' : null,
-    hybrid: /hybrid|e-motor/i.test(text) || /hybrid/i.test(record.trim ?? '') ? true : null,
+    fuel_type: /petrol|gasoline/i.test(
+      text.replace(/\b(?:non|not)[-\s]?(?:petrol|gasoline)\b/gi, ''),
+    )
+      ? 'petrol'
+      : null,
+    hybrid: /hybrid|e-motor/i.test(
+      `${text} ${record.trim ?? ''}`.replace(/\b(?:non|not)[-\s]?hybrid\b/gi, ''),
+    )
+      ? true
+      : null,
   };
 }
 
@@ -184,7 +197,8 @@ function convertRecord(record, batch) {
   try {
     sourceUrl = new URL(record.source_url);
   } catch {}
-  const sensitiveName = /(token|secret|password|credential|signature|api[-_]?key|auth)/i;
+  const sensitiveName =
+    /(^key$|^sig$|token|secret|password|credential|signature|api[-_]?key|auth)/i;
   const fragmentParams = new URLSearchParams(sourceUrl?.hash.replace(/^#/, '') ?? '');
   const hasSensitiveParam = [
     ...(sourceUrl?.searchParams.keys() ?? []),

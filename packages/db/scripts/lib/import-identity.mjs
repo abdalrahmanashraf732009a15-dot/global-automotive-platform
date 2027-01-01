@@ -28,7 +28,11 @@
  * @param {string | null} name
  * @returns {Promise<string>} the trim id
  */
-export async function upsertTrim(client, productionYearId, name) {
+export async function upsertTrim(client, productionYearId, rawName) {
+  /* " GT ", "GT", "" and NULL are two identities, not four: trim the name
+     and fold blank to NULL so every caller shares the active-row index. */
+  const name =
+    typeof rawName === 'string' && rawName.trim() ? rawName.trim() : rawName == null ? null : null;
   const find = async () => {
     const { rows } = await client.query(
       "SELECT id FROM trims WHERE production_year_id = $1 AND name IS NOT DISTINCT FROM $2 AND lifecycle = 'active' LIMIT 1",

@@ -114,3 +114,18 @@ test('duplicate or identityless candidates cannot inflate the pool', () => {
   ]);
   assert.equal(sameNameDifferentBrands.poolSize, 2);
 });
+
+test('full-name and accented spellings do not inflate the pool', () => {
+  assert.throws(
+    () =>
+      orderCandidatePool([
+        candidate('Corolla', dims(), { brand: 'Toyota' }),
+        candidate('Toyota Corolla', dims()),
+      ]),
+    /duplicate candidate identity/,
+  );
+  assert.throws(
+    () => orderCandidatePool([candidate('Citroën C3', dims()), candidate('Citroen C3', dims())]),
+    /duplicate candidate identity/,
+  );
+});

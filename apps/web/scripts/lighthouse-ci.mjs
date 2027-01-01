@@ -279,7 +279,17 @@ try {
           .filter((s) => typeof s === 'string'),
       ),
     ];
-    gate.urls.push({ url: path, reports: files, metrics, categories, lcpSelectors });
+    /* LCP subparts per run (TTFB / resource / render delay, ms only): tells
+       a slow server from a slow paint without opening the full report. */
+    const lcpBreakdown = lhrs.map((l) => {
+      const items = l.audits?.['lcp-breakdown-insight']?.details?.items?.[0]?.items ?? [];
+      return Object.fromEntries(
+        items
+          .filter((i) => typeof i?.duration === 'number')
+          .map((i) => [i.subpart, Math.round(i.duration)]),
+      );
+    });
+    gate.urls.push({ url: path, reports: files, metrics, categories, lcpSelectors, lcpBreakdown });
   }
 } finally {
   proc.kill('SIGKILL');

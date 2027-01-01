@@ -92,11 +92,11 @@ test.describe('language switch, RTL and keyboard', () => {
   test('switching language keeps you on the cars page', async ({ page }) => {
     await page.goto('/ar/cars');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    // the switcher goes to the other locale's home (not the same page)
+    // the switcher stays on the same page, only the locale segment changes
     await page.locator('header a.lang[lang="en"]').click();
-    await page.waitForURL('**/en');
+    await page.waitForURL('**/en/cars');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('h1')).toHaveText('The world of automotive, reimagined.');
+    await expect(page.locator('h1')).toBeVisible();
   });
 
   test('keyboard: Tab reaches the nav and Enter navigates', async ({ page, browserName }) => {

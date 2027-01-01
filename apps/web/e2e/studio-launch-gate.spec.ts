@@ -26,7 +26,7 @@ test.describe('launch control', () => {
     await expect(
       page.getByRole('heading', { name: 'Choose your car for the 3D Studio', level: 1 }),
     ).toBeVisible({ timeout: 30_000 });
-    await expect(page.locator('.studio-chooser-card')).toHaveCount(2);
+    await expect(page.locator('.studio-chooser-card')).toHaveCount(3);
     // give a viewer that mounts itself time to arrive, then assert it did not
     await page.waitForTimeout(1_500);
     await expect(page.locator('canvas')).toHaveCount(0);

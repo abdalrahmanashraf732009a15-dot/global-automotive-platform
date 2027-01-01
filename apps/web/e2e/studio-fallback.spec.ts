@@ -51,7 +51,7 @@ test.describe('WebGL disabled', () => {
       await expect(page.getByRole('heading', { name: headings[locale], level: 1 })).toBeVisible({
         timeout: 30_000,
       });
-      await expect(page.locator('.studio-chooser-card')).toHaveCount(2);
+      await expect(page.locator('.studio-chooser-card')).toHaveCount(3);
       // and there is no canvas anywhere on the page to fall back from
       await expect(page.locator('canvas')).toHaveCount(0);
       expect(await page.evaluate(() => typeof window.__studio)).toBe('undefined');

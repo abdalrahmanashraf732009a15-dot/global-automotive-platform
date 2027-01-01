@@ -116,8 +116,16 @@ export function lighthouseFailures(gate) {
     for (const rec of [...(url.metrics ?? []), ...(url.categories ?? [])]) {
       if (!rec.pass) {
         const lcp =
-          rec.id === 'largest-contentful-paint' && url.lcpSelectors?.length
-            ? `; LCP element ${url.lcpSelectors.join(' | ')}`
+          rec.id === 'largest-contentful-paint'
+            ? [
+                url.lcpSelectors?.length ? `LCP element ${url.lcpSelectors.join(' | ')}` : '',
+                url.lcpBreakdown?.length
+                  ? `breakdown ${url.lcpBreakdown.map((b) => JSON.stringify(b)).join(' ')}`
+                  : '',
+              ]
+                .filter(Boolean)
+                .map((part) => `; ${part}`)
+                .join('')
             : '';
         out.push(
           `${url.url} ${rec.id}: median ${rec.median} (limit ${rec.limit}); ${rec.passing}/${rec.totalRuns} readings meet the threshold${lcp}`,
@@ -144,7 +152,23 @@ export function playwrightFailures(report) {
           (r) => r.status === 'failed' || r.status === 'timedOut',
         );
         if (failed || spec.ok === false) {
-          out.push(`${relative(spec.file)}:${spec.line} :: ${spec.title}`);
+          /* First error line only, addresses stripped: names the refused
+             assertion without publishing page text or cookies. */
+          const message = (test.results ?? [])
+            .flatMap((r) => r.errors ?? [])
+            .map((e) => String(e.message ?? '').replace(/\u001b\[[0-9;]*m/g, ''))
+            .find(Boolean);
+          const first = message
+            ?.split('\n')
+            .map((l) => l.trim())
+            .find((l) => l.startsWith('Error') || l.startsWith('expect'));
+          const clean = first
+            ?.replace(/https?:\/\/\S+/g, '<url>')
+            .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>')
+            .slice(0, 160);
+          out.push(
+            `${relative(spec.file)}:${spec.line} :: ${spec.title}${clean ? ` [${clean}]` : ''}`,
+          );
         }
       }
     }

@@ -575,7 +575,8 @@ export function CommunityFeed({
         return;
       }
       throw new Error('no-share');
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return;
       try {
         await navigator.clipboard.writeText(url);
         setNotice(L.communityCopied ?? null);
@@ -617,7 +618,11 @@ export function CommunityFeed({
       {authNeeded ? (
         <p className="cm-local-note" role="alert">
           {L.communityLoginRequired ? <>{L.communityLoginRequired} </> : null}
-          <a href={`/${locale}/sign-in`}>{L.authLogin}</a>
+          <a
+            href={`/${locale}/sign-in?next=${encodeURIComponent(postId ? `/${locale}/community/${postId}` : `/${locale}/community`)}`}
+          >
+            {L.authLogin}
+          </a>
           {registrationOpen && L.authNoAccount && L.authCreateAccount ? (
             <>
               {' · '}

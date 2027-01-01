@@ -128,6 +128,7 @@ const CORPORATE_SUFFIXES = new Set([
   'group',
   'holdings',
   'gmbh',
+  'trucks',
   'sa',
   'ag',
   'bv',
@@ -398,6 +399,25 @@ export function validateLiveModelsExport(document, expected = {}) {
       throw new Error(
         `live export configurations invalid for ${model.brandSlug}/${model.modelSlug}`,
       );
+    /* The visibility split must be possible rows, not paper totals: a
+       rejected/deprecated count above the model's configurations, or a
+       non-boolean active flag read as active, would hide invisible rows
+       inside the 595/3063 totals the split exists to expose. */
+    if (
+      model.rejectedDeprecatedConfigurations != null &&
+      (!Number.isInteger(model.rejectedDeprecatedConfigurations) ||
+        model.rejectedDeprecatedConfigurations < 0 ||
+        model.rejectedDeprecatedConfigurations > model.configurations)
+    )
+      throw new Error(
+        `live export rejectedDeprecatedConfigurations invalid for ${model.brandSlug}/${model.modelSlug}`,
+      );
+    for (const field of ['brandActive', 'manufacturerActive']) {
+      if (model[field] != null && typeof model[field] !== 'boolean')
+        throw new Error(
+          `live export ${field} is not boolean for ${model.brandSlug}/${model.modelSlug}`,
+        );
+    }
   }
   const recomputed = {
     models: document.models.length,

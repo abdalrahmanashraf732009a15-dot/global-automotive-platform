@@ -163,7 +163,10 @@ export function StudioApproved({
         return;
       }
       throw new Error('no-share');
-    } catch {
+    } catch (error) {
+      /* Cancelling the system share sheet is a decision, not a failure:
+         do not force a clipboard copy the visitor just declined. */
+      if (error instanceof Error && error.name === 'AbortError') return;
       try {
         await navigator.clipboard.writeText(url);
         setNotice(L.studioCopied);
@@ -302,8 +305,8 @@ export function StudioApproved({
             className="studio-bar-btn"
             href={
               viewer
-                ? `/${locale}/studio?car=${model ?? 'coupe'}`
-                : `/${locale}/studio?car=${model ?? 'coupe'}&viewer=1`
+                ? `/${locale}/studio?car=${model ?? 'coupe'}&d=${encodeDesign(design)}`
+                : `/${locale}/studio?car=${model ?? 'coupe'}&viewer=1&d=${encodeDesign(design)}`
             }
           >
             {viewer ? L.studioBackToDesign : L.studioViewer3d}

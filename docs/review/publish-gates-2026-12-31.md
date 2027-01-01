@@ -171,6 +171,23 @@ already see. The staged order below closes them in the fastest safe order.
   the `/api/v1` spelling as well. Exact-head CI is still not claimed green
   from local runs.
 
+- **Gate-hardening batch (after `82c92946`):** `Ram Trucks` folds to Ram
+  in every identity gate, so the held Ram Van cannot escape under that
+  spelling; the candidate pool itself now refuses the pending ten in every
+  identity spelling (brand+name, full name, slug, aliases), so a held model
+  can neither be selected nor counted toward covering the 1405 need;
+  manufacturer batches refuse trailing power qualifiers (`200 hp or more`)
+  and state nothing for cylinder/fuel alternatives (`four or six
+cylinder`, `hybrid or petrol`); the 595 export refuses impossible
+  visibility splits (rejected/deprecated above the model's configurations,
+  non-boolean active flags). Approved-design polish: studio design survives
+  the 3D viewer round trip, cancelling a system share no longer forces a
+  clipboard copy (studio and community), the compare board writes the same
+  session tray the catalogue/garage read, the dealer brand radio can be
+  cleared, community sign-in keeps its return destination, and error state
+  blocks announce as alerts. Exact-head CI is still not claimed green from
+  local runs.
+
 ## Fastest safe staged order
 
 1. **CI verdict on the exact head** (gate 1). Fix reds on the branch only.

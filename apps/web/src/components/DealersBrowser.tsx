@@ -200,8 +200,16 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
                   name="dl-brand"
                   checked={brand === b}
                   onChange={() => {
-                    setBrand(brand === b ? '' : b);
+                    setBrand(b);
                     setPage(1);
+                  }}
+                  onClick={() => {
+                    /* Clicking the already-checked radio fires no change
+                       event, so clearing the brand filter lives here. */
+                    if (brand === b) {
+                      setBrand('');
+                      setPage(1);
+                    }
                   }}
                 />
                 <span>{b}</span>

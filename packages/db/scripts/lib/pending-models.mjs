@@ -35,6 +35,7 @@ const CORPORATE = new Set([
   'group',
   'holdings',
   'gmbh',
+  'trucks',
 ]);
 
 function tokens(value) {

@@ -2637,6 +2637,7 @@
   "partsMarket": {
     "searchTitle": "Dealer offers",
     "memberSince": "Member since {year}",
+    "breadcrumb": "Breadcrumb",
     "currencyEgp": "EGP",
     "searchLead": "Search by part number, market name (spark plugs, brake pads…) or car. Order: exact number, compatibility trust, completeness, proximity, freshness, price. No in-site payment — contact the dealer directly.",
     "sellCta": "Sell a part",

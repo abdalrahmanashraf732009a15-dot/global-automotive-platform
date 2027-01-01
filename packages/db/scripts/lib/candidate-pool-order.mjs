@@ -33,6 +33,8 @@
  * placing it would invent the very documentation the decision requires.
  */
 
+import { isPendingModel } from './pending-models.mjs';
+
 export const POOL_NEED_2000 = 1405;
 
 /* The 0067 dimensions view resolves exactly these 8 fields. A candidate
@@ -56,6 +58,7 @@ const CORPORATE_SUFFIXES = new Set([
   'ltd',
   'llc',
   'gmbh',
+  'trucks',
   'sa',
   'ag',
   'bv',
@@ -412,6 +415,43 @@ export function orderCandidatePool(candidates, need = POOL_NEED_2000) {
        as Toyota + Corolla, however it arrives (name, alias or slug). The
        same bare name under two explicit brands (Renault/Dacia Duster)
        remains two models, so bare owners are tracked by brand. */
+    /* The pending ten are held from import until the live-595 export
+       resolves them, so they cannot be selected here or counted toward
+       covering the need: a pool that only reaches the need by counting a
+       held model hides a real shortfall. Every identity spelling the
+       candidate carries (brand+name, full name, slug, aliases) is checked. */
+    const pendingPairs = [];
+    const addPendingPair = (brandValue, modelValue) => {
+      if (modelValue == null || String(modelValue).trim() === '') return;
+      if (brandValue != null && String(brandValue).trim() !== '') {
+        pendingPairs.push([brandValue, modelValue]);
+        return;
+      }
+      const tokens = normalizeCandidateTokens(modelValue);
+      for (let i = 1; i < tokens.length; i++)
+        pendingPairs.push([tokens.slice(0, i).join(' '), tokens.slice(i).join(' ')]);
+    };
+    addPendingPair(candidate.brand, candidate.name);
+    addPendingPair(candidate.brand, candidate.slug);
+    addPendingPair(candidate.brand, candidate.modelSlug ?? candidate.model_slug);
+    for (const alias of candidate.aliases ?? []) {
+      const aliasBrand =
+        alias && typeof alias === 'object' && !Array.isArray(alias)
+          ? (alias.brand ?? alias.brandSlug ?? alias.brand_slug ?? candidate.brand)
+          : candidate.brand;
+      const values =
+        typeof alias === 'string'
+          ? [alias]
+          : [alias.name, alias.nameAr, alias.alias_name, alias.alias_name_ar].filter(
+              (value) => value != null,
+            );
+      for (const value of values) addPendingPair(aliasBrand, value);
+    }
+    if (pendingPairs.some(([b, m]) => isPendingModel(b, m))) {
+      throw new Error(
+        `pending model candidate is held until the live-595 export resolves it: ${candidate.name}`,
+      );
+    }
     const bareCollision = bareKeys.some((key) => {
       const owners = bareOwners.get(key);
       if (!owners) return false;

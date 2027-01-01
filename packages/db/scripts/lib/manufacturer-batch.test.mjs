@@ -265,6 +265,8 @@ test('qualified or contradictory power and alternative engines state nothing inv
     '~200 hp',
     '200 hp minimum',
     '200 hp or so',
+    '200 hp or more',
+    '200 hp at least',
     '≥200 hp',
     '≈200 hp',
     '200 hp, 100 kW',
@@ -284,6 +286,14 @@ test('qualified or contradictory power and alternative engines state nothing inv
   assert.equal(car.engine.displacement_l, null);
   assert.equal(car.engine.fuel_type, null);
   assert.equal(car.engine.hybrid, null);
+  const cylinderAlt = structuredClone(batch);
+  cylinderAlt.ready[0].engine = 'four or six cylinder petrol';
+  assert.equal(convertManufacturerBatch(cylinderAlt).file.cars[0].engine.cylinders, null);
+  const fuelAlt = structuredClone(batch);
+  fuelAlt.ready[0].engine = 'hybrid or petrol';
+  const fuelAltCar = convertManufacturerBatch(fuelAlt).file.cars[0];
+  assert.equal(fuelAltCar.engine.hybrid, null);
+  assert.equal(fuelAltCar.engine.fuel_type, null);
 });
 
 test('signed source variants, localhost and held duplicates are refused', () => {

@@ -109,7 +109,7 @@ function parsePower(text, id) {
       text,
     ) ||
     /(?:^|[^\d])~\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
-    /\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b\s*(?:approx\w*|around|circa|estimated?|minimum|maximum|or so)\b/i.test(
+    /\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b\s*(?:approx\w*|around|circa|estimated?|minimum|maximum|or so|or more|or less|at least|at most)\b/i.test(
       text,
     ) ||
     /[<>≤≥≈~]\s*\d+(?:[.,]\d+)?\s*(?:horsepower|hp|ps|kw)\b/i.test(text) ||
@@ -196,7 +196,16 @@ function parseEngine(record) {
   const cc = ccValue != null ? [null, String(ccValue)] : null;
   const litres = litresValue != null ? [null, String(litresValue)] : null;
   let cylinders = null;
-  if (!signed('-?cylinder|inline-|V\\d')) {
+  /* "four or six cylinder" states alternatives, not six: the word pattern
+     below would otherwise keep only the second figure. */
+  const cylinderAlternative =
+    /\b(?:three|four|five|six|eight|twelve|\d+)\s+or\s+(?:three|four|five|six|eight|twelve|\d+)(?:[-\s]cylinder|\s*cylinders?)?\b/i.test(
+      text,
+    ) ||
+    /\b(?:three|four|five|six|eight|twelve|\d+)[-\s]cylinder\b[^.]*\bor\b[^.]*\b(?:three|four|five|six|eight|twelve|\d+)[-\s]cylinder\b/i.test(
+      text,
+    );
+  if (!cylinderAlternative && !signed('-?cylinder|inline-|V\\d')) {
     const stated = new Set();
     for (const pattern of CYLINDERS) {
       for (const match of text.matchAll(new RegExp(pattern.source, 'gi')))
@@ -243,11 +252,18 @@ function parseEngine(record) {
     /petrol|gasoline|(?<!natural\s)\bgas\b/i.test(fuelCleaned) ? 'petrol' : null,
   ].filter(Boolean);
   const electricStated = /\belectric\b|\be-motor\b/i.test(fuelCleaned);
+  /* "hybrid or petrol" is two alternatives, not a hybrid petrol fact. */
+  const fuelAlternative =
+    /\b(?:hybrid|petrol|gasoline|diesel|electric|hydrogen)\s+or\s+(?:hybrid|petrol|gasoline|diesel|electric|hydrogen)\b/i.test(
+      fuelCleaned,
+    );
   const hybridStated =
-    /\bhybrid\b/i.test(fuelCleaned) ||
-    (/electric motor|e-motor/i.test(fuelCleaned) && combustionFuels.length > 0);
-  const fuelType =
-    combustionFuels.length === 1
+    !fuelAlternative &&
+    (/\bhybrid\b/i.test(fuelCleaned) ||
+      (/electric motor|e-motor/i.test(fuelCleaned) && combustionFuels.length > 0));
+  const fuelType = fuelAlternative
+    ? null
+    : combustionFuels.length === 1
       ? combustionFuels[0]
       : combustionFuels.length === 0 && electricStated
         ? 'electric'
@@ -513,6 +529,7 @@ export function convertManufacturerBatch(batch) {
     'group',
     'holdings',
     'gmbh',
+    'trucks',
     'sa',
     'ag',
     'bv',

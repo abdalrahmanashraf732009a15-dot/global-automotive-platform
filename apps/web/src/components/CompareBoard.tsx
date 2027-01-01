@@ -146,14 +146,31 @@ export function CompareBoard({
      was shown three columns they never picked (META-015 v4, T09). The board now
      starts empty and the visitor adds what they want to compare. */
   const [picked, setPicked] = useState<string[]>(() =>
-    initialPicked.filter((id) => items.some((item) => item.id === id)).slice(0, MAX_CARS),
+    [...new Set(initialPicked)]
+      .filter((id) => items.some((item) => item.id === id))
+      .slice(0, MAX_CARS),
   );
   /* The address carries the selection, so reload, share and the copied link
      all reproduce the board the visitor built. replaceState, not a
      navigation: picking a car must not refetch the catalogue. */
   useEffect(() => {
     window.history.replaceState(null, '', compareHref(locale, picked));
-  }, [locale, picked]);
+    /* The catalogue/garage tray (design 10) is the same selection: writing
+       it here keeps a removal or addition on this board from leaving a
+       stale tray behind on the catalogue. */
+    try {
+      const entries = picked
+        .map((id) => items.find((item) => item.id === id))
+        .filter(Boolean)
+        .map((item) => ({
+          id: item!.id,
+          label: [item!.year, item!.make, item!.model, item!.trim].filter(Boolean).join(' '),
+        }));
+      window.sessionStorage.setItem('vision:compare-tray', JSON.stringify(entries));
+    } catch {
+      /* storage unavailable: the board still works for this page */
+    }
+  }, [locale, picked, items]);
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
 

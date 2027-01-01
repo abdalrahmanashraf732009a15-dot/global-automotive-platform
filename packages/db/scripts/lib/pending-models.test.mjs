@@ -21,3 +21,9 @@ test('trim or year folded into the model field still holds', () => {
   assert.equal(isPendingModel('Bentley', 'Continental GT'), true);
   assert.equal(isPendingModel('Chevrolet', 'Optra Sedan Deluxe', 'Sedan'), false);
 });
+
+test('Ram Trucks is Ram, not a second brand escaping the hold', () => {
+  assert.equal(isPendingModel('Ram Trucks', 'Van'), true);
+  assert.equal(isPendingModel('Ram Trucks', 'Ram Van'), true);
+  assert.equal(isPendingModel('Ram Trucks', '1500'), false);
+});

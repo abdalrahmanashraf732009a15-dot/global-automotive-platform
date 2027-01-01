@@ -109,7 +109,7 @@ test('duplicate or identityless candidates cannot inflate the pool', () => {
     /duplicate candidate identity/,
   );
   const sameNameDifferentBrands = orderCandidatePool([
-    candidate('Pickup', dims(), { brand: 'Isuzu' }),
+    candidate('Pickup', dims(), { brand: 'Toyota' }),
     candidate('Pickup', dims(), { brand: 'Nissan' }),
   ]);
   assert.equal(sameNameDifferentBrands.poolSize, 2);
@@ -464,4 +464,16 @@ test('nameAr, modelSlug, alias brandSlug and both modelId spellings are identity
       ),
     /disagree/,
   );
+});
+
+test('the pending ten cannot be selected or counted toward the need', () => {
+  for (const held of [
+    candidate('Optra', dims(), { brand: 'Chevrolet' }),
+    candidate('Chevrolet Optra', dims()),
+    candidate('Optra', dims(), { brand: 'Chevrolet', slug: 'chevrolet-optra' }),
+    candidate('Cruze', dims(), { brand: 'Chevrolet', aliases: ['Optra'] }),
+    candidate('Van', dims(), { brand: 'Ram Trucks' }),
+  ]) {
+    assert.throws(() => orderCandidatePool([held], 1), /pending model candidate is held/);
+  }
 });

@@ -84,7 +84,12 @@ export function StateBlock({
   const resolvedTone =
     tone ?? (kind === 'error' ? 'error' : kind === 'offline' ? 'warning' : 'info');
   return (
-    <div className="state" data-tone={resolvedTone} data-state={kind} role="status">
+    <div
+      className="state"
+      data-tone={resolvedTone}
+      data-state={kind}
+      role={resolvedTone === 'error' ? 'alert' : 'status'}
+    >
       <span className="state-icon" aria-hidden="true">
         <svg
           className="icon"

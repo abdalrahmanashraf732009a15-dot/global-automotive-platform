@@ -88,7 +88,7 @@ export default async function PartOfferPage({
   return (
     <PageShell>
       <article className="market-offer">
-        <nav aria-label="breadcrumb">
+        <nav aria-label={t('breadcrumb')}>
           <Link href={`/${locale}`}>{nav('home')}</Link> {'›'}{' '}
           <Link href={`/${locale}/parts`}>{t('searchTitle')}</Link>
           {partTypeName ? (

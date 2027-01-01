@@ -1056,3 +1056,17 @@ test('Arabic placeholder identity and UUID case refuse', () => {
   });
   assert.throws(() => validateLiveModelsExport(twin), /duplicate modelId/);
 });
+
+test('impossible visibility split values are refused', () => {
+  const document = buildLiveModelsExport(rows, [], '2026-12-31T00:00:00.000Z');
+  const impossible = structuredClone(document);
+  impossible.models[0].rejectedDeprecatedConfigurations = 999;
+  impossible.counts.rejectedDeprecatedConfigurations = 999;
+  assert.throws(
+    () => validateLiveModelsExport(impossible),
+    /rejectedDeprecatedConfigurations invalid/,
+  );
+  const stringFlag = structuredClone(document);
+  stringFlag.models[0].brandActive = 'false';
+  assert.throws(() => validateLiveModelsExport(stringFlag), /brandActive is not boolean/);
+});

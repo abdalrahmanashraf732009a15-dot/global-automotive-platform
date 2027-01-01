@@ -8157,9 +8157,27 @@
           "status": {
             "type": "string"
           },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "active_penalty_level": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -8170,7 +8188,10 @@
           "phone",
           "whatsapp",
           "status",
-          "created_at"
+          "description",
+          "address",
+          "created_at",
+          "active_penalty_level"
         ]
       },
       "DeletedPhoto": {

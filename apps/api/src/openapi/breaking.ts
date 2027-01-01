@@ -603,8 +603,8 @@ export const ACCEPTED_BREAKING_BASELINE: readonly AcceptedBreakingBaselineEntry[
     ],
     breaking: 'GET /api/v1/users/me/profile: response 404 removed',
     reason:
-      'Suspended or deleted account behind a still-valid token is 401, not 404 ' +
-      '(same decision as GET /api/v1/users/me, recorded in 526986fe); the profile ' +
+      'Reviewer decision recorded in 526986fe (2027-01-01), applied to the profile ' +
+      'routes: a suspended or deleted account behind a still-valid token is 401, not 404; the profile ' +
       'routes document no 404. API_VERSION stays 1.x.',
   },
   {
@@ -614,8 +614,8 @@ export const ACCEPTED_BREAKING_BASELINE: readonly AcceptedBreakingBaselineEntry[
     ],
     breaking: 'PATCH /api/v1/users/me/profile: response 404 removed',
     reason:
-      'Suspended or deleted account behind a still-valid token is 401, not 404 ' +
-      '(same decision as GET /api/v1/users/me, recorded in 526986fe); the profile ' +
+      'Reviewer decision recorded in 526986fe (2027-01-01), applied to the profile ' +
+      'routes: a suspended or deleted account behind a still-valid token is 401, not 404; the profile ' +
       'routes document no 404. API_VERSION stays 1.x.',
   },
   /* The remaining three intentional pre-launch contract corrections surface

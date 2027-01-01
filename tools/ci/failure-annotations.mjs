@@ -70,8 +70,14 @@ export function fingerprint(messages) {
   if (constraint) parts.push(`constraint ${constraint[1]}`);
   /* The spec line that threw, from the stack: pinpoints a long aggregate
      test's failing step without quoting its message. */
-  const line = text.match(/([A-Za-z0-9_.-]+\.spec\.ts):(\d+):\d+/);
-  if (line) parts.push(`at ${line[1]}:${line[2]}`);
+  const lines = [...text.matchAll(/([A-Za-z0-9_.-]+\.spec\.ts):(\d+):\d+/g)];
+  if (lines.length) {
+    const seen = [...new Set(lines.map((m) => `${m[1]}:${m[2]}`))].slice(0, 3);
+    parts.push(`at ${seen.join(', ')}`);
+  }
+  /* A schema refusal names the offending property path, not its value. */
+  const schema = text.match(/-> \d{3}: ([^\n"]{1,120})/);
+  if (schema) parts.push(`schema ${schema[1].trim()}`);
   return parts.length ? ` [${parts.join('; ')}]` : '';
 }
 

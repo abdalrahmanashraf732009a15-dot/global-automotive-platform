@@ -375,7 +375,10 @@ export class DealerQueueItem {
   @ApiProperty({ type: String, nullable: true }) phone!: string | null;
   @ApiProperty({ type: String, nullable: true }) whatsapp!: string | null;
   @ApiProperty() status!: string;
+  @ApiProperty({ type: String, nullable: true }) description!: string | null;
+  @ApiProperty({ type: String, nullable: true }) address!: string | null;
   @ApiProperty({ format: 'date-time' }) created_at!: string;
+  @ApiProperty({ type: String, nullable: true }) active_penalty_level!: string | null;
 }
 
 export class ReviewedDealer {

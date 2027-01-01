@@ -493,8 +493,9 @@ describe('admin parts queue (واجهة إدارة قطع): state/trust filters,
     expect(calls[1].params).toEqual([null, 1]);
     await svc.reviewQueue({ status: 'published' });
     expect(calls[2].params).toEqual(['published', null]);
-    expect(calls[1].sql).toContain('EXISTS (');
-    expect(calls[1].sql).not.toContain('AND NOT f.is_exclusion AND f.trust_level');
+    // The trust filter compares the same strongest-non-exclusion rank the
+    // queue displays, so an exclusion alone cannot pass a trust filter.
+    expect(calls[1].sql).toContain('AND NOT f.is_exclusion), 1) = $2');
   });
 
   it('admin detail reads an offer in any state, with fitments and photos', async () => {

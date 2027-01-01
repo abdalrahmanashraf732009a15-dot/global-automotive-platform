@@ -198,6 +198,20 @@ test('read uses direct years and exports aliases when both tables/columns exist'
   assert.equal(document.counts.aliases, 1);
 });
 
+test('read refuses production years whose model disagrees with their generation', async () => {
+  const client = {
+    async query(sql) {
+      if (sql.includes('information_schema.columns')) return { rows: [{ present: true }] };
+      if (sql.includes('AS conflicts')) return { rows: [{ conflicts: 2 }] };
+      return { rows: [] };
+    },
+  };
+  await assert.rejects(
+    readLiveModelsExport(client, '2027-01-01T00:00:00.000Z'),
+    /disagrees with their generation/,
+  );
+});
+
 test('validation refuses duplicate or unsorted years', () => {
   const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z');
   document.models[0].years = [2024, 2024];

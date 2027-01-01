@@ -13,6 +13,10 @@ on:
     paths:
       - 'data/**'
       - 'packages/db/migrations/**'
+      - 'packages/db/seed/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
       - 'packages/db/src/**'
       - 'packages/db/scripts/**'
       - 'packages/db/package.json'

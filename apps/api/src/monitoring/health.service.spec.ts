@@ -31,14 +31,22 @@ interface FakeDb {
   queries: string[];
 }
 
-function fakeDb(applied = 2): FakeDb {
+function fakeDb(applied: number | string[] = 2): FakeDb {
   let failure: Error | null = null;
   const queries: string[] = [];
   const db = {
     query: async (sql: string) => {
       queries.push(sql);
       if (failure) throw failure;
-      if (sql.includes('pgmigrations')) return [{ applied }];
+      if (sql.includes('pgmigrations'))
+        return (
+          Array.isArray(applied)
+            ? applied
+            : Array.from(
+                { length: applied },
+                (_, i) => `${String(i + 1).padStart(4, '0')}_migration`,
+              )
+        ).map((name) => ({ name }));
       return [{ '?column?': 1 }];
     },
     pool: { totalCount: 2, idleCount: 1, waitingCount: 0, options: { max: 10 } },
@@ -46,7 +54,9 @@ function fakeDb(applied = 2): FakeDb {
   return { db, failWith: (e) => (failure = e), queries };
 }
 
-function service(options: { redis?: Redis | null; mediaDir?: string; applied?: number } = {}) {
+function service(
+  options: { redis?: Redis | null; mediaDir?: string; applied?: number | string[] } = {},
+) {
   const mediaDir = options.mediaDir ?? mkdtempSync(join(tmpdir(), 'gap-health-'));
   const fake = fakeDb(options.applied ?? 2);
   const metrics = new MetricsRegistry();
@@ -95,9 +105,18 @@ describe('HealthService', () => {
     expect(report.database).toBe('up');
     expect(report.checks.find((c) => c.name === 'migrations')).toMatchObject({
       status: 'down',
-      detail: 'migrations: 1 applied, 2 expected',
+      detail: 'migrations: 1 applied, 2 expected; missing 0002_migration',
     });
     expect(metrics.render()).toContain('health_check_status{check="migrations"} 0');
+  });
+
+  it('fails when the applied count matches but the migration set differs', async () => {
+    const { health } = service({ applied: ['0001_migration', '9999_other'] });
+    const report = await health.run();
+    const migrations = report.checks.find((c) => c.name === 'migrations');
+    expect(migrations?.status).toBe('down');
+    expect(migrations?.detail).toContain('missing 0002_migration');
+    expect(migrations?.detail).toContain('unexpected 9999_other');
   });
 
   it('counts the migration files this build ships', async () => {

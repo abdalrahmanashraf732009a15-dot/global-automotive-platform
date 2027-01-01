@@ -2749,7 +2749,21 @@
     "fitmentSource": "Fitment source for review",
     "fitmentSourceHint": "Catalogue/number/reference the reviewer can verify; without it the fitment stays unreviewed",
     "myOffersLead": "Track your offers, confirm “still available” before the 30 days end, or mark sold offers as sold.",
-    "sellNewPart": "Sell a new part"
+    "sellNewPart": "Sell a new part",
+    "myOffersSearch": "Search my offers",
+    "myOffersSort": "Sort my offers",
+    "sortExpiry": "Expiring soonest",
+    "sortCompleteness": "Most complete",
+    "sortPriceLow": "Price: low to high",
+    "sortPriceHigh": "Price: high to low",
+    "statTotal": "All offers",
+    "statPublished": "Published",
+    "statInReview": "In review",
+    "statDraft": "Drafts",
+    "statSold": "Sold",
+    "statExpiringSoon": "Expiring within a week",
+    "daysLeft": "{days} days left",
+    "myOffersNoMatch": "No offers match the search and filter."
   },
   "vision": {
     "navParts": "Spare Parts",

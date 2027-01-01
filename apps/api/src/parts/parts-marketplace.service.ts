@@ -259,7 +259,7 @@ export class PartsMarketplaceService implements OnModuleInit {
       this.db.query<{ unreviewed_count: string }>(
         `SELECT count(*) AS unreviewed_count FROM part_fitments
           WHERE definition_id = $1 AND NOT is_reference_only
-            AND trust_level = 'dealer_claim' AND NOT is_exclusion`,
+            AND trust_level = 'dealer_claim'`,
         [offer.definition_id],
       ),
       this.db.query(
@@ -485,6 +485,7 @@ export class PartsMarketplaceService implements OnModuleInit {
                 SET source_note = $11, updated_at = now()
                FROM existing e
               WHERE f.id = e.id AND e.trust_level = 'dealer_claim'
+                AND (f.source_note IS NULL OR btrim(f.source_note) = '')
                 AND $11::text IS NOT NULL AND btrim($11::text) <> ''
              RETURNING f.id
            )
@@ -802,10 +803,7 @@ export class PartsMarketplaceService implements OnModuleInit {
          JOIN part_definitions d ON d.id = o.definition_id
          JOIN sellers s ON s.id = o.seller_id
         WHERE ($1::text IS NULL OR o.status = $1)
-          AND ($2::int IS NULL OR EXISTS (
-            SELECT 1 FROM part_fitments f
-             WHERE f.definition_id = d.id AND NOT f.is_reference_only
-               AND CASE f.trust_level WHEN 'oem' THEN 3 WHEN 'reviewed' THEN 2 ELSE 1 END = $2))
+          AND ($2::int IS NULL OR ${trustExpr} = $2)
         ORDER BY o.stricter_review DESC, o.created_at ASC`,
       [status, trustRank],
     );

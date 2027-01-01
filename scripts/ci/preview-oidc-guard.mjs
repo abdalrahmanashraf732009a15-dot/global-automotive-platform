@@ -150,8 +150,16 @@ export function verifyOidcToken(token, jwks, expected) {
  * consulted. The refusal never repeats the identity back.
  */
 export function classifyDatabaseUrl(rawUrl, options = {}) {
+  /* Host is case-insensitive; the database name is not (quoted PostgreSQL
+     identifiers keep case), so only the host part is lowercased. */
   const allowed = (options.allowedHosts ?? [])
-    .map((h) => String(h).trim().toLowerCase())
+    .map((h) => {
+      const entry = String(h).trim();
+      const slash = entry.indexOf('/');
+      return slash === -1
+        ? entry.toLowerCase()
+        : entry.slice(0, slash).toLowerCase() + entry.slice(slash);
+    })
     .filter(Boolean);
   if (allowed.length === 0) {
     return { ok: false, reason: 'no preview host allowlist is configured, so no host is accepted' };
@@ -191,7 +199,7 @@ export function classifyDatabaseUrl(rawUrl, options = {}) {
   const port = url.port || '5432';
   let database = '';
   try {
-    database = decodeURIComponent(url.pathname.replace(/^\//, '')).toLowerCase();
+    database = decodeURIComponent(url.pathname.replace(/^\//, ''));
   } catch {
     return { ok: false, reason: 'the connection string database name is not readable' };
   }

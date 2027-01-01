@@ -10,6 +10,7 @@ interface MyOffer {
   status: string;
   market_name: string;
   manufacturer: string;
+  part_model?: string | null;
   price_amount: string;
   currency_code: string;
   completeness: number;
@@ -45,6 +46,8 @@ export function MyPartOffers() {
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('expiry');
 
   const load = useCallback(async () => {
     try {
@@ -171,22 +174,53 @@ export function MyPartOffers() {
               : offer.status === 'suspended'
                 ? t('offerStatusSuspended')
                 : offer.status;
-  const visibleOffers = offers.filter((offer) => {
-    if (statusFilter === 'all') return true;
-    if (statusFilter === 'expired') return offer.status === 'expired' || isPastWindow(offer);
-    return offer.status === statusFilter && !isPastWindow(offer);
-  });
+  const now = Date.now();
+  const expiringSoon = offers.filter(
+    (o) =>
+      o.status === 'published' &&
+      o.expires_at !== null &&
+      new Date(o.expires_at).getTime() > now &&
+      new Date(o.expires_at).getTime() - now <= 7 * 24 * 60 * 60 * 1000,
+  ).length;
+  const stats: [string, number][] = [
+    [t('statTotal'), offers.length],
+    [t('statPublished'), offers.filter((o) => o.status === 'published' && !isPastWindow(o)).length],
+    [t('statInReview'), offers.filter((o) => o.status === 'in_review').length],
+    [t('statDraft'), offers.filter((o) => o.status === 'draft').length],
+    [t('statSold'), offers.filter((o) => o.status === 'sold').length],
+    [t('statExpiringSoon'), expiringSoon],
+  ];
+  const needle = search.trim().toLowerCase();
+  const visibleOffers = offers
+    .filter((offer) => {
+      if (statusFilter === 'expired') {
+        if (!(offer.status === 'expired' || isPastWindow(offer))) return false;
+      } else if (statusFilter !== 'all' && !(offer.status === statusFilter && !isPastWindow(offer)))
+        return false;
+      if (!needle) return true;
+      return [offer.market_name, offer.manufacturer, offer.part_model]
+        .filter(Boolean)
+        .some((v) => String(v).toLowerCase().includes(needle));
+    })
+    .sort((a, b) => {
+      if (sort === 'completeness') return b.completeness - a.completeness;
+      if (sort === 'price-low') return Number(a.price_amount) - Number(b.price_amount);
+      if (sort === 'price-high') return Number(b.price_amount) - Number(a.price_amount);
+      const ax = a.expires_at ? new Date(a.expires_at).getTime() : Number.POSITIVE_INFINITY;
+      const bx = b.expires_at ? new Date(b.expires_at).getTime() : Number.POSITIVE_INFINITY;
+      return ax - bx;
+    });
   return (
     <section className="market-card market-my-offers">
       <h2>{t('myOffers')}</h2>
-      <p>
-        {t('myOffersSummary', {
-          total: offers.length,
-          published: offers.filter((o) => o.status === 'published' && !isPastWindow(o)).length,
-          inReview: offers.filter((o) => o.status === 'in_review').length,
-          draft: offers.filter((o) => o.status === 'draft').length,
-        })}
-      </p>
+      <div className="market-stat-grid">
+        {stats.map(([label, value]) => (
+          <div className="market-stat-card" key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
       {notice ? (
         <p role="status" aria-live="polite">
           {notice}
@@ -209,6 +243,20 @@ export function MyPartOffers() {
           <option value="expired">{t('offerStatusExpired')}</option>
         </select>
       </label>
+      <label className="market-filter">
+        {t('myOffersSearch')}
+        <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} />
+      </label>
+      <label className="market-filter">
+        {t('myOffersSort')}
+        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="expiry">{t('sortExpiry')}</option>
+          <option value="completeness">{t('sortCompleteness')}</option>
+          <option value="price-low">{t('sortPriceLow')}</option>
+          <option value="price-high">{t('sortPriceHigh')}</option>
+        </select>
+      </label>
+      {visibleOffers.length === 0 ? <p>{t('myOffersNoMatch')}</p> : null}
       <ul className="market-offer-list">
         {visibleOffers.map((offer) => {
           const pastWindow = isPastWindow(offer);
@@ -219,6 +267,26 @@ export function MyPartOffers() {
               <strong>{offer.market_name}</strong> · {offer.manufacturer} · {offer.price_amount}{' '}
               {offer.currency_code} · {statusLabel(offer, expired)} ·{' '}
               {t('completeness', { score: offer.completeness })}
+              <span
+                className="market-progress"
+                role="progressbar"
+                aria-valuenow={Math.max(0, Math.min(100, offer.completeness))}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={t('completeness', { score: offer.completeness })}
+              >
+                <span style={{ width: `${Math.max(0, Math.min(100, offer.completeness))}%` }} />
+              </span>
+              {offer.expires_at && !expired ? (
+                <span className="market-days-left">
+                  {t('daysLeft', {
+                    days: Math.max(
+                      0,
+                      Math.ceil((new Date(offer.expires_at).getTime() - now) / 86400000),
+                    ),
+                  })}
+                </span>
+              ) : null}
               {offer.expires_at && !expired
                 ? ` · ${t('expires', { date: new Date(offer.expires_at).toLocaleDateString() })}`
                 : ''}

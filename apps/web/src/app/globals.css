@@ -10809,6 +10809,7 @@ body:has(.studio-approved) {
   font-weight: 650;
 }
 .market-filter select,
+.market-filter input,
 .market-sell-form input,
 .market-sell-form select,
 .market-sell-form textarea {
@@ -10862,4 +10863,41 @@ body:has(.studio-approved) {
   .market-offer-list {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Approved design 03: dealer dashboard stat cards and completeness bar. */
+.market-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.market-stat-card {
+  display: grid;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid var(--gap-line-2);
+  border-radius: 14px;
+  background: var(--gap-surface);
+}
+.market-stat-card strong {
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.market-progress {
+  display: block;
+  height: 8px;
+  margin: 8px 0;
+  border-radius: 999px;
+  background: var(--gap-line-2);
+  overflow: hidden;
+}
+.market-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gap-accent, #266ae9);
+}
+.market-days-left {
+  font-weight: 650;
 }

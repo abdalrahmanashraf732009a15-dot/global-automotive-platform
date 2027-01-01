@@ -150,6 +150,7 @@ export function PartsAdmin({
   const [fitmentSelection, setFitmentSelection] = useState<
     Record<string, { reviewed: boolean; oem: boolean }>
   >({});
+  const [selectionOfferId, setSelectionOfferId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [busyPhoto, setBusyPhoto] = useState<string | null>(null);
@@ -233,13 +234,13 @@ export function PartsAdmin({
           oemChecked: action.kind === 'approve' ? oemChecked : undefined,
           externalPhotosChecked: action.kind === 'approve' ? externalPhotosChecked : undefined,
           reviewedFitmentIds:
-            action.kind === 'approve'
+            action.kind === 'approve' && selectionOfferId === action.offer.id
               ? Object.entries(fitmentSelection)
                   .filter(([, v]) => v.reviewed)
                   .map(([id]) => id)
               : undefined,
           oemFitmentIds:
-            action.kind === 'approve'
+            action.kind === 'approve' && selectionOfferId === action.offer.id
               ? Object.entries(fitmentSelection)
                   .filter(([, v]) => v.reviewed && v.oem)
                   .map(([id]) => id)
@@ -262,6 +263,7 @@ export function PartsAdmin({
       setOemChecked(false);
       setExternalPhotosChecked(false);
       setFitmentSelection({});
+      setSelectionOfferId(null);
       setDetails((prev) => {
         const next = { ...prev };
         delete next[action.offer.id];
@@ -491,7 +493,10 @@ export function PartsAdmin({
                             setReason('');
                             setOemChecked(false);
                             setExternalPhotosChecked(false);
-                            setFitmentSelection({});
+                            if (selectionOfferId !== o.id) {
+                              setFitmentSelection({});
+                              setSelectionOfferId(o.id);
+                            }
                             setActionError(null);
                           }}
                         >
@@ -613,7 +618,8 @@ export function PartsAdmin({
                                         <input
                                           type="checkbox"
                                           checked={Boolean(fitmentSelection[f.id]?.reviewed)}
-                                          onChange={(e) =>
+                                          onChange={(e) => {
+                                            setSelectionOfferId(o.id);
                                             setFitmentSelection((prev) => ({
                                               ...prev,
                                               [f.id]: {
@@ -622,8 +628,8 @@ export function PartsAdmin({
                                                   ? Boolean(prev[f.id]?.oem)
                                                   : false,
                                               },
-                                            }))
-                                          }
+                                            }));
+                                          }}
                                         />{' '}
                                         {t('fitmentReviewed' as never)}
                                       </label>{' '}
@@ -635,15 +641,16 @@ export function PartsAdmin({
                                               !fitmentSelection[f.id]?.reviewed || !o.oem_number
                                             }
                                             checked={Boolean(fitmentSelection[f.id]?.oem)}
-                                            onChange={(e) =>
+                                            onChange={(e) => {
+                                              setSelectionOfferId(o.id);
                                               setFitmentSelection((prev) => ({
                                                 ...prev,
                                                 [f.id]: {
                                                   reviewed: true,
                                                   oem: e.target.checked,
                                                 },
-                                              }))
-                                            }
+                                              }));
+                                            }}
                                           />{' '}
                                           {t('fitmentOem' as never)}
                                         </label>

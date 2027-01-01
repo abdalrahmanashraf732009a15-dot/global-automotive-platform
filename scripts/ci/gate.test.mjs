@@ -313,7 +313,7 @@ test('manual-excluded workflows stay workflow_dispatch only', () => {
     assert.match(onBlock, /workflow_dispatch/, `${workflow} lost its dispatch trigger`);
     assert.doesNotMatch(
       onBlock,
-      /^ {2}(push|pull_request|schedule):/m,
+      /^ {2}['"]?(push|pull_request|pull_request_target|schedule|release|repository_dispatch|workflow_run|create|delete|deployment|issues|issue_comment)['"]?\s*:/m,
       `${workflow} gained an automatic trigger but is still excluded as manual`,
     );
   }

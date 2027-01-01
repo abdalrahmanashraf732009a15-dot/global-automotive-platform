@@ -44,9 +44,6 @@ export default async function Maintenance({ params }: { params: Promise<{ locale
             <Link className="btn ghost" href={`/${currentLocale}/contact`}>
               {t('contact')}
             </Link>
-            <Link className="btn ghost" href={`/${currentLocale}`}>
-              {t('home')}
-            </Link>
           </>
         }
         hint={t('maintenanceHint')}

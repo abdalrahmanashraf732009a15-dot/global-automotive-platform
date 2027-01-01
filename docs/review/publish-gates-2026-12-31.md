@@ -378,3 +378,26 @@ never satisfies/vetoes the buyer car filter. Exact-head CI, publishing
 settings, production facts, migrations, GLB disposition, visual/moderation
 preview, the actual 595 export, and reviewer merge/publish approval remain
 open. No batch 184, no pending-ten import, no merge/publish.
+
+Next batch (after `55a263ee`): the admin parts review no longer wipes the
+reviewer's fitment selection when opening approve for the same offer (the
+selection is bound to its offer and only sent for that offer), so documented
+unreviewed claims can actually be raised to reviewed/OEM from the UI; a
+dealer submission can no longer overwrite an existing fitment `source_note`
+(fill-only, so review evidence cannot be replaced by another dealer); the
+admin trust filter compares the same strongest-non-exclusion rank it
+displays, and the public offer detail counts unreviewed exclusions like
+every other surface, so unreviewed compatibility is always labelled and
+never passes as confirmed. The 595 export refuses production years whose
+`model_id` disagrees with their generation instead of misattributing
+years/configurations while totals match. Readiness compares applied
+migration names with the shipped set (not just the count) and returns 503
+on mismatch. Preview database identity keeps database-name case, Data CI
+re-runs on seed/package/lockfile changes, and the manual-workflow gate
+rejects further automatic triggers. Approved design 03 gains dealer stat
+cards (including sold and expiring-within-a-week), search, sorting, a
+completeness bar and days-left from existing my-offers data; design 12
+loses its duplicate home button. Exact-head CI, publishing settings,
+production facts, migrations, GLB disposition, visual/moderation preview,
+the actual 595 export, and reviewer merge/publish approval remain open.
+No batch 184, no pending-ten import, no merge/publish.

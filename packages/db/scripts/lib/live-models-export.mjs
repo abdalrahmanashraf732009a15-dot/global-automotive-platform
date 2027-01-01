@@ -393,6 +393,23 @@ export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
             AND column_name = 'model_id'
        ) AS present`,
     );
+    if (directYears.rows[0]?.present) {
+      /* 0053 added production_years.model_id with no constraint tying it to
+         the generation's model, while catalogue search prefers the
+         generation. A conflict would attribute years/configurations to the
+         wrong model while totals still match, so refuse explicitly. */
+      const conflicts = await client.query(
+        `SELECT count(*)::int AS conflicts
+           FROM public.production_years py
+           JOIN public.generations g ON g.id = py.generation_id
+          WHERE py.model_id IS NOT NULL AND g.model_id IS DISTINCT FROM py.model_id`,
+      );
+      if (conflicts.rows[0]?.conflicts > 0)
+        throw new Error(
+          `${conflicts.rows[0].conflicts} production_years rows name a model that ` +
+            'disagrees with their generation; refusing to export misattributed years/configurations',
+        );
+    }
     const models = await client.query(
       directYears.rows[0]?.present ? LIVE_MODELS_DIRECT_YEARS_QUERY : LIVE_MODELS_QUERY,
     );

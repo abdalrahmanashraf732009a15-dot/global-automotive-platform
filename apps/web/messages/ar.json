@@ -2742,7 +2742,21 @@
     "fitmentSource": "مصدر التوافق للمراجعة",
     "fitmentSourceHint": "كتالوج/رقم/مرجع يقدر المراجع يتحقق منه؛ من غيره يفضل التوافق غير مراجع",
     "myOffersLead": "تابع حالة عروضك، أكد «لسه متوفرة» قبل انتهاء الثلاثين يوم، أو علّم اللي اتباعت بـ«اتباعت».",
-    "sellNewPart": "بيع قطعة جديدة"
+    "sellNewPart": "بيع قطعة جديدة",
+    "myOffersSearch": "ابحث في عروضي",
+    "myOffersSort": "ترتيب عروضي",
+    "sortExpiry": "الأقرب انتهاءً",
+    "sortCompleteness": "الأكمل بيانات",
+    "sortPriceLow": "السعر: من الأقل",
+    "sortPriceHigh": "السعر: من الأعلى",
+    "statTotal": "كل العروض",
+    "statPublished": "منشور",
+    "statInReview": "قيد المراجعة",
+    "statDraft": "مسودة",
+    "statSold": "اتباعت",
+    "statExpiringSoon": "ينتهي خلال أسبوع",
+    "daysLeft": "باقي {days} يوم",
+    "myOffersNoMatch": "لا عروض تطابق البحث والتصفية."
   },
   "vision": {
     "navParts": "قطع الغيار",

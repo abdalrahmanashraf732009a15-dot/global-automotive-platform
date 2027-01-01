@@ -188,7 +188,7 @@ test('parseArgs reads only, list, dry-run and certify', () => {
 test('no workflow job drifts outside the gate or the manual exclusion list', () => {
   const dir = new URL('../../.github/workflows/', import.meta.url);
   const files = readdirSync(dir)
-    .filter((f) => f.endsWith('.yml'))
+    .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))
     .sort();
   assert.ok(files.length > 0, 'no workflow files found');
   const mapped = new Set(GATE_STEPS.map((s) => `${s.ci.workflow}::${s.ci.job}`));
@@ -261,7 +261,7 @@ test('every push-triggered workflow runs on the approved-design branch', () => {
   // Removing the branch after merge is a conscious edit to this test.
   const dir = new URL('../../.github/workflows/', import.meta.url);
   const files = readdirSync(dir)
-    .filter((f) => f.endsWith('.yml'))
+    .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))
     .sort();
   let pushWorkflows = 0;
   for (const file of files) {
@@ -277,6 +277,23 @@ test('every push-triggered workflow runs on the approved-design branch', () => {
     pushWorkflows > 0,
     'no push-triggered workflow found, so this test vouches for nothing',
   );
+});
+
+test('manual-excluded workflows stay workflow_dispatch only', () => {
+  // The exclusion is a decision about dispatch-only database mutation. If a
+  // push/pull_request trigger is added, the workflow stops being manual and
+  // must be re-decided, not silently kept outside the gate.
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  for (const { workflow } of MANUAL_WORKFLOWS) {
+    const text = readFileSync(new URL(workflow, dir), 'utf8');
+    const onBlock = text.split(/^jobs:/m)[0];
+    assert.match(onBlock, /workflow_dispatch/, `${workflow} lost its dispatch trigger`);
+    assert.doesNotMatch(
+      onBlock,
+      /^ {2}(push|pull_request|schedule):/m,
+      `${workflow} gained an automatic trigger but is still excluded as manual`,
+    );
+  }
 });
 
 test('the ci.yml database job runs test:db against a postgres:16 service', () => {

@@ -233,10 +233,10 @@ test('public mode is refused on a preview deployment', () => {
     WEB_ORIGIN: PREVIEW_ORIGIN,
   });
   assert.equal(r.code, 1);
-  assert.match(r.stderr, /GAP_PHASE=public is refused on a Vercel preview deployment/);
+  assert.match(r.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview \(got "public"\)/);
 });
 
-test('private mode still refuses a production origin, preview or not', () => {
+test('private mode on a preview deployment is refused before origin checks', () => {
   const r = run({
     GAP_PHASE: 'private',
     VERCEL_ENV: 'preview',
@@ -244,5 +244,17 @@ test('private mode still refuses a production origin, preview or not', () => {
     WEB_ORIGIN: PREVIEW_ORIGIN,
   });
   assert.equal(r.code, 1);
-  assert.match(r.stderr, /refuses a production origin/);
+  assert.match(r.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview/);
+});
+
+test('preview deployment refuses GAP_PHASE=private even with a localhost origin', () => {
+  const r = run({
+    VERCEL_ENV: 'preview',
+    GAP_PHASE: 'private',
+    PUBLIC_REGISTRATION: 'open',
+    WEB_ORIGIN: 'http://localhost:3000',
+    NODE_ENV: 'production',
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview \(got "private"\)/);
 });

@@ -141,6 +141,15 @@ test.describe('language switch, RTL and keyboard', () => {
     expect(res?.status()).toBe(404);
     await expect(page.locator('h1')).toHaveText('404');
   });
+
+  test('maintenance page renders in Arabic and English', async ({ page }) => {
+    const ar = await page.goto('/ar/maintenance');
+    expect(ar?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveText('الموقع في صيانة مجدولة');
+    const en = await page.goto('/en/maintenance');
+    expect(en?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveText('Scheduled maintenance');
+  });
 });
 
 test.describe('login', () => {

@@ -56,10 +56,12 @@ export const LIVE_MODELS_DIRECT_YEARS_QUERY = `${MODEL_COLUMNS}
 
 export const LIVE_ALIASES_QUERY = `
   SELECT m.slug AS model_slug, b.slug AS brand_slug,
+         ab.slug AS alias_brand_slug,
          a.alias_name, a.alias_name_ar, a.alias_type, a.market
     FROM public.model_aliases a
     JOIN public.vehicle_models m ON m.id = a.model_id
     JOIN public.brands b ON b.id = m.brand_id
+    LEFT JOIN public.brands ab ON ab.id = a.brand_id
    WHERE a.status = 'active'
    ORDER BY b.slug, m.slug, a.alias_name`;
 
@@ -67,6 +69,16 @@ export const LIVE_ALIASES_QUERY = `
 export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata = {}) {
   const aliasesByModel = new Map();
   for (const alias of aliasRows ?? []) {
+    if (
+      alias.alias_brand_slug !== undefined &&
+      alias.alias_brand_slug !== null &&
+      alias.alias_brand_slug !== alias.brand_slug
+    ) {
+      throw new Error(
+        `alias "${alias.alias_name}" for ${alias.brand_slug}/${alias.model_slug} carries ` +
+          `brand ${alias.alias_brand_slug}; refusing to export it under the model's brand`,
+      );
+    }
     const key = `${alias.brand_slug}/${alias.model_slug}`;
     if (!aliasesByModel.has(key)) aliasesByModel.set(key, []);
     aliasesByModel.get(key).push({
@@ -85,13 +97,20 @@ export function buildLiveModelsExport(modelRows, aliasRows, exportedAt, metadata
     bodyStyle: row.body_style ?? null,
     segment: row.segment ?? null,
     status: row.status,
-    years: [
-      ...new Set(
-        (row.years ?? [])
-          .map((year) => Number(year))
-          .filter((year) => Number.isInteger(year) && year > 0),
-      ),
-    ].sort((a, b) => a - b),
+    years: (() => {
+      const years = (row.years ?? [])
+        .filter((year) => year !== null && year !== undefined)
+        .map((year) => Number(year));
+      // An invalid year is data the matching input must not silently lose:
+      // on a pre-0007 database there is no 1900-2100 constraint to catch it.
+      if (years.some((year) => !Number.isInteger(year) || year < 1900 || year > 2100)) {
+        throw new Error(
+          `invalid model year in live export for ${row.brand_slug}/${row.model_slug}: ` +
+            `${JSON.stringify(row.years)}; refusing to drop it silently`,
+        );
+      }
+      return [...new Set(years)].sort((a, b) => a - b);
+    })(),
     configurations: row.configurations,
     unknownYearConfigurations:
       row.unknown_year_configurations ?? row.unknownYearConfigurations ?? 0,
@@ -150,7 +169,7 @@ export function validateLiveModelsExport(document, expected = {}) {
     const years = model.years ?? [];
     const valid =
       Array.isArray(years) &&
-      years.every((year) => Number.isInteger(year) && year > 0) &&
+      years.every((year) => Number.isInteger(year) && year >= 1900 && year <= 2100) &&
       years.every((year, index) => index === 0 || year > years[index - 1]);
     if (!valid)
       throw new Error(
@@ -247,7 +266,35 @@ export function parseLiveModelsExportArgs(args) {
     }
   }
   if (!parsed.out) throw new Error('--out is required');
+  // The export is internal matching input. Its only sanctioned home is the
+  // gitignored data/internal/ directory; anywhere else (public/, repo root,
+  // a tracked path) risks committing or publishing the live catalogue list.
+  const normalisedOut = parsed.out.replace(/\\/g, '/');
+  if (
+    normalisedOut.split('/').includes('..') ||
+    !/(^|\/)data\/internal\/[^/]+\.json$/.test(normalisedOut)
+  ) {
+    throw new Error(
+      '--out must be a .json file under data/internal/ (the gitignored internal-export ' +
+        'directory); refusing to write the internal export anywhere publishable or trackable',
+    );
+  }
   if (!parsed.sourceLabel) throw new Error('--source-label is required (a non-secret source name)');
+  // Metadata is written verbatim into the export, so it is a short plain name,
+  // never a pasted credential or connection string.
+  for (const [field, flag] of [
+    ['sourceLabel', '--source-label'],
+    ['environment', '--environment'],
+    ['commit', '--commit'],
+  ]) {
+    const value = parsed[field];
+    if (value === undefined) continue;
+    if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$/.test(value) || value.includes('://')) {
+      throw new Error(
+        `${flag} must be a short non-secret name (letters, digits, . _ / -, max 64 chars)`,
+      );
+    }
+  }
   return parsed;
 }
 
@@ -255,7 +302,7 @@ export async function readLiveModelsExport(client, exportedAt, metadata = {}) {
   await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   try {
     await client.query("SET LOCAL statement_timeout = '60s'");
-    await client.query('SET LOCAL search_path = public, pg_catalog');
+    await client.query('SET LOCAL search_path = pg_catalog, public');
     const directYears = await client.query(
       `SELECT EXISTS (
          SELECT 1 FROM information_schema.columns

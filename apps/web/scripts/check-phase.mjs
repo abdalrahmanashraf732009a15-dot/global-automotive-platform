@@ -56,6 +56,18 @@ if (!PHASES.includes(phase)) {
   process.exit(1);
 }
 
+// Mirror of the API rule (apps/api/src/config/phase.ts): a Vercel preview deployment
+// must declare GAP_PHASE=preview. Accepting private/public there would skip the preview
+// restrictions (single verified origin, no public registration, noindex) while the
+// deployment is still reachable on its preview host.
+if ((process.env.VERCEL_ENV ?? '').trim() === 'preview' && phase !== 'preview') {
+  console.error(
+    `phase gate: VERCEL_ENV=preview requires GAP_PHASE=preview (got "${phase}"). ` +
+      'A preview deployment must not run under private or public rules; set GAP_PHASE=preview there.',
+  );
+  process.exit(1);
+}
+
 const nonLocal = origins.filter((o) => {
   const host = hostOf(o);
   return host === null || !isLocal(host);

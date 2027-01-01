@@ -223,3 +223,22 @@ already see. The staged order below closes them in the fastest safe order.
 Abdo approved all 16 missing VISION designs («كله معتمد»). Audit: 3 implemented, 8 partial, 5 absent as surface/feature. Priority remains publish gates first: visual verification for tablet catalog/part offer/dealer/studio chooser, maintenance/error states, search autocomplete, workshop detail with honest fields, dealer dashboard/sell flow; closed-surface community/garage/moderation next; notifications/account recovery/interior after backend/GLB decisions. No merge or publish before reviewer approval and notification.
 
 This batch also closes trailing-slash uploaded-photo classification, detaches all stored photo URL spellings on delete, displays uploaded photos through the proxy on part-offer and moderation pages, makes unmapped/partial/dirty local-gate runs non-ok with certificate metadata, ignores full backups/internal exports, and records unknown-year configurations plus duplicate-alias validation in the 595 export.
+
+Next batch: web phase gate now refuses any non-preview GAP_PHASE on a
+Vercel preview deployment (mirror of the API rule), so preview cannot skip
+single-origin/no-registration/noindex restrictions via GAP_PHASE=private.
+Approved design 12 maintenance page exists at /[locale]/maintenance
+(noindex, unlinked; no automatic redirect — that stays an operational
+reviewer decision). OpenAPI breaking detector now sees response
+required-loss, oneOf/anyOf/allOf/not changes, path-item and $ref
+parameters/bodies/responses, document-level security, format/constraint
+and additionalProperties changes, and fails closed past its nesting limit;
+the local gate compares against the merge-base with main instead of HEAD,
+which exposed one real break versus main (moderation status enum gained
+"held") — API contract version bumped 1.0.0 -> 2.0.0 with openapi.json
+regenerated. Generated-file drift checks in CI and the local gate are
+untracked-aware, gate drift tests read .yaml workflows and require
+manual-excluded workflows to stay dispatch-only, and the 595 export now
+refuses destinations outside gitignored data/internal/, non-name metadata,
+alias brand mismatches and invalid model years, with pg_catalog first in
+search_path.

@@ -1,0 +1,179 @@
+import type { OpenAPIObject } from '@nestjs/swagger';
+import { diffContracts } from './breaking';
+
+/**
+ * The breaking-change gate must see the breaks clients feel, including the
+ * ones that hide behind $refs, path-item parameters, unions and constraints.
+ * Each case below once passed with `breaking: []`.
+ */
+function doc(paths: Record<string, unknown>, extra: Record<string, unknown> = {}): OpenAPIObject {
+  return {
+    openapi: '3.0.0',
+    info: { title: 't', version: '1.0.0' },
+    paths,
+    ...extra,
+  } as unknown as OpenAPIObject;
+}
+
+function getOp(extra: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    get: {
+      responses: {
+        '200': {
+          description: 'ok',
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['id'],
+                properties: { id: { type: 'string' } },
+              },
+            },
+          },
+        },
+      },
+      ...extra,
+    },
+  };
+}
+
+describe('diffContracts', () => {
+  it('flags a response field that stops being guaranteed', () => {
+    const before = doc({ '/x': getOp() });
+    const after = doc({ '/x': getOp() });
+    const paths = after.paths as unknown as Record<
+      string,
+      {
+        get: {
+          responses: Record<
+            string,
+            { content: Record<string, { schema: Record<string, unknown> }> }
+          >;
+        };
+      }
+    >;
+    const schema = paths['/x'].get.responses['200'].content['application/json'].schema;
+    delete schema.required;
+    expect(diffContracts(before, after).breaking.join(' ')).toMatch(/no longer guaranteed/);
+  });
+
+  it('flags a removed oneOf variant', () => {
+    const withUnion = (variants: unknown[]) =>
+      doc({
+        '/x': {
+          get: {
+            responses: {
+              '200': {
+                description: 'ok',
+                content: { 'application/json': { schema: { oneOf: variants } } },
+              },
+            },
+          },
+        },
+      });
+    const before = withUnion([{ type: 'string' }, { type: 'number' }]);
+    const after = withUnion([{ type: 'string' }]);
+    expect(diffContracts(before, after).breaking.join(' ')).toMatch(/oneOf changed/);
+  });
+
+  it('flags a path-item parameter becoming required', () => {
+    const before = doc({
+      '/x': { parameters: [{ name: 'q', in: 'query', schema: { type: 'string' } }], ...getOp() },
+    });
+    const after = doc({
+      '/x': {
+        parameters: [{ name: 'q', in: 'query', required: true, schema: { type: 'string' } }],
+        ...getOp(),
+      },
+    });
+    expect(diffContracts(before, after).breaking.join(' ')).toMatch(
+      /parameter query:q is now required/,
+    );
+  });
+
+  it('resolves $ref parameters and request bodies', () => {
+    const components = (required: boolean) => ({
+      components: {
+        parameters: { Q: { name: 'q', in: 'query', required, schema: { type: 'string' } } },
+        requestBodies: {
+          B: {
+            required,
+            content: {
+              'application/json': {
+                schema: { type: 'object', properties: { a: { type: 'string' } } },
+              },
+            },
+          },
+        },
+      },
+    });
+    const paths = {
+      '/x': {
+        post: {
+          parameters: [{ $ref: '#/components/parameters/Q' }],
+          requestBody: { $ref: '#/components/requestBodies/B' },
+          responses: { '200': { description: 'ok' } },
+        },
+      },
+    };
+    const breaking = diffContracts(
+      doc(paths, components(false)),
+      doc(paths, components(true)),
+    ).breaking.join(' ');
+    expect(breaking).toMatch(/parameter query:q is now required/);
+    expect(breaking).toMatch(/request body is now required/);
+  });
+
+  it('flags a new document-level security requirement', () => {
+    const before = doc({ '/x': getOp() });
+    const after = doc({ '/x': getOp() }, { security: [{ bearer: [] }] });
+    expect(diffContracts(before, after).breaking.join(' ')).toMatch(/global: now requires/);
+  });
+
+  it('flags format and constraint narrowing on requests', () => {
+    const withBody = (schema: Record<string, unknown>) =>
+      doc({
+        '/x': {
+          post: {
+            requestBody: { content: { 'application/json': { schema } } },
+            responses: { '200': { description: 'ok' } },
+          },
+        },
+      });
+    const before = withBody({
+      type: 'object',
+      properties: { d: { type: 'string', format: 'date', maxLength: 100 } },
+    });
+    const after = withBody({
+      type: 'object',
+      properties: { d: { type: 'string', format: 'date-time', maxLength: 5 } },
+    });
+    const breaking = diffContracts(before, after).breaking.join(' ');
+    expect(breaking).toMatch(/format "date" -> "date-time"/);
+    expect(breaking).toMatch(/constraint maxLength 100 -> 5/);
+  });
+
+  it('does not pass schemas nested past the comparison limit unseen', () => {
+    const nest = (depth: number): Record<string, unknown> =>
+      depth === 0 ? { type: 'string' } : { type: 'object', properties: { a: nest(depth - 1) } };
+    const withSchema = (schema: Record<string, unknown>) =>
+      doc({
+        '/x': {
+          get: {
+            responses: {
+              '200': {
+                description: 'ok',
+                content: { 'application/json': { schema } },
+              },
+            },
+          },
+        },
+      });
+    const breaking = diffContracts(withSchema(nest(16)), withSchema(nest(16))).breaking.join(' ');
+    expect(breaking).toMatch(/deeper than the comparison limit/);
+  });
+
+  it('still passes an unchanged contract', () => {
+    expect(diffContracts(doc({ '/x': getOp() }), doc({ '/x': getOp() })).breaking).toEqual([]);
+  });
+});

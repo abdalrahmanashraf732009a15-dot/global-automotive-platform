@@ -187,7 +187,7 @@ test('validation refuses duplicate or unsorted years', () => {
 test('export arguments are strict and provenance is recorded', () => {
   const parsed = parseLiveModelsExportArgs([
     '--out',
-    'x.json',
+    'data/internal/x.json',
     '--source-label',
     'live-catalogue',
     '--environment',
@@ -205,12 +205,13 @@ test('export arguments are strict and provenance is recorded', () => {
   assert.equal(parsed.sourceLabel, 'live-catalogue');
   assert.throws(() => parseLiveModelsExportArgs(['--out', '--force']), /--out needs a value/);
   assert.throws(
-    () => parseLiveModelsExportArgs(['--out', 'x', '--out', 'y']),
+    () =>
+      parseLiveModelsExportArgs(['--out', 'data/internal/x.json', '--out', 'data/internal/y.json']),
     /duplicate option --out/,
   );
   assert.throws(() => parseLiveModelsExportArgs(['positional']), /unknown option positional/);
   assert.throws(
-    () => parseLiveModelsExportArgs(['--out', 'x', '--source-label', 'live']),
+    () => parseLiveModelsExportArgs(['--out', 'data/internal/x.json', '--source-label', 'live']),
     /--expect-models is required/,
   );
   const document = buildLiveModelsExport(rows, null, '2027-01-01T00:00:00.000Z', {
@@ -239,4 +240,65 @@ test('duplicate aliases hard-fail validation', () => {
   };
   const document = buildLiveModelsExport(rows, [alias, alias], '2026-12-31T00:00:00.000Z');
   assert.throws(() => validateLiveModelsExport(document), /duplicate alias/);
+});
+
+test('export destination and metadata cannot leak the internal file', () => {
+  const base = [
+    '--source-label',
+    'live',
+    '--expect-models',
+    '595',
+    '--expect-brands',
+    '61',
+    '--expect-configurations',
+    '3063',
+  ];
+  for (const out of [
+    'apps/web/public/live.json',
+    'live.json',
+    'data/internal/../live.json',
+    'data/internal/live.txt',
+  ]) {
+    assert.throws(() => parseLiveModelsExportArgs(['--out', out, ...base]), /data\/internal/, out);
+  }
+  assert.throws(
+    () =>
+      parseLiveModelsExportArgs([
+        '--out',
+        'data/internal/x.json',
+        '--source-label',
+        'postgres://u:p@h/db',
+        '--expect-models',
+        '1',
+        '--expect-brands',
+        '1',
+        '--expect-configurations',
+        '1',
+      ]),
+    /non-secret name/,
+  );
+});
+
+test('alias brand mismatch and invalid years hard-fail instead of hiding', () => {
+  assert.throws(
+    () =>
+      buildLiveModelsExport(
+        rows,
+        [
+          {
+            brand_slug: 'fixture',
+            alias_brand_slug: 'other',
+            model_slug: 'fixture-one',
+            alias_name: 'Uno',
+          },
+        ],
+        '2027-01-01T00:00:00.000Z',
+      ),
+    /carries brand other/,
+  );
+  assert.throws(
+    () =>
+      buildLiveModelsExport([{ ...rows[0], years: [0, 2024] }], null, '2027-01-01T00:00:00.000Z'),
+    /invalid model year/,
+  );
 });

@@ -1506,7 +1506,10 @@
     "emptyCarsTitle": "No cars published yet",
     "emptyCarsBody": "A car is published only after its specifications are documented from their source. None has met that bar yet.",
     "errorHint": "If it keeps failing, reload the page or return to the home page.",
-    "unavailableHint": "Nothing saved has been lost. This page only reads from the server."
+    "unavailableHint": "Nothing saved has been lost. This page only reads from the server.",
+    "maintenanceTitle": "Scheduled maintenance",
+    "maintenanceBody": "We are doing maintenance right now to improve the site. Please come back shortly; everything you saved is untouched.",
+    "maintenanceHint": "Maintenance is temporary and nothing is needed from you."
   },
   "pages": {
     "signUp": {

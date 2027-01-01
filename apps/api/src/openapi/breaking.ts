@@ -29,17 +29,43 @@ function isObject(value: unknown): value is JsonObject {
 }
 
 /** A schema, or the schema a local `$ref` points at. Null when there is no schema at all. */
-function resolveSchema(doc: OpenAPIObject, node: unknown, depth = 0): JsonObject | null {
+function resolveRef(doc: OpenAPIObject, node: unknown, depth = 0): JsonObject | null {
   if (!isObject(node)) return null;
   const ref = node.$ref;
   if (typeof ref === 'string' && ref.startsWith('#/') && depth < 8) {
     const target = ref
       .slice(2)
       .split('/')
+      .map((part) => part.replace(/~1/g, '/').replace(/~0/g, '~'))
       .reduce<unknown>((acc, part) => (isObject(acc) ? acc[part] : undefined), doc as unknown);
-    return resolveSchema(doc, target, depth + 1);
+    const resolved = resolveRef(doc, target, depth + 1);
+    if (!resolved) return null;
+    // Sibling keys next to $ref override the target (OpenAPI 3.1 semantics).
+    const siblings = { ...node };
+    delete siblings.$ref;
+    return Object.keys(siblings).length > 0 ? { ...resolved, ...siblings } : resolved;
   }
   return node;
+}
+
+function resolveSchema(doc: OpenAPIObject, node: unknown): JsonObject | null {
+  return resolveRef(doc, node);
+}
+
+/** Canonical JSON with sorted keys and local $refs resolved, for whole-node comparison. */
+function canonical(doc: OpenAPIObject, node: unknown, depth = 0): string {
+  if (depth > 16) return '"<too-deep>"';
+  const resolved = isObject(node) ? (resolveRef(doc, node) ?? node) : node;
+  if (Array.isArray(resolved)) {
+    return `[${resolved.map((entry) => canonical(doc, entry, depth + 1)).join(',')}]`;
+  }
+  if (isObject(resolved)) {
+    const entries = Object.keys(resolved)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${canonical(doc, resolved[key], depth + 1)}`);
+    return `{${entries.join(',')}}`;
+  }
+  return JSON.stringify(resolved) ?? 'null';
 }
 
 /**
@@ -61,12 +87,22 @@ function typeSet(node: JsonObject): string[] {
   return [...set].sort();
 }
 
-function parameterMap(parameters: unknown): Map<string, JsonObject> {
+function parameterMap(
+  doc: OpenAPIObject,
+  pathParameters: unknown,
+  operationParameters: unknown,
+): Map<string, JsonObject> {
   const map = new Map<string, JsonObject>();
-  if (!Array.isArray(parameters)) return map;
-  for (const parameter of parameters) {
-    if (isObject(parameter))
-      map.set(`${String(parameter.in)}:${String(parameter.name)}`, parameter);
+  // Path-item parameters apply to every operation; an operation parameter with
+  // the same (in, name) overrides the shared one. $ref parameters resolve
+  // against components, so a shared parameter cannot hide its required flag.
+  for (const parameters of [pathParameters, operationParameters]) {
+    if (!Array.isArray(parameters)) continue;
+    for (const parameter of parameters) {
+      const resolved = resolveRef(doc, parameter);
+      if (resolved && typeof resolved.name === 'string' && typeof resolved.in === 'string')
+        map.set(`${resolved.in}:${resolved.name}`, resolved);
+    }
   }
   return map;
 }
@@ -101,7 +137,12 @@ function compareSchema(
   out: string[],
   depth: number,
 ): void {
-  if (depth > 12) return;
+  if (depth > 12) {
+    out.push(
+      `${where}: schema nested deeper than the comparison limit; refusing to pass it unseen`,
+    );
+    return;
+  }
   const before = resolveSchema(prevDoc, beforeRaw);
   const after = resolveSchema(nextDoc, afterRaw);
   if (!before && !after) return;
@@ -117,6 +158,53 @@ function compareSchema(
     out.push(`${where}: type ${beforeTypes.join('|')} removed`);
   } else if (beforeTypes.length > 0 && beforeTypes.join('|') !== afterTypes.join('|')) {
     out.push(`${where}: type ${beforeTypes.join('|')} -> ${afterTypes.join('|')}`);
+  }
+
+  // Format and validation constraints are part of the contract a client codes
+  // against: narrowing what a request accepts, or changing what a response
+  // promises, breaks clients even when the type name is unchanged.
+  if (before.format !== after.format && (before.format !== undefined || mode === 'request')) {
+    out.push(
+      `${where}: format ${JSON.stringify(before.format ?? null)} -> ${JSON.stringify(after.format ?? null)}`,
+    );
+  }
+  const CONSTRAINTS = [
+    'maxLength',
+    'minLength',
+    'minimum',
+    'maximum',
+    'exclusiveMinimum',
+    'exclusiveMaximum',
+    'pattern',
+    'minItems',
+    'maxItems',
+    'minProperties',
+    'maxProperties',
+    'multipleOf',
+  ] as const;
+  for (const key of CONSTRAINTS) {
+    if (before[key] === after[key]) continue;
+    if (before[key] === undefined && mode === 'response') continue;
+    out.push(
+      `${where}: constraint ${key} ${JSON.stringify(before[key] ?? null)} -> ${JSON.stringify(after[key] ?? null)}`,
+    );
+  }
+  if (before.additionalProperties !== after.additionalProperties) {
+    const tightenedForRequest = mode === 'request' && after.additionalProperties === false;
+    const loosenedForResponse = mode === 'response' && before.additionalProperties === false;
+    if (tightenedForRequest || loosenedForResponse) {
+      out.push(
+        `${where}: additionalProperties ${JSON.stringify(before.additionalProperties ?? null)} -> ${JSON.stringify(after.additionalProperties ?? null)}`,
+      );
+    }
+  }
+  // Unions and negation are compared as whole resolved nodes: removing a
+  // oneOf variant or swapping a branch is a contract change, not a detail.
+  for (const key of ['oneOf', 'anyOf', 'allOf', 'not'] as const) {
+    if (before[key] === undefined && after[key] === undefined) continue;
+    if (canonical(prevDoc, before[key]) !== canonical(nextDoc, after[key])) {
+      out.push(`${where}: ${key} changed`);
+    }
   }
 
   if (mode === 'response') {
@@ -135,6 +223,14 @@ function compareSchema(
       }
     } else if (beforeEnum && !afterEnum) {
       out.push(`${where}: response enum removed`);
+    }
+  }
+  if (mode === 'response') {
+    const wasRequired = new Set(Array.isArray(before.required) ? before.required : []);
+    const nowRequired = new Set(Array.isArray(after.required) ? after.required : []);
+    for (const field of wasRequired) {
+      if (!nowRequired.has(field))
+        out.push(`${where}: field ${String(field)} is no longer guaranteed in the response`);
     }
   }
   // A request is the half where narrowing hurts: the client is the one sending the values.
@@ -185,6 +281,8 @@ function compareOperation(
   prevDoc: OpenAPIObject,
   nextDoc: OpenAPIObject,
   out: string[],
+  beforePathParameters?: unknown,
+  afterPathParameters?: unknown,
 ): void {
   const beforeSecurity = Array.isArray(before.security) ? before.security : [];
   const afterSecurity = Array.isArray(after.security) ? after.security : [];
@@ -192,8 +290,8 @@ function compareOperation(
     out.push(`${label}: now requires authentication`);
   }
 
-  const beforeParams = parameterMap(before.parameters);
-  const afterParams = parameterMap(after.parameters);
+  const beforeParams = parameterMap(prevDoc, beforePathParameters, before.parameters);
+  const afterParams = parameterMap(nextDoc, afterPathParameters, after.parameters);
   for (const [key, parameter] of beforeParams) {
     const now = afterParams.get(key);
     if (!now) {
@@ -220,8 +318,8 @@ function compareOperation(
       out.push(`${label}: parameter ${key} is now required`);
     }
   }
-  const beforeBody = isObject(before.requestBody) ? before.requestBody : null;
-  const afterBody = isObject(after.requestBody) ? after.requestBody : null;
+  const beforeBody = resolveRef(prevDoc, before.requestBody);
+  const afterBody = resolveRef(nextDoc, after.requestBody);
   if (beforeBody && !afterBody) out.push(`${label}: request body removed`);
   if (beforeBody && afterBody) {
     if (beforeBody.required !== true && afterBody.required === true) {
@@ -244,13 +342,13 @@ function compareOperation(
   const beforeResponses = isObject(before.responses) ? before.responses : {};
   const afterResponses = isObject(after.responses) ? after.responses : {};
   for (const status of Object.keys(beforeResponses).sort()) {
-    const was = beforeResponses[status];
-    const now = afterResponses[status];
-    if (!isObject(now)) {
+    const was = resolveRef(prevDoc, beforeResponses[status]);
+    const now = resolveRef(nextDoc, afterResponses[status]);
+    if (!now) {
       out.push(`${label}: response ${status} removed`);
       continue;
     }
-    if (!isObject(was)) continue;
+    if (!was) continue;
     compareContent(
       was.content,
       now.content,
@@ -292,7 +390,16 @@ export function diffContracts(previous: OpenAPIObject, next: OpenAPIObject): Con
         breaking.push(`removed operation ${label}`);
         continue;
       }
-      compareOperation(before, after, label, previous, next, breaking);
+      compareOperation(
+        before,
+        after,
+        label,
+        previous,
+        next,
+        breaking,
+        beforePath.parameters,
+        afterPath.parameters,
+      );
     }
   }
 
@@ -309,6 +416,22 @@ export function diffContracts(previous: OpenAPIObject, next: OpenAPIObject): Con
       if (isObject(afterPath[method])) continue;
       additive.push(`added operation ${method.toUpperCase()} ${path}`);
     }
+  }
+
+  // A document-level security requirement applies to every operation that does
+  // not override it; adding one is adding authentication to those operations.
+  const prevSecurity = Array.isArray(previous.security) ? previous.security : [];
+  const nextSecurity = Array.isArray(next.security) ? next.security : [];
+  if (prevSecurity.length === 0 && nextSecurity.length > 0) {
+    let inherits = false;
+    for (const pathItem of Object.values(nextPaths)) {
+      if (!isObject(pathItem)) continue;
+      for (const method of METHODS) {
+        const operation = pathItem[method];
+        if (isObject(operation) && operation.security === undefined) inherits = true;
+      }
+    }
+    if (inherits) breaking.push('global: now requires authentication');
   }
 
   const major = (version: string) => {

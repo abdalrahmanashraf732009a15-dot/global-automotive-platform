@@ -6119,7 +6119,7 @@
   "info": {
     "title": "Global Automotive Platform API",
     "description": "The routes this API serves today, generated from its controllers and DTOs. OpenAPI 3.1: a field that may be null is a type union with null, never a `nullable` flag.",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "contact": {}
   },
   "tags": [],

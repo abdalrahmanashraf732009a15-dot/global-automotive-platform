@@ -34,7 +34,7 @@ export const GATE_STEPS = [
           'pnpm audit:licenses',
           'node apps/web/scripts/gen-asset-manifest.mjs',
           'pnpm exec prettier --write apps/web/public/models/asset_manifest.json',
-          'git diff --exit-code apps/web/public/models/asset_manifest.json',
+          'git diff --exit-code apps/web/public/models/asset_manifest.json && test -z "$(git status --porcelain -- apps/web/public/models/asset_manifest.json)"',
           'bash scripts/lint-demo-grade.sh',
           'node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts',
           'TSX_TSCONFIG_PATH=$PWD/apps/web/tsconfig.test.json node --import tsx --test --test-name-pattern "committed snapshot" apps/web/tests/catalog.test.ts',
@@ -122,7 +122,7 @@ export const GATE_STEPS = [
           'pnpm validate:licenses --database',
           'pnpm --filter @gap/db test:backup-restore',
           'pnpm db:types',
-          'git diff --exit-code packages/db/src/generated/db-types.ts',
+          'git diff --exit-code packages/db/src/generated/db-types.ts && test -z "$(git status --porcelain -- packages/db/src/generated/db-types.ts)"',
         ].join(' && '),
       ],
     },
@@ -144,7 +144,12 @@ export const GATE_STEPS = [
       command: 'sh',
       args: [
         '-c',
-        'pnpm --filter @gap/api openapi:breaking -- --base HEAD && pnpm --filter @gap/api test',
+        // The base must not be HEAD: after a commit, comparing the committed
+        // openapi.json with HEAD compares it with itself and every committed
+        // break passes. CI compares against the PR base / push-before; the
+        // local mirror compares against the merge-base with main (override
+        // with OPENAPI_BASE). No resolvable base fails the step, like CI.
+        'BASE="${OPENAPI_BASE:-$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null)}" && test -n "$BASE" && pnpm --filter @gap/api openapi:breaking -- --base "$BASE" && pnpm --filter @gap/api test',
       ],
     },
   },
@@ -191,7 +196,7 @@ export const GATE_STEPS = [
       command: 'sh',
       args: [
         '-c',
-        'node tools/governance/check-prohibited-actions-matrix.mjs && node scripts/governance/build-matrix.mjs && git diff --exit-code docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md',
+        'node tools/governance/check-prohibited-actions-matrix.mjs && node scripts/governance/build-matrix.mjs && git diff --exit-code docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md && test -z "$(git status --porcelain -- docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md)"',
       ],
     },
   },

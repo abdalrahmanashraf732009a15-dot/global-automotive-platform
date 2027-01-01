@@ -50,7 +50,9 @@ async function axeClean(page: Page, label: string) {
             run: (
               d: Document,
               o: object,
-            ) => Promise<{ violations: { impact: string; id: string }[] }>;
+            ) => Promise<{
+              violations: { impact: string; id: string; nodes: { target: string[] }[] }[];
+            }>;
           };
         }
       ).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }),

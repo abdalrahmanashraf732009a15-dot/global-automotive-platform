@@ -170,6 +170,26 @@ export default async function LocaleLayout({
   ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+      {locale === 'ar' ? (
+        <head>
+          {/* Both Arabic faces up front: the fallback swap itself was the
+              layout shift on /ar/cars (CLS 0.101, web font loaded). */}
+          <link
+            rel="preload"
+            href="/fonts/NotoKufiArabic.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+          <link
+            rel="preload"
+            href="/fonts/Cairo.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        </head>
+      ) : null}
       <body>
         {/* The Arabic face, declared only on the pages that draw Arabic. It used to
             sit in the global stylesheet, where an English page still fetched its

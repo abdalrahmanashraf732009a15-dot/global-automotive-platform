@@ -171,6 +171,15 @@ export function playwrightFailures(report) {
               .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>')
               .slice(0, 160),
             axeIds.length ? `axe ${axeIds.join(',')}` : '',
+            message
+              ? [
+                  ...new Set(
+                    [...message.matchAll(/"target":\s*\[\s*"([^"]{1,80})"/g)].map((m) => m[1]),
+                  ),
+                ]
+                  .slice(0, 4)
+                  .join(' | ')
+              : '',
           ]
             .filter(Boolean)
             .join('; ');

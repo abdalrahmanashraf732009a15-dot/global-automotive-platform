@@ -408,3 +408,30 @@ test('every job that builds or starts the web app declares GAP_PHASE=private', (
     `only ${webJobs} web build/start jobs found, so this test vouches for too little`,
   );
 });
+
+test('the visual screenshots job cannot silently skip a same-repository PR branch', () => {
+  // Regression: the job guard once named feat/catalogue-server-search as the
+  // only pull-request head branch. PR #346 from
+  // feat/vision-approved-design-parts therefore reported this gate as skipped
+  // while every other check passed. The trust boundary is the head repository
+  // (forks stay excluded), not a feature-branch name that goes stale.
+  const visual = readFileSync(
+    new URL('../../.github/workflows/visual-car-title.yml', import.meta.url),
+    'utf8',
+  );
+  const job = visual.split(/^ {2}visual:$/m)[1]?.split(/^ {4}runs-on:/m)[0];
+  assert.ok(job, 'visual-car-title.yml has no visual job guard to inspect');
+  assert.match(job, /github\.event_name == 'workflow_dispatch'/);
+  assert.match(job, /github\.event_name == 'pull_request'/);
+  assert.match(job, /github\.event\.pull_request\.base\.ref == 'main'/);
+  assert.match(
+    job,
+    /github\.event\.pull_request\.head\.repo\.full_name == github\.repository/,
+    'the visual job lost its same-repository (fork-excluding) guard',
+  );
+  assert.doesNotMatch(
+    job,
+    /github\.event\.pull_request\.head\.ref\s*==/,
+    'the visual job guard names a head branch again, so other branches will silently skip it',
+  );
+});

@@ -207,7 +207,7 @@ export const GATE_STEPS = [
     id: 'visual',
     ci: { workflow: 'visual-car-title.yml', job: 'Car page screenshots (ar + en)' },
     local: null,
-    note: 'manual dispatch, or a guarded pull request into main from feat/catalogue-server-search only; needs seeded postgres, API, web server and a browser',
+    note: 'manual dispatch, or a same-repository pull request into main; needs seeded postgres, API, web server and a browser',
   },
   {
     id: '3d-smoke',

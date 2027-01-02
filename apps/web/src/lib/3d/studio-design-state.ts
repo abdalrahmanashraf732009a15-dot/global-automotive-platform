@@ -1,4 +1,5 @@
 import { STUDIO_CATEGORIES, STUDIO_DEFAULTS } from './studio-approved-catalog';
+import { MAX_PARSED_SAVED_DESIGNS, MAX_SAVED_RAW_CHARS } from './studio-limits';
 
 /** Categories that accept a visitor-picked colour on top of their options. */
 export const CUSTOM_COLOUR_CATEGORIES = ['paint', 'interior', 'seats'] as const;
@@ -87,9 +88,15 @@ export interface SavedDesign {
   design: StudioDesignState;
 }
 
-/** Parse this device's saved list; malformed entries are dropped, newest first. */
+/**
+ * Parse this device's saved list; malformed entries are dropped, newest
+ * first. Bounded by studio-limits: a raw value past the size ceiling is
+ * unreadable (the save path refuses to overwrite it), and at most
+ * MAX_PARSED_SAVED_DESIGNS newest entries are read back, so a pre-cap or
+ * hand-edited list cannot make the summary render without limit.
+ */
 export function parseSavedDesigns(raw: string | null): SavedDesign[] {
-  if (!raw) return [];
+  if (!raw || raw.length > MAX_SAVED_RAW_CHARS) return [];
   try {
     const list = JSON.parse(raw) as unknown;
     if (!Array.isArray(list)) return [];
@@ -103,7 +110,8 @@ export function parseSavedDesigns(raw: string | null): SavedDesign[] {
         savedAt: typeof e.savedAt === 'number' ? e.savedAt : 0,
         design: sanitizeDesign(e.design ?? e),
       }))
-      .sort((a, b) => b.savedAt - a.savedAt);
+      .sort((a, b) => b.savedAt - a.savedAt)
+      .slice(0, MAX_PARSED_SAVED_DESIGNS);
   } catch {
     return [];
   }

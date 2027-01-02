@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { StudioViewerLabels } from './StudioViewer';
 import { foldSearchText } from '@/lib/search-fold';
 import {
@@ -26,6 +26,14 @@ import {
   unavailableCategories,
   type StudioModelKey,
 } from '@/lib/3d/studio-stage';
+import {
+  DIALOG_FOCUSABLE_SELECTOR,
+  MAX_SAVED_RAW_CHARS,
+  isSnapshotDataUrlWithinCap,
+  isSnapshotSizeWithinCap,
+  nextTrapIndex,
+  planSavedDesigns,
+} from '@/lib/3d/studio-limits';
 
 const SAVE_KEY = 'vision.studio.designs.v2';
 const FAVOURITE_KEY = 'vision.studio.favourite.v1';
@@ -46,6 +54,53 @@ export type StudioCatalogLabels = Record<string, StudioCategoryLabels>;
 
 function optionOf(cat: StudioCategory, id: string | undefined): StudioOption {
   return cat.options.find((o) => o.id === id) ?? cat.options[0];
+}
+
+/**
+ * Modal-dialog behaviour for the studio's summary/compare dialogs, which
+ * declare aria-modal: on open, focus moves to the first focusable element
+ * (the close button) or the dialog itself; Tab/Shift+Tab cycle inside the
+ * dialog only, re-entering if focus was lost (e.g. the focused saved
+ * design was deleted); Escape closes; on close, focus returns to the
+ * element that opened the dialog. The opener is whatever held focus when
+ * the dialog opened, so every open button gets restoration for free.
+ */
+function useStudioDialog(
+  open: boolean,
+  dialogRef: RefObject<HTMLDivElement | null>,
+  onClose: () => void,
+) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusables = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(DIALOG_FOCUSABLE_SELECTOR) ?? [],
+      ).filter((el) => el.getClientRects().length > 0);
+    (focusables()[0] ?? dialogRef.current)?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeRef.current();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = focusables();
+      const current = items.indexOf(document.activeElement as HTMLElement);
+      const next = nextTrapIndex(current, items.length, e.shiftKey);
+      e.preventDefault();
+      (next === null ? dialogRef.current : items[next])?.focus({ preventScroll: true });
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+    /* Open/close only: re-running while open would recapture the opener
+       from inside the dialog and lose the real one. */
+  }, [open, dialogRef]);
 }
 
 /** Licence facts from docs/licenses/3d-models.json, shown beside the model. */
@@ -125,6 +180,11 @@ export function StudioApproved({
   const [modelStats, setModelStats] = useState<{ triangles: number; bytes: number } | null>(null);
   const [glUnavailable, setGlUnavailable] = useState(false);
   const modelInfoRef = useRef<HTMLHeadingElement>(null);
+  const summaryDialogRef = useRef<HTMLDivElement>(null);
+  const compareDialogRef = useRef<HTMLDivElement>(null);
+  const snapshotInFlight = useRef(false);
+  useStudioDialog(summaryOpen, summaryDialogRef, () => setSummaryOpen(false));
+  useStudioDialog(compareOpen, compareDialogRef, () => setCompareOpen(false));
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -160,17 +220,8 @@ export function StudioApproved({
     return () => window.removeEventListener('keydown', onKey);
   }, [summaryOpen, compareOpen, panelOpen]);
 
-  useEffect(() => {
-    if (!summaryOpen && !compareOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSummaryOpen(false);
-        setCompareOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [summaryOpen, compareOpen]);
+  /* Escape, focus trap and focus restoration for the two modal dialogs
+     live in useStudioDialog above. */
 
   useEffect(() => {
     setModelStats(null);
@@ -267,10 +318,25 @@ export function StudioApproved({
 
   function save() {
     try {
+      /* Re-read storage so the cap is enforced against what is actually
+         saved (another tab included), not just this tab's state. A raw
+         value past the parse ceiling is refused, never overwritten. */
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw && raw.length > MAX_SAVED_RAW_CHARS) {
+        setNotice(L.studioSaveFailed);
+        return;
+      }
       const entry: SavedDesign = { model, savedAt: Date.now(), design };
-      const list = [entry, ...saved];
-      localStorage.setItem(SAVE_KEY, JSON.stringify(list));
-      setSaved(list);
+      const plan = planSavedDesigns(parseSavedDesigns(raw), entry);
+      if (!plan.ok) {
+        /* At the count/size cap: refuse and say the save did not happen;
+           older designs are never evicted silently to make room. The
+           visitor deletes one from the summary, then saves again. */
+        setNotice(L.studioSaveFailed);
+        return;
+      }
+      localStorage.setItem(SAVE_KEY, plan.serialized);
+      setSaved(plan.list);
       setNotice(L.studioSaved);
     } catch {
       /* A failed save must not read as a saved design. */
@@ -331,10 +397,17 @@ export function StudioApproved({
   }
 
   function download() {
+    /* One snapshot at a time: a second click while the first is rendering
+       would stack listeners and download twice from one result. */
+    if (snapshotInFlight.current) return;
+    snapshotInFlight.current = true;
     const onResult = (e: Event) => {
       window.removeEventListener('gap:snapshot:result', onResult);
+      snapshotInFlight.current = false;
       const detail = (e as CustomEvent<{ dataUrl: string; error: string }>).detail;
-      if (!detail?.dataUrl) {
+      if (!detail?.dataUrl || !isSnapshotDataUrlWithinCap(detail.dataUrl)) {
+        /* Missing, failed, or past the snapshot size cap (studio-limits):
+           refused out loud, not downloaded. */
         setNotice(L.studioSnapshotFailed);
         return;
       }
@@ -342,6 +415,10 @@ export function StudioApproved({
          download composites the same gradient + credit under the car. */
       const img = new Image();
       img.onload = () => {
+        if (!isSnapshotSizeWithinCap(img.width, img.height)) {
+          setNotice(L.studioSnapshotFailed);
+          return;
+        }
         const canvas = document.createElement('canvas');
         canvas.width = img.width;
         canvas.height = img.height;
@@ -364,8 +441,13 @@ export function StudioApproved({
           16,
           canvas.height - 16,
         );
+        const href = canvas.toDataURL('image/png');
+        if (!isSnapshotDataUrlWithinCap(href)) {
+          setNotice(L.studioSnapshotFailed);
+          return;
+        }
         const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
+        a.href = href;
         a.download = `vision-studio-${model ?? 'coupe'}.png`;
         a.click();
       };
@@ -891,6 +973,8 @@ export function StudioApproved({
           onClick={() => setCompareOpen(false)}
         >
           <div
+            ref={compareDialogRef}
+            tabIndex={-1}
             className="studio-summary"
             role="dialog"
             aria-modal="true"
@@ -943,6 +1027,8 @@ export function StudioApproved({
           onClick={() => setSummaryOpen(false)}
         >
           <div
+            ref={summaryDialogRef}
+            tabIndex={-1}
             className="studio-summary"
             role="dialog"
             aria-modal="true"

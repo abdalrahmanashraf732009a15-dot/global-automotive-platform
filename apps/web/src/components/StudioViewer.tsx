@@ -24,6 +24,7 @@ import {
   interiorColourAt,
 } from '@/lib/3d/studio-config';
 import { RENDER_SETTINGS } from '@/lib/3d/part-catalog';
+import { isSnapshotDataUrlWithinCap, snapshotPixelRatio } from '@/lib/3d/studio-limits';
 import { materialGroup, type MaterialGroup, type StageParams } from '@/lib/3d/studio-stage';
 
 declare global {
@@ -1355,10 +1356,25 @@ export default function StudioViewer({
       const previous = renderer.getPixelRatio();
       let dataUrl = '';
       let error = '';
+      let width = 0;
+      let height = 0;
       try {
-        renderer.setPixelRatio(RENDER_SETTINGS.pixelRatio);
+        /* Capped ratio (studio-limits): a large stage scales down to the
+           snapshot edge/pixel ceiling instead of exporting an unbounded
+           PNG; a normal stage keeps the render ratio unchanged. */
+        const cssWidth = renderer.domElement.clientWidth || renderer.domElement.width / previous;
+        const cssHeight = renderer.domElement.clientHeight || renderer.domElement.height / previous;
+        renderer.setPixelRatio(snapshotPixelRatio(cssWidth, cssHeight, RENDER_SETTINGS.pixelRatio));
         renderer.render(scene, camera);
+        width = renderer.domElement.width;
+        height = renderer.domElement.height;
         dataUrl = renderer.domElement.toDataURL('image/png');
+        if (!isSnapshotDataUrlWithinCap(dataUrl)) {
+          /* Inside the dimension cap but past the encoded-size cap:
+             refused, so no consumer downloads or stores it. */
+          dataUrl = '';
+          error = 'snapshot-too-large';
+        }
       } catch (e) {
         error = e instanceof Error ? e.message : 'render-failed';
       } finally {
@@ -1367,12 +1383,7 @@ export default function StudioViewer({
       }
       window.dispatchEvent(
         new CustomEvent('gap:snapshot:result', {
-          detail: {
-            dataUrl,
-            error,
-            width: renderer.domElement.width,
-            height: renderer.domElement.height,
-          },
+          detail: { dataUrl, error, width, height },
         }),
       );
     };

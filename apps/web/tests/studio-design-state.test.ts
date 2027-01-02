@@ -8,6 +8,19 @@ import {
   sanitizeDesign,
 } from '../src/lib/3d/studio-design-state.ts';
 import { STUDIO_CATEGORIES, STUDIO_DEFAULTS } from '../src/lib/3d/studio-approved-catalog.ts';
+import {
+  MAX_PARSED_SAVED_DESIGNS,
+  MAX_SAVED_DESIGNS,
+  MAX_SAVED_RAW_CHARS,
+  MAX_SNAPSHOT_DATA_URL_CHARS,
+  MAX_SNAPSHOT_EDGE,
+  MAX_SNAPSHOT_PIXELS,
+  isSnapshotDataUrlWithinCap,
+  isSnapshotSizeWithinCap,
+  nextTrapIndex,
+  planSavedDesigns,
+  snapshotPixelRatio,
+} from '../src/lib/3d/studio-limits.ts';
 
 test('share token round-trips selections and per-category custom colours', () => {
   const design = emptyDesign();
@@ -61,4 +74,75 @@ test('interior, seats and lighting options each draw a distinct visual', () => {
     const fingerprints = cat.options.map((o) => `${o.color ?? ''}/${o.value ?? ''}`);
     assert.equal(new Set(fingerprints).size, fingerprints.length, id);
   }
+});
+
+test('snapshot ratio keeps the render ratio on a normal stage, caps a huge one', () => {
+  assert.equal(snapshotPixelRatio(1440, 900, 2), 2);
+  assert.equal(snapshotPixelRatio(390, 844, 2), 2);
+  /* Requested ratio is itself capped, and a broken stage size falls back. */
+  assert.equal(snapshotPixelRatio(800, 600, 4), 2);
+  assert.equal(snapshotPixelRatio(0, 0, 2), 2);
+  /* 3840 CSS px wide at ratio 2 would export 7680px; the edge cap holds. */
+  const wide = snapshotPixelRatio(3840, 1080, 2);
+  assert.ok(3840 * wide <= MAX_SNAPSHOT_EDGE);
+  /* A tall stage is bound by total pixels, not just the long edge. */
+  const tall = snapshotPixelRatio(2000, 2000, 2);
+  assert.ok(2000 * tall * (2000 * tall) <= MAX_SNAPSHOT_PIXELS + 1);
+  assert.ok(tall < 2);
+});
+
+test('snapshot size and data-url caps accept the boundary, refuse past it', () => {
+  assert.equal(isSnapshotSizeWithinCap(3840, 2160), true);
+  assert.equal(isSnapshotSizeWithinCap(3841, 100), false);
+  assert.equal(isSnapshotSizeWithinCap(3000, 3000), false);
+  assert.equal(isSnapshotSizeWithinCap(0, 100), false);
+  assert.equal(isSnapshotDataUrlWithinCap('x'.repeat(MAX_SNAPSHOT_DATA_URL_CHARS)), true);
+  assert.equal(isSnapshotDataUrlWithinCap('x'.repeat(MAX_SNAPSHOT_DATA_URL_CHARS + 1)), false);
+  assert.equal(isSnapshotDataUrlWithinCap(''), false);
+});
+
+test('saving prepends under the cap and refuses at it without evicting', () => {
+  const entry = { model: 'coupe', savedAt: 1, design: emptyDesign() };
+  const under = planSavedDesigns([entry], { ...entry, savedAt: 2 });
+  assert.equal(under.ok, true);
+  if (under.ok) {
+    assert.equal(under.list.length, 2);
+    assert.equal(under.list[0].savedAt, 2);
+    assert.equal(JSON.parse(under.serialized).length, 2);
+  }
+  const full = Array.from({ length: MAX_SAVED_DESIGNS }, (_, i) => ({ ...entry, savedAt: i }));
+  assert.deepEqual(planSavedDesigns(full, entry), { ok: false, reason: 'count' });
+  /* A pre-cap list longer than the cap is refused too, never trimmed. */
+  assert.deepEqual(planSavedDesigns([...full, entry], entry), { ok: false, reason: 'count' });
+  const bloated = [{ model: 'x'.repeat(200_000), savedAt: 1, design: emptyDesign() }];
+  assert.deepEqual(planSavedDesigns(bloated, entry), { ok: false, reason: 'size' });
+});
+
+test('saved-design parsing is bounded in raw size and entry count', () => {
+  assert.deepEqual(parseSavedDesigns('x'.repeat(MAX_SAVED_RAW_CHARS + 1)), []);
+  const many = JSON.stringify(
+    Array.from({ length: MAX_PARSED_SAVED_DESIGNS + 50 }, (_, i) => ({
+      model: 'coupe',
+      savedAt: i,
+      design: {},
+    })),
+  );
+  const parsed = parseSavedDesigns(many);
+  assert.equal(parsed.length, MAX_PARSED_SAVED_DESIGNS);
+  /* Newest survive the bound. */
+  assert.equal(parsed[0].savedAt, MAX_PARSED_SAVED_DESIGNS + 49);
+});
+
+test('dialog focus trap wraps both ways and re-enters when focus is outside', () => {
+  assert.equal(nextTrapIndex(0, 3, false), 1);
+  assert.equal(nextTrapIndex(2, 3, false), 0);
+  assert.equal(nextTrapIndex(0, 3, true), 2);
+  assert.equal(nextTrapIndex(2, 3, true), 1);
+  /* Focus lost (deleted element / clicked backdrop area): Tab enters at
+     the first element, Shift+Tab at the last, never escapes the dialog. */
+  assert.equal(nextTrapIndex(-1, 3, false), 0);
+  assert.equal(nextTrapIndex(-1, 3, true), 2);
+  assert.equal(nextTrapIndex(9, 3, false), 0);
+  assert.equal(nextTrapIndex(0, 1, false), 0);
+  assert.equal(nextTrapIndex(0, 0, false), null);
 });

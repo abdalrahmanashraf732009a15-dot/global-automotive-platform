@@ -20,6 +20,7 @@ import {
   type WheelDesign,
 } from '@/lib/3d/studio-config';
 import type { CameraPresetCode } from '@/lib/camera-presets';
+import { isSnapshotDataUrlWithinCap } from '@/lib/3d/studio-limits';
 import { DECLARED_CATEGORIES, LIGHTING_OPTIONS, WHEEL_OPTIONS } from '@/lib/3d/part-catalog';
 import StudioBlockedPanel from './StudioBlockedPanel';
 import StudioCompare from './StudioCompare';
@@ -45,6 +46,13 @@ const StudioViewer = dynamic(() => import('../StudioViewer'), {
 });
 
 const SAVE_KEY = 'vision.studio.designs.v1';
+/** Saved-design tokens kept on this device; the save path already trimmed
+ *  to this, and the read path now bounds itself the same way. */
+const MAX_SAVED_TOKENS = 12;
+/** A real design token is ~60 characters; anything far past this is not one. */
+const MAX_SAVED_TOKEN_CHARS = 512;
+/** Raw stored value ceiling: past this the list is unreadable, not parsed. */
+const MAX_SAVED_RAW_CHARS = 256 * 1024;
 
 export type StudioBuildLabels = {
   title: string;
@@ -121,8 +129,13 @@ function readSaved(): string[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(SAVE_KEY);
-    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
-    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : [];
+    if (!raw || raw.length > MAX_SAVED_RAW_CHARS) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed)
+      ? parsed
+          .filter((v): v is string => typeof v === 'string' && v.length <= MAX_SAVED_TOKEN_CHARS)
+          .slice(0, MAX_SAVED_TOKENS)
+      : [];
   } catch {
     return [];
   }
@@ -179,10 +192,14 @@ export default function StudioConfigurator({
     const onSnapshot = (e: Event) => {
       const detail = (e as CustomEvent<{ dataUrl?: string; error?: string }>).detail;
       setRenderBusy(false);
-      if (detail?.dataUrl) {
+      if (detail?.dataUrl && isSnapshotDataUrlWithinCap(detail.dataUrl)) {
         setRenderImage(detail.dataUrl);
         setRenderError(null);
       } else {
+        /* A snapshot past the size cap is refused like a failed render,
+           and the previous image is cleared so it cannot pass as this
+           render's result. */
+        if (detail?.dataUrl) setRenderImage(null);
         setRenderError(detail?.error ?? 'render-failed');
       }
     };
@@ -275,8 +292,16 @@ export default function StudioConfigurator({
 
   const onSave = useCallback(() => {
     const token = encodeDesign(design);
+    /* An unreadable oversize stored value is left untouched rather than
+       overwritten as if the saved list had been empty. */
+    try {
+      const raw = window.localStorage.getItem(SAVE_KEY);
+      if (raw && raw.length > MAX_SAVED_RAW_CHARS) return;
+    } catch {
+      return;
+    }
     const list = readSaved();
-    const next = [token, ...list.filter((t) => t !== token)].slice(0, 12);
+    const next = [token, ...list.filter((t) => t !== token)].slice(0, MAX_SAVED_TOKENS);
     try {
       window.localStorage.setItem(SAVE_KEY, JSON.stringify(next));
       setSaved(next.length);

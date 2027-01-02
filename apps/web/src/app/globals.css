@@ -17037,3 +17037,73 @@ details > summary {
 .car-sectionbar { display: none; }
 .car-body { padding-bottom: 6px; }
 .car-section { margin-top: 26px; }
+
+/* ---- Order38 compare page: layout/sizes per its approved image (batch 17) ---- */
+body:has(.cmp-hero) .crumb { display: none; }
+.cmp-hero {
+  flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start;
+  gap: 28px; margin: 0; padding: 72px 8px 0; min-height: 403px;
+  border: 0; border-radius: 0; background: linear-gradient(180deg,#e8f0fc,transparent);
+}
+.cmp-hero-icon { width: 130px; height: 130px; border-radius: 24px; background: #fff; box-shadow: var(--shadow-card,0 8px 24px rgb(4 30 66/.08)); }
+.cmp-hero-icon svg { width: 72px; height: 72px; }
+.cmp-hero h1 { font-size: 54px; line-height: 1.25; font-weight: 800; }
+.cmp-hero .page-lede { margin-top: 14px; font-size: 24px; color: var(--gap-fg); }
+.cmp {
+  gap: 16px; margin-top: -8px; padding: 24px;
+  border: 1px solid var(--gap-line); border-radius: 20px; background: #fff;
+  box-shadow: var(--shadow-card,0 8px 24px rgb(4 30 66/.08));
+}
+@media (min-width: 1400px) {
+  .cmp-hero,.cmp { width: 1378px; margin-inline: -49px; }
+}
+.cmp-bar { gap: 12px; }
+.cmp-actions { order: -1; margin-inline-start: 0; }
+.cmp-actions .btn { min-height: 52px; padding-inline: 24px; border-radius: 999px; font-size: 17px; font-weight: 700; }
+.cmp-toggle { margin-inline-start: auto; min-height: 52px; padding-inline: 20px; border: 1px dashed var(--gap-accent); border-radius: 999px; color: var(--gap-accent-text); font-weight: 700; }
+.cmp-count,.cmp-hint,.cmp-share-note,.cmp-start { font-size: 14px; }
+.cmp-cards { gap: 16px; }
+.cmp-card,.cmp-add { border-radius: 16px; }
+.cmp-card-media { aspect-ratio: auto; height: 185px; }
+.cmp-card-body { padding: 14px 16px 16px; gap: 6px; }
+.cmp-card h2 { font-size: 28px; line-height: 1.2; }
+.cmp-card-trim { font-size: 14px; }
+.cmp-card-cta { min-height: 44px; border-radius: 999px; }
+.cmp-card-remove { margin-top: 2px; color: #c81e1e; font-size: 14px; font-weight: 700; text-decoration: none; text-align: start; }
+.cmp-add { min-height: 320px; border-style: dashed; background: #f7faff; }
+.cmp-tablewrap { border: 0; border-radius: 12px; }
+.cmp-table thead { display: none; }
+.cmp-table col.cmp-col-label { width: 234px; }
+.cmp-table th,.cmp-table td { height: 76px; padding: 10px 16px; border-bottom: 1px solid #e3ecf8; vertical-align: middle; }
+.cmp-table tbody th { background: #dce8fa; font-size: 19px; font-weight: 700; color: var(--gap-navy-800); }
+.cmp-table td { text-align: center; font-size: 19px; font-weight: 700; color: var(--gap-navy-800); }
+.cmp-table tbody tr:nth-child(even) td { background: #f2f7fe; }
+.cmp-table tr.differs td { background: #eef4fd; }
+.cmp-section { display: none; }
+.cmp-best { background: var(--gap-accent); color: #fff; font-size: 13px; padding: 3px 12px; }
+.cmp-na { font-size: 15px; font-weight: 400; }
+.cmp-summary {
+  margin: 18px -24px -24px; min-height: 105px; padding: 20px 40px;
+  border-radius: 0 0 20px 20px; background: linear-gradient(90deg,#0b3d91,#001745 55%);
+}
+@media (min-width: 1400px) { .cmp-summary { margin-inline: -55px; border-radius: 0; } }
+.cmp-summary-icon { width: 72px; height: 72px; }
+.cmp-summary h2 { font-size: 28px; }
+.cmp-summary p { font-size: 17px; }
+.cmp-summary-cta { width: 380px; justify-content: center; min-height: 56px; background: transparent; border: 1.5px solid #fff; color: #fff; font-size: 18px; }
+@media (max-width: 1024px) {
+  .cmp-hero { min-height: 0; padding-top: 36px; }
+  .cmp-hero h1 { font-size: 38px; } .cmp-hero .page-lede { font-size: 18px; }
+  .cmp-hero-icon { width: 88px; height: 88px; }
+  .cmp-summary-cta { width: auto; }
+}
+@media (max-width: 640px) {
+  .cmp { padding: 16px; } .cmp-summary { margin-inline: -16px; padding: 20px; }
+  .cmp-hero h1 { font-size: 30px; } .cmp-table col.cmp-col-label { width: 150px; }
+}
+.cmp-hero { min-height: 330px; padding-top: 38px; }
+.cmp-card-media { height: 160px; }
+.cmp-card h2 { font-size: 24px; }
+.cmp-card-body { padding: 10px 16px 12px; }
+.cmp-card-cta { min-height: 40px; }
+.cmp-hero { min-height: 300px; padding-top: 68px; }

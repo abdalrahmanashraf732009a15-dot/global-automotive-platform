@@ -16392,3 +16392,337 @@ details > summary {
     line-height: 1.35;
   }
 }
+
+/* =====================================================================
+ * Batch 14 — home section heights/spacing to the measurement table
+ * (order38/01-home, scale 1.233). Approved Y at 1440: hero 59-518,
+ * quick title 543 tiles 586-674, brands 693/730-810, featured
+ * 828/863-1059, studio 1063-1339, trio 1356-1551, community
+ * 1569-1732, stats 1746-1834, CTA 1840-2104. Header direction is
+ * pending Abdo's shape decision and is not touched here.
+ * ===================================================================== */
+.home-card-slot {
+  height: 96px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--vision-blue-light, #eaf3ff), #fff);
+  border: 1px dashed var(--vision-border, #dce6f2);
+}
+.home-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-community-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1024px) {
+  .home-trio,
+  .home-community-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1025px) {
+  body:has(.hero) .hero-inner {
+    min-height: 445px;
+    padding-block: 44px 28px;
+  }
+  .hero-copy {
+    gap: 16px;
+  }
+  .hero-copy .eyebrow,
+  .hero-copy .lede {
+    display: none;
+  }
+  .hero-copy h1 {
+    font-size: 44px;
+    line-height: 1.25;
+  }
+  .hero-copy h1 span:last-child {
+    font-size: 27px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .hero-search {
+    height: 52px;
+    padding: 2px;
+  }
+  .hero-trust {
+    margin-top: 14px;
+  }
+  .hero-trust li {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    padding-inline-end: 34px;
+  }
+  .hero-trust li + li {
+    padding-inline-start: 34px;
+  }
+  .home-sec {
+    padding-block: 14px;
+  }
+  .home-sec-head {
+    margin-bottom: 12px;
+  }
+  .home-sec-head h2 {
+    font-size: 24px;
+  }
+  .home-sec-head h2::before {
+    height: 24px;
+  }
+  .home-quick {
+    padding-block: 22px 6px;
+  }
+  .brandrow {
+    padding-block: 14px 6px;
+  }
+  .brandrow-lead,
+  .brandrow .home-sec-all,
+  .featured .home-sec-all,
+  .featured .tabs {
+    display: none;
+  }
+  .sec.featured {
+    padding-block: 14px 6px;
+  }
+  .vehgrid {
+    margin-top: 0;
+    gap: 20px;
+  }
+  .vehcard-media {
+    aspect-ratio: auto;
+    height: 92px;
+  }
+  .vehcard-body {
+    padding: 8px 14px 12px;
+    gap: 4px;
+  }
+  .vehcard h3 {
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vehcard h3 a {
+    min-height: 28px;
+  }
+  .vehcard-chips {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .vehcard-chips li {
+    font-size: 11px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .vehcard-cta,
+  .vehcard-slot {
+    min-height: 36px;
+  }
+  .home-studio {
+    min-height: 276px;
+    padding: 24px 32px 72px;
+    border-radius: 16px;
+  }
+  .home-studio-copy {
+    gap: 10px;
+  }
+  .home-studio-copy h2 {
+    font-size: 28px;
+  }
+  .home-studio-art svg {
+    max-height: 150px;
+  }
+  .home-studio-dock {
+    min-height: 48px;
+    bottom: 12px;
+    padding: 4px;
+  }
+  .home-studio-dock a {
+    min-height: 40px;
+  }
+  .home-card {
+    padding: 14px;
+    gap: 8px;
+    border-radius: 16px;
+  }
+  .home-card h2 {
+    font-size: 20px;
+  }
+  .home-card p {
+    font-size: 13px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .home-card .btn {
+    min-height: 40px;
+  }
+  .home-stats {
+    margin-top: 14px;
+  }
+  .home-stats ul {
+    padding: 14px 0;
+  }
+  .home-stats b {
+    font-size: 28px;
+  }
+  .home-cta-sec {
+    padding-block: 14px 0;
+  }
+  .home-cta {
+    min-height: 264px;
+    display: flex;
+    align-items: center;
+    padding: 36px 48px;
+    border-radius: 16px;
+  }
+  .site-foot {
+    margin-top: 0;
+  }
+}
+@media (min-width: 1025px) {
+  .hero {
+    aspect-ratio: auto;
+    height: 445px;
+  }
+  .quick-tiles a {
+    height: 88px;
+    min-height: 88px;
+    padding: 10px 6px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .quick-tiles svg {
+    width: 26px;
+    height: 26px;
+  }
+  .vehcard-media {
+    height: 78px;
+  }
+  .home-studio-art svg {
+    height: 120px;
+  }
+  .home-card-slot {
+    height: 68px;
+  }
+  .home-trio .home-card p {
+    -webkit-line-clamp: 1;
+  }
+}
+@media (min-width: 1025px) {
+  .home-quick {
+    padding-block: 12px 4px;
+  }
+  .home-sec-head {
+    margin-bottom: 8px;
+    min-height: 32px;
+  }
+  .brandrow {
+    padding-block: 8px 4px;
+  }
+  .brandrow a {
+    height: 80px;
+    min-height: 80px;
+  }
+  .sec.featured {
+    padding-block: 8px 4px;
+  }
+  .vehcard-media {
+    height: 62px;
+  }
+  .home-sec:has(.home-studio) {
+    padding-block: 8px 4px;
+  }
+  .home-studio {
+    height: 276px;
+    min-height: 276px;
+    padding: 18px 32px 60px;
+  }
+  .home-studio-copy p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .home-studio-chips li {
+    height: 28px;
+    font-size: 12px;
+  }
+  .home-studio-copy .btn {
+    min-height: 40px;
+  }
+  .home-card-slot {
+    height: 54px;
+  }
+  .home-trio-sec,
+  .home-community-sec {
+    padding-block: 8px 4px;
+  }
+  .home-stats {
+    margin-top: 8px;
+  }
+  .home-cta-sec {
+    padding-block: 8px 0;
+  }
+}
+@media (min-width: 1025px) {
+  [dir='rtl'] .hero-copy {
+    text-align: left;
+    justify-items: start;
+  }
+  [dir='rtl'] .hero-copy h1 {
+    width: 100%;
+  }
+  .hero-globe::before,
+  .hero-globe::after {
+    width: 380px;
+    height: 380px;
+  }
+  .vehcard-media {
+    height: 92px;
+  }
+  .vehcard-body {
+    padding: 4px 14px 8px;
+    gap: 2px;
+  }
+  .vehcard-cta,
+  .vehcard-slot {
+    min-height: 32px;
+  }
+  .home-studio-chips {
+    display: none;
+  }
+  .home-card-slot {
+    background: linear-gradient(135deg, #dbeafe, #eef4ff);
+    border: 1px dashed #9db9dd;
+  }
+  .home-cta::after {
+    content: '';
+    position: absolute;
+    inset-block: 24px;
+    inset-inline-end: 48px;
+    width: 42%;
+    border: 1px dashed rgb(255 255 255 / 35%);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 6%);
+  }
+  [dir='rtl'] .home-cta::after {
+    inset-inline-end: auto;
+    inset-inline-start: 48px;
+  }
+}
+@media (min-width: 1025px) {
+  .hero-copy h1 {
+    font-size: 52px;
+  }
+  .hero-copy h1 span:last-child {
+    font-size: 30px;
+  }
+}

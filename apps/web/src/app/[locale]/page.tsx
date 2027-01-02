@@ -549,14 +549,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       ) : null}
 
-      {catalogueCapped ? (
-        <section className="wrap">
-          <p className="sect-note" role="status">
-            {ui('catalogueCapped', { shown: vehicles.length, total: catalogueTotal })}
-          </p>
-        </section>
-      ) : null}
-
       {/* Explore by brand: the frame's eight slots. Each slot is the marque's own
           vector mark from Wikimedia Commons, drawn in one ink; a marque with no
           clean vector falls back to its name set as a wordmark. The licence table
@@ -622,25 +614,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           compare, parts + workshops, community, final call. Every card and
           button leads to a real route; the studio entry goes to car
           selection first, never to an empty studio. */}
-      {bodies.length > 0 ? (
-        <section className="home-sec" aria-labelledby="bodies-title">
-          <div className="wrap">
-            <div className="home-sec-head">
-              <h2 id="bodies-title">{v('homeBodyTitle')}</h2>
-              <Link className="home-sec-all" href={`/${locale}/cars`}>
-                {v('homeAllModels')}
-              </Link>
-            </div>
-            <ul className="body-chips">
-              {bodies.map((b) => (
-                <li key={b}>
-                  <Link href={`/${locale}/cars?body=${encodeURIComponent(b)}`}>{bodyLabel(b)}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
 
       <section className="home-sec" aria-labelledby="home-studio-title">
         <div className="wrap">
@@ -738,24 +711,32 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <section className="home-sec" aria-labelledby="home-compare-title">
-        <div className="wrap home-cards">
+      {/* Approved trio + community row: parts, dealers, workshops as
+          three cards with exact empty image slots (no photograph is
+          linked yet, so the slot stays an honest empty panel), then
+          community beside compare. Dealers stay locked in production;
+          the card leads to the dealers route, which says so. */}
+      <section className="home-sec home-trio-sec" aria-labelledby="home-parts-title">
+        <div className="wrap home-trio">
           <article className="home-card">
-            <h2 id="home-compare-title">{v('homeCompareTitle')}</h2>
-            <p>{v('homeCompareLead')}</p>
-            <Link className="btn primary" href={`/${locale}/cars/compare`}>
-              {v('homeCompareCta')}
+            <div className="home-card-slot" aria-hidden="true" />
+            <h2 id="home-parts-title">{v('homePartsTitle')}</h2>
+            <p>{v('homePartsLead')}</p>
+            <Link className="btn primary" href={`/${locale}/parts`}>
+              {v('homePartsCta')}
             </Link>
           </article>
           <article className="home-card">
-            <h2>{v('homePartsTitle')}</h2>
-            <p>{v('homePartsLead')}</p>
-            <Link className="btn ghost" href={`/${locale}/parts`}>
-              {v('homePartsCta')}
+            <div className="home-card-slot" aria-hidden="true" />
+            <h2>{v('homeDealersTitle')}</h2>
+            <p>{v('homeDealersLead')}</p>
+            <Link className="btn ghost" href={`/${locale}/dealers`}>
+              {v('homeDealersCta')}
             </Link>
           </article>
           {FEATURES.WORKSHOPS ? (
             <article className="home-card">
+              <div className="home-card-slot" aria-hidden="true" />
               <h2>{v('homeWorkshopsTitle')}</h2>
               <p>{v('homeWorkshopsLead')}</p>
               <Link className="btn ghost" href={`/${locale}/workshops`}>
@@ -763,11 +744,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </article>
           ) : null}
-          <article className="home-card">
-            <h2>{v('homeCommunityTitle')}</h2>
+        </div>
+      </section>
+      <section className="home-sec home-community-sec" aria-labelledby="home-community-title">
+        <div className="wrap home-community-row">
+          <article className="home-card home-community-card">
+            <h2 id="home-community-title">{v('homeCommunityTitle')}</h2>
             <p>{v('homeCommunityLead')}</p>
             <Link className="btn ghost" href={`/${locale}/community`}>
               {v('homeCommunityCta')}
+            </Link>
+          </article>
+          <article className="home-card">
+            <h2>{v('homeCompareTitle')}</h2>
+            <p>{v('homeCompareLead')}</p>
+            <Link className="btn primary" href={`/${locale}/cars/compare`}>
+              {v('homeCompareCta')}
             </Link>
           </article>
         </div>
@@ -813,6 +805,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
       </section>
+      {catalogueCapped ? (
+        <section className="wrap">
+          <p className="sect-note" role="status">
+            {ui('catalogueCapped', { shown: vehicles.length, total: catalogueTotal })}
+          </p>
+        </section>
+      ) : null}
     </>
   );
 }

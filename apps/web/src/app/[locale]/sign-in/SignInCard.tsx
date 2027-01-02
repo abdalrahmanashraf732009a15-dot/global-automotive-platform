@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { safeNext } from '@/lib/auth-next';
 
@@ -23,9 +23,21 @@ export function SignInCard({
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    const errors: { email?: string; password?: string } = {};
+    if (!email.trim()) errors.email = t('emailRequired');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = t('emailInvalid');
+    if (!password) errors.password = t('passwordRequired');
+    setFieldErrors(errors);
+    if (errors.email || errors.password) {
+      (errors.email ? emailRef : passwordRef).current?.focus();
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -49,7 +61,7 @@ export function SignInCard({
 
   return (
     <>
-      <form className="auth-form" onSubmit={submit} aria-describedby="signin-note">
+      <form className="auth-form" onSubmit={submit} aria-describedby="signin-note" noValidate>
         {error ? (
           <p className="auth-error" role="alert">
             {error}
@@ -58,22 +70,44 @@ export function SignInCard({
         <label className="auth-lab">
           <span>{t('email')}</span>
           <input
+            ref={emailRef}
             type="email"
             autoComplete="username"
             required
+            aria-invalid={!!fieldErrors.email}
+            aria-describedby={fieldErrors.email ? 'signin-email-error' : undefined}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setFieldErrors((f) => ({ ...f, email: undefined }));
+            }}
           />
+          {fieldErrors.email ? (
+            <span className="auth-field-error" id="signin-email-error" role="alert">
+              {fieldErrors.email}
+            </span>
+          ) : null}
         </label>
         <label className="auth-lab">
           <span>{t('password')}</span>
           <input
+            ref={passwordRef}
             type="password"
             autoComplete="current-password"
             required
+            aria-invalid={!!fieldErrors.password}
+            aria-describedby={fieldErrors.password ? 'signin-password-error' : undefined}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setFieldErrors((f) => ({ ...f, password: undefined }));
+            }}
           />
+          {fieldErrors.password ? (
+            <span className="auth-field-error" id="signin-password-error" role="alert">
+              {fieldErrors.password}
+            </span>
+          ) : null}
         </label>
         <button type="submit" className="btn primary" disabled={busy}>
           {busy ? t('signingIn') : t('submit')}

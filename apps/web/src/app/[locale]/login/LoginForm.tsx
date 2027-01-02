@@ -10,6 +10,7 @@ export function LoginForm({ locale }: { locale: string }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [busy, setBusy] = useState(false);
   // Until React has hydrated this form, clicking submit makes the browser do a native
   // GET submit of the form: the handler never runs, so no request is made, no error is
@@ -21,6 +22,13 @@ export function LoginForm({ locale }: { locale: string }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const errors: { email?: string; password?: string } = {};
+    if (!email.trim()) errors.email = t('emailRequired' as never);
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      errors.email = t('emailInvalid' as never);
+    if (!password) errors.password = t('passwordRequired' as never);
+    setFieldErrors(errors);
+    if (errors.email || errors.password) return;
     setBusy(true);
     setError(null);
     try {
@@ -45,13 +53,17 @@ export function LoginForm({ locale }: { locale: string }) {
   };
 
   return (
-    <form onSubmit={submit} data-hydrated={hydrated ? 'true' : 'false'}>
+    <form onSubmit={submit} data-hydrated={hydrated ? 'true' : 'false'} noValidate>
       {error ? <Alert tone="error">{error}</Alert> : null}
       <TextField
         label={t('email' as never)}
         type="email"
         value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        error={fieldErrors.email}
+        onChange={(e) => {
+          setEmail(e.target.value);
+          setFieldErrors((f) => ({ ...f, email: undefined }));
+        }}
         required
         autoComplete="username"
       />
@@ -59,7 +71,11 @@ export function LoginForm({ locale }: { locale: string }) {
         label={t('password' as never)}
         type={show ? 'text' : 'password'}
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        error={fieldErrors.password}
+        onChange={(e) => {
+          setPassword(e.target.value);
+          setFieldErrors((f) => ({ ...f, password: undefined }));
+        }}
         required
         autoComplete="current-password"
       />

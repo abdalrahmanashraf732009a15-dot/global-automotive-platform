@@ -735,7 +735,10 @@
       "statMakes": "makes",
       "lede": "Enter your credentials to open the admin dashboard.",
       "show": "Show",
-      "hide": "Hide"
+      "hide": "Hide",
+      "emailRequired": "Enter the email address.",
+      "emailInvalid": "That email address does not look right.",
+      "passwordRequired": "Enter the password."
     },
     "nav": {
       "label": "Admin sections",
@@ -1628,7 +1631,11 @@
       "failed": "The account could not be created. Check the details and try again.",
       "emailTaken": "This email is already registered. Sign in instead of creating a new account.",
       "passwordMismatch": "The two passwords do not match.",
-      "agreeRequired": "You need to agree to the terms and privacy policy first."
+      "agreeRequired": "You need to agree to the terms and privacy policy first.",
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "That email address does not look right.",
+      "passwordRequired": "Enter your password.",
+      "passwordTooShort": "Your password needs at least 10 characters."
     },
     "about": {
       "title": "About VISION",
@@ -2192,7 +2199,10 @@
       "back": "Back to the catalogue",
       "failed": "Sign-in did not work. Check the email and password and try again.",
       "limited": "Too many sign-in attempts in a short time. Wait a minute and try again.",
-      "signingIn": "Signing in…"
+      "signingIn": "Signing in…",
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "That email address does not look right.",
+      "passwordRequired": "Enter your password."
     }
   },
   "ui": {

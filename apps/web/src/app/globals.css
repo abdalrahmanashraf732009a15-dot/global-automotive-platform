@@ -12180,3 +12180,65 @@ body:has(.studio-approved) {
     padding-inline: 14px;
   }
 }
+
+/* Batch 2 (master command): 44px touch targets measured across 27 pages x
+   ar/en x 360/390/768/1024/1440. Form controls and buttons were as small as
+   16-40px (parts filters 24px, chips 40px, show-password 16px). Inline
+   prose links stay exempt; studio dock controls keep their own sizing. */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not(
+    [type='hidden']
+  ),
+select,
+textarea {
+  min-height: 44px;
+}
+button:not([class*='studio']) {
+  min-height: 44px;
+}
+.cat-chip,
+.cmp-chip,
+a[class*='chip'],
+a[class*='sort'],
+.crumbs a,
+.auth-legal a,
+.auth-foot a,
+.auth-switch a,
+.auth-note a,
+.skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+label:has(> input[type='checkbox']),
+label:has(> input[type='radio']) {
+  min-height: 44px;
+}
+.auth-field-error {
+  display: block;
+  margin-top: 6px;
+  color: var(--gap-error);
+  font-size: 13px;
+  font-weight: 600;
+}
+.auth-lab input[aria-invalid='true'] {
+  border-color: var(--gap-error);
+}
+.crumb a,
+.zonetabs a,
+.tabs a,
+.sect-group li a,
+.ws-card-slot a,
+nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.cat-sort select,
+.hs-field select,
+.hs-field input {
+  min-height: 44px;
+}
+.hero-search .hs-field input,
+.hero-search .hs-field select {
+  min-height: 44px;
+}

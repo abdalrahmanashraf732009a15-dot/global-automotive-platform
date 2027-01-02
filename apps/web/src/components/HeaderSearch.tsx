@@ -60,6 +60,10 @@ export function HeaderSearch({ locale, labels }: { locale: string; labels: Heade
     if (!open) return;
     if (!loadedRef.current) {
       loadedRef.current = true;
+      /* A previous failure is not final: reopening retries, and the panel
+         shows its loading line again instead of the stale failure. */
+      setFailed(false);
+      setSuggestions(null);
       const controller = new AbortController();
       abortRef.current = controller;
       fetch('/api/search/suggestions', { signal: controller.signal })
@@ -85,6 +89,9 @@ export function HeaderSearch({ locale, labels }: { locale: string; labels: Heade
             loadedRef.current = false;
             return;
           }
+          /* Not loaded: the next open retries instead of keeping the
+             failure for the whole session. */
+          loadedRef.current = false;
           setFailed(true);
           setSuggestions([]);
         });

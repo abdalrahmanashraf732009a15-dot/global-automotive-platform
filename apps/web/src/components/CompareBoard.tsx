@@ -90,6 +90,9 @@ type Labels = {
   upTo: string;
   needTwo: string;
   noDifferences: string;
+  detailsLoading: string;
+  detailsError: string;
+  detailsRetry: string;
   popular: string;
   share: string;
   print: string;
@@ -114,18 +117,31 @@ type Labels = {
 
 const MAX_CARS = MAX_COMPARE_CARS;
 
-/** One catalogue row as the board needs it. The page strips every null field
- *  (and the card-only image/illustrative/widthMm) before the row crosses to
- *  the browser: the whole catalogue travels in this prop, so a key repeated
- *  with a null value on thousands of rows is payload for nothing. An absent
- *  field and a null field mean the same here — the record does not state it —
- *  and every read below already treats both as unstated. */
+/** One picked car's details as the board needs them: built on the server by
+ *  lib/compare-item (the page for its initial selection, the details
+ *  endpoint for a later pick) with null fields and the card-only
+ *  image/illustrative/widthMm stripped. An absent field and a null field mean
+ *  the same here — the record does not state it. */
 export type CompareItem = { id: string; make: string; model: string } & Partial<
   Omit<CatalogueItem, 'id' | 'make' | 'model' | 'image' | 'illustrative' | 'widthMm'>
 >;
 
-/** A popular pair is only a chip that picks two cars by id; the full rows are
- *  already in `items`, so the pair carries names and ids, not second copies. */
+/** One picker row: all the board needs to offer a car. The full figures are
+ *  fetched on pick, so the whole catalogue no longer crosses to the browser.
+ *  bodyStyle/engineName ride along only on rows whose year/make/model/trim
+ *  read identically to another row, to tell those options apart. */
+export type ComparePickerItem = {
+  id: string;
+  year: number | null;
+  make: string;
+  model: string;
+  trim: string | null;
+  bodyStyle?: string;
+  engineName?: string;
+};
+
+/** A popular pair is only a chip that picks two cars by id; each car's
+ *  details are fetched when the pair is picked. */
 export type PopularPair = {
   a: { id: string; make: string; model: string };
   b: { id: string; make: string; model: string };
@@ -139,19 +155,28 @@ export type PopularPair = {
  *  does not carry is printed as the unavailable text, never as a zero. */
 export function CompareBoard({
   locale,
-  items,
+  picker,
+  initialItems = [],
   labels,
   popular = [],
   rendersDisplayed = false,
   initialPicked = [],
+  hasInitialIds = false,
   garageOpen = false,
 }: {
   locale: string;
-  items: CompareItem[];
+  picker: ComparePickerItem[];
+  /** Details the page already rendered for the address's cars, seeding the
+   *  board's details map so those slots never refetch. */
+  initialItems?: CompareItem[];
   labels: Labels;
   /** Cars the address asked for (`?ids=`), already checked against the
    *  catalogue by the page: the car page's compare button lands here. */
   initialPicked?: string[];
+  /** Whether the address carried `?ids=` at all, even if every id was dead:
+   *  that selection — including an empty one — is the visitor's, and the
+   *  stored tray must not seed over it. */
+  hasInitialIds?: boolean;
   /** Pairs the catalogue really carries, drawn by the page. An empty list draws no
    *  "popular comparisons" strip rather than an invented pair. */
   popular?: PopularPair[];
@@ -162,73 +187,263 @@ export function CompareBoard({
    *  Decided on the server; production is hard-closed by the surface flag. */
   garageOpen?: boolean;
 }) {
+  const pickerById = useMemo(() => new Map(picker.map((item) => [item.id, item])), [picker]);
   /* Open on nothing. The page used to open on the first three cars in the catalogue
      order, which made the empty state unreachable: a visitor who had chosen nothing
      was shown three columns they never picked (META-015 v4, T09). The board now
      starts empty and the visitor adds what they want to compare. */
   const [picked, setPicked] = useState<string[]>(() =>
-    [...new Set(initialPicked)]
-      .filter((id) => items.some((item) => item.id === id))
-      .slice(0, MAX_CARS),
+    [...new Set(initialPicked)].filter((id) => pickerById.has(id)).slice(0, MAX_CARS),
   );
-  /* A direct visit with no ?ids= must not wipe the catalogue/garage tray:
-     seed from the stored tray once, and only write back after that. */
-  const seededFromTray = useRef(false);
+  /* Details by id, seeded with what the page rendered and kept for the whole
+     session (also in session storage, so leaving and returning does not
+     refetch): removing and re-adding a car is instant, and only a car whose
+     details are truly absent is ever requested. */
+  const [details, setDetails] = useState<Record<string, CompareItem>>(() =>
+    Object.fromEntries(initialItems.map((item) => [item.id, item])),
+  );
+  const [loadingIds, setLoadingIds] = useState<ReadonlySet<string>>(new Set());
+  const [failedIds, setFailedIds] = useState<ReadonlySet<string>>(new Set());
+  const detailsRef = useRef(details);
+  detailsRef.current = details;
+  const pickedRef = useRef(picked);
+  pickedRef.current = picked;
+  /* One generation per id, bumped when its slot is removed or re-picked: a
+     response that arrives for an older generation is ignored, so a slow
+     answer cannot resurrect a car the visitor already took off the board
+     or overwrite a newer pick of the same slot. */
+  const generationRef = useRef(new Map<string, number>());
+  const inFlightRef = useRef(new Map<string, number>());
+
+  const cacheKey = (id: string) => `vision:compare-details:${locale}:${id}`;
+  const readSessionCache = (id: string): CompareItem | null => {
+    try {
+      const raw = window.sessionStorage.getItem(cacheKey(id));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as CompareItem;
+      return parsed && parsed.id === id && typeof parsed.make === 'string' ? parsed : null;
+    } catch {
+      return null;
+    }
+  };
+
+  /* Fetch only the picked cars whose details are missing — one request for
+     the batch, never a refetch of a car already on the board. */
+  const fetchMissing = (ids: string[]) => {
+    const wanted = ids.filter((id) => !detailsRef.current[id] && !inFlightRef.current.has(id));
+    if (!wanted.length) return;
+    const generations = new Map(wanted.map((id) => [id, generationRef.current.get(id) ?? 0]));
+    for (const id of wanted) inFlightRef.current.set(id, generations.get(id)!);
+    setLoadingIds((prev) => new Set([...prev, ...wanted]));
+    setFailedIds((prev) => {
+      const next = new Set(prev);
+      for (const id of wanted) next.delete(id);
+      return next;
+    });
+    const stillWanted = (id: string) =>
+      (generationRef.current.get(id) ?? 0) === generations.get(id) &&
+      pickedRef.current.includes(id);
+    const settle = (apply: (id: string) => void) => {
+      for (const id of wanted) {
+        if (inFlightRef.current.get(id) === generations.get(id)) inFlightRef.current.delete(id);
+        if (stillWanted(id)) apply(id);
+      }
+      setLoadingIds((prev) => {
+        const next = new Set(prev);
+        for (const id of wanted) {
+          if ((generationRef.current.get(id) ?? 0) === generations.get(id)) next.delete(id);
+        }
+        return next;
+      });
+    };
+    fetch(
+      `/api/compare/details?locale=${encodeURIComponent(locale === 'ar' ? 'ar' : 'en')}&ids=${wanted
+        .map(encodeURIComponent)
+        .join(',')}`,
+    )
+      .then(async (res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return (await res.json()) as { items?: CompareItem[]; missing?: string[] };
+      })
+      .then((body) => {
+        const byId = new Map((body.items ?? []).map((item) => [item.id, item]));
+        const arrived: Record<string, CompareItem> = {};
+        settle((id) => {
+          const item = byId.get(id);
+          if (item) {
+            arrived[id] = item;
+            try {
+              window.sessionStorage.setItem(cacheKey(id), JSON.stringify(item));
+            } catch {
+              /* storage unavailable: the in-memory map still caches it */
+            }
+          } else {
+            /* Named missing, or absent from the answer: the slot says so
+               and offers a retry instead of spinning forever. */
+            setFailedIds((prev) => new Set(prev).add(id));
+          }
+        });
+        if (Object.keys(arrived).length) {
+          setDetails((prev) => ({ ...prev, ...arrived }));
+        }
+      })
+      .catch(() => {
+        /* Upstream failure is not a missing car: every wanted slot shows
+           the error and its own retry. */
+        settle((id) => setFailedIds((prev) => new Set(prev).add(id)));
+      });
+  };
+
+  /* The page-rendered details join the session cache too, so returning to
+     the board in this session does not refetch them. */
   useEffect(() => {
-    if (seededFromTray.current) return;
-    seededFromTray.current = true;
-    if (initialPicked?.length) return;
+    for (const item of initialItems) {
+      try {
+        window.sessionStorage.setItem(cacheKey(item.id), JSON.stringify(item));
+      } catch {
+        /* storage unavailable: the in-memory map still holds them */
+      }
+    }
+  }, []);
+
+  /* Any pick — the picker, a popular pair, the stored tray — lands in
+     `picked`; this is the one place that turns a pick into a details
+     request, for the missing cars only. Session-cached details fill in
+     without a request. Failed slots wait for their retry button. */
+  useEffect(() => {
+    const missing = picked.filter(
+      (id) => !detailsRef.current[id] && !failedIds.has(id) && !inFlightRef.current.has(id),
+    );
+    if (!missing.length) return;
+    const cached: Record<string, CompareItem> = {};
+    const toFetch: string[] = [];
+    for (const id of missing) {
+      const hit = readSessionCache(id);
+      if (hit) cached[id] = hit;
+      else toFetch.push(id);
+    }
+    if (Object.keys(cached).length) setDetails((prev) => ({ ...prev, ...cached }));
+    if (toFetch.length) fetchMissing(toFetch);
+  }, [picked, failedIds]);
+
+  const retryDetails = (id: string) => {
+    setFailedIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+    fetchMissing([id]);
+  };
+
+  /* A direct visit with no ?ids= must not wipe the catalogue/garage tray:
+     seed from the stored tray once, and only write back after that. An
+     address that carried ?ids= — even if every id was dead and the board
+     opens empty — is the visitor's own selection and never seeds. */
+  const traySeed = useRef<'pending' | 'seeded' | 'empty' | 'initial'>(
+    hasInitialIds ? 'initial' : 'pending',
+  );
+  useEffect(() => {
+    if (traySeed.current !== 'pending') return;
+    let ids: string[] = [];
     try {
       const stored = JSON.parse(window.sessionStorage.getItem('vision:compare-tray') ?? '[]');
-      const ids = (Array.isArray(stored) ? stored : [])
-        .map((entry) => (entry && typeof entry === 'object' ? entry.id : null))
-        .filter((id): id is string => typeof id === 'string' && items.some((i) => i.id === id))
-        .slice(0, MAX_CARS);
-      if (ids.length) setPicked(ids);
+      ids = [
+        ...new Set(
+          (Array.isArray(stored) ? stored : [])
+            .map((entry) => (entry && typeof entry === 'object' ? entry.id : null))
+            .filter((id): id is string => typeof id === 'string' && pickerById.has(id)),
+        ),
+      ].slice(0, MAX_CARS);
     } catch {
       /* storage unavailable: board starts empty as before */
     }
+    traySeed.current = ids.length ? 'seeded' : 'empty';
+    if (ids.length) setPicked(ids);
   }, []);
   /* The address carries the selection, so reload, share and the copied link
      all reproduce the board the visitor built. replaceState, not a
      navigation: picking a car must not refetch the catalogue. */
-  const traySeedPending = useRef(!initialPicked?.length);
+  const trayWriteArmed = useRef(hasInitialIds);
   useEffect(() => {
-    /* First write after a direct visit would erase the tray the seed
-       effect just read; skip it, the seeded selection writes next. */
-    if (traySeedPending.current) {
-      traySeedPending.current = false;
-      if (!picked.length) return;
+    if (traySeed.current === 'pending') return;
+    /* The commit that seeds the tray still renders the empty board; writing
+       then would erase the tray the seed just read. The seeded selection
+       writes on its own commit. An empty seed — every stored id dead —
+       falls through and clears the storage instead of leaving the dead
+       tray behind. */
+    if (!trayWriteArmed.current) {
+      trayWriteArmed.current = true;
+      if (traySeed.current === 'seeded' && !picked.length) return;
     }
     window.history.replaceState(null, '', compareHref(locale, picked));
     /* The catalogue/garage tray (design 10) is the same selection: writing
        it here keeps a removal or addition on this board from leaving a
        stale tray behind on the catalogue. */
     try {
+      if (!picked.length) {
+        window.sessionStorage.removeItem('vision:compare-tray');
+        return;
+      }
+      /* Keep the tray thumbnail the catalogue stored when this board has
+         not loaded that car's details yet: rewriting the tray without it
+         erased the photos on the way back. */
+      const storedPhotos = new Map<string, string>();
+      try {
+        const stored = JSON.parse(window.sessionStorage.getItem('vision:compare-tray') ?? '[]');
+        if (Array.isArray(stored)) {
+          for (const entry of stored) {
+            if (entry && typeof entry.id === 'string' && typeof entry.photo === 'string') {
+              storedPhotos.set(entry.id, entry.photo);
+            }
+          }
+        }
+      } catch {
+        /* a tray we cannot read carries no photos to keep */
+      }
       const entries = picked
-        .map((id) => items.find((item) => item.id === id))
+        .map((id) => pickerById.get(id))
         .filter(Boolean)
-        .map((item) => ({
-          id: item!.id,
-          label: [item!.year, item!.make, item!.model, item!.trim].filter(Boolean).join(' '),
-          /* Keep the tray thumbnail the catalogue stored: rewriting the
-             tray here without it erased the photos on the way back. */
-          ...(item!.photo?.src ? { photo: item!.photo.src } : {}),
-        }));
+        .map((item) => {
+          const photo = details[item!.id]?.photo?.src ?? storedPhotos.get(item!.id);
+          return {
+            id: item!.id,
+            label: [item!.year, item!.make, item!.model, item!.trim].filter(Boolean).join(' '),
+            ...(photo ? { photo } : {}),
+          };
+        });
       window.sessionStorage.setItem('vision:compare-tray', JSON.stringify(entries));
     } catch {
       /* storage unavailable: the board still works for this page */
     }
-  }, [locale, picked, items]);
+  }, [locale, picked, pickerById, details]);
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
 
+  /* Loaded cars in pick order: the table and cards follow `picked`, never
+     the order answers happened to arrive in. */
   const cars = useMemo(
-    () => picked.map((id) => items.find((i) => i.id === id)).filter(Boolean) as CompareItem[],
-    [picked, items],
+    () => picked.map((id) => details[id]).filter(Boolean) as CompareItem[],
+    [picked, details],
   );
-  const rest = items.filter((i) => !picked.includes(i.id));
+  const rest = useMemo(() => picker.filter((i) => !picked.includes(i.id)), [picker, picked]);
+  /* Picker options that would read identically get their body/engine
+     appended — only those; every other option keeps the plain label. */
+  const pickerLabels = useMemo(() => {
+    const keyOf = (i: ComparePickerItem) => [i.year ?? '', i.make, i.model, i.trim ?? ''].join('|');
+    const counts = new Map<string, number>();
+    for (const item of picker) counts.set(keyOf(item), (counts.get(keyOf(item)) ?? 0) + 1);
+    return new Map(
+      picker.map((item) => {
+        const base = [item.year, item.make, item.model, item.trim].filter(Boolean).join(' ');
+        const distinguishing =
+          (counts.get(keyOf(item)) ?? 0) > 1
+            ? [item.bodyStyle, item.engineName].filter(Boolean).join(' · ')
+            : '';
+        return [item.id, distinguishing ? `${base} · ${distinguishing}` : base] as const;
+      }),
+    );
+  }, [picker]);
 
   /* A shown share link (or copied mark) describes the selection it was
      made from; any change retires it instead of offering a stale link. */
@@ -251,13 +466,27 @@ export function CompareBoard({
       const next = [...p];
       for (const id of ids) {
         if (next.length >= MAX_CARS) break;
-        if (id && !next.includes(id) && items.some((i) => i.id === id)) next.push(id);
+        if (id && !next.includes(id) && pickerById.has(id)) next.push(id);
       }
       return next;
     });
   };
   const remove = (id: string) => {
     retireShare();
+    /* A details answer still in flight for this slot is now stale: bump its
+       generation so the response is ignored when it lands. */
+    generationRef.current.set(id, (generationRef.current.get(id) ?? 0) + 1);
+    inFlightRef.current.delete(id);
+    setLoadingIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+    setFailedIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
     setPicked((p) => p.filter((x) => x !== id));
   };
 
@@ -266,6 +495,12 @@ export function CompareBoard({
      differences-only view and the copied mark: both described a selection
      that no longer exists. The address follows through the effect above. */
   const clear = () => {
+    for (const id of pickedRef.current) {
+      generationRef.current.set(id, (generationRef.current.get(id) ?? 0) + 1);
+      inFlightRef.current.delete(id);
+    }
+    setLoadingIds(new Set());
+    setFailedIds(new Set());
     setPicked([]);
     setOnlyDiff(false);
     retireShare();
@@ -339,17 +574,22 @@ export function CompareBoard({
             <circle cx="8" cy="11.3" r="0.7" fill="currentColor" />
           </svg>
         </label>
-        {cars.length > 0 ? (
-          <p className="cmp-count">{labels.selected.replace('{count}', String(cars.length))}</p>
+        {picked.length > 0 ? (
+          <p className="cmp-count">{labels.selected.replace('{count}', String(picked.length))}</p>
         ) : null}
         <div className="cmp-actions">
-          {cars.length > 0 ? <span className="cmp-hint">{labels.upTo}</span> : null}
-          {cars.length > 0 ? (
+          {picked.length > 0 ? <span className="cmp-hint">{labels.upTo}</span> : null}
+          {picked.length > 0 ? (
             <button type="button" className="btn ghost" onClick={clear}>
               {labels.clear}
             </button>
           ) : null}
-          <button type="button" className="btn ghost" onClick={share} disabled={cars.length === 0}>
+          <button
+            type="button"
+            className="btn ghost"
+            onClick={share}
+            disabled={picked.length === 0}
+          >
             {copied ? labels.copied : labels.share}
           </button>
           {shareUrl ? (
@@ -366,117 +606,159 @@ export function CompareBoard({
             type="button"
             className="btn ghost"
             onClick={() => window.print()}
-            disabled={cars.length === 0}
+            disabled={picked.length === 0}
           >
             {labels.print}
           </button>
         </div>
       </div>
 
-      {cars.length === 0 ? <p className="cmp-start">{labels.upTo}</p> : null}
+      {picked.length === 0 ? <p className="cmp-start">{labels.upTo}</p> : null}
 
       <ul className="cmp-cards">
-        {cars.map((c) => (
-          <li className="cmp-card" key={c.id}>
-            <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
-              <VehiclePhoto
-                assetId={ASSET_VEHICLE_RENDERS}
-                displayed={rendersDisplayed}
-                photo={c.photo}
-                alt={[c.year, c.make, c.model].filter(Boolean).join(' ')}
-                make={c.make}
-                model={c.model}
-                missingLabel={labels.unavailable}
-              />
-            </Link>
-            {c.bodyStyle ? (
-              <p className="vc-strip">
-                <svg
-                  className="vc-strip-icon"
-                  viewBox="0 0 16 16"
-                  width="16"
-                  height="16"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span>{c.bodyStyle}</span>
-              </p>
-            ) : null}
-            <div className="cmp-card-body">
-              <h2>
-                <Link href={`/${locale}/cars/${c.id}`}>
+        {picked.map((id) => {
+          const c = details[id];
+          const pick = pickerById.get(id);
+          if (!c) {
+            return (
+              <li className="cmp-card cmp-card-pending" key={id} aria-busy={loadingIds.has(id)}>
+                <div className="cmp-card-body">
+                  <h2>
+                    <bdi>{pick ? pickerLabels.get(id) : id}</bdi>
+                  </h2>
+                  {failedIds.has(id) ? (
+                    <>
+                      <p className="cmp-card-error" role="alert">
+                        {labels.detailsError}
+                      </p>
+                      <button
+                        type="button"
+                        className="btn primary cmp-card-cta"
+                        onClick={() => retryDetails(id)}
+                      >
+                        {labels.detailsRetry}
+                      </button>
+                    </>
+                  ) : (
+                    <p className="cmp-card-loading" role="status">
+                      {labels.detailsLoading}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    className="cmp-card-remove"
+                    onClick={() => remove(id)}
+                    aria-label={`${labels.remove} ${pick ? `${pick.make} ${pick.model}` : ''}`}
+                  >
+                    {labels.remove}
+                  </button>
+                </div>
+              </li>
+            );
+          }
+          return (
+            <li className="cmp-card" key={c.id}>
+              <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
+                <VehiclePhoto
+                  assetId={ASSET_VEHICLE_RENDERS}
+                  displayed={rendersDisplayed}
+                  photo={c.photo}
+                  alt={[c.year, c.make, c.model].filter(Boolean).join(' ')}
+                  make={c.make}
+                  model={c.model}
+                  missingLabel={labels.unavailable}
+                />
+              </Link>
+              {c.bodyStyle ? (
+                <p className="vc-strip">
+                  <svg
+                    className="vc-strip-icon"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span>{c.bodyStyle}</span>
+                </p>
+              ) : null}
+              <div className="cmp-card-body">
+                <h2>
+                  <Link href={`/${locale}/cars/${c.id}`}>
+                    <bdi>
+                      {c.make} {c.model}
+                    </bdi>
+                  </Link>
+                </h2>
+                <p className="cmp-card-trim">
                   <bdi>
-                    {c.make} {c.model}
+                    {c.year
+                      ? `${labels.byMaker.replace('{make}', c.make)} ${c.year}`
+                      : labels.byMaker.replace('{make}', c.make).replace(/,\s*$/, '')}
                   </bdi>
+                </p>
+                <Link className="btn primary cmp-card-cta" href={`/${locale}/cars/${c.id}`}>
+                  {labels.view}
                 </Link>
-              </h2>
-              <p className="cmp-card-trim">
-                <bdi>
-                  {c.year
-                    ? `${labels.byMaker.replace('{make}', c.make)} ${c.year}`
-                    : labels.byMaker.replace('{make}', c.make).replace(/,\s*$/, '')}
-                </bdi>
-              </p>
-              <Link className="btn primary cmp-card-cta" href={`/${locale}/cars/${c.id}`}>
-                {labels.view}
-              </Link>
-              <button
-                type="button"
-                className="cmp-card-remove"
-                onClick={() => remove(c.id)}
-                aria-label={`${labels.remove} ${c.make} ${c.model}`}
-              >
-                {labels.remove}
-              </button>
-            </div>
-          </li>
-        ))}
+                <button
+                  type="button"
+                  className="cmp-card-remove"
+                  onClick={() => remove(c.id)}
+                  aria-label={`${labels.remove} ${c.make} ${c.model}`}
+                >
+                  {labels.remove}
+                </button>
+              </div>
+            </li>
+          );
+        })}
 
-        {Array.from({ length: Math.min(3, Math.max(0, MAX_CARS - cars.length)) }).map((_, slot) => (
-          <li className="cmp-add" key={`slot-${slot}`}>
-            <span className="cmp-add-mark" aria-hidden="true">
-              +
-            </span>
-            <b>{labels.add}</b>
-            {cars.length > 0 ? <small>{labels.addHint}</small> : null}
-            {rest.length ? (
-              <select
-                aria-label={`${labels.add} ${slot + 1}`}
-                value=""
-                onChange={(e) => {
-                  add(e.target.value);
-                  e.target.value = '';
-                }}
-              >
-                <option value="">{labels.add}</option>
-                {rest.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {v.year} {v.make} {v.model}
-                    {v.trim ? ` ${v.trim}` : ''}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <Link className="btn ghost" href={`/${locale}/cars`}>
-                {labels.view}
-              </Link>
-            )}
-          </li>
-        ))}
+        {Array.from({ length: Math.min(3, Math.max(0, MAX_CARS - picked.length)) }).map(
+          (_, slot) => (
+            <li className="cmp-add" key={`slot-${slot}`}>
+              <span className="cmp-add-mark" aria-hidden="true">
+                +
+              </span>
+              <b>{labels.add}</b>
+              {picked.length > 0 ? <small>{labels.addHint}</small> : null}
+              {rest.length ? (
+                <select
+                  aria-label={`${labels.add} ${slot + 1}`}
+                  value=""
+                  onChange={(e) => {
+                    add(e.target.value);
+                    e.target.value = '';
+                  }}
+                >
+                  <option value="">{labels.add}</option>
+                  {rest.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {pickerLabels.get(v.id)}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <Link className="btn ghost" href={`/${locale}/cars`}>
+                  {labels.view}
+                </Link>
+              )}
+            </li>
+          ),
+        )}
       </ul>
 
-      {cars.length < 2 ? <p className="cmp-needtwo">{labels.needTwo}</p> : null}
+      {picked.length < 2 ? <p className="cmp-needtwo">{labels.needTwo}</p> : null}
 
-      {cars.length === 0 && popular.length ? (
+      {picked.length === 0 && popular.length ? (
         <div className="cmp-popular">
           <p className="cmp-popular-title">{labels.popular}</p>
           <ul className="cmp-popular-list">
@@ -501,7 +783,7 @@ export function CompareBoard({
         </div>
       ) : null}
 
-      {cars.length === 0 && rest.length === 0 ? (
+      {picked.length === 0 && rest.length === 0 ? (
         <p className="cmp-empty">{labels.empty}</p>
       ) : cars.length === 0 ? null : (
         <div className="cmp-tablewrap">

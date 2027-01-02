@@ -278,7 +278,7 @@ export async function listCatalogueFacets(): Promise<CatalogueFacetsResponse> {
 }
 
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {
-  const r = await apiGet(`/vehicles/${id}`, 60);
+  const r = await apiGet(`/vehicles/${encodeURIComponent(id)}`, 60);
   if (r.status === 404 || r.status === 400) return null;
   if (!r.ok) throw new Error(`API /vehicles/${id} ${r.status}`);
   return r.json();
@@ -302,7 +302,7 @@ export interface CameraPresetList {
 
 /** Standard 3: the named camera views stored for one 3D model, interior included. */
 export async function listCameraPresets(modelId: string): Promise<CameraPresetList | null> {
-  const r = await apiGet(`/studio/models/${modelId}/camera-presets`, 30);
+  const r = await apiGet(`/studio/models/${encodeURIComponent(modelId)}/camera-presets`, 30);
   if (r.status === 404 || r.status === 400) return null;
   if (!r.ok) throw new Error(`API /studio/models/${modelId}/camera-presets ${r.status}`);
   return r.json();

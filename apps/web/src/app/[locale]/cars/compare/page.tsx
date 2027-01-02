@@ -2,15 +2,14 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getAllVehicles } from '@/lib/catalog';
-import { toCatalogueItem } from '@/lib/catalogue-item';
 import { CompareBoard } from '@/components/CompareBoard';
 import { displayState } from '@/lib/image-display-db';
 import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
-import { vehiclePhoto } from '@/lib/vehicle-photos';
 import PageShell from '@/components/PageShell';
 import { parseCompareIds } from '@/lib/car-actions';
+import { loadCompareDetails } from '@/lib/compare-item';
 import { surfaceOpen } from '@/lib/surface-flags';
-import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
+import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
 import { StateBlock } from '@/components/StateBlock';
 
 export function generateStaticParams() {
@@ -51,51 +50,67 @@ export default async function Compare({
 
   const display = await displayState();
   /* One row per car, from the API: the same record the grid and the car page
-     print, so a figure here cannot disagree with the car's own page. */
-  /* The card's picture is resolved here, on the server, under the same gate the
-     board used to apply in the browser: the render first, then the row's own
-     catalogue picture, then the placeholder. The board is handed the finished
-     photo and one boolean, never the display record. */
-  /* Enum-ish values print their approved label, not the record's raw word:
-     the board is a client component and cannot resolve message keys, so the
-     page localizes body/segment/fuel/drivetrain here. Transmission stays the
-     record's free text, per the spec-labels ruling. */
-  const specText = (kind: SpecKind, value: string | null | undefined) =>
-    value == null
-      ? null
-      : (resolveSpecLabel(specLabel(kind, value, locale === 'ar' ? 'ar' : 'en'), ui)?.text ??
-        value);
+     print, so a figure here cannot disagree with the car's own page. Only a
+     thin picker row per car crosses to the browser now — id, year, make,
+     model, trim — because the board asks /api/compare/details for a picked
+     car's figures when it is picked. Serializing every car's full row, as
+     this page used to, sent the whole catalogue to compare at most four. */
   let catalogueUnavailable = false;
   const vehicles = await getAllVehicles().catch(() => {
     catalogueUnavailable = true;
     return [];
   });
-  /* The board is a client component, so every row below is serialized into
-     the page: the whole catalogue crosses to the browser in this prop. Null
-     fields and the card-only image/illustrative/widthMm are stripped here —
-     the board reads an absent field exactly as it read a null one — which
-     roughly halves the per-row payload while the picker can still offer
-     every car. Fetching a picked car's figures on demand would remove the
-     rest, but needs a compare-details endpoint and its own failure states. */
-  const items = vehicles.map((v) => {
-    const item = toCatalogueItem(v, display);
-    const localized = {
-      ...item,
-      bodyStyle: specText('body', item.bodyStyle),
-      segment: specText('segment', item.segment),
-      fuelType: specText('fuel', item.fuelType),
-      electrification: specText('electrification', item.electrification),
-      bodySubtype: specText('bodySubtype', item.bodySubtype),
-      drivetrain: specText('drive', item.drivetrain),
-      photo: item.photo ?? vehiclePhoto(item, display),
-    };
-    return Object.fromEntries(
-      Object.entries(localized).filter(
-        ([key, value]) =>
-          value != null && key !== 'image' && key !== 'illustrative' && key !== 'widthMm',
-      ),
-    ) as typeof localized;
+  /* Two picker rows can read identically (same year, make, model and trim
+     for two configurations). Only those rows carry the body/engine that
+     tells them apart in the picker; every other row stays thin. The body
+     prints its approved label, resolved here as compare-item resolves it. */
+  const pickerKey = (v: (typeof vehicles)[number]) =>
+    [v.year ?? '', v.make, v.model, v.trim ?? ''].join('|');
+  const pickerCounts = new Map<string, number>();
+  for (const v of vehicles)
+    pickerCounts.set(pickerKey(v), (pickerCounts.get(pickerKey(v)) ?? 0) + 1);
+  const picker = vehicles.map((v) => {
+    const row: {
+      id: string;
+      year: number | null;
+      make: string;
+      model: string;
+      trim: string | null;
+      bodyStyle?: string;
+      engineName?: string;
+    } = { id: v.id, year: v.year, make: v.make, model: v.model, trim: v.trim };
+    if ((pickerCounts.get(pickerKey(v)) ?? 0) > 1) {
+      const body =
+        v.bodyStyle == null
+          ? null
+          : (resolveSpecLabel(specLabel('body', v.bodyStyle, locale === 'ar' ? 'ar' : 'en'), ui)
+              ?.text ?? v.bodyStyle);
+      if (body) row.bodyStyle = body;
+      if (v.engineName) row.engineName = v.engineName;
+    }
+    return row;
   });
+
+  /* The cars the address asked for (`?ids=`, at most four) arrive with their
+     details already rendered, fetched in parallel through the same server
+     function the details endpoint uses. A failure here does not empty the
+     board: the board asks the endpoint itself and shows its own loading and
+     retry state on that slot. The presence of `?ids=` — even when every id
+     is dead — is the visitor's selection, so the board must not seed over
+     it from the stored tray. */
+  const initialPicked = parseCompareIds(
+    ids,
+    picker.map((item) => item.id),
+  );
+  const initialItems = catalogueUnavailable
+    ? []
+    : await loadCompareDetails(initialPicked, {
+        locale: locale === 'ar' ? 'ar' : 'en',
+        display,
+        translate: (key) => ui(key as Parameters<typeof ui>[0]),
+      })
+        .then((answer) => answer.items)
+        .catch(() => []);
 
   /* "Popular comparisons": pairs the catalogue really carries, taken in catalogue
      order from makes that have more than one model. No pair is invented, and a
@@ -105,14 +120,14 @@ export default async function Compare({
     b: { id: string; make: string; model: string };
   }[] = [];
   const seenMake = new Set<string>();
-  for (const a of items) {
+  for (const a of picker) {
     if (popular.length >= 4) break;
     const key = a.make;
     if (seenMake.has(key)) continue;
-    const b = items.find((i) => i.make === key && i.model !== a.model && i.id !== a.id);
+    const b = picker.find((i) => i.make === key && i.model !== a.model && i.id !== a.id);
     if (!b) continue;
     seenMake.add(key);
-    /* Names and ids only: the full rows already travel in `items`. */
+    /* Names and ids only: the board fetches each car's details on pick. */
     popular.push({
       a: { id: a.id, make: a.make, model: a.model },
       b: { id: b.id, make: b.make, model: b.model },
@@ -143,11 +158,10 @@ export default async function Compare({
       ) : (
         <CompareBoard
           locale={locale}
-          items={items}
-          initialPicked={parseCompareIds(
-            ids,
-            items.map((item) => item.id),
-          )}
+          picker={picker}
+          initialItems={initialItems}
+          initialPicked={initialPicked}
+          hasInitialIds={ids !== undefined}
           popular={popular}
           rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
           garageOpen={surfaceOpen('garage')}
@@ -162,6 +176,9 @@ export default async function Compare({
             upTo: t('upTo'),
             needTwo: t('needTwo'),
             noDifferences: t('noDifferences'),
+            detailsLoading: t('detailsLoading'),
+            detailsError: t('detailsError'),
+            detailsRetry: t('detailsRetry'),
             popular: t('popular'),
             share: t('share'),
             print: t('print'),

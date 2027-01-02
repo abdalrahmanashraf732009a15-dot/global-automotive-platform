@@ -14,6 +14,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { toCatalogueItem } from '../src/lib/catalogue-item.ts';
+import { loadCompareDetails, parseCompareDetailsParams } from '../src/lib/compare-item.ts';
 import type { VehicleSummary } from '../src/lib/api.ts';
 
 const summary = (patch: Partial<VehicleSummary>): VehicleSummary =>
@@ -71,7 +72,7 @@ test('the car page states displacement and cylinders and invents no similar row'
   assert.ok(page.includes("t('displacement')"), 'engine size reaches the performance tab');
   assert.ok(page.includes("t('cylinders')"), 'cylinder count reaches the performance tab');
   assert.ok(
-    page.includes('const similar = car.body'),
+    page.includes('car.body ? queryVehicles({ body:'),
     'no stated body means no unrelated cars under a similar heading',
   );
 });
@@ -138,8 +139,10 @@ test('the board marks the quickest 0-100 best, and the page localizes enum value
   for (const key of ['zeroToHundred', 'topSpeedKmh', 'seats', 'doors', 'segment']) {
     assert.ok(page.includes(`key: '${key}'`), `compare field ${key} is handed to the board`);
   }
-  assert.ok(page.includes("specText('fuel'"), 'fuel prints its approved label');
-  assert.ok(page.includes("specText('drive'"), 'drivetrain prints its approved label');
+  const shared = readFileSync(new URL('../src/lib/compare-item.ts', import.meta.url), 'utf8');
+  assert.ok(shared.includes("specText('fuel'"), 'fuel prints its approved label');
+  assert.ok(shared.includes("specText('drive'"), 'drivetrain prints its approved label');
+  assert.ok(page.includes('loadCompareDetails('), 'the page uses the shared builder');
 });
 
 test('the car page states the whole detail record, not a subset', () => {
@@ -170,4 +173,139 @@ test('the car page states the whole detail record, not a subset', () => {
     assert.equal(typeof messages.search.yearFrom, 'string', `${locale} search.yearFrom`);
     assert.equal(typeof messages.search.yearTo, 'string', `${locale} search.yearTo`);
   }
+});
+
+const UUID_A = '11111111-1111-4111-8111-111111111111';
+const UUID_B = '22222222-2222-4222-8222-222222222222';
+const UUID_C = '33333333-3333-4333-8333-333333333333';
+
+test('compare-details params accept 1-4 uuids in ar/en and reject the rest', () => {
+  assert.deepEqual(
+    parseCompareDetailsParams(new URLSearchParams(`locale=ar&ids=${UUID_A},${UUID_B}`)),
+    { locale: 'ar', ids: [UUID_A, UUID_B] },
+  );
+  assert.deepEqual(
+    parseCompareDetailsParams(new URLSearchParams(`locale=en&ids=${UUID_A},${UUID_A}`)),
+    { locale: 'en', ids: [UUID_A] },
+    'duplicates fold, order kept',
+  );
+  for (const query of [
+    `ids=${UUID_A}`,
+    `locale=fr&ids=${UUID_A}`,
+    'locale=ar',
+    'locale=ar&ids=',
+    'locale=ar&ids=not-a-uuid',
+    `locale=ar&ids=${UUID_A},`,
+    `locale=ar&ids=${[UUID_A, UUID_B, UUID_C, UUID_A, UUID_B].join(',')}`,
+  ]) {
+    assert.equal(parseCompareDetailsParams(new URLSearchParams(query)), null, query);
+  }
+});
+
+test('compare details answer in request order with dead ids named missing', async () => {
+  const byId: Record<string, VehicleSummary> = {
+    [UUID_A]: summary({ id: UUID_A, make: 'Toyota', model: 'Corolla', fuelType: 'petrol' }),
+    [UUID_C]: summary({ id: UUID_C, make: 'Honda', model: 'Civic', fuelType: 'petrol' }),
+  };
+  const answer = await loadCompareDetails([UUID_C, UUID_B, UUID_A], {
+    locale: 'en',
+    display: {},
+    translate: (key) => `label:${key}`,
+    fetchVehicle: async (id) => byId[id] ?? null,
+  });
+  assert.deepEqual(
+    answer.items.map((item) => item.id),
+    [UUID_C, UUID_A],
+    'items follow the request, not catalogue order',
+  );
+  assert.deepEqual(answer.missing, [UUID_B]);
+  assert.equal(answer.items[0].fuelType, 'label:spec_fuel_petrol', 'enum values localized');
+  assert.ok(!('image' in answer.items[0]), 'card-only fields stripped');
+  assert.ok(!('trim' in answer.items[0]), 'null fields stripped');
+});
+
+test('an upstream failure rejects instead of naming the car missing', async () => {
+  await assert.rejects(
+    loadCompareDetails([UUID_A, UUID_B], {
+      locale: 'ar',
+      display: {},
+      translate: (key) => key,
+      fetchVehicle: async (id) => {
+        if (id === UUID_B) throw new Error('API down');
+        return summary({ id });
+      },
+    }),
+    /API down/,
+  );
+});
+
+test('the details route maps malformed to 400 and upstream failure to 502, uncached', () => {
+  const route = readFileSync(
+    new URL('../src/app/api/compare/details/route.ts', import.meta.url),
+    'utf8',
+  );
+  assert.ok(route.includes("code: 'INVALID_IDS'"), '400 code');
+  assert.ok(route.includes('status: 400'), '400 status');
+  assert.ok(route.includes("code: 'COMPARE_DETAILS_UNAVAILABLE'"), '502 code');
+  assert.ok(route.includes('status: 502'), '502 status');
+  assert.equal(
+    route.split("'Cache-Control': 'no-store'").length - 1,
+    3,
+    'every answer is no-store',
+  );
+});
+
+test('the page sends a thin picker and the board fetches only missing details', () => {
+  const page = readFileSync(
+    new URL('../src/app/[locale]/cars/compare/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(page.includes('picker={picker}'), 'thin picker crosses to the browser');
+  assert.ok(page.includes('initialItems={initialItems}'), 'address cars arrive rendered');
+  assert.ok(page.includes('hasInitialIds={ids !== undefined}'), 'dead ?ids= still counts');
+  assert.ok(!page.includes('items={items}'), 'the whole catalogue no longer crosses');
+  const board = readFileSync(
+    new URL('../src/components/CompareBoard.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(board.includes('/api/compare/details?locale='), 'board asks the endpoint');
+  assert.ok(board.includes('labels.detailsLoading'), 'loading state on the slot');
+  assert.ok(board.includes('labels.detailsError'), 'error state on the slot');
+  assert.ok(board.includes('retryDetails(id)'), 'retry on the slot');
+  assert.ok(board.includes("traySeed.current = ids.length ? 'seeded' : 'empty'"), 'empty seed');
+  assert.ok(
+    board.includes("window.sessionStorage.removeItem('vision:compare-tray')"),
+    'an empty selection clears the stored tray',
+  );
+  for (const locale of ['ar', 'en']) {
+    const messages = JSON.parse(
+      readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8'),
+    ) as { compare: Record<string, string> };
+    for (const key of ['detailsLoading', 'detailsError', 'detailsRetry']) {
+      assert.equal(typeof messages.compare[key], 'string', `${locale} compare.${key}`);
+    }
+  }
+});
+
+test('search suggestions retry after failure and the search page loads them lazily', () => {
+  const header = readFileSync(
+    new URL('../src/components/HeaderSearch.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(
+    header.split('loadedRef.current = false').length - 1 >= 2,
+    'a failed header load retries on the next open, not only after an abort',
+  );
+  const autocomplete = readFileSync(
+    new URL('../src/components/SearchAutocomplete.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(autocomplete.includes("allowRetry && lazyState === 'failed'"), 'focus retries');
+  assert.ok(autocomplete.includes('loadLazySuggestions(true)'), 'focus/open passes retry');
+  const search = readFileSync(
+    new URL('../src/app/[locale]/search/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(search.includes('lazySuggestionsUrl="/api/search/suggestions"'), 'lazy like home');
+  assert.ok(search.includes('suggestions={[]}'), 'no inline makes/models');
 });

@@ -1275,6 +1275,8 @@
       "result": "Result",
       "approved": "Rows approved",
       "failed": "Rows refused",
+      "skipped": "skipped/duplicate",
+      "duplicates": "duplicates",
       "colId": "Id",
       "colCode": "Code",
       "colMessage": "Message",
@@ -1643,15 +1645,15 @@
     },
     "about": {
       "title": "About VISION",
-      "lead": "VISION is an automotive platform bringing together a catalogue and a visual modification studio, built to become the reference for car modification.",
+      "lead": "VISION is an automotive platform bringing together a catalogue, comparison, spare parts, a community you can read and a visual modification studio, built to become the reference for car modification.",
       "sections": [
         {
           "h": "What exists today",
-          "p": "The catalogue brings together cars from multiple sources: some cite a manufacturer or distributor document, others cite aggregator pages, and not every record is verified against manufacturer documents. The studio shows a clearly labelled placeholder 3D model until real models are licensed."
+          "p": "The catalogue brings together cars from multiple sources: some cite a manufacturer or distributor document, others cite aggregator pages, and not every record is verified against manufacturer documents. The studio shows licensed 3D models with their attribution beside the model, including the Mazda 3 model under CC-BY-4.0; they are for visual customisation, not catalogue specifications."
         },
         {
-          "h": "What does not exist yet",
-          "p": "There are no user accounts, no community, and no payment or checkout anywhere on the site. Those sections are excluded from Phase 1 by the project owner and will not appear as finished features before they are finished."
+          "h": "Accounts and community",
+          "p": "Public registration is currently closed and accounts are issued by the administration; an account holder signs in with a session kept in HttpOnly cookies, with session refresh. The community can be read on its page, and there is no payment or checkout anywhere on the site."
         },
         {
           "h": "Data policy",
@@ -1740,11 +1742,15 @@
       "sections": [
         {
           "h": "What we collect",
-          "p": "There are no user accounts, no sign-up, no analytics, no trackers and no advertising. The one place a visitor is asked for anything is the contact form: it asks for a name, an email address and the message, and stores them so the message can be answered. Nothing else is collected."
+          "p": "There are no analytics, trackers or advertising. What is collected is what you enter yourself: the contact form asks for a name, an email address and the message and stores them so the message can be answered; the footer newsletter collects your email address and stores it as a newsletter subscription; and an account holder issued by the administration signs in with their email and password. Public registration is currently closed."
         },
         {
           "h": "Cookies",
-          "p": "One cookie is used, and only for the admin sign-in session. It is HttpOnly, path-scoped and never used to track visitors."
+          "p": "A user session uses two HttpOnly cookies: one for access and a path-scoped one for refreshing the session on the authentication routes, and there is a cookie for the admin sign-in session. These cookies are never used to track visitors."
+        },
+        {
+          "h": "Storage on your device",
+          "p": "Some things stay in your browser and are not sent to us: your recent searches, a community post draft before you publish it, saved studio designs and your favourite, and your comparison selection in session storage. Clearing your browser storage removes them."
         },
         {
           "h": "Third-party resources",
@@ -1752,7 +1758,7 @@
         },
         {
           "h": "Changes",
-          "p": "If accounts or analytics are added later, this page is updated before they run, not after."
+          "p": "If what is collected changes later, this page is updated before that change runs, not after."
         }
       ]
     },
@@ -1762,7 +1768,7 @@
       "sections": [
         {
           "h": "What the service is",
-          "p": "The site is an information and visualisation platform: a car catalogue and a modification studio. It does not sell cars or parts and contains no payment or checkout."
+          "p": "The site is an information and visualisation platform: a car catalogue, comparison, spare parts, a community you can read and a modification studio. It does not sell cars or parts and contains no payment or checkout. Public registration is currently closed and accounts are issued by the administration."
         },
         {
           "h": "Data and sources",
@@ -1770,7 +1776,7 @@
         },
         {
           "h": "3D models",
-          "p": "The models shown today are placeholders and are labelled as such; they are not licensed production models. They stay labelled until a licensed replacement is in place."
+          "p": "The 3D models shown in the studio are licensed, and each model's attribution and licence are shown beside it in the studio; they include the Mazda 3 Hatchback model by Antonis_zks under CC-BY-4.0. The models are for visual customisation and carry no catalogue specifications."
         },
         {
           "h": "Limits of liability",
@@ -2392,6 +2398,9 @@
     "upTo": "Compare up to 4 vehicles",
     "needTwo": "Pick at least two cars to start comparing",
     "noDifferences": "No differences between the selected cars in the specs shown",
+    "detailsLoading": "Loading this car's specifications…",
+    "detailsError": "This car's specifications could not be loaded.",
+    "detailsRetry": "Retry",
     "popular": "Suggested comparisons",
     "share": "Share Comparison",
     "print": "Export Comparison (PDF)",

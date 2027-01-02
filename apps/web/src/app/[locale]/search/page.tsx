@@ -360,18 +360,12 @@ export default async function Search({
             placeholder={ui('searchPlaceholder')}
             maxLength={64}
             dir="auto"
-            suggestions={[
-              ...(facets?.makes ?? []).map((make) => ({
-                value: make.name,
-                label: make.name,
-                group: 'make' as const,
-              })),
-              ...(facets?.models ?? []).map((model) => ({
-                value: `${model.makeName} ${model.name}`,
-                label: `${model.makeName} ${model.name}`,
-                group: 'model' as const,
-              })),
-            ]}
+            /* Like the home page: make/model suggestions load lazily from
+               the suggestions endpoint on first focus instead of being
+               serialized into this page for every visitor. The facets
+               above still drive the filter controls themselves. */
+            suggestions={[]}
+            lazySuggestionsUrl="/api/search/suggestions"
             makeLabel={ui('searchMake')}
             modelLabel={ui('searchModel')}
             recentLabel={ui('recentSearches')}

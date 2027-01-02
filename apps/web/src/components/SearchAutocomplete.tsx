@@ -83,8 +83,11 @@ export function SearchAutocomplete({
   const [lazyState, setLazyState] = useState<'idle' | 'loading' | 'loaded' | 'failed'>('idle');
   const lazyAbortRef = useRef<AbortController | null>(null);
   useEffect(() => () => lazyAbortRef.current?.abort(), []);
-  function loadLazySuggestions() {
-    if (!lazySuggestionsUrl || lazyState !== 'idle') return;
+  function loadLazySuggestions(allowRetry = false) {
+    /* A failed load is not final: the next focus/open retries it. Typing
+       does not, so a dead endpoint is not hit per keystroke. */
+    if (!lazySuggestionsUrl) return;
+    if (lazyState !== 'idle' && !(allowRetry && lazyState === 'failed')) return;
     setLazyState('loading');
     const controller = new AbortController();
     lazyAbortRef.current = controller;
@@ -110,7 +113,10 @@ export function SearchAutocomplete({
         /* A failed load invents nothing: inline groups and free text keep
            working, and no "no suggestions" claim is made for a list that
            never arrived. */
-        if (error instanceof Error && error.name === 'AbortError') return;
+        if (error instanceof Error && error.name === 'AbortError') {
+          setLazyState('idle');
+          return;
+        }
         setLazyState('failed');
       });
   }
@@ -301,7 +307,7 @@ export function SearchAutocomplete({
         }}
         onFocus={() => {
           setOpen(true);
-          loadLazySuggestions();
+          loadLazySuggestions(true);
         }}
         onBlur={(event) => {
           /* Tabbing to the clear/recent-remove buttons inside the
@@ -312,6 +318,7 @@ export function SearchAutocomplete({
         }}
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            loadLazySuggestions(true);
             if (!matches.length) return;
             event.preventDefault();
             setOpen(true);

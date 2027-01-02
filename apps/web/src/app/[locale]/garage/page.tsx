@@ -49,7 +49,11 @@ export default async function Page({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ add?: string | string[]; q?: string | string[] }>;
+  searchParams: Promise<{
+    add?: string | string[];
+    q?: string | string[];
+    tab?: string | string[];
+  }>;
 }) {
   const { locale } = await params;
   const query = await searchParams;
@@ -159,6 +163,7 @@ export default async function Page({
           labels={boardLabels}
           initialCandidateId={garageAddId(query.add)}
           initialQuery={garageAddQuery(query.q)}
+          initialTab={query.tab === 'saved' ? 'saved' : 'all'}
         />
       ) : (
         <StateBlock

@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 /**
- * Mobile bottom navigation (approved design): home, cars, 3D studio in the
- * middle, community, account. Hidden on desktop by CSS, and hidden entirely
- * on the studio and auth screens (body:has rules in globals.css).
+ * Mobile bottom navigation (approved design 36): home, cars, compare,
+ * favorites (the garage's saved tab, opened directly by ?tab=saved) and
+ * my account. Every item is a real route; the account page itself states
+ * the signed-out / closed state honestly. Hidden on desktop by CSS, and
+ * hidden entirely on the studio and auth screens (body:has rules).
  */
 export function BottomNav({
   locale,
@@ -15,8 +17,8 @@ export function BottomNav({
   labels: {
     home: string;
     cars: string;
-    studio: string;
-    community: string;
+    compare: string;
+    favorites: string;
     account: string;
     label: string;
   };
@@ -30,18 +32,17 @@ export function BottomNav({
       icon: 'M4 15h16M6 15l2-5h8l2 5M7 18h.01M17 18h.01',
     },
     {
-      href: `/${locale}/studio`,
-      label: labels.studio,
-      studio: true,
-      icon: 'M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12 20 7.5M12 12v9M12 12 4 7.5',
+      href: `/${locale}/cars/compare`,
+      label: labels.compare,
+      icon: 'M8 4v13M4 8l4-4 4 4M16 20V7M12 16l4 4 4-4',
     },
     {
-      href: `/${locale}/community`,
-      label: labels.community,
-      icon: 'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3 2.8-4.5 5.5-4.5S12.9 17 13.5 20M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15.7c2.2.4 3.6 1.8 4 4.3',
+      href: `/${locale}/garage?tab=saved`,
+      label: labels.favorites,
+      icon: 'M12 20s-7-4.3-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.7 12 20 12 20z',
     },
     {
-      href: `/${locale}/sign-in`,
+      href: `/${locale}/account`,
       label: labels.account,
       icon: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5',
     },
@@ -49,16 +50,26 @@ export function BottomNav({
   return (
     <nav className="bottom-nav" aria-label={labels.label}>
       {items.map((item) => {
+        const base = item.href.split('?')[0];
+        /* Compare lives under /cars, so the cars item must not light up on
+           the compare page: the longest matching base wins. */
         const active = item.exact
-          ? pathname === item.href
-          : pathname === item.href || pathname.startsWith(`${item.href}/`);
+          ? pathname === base
+          : (pathname === base || pathname.startsWith(`${base}/`)) &&
+            !items.some(
+              (other) =>
+                other !== item &&
+                !other.exact &&
+                other.href.split('?')[0].length > base.length &&
+                (pathname === other.href.split('?')[0] ||
+                  pathname.startsWith(`${other.href.split('?')[0]}/`)),
+            );
         return (
           <Link
             key={item.href}
             href={item.href}
             prefetch={false}
             aria-current={active ? 'page' : undefined}
-            className={item.studio ? 'bottom-nav-studio' : undefined}
           >
             <svg
               className="ico"

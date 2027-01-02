@@ -2,12 +2,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getAllVehiclesResult, type VehicleSummary } from '@/lib/catalog';
 import { listCatalogueFacets, listPartTypes } from '@/lib/api';
-import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
+import { BRAND_MARKS } from '@/components/brand-marks';
 import { SearchAutocomplete, type SearchSuggestion } from '@/components/SearchAutocomplete';
 import { FEATURES } from '@/lib/features';
 import { valuesOf } from '@/lib/catalogue-filters';
@@ -29,8 +29,6 @@ import { StateBlock } from '@/components/StateBlock';
    the only place this page reads a car from. A figure the record does not carry
    stays null and the card draws its dash; nothing is filled in here. */
 type CarRow = VehicleSummary;
-
-const HERO_WORKSHOPS = (workshops as unknown as unknown[]).length;
 
 /* The catalogue is the API's, so this page is rendered per request instead of
    being baked at build time. A build used to succeed without an API only because
@@ -237,8 +235,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {/* 01 — hero: the dark stage from the frame, with the car on the far side */}
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-media">
-          {heroShown ? (
+        {/* Approved hero backdrop: a CSS wireframe globe over a fine grid.
+            It is decoration behind the copy, never a layout column, so an
+            absent hero photograph folds away instead of leaving an empty
+            half (desktop) or an empty block (mobile). */}
+        <div className="hero-globe" aria-hidden="true" />
+        {heroShown ? (
+          <div className="hero-media">
             <picture>
               <source
                 media="(max-width: 900px)"
@@ -257,20 +260,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 fetchPriority="high"
               />
             </picture>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">{ui('heroEyebrow')}</p>
-            {/* Three lines of copy, each on its own line: the spans are blocks,
-                so the heading reads as a stack. The space between them is the
-                separator the line breaks stand in for: without it the heading's
-                own text runs together as "The world ofautomotive,reimagined."
-                for anyone reading it out, selecting it or copying it, in either
-                language. The spaces do not change the stacked layout. */}
+            {/* Two lines, as approved: each span is a block line, and the
+                space between them is the separator the line break stands
+                in for when the heading is read out or copied. */}
             <h1 id="hero-title">
-              <span>{ui('heroLine1')}</span> <span>{ui('heroLine2')}</span>{' '}
-              <span>{ui('heroLine3')}</span>
+              <span>{ui('heroLine1')}</span>{' '}
+              <span>
+                {ui('heroLine2')} {ui('heroLine3')}
+              </span>
             </h1>
             <p className="lede">{ui('heroLede')}</p>
 
@@ -378,65 +380,42 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </div>
             </form>
 
-            <div className="actions">
-              <Link className="btn primary" href={`/${locale}/cars`}>
-                {ui('ctaExplore')}
-                <svg
-                  className="chev"
-                  viewBox="0 0 24 24"
-                  width={16}
-                  height={16}
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M4 12h15m-6-6 6 6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-              <Link className="btn ghost" href={`/${locale}/about`}>
-                {ui('ctaDiscover')}
-              </Link>
-            </div>
-
-            {/* The frame's three figures. They are the band's own copy, not a
-                count of the catalogue: the disclosure line in the footer says
-                what they are. */}
-            <ul className="hero-stats">
+            {/* The approved trust strip under the search: three honest
+                promises the site actually keeps, no figures. The real
+                counts live in the navy statistics band further down. */}
+            <ul className="hero-trust">
               <li>
                 <svg
                   className="ico"
                   viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
+                  width={22}
+                  height={22}
                   aria-hidden="true"
                   focusable="false"
                 >
-                  <path
-                    d="M3 15.5h18M5 15.5 7 9h10l2 6.5M6.5 19h2M15.5 19h2"
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeWidth="1.7"
+                  />
+                  <path
+                    d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
                   />
                 </svg>
-                <span>
-                  <b>{heroCars ?? '—'}</b>
-                  <span>{ui('statVehicles')}</span>
-                </span>
+                <span>{v('homeTrustSpecs')}</span>
               </li>
               <li>
                 <svg
                   className="ico"
                   viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
+                  width={22}
+                  height={22}
                   aria-hidden="true"
                   focusable="false"
                 >
@@ -444,48 +423,109 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     d="M12 3.5 19 6v5.5c0 4-3 7.2-7 9-4-1.8-7-5-7-9V6z"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.6"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="m8.8 12 2.2 2.2 4.2-4.4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>
-                  <b>{heroBrands ?? '—'}</b>
-                  <span>{ui('statBrands')}</span>
-                </span>
+                <span>{v('homeTrustSources')}</span>
               </li>
-              {FEATURES.WORKSHOPS ? (
-                <li>
+              <li>
+                <svg
+                  className="ico"
+                  viewBox="0 0 24 24"
+                  width={22}
+                  height={22}
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M5 20V10M12 20V4M19 20v-7"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>{v('homeTrustCompare')}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick access: the approved six tiles, every one a real route.
+          The frame's news tile has no news route behind it, so parts
+          takes its place rather than a dead link. */}
+      <section className="home-sec home-quick" aria-labelledby="quick-title">
+        <div className="wrap">
+          <div className="home-sec-head">
+            <h2 id="quick-title">{v('homeQuickTitle')}</h2>
+          </div>
+          <ul className="quick-tiles">
+            {(
+              [
+                {
+                  href: `/${locale}/cars`,
+                  label: v('homeQuickBrand'),
+                  icon: 'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15.5 15.5 20 20M11 8v6M8 11h6',
+                },
+                {
+                  href: `/${locale}/studio`,
+                  label: v('homeQuickStudio'),
+                  icon: 'M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12 20 7.5M12 12v9M12 12 4 7.5',
+                },
+                {
+                  href: `/${locale}/cars`,
+                  label: v('homeQuickFeatured'),
+                  icon: 'm12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z',
+                },
+                {
+                  href: `/${locale}/cars`,
+                  label: v('homeQuickSpecs'),
+                  icon: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7',
+                },
+                {
+                  href: `/${locale}/cars/compare`,
+                  label: v('homeQuickCompare'),
+                  icon: 'M8 4v13M4 8l4-4 4 4M16 20V7M12 16l4 4 4-4',
+                },
+                {
+                  href: `/${locale}/parts`,
+                  label: v('homeQuickParts'),
+                  icon: 'M14.7 6.3a3.6 3.6 0 0 1 4.6 4.6l-8 8-3.4.6.6-3.4 8-8Z',
+                },
+              ] as const
+            ).map((tile) => (
+              <li key={tile.label}>
+                <Link href={tile.href}>
                   <svg
                     className="ico"
                     viewBox="0 0 24 24"
-                    width={18}
-                    height={18}
+                    width={30}
+                    height={30}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.7}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
                     focusable="false"
                   >
-                    <path
-                      d="M14.7 6.3a3.6 3.6 0 0 1 4.6 4.6l-8 8-3.4.6.6-3.4 8-8Z"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="m4 20 4.5-4.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                    />
+                    <path d={tile.icon} />
                   </svg>
-                  <span>
-                    <b>{HERO_WORKSHOPS}</b>
-                    <span>{ui('statWorkshops')}</span>
-                  </span>
-                </li>
-              ) : null}
-            </ul>
-          </div>
+                  <span>{tile.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -520,17 +560,29 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {brands.length > 0 ? (
         <section className="brandrow" aria-labelledby="brands-title">
           <div className="wrap">
-            <h2 id="brands-title">{ui('brandsTitle')}</h2>
+            <div className="home-sec-head">
+              <h2 id="brands-title">{ui('brandsTitle')}</h2>
+              <Link className="home-sec-all" href={`/${locale}/cars`}>
+                {v('homeViewAll')}
+              </Link>
+            </div>
             <p className="brandrow-lead">{ui('brandsLead')}</p>
             <ul>
-              {brands.map((b) => (
-                <li key={b}>
-                  <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
-                    <BrandLogo make={b} />
-                    <span className="brand-name">{b}</span>
-                  </Link>
-                </li>
-              ))}
+              {brands.map((b) => {
+                /* A marque with no vector mark falls back to its name set
+                   as a wordmark; printing the name under it again reads
+                   as a duplicate, so the visible name is dropped and the
+                   link keeps it for assistive tech only. */
+                const wordmark = !BRAND_MARKS[b] || BRAND_MARKS[b].kind === 'text';
+                return (
+                  <li key={b}>
+                    <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
+                      <BrandLogo make={b} />
+                      <span className={wordmark ? 'sr-only' : 'brand-name'}>{b}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
@@ -593,9 +645,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <span className="home-studio-badge">{v('homeStudioBadge')}</span>
               <h2 id="home-studio-title">{v('homeStudioTitle')}</h2>
               <p>{v('homeStudioLead')}</p>
-              <ul className="home-studio-chips" aria-hidden="true">
-                <li>360°</li>
-                <li>3D</li>
+              <ul className="home-studio-chips">
+                <li>{v('homeStudioChipRotate')}</li>
+                <li>{v('homeStudioChipSave')}</li>
+                <li>{v('homeStudioChipVisual')}</li>
               </ul>
               <Link className="btn primary" href={`/${locale}/studio`}>
                 {v('homeStudioCta')}
@@ -660,6 +713,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 ))}
               </svg>
             </div>
+            {/* The approved bottom dock: the modification sections sit
+                in one bar under the car, each opening the real studio
+                chooser. The paint dots are decoration only. */}
+            <nav className="home-studio-dock" aria-label={v('homeStudioDockLabel')}>
+              <Link href={`/${locale}/studio`}>
+                {v('homeStudioDockPaint')}
+                <span className="dock-dots" aria-hidden="true">
+                  <i className="is-navy" />
+                  <i className="is-blue" />
+                  <i className="is-white" />
+                  <i className="is-red" />
+                </span>
+              </Link>
+              <Link href={`/${locale}/studio`}>{v('homeStudioDockWheels')}</Link>
+              <Link href={`/${locale}/studio`}>{v('homeStudioDockInterior')}</Link>
+              <Link href={`/${locale}/studio`}>{v('homeStudioDockEnvironment')}</Link>
+            </nav>
           </div>
         </div>
       </section>
@@ -682,9 +752,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </article>
           {FEATURES.WORKSHOPS ? (
             <article className="home-card">
-              <h2>
-                {v('homeWorkshopsTitle')} · <span dir="ltr">{HERO_WORKSHOPS}</span>
-              </h2>
+              <h2>{v('homeWorkshopsTitle')}</h2>
               <p>{v('homeWorkshopsLead')}</p>
               <Link className="btn ghost" href={`/${locale}/workshops`}>
                 {v('homeWorkshopsCta')}
@@ -698,6 +766,47 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {v('homeCommunityCta')}
             </Link>
           </article>
+        </div>
+      </section>
+      {/* Navy statistics band: every figure is read from the API for
+          this request (facets for models/brands/body types, the
+          catalogue total for configurations). No facets, no figure —
+          the dash stands instead of an invented or stale number. */}
+      <section className="home-stats" aria-label={v('homeStatsTitle')}>
+        <div className="wrap">
+          <ul>
+            <li>
+              <b dir="ltr">{heroCars ?? '—'}</b>
+              <span>{v('statModels')}</span>
+            </li>
+            <li>
+              <b dir="ltr">{heroBrands ?? '—'}</b>
+              <span>{v('statBrands')}</span>
+            </li>
+            <li>
+              <b dir="ltr">{catalogueUnavailable ? '—' : catalogueTotal}</b>
+              <span>{v('statConfigurations')}</span>
+            </li>
+            <li>
+              <b dir="ltr">{facets ? facets.bodies.length : '—'}</b>
+              <span>{v('statBodyTypes')}</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Closing call, as approved: one navy banner, one real door. */}
+      <section className="home-sec home-cta-sec" aria-labelledby="home-cta-title">
+        <div className="wrap">
+          <div className="home-cta">
+            <div className="home-cta-copy">
+              <h2 id="home-cta-title">{v('homeCtaTitle')}</h2>
+              <p>{v('homeCtaLead')}</p>
+              <Link className="btn primary" href={`/${locale}/cars`}>
+                {v('homeCtaButton')}
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

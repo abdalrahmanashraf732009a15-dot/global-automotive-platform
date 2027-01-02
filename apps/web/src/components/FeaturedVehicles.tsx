@@ -115,9 +115,9 @@ export function FeaturedVehicles({
   return (
     <section className="sec featured" id="featured" aria-labelledby="featured-title">
       <div className="wrap">
-        <div className="feat-head">
+        <div className="feat-head home-sec-head">
           <h2 id="featured-title">{labels.title}</h2>
-          <Link prefetch={false} className="feat-all" href={`/${locale}/cars`}>
+          <Link prefetch={false} className="feat-all home-sec-all" href={`/${locale}/cars`}>
             {labels.viewAll}
           </Link>
         </div>

@@ -128,6 +128,9 @@ type Messages = {
     navCompare: string;
     navStudio3d: string;
     navAccount: string;
+    navFavorites: string;
+    navCarsShort: string;
+    brandDescriptor: string;
   };
 };
 
@@ -237,14 +240,13 @@ export default async function LocaleLayout({
           <header className="top">
             <div className="wrap inner">
               <Link prefetch={false} className="brand" href={`/${locale}`}>
-                {/* Order 068 §15: the lockup is the VISION mark and nothing else. The
-                    tagline element is gone rather than restyled: with the base's own
-                    'VISION' text it printed the site name twice, and with the platform name
-                    it broke the order. The footer carries no tagline either. */}
+                {/* Approved lockup (design 01/36): the VISION mark and word
+                    with the descriptor under it. The descriptor is the
+                    approved «موقع السيارات», never the site name repeated. */}
                 <span className="brand-lock">
                   <BrandMark />
+                  <span className="brand-tag">{m.vision.brandDescriptor}</span>
                 </span>
-                <span className="sr-only"> — {m.brand}</span>
               </Link>
               <NavLinks brandLabel={w.nav.label} items={navItems} />
               <div className="top-tools">
@@ -346,9 +348,9 @@ export default async function LocaleLayout({
             locale={locale}
             labels={{
               home: w.nav.home,
-              cars: w.nav.explore,
-              studio: m.vision.navStudio3d,
-              community: w.nav.community,
+              cars: m.vision.navCarsShort,
+              compare: m.vision.navCompare,
+              favorites: m.vision.navFavorites,
               account: m.vision.navAccount,
               label: w.nav.label,
             }}

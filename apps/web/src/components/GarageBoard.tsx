@@ -101,15 +101,18 @@ export function GarageBoard({
   labels: L,
   initialCandidateId = null,
   initialQuery = '',
+  initialTab = 'all',
 }: {
   locale: string;
   labels: GarageLabels;
   initialCandidateId?: string | null;
   initialQuery?: string;
+  /** The mobile bottom nav's favorites item lands on the saved tab. */
+  initialTab?: Tab;
 }) {
   const [state, setState] = useState<State>('loading');
   const [data, setData] = useState<Overview | null>(null);
-  const [tab, setTab] = useState<Tab>('all');
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [query, setQuery] = useState(initialQuery);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [searching, setSearching] = useState(false);

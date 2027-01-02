@@ -20,12 +20,6 @@
       "reason": "The same product name inside a sentence on the community post detail page: a brand word, not prose."
     },
     {
-      "file": "apps/web/src/app/[locale]/page.tsx",
-      "rule": "jsx-text",
-      "text": "3D",
-      "reason": "The 3D badge on the home studio card. '3D' is the same token in both locales (vision.homeStudioBadge is '3D' in ar and en), a technology mark, not prose."
-    },
-    {
       "file": "apps/web/src/components/CommunityFeed.tsx",
       "rule": "jsx-text",
       "text": "V",

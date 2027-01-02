@@ -202,12 +202,14 @@ test('no message carries a price, a cost line or a money amount', () => {
   assert.deepEqual(problems, []);
 });
 
-test('neither the header nor the footer carries the platform name', () => {
-  // Order 068 §15. The lockup is the VISION mark alone: a tagline that repeats the site
-  // name prints "VISION" twice, and a tagline carrying the platform name breaks the order,
-  // so the element is gone and this test asserts the absence rather than a string.
+test('the header lockup carries the approved descriptor, never the platform name', () => {
+  // Approved design 01/36 supersedes order 068 §15: the lockup is the VISION
+  // mark and word with the descriptor «موقع السيارات» under it. What stays
+  // banned is a tagline repeating the site name or carrying the old platform
+  // name, so the descriptor comes from vision.brandDescriptor only.
   const layout = read(new URL('../src/app/[locale]/layout.tsx', import.meta.url).pathname);
-  assert.doesNotMatch(layout, /brand-tag/, 'the header lockup still renders a tagline');
+  assert.match(layout, /brand-tag/, 'the header lockup lost its approved descriptor');
+  assert.match(layout, /brandDescriptor/, 'the descriptor is not the approved message');
   for (const locale of ['en', 'ar']) {
     const messages = JSON.parse(read(join(MESSAGES, `${locale}.json`)));
     assert.equal(messages.werks.nav.tagline, undefined, `${locale}: header tagline is back`);
@@ -217,6 +219,8 @@ test('neither the header nor the footer carries the platform name', () => {
       `${locale}: studio bar tagline is back`,
     );
     assert.doesNotMatch(JSON.stringify(messages), /Global Automotive Platform/);
+    assert.ok(messages.vision.brandDescriptor, `${locale}: approved descriptor is missing`);
+    assert.doesNotMatch(messages.vision.brandDescriptor, /VISION/);
   }
 });
 

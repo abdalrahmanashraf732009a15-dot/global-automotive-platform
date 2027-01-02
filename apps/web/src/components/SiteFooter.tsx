@@ -6,15 +6,17 @@ import { NewsletterForm } from './NewsletterForm';
 import { FEATURES } from '@/lib/features';
 
 /**
- * Approved VISION footer (2026-12-31):
- * - detailed on public pages: brand + tagline, site sections, important
- *   links, contact, newsletter, and a bottom bar with privacy / terms /
- *   cookies. Every link resolves to a route that exists; no invented
- *   email, phone, address or social account is printed.
+ * Approved VISION footer (design 01/02/36, left side):
+ * - detailed navy footer on public pages, five columns: brand + tagline,
+ *   quick links, services, support, and contact + newsletter, over a
+ *   bottom bar with rights, privacy / terms / cookies and the language
+ *   switch. Every link resolves to a route that exists; no invented
+ *   email, phone, address or social account is printed — «تواصل معنا»
+ *   leads to the real contact page and the newsletter keeps its real
+ *   POST /api/newsletter behaviour.
  * - minimal on sign-in / sign-up: rights + privacy + terms only.
  * - none inside the full-screen studio.
- * Mobile gets the compact form of the detailed footer plus the bottom
- * navigation (BottomNav, rendered by the layout).
+ * Mobile stacks the columns above the bottom navigation.
  */
 export async function SiteFooter({ locale }: { locale: string }) {
   const t = await getTranslations('footer');
@@ -28,14 +30,20 @@ export async function SiteFooter({ locale }: { locale: string }) {
         <div className="site-foot-brandcol">
           <Link prefetch={false} className="site-foot-brand" href={`/${locale}`}>
             <BrandMark />
+            <span className="brand-tag">{v('brandDescriptor')}</span>
           </Link>
           <p className="site-foot-note">{v('footerTagline')}</p>
           <p className="site-foot-demo">{t('demo')}</p>
         </div>
 
-        <nav className="site-foot-col" aria-label={v('footerSections')}>
-          <h2>{v('footerSections')}</h2>
+        <nav className="site-foot-col" aria-label={v('footerQuick')}>
+          <h2>{v('footerQuick')}</h2>
           <ul>
+            <li>
+              <Link prefetch={false} href={`/${locale}`}>
+                {v('footerHome')}
+              </Link>
+            </li>
             <li>
               <Link prefetch={false} href={`/${locale}/cars`}>
                 {v('footerCars')}
@@ -51,18 +59,6 @@ export async function SiteFooter({ locale }: { locale: string }) {
                 {v('footerParts')}
               </Link>
             </li>
-            {FEATURES.WORKSHOPS ? (
-              <li>
-                <Link prefetch={false} href={`/${locale}/workshops`}>
-                  {v('footerWorkshops')}
-                </Link>
-              </li>
-            ) : null}
-            <li>
-              <Link prefetch={false} href={`/${locale}/community`}>
-                {v('footerCommunity')}
-              </Link>
-            </li>
             <li>
               <Link prefetch={false} href={`/${locale}/studio`}>
                 {v('footerStudio')}
@@ -71,21 +67,54 @@ export async function SiteFooter({ locale }: { locale: string }) {
           </ul>
         </nav>
 
-        <nav className="site-foot-col" aria-label={v('footerImportant')}>
-          <h2>{v('footerImportant')}</h2>
+        <nav className="site-foot-col" aria-label={v('footerServicesCol')}>
+          <h2>{v('footerServicesCol')}</h2>
+          <ul>
+            {FEATURES.WORKSHOPS ? (
+              <>
+                <li>
+                  <Link prefetch={false} href={`/${locale}/workshops`}>
+                    {v('footerWorkshops')}
+                  </Link>
+                </li>
+                <li>
+                  <Link prefetch={false} href={`/${locale}/services`}>
+                    {v('footerServices')}
+                  </Link>
+                </li>
+              </>
+            ) : null}
+            <li>
+              <Link prefetch={false} href={`/${locale}/community`}>
+                {v('footerCommunity')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/garage?tab=saved`}>
+                {v('footerGarage')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/search`}>
+                {v('footerSearch')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/account`}>
+                {v('footerAccount')}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <nav className="site-foot-col" aria-label={v('footerSupport')}>
+          <h2>{v('footerSupport')}</h2>
           <ul>
             <li>
               <Link prefetch={false} href={`/${locale}/about`}>
                 {v('footerAbout')}
               </Link>
             </li>
-            {FEATURES.WORKSHOPS ? (
-              <li>
-                <Link prefetch={false} href={`/${locale}/services`}>
-                  {v('footerServices')}
-                </Link>
-              </li>
-            ) : null}
             <li>
               <Link prefetch={false} href={`/${locale}/faq`}>
                 {v('footerFaq')}
@@ -98,6 +127,16 @@ export async function SiteFooter({ locale }: { locale: string }) {
                 </Link>
               </li>
             ) : null}
+            <li>
+              <Link prefetch={false} href={`/${locale}/privacy`}>
+                {t('privacy')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/terms`}>
+                {t('terms')}
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -111,6 +150,11 @@ export async function SiteFooter({ locale }: { locale: string }) {
                 </Link>
               </li>
             ) : null}
+            <li>
+              <Link prefetch={false} href={`/${locale}/about`}>
+                {v('footerAbout')}
+              </Link>
+            </li>
           </ul>
           <NewsletterForm
             labels={{

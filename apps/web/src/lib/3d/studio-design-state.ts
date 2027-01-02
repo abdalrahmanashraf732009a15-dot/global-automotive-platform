@@ -95,6 +95,17 @@ export interface SavedDesign {
  * MAX_PARSED_SAVED_DESIGNS newest entries are read back, so a pre-cap or
  * hand-edited list cannot make the summary render without limit.
  */
+/** Remove one saved design from a freshly read list, matched by content
+    (savedAt + model + design), not object identity: a stale tab deleting
+    from its mount-time state used to overwrite everything another tab had
+    saved since, and resurrect what it had deleted. Exactly one copy goes,
+    so identical twins survive singly; a missing entry changes nothing. */
+export function removeSavedDesign(list: readonly SavedDesign[], entry: SavedDesign): SavedDesign[] {
+  const key = (e: SavedDesign) => `${e.savedAt}|${e.model ?? ''}|${JSON.stringify(e.design)}`;
+  const at = list.findIndex((e) => key(e) === key(entry));
+  return at < 0 ? [...list] : list.filter((_, i) => i !== at);
+}
+
 export function parseSavedDesigns(raw: string | null): SavedDesign[] {
   if (!raw || raw.length > MAX_SAVED_RAW_CHARS) return [];
   try {

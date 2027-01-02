@@ -5,6 +5,7 @@ import {
   emptyDesign,
   encodeDesign,
   parseSavedDesigns,
+  removeSavedDesign,
   sanitizeDesign,
 } from '../src/lib/3d/studio-design-state.ts';
 import { STUDIO_CATEGORIES, STUDIO_DEFAULTS } from '../src/lib/3d/studio-approved-catalog.ts';
@@ -145,4 +146,15 @@ test('dialog focus trap wraps both ways and re-enters when focus is outside', ()
   assert.equal(nextTrapIndex(9, 3, false), 0);
   assert.equal(nextTrapIndex(0, 1, false), 0);
   assert.equal(nextTrapIndex(0, 0, false), null);
+});
+
+test('deleting a saved design removes one content match from a fresh list', () => {
+  const entry = { model: 'coupe', savedAt: 5, design: emptyDesign() };
+  const newer = { model: 'suv', savedAt: 9, design: emptyDesign() };
+  /* A stale tab deletes `entry`; what another tab saved since survives. */
+  assert.deepEqual(removeSavedDesign([newer, entry], entry), [newer]);
+  /* Identical twins: exactly one copy goes. */
+  assert.deepEqual(removeSavedDesign([entry, { ...entry }], entry), [{ ...entry }]);
+  /* Missing entry changes nothing. */
+  assert.deepEqual(removeSavedDesign([newer], entry), [newer]);
 });

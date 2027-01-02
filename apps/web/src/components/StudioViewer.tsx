@@ -664,6 +664,13 @@ export default function StudioViewer({
   // ---------- model load (model or effective LOD change) ----------
   useEffect(() => {
     let cancelled = false;
+    /* Cancelling actually stops the download now, not only its
+       application: switching models quickly used to stack whole GLB
+       downloads competing with the one on screen. Thirty seconds is the
+       ceiling for a hung request, after which the retry state shows
+       instead of «loading» forever. */
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30_000);
     (async () => {
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
@@ -699,13 +706,21 @@ export default function StudioViewer({
       /* The manifest owns where a model lives: an absolute url, or a file under its
          baseUrl, or - when the manifest does not describe this model - the local
          convention the committed models use. No host is assumed here. */
-      let url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      /* The Mazda ships one file (high): without the manifest the
+         conventional medium/low path is a 404 for a model that exists,
+         so its local fallback is the high file at every level, and the
+         level recorded is the one actually loaded. */
+      let url = `/models/${model}.${model === 'mazda-3-hatchback' ? 'high' : LOD_NAMES[effLod]}.glb`;
+      let actualLod = model === 'mazda-3-hatchback' ? 0 : effLod;
       try {
         const manifest = await loadAssetManifest();
         const vehicle = findVehicle(manifest, model);
         const level = effLod === 1 || effLod === 2 ? effLod : 0;
         const entry = vehicle ? lodFor(vehicle, level) : undefined;
-        if (entry) url = assetUrl(entry, manifest);
+        if (entry) {
+          url = assetUrl(entry, manifest);
+          actualLod = entry.level;
+        }
       } catch {
         /* no manifest, or it does not describe this model: keep the local path */
       }
@@ -720,6 +735,7 @@ export default function StudioViewer({
       try {
         setProgress(0);
         loaded = await loadGlb(url, {
+          signal: controller.signal,
           onProgress: (p) => {
             if (!cancelled) setProgress(p.ratio);
           },
@@ -747,7 +763,7 @@ export default function StudioViewer({
       }
       R.current.loadMs = Math.round(performance.now() - t0);
       R.current.glbBytes = loaded.bytes;
-      R.current.effLod = effLod;
+      R.current.effLod = actualLod;
       const car = new THREE.Group();
       car.add(gltf.scene);
       const box = new THREE.Box3().setFromObject(gltf.scene);
@@ -883,18 +899,24 @@ export default function StudioViewer({
         window.__studio.inFlight = R.current.inFlight;
       }
       setBusy(false);
-    })().catch((e) => {
-      console.error('studio load failed', e);
-      /* A failure after the GLB arrived (bounds/materials/fit) is still
-         a failed load: show the retry state instead of «loading»
-         forever with busy stuck on. */
-      if (!cancelled) {
-        setLoadError(true);
-        setBusy(false);
-      }
-    });
+    })()
+      .catch((e) => {
+        console.error('studio load failed', e);
+        /* A failure after the GLB arrived (bounds/materials/fit) is still
+           a failed load: show the retry state instead of «loading»
+           forever with busy stuck on, and the in-flight count comes
+           back down instead of staying positive for good. */
+        R.current.inFlight = Math.max(0, R.current.inFlight - 1);
+        if (window.__studio) window.__studio.inFlight = R.current.inFlight;
+        if (!cancelled) {
+          setLoadError(true);
+          setBusy(false);
+        }
+      })
+      .finally(() => clearTimeout(timer));
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [model, effLod, rendererReady, glEpoch, loadRetry]);
 
@@ -1037,6 +1059,8 @@ export default function StudioViewer({
   const wheelDesign = stage ? stage.wheelDesign : wheels;
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
     (async () => {
       const { THREE, scene, car, origWheelNodes } = R.current;
       if (!THREE || !scene || !car) return;
@@ -1077,8 +1101,13 @@ export default function StudioViewer({
         });
         diameter = Math.max(...anchors.map((a) => a.diameter));
         if (!diameter) throw new Error('no wheel anchors');
-        const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-        gltf = await new GLTFLoader().loadAsync(`/models/wheel-${wheelDesign}.glb`);
+        /* Through loadGlb so the swap can be cancelled and timed out:
+           a hung wheel file used to leave the new design selected over
+           the old wheels with no message at all. */
+        const loadedWheel = await loadGlb(`/models/wheel-${wheelDesign}.glb`, {
+          signal: controller.signal,
+        });
+        gltf = { scene: loadedWheel.scene as import('three').Group };
       } catch (e) {
         if (cancelled) return;
         console.error('wheel swap failed', e);
@@ -1154,15 +1183,20 @@ export default function StudioViewer({
           }
         });
       }
-    })().catch((e) => console.error('wheel swap failed', e));
+    })()
+      .catch((e) => console.error('wheel swap failed', e))
+      .finally(() => clearTimeout(timer));
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [wheelDesign, busy, model]);
 
   // ---------- HDRI environment ----------
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15_000);
     (async () => {
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
@@ -1175,7 +1209,23 @@ export default function StudioViewer({
         env === 'studio'
           ? `photo_studio_01_${res}.hdr`
           : `kloofendal_48d_partly_cloudy_puresky_${res}.hdr`;
-      const tex = await new RGBELoader().loadAsync(`/hdri/${file}`);
+      /* Fetched with a signal so a hung HDRI times out into the error
+         state (previous environment kept) instead of leaving the body
+         near-black with no message. */
+      const hdriRes = await fetch(`/hdri/${file}`, { signal: controller.signal });
+      if (!hdriRes.ok) throw new Error(`hdri ${file}: HTTP ${hdriRes.status}`);
+      const parsed = new RGBELoader().parse(await hdriRes.arrayBuffer());
+      const tex = new THREE.DataTexture(
+        parsed.data as unknown as Uint16Array<ArrayBuffer>,
+        parsed.width,
+        parsed.height,
+        THREE.RGBAFormat,
+        parsed.type,
+      );
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      tex.needsUpdate = true;
       if (cancelled) {
         tex.dispose();
         return;
@@ -1196,13 +1246,16 @@ export default function StudioViewer({
       R.current.envTex?.dispose();
       R.current.envTex = tex;
       setEnvError(false);
-    })().catch((e) => {
-      if (cancelled) return;
-      setEnvError(true);
-      console.error('hdri load failed', e);
-    });
+    })()
+      .catch((e) => {
+        if (cancelled) return;
+        setEnvError(true);
+        console.error('hdri load failed', e);
+      })
+      .finally(() => clearTimeout(timer));
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [env, R.current.renderer, glEpoch]);
 
@@ -1732,7 +1785,7 @@ export default function StudioViewer({
               >
                 <option value="auto">{labels.lodAuto}</option>
                 {([0, 1, 2] as const).map((n) => (
-                  <option key={n} value={n}>
+                  <option key={n} value={n} disabled={model === 'mazda-3-hatchback' && n !== 0}>
                     {[labels.qHigh, labels.qMedium, labels.qLow][n]}
                   </option>
                 ))}

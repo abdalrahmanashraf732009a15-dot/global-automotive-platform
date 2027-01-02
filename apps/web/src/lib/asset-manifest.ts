@@ -272,7 +272,13 @@ export function anchorOf(lod: AssetLod | AssetPart, key: string): Vec3 | undefin
 let cached: Promise<AssetManifest> | null = null;
 export function loadAssetManifest(fetchImpl: typeof fetch = fetch): Promise<AssetManifest> {
   if (!cached) {
-    cached = fetchImpl('/models/asset_manifest.json')
+    /* A hung manifest must not hang every model load behind it: five
+       seconds, then the caller falls back to the local path, and the
+       cache clears so the next load retries instead of re-awaiting the
+       same dead promise. */
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    cached = fetchImpl('/models/asset_manifest.json', { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error(`asset_manifest.json: HTTP ${r.status}`);
         return r.json();
@@ -281,7 +287,8 @@ export function loadAssetManifest(fetchImpl: typeof fetch = fetch): Promise<Asse
       .catch((e) => {
         cached = null;
         throw e;
-      });
+      })
+      .finally(() => clearTimeout(timer));
   }
   return cached;
 }

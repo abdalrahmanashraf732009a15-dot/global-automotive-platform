@@ -99,6 +99,7 @@ export default async function Studio({
     'studioDrag360',
     'studioUnavailableTitle',
     'studioUnavailableBody',
+    'studioTintOnlyNote',
     'studioExterior',
     'studioEngine',
     'studioSound',

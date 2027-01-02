@@ -3230,6 +3230,7 @@
     "studioLicence": "Licence",
     "studioDrag360": "Drag to rotate 360°",
     "studioUnavailableTitle": "Not available on this model",
+    "studioTintOnlyNote": "These options change only the colour and sheen of the current part — not its shape, count or position.",
     "studioUnavailableBody": "The current 3D model has no separate part for this, so we will not show options that change nothing. It activates when a licensed model or part with this piece is available.",
     "studioExterior": "Exterior",
     "studioEngine": "Engine",

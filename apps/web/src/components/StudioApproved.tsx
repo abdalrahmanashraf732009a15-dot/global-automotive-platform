@@ -16,6 +16,7 @@ import {
   emptyDesign,
   encodeDesign,
   parseSavedDesigns,
+  removeSavedDesign,
   sanitizeDesign,
   type SavedDesign,
   type StudioDesignState,
@@ -230,10 +231,20 @@ export function StudioApproved({
        when the studio opens, not re-read over the visitor's edits. */
   }, []);
 
+  /* Closing the panel returns focus to its dock button: the focused
+     control inside unmounts, and without this Tab restarted from the
+     top of the page. */
+  const closePanel = () => {
+    setPanelOpen(false);
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>(`[data-cat="${activeCat}"]`)?.focus();
+    });
+  };
+
   useEffect(() => {
     if (summaryOpen || compareOpen || !panelOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPanelOpen(false);
+      if (e.key === 'Escape') closePanel();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -379,10 +390,26 @@ export function StudioApproved({
   }
 
   function deleteSaved(entry: SavedDesign) {
-    const list = saved.filter((e) => e !== entry);
     try {
+      /* Re-read like save() does: this tab's list may predate another
+         tab's saves/deletes, and writing it back wholesale would drop
+         the new and resurrect the deleted. An unreadable stored list is
+         refused, never overwritten. */
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw && raw.length > MAX_SAVED_RAW_CHARS) {
+        setNotice(L.studioSaveListTooLarge ?? L.studioSaveFailed);
+        return;
+      }
+      const list = removeSavedDesign(parseSavedDesigns(raw), entry);
       localStorage.setItem(SAVE_KEY, JSON.stringify(list));
       setSaved(list);
+      /* The pressed delete button unmounts with its row; keep focus
+         inside the dialog instead of dropping it to the page body. */
+      requestAnimationFrame(() => {
+        const dialog = summaryDialogRef.current;
+        const next = dialog?.querySelector<HTMLElement>('[data-delete-saved], .studio-panel-close');
+        next?.focus();
+      });
     } catch {
       setNotice(L.studioSaveFailed);
     }
@@ -568,12 +595,18 @@ export function StudioApproved({
   }
 
   const paint = customColors.paint ?? chosen.paint.color ?? '#266ae9';
-  const changed = STUDIO_CATEGORIES.filter((c) => selections[c.id] !== STUDIO_DEFAULTS[c.id]);
+  /* Categories this model has no part for keep their stored selection
+     (it returns when switching back) but never count or list as a change
+     on a car that cannot show it. */
+  const changed = STUDIO_CATEGORIES.filter(
+    (c) => !unavailable.has(c.id) && selections[c.id] !== STUDIO_DEFAULTS[c.id],
+  );
+  const changedCustom = Object.keys(customColors).filter((id) => !unavailable.has(id));
   /* A category with both a non-default selection and a custom colour is
      one changed category, not two. */
   const changedCount = new Set([
     ...changed.map((c) => c.id),
-    ...Object.keys(customColors),
+    ...changedCustom,
     ...(design.finish !== 'gloss' ? ['finish'] : []),
   ]).size;
   const credit = MODEL_CREDIT[modelKey];
@@ -870,11 +903,20 @@ export function StudioApproved({
               type="button"
               className="studio-panel-close"
               aria-label={L.studioClose}
-              onClick={() => setPanelOpen(false)}
+              onClick={closePanel}
             >
               ×
             </button>
           </div>
+          {!catUnavailable &&
+          ['tyres', 'splitters', 'bumpers', 'grille', 'lights', 'exhaust', 'interior'].includes(
+            cat.id,
+          ) &&
+          L.studioTintOnlyNote ? (
+            <p className="studio-unavailable" role="note">
+              {L.studioTintOnlyNote}
+            </p>
+          ) : null}
           {catUnavailable ? (
             <p className="studio-unavailable">{L.studioUnavailableBody}</p>
           ) : (
@@ -961,12 +1003,14 @@ export function StudioApproved({
         <nav className="studio-dock" aria-label={L.studioCategoriesLabel}>
           {STUDIO_CATEGORIES.map((c) => {
             const on = activeCat === c.id && panelOpen;
-            const isChanged = changed.includes(c) || Boolean(customColors[c.id]);
+            const isChanged =
+              changed.includes(c) || (Boolean(customColors[c.id]) && !unavailable.has(c.id));
             const off = unavailable.has(c.id);
             return (
               <button
                 key={c.id}
                 type="button"
+                data-cat={c.id}
                 disabled={glUnavailable}
                 aria-pressed={on}
                 aria-expanded={on}
@@ -1042,7 +1086,7 @@ export function StudioApproved({
                   {finishLabel('gloss')} ← {finishLabel(design.finish)}
                 </b>
               </li>
-              {STUDIO_CATEGORIES.map((c) => {
+              {STUDIO_CATEGORIES.filter((c) => !unavailable.has(c.id)).map((c) => {
                 const def = optionOf(c, STUDIO_DEFAULTS[c.id]);
                 return (
                   <li key={c.id}>
@@ -1089,9 +1133,7 @@ export function StudioApproved({
                 ×
               </button>
             </div>
-            {changed.length === 0 &&
-            Object.keys(customColors).length === 0 &&
-            design.finish === 'gloss' ? (
+            {changed.length === 0 && changedCustom.length === 0 && design.finish === 'gloss' ? (
               <p>{L.studioSummaryEmpty}</p>
             ) : (
               <ul>
@@ -1111,28 +1153,28 @@ export function StudioApproved({
                     </button>
                   </li>
                 ) : null}
-                {STUDIO_CATEGORIES.filter((c) => changed.includes(c) || customColors[c.id]).map(
-                  (c) => (
-                    <li key={c.id}>
-                      <span>{catTitle(c)}</span>
-                      {customColors[c.id] ? (
-                        <b dir="ltr">{customColors[c.id]}</b>
-                      ) : (
-                        <b>{optionLabel(c, chosen[c.id])}</b>
-                      )}
-                      <button
-                        type="button"
-                        className="studio-linklike"
-                        onClick={() => {
-                          openCategory(c.id);
-                          setSummaryOpen(false);
-                        }}
-                      >
-                        {L.studioEdit}
-                      </button>
-                    </li>
-                  ),
-                )}
+                {STUDIO_CATEGORIES.filter(
+                  (c) => changed.includes(c) || changedCustom.includes(c.id),
+                ).map((c) => (
+                  <li key={c.id}>
+                    <span>{catTitle(c)}</span>
+                    {customColors[c.id] ? (
+                      <b dir="ltr">{customColors[c.id]}</b>
+                    ) : (
+                      <b>{optionLabel(c, chosen[c.id])}</b>
+                    )}
+                    <button
+                      type="button"
+                      className="studio-linklike"
+                      onClick={() => {
+                        openCategory(c.id);
+                        setSummaryOpen(false);
+                      }}
+                    >
+                      {L.studioEdit}
+                    </button>
+                  </li>
+                ))}
               </ul>
             )}
             <h3>{L.studioSavedDesigns}</h3>
@@ -1156,6 +1198,7 @@ export function StudioApproved({
                     <button
                       type="button"
                       className="studio-linklike"
+                      data-delete-saved="1"
                       onClick={() => deleteSaved(entry)}
                     >
                       {L.studioDeleteDesign}

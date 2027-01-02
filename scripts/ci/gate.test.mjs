@@ -435,3 +435,45 @@ test('the visual screenshots job cannot silently skip a same-repository PR branc
     'the visual job guard names a head branch again, so other branches will silently skip it',
   );
 });
+
+test('the visual fixture and synthetic rows use canonical values the schema accepts', () => {
+  // Regression: once the job actually ran on PR #346 it died before any
+  // screenshot, because the fixture still stored the pre-0064 fuel spellings
+  // ('Petrol', 'petrol (gasoline)') and the synthetic rows still used segment
+  // 'family', both rejected by migration 0064's canonical check constraints.
+  // Read the allowed sets out of that migration so this test follows the
+  // schema instead of restating it.
+  const migration = readFileSync(
+    new URL('../../packages/db/migrations/0064_car_spec_nine_schema.sql', import.meta.url),
+    'utf8',
+  );
+  const allowed = (constraint) => {
+    const block = migration.split(constraint)[1]?.split('))')[0];
+    assert.ok(block, `migration 0064 has no ${constraint} to read`);
+    return new Set([...block.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]));
+  };
+  const fixture = readFileSync(
+    new URL('../../.github/visual/catalogue-fixture.sql', import.meta.url),
+    'utf8',
+  );
+  const fuels = allowed('ck_engines_fuel_type');
+  for (const [, value] of fixture.matchAll(/fuel_type\s*=\s*'([^']+)'/g)) {
+    assert.ok(
+      fuels.has(value),
+      `fixture stores fuel_type '${value}', outside ck_engines_fuel_type`,
+    );
+  }
+  const visual = readFileSync(
+    new URL('../../.github/workflows/visual-car-title.yml', import.meta.url),
+    'utf8',
+  );
+  const segments = allowed('ck_vehicle_models_segment');
+  const synthetic = visual.match(
+    /INSERT INTO vehicle_models \(brand_id, name, slug, body_style, segment, status\)\s*\n\s*VALUES \(brand, 'Fixture Model ' \|\| i, 'fixture-model-' \|\| i, '([^']+)', '([^']+)', 'published'\)/,
+  );
+  assert.ok(synthetic, 'synthetic vehicle_models insert not found in visual-car-title.yml');
+  assert.ok(
+    segments.has(synthetic[2]),
+    `synthetic segment '${synthetic[2]}' is outside ck_vehicle_models_segment`,
+  );
+});

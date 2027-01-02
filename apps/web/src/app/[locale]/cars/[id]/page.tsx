@@ -561,6 +561,11 @@ export default async function Car({ params }: P) {
     ] as [string, number | null][]
   ).filter(([, value]) => value != null) as [string, number][];
   const blueprintMax = Math.max(1, ...blueprint.map(([, value]) => value));
+  /* The blueprint already states length, wheelbase, width and height. The fact
+     grid below it carries the remaining dimension-adjacent figures only, so the
+     same documented number is not printed twice in one section. */
+  const blueprintLabels = new Set(blueprint.map(([label]) => label));
+  const dimensionFacts = dims.filter(([label]) => !blueprintLabels.has(label));
 
   /* Similar vehicles come from the catalogue the buyer just browsed: same body
      style, never the car being read. Asked of the API as a filtered, four-row
@@ -739,14 +744,14 @@ export default async function Car({ params }: P) {
           <h2 className="car-rail-title">{t('quickInfo')}</h2>
           {factGrid(
             [
-              ['year', t('year'), car.year == null ? '—' : String(car.year)],
-              ['trim', t('trim'), car.trim ?? '—'],
-              ['body', t('body'), stated(spec('body', car.body))],
-              ['fuel', t('fuel'), stated(spec('fuel', car.fuel))],
+              [t('year'), car.year == null ? '—' : String(car.year), 'year'],
+              [t('trim'), car.trim ?? '—', 'trim'],
+              [t('body'), stated(spec('body', car.body)), 'body'],
+              [t('fuel'), stated(spec('fuel', car.fuel)), 'fuel'],
               [
-                'trim',
                 t('power'),
                 car.powerHp == null ? t('unknown') : `${car.powerHp} ${ui('unitHp')}`,
+                'trim',
               ],
             ] as [string, string, string][],
             true,
@@ -853,7 +858,7 @@ export default async function Car({ params }: P) {
         ) : (
           <p className="car-none">{t('dimensionsUnavailable')}</p>
         )}
-        {dims.length ? factGrid(dims, false) : null}
+        {dimensionFacts.length ? factGrid(dimensionFacts, false) : null}
       </section>
 
       <section className="car-section" id="car-differences" aria-labelledby="car-differences-title">

@@ -7013,6 +7013,13 @@ body:has(.marketgrid) .sec {
 .car-gallery-main img.vphoto-img {
   object-fit: contain;
 }
+/* A missing-photograph panel is the whole gallery state, not a render to
+   letterbox: it fills the frame instead of floating inside a navy border. */
+.car-gallery-main .vphoto-missing {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 .car-gallery-note {
   margin: 6px 0 0;
   font-size: var(--gap-text-xs);
@@ -7235,7 +7242,8 @@ body:has(.marketgrid) .sec {
    stacked detail sections, compact blueprint dimensions, differences table. */
 .car-sectionbar {
   position: sticky;
-  top: 0;
+  /* Below the sticky site header (72px desktop), never hidden behind it. */
+  top: 72px;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -7306,6 +7314,34 @@ body:has(.marketgrid) .sec {
   height: 100%;
   object-fit: cover;
 }
+/* The full missing-photograph panel (mark + name + note + 18px padding) cannot
+   fit a 56x36 section-bar thumb or a gallery thumb: it clipped to a fragment of
+   the word VISION. Small thumbs keep the mark only; the similar-vehicle thumb
+   keeps mark and name at thumb size and drops the note. */
+.car-sectionbar-thumb .vphoto-missing,
+.car-gallery-thumb .vphoto-missing {
+  padding: 2px;
+  gap: 0;
+}
+.car-sectionbar-thumb .vphoto-name,
+.car-sectionbar-thumb .vphoto-note,
+.car-gallery-thumb .vphoto-name,
+.car-gallery-thumb .vphoto-note {
+  display: none;
+}
+.car-sim-thumb .vphoto-missing {
+  padding: 6px;
+  gap: 2px;
+}
+.car-sim-thumb .vphoto-note {
+  display: none;
+}
+.car-sim-thumb .vphoto-name b {
+  font-size: 13px;
+}
+.car-sim-thumb .vphoto-name i {
+  font-size: 11px;
+}
 .car-gallery-note {
   grid-column: 1 / -1;
 }
@@ -7343,7 +7379,8 @@ body:has(.marketgrid) .sec {
 }
 .car-section {
   margin-top: 30px;
-  scroll-margin-top: 72px;
+  /* Site header + sticky section bar, so anchored sections land below both. */
+  scroll-margin-top: 132px;
 }
 .car-section h2 {
   margin: 0 0 12px;
@@ -9586,9 +9623,12 @@ textarea {
 }
 .site-foot-inner {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 40px;
   padding-block: 56px 32px;
+}
+.site-foot-inner > * {
+  min-width: 0;
 }
 .site-foot-note {
   font-size: 14px;
@@ -10600,9 +10640,15 @@ body:has(.studio-approved) {
     font-size: 28px;
   }
   .site-foot-inner {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 32px;
     padding-block: 48px 28px;
+  }
+  .car-sectionbar {
+    top: 64px;
+  }
+  .car-section {
+    scroll-margin-top: 124px;
   }
   .home-studio {
     grid-template-columns: 1fr;
@@ -10690,9 +10736,15 @@ body:has(.studio-approved) {
     margin-top: 48px;
   }
   .site-foot-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     padding-block: 40px 24px;
+  }
+  .car-sectionbar {
+    top: 60px;
+  }
+  .car-section {
+    scroll-margin-top: 120px;
   }
   .site-foot-bottom {
     flex-direction: column;

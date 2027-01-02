@@ -25,6 +25,19 @@
  */
 export const COMMUNITY_DRAFT_KEY = 'vision.community.draft.v1';
 
+/* One Web Lock serialises every cookie-changing session call across tabs:
+   refresh and logout must never race, or a refresh response landing after
+   the logout response rewrites the cookies logout just cleared and the
+   account reappears signed in after an explicit sign-out. The lock name
+   is the one refresh has always used, so tabs on older code still
+   serialise against it. Without Web Locks the call simply runs. */
+export async function withSessionLock<T>(run: () => Promise<T>): Promise<T> {
+  if (typeof navigator !== 'undefined' && 'locks' in navigator) {
+    return navigator.locks.request('gap-session-refresh', run) as Promise<T>;
+  }
+  return run();
+}
+
 const SESSION_LOST_EVENT = 'vision:session-lost';
 const SIGNED_OUT_EVENT = 'vision:signed-out';
 const SESSION_CHANGED_EVENT = 'vision:session-changed';

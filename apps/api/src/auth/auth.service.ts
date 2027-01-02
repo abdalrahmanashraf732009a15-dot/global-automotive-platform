@@ -229,17 +229,21 @@ export class AuthService {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
-      const owner = await client.query<{ user_id: string }>(
-        'SELECT user_id FROM auth_sessions WHERE token_hash = $1',
+      const owner = await client.query<{ user_id: string; family_id: string }>(
+        'SELECT user_id, family_id FROM auth_sessions WHERE token_hash = $1',
         [sha256(token)],
       );
       if (owner.rows[0]) {
         await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
           `vision:user-sessions:${owner.rows[0].user_id}`,
         ]);
+        /* The whole family, not only the presented token: a rotation that
+           completed just before this logout inserted a live successor in
+           the same family, and revoking only the old token left that
+           successor usable after an explicit sign-out. */
         await client.query(
-          'UPDATE auth_sessions SET revoked_at = now() WHERE token_hash = $1 AND revoked_at IS NULL',
-          [sha256(token)],
+          'UPDATE auth_sessions SET revoked_at = now() WHERE family_id = $1 AND revoked_at IS NULL',
+          [owner.rows[0].family_id],
         );
       }
       await client.query('COMMIT');

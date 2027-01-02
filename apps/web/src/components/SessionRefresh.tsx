@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { onSessionChanged, onSignedOut, withSessionLock } from './session-state';
 
 /* Access tokens live 15 minutes and the refresh cookie only travels to
    /api/auth/*, so the browser must ask for renewal explicitly or the
@@ -36,11 +37,7 @@ function refreshOnce(): Promise<boolean> {
     }
     return false;
   };
-  inFlight = (
-    typeof navigator !== 'undefined' && 'locks' in navigator
-      ? navigator.locks.request('gap-session-refresh', () => run()).then((value) => value)
-      : run()
-  ).finally(() => {
+  inFlight = withSessionLock(run).finally(() => {
     inFlight = null;
   });
   return inFlight;
@@ -59,8 +56,28 @@ export function SessionRefresh() {
   const router = useRouter();
   useEffect(() => {
     let cancelled = false;
+    /* An explicit sign-out stops renewal until a sign-in lands: the timer
+       must not keep presenting a dead session, and the cleared stamp
+       means the next account renews on its own schedule. */
+    let stopped = false;
+    const offOut = onSignedOut(() => {
+      stopped = true;
+      try {
+        sessionStorage.removeItem(KEY);
+      } catch {
+        /* private mode: the flag alone stops this tab */
+      }
+    });
+    const offChanged = onSessionChanged(() => {
+      stopped = false;
+      try {
+        sessionStorage.removeItem(KEY);
+      } catch {
+        /* as above */
+      }
+    });
     const maybeRefresh = async (rerender: boolean) => {
-      if (!due()) return;
+      if (stopped || !due()) return;
       const ok = await refreshOnce();
       /* A page rendered with an expired access token (admin, garage)
          re-renders once the renewed cookie exists. */
@@ -74,6 +91,8 @@ export function SessionRefresh() {
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
+      offOut();
+      offChanged();
       clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisible);
     };

@@ -484,6 +484,9 @@ export function CommunityFeed({
           return;
         }
         imageUrl = ((await up.json()) as { url?: string }).url;
+        /* Signed out / switched account while the photo uploaded: the
+           post step must not now fire under whoever holds the session. */
+        if (gen !== sessionGen.current) return;
         if (!imageUrl) {
           setError(L.communityActionError ?? null);
           return;
@@ -524,9 +527,13 @@ export function CommunityFeed({
           viewer_reported: viewerCurrent && viewerEnabled ? false : undefined,
         };
         setPosts((prev) => [created, ...(prev ?? []).filter((p) => p.id !== created.id)]);
-      } else {
+      } else if (viewerCurrent) {
         await load(sort);
       }
+      /* A late success for the previous account must not clear the
+         composer, draft or notice state the next account is using. The
+         created row above already joined the public list, stripped. */
+      if (!viewerCurrent) return;
       setText('');
       setImage(null);
       setImageFile(null);
@@ -581,7 +588,7 @@ export function CommunityFeed({
         writeFailed(res.status, post.id);
         return;
       }
-      setAuthNeeded(false);
+      if (gen === sessionGen.current) setAuthNeeded(false);
       if (action === 'delete') {
         setPosts((prev) => (prev ?? []).filter((p) => p.id !== post.id));
       } else if (action === 'like') {
@@ -635,6 +642,7 @@ export function CommunityFeed({
    *  checked by the API, which also clears the post's image_url), then the
    *  post renders as text only. Confirm first; failure is shown, not hidden. */
   async function deletePhoto(post: ApiPost) {
+    const gen = sessionGen.current;
     const ref = uploadedPhotoRef(post.image_url);
     if (!ref || !L.communityDeletePhoto) return;
     if (L.communityDeletePhotoConfirm && !window.confirm(L.communityDeletePhotoConfirm)) return;
@@ -647,6 +655,7 @@ export function CommunityFeed({
         headers: { 'X-Requested-With': 'XMLHttpRequest' },
       });
       if (!res.ok) {
+        if (gen !== sessionGen.current) return;
         if (res.status === 401) {
           announceSessionLost();
           setAuthNeeded(true, post.id);
@@ -659,9 +668,11 @@ export function CommunityFeed({
           p.id === post.id ? { ...p, image_url: null, image_alt: null } : p,
         ),
       );
-      if (L.communityPhotoDeleted) setNotice(L.communityPhotoDeleted, post.id);
+      if (gen === sessionGen.current && L.communityPhotoDeleted)
+        setNotice(L.communityPhotoDeleted, post.id);
     } catch {
-      setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null, post.id);
+      if (gen === sessionGen.current)
+        setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null, post.id);
     } finally {
       endBusy(post.id, 'delete-photo');
     }
@@ -673,11 +684,13 @@ export function CommunityFeed({
       return;
     }
     setOpenComments(post.id);
-    if (comments[post.id]) return;
-    await fetchComments(post);
+    /* Reopening refetches in the background: the cached list (even an
+       empty one) used to be final until a page reload, so new, deleted
+       or moderated comments never appeared and the count disagreed. */
+    await fetchComments(post, Boolean(comments[post.id]));
   }
 
-  async function fetchComments(post: ApiPost) {
+  async function fetchComments(post: ApiPost, background = false) {
     /* Sequence guard per post: closing and reopening during a load
        starts a second request, and the slower one's failure must not
        hide the list the faster one already loaded. */
@@ -685,8 +698,10 @@ export function CommunityFeed({
     const seq = (commentsSeq.current.get(post.id) ?? 0) + 1;
     commentsSeq.current.set(post.id, seq);
     const current = () => commentsSeq.current.get(post.id) === seq;
-    setCommentsError(null);
-    setCommentsLoading(post.id);
+    if (!background) {
+      setCommentsError(null);
+      setCommentsLoading(post.id);
+    }
     try {
       const res = await fetch(`/api/community/posts/${post.id}/comments`, {
         cache: 'no-store',
@@ -701,9 +716,11 @@ export function CommunityFeed({
         [post.id]: gen === sessionGen.current ? safeRows : safeRows.map(stripCommentViewer),
       }));
     } catch {
-      if (current()) setCommentsError(post.id);
+      /* A background refresh that fails keeps the list already shown
+         instead of replacing it with an error. */
+      if (current() && !background) setCommentsError(post.id);
     } finally {
-      if (current()) setCommentsLoading(null);
+      if (current() && !background) setCommentsLoading(null);
     }
   }
 
@@ -723,12 +740,13 @@ export function CommunityFeed({
         return;
       }
       const row = (await res.json()) as ApiComment;
-      setAuthNeeded(false);
+      const viewerCurrent = gen === sessionGen.current;
+      if (viewerCurrent) setAuthNeeded(false);
       /* A held comment is not published: appending it (and counting it)
          showed it as live until refresh, when the published-only read
          made it vanish. Show the held notice instead, like held posts. */
       if (row.status === 'held' || row.heldForReview) {
-        if (L.communityHeldForReview) setNotice(L.communityHeldForReview, post.id);
+        if (viewerCurrent && L.communityHeldForReview) setNotice(L.communityHeldForReview, post.id);
       } else {
         setComments((prev) => ({
           ...prev,
@@ -743,9 +761,11 @@ export function CommunityFeed({
           ),
         );
       }
-      setCommentTexts((prev) => ({ ...prev, [post.id]: '' }));
+      /* Only the account that wrote it loses its comment text; a late
+         success must not erase what the next account is typing. */
+      if (viewerCurrent) setCommentTexts((prev) => ({ ...prev, [post.id]: '' }));
     } catch {
-      setError(L.communityActionError ?? null, post.id);
+      if (gen === sessionGen.current) setError(L.communityActionError ?? null, post.id);
     } finally {
       endBusy(post.id, 'comment');
     }
@@ -766,18 +786,18 @@ export function CommunityFeed({
         writeFailed(res.status, post.id);
         return;
       }
-      setAuthNeeded(false);
       if (gen === sessionGen.current) {
+        setAuthNeeded(false);
         setReportedIds((prev) => new Set(prev).add(post.id));
         setPosts((prev) =>
           (prev ?? []).map((p) => (p.id === post.id ? { ...p, viewer_reported: true } : p)),
         );
+        setReportOpen(null);
+        setReportReason('');
+        if (L.communityReported) setNotice(L.communityReported, post.id);
       }
-      setReportOpen(null);
-      setReportReason('');
-      if (L.communityReported) setNotice(L.communityReported, post.id);
     } catch {
-      setError(L.communityActionError ?? null, post.id);
+      if (gen === sessionGen.current) setError(L.communityActionError ?? null, post.id);
     } finally {
       endBusy(post.id, 'report');
     }

@@ -95,7 +95,23 @@ export function GarageBoard({
   const [colorName, setColorName] = useState('');
   const [notes, setNotes] = useState('');
   const [isPublic, setIsPublic] = useState(false);
-  const [busy, setBusy] = useState(false);
+  /* Busy is per action (`add`, `edit:<id>`, `remove:<id>`), with a ref
+     mirror as the re-entry guard: one shared flag froze and mislabelled
+     every other action (deleting a car made the add button read
+     "adding"). Same pattern as the community feed. */
+  const [busyKeys, setBusyKeys] = useState<ReadonlySet<string>>(new Set());
+  const busyKeysRef = useRef<Set<string>>(new Set());
+  const beginBusy = (key: string): boolean => {
+    if (busyKeysRef.current.has(key)) return false;
+    busyKeysRef.current.add(key);
+    setBusyKeys(new Set(busyKeysRef.current));
+    return true;
+  };
+  const endBusy = (key: string) => {
+    busyKeysRef.current.delete(key);
+    setBusyKeys(new Set(busyKeysRef.current));
+  };
+  const isBusy = (key: string) => busyKeys.has(key);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -151,7 +167,8 @@ export function GarageBoard({
     sessionGen.current++;
     searchSeq.current++;
     exactCandidate.current = null;
-    setBusy(false);
+    busyKeysRef.current.clear();
+    setBusyKeys(new Set());
     setSearching(false);
     setSearched(false);
     setSearchError(false);
@@ -170,23 +187,32 @@ export function GarageBoard({
 
   useEffect(() => onSessionLost(clearPersonal), [clearPersonal]);
 
-  const load = useCallback(async () => {
-    const gen = sessionGen.current;
-    setState('loading');
-    try {
-      const res = await fetch('/api/garage', { cache: 'no-store' });
-      if (gen !== sessionGen.current) return;
-      if (res.status === 401) return announceSessionLost();
-      if (res.status === 403) return setState('forbidden');
-      if (!res.ok) return setState('error');
-      const body = (await res.json()) as Overview;
-      if (gen !== sessionGen.current) return;
-      setData(body);
-      setState('ready');
-    } catch {
-      if (gen === sessionGen.current) setState('error');
-    }
-  }, [clearPersonal]);
+  const load = useCallback(
+    async (quiet = false) => {
+      const gen = sessionGen.current;
+      /* A reload after a write keeps the screen (and focus) it has: the
+         full loading state is for the first load only, and a quiet
+         failure keeps the shown data with an error beside it. */
+      if (!quiet) setState('loading');
+      try {
+        const res = await fetch('/api/garage', { cache: 'no-store' });
+        if (gen !== sessionGen.current) return;
+        if (res.status === 401) return announceSessionLost();
+        if (res.status === 403) return setState('forbidden');
+        if (!res.ok) return quiet ? setError(L.loadError) : setState('error');
+        const body = (await res.json()) as Overview;
+        if (gen !== sessionGen.current) return;
+        setData(body);
+        setState('ready');
+      } catch {
+        if (gen === sessionGen.current) {
+          if (quiet) setError(L.loadError);
+          else setState('error');
+        }
+      }
+    },
+    [clearPersonal, L.loadError],
+  );
 
   useEffect(() => {
     void load();
@@ -276,8 +302,8 @@ export function GarageBoard({
       setError(L.chooseCar);
       return;
     }
+    if (!beginBusy('add')) return;
     const gen = sessionGen.current;
-    setBusy(true);
     setNotice(null);
     setError(null);
     try {
@@ -305,17 +331,17 @@ export function GarageBoard({
       setNotes('');
       setIsPublic(false);
       setNotice(L.added);
-      await load();
+      await load(true);
     } catch {
       if (gen === sessionGen.current) setError(L.addError);
     } finally {
-      if (gen === sessionGen.current) setBusy(false);
+      endBusy('add');
     }
   }
 
   async function saveEdit(v: Vehicle, form: FormData) {
+    if (!beginBusy(`edit:${v.id}`)) return;
     const gen = sessionGen.current;
-    setBusy(true);
     setNotice(null);
     setError(null);
     try {
@@ -336,18 +362,18 @@ export function GarageBoard({
       }
       if (!res.ok) throw new Error('save');
       setEditing(null);
-      await load();
+      await load(true);
     } catch {
       if (gen === sessionGen.current) setError(L.saveError);
     } finally {
-      if (gen === sessionGen.current) setBusy(false);
+      endBusy(`edit:${v.id}`);
     }
   }
 
   async function remove(v: Vehicle) {
     if (!window.confirm(L.removeConfirm)) return;
+    if (!beginBusy(`remove:${v.id}`)) return;
     const gen = sessionGen.current;
-    setBusy(true);
     setNotice(null);
     setError(null);
     try {
@@ -362,11 +388,11 @@ export function GarageBoard({
       }
       if (!res.ok) throw new Error('remove');
       setNotice(L.removed);
-      await load();
+      await load(true);
     } catch {
       if (gen === sessionGen.current) setError(L.saveError);
     } finally {
-      if (gen === sessionGen.current) setBusy(false);
+      endBusy(`remove:${v.id}`);
     }
   }
 
@@ -524,8 +550,12 @@ export function GarageBoard({
                       <span>{L.isPublic}</span>
                     </label>
                     <p className="garage-actions">
-                      <button type="submit" className="btn primary" disabled={busy}>
-                        {busy ? L.saving : L.save}
+                      <button
+                        type="submit"
+                        className="btn primary"
+                        disabled={isBusy(`edit:${v.id}`)}
+                      >
+                        {isBusy(`edit:${v.id}`) ? L.saving : L.save}
                       </button>
                       <button type="button" className="btn ghost" onClick={() => setEditing(null)}>
                         {L.cancel}
@@ -540,7 +570,7 @@ export function GarageBoard({
                     <button
                       type="button"
                       className="btn ghost"
-                      disabled={busy}
+                      disabled={isBusy(`remove:${v.id}`)}
                       onClick={() => void remove(v)}
                     >
                       {L.remove}
@@ -774,8 +804,8 @@ export function GarageBoard({
             />
             <span>{L.isPublic}</span>
           </label>
-          <button type="submit" className="btn primary" disabled={busy || !chosen}>
-            {busy ? L.adding : L.addButton}
+          <button type="submit" className="btn primary" disabled={isBusy('add') || !chosen}>
+            {isBusy('add') ? L.adding : L.addButton}
           </button>
           {!chosen ? <p className="garage-hint">{L.chooseCar}</p> : null}
         </form>

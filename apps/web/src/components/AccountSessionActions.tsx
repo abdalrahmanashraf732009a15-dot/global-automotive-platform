@@ -3,7 +3,12 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { announceSessionLost, announceSignedOut, onSessionLost } from './session-state';
+import {
+  announceSessionLost,
+  announceSignedOut,
+  onSessionLost,
+  withSessionLock,
+} from './session-state';
 
 type State = 'loading' | 'signed-out' | 'signed-in' | 'error';
 
@@ -109,10 +114,15 @@ export function AccountSessionActions({
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch('/api/auth/logout', {
-        method: 'POST',
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
-      });
+      /* Under the same lock as refresh: a renewal in another tab either
+         lands first (and this logout then revokes its family) or waits
+         and finds no session left to renew. */
+      const res = await withSessionLock(() =>
+        fetch('/api/auth/logout', {
+          method: 'POST',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        }),
+      );
       if (!res.ok) throw new Error('logout');
       setState('signed-out');
       /* Clear personal state everywhere on the page (profile, penalties)

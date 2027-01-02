@@ -17346,3 +17346,96 @@ body:has(.vv-community-layout) .vv-hero-copy { max-width: 760px; }
 .vv-community-layout .vv-composer-lock { width: 100%; border-radius: 999px; padding: 12px 20px; }
 .vv-community-layout .cm-visibility { width: fit-content; }
 @media (max-width: 640px) { .vv-community-layout .cm-composer textarea { height: 88px; } }
+
+/* ---- Order38 batch22: remaining pages per approved images ---- */
+/* Studio chooser/build (Mazda test car) */
+.studio-chooser-body{max-width:1378px;margin-inline:auto;padding-block:56px 64px;gap:20px}
+.studio-chooser-body h1{font-size:44px;line-height:1.25;font-weight:800}
+.studio-chooser-body .lead{font-size:18px;line-height:1.7;max-width:820px}
+.studio-chooser-grid{gap:24px}
+.studio-chooser-card{border-radius:16px;padding:24px;min-height:360px;align-content:start}
+.studio-chooser-art{min-height:190px;width:100%}
+.studio-panel{width:320px;border-radius:16px}
+.studio-info{width:280px;border-radius:16px}
+.studio-design-viewer{padding:12px 296px 8px 352px}
+@media(max-width:1024px){.studio-design-viewer{padding:12px}.studio-chooser-grid{grid-template-columns:minmax(0,1fr)}.studio-chooser-body h1{font-size:32px}}
+/* Auth split card: form start, dark art end; separate login/signup */
+.auth{max-width:1120px;min-height:720px;gap:0;padding:0 20px;align-items:stretch}
+.auth-card{order:1;border-radius:20px 0 0 20px;padding:40px}
+[dir='rtl'] .auth-card{border-radius:0 20px 20px 0}
+.auth-brand{order:2;border-radius:0 20px 20px 0;padding:40px;background:radial-gradient(120% 80% at 80% 0%,rgb(35 74 160/55%) 0%,rgb(9 20 44/0%) 65%),#001745;color:#fff}
+[dir='rtl'] .auth-brand{border-radius:20px 0 0 20px}
+.auth-brand .auth-mark,.auth-brand .auth-headline{color:#fff}
+.auth-brand .auth-lede,.auth-brand .auth-crumbs{color:#c3cee0}
+.auth-headline{font-size:44px;line-height:1.25}
+.auth-card h2{font-size:28px;font-weight:800}
+.auth-card input,.auth-card .gap-input{min-height:52px;border-radius:12px}
+.auth-card button[type='submit'],.auth-card .gap-btn{min-height:52px;border-radius:12px;background:#001745;color:#fff;font-weight:800}
+@media(max-width:860px){.auth{min-height:0}.auth-card,.auth-brand,[dir='rtl'] .auth-card,[dir='rtl'] .auth-brand{border-radius:20px}.auth-headline{font-size:32px}}
+/* Recovery: fix grid min-content overflow (was 1380px) */
+.vv-recovery{grid-template-columns:minmax(0,1fr);width:min(640px,100%)}
+.vv-recovery>*{min-width:0}
+body:has(.vv-recovery) .vv-hero{min-height:0;padding:36px 28px;text-align:center;justify-items:center}
+body:has(.vv-recovery) .vv-hero-copy{justify-items:center;text-align:center}
+body:has(.vv-recovery) .vv-hero h1{font-size:36px}
+.vv-recovery-card{border-radius:16px;padding:24px}
+.vv-recovery-card input{min-height:52px;border-radius:12px}
+.vv-recovery-card .btn{min-height:52px;border-radius:999px}
+/* Shared hero/layout for garage/account/notifications/markets/static */
+body:has(.vv-locked .vv-tabs) .vv-hero,body:has(.vv-shell-layout) .vv-hero,body:has(.vv-notif-layout) .vv-hero,body:has(.marketgrid) .vv-hero,body:has(.vv-static-layout) .vv-hero{margin:0;padding:52px 57px 24px;min-height:300px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,#e7eefa,transparent)}
+body:has(.vv-locked .vv-tabs) .vv-hero h1,body:has(.vv-shell-layout) .vv-hero h1,body:has(.vv-notif-layout) .vv-hero h1,body:has(.marketgrid) .vv-hero h1,body:has(.vv-static-layout) .vv-hero h1{font-size:54px;line-height:1.25;font-weight:800}
+body:has(.vv-locked .vv-tabs) .crumbs,body:has(.vv-shell-layout) .crumbs,body:has(.marketgrid) .crumbs,body:has(.vv-static-layout) .crumbs{display:none}
+.vv-tabs{border-radius:999px;padding:6px}
+.vv-tab{min-height:48px;border-radius:999px;font-size:15px}
+.vv-lock-card{border-radius:16px;padding:56px 28px}
+.vv-lock-actions .btn{min-height:52px;border-radius:999px;padding-inline:28px}
+.vv-shell-layout,.vv-static-layout{grid-template-columns:320px minmax(0,1fr);gap:25px;margin-top:8px}
+.vv-side-card{border-radius:16px;padding:22px}
+.vv-side-link{min-height:48px;border-radius:12px}
+.set-card,.vv-static-card{border-radius:16px;padding:24px}
+.set-card h2,.vv-static-card h2{font-size:24px;font-weight:800}
+.vv-notif-layout{grid-template-columns:minmax(0,950fr) minmax(0,403fr);gap:25px}
+.vv-notif-list .vv-card-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.vv-notif-list .vv-offer-card{border-radius:16px;padding:20px}
+body:has(.marketgrid) .secbar{border-radius:16px;padding:20px}
+body:has(.marketgrid) .secbar input,body:has(.marketgrid) .secbar select{min-height:52px;border-radius:999px}
+.marketgrid{gap:20px}
+@media(min-width:1400px){
+ body:has(.vv-locked .vv-tabs) .vv-hero,body:has(.vv-locked .vv-tabs) .vv-tabs,body:has(.vv-locked .vv-tabs) .vv-lock-card,
+ body:has(.vv-shell-layout) .vv-hero,.vv-shell-layout,body:has(.vv-notif-layout) .vv-hero,body:has(.vv-notif-layout) .vv-tabs,.vv-notif-layout,
+ body:has(.marketgrid) .vv-hero,body:has(.vv-static-layout) .vv-hero,.vv-static-layout{width:1378px;margin-inline:-49px}
+ body:has(.vv-notif-layout) .vv-demo-banner,body:has(.marketgrid) .vv-demo-banner{width:1378px;margin-inline:-49px}
+}
+@media(max-width:1024px){
+ .vv-shell-layout,.vv-static-layout,.vv-notif-layout{grid-template-columns:minmax(0,1fr)}
+ body:has(.vv-locked .vv-tabs) .vv-hero,body:has(.vv-shell-layout) .vv-hero,body:has(.vv-notif-layout) .vv-hero,body:has(.marketgrid) .vv-hero,body:has(.vv-static-layout) .vv-hero{min-height:0;padding:36px 22px}
+ body:has(.vv-locked .vv-tabs) .vv-hero h1,body:has(.vv-shell-layout) .vv-hero h1,body:has(.vv-notif-layout) .vv-hero h1,body:has(.marketgrid) .vv-hero h1,body:has(.vv-static-layout) .vv-hero h1{font-size:36px}
+}
+/* Admin: white sidebar, KPI cards */
+.admin-shell{grid-template-columns:260px minmax(0,1fr);gap:25px}
+.admin-sidebar{background:#fff;border-radius:16px;padding:20px}
+.admin-sidebar a{color:var(--gap-navy-800);min-height:48px;display:flex;align-items:center;border-radius:12px}
+.admin-sidebar a:hover{background:#eaf3ff;color:var(--gap-navy-800)}
+.admin-sidebar a[aria-current='page']{background:#0b5ed7;color:#fff}
+.admin-main .vv-hero{min-height:0;padding:28px;border-radius:16px}
+.admin-main h1{font-size:36px;font-weight:800}
+.admin-cards{gap:20px}
+.admin-cards .gap-card{border-radius:16px;padding:24px;min-height:140px}
+.admin-stat{font-size:36px}
+.admin-tabs .gap-tab{min-height:48px;border-radius:999px}
+@media(max-width:1024px){.admin-shell{grid-template-columns:minmax(0,1fr)}}
+/* States/dialog/form errors */
+.vv-state-wrap{max-width:760px}
+.vv-state-art{min-height:180px;border-radius:16px}
+.vv-state-code{font-size:96px}
+.state{border-radius:20px;padding:44px 28px}
+.state-actions .btn{min-height:52px;border-radius:999px;padding-inline:28px}
+.vv-dialog{border-radius:20px;padding:28px;max-width:480px}
+[aria-invalid='true']{border-color:#e02424!important;outline:2px solid rgb(224 36 36/18%)}
+[role='alert']{color:#b91c1c;font-weight:700}
+/* batch22 iteration: viewed recovery/notifications */
+.vv-recovery fieldset{min-width:0;margin:0;padding:0;border:0;display:grid;gap:18px}
+.vv-recovery-card,.vv-recovery-card label,.vv-input-wrap{min-width:0}
+.vv-recovery-card input{width:100%;box-sizing:border-box}
+.vv-notif-list .vv-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.vv-notif-list .vv-card-grid{grid-template-columns:minmax(0,1fr)}}

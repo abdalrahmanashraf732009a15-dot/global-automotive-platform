@@ -108,6 +108,21 @@
   --gap-shadow: 0 8px 28px rgb(11 27 51 / 12%); /* approved card hover shadow */
   --gap-shadow-lg: 0 8px 24px rgb(11 27 51 / 10%), 0 24px 64px rgb(11 27 51 / 12%);
 
+  /* ---- Specialist order aliases (38-page literal match) ----
+   * Same measured values, the order's names; one source of truth. */
+  --vision-navy: var(--gap-navy-800);
+  --vision-blue: var(--gap-accent);
+  --vision-bg: var(--gap-bg);
+  --vision-card: var(--gap-surface);
+  --vision-text: var(--gap-fg);
+  --vision-muted: var(--gap-fg-dim);
+  --vision-border: var(--gap-line);
+  --vision-success: var(--gap-success);
+  --vision-danger: var(--gap-error);
+  --radius-card: var(--gap-radius-lg);
+  --radius-btn: var(--gap-radius-pill);
+  --shadow-card: var(--gap-shadow-sm);
+
   /* ---- Spacing (4px base) ---- */
   --gap-space-1: 4px;
   --gap-space-2: 8px;

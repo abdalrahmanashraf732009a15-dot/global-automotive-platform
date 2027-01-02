@@ -16262,3 +16262,133 @@ details > summary {
 .vv-static-card {
   overflow-wrap: anywhere;
 }
+
+/* =====================================================================
+ * Batch 13 — specialist 38-page order, shared components + home.
+ * Measurements: master-command/order38/00-shared + 01-home.
+ * Approved home W_ref=1168, scale=1.233; system board W_ref=1440.
+ * ===================================================================== */
+
+/* Contact at 320px: the form grid column sized to the input's intrinsic
+   width (282px) and pushed 5px past each side. The column may shrink. */
+.contact-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.contact-form .gap-field {
+  min-width: 0;
+}
+.contact-form .gap-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Card title links are the card's main target: 44px tall, text centred.
+   Measured before: part cards 32/20px, home featured 34/24px. */
+.vv-part-card h3 a,
+.vv-offer-card h3 a,
+.vehcard h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Small text links that measured 24px: forgot password, auth switch,
+   car back link (40px) and car breadcrumbs (24px). */
+.vv-forgot-row a,
+.auth-switch a,
+.car-back,
+.car-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Catalogue filter selects measured 40px; range inputs 16px tall.
+   The control box grows to the 44px target, track stays centred. */
+.filters select,
+.cat-range,
+.studio-build-range {
+  min-height: 44px;
+}
+.cat-range,
+.studio-build-range {
+  height: 44px;
+}
+
+/* Workshop/compare checkboxes: the label is already a 44px target;
+   the box itself grows 16/18px to a clearer 24px. */
+.ws-check {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+.ws-check input,
+.cmp-toggle input {
+  width: 24px;
+  height: 24px;
+}
+
+/* Home, measured from the approved frame: quick tiles 72px on the
+   1168px frame = 88px at 1440; brand tiles 64px = 80px card tiles. */
+@media (min-width: 1025px) {
+  .quick-tiles a {
+    min-height: 88px;
+  }
+  .brandrow a {
+    min-height: 80px;
+    align-content: center;
+    padding: 12px 8px;
+    background: var(--vision-card);
+    border: 1px solid var(--vision-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .hero-inner {
+    min-height: 460px;
+  }
+  .hero-search {
+    max-width: 560px;
+  }
+}
+
+/* Featured card action: approved blue pill, full card width. */
+.vehcard-cta {
+  border-radius: var(--radius-btn);
+}
+
+/* Approved home composition (frame measured in order38/01-home):
+   copy on the left, car/globe on the right. In RTL that is copy at
+   inline-end and the globe at inline-start; LTR already matches.
+   Title measured 44px at 1440 so each approved line stays one line. */
+@media (min-width: 1025px) {
+  [dir='rtl'] body:has(.hero) .hero-copy {
+    margin-inline-start: auto;
+  }
+  [dir='rtl'] .hero-globe::before,
+  [dir='rtl'] .hero-globe::after {
+    inset-inline-end: auto;
+    inset-inline-start: 6%;
+  }
+  [dir='rtl'] .hero {
+    background:
+      radial-gradient(560px 380px at 82% 30%, rgb(38 106 233 / 16%), transparent 70%),
+      linear-gradient(180deg, #f7faff, var(--gap-bg));
+  }
+  body:has(.hero) .hero-copy {
+    max-width: 680px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(19px, 5.9vw, 40px);
+  }
+}
+.hero-copy h1 span {
+  display: block;
+}
+@media (min-width: 1025px) {
+  body:has(.hero) .hero-copy {
+    max-width: 560px;
+  }
+  .hero-copy h1 {
+    font-size: 32px;
+    line-height: 1.35;
+  }
+}

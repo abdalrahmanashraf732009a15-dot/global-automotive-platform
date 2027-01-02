@@ -63,7 +63,10 @@ async function axeClean(page: Page, label: string) {
   );
   expect(
     serious.map((v) => v.id),
-    `axe serious/critical on ${label}`,
+    `axe serious/critical on ${label}: ${serious
+      .map((v) => `${v.id} @ ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)
+      .join('; ')
+      .slice(0, 300)}`,
   ).toEqual([]);
 }
 

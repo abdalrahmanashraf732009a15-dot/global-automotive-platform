@@ -17107,3 +17107,98 @@ body:has(.cmp-hero) .crumb { display: none; }
 .cmp-card-body { padding: 10px 16px 12px; }
 .cmp-card-cta { min-height: 40px; }
 .cmp-hero { min-height: 300px; padding-top: 68px; }
+
+/* ---- Order38 parts buyer page: layout/sizes per its approved image (batch 18) ---- */
+body:has(.vv-parts-search) .crumb { display: none; }
+body:has(.vv-parts-search) .vv-hero {
+  margin: 0; padding: 44px 8px 10px; min-height: 252px;
+  border: 0; border-radius: 0; box-shadow: none;
+  background: linear-gradient(180deg,#ebf0fc,transparent);
+}
+body:has(.vv-parts-search) .vv-hero-copy { max-width: none; }
+body:has(.vv-parts-search) .vv-hero h1 { font-size: 54px; line-height: 1.25; font-weight: 800; }
+body:has(.vv-parts-search) .vv-hero-lead { font-size: 17px; }
+body:has(.vv-parts-search) .vv-hero-actions { position: absolute; top: 74px; inset-inline-end: 8px; margin: 0; }
+body:has(.vv-parts-search) .vv-hero-actions .btn {
+  min-width: 234px; min-height: 59px; justify-content: center;
+  border-radius: 999px; font-size: 20px; font-weight: 700;
+}
+body:has(.vv-parts-search) .vv-demo-banner { margin: 0 0 10px; padding: 8px 16px; border-radius: 999px; font-size: 14px; }
+.vv-parts-search {
+  gap: 12px; padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.vv-parts-search > h2, .vv-parts-search > .vv-search-lead { display: none; }
+.vv-parts-search .vv-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.vv-parts-search .vv-chip { flex: none; min-height: 37px; padding: 6px 16px; font-size: 15px; background: #eaf3ff; }
+.vv-parts-form {
+  grid-template-columns: repeat(6,minmax(0,1fr)) 117px;
+  gap: 12px; padding: 16px; align-items: end;
+  border: 1px solid var(--gap-line); border-radius: 16px;
+  background: #fdfcfd; box-shadow: var(--shadow-card,0 8px 24px rgb(4 30 66/.08));
+}
+.vv-parts-form label { font-size: 15px; }
+.vv-parts-form input, .vv-parts-form select { min-height: 52px; border-radius: 10px; }
+.vv-parts-form .vv-capsule { grid-column: 1 / -1; margin: -84px -16px 4px; }
+.vv-capsule input, .vv-capsule .search-autocomplete-input { min-height: 68px; font-size: 18px; background: #fff; }
+.vv-parts-actions { grid-column: auto; }
+.vv-parts-actions .btn { min-height: 52px; width: 100%; justify-content: center; border-radius: 999px; font-size: 17px; font-weight: 700; }
+body:has(.vv-parts-search) .vv-results-head { margin: 26px 0 14px; }
+body:has(.vv-parts-search) .vv-results-head h2 { font-size: 28px; font-weight: 800; }
+body:has(.vv-parts-search) .vv-card-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 17px; }
+body:has(.vv-parts-search) .vv-offer-card,
+body:has(.vv-parts-search) .vv-part-card { gap: 7px; padding: 12px; border-radius: 14px; }
+body:has(.vv-parts-search) .vv-card-media { min-height: 136px; border-radius: 10px; }
+body:has(.vv-parts-search) .vv-offer-card h3,
+body:has(.vv-parts-search) .vv-part-card h3 { font-size: 19px; font-weight: 800; text-align: center; }
+body:has(.vv-parts-search) .vv-offer-card p,
+body:has(.vv-parts-search) .vv-part-card p { font-size: 14px; line-height: 1.55; }
+body:has(.vv-parts-search) .vv-card-foot .btn { flex: 1; min-height: 40px; justify-content: center; border-radius: 999px; font-size: 15px; font-weight: 700; }
+body:has(.vv-parts-search) .vv-filter-card { border-radius: 16px; padding: 16px; }
+@media (min-width: 1400px) {
+  body:has(.vv-parts-search) .vv-hero,
+  body:has(.vv-parts-search) .vv-parts-search,
+  body:has(.vv-parts-search) .vv-results-head,
+  body:has(.vv-parts-search) .vv-filter-card,
+  body:has(.vv-parts-search) .vv-card-grid,
+  body:has(.vv-parts-search) .vv-demo-banner { width: 1378px; margin-inline: -49px; }
+  body:has(.vv-parts-search) .vv-hero { padding-inline: 57px; }
+  body:has(.vv-parts-search) .vv-hero-actions { inset-inline-end: 57px; }
+  .vv-parts-form .vv-capsule { margin-inline: 89px; }
+}
+@media (max-width: 1024px) {
+  .vv-parts-form { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .vv-parts-actions { grid-column: 1 / -1; }
+  body:has(.vv-parts-search) .vv-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body:has(.vv-parts-search) .vv-hero h1 { font-size: 38px; }
+  body:has(.vv-parts-search) .vv-hero-actions { position: static; margin-top: 10px; }
+}
+@media (max-width: 640px) {
+  .vv-parts-form { grid-template-columns: minmax(0,1fr); padding: 14px; }
+  .vv-parts-form .vv-capsule { margin: -70px -14px 2px; }
+  body:has(.vv-parts-search) .vv-card-grid { grid-template-columns: minmax(0,1fr); }
+  body:has(.vv-parts-search) .vv-hero { min-height: 0; padding-top: 28px; }
+  body:has(.vv-parts-search) .vv-hero h1 { font-size: 30px; }
+  body:has(.vv-parts-search) .vv-hero-actions .btn { min-width: 0; width: 100%; }
+}
+.vv-parts-search { display: flex; flex-direction: column; }
+.vv-parts-search .vv-parts-form { order: 1; }
+.vv-parts-search .vv-chips { order: 2; }
+.vv-parts-form .vv-capsule { margin: 0 89px 4px; font-size: 0; }
+.vv-parts-form .vv-parts-actions { grid-column: auto; flex-direction: column; }
+.vv-parts-actions .btn { width: 117px; }
+body:has(.vv-parts-search) .vv-parts-search .vv-results-head,
+body:has(.vv-parts-search) .vv-parts-search .vv-card-grid { width: auto; margin-inline: 0; }
+body:has(.vv-parts-search) .vv-card-media { min-height: 110px; }
+@media (max-width: 1024px) {
+  .vv-parts-form .vv-capsule { margin-inline: 0; }
+  .vv-parts-form .vv-parts-actions { grid-column: 1 / -1; flex-direction: row; }
+}
+@media (max-width: 640px) { .vv-parts-form .vv-capsule { margin: 0 0 2px; } }
+.vv-parts-search > * { order: 3; }
+.vv-parts-search .vv-parts-form { order: 1; }
+.vv-parts-search .vv-chips { order: 2; }
+.vv-parts-form .vv-parts-actions { flex-direction: row; flex-wrap: nowrap; }
+.vv-parts-actions .btn { width: auto; flex: 1; white-space: nowrap; padding-inline: 10px; }
+.vv-parts-search .vv-chip[aria-current='page'] { background: var(--gap-accent); color: #fff; }
+@media (min-width: 1025px) { .vv-parts-form { grid-template-columns: repeat(6,minmax(0,1fr)) 210px; } }

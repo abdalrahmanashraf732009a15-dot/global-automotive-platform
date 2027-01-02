@@ -36,6 +36,7 @@ export function VehicleCard({
   compare?: { selected: boolean; disabled: boolean; onToggle: () => void };
 }) {
   const t = useTranslations('cars');
+  const car = useTranslations('car');
   const ui = useTranslations('ui');
   const vision = useTranslations('vision');
   /* The card prints the site's word for the body style, not the record's own value
@@ -139,8 +140,10 @@ export function VehicleCard({
               <bdi>{transmission.ltr ? `\u2066${transmission.text}\u2069` : transmission.text}</bdi>
             </li>
           ) : v.transmission ? (
+            /* A missing-value sentinel (e.g. "unknown") resolves to no label;
+               state the localised missing state instead of printing it raw. */
             <li>
-              <bdi dir="auto">{v.transmission}</bdi>
+              <bdi>{car('unknown')}</bdi>
             </li>
           ) : null}
         </ul>

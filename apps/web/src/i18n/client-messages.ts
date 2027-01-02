@@ -19,6 +19,7 @@
  * the rest of `pages` stays on the server.
  */
 export const CLIENT_MESSAGE_ROOTS = [
+  'car',
   'cars',
   'ui',
   'admin',

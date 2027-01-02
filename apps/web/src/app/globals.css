@@ -1714,6 +1714,7 @@ svg {
   color: var(--gap-warning);
 }
 .cmp-add {
+  min-width: 0;
   display: grid;
   align-content: center;
   justify-items: center;
@@ -1745,7 +1746,12 @@ svg {
   color: var(--gap-fg-dim);
 }
 .cmp-add select {
+  /* The option list is long; without an explicit width the select sizes to
+     its longest option and overflows a phone viewport. */
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
   margin-top: 6px;
   padding: 8px 10px;
   border: 1px solid var(--gap-line-strong);

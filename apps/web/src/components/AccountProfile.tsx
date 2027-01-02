@@ -97,7 +97,7 @@ export function AccountProfile({
     try {
       const res = await fetch('/api/account/profile', { cache: 'no-store' });
       if (gen !== sessionGen.current) return;
-      if (res.status === 401) return clear();
+      if (res.status === 401) return announceSessionLost();
       if (res.status === 403) return setState('forbidden');
       if (!res.ok) return setState('error');
       const body = (await res.json()) as Profile;

@@ -43,6 +43,10 @@ export function AccountSessionActions({
      session, and its signed-in answer must not resurrect that state
      after the sign-out landed. */
   const sessionGen = useRef(0);
+  /* Overlapping probes (focus/pageshow bursts) answer in their own
+     order: only the newest probe may change state, so a slow old 401
+     cannot sign out a session that just signed in. */
+  const probeSeq = useRef(0);
 
   useEffect(
     () =>
@@ -57,10 +61,11 @@ export function AccountSessionActions({
 
   const probe = useCallback(async (quiet = false) => {
     const gen = sessionGen.current;
+    const seq = ++probeSeq.current;
     if (!quiet) setState('loading');
     try {
       const res = await fetch('/api/moderation/me/penalties');
-      if (gen !== sessionGen.current) return;
+      if (gen !== sessionGen.current || seq !== probeSeq.current) return;
       if (res.status === 401) {
         /* A session that was signed in and no longer is: tell the rest
            of the page so profile/penalties clear their personal data.
@@ -69,10 +74,13 @@ export function AccountSessionActions({
         if (stateRef.current === 'signed-in') announceSessionLost();
         return setState('signed-out');
       }
-      if (!res.ok && res.status !== 403) return setState('error');
+      /* A quiet recheck that fails to learn anything keeps the state
+         it had (and its sign-out button); only a loud probe or a
+         confirmed 401 changes it. */
+      if (!res.ok && res.status !== 403) return quiet ? undefined : setState('error');
       setState('signed-in');
     } catch {
-      if (!quiet && gen === sessionGen.current) setState('error');
+      if (!quiet && gen === sessionGen.current && seq === probeSeq.current) setState('error');
     }
   }, []);
 

@@ -5,6 +5,7 @@ import { foldSearchText } from '@/lib/search-fold';
 import {
   COMMUNITY_DRAFT_KEY,
   announceSessionLost,
+  onSessionChanged,
   onSessionLost,
   onSignedOut,
 } from './session-state';
@@ -351,28 +352,34 @@ export function CommunityFeed({
      report drafts) instead of restoring it for the next visitor; the
      stored copy is removed by announceSignedOut as well. A lost session
      drops this session's viewer state (mine/liked/saved/reported). */
-  useEffect(
-    () =>
-      onSignedOut(() => {
-        fileSeq.current++;
-        try {
-          localStorage.removeItem(DRAFT_KEY);
-        } catch {
-          /* announceSignedOut already tried; nothing else to do */
-        }
-        setText('');
-        setAlt('');
-        setAltOpen(false);
-        setImage(null);
-        setImageFile(null);
-        setUploaded(null);
-        setDraftState(null);
-        setCommentTexts({});
-        setReportReason('');
-        setReportOpen(null);
-      }),
-    [],
-  );
+  useEffect(() => {
+    /* A sign-in in another tab may be a different account: the composer
+       and its drafts clear exactly as on explicit sign-out. */
+    const clearComposer = () => {
+      fileSeq.current++;
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        /* announceSignedOut already tried; nothing else to do */
+      }
+      setText('');
+      setAlt('');
+      setAltOpen(false);
+      setImage(null);
+      setImageFile(null);
+      setUploaded(null);
+      setDraftState(null);
+      setCommentTexts({});
+      setReportReason('');
+      setReportOpen(null);
+    };
+    const offOut = onSignedOut(clearComposer);
+    const offChanged = onSessionChanged(clearComposer);
+    return () => {
+      offOut();
+      offChanged();
+    };
+  }, []);
   useEffect(
     () =>
       onSessionLost(() => {
@@ -1231,7 +1238,9 @@ export function CommunityFeed({
                   ? L.communityEmpty
                   : L.communityNoResults}
             </h2>
-            {postNotFound ? null : <p>{L.communityEmptyLead}</p>}
+            {postNotFound ? null : (
+              <p>{photoUploadEnabled ? L.communityEmptyLead : L.communityEmptyLeadTextOnly}</p>
+            )}
             {postNotFound ? null : (posts ?? []).length === 0 ? (
               postId ? (
                 /* Detail view has no composer to focus (e.g. after deleting

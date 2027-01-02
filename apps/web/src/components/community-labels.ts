@@ -17,6 +17,7 @@ export async function communityLabels(locale: string) {
     'communityImageError',
     'communityEmpty',
     'communityEmptyLead',
+    'communityEmptyLeadTextOnly',
     'communityWriteFirst',
     'communityLike',
     'communityComment',

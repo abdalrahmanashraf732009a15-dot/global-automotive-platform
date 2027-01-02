@@ -176,7 +176,7 @@ export function GarageBoard({
     try {
       const res = await fetch('/api/garage', { cache: 'no-store' });
       if (gen !== sessionGen.current) return;
-      if (res.status === 401) return clearPersonal();
+      if (res.status === 401) return announceSessionLost();
       if (res.status === 403) return setState('forbidden');
       if (!res.ok) return setState('error');
       const body = (await res.json()) as Overview;
@@ -210,6 +210,10 @@ export function GarageBoard({
           cache: 'no-store',
         });
         if (seq !== searchSeq.current) return;
+        if (res.status === 401) {
+          announceSessionLost();
+          throw new Error('search');
+        }
         if (!res.ok) throw new Error('search');
         const body = (await res.json()) as { items?: Candidate[] };
         const items = body.items ?? [];

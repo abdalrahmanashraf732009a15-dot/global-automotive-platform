@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { safeNext } from '@/lib/auth-next';
+import { announceSessionChanged } from '@/components/session-state';
 
 /** The card half of the public sign-in screen: a real form against
  *  /api/auth/login (the same session the dealer parts flow uses).
@@ -66,6 +67,7 @@ export function SignInCard({
       /* Success: busy stays on until this page is left. Re-enabling the
          button while the navigation is still in flight let a second
          press submit the same credentials again. */
+      announceSessionChanged();
       router.push(safeNext(new URLSearchParams(window.location.search).get('next'), locale));
       router.refresh();
     } catch {

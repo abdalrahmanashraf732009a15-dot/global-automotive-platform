@@ -8,7 +8,7 @@ import {
   type PenaltyLevel,
   type PenaltyStatus,
 } from '@/lib/penalties';
-import { onSessionLost } from './session-state';
+import { announceSessionLost, onSessionLost } from './session-state';
 
 type State =
   | { kind: 'loading' }
@@ -65,7 +65,7 @@ export function MyPenalties({ locale, labels }: { locale: string; labels: MyPena
     try {
       const res = await fetch('/api/moderation/me/penalties');
       if (gen !== sessionGen.current) return;
-      if (res.status === 401) return setState({ kind: 'signed-out' });
+      if (res.status === 401) return announceSessionLost();
       if (res.status === 403) return setState({ kind: 'forbidden' });
       if (!res.ok) return setState({ kind: 'error' });
       const items = (await res.json()) as MyPenalty[];

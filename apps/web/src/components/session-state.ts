@@ -27,11 +27,12 @@ export const COMMUNITY_DRAFT_KEY = 'vision.community.draft.v1';
 
 const SESSION_LOST_EVENT = 'vision:session-lost';
 const SIGNED_OUT_EVENT = 'vision:signed-out';
+const SESSION_CHANGED_EVENT = 'vision:session-changed';
 const CHANNEL_NAME = 'vision:session';
 /* Only a type + nonce + timestamp ever lands here — no personal data. */
 const STORAGE_SIGNAL_KEY = 'vision:session-signal';
 
-type SignalType = 'session-lost' | 'signed-out';
+type SignalType = 'session-lost' | 'signed-out' | 'session-changed';
 type Signal = { type: SignalType; nonce: string };
 
 let channel: BroadcastChannel | null = null;
@@ -56,7 +57,9 @@ function isSignal(value: unknown): value is Signal {
   if (!value || typeof value !== 'object') return false;
   const signal = value as Partial<Signal>;
   return (
-    (signal.type === 'session-lost' || signal.type === 'signed-out') &&
+    (signal.type === 'session-lost' ||
+      signal.type === 'signed-out' ||
+      signal.type === 'session-changed') &&
     typeof signal.nonce === 'string'
   );
 }
@@ -71,12 +74,31 @@ function dispatchLocal(type: SignalType): void {
     }
     window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
   }
+  if (type === 'session-changed') {
+    window.dispatchEvent(new Event(SESSION_CHANGED_EVENT));
+  }
+  /* A changed session clears personal surfaces exactly like a lost one:
+     whatever account loaded them, it is not necessarily the account the
+     session now belongs to, and acting on the old rows would act with
+     the new session. */
   window.dispatchEvent(new Event(SESSION_LOST_EVENT));
 }
 
 /** Act on a signal that arrived from another tab, at most once. */
 function receiveRemote(signal: Signal): void {
   if (!rememberNonce(signal.nonce)) return;
+  if (signal.type === 'session-changed') {
+    /* Another tab signed in — possibly as someone else. The stored
+       community draft belonged to whoever wrote it under the old
+       session, so it does not survive the switch. (The announcing tab
+       itself keeps it: signing back in after an expiry there can still
+       publish the draft it wrote.) */
+    try {
+      window.localStorage.removeItem(COMMUNITY_DRAFT_KEY);
+    } catch {
+      /* storage unavailable: nothing persisted to clear */
+    }
+  }
   dispatchLocal(signal.type);
 }
 
@@ -142,6 +164,12 @@ export function announceSignedOut(): void {
   announce('signed-out');
 }
 
+/** A sign-in (or registration) just landed: every other surface/tab
+    must drop the previous account's personal state before acting. */
+export function announceSessionChanged(): void {
+  announce('session-changed');
+}
+
 /** Subscribe to session loss (explicit sign-out included). Returns cleanup. */
 export function onSessionLost(handler: () => void): () => void {
   if (typeof window === 'undefined') return () => {};
@@ -156,4 +184,12 @@ export function onSignedOut(handler: () => void): () => void {
   ensureCrossTabBridge();
   window.addEventListener(SIGNED_OUT_EVENT, handler);
   return () => window.removeEventListener(SIGNED_OUT_EVENT, handler);
+}
+
+/** Subscribe to a sign-in landing in any tab. Returns cleanup. */
+export function onSessionChanged(handler: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  ensureCrossTabBridge();
+  window.addEventListener(SESSION_CHANGED_EVENT, handler);
+  return () => window.removeEventListener(SESSION_CHANGED_EVENT, handler);
 }

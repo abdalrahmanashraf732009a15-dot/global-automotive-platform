@@ -16119,3 +16119,71 @@ details > summary {
   min-height: 44px;
   min-width: 44px;
 }
+
+/* =====================================================================
+ * Batch 12 (home-ar-1440 screenshot): the studio button was clipped
+ * 73px past the left edge and the hero title still took three lines.
+ * Measured, not eyeballed: at 1440 the home wrap gives the header
+ * 1056px of content, and brand 244 + nav 669 + tools 376 + gaps
+ * needed 1321px. Last on purpose, like the layers above it.
+ * ===================================================================== */
+
+/* ---- Brand lockup: the descriptor's flex-basis:100% plus its 42px
+   margin inside a width:max-content lock inflated the lockup to
+   244px (202px tag row + margin) although the mark, word and tag
+   only need 118px. A two-column grid puts the tag under the word
+   at its natural width, which is where it already rendered. ---- */
+.brand-lock {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 9px;
+  row-gap: 1px;
+  width: max-content;
+}
+.brand .brand-tag {
+  grid-column: 2;
+  flex-basis: auto;
+  margin-inline-start: 0;
+}
+
+/* ---- Header fit above the tablet band: with the lockup at its
+   natural 118px the bar was still ~139px too wide at 1440 (and the
+   login/studio pair returns above 1180px, where the content box is
+   at its narrowest). Tighter gaps, link padding and link size close
+   it with ~40px to spare; every target stays 44px tall. At 1024 and
+   below the existing tablet rules already fit, so they are left
+   alone. ---- */
+@media (min-width: 1025px) {
+  .top .inner {
+    gap: 10px;
+  }
+  .links {
+    gap: 10px;
+  }
+  .links a {
+    font-size: 14px;
+    padding-inline: 7px;
+    min-height: 44px;
+  }
+  .top-tools {
+    gap: 8px;
+  }
+  .top .top-btn {
+    padding-inline: 13px;
+    min-height: 44px;
+  }
+}
+
+/* ---- Home hero title, two lines for real. Word widths measured in
+   the self-hosted faces: the Arabic title's best two-line break
+   needs 695px at 48px, but the copy column is 680px, so balance
+   wrapping fell back to three lines. At 44px the same break needs
+   639px (591 + 639), inside the column with room to spare; English
+   needs 453px. On a phone the Arabic break needs 14.5px of width
+   per 1px of font, so 5.9vw keeps it inside the 358px column at
+   390 (331px) and the 288px column at 320 (281px at the 19px
+   floor). ---- */
+.hero-copy h1 {
+  font-size: clamp(19px, 5.9vw, 44px);
+}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getAllVehicles } from '@/lib/catalog';
+import { getAllVehiclesResult } from '@/lib/catalog';
 import { CompareBoard } from '@/components/CompareBoard';
 import { displayState } from '@/lib/image-display-db';
 import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
@@ -56,10 +56,11 @@ export default async function Compare({
      car's figures when it is picked. Serializing every car's full row, as
      this page used to, sent the whole catalogue to compare at most four. */
   let catalogueUnavailable = false;
-  const vehicles = await getAllVehicles().catch(() => {
+  const catalogue = await getAllVehiclesResult().catch(() => {
     catalogueUnavailable = true;
-    return [];
+    return { items: [], total: 0, capped: false };
   });
+  const vehicles = catalogue.items;
   /* Two picker rows can read identically (same year, make, model and trim
      for two configurations). Only those rows carry the body/engine that
      tells them apart in the picker; every other row stays thin. The body
@@ -143,6 +144,14 @@ export default async function Compare({
       </nav>
       <h1>{t('title')}</h1>
       <p className="page-lede">{t('lede')}</p>
+      {catalogue.capped ? (
+        /* The picker holds only the first slice of the catalogue (the
+           list walk's cap): say how much of it is here instead of letting
+           every car past the cap look like it does not exist. */
+        <p className="sect-note" role="status">
+          {t('pickerCapped', { shown: vehicles.length, total: catalogue.total })}
+        </p>
+      ) : null}
       {catalogueUnavailable ? (
         <StateBlock
           kind="unavailable"

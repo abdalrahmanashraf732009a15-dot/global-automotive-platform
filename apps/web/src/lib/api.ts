@@ -177,11 +177,16 @@ export interface VehicleListResult {
 /** Every vehicle the API lists, paged at the endpoint's own limit of 100. The
  *  catalogue page prints all of them, so it asks for all of them instead of
  *  silently showing the first page. */
+/* The walk stops here even when the catalogue is larger: callers that
+   print the list must compare `items.length` with `total` and say so,
+   instead of presenting the first thousand as the whole catalogue. */
+export const LIST_ALL_VEHICLES_CAP = 1000;
+
 export async function listAllVehicles(): Promise<VehicleListResult> {
   const first = await listVehicles({ take: 100, skip: 0 });
   const items = [...first.items];
   let total = first.total;
-  while (items.length < total && items.length < 1000) {
+  while (items.length < total && items.length < LIST_ALL_VEHICLES_CAP) {
     const next = await listVehicles({ take: 100, skip: items.length });
     if (!next.items.length) break;
     items.push(...next.items);

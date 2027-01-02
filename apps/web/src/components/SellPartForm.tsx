@@ -80,6 +80,14 @@ export function SellPartForm({
   const [reviewFields, setReviewFields] = useState<Record<string, string>>({});
   const formRef = useRef<HTMLFormElement>(null);
   const done = state === 'review' || state === 'draft';
+  /* Synchronous submit lock: the disabled buttons only take effect after a
+     render, so a double click, an Enter keypress racing the click, or
+     draft-vs-review in the same tick could otherwise start two dealer+offer
+     submissions. The ref closes that window; it is released only when the
+     attempt ends without a created offer, so a created offer can never be
+     submitted twice from this form. */
+  const submittingRef = useRef(false);
+  const submittedRef = useRef(false);
 
   /** حذف صورة: an uploaded file is deleted from the server (owner-checked by
    *  the API) and its row cleared; an external URL is only cleared here. */
@@ -208,7 +216,20 @@ export function SellPartForm({
 
   async function submit(event: React.FormEvent<HTMLFormElement>, saveAsDraft: boolean) {
     event.preventDefault();
-    if (photoBusy !== null) return;
+    if (submittingRef.current || done || photoBusy !== null) return;
+    submittingRef.current = true;
+    try {
+      await submitOnce(event, saveAsDraft);
+    } finally {
+      /* A created offer (review/draft) keeps the lock for good; every other
+         outcome — validation refusal, API refusal, network failure — frees
+         the form to be corrected and sent again. The state check reads the
+         ref-side outcome submitOnce recorded, not the rendered state. */
+      if (!submittedRef.current) submittingRef.current = false;
+    }
+  }
+
+  async function submitOnce(event: React.FormEvent<HTMLFormElement>, saveAsDraft: boolean) {
     const form = new FormData(event.currentTarget);
     const get = (k: string) => String(form.get(k) ?? '').trim();
     if (
@@ -337,6 +358,7 @@ export function SellPartForm({
             : 'offer',
         );
       }
+      submittedRef.current = true;
       setState(saveAsDraft ? 'draft' : 'review');
     } catch (error) {
       setApiError(
@@ -346,6 +368,16 @@ export function SellPartForm({
       );
       setState('error');
     }
+  }
+
+  if (!types.length) {
+    /* No part types, no offer: filling the whole form against an empty
+       type select could only fail at submission. Say so up front. */
+    return (
+      <p role="alert" aria-live="assertive">
+        {t('typesUnavailable')}
+      </p>
+    );
   }
 
   return (
@@ -823,12 +855,20 @@ export function SellPartForm({
         </dl>
       </section>
       {step > 0 ? (
-        <button type="button" onClick={() => setStep(step - 1)}>
+        <button
+          type="button"
+          disabled={state === 'sending' || done}
+          onClick={() => setStep(step - 1)}
+        >
           {t('backStep')}
         </button>
       ) : null}
       {step < 2 ? (
-        <button type="button" onClick={goNext} disabled={photoBusy !== null}>
+        <button
+          type="button"
+          onClick={goNext}
+          disabled={photoBusy !== null || state === 'sending' || done}
+        >
           {t('nextStep')}
         </button>
       ) : null}

@@ -1918,7 +1918,9 @@
       "noMatch": {
         "title": "No workshops match these filters",
         "body": "Workshops are published in the directory, but none match your current search. Try loosening or clearing the filters."
-      }
+      },
+      "invalidFilter": "Unknown filter: {value}. No results until you reset.",
+      "serviceNoWorkshops": "No workshops are currently listed for {value}."
     },
     "dealers": {
       "title": "Dealers and showrooms",
@@ -2415,7 +2417,8 @@
     "garageCompareNote": "Saving a compared car to the garage is not available on this deployment.",
     "highlightHint": "Mark the rows where the selected vehicles differ",
     "byMaker": "By {make},",
-    "crumbHome": "Home"
+    "crumbHome": "Home",
+    "pickerCapped": "The picker shows the first {shown} of {total} cars in the catalogue."
   },
   "studioDemo": {
     "example": "Example data",
@@ -2989,7 +2992,9 @@
       "sellerPenalized": "The dealer account is currently suspended or banned",
       "dealerNotApproved": "The dealer account is not approved yet",
       "offerChanged": "The offer changed or expired before the action finished; refresh and try again"
-    }
+    },
+    "noPartTypesTitle": "No part types are available right now",
+    "noPartTypesBody": "You cannot create an offer until part types are available. Please try again later."
   },
   "vision": {
     "navParts": "Spare Parts",

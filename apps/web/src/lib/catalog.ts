@@ -203,6 +203,23 @@ export async function getAllVehicles(): Promise<VehicleSummary[]> {
 }
 
 /**
+ * The same walk, with the catalogue's own total beside it.
+ *
+ * `listAllVehicles` stops at a cap, so a page that offers the list as a
+ * picker over the whole catalogue must know when it is holding only the
+ * first slice: `capped` is that fact, for the page to state plainly
+ * instead of silently omitting every car past the cap.
+ */
+export async function getAllVehiclesResult(): Promise<{
+  items: VehicleSummary[];
+  total: number;
+  capped: boolean;
+}> {
+  const { items, total } = await listAllVehicles();
+  return { items, total, capped: total > items.length };
+}
+
+/**
  * One vehicle by id, or null when the catalogue has no such record.
  *
  * A 404 and a malformed id are both "no such car": the caller turns null into

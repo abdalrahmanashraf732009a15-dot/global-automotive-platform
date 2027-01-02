@@ -7,10 +7,10 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 test('home and compare degrade honestly when the catalogue API is unavailable', () => {
   const home = read('../src/app/[locale]/page.tsx');
   const compare = read('../src/app/[locale]/cars/compare/page.tsx');
-  assert.match(home, /catalogueUnavailable = true/);
+  assert.match(home, /catalogueUnavailable = vehiclesAnswer\.status === 'rejected'/);
   assert.match(home, /states\('unavailableTitle'\)/);
   assert.doesNotMatch(home, /const vehicles = await getAllVehicles\(\);/);
-  assert.match(compare, /getAllVehicles\(\)\.catch/);
+  assert.match(compare, /getAllVehiclesResult\(\)\.catch/);
   assert.match(compare, /states\('unavailableTitle'\)/);
 });
 

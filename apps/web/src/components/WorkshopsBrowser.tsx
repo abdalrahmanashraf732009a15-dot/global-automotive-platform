@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
@@ -9,10 +9,18 @@ import {
   BRANDS,
   PAGE_SIZE,
   PRESENT_SERVICES,
+  SERVICE_CATEGORIES,
   citiesOf,
-  type ServiceKey,
   type Workshop,
 } from '@/lib/workshops';
+import {
+  EMPTY_WORKSHOP_FILTERS,
+  parseWorkshopSearch,
+  workshopFiltersQuery,
+  type InvalidWorkshopFilter,
+  type ParsedWorkshopFilters,
+  type WorkshopFilters,
+} from '@/lib/workshop-filters';
 
 /**
  * The workshops directory: the reference's frame around the collected rows.
@@ -31,10 +39,13 @@ function pageWindow(current: number, pages: number): number[] {
 
 export function WorkshopsBrowser({
   workshops,
-  initialService,
+  initial,
 }: {
   workshops: Workshop[];
-  initialService?: string;
+  /* Parsed on the server from the address, so a shared filtered link (and
+     an unknown filter value in it) is in the first HTML, not after
+     hydration. */
+  initial: ParsedWorkshopFilters;
 }) {
   const t = useTranslations('pages.workshops');
   const locale = useLocale();
@@ -45,20 +56,56 @@ export function WorkshopsBrowser({
      does not exist. */
   const countryNames = useTranslations('country');
   const countryName = (code: string) => (countryNames.has(code) ? countryNames(code) : code);
-  const [city, setCity] = useState('');
-  const [brand, setBrand] = useState('');
-  const [query, setQuery] = useState('');
-  const [services, setServices] = useState<ServiceKey[]>(
-    initialService && (PRESENT_SERVICES as readonly string[]).includes(initialService)
-      ? [initialService as ServiceKey]
-      : [],
-  );
-  const [page, setPage] = useState(1);
+  const [filters, setFilters] = useState<WorkshopFilters>(initial.filters);
+  const [invalid, setInvalid] = useState<InvalidWorkshopFilter[]>(initial.invalid);
   const [mapNote, setMapNote] = useState(false);
+  const { city, brand, query, services, page } = filters;
 
   const cities = useMemo(() => citiesOf(workshops), [workshops]);
 
+  /* The filters live in the address: a filtered view can be shared, and
+     back returns to the previous filter set. Discrete choices push a
+     history entry; typing replaces it, so back is not one entry per
+     keystroke. Native history, not the router — the rows are already here,
+     and a router navigation would refetch the whole directory to narrow a
+     list the browser holds. */
+  const apply = (
+    next: WorkshopFilters,
+    mode: 'push' | 'replace' = 'push',
+    nextInvalid: InvalidWorkshopFilter[] = invalid,
+  ) => {
+    setFilters(next);
+    setInvalid(nextInvalid);
+    const qs = workshopFiltersQuery(next, nextInvalid);
+    const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    if (mode === 'push') window.history.pushState(null, '', url);
+    else window.history.replaceState(null, '', url);
+  };
+
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseWorkshopSearch(window.location.search, {
+        services: SERVICE_CATEGORIES,
+        cities,
+        brands: BRANDS,
+      });
+      setFilters(parsed.filters);
+      setInvalid(parsed.invalid);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [cities]);
+
+  /* A known category no published row carries has no checkbox in the rail,
+     so without this notice it would narrow the directory to nothing with
+     no visible reason and no way back but editing the address. */
+  const hiddenServices = services.filter((s) => !PRESENT_SERVICES.includes(s));
+
   const results = useMemo(() => {
+    /* An unknown filter value matches nothing, by name, until reset: the
+       alternative — dropping it and showing the whole directory — presents
+       an unfiltered list as if the shared filter had applied. */
+    if (invalid.length) return [];
     const q = foldSearchText(query);
     return workshops.filter((w) => {
       if (city && w.city !== city) return false;
@@ -81,19 +128,13 @@ export function WorkshopsBrowser({
       }
       return true;
     });
-  }, [workshops, city, brand, query, services]);
+  }, [workshops, city, brand, query, services, invalid]);
 
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const visible = results.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
-  const reset = () => {
-    setCity('');
-    setBrand('');
-    setQuery('');
-    setServices([]);
-    setPage(1);
-  };
+  const reset = () => apply(EMPTY_WORKSHOP_FILTERS, 'push', []);
 
   return (
     <>
@@ -101,17 +142,14 @@ export function WorkshopsBrowser({
         className="ws-filters"
         onSubmit={(e) => {
           e.preventDefault();
-          setPage(1);
+          if (page !== 1) apply({ ...filters, page: 1 });
         }}
       >
         <label className="ws-field">
           <span>{t('city')}</span>
           <select
             value={city}
-            onChange={(e) => {
-              setCity(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => apply({ ...filters, city: e.target.value, page: 1 })}
           >
             <option value="">{t('anyCity')}</option>
             {cities.map((c) => (
@@ -125,10 +163,7 @@ export function WorkshopsBrowser({
           <span>{t('brand')}</span>
           <select
             value={brand}
-            onChange={(e) => {
-              setBrand(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => apply({ ...filters, brand: e.target.value, page: 1 })}
           >
             <option value="">{t('anyBrand')}</option>
             {BRANDS.map((b) => (
@@ -143,10 +178,7 @@ export function WorkshopsBrowser({
           <input
             type="search"
             value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => apply({ ...filters, query: e.target.value, page: 1 }, 'replace')}
             placeholder={t('searchPlaceholder')}
           />
         </label>
@@ -165,6 +197,21 @@ export function WorkshopsBrowser({
           {t('viewOnMap')}
         </button>
       </form>
+      {invalid.length || hiddenServices.length ? (
+        <p className="ws-note" role="alert">
+          {invalid.map((entry) => (
+            <span key={`${entry.field}-${entry.value}`}>
+              {t('invalidFilter', { value: entry.value })}{' '}
+            </span>
+          ))}
+          {hiddenServices.map((s) => (
+            <span key={s}>{t('serviceNoWorkshops', { value: t(`service.${s}`) })} </span>
+          ))}
+          <button type="button" className="ws-reset" onClick={reset}>
+            {t('reset')}
+          </button>
+        </p>
+      ) : null}
       {mapNote ? (
         <ul className="ws-note">
           {visible
@@ -199,12 +246,15 @@ export function WorkshopsBrowser({
                 <input
                   type="checkbox"
                   checked={services.includes(s)}
-                  onChange={() => {
-                    setServices((list) =>
-                      list.includes(s) ? list.filter((v) => v !== s) : [...list, s],
-                    );
-                    setPage(1);
-                  }}
+                  onChange={() =>
+                    apply({
+                      ...filters,
+                      services: services.includes(s)
+                        ? services.filter((v) => v !== s)
+                        : [...services, s],
+                      page: 1,
+                    })
+                  }
                 />
                 <span>{t(`service.${s}`)}</span>
               </label>
@@ -301,7 +351,7 @@ export function WorkshopsBrowser({
                 type="button"
                 className="btn ghost"
                 disabled={current === 1}
-                onClick={() => setPage(current - 1)}
+                onClick={() => apply({ ...filters, page: current - 1 })}
               >
                 {t('previous')}
               </button>
@@ -313,7 +363,7 @@ export function WorkshopsBrowser({
                       type="button"
                       className={n === current ? 'ws-page ws-page-on' : 'ws-page'}
                       aria-current={n === current ? 'page' : undefined}
-                      onClick={() => setPage(n)}
+                      onClick={() => apply({ ...filters, page: n })}
                     >
                       {n}
                     </button>
@@ -324,7 +374,7 @@ export function WorkshopsBrowser({
                 type="button"
                 className="btn ghost"
                 disabled={current === pages}
-                onClick={() => setPage(current + 1)}
+                onClick={() => apply({ ...filters, page: current + 1 })}
               >
                 {t('next')}
               </button>

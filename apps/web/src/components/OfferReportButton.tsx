@@ -118,7 +118,11 @@ export function OfferReportButton({
         className="btn ghost"
         aria-expanded={open}
         aria-controls={formId}
+        disabled={busy}
         onClick={() => {
+          /* Closing mid-send would hide the outcome of a report that is
+             already on its way; the form stays until it answers. */
+          if (busy) return;
           setOpen(!open);
           setError(null);
         }}
@@ -146,6 +150,7 @@ export function OfferReportButton({
             id={`${formId}-category`}
             value={category}
             required
+            disabled={busy}
             onChange={(e) => setCategory(e.target.value)}
           >
             <option value="">{labels.categoryPlaceholder}</option>
@@ -160,6 +165,7 @@ export function OfferReportButton({
             id={`${formId}-reason`}
             value={reason}
             required
+            disabled={busy}
             rows={4}
             maxLength={OFFER_REPORT_REASON_MAX}
             placeholder={labels.reasonPlaceholder}

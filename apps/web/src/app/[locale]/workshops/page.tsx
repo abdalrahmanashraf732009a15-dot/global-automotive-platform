@@ -5,7 +5,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { WorkshopsBrowser } from '@/components/WorkshopsBrowser';
 import { FEATURES } from '@/lib/features';
-import { WORKSHOPS } from '@/lib/workshops';
+import { BRANDS, SERVICE_CATEGORIES, WORKSHOPS, citiesOf } from '@/lib/workshops';
+import { parseWorkshopFilters } from '@/lib/workshop-filters';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,7 +47,11 @@ export default async function Page({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
-  const serviceParam = (await searchParams).service;
+  const initial = parseWorkshopFilters(await searchParams, {
+    services: SERVICE_CATEGORIES,
+    cities: citiesOf(WORKSHOPS),
+    brands: BRANDS,
+  });
   if (!FEATURES.WORKSHOPS) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('pages.workshops');
@@ -62,10 +67,7 @@ export default async function Page({
       <h1>{t('title')}</h1>
       <p className="lead">{t('lead')}</p>
 
-      <WorkshopsBrowser
-        workshops={WORKSHOPS}
-        initialService={typeof serviceParam === 'string' ? serviceParam : undefined}
-      />
+      <WorkshopsBrowser workshops={WORKSHOPS} initial={initial} />
     </PageShell>
   );
 }

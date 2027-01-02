@@ -52,6 +52,26 @@ export default async function SellPartPage({ params }: { params: Promise<{ local
       </PageShell>
     );
   }
+  if (!types.length) {
+    /* An empty type list is not a form with nothing to choose: without a
+       type no offer can be created, so the page says so instead of
+       collecting a full submission that can only be refused. */
+    return (
+      <PageShell>
+        <h1>{t('sellTitle')}</h1>
+        <StateBlock
+          kind="empty"
+          title={t('noPartTypesTitle')}
+          body={t('noPartTypesBody')}
+          actions={
+            <Link className="btn primary" href={`/${locale}/parts/sell`}>
+              {states('retry')}
+            </Link>
+          }
+        />
+      </PageShell>
+    );
+  }
   return (
     <PageShell>
       <h1>{t('sellTitle')}</h1>

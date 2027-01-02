@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   penaltyStatus,
@@ -55,18 +55,24 @@ export interface MyPenaltiesLabels {
  */
 export function MyPenalties({ locale, labels }: { locale: string; labels: MyPenaltiesLabels }) {
   const [state, setState] = useState<State>({ kind: 'loading' });
+  /* Bumped on session loss: a load already in flight then belongs to
+     the old session and must not resurrect the cleared list. */
+  const sessionGen = useRef(0);
 
   const load = useCallback(async () => {
+    const gen = sessionGen.current;
     setState({ kind: 'loading' });
     try {
       const res = await fetch('/api/moderation/me/penalties');
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) return setState({ kind: 'signed-out' });
       if (res.status === 403) return setState({ kind: 'forbidden' });
       if (!res.ok) return setState({ kind: 'error' });
       const items = (await res.json()) as MyPenalty[];
+      if (gen !== sessionGen.current) return;
       setState({ kind: 'ready', items: Array.isArray(items) ? items : [] });
     } catch {
-      setState({ kind: 'error' });
+      if (gen === sessionGen.current) setState({ kind: 'error' });
     }
   }, []);
 
@@ -76,7 +82,14 @@ export function MyPenalties({ locale, labels }: { locale: string; labels: MyPena
 
   /* Penalties are personal: sign-out or a lost session anywhere on the
      page drops the loaded list instead of leaving it on screen. */
-  useEffect(() => onSessionLost(() => setState({ kind: 'signed-out' })), []);
+  useEffect(
+    () =>
+      onSessionLost(() => {
+        sessionGen.current++;
+        setState({ kind: 'signed-out' });
+      }),
+    [],
+  );
 
   const fmt = (iso: string) => new Date(iso).toLocaleString(locale);
 

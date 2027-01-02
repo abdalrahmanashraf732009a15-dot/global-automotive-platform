@@ -40,6 +40,7 @@ export function SignInCard({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     const errors: { email?: string; password?: string } = {};
     if (!email.trim()) errors.email = t('emailRequired');
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = t('emailInvalid');
@@ -59,13 +60,16 @@ export function SignInCard({
       });
       if (!res.ok) {
         setError(res.status === 429 ? t('limited') : t('failed'));
+        setBusy(false);
         return;
       }
+      /* Success: busy stays on until this page is left. Re-enabling the
+         button while the navigation is still in flight let a second
+         press submit the same credentials again. */
       router.push(safeNext(new URLSearchParams(window.location.search).get('next'), locale));
       router.refresh();
     } catch {
       setError(t('failed'));
-    } finally {
       setBusy(false);
     }
   }

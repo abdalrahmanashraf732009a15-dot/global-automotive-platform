@@ -1,12 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
 import { foldSearchText } from '@/lib/search-fold';
 import { offerErrorKey, offerRefusalDetails } from '@/lib/offer-errors';
+import { announceSessionLost, onSessionLost } from './session-state';
 
 interface MyOffer {
   id: string;
@@ -61,11 +62,34 @@ export function MyPartOffers() {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('expiry');
   const [page, setPage] = useState(1);
+  /* Bumped on session loss so a load/action already in flight cannot
+     resurrect this dealer's offers after they were cleared. */
+  const sessionGen = useRef(0);
+
+  /* The dealer's own offers are personal: sign-out or a lost session
+     (here or in another tab) drops the list and lands on the sign-in
+     state instead of leaving the offers on screen. */
+  useEffect(
+    () =>
+      onSessionLost(() => {
+        sessionGen.current++;
+        setOffers(null);
+        setNotice(null);
+        setError(null);
+        setBusyId(null);
+        setBusyPhoto(null);
+        setLoadState('signed-out');
+      }),
+    [],
+  );
 
   const load = useCallback(async () => {
+    const gen = sessionGen.current;
     try {
       const res = await fetch('/api/part-offers/my-offers');
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) {
+        setOffers(null);
         setLoadState('signed-out');
         return;
       }
@@ -73,10 +97,12 @@ export function MyPartOffers() {
         setLoadState('error');
         return;
       }
-      setOffers((await res.json()) as MyOffer[]);
+      const rows = (await res.json()) as MyOffer[];
+      if (gen !== sessionGen.current) return;
+      setOffers(rows);
       setLoadState('ready');
     } catch {
-      setLoadState('error');
+      if (gen === sessionGen.current) setLoadState('error');
     }
   }, []);
 
@@ -86,6 +112,7 @@ export function MyPartOffers() {
 
   async function act(offer: MyOffer, action: Action) {
     if (action === 'sold' && !window.confirm(t('soldConfirm'))) return;
+    const gen = sessionGen.current;
     setBusyId(offer.id);
     setNotice(null);
     setError(null);
@@ -94,6 +121,10 @@ export function MyPartOffers() {
         method: 'POST',
         headers: { 'X-Requested-With': 'XMLHttpRequest' },
       });
+      if (res.status === 401) {
+        announceSessionLost();
+        return;
+      }
       if (!res.ok) {
         /* The API names what is missing (INCOMPLETE_OFFER details); a
            generic sign-in message sends the dealer hunting blind. */
@@ -109,12 +140,13 @@ export function MyPartOffers() {
         );
         return;
       }
+      if (gen !== sessionGen.current) return;
       if (action === 'submit') setNotice(t('submitted'));
       if (action === 'confirm-availability') setNotice(t('confirmDone'));
       if (action === 'sold') setNotice(t('soldDone'));
       await load();
     } catch {
-      setError(t('actionError'));
+      if (gen === sessionGen.current) setError(t('actionError'));
     } finally {
       setBusyId(null);
     }
@@ -126,6 +158,7 @@ export function MyPartOffers() {
     const ref = uploadedPhotoRef(url);
     if (!ref || busyPhoto) return;
     if (!window.confirm(t('deletePhotoConfirm'))) return;
+    const gen = sessionGen.current;
     setBusyPhoto(url);
     setNotice(null);
     setError(null);
@@ -134,11 +167,16 @@ export function MyPartOffers() {
         method: 'DELETE',
         headers: { 'X-Requested-With': 'XMLHttpRequest' },
       });
+      if (res.status === 401) {
+        announceSessionLost();
+        return;
+      }
       if (!res.ok) throw new Error('delete');
+      if (gen !== sessionGen.current) return;
       setNotice(t('photoDeleted'));
       await load();
     } catch {
-      setError(t('photoDeleteError'));
+      if (gen === sessionGen.current) setError(t('photoDeleteError'));
     } finally {
       setBusyPhoto(null);
     }

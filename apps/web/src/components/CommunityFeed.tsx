@@ -2,7 +2,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { foldSearchText } from '@/lib/search-fold';
-import { COMMUNITY_DRAFT_KEY, onSessionLost, onSignedOut } from './session-state';
+import {
+  COMMUNITY_DRAFT_KEY,
+  announceSessionLost,
+  onSessionLost,
+  onSignedOut,
+} from './session-state';
 
 export type CommunityLabels = Record<string, string | undefined>;
 
@@ -37,6 +42,23 @@ type ApiComment = {
 };
 
 const DRAFT_KEY = COMMUNITY_DRAFT_KEY;
+/* The viewer's own marks on a row belong to the session that loaded it;
+   once that session is gone they come off the row itself, not just out
+   of the side Sets — the API fields alone kept the delete button and
+   liked/saved/reported states on screen after sign-out. */
+function stripPostViewer(post: ApiPost): ApiPost {
+  return {
+    ...post,
+    viewer_mine: undefined,
+    viewer_liked: undefined,
+    viewer_saved: undefined,
+    viewer_reported: undefined,
+  };
+}
+function stripCommentViewer(comment: ApiComment): ApiComment {
+  return { ...comment, viewer_mine: undefined };
+}
+
 const MAX_CHARS = 2000;
 const MAX_IMAGE = 10 * 1024 * 1024;
 const WRITE_HEADERS = {
@@ -132,7 +154,23 @@ export function CommunityFeed({
   const [query, setQuery] = useState('');
   const [publishing, setPublishing] = useState(false);
   const [draftState, setDraftState] = useState<'restored' | 'saved' | 'failed' | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
+  /* Busy is per post AND per action (`${postId}:${action}`): liking one
+     post must not freeze every other post's buttons, and the ref mirror
+     makes the guard hold against a double press before re-render. */
+  const [busyKeys, setBusyKeys] = useState<ReadonlySet<string>>(new Set());
+  const busyKeysRef = useRef<Set<string>>(new Set());
+  const beginBusy = (postId: string, action: string): boolean => {
+    const key = `${postId}:${action}`;
+    if (busyKeysRef.current.has(key)) return false;
+    busyKeysRef.current.add(key);
+    setBusyKeys(new Set(busyKeysRef.current));
+    return true;
+  };
+  const endBusy = (postId: string, action: string) => {
+    busyKeysRef.current.delete(`${postId}:${action}`);
+    setBusyKeys(new Set(busyKeysRef.current));
+  };
+  const isBusy = (postId: string, action: string) => busyKeys.has(`${postId}:${action}`);
   const [myPostIds, setMyPostIds] = useState<ReadonlySet<string>>(new Set());
   const [likedIds, setLikedIds] = useState<ReadonlySet<string>>(new Set());
   const [savedIds, setSavedIds] = useState<ReadonlySet<string>>(new Set());
@@ -157,6 +195,10 @@ export function CommunityFeed({
      visitor already replaced (designs 08/09). */
   const feedSeq = useRef(0);
   const fileSeq = useRef(0);
+  /* Bumped when the session is lost: a feed/comments response that was
+     already in flight then carries the old viewer's fields, and must be
+     stripped on arrival instead of resurrecting mine/liked/saved. */
+  const sessionGen = useRef(0);
   /* Alt restored from a draft described a photo the draft cannot carry:
      the first photo picked after restore must not inherit it. Editing
      the alt field makes it this session's own text again. */
@@ -178,6 +220,7 @@ export function CommunityFeed({
   const load = useCallback(
     async (nextSort: 'new' | 'top') => {
       const seq = ++feedSeq.current;
+      const gen = sessionGen.current;
       setLoading(true);
       try {
         if (postId) {
@@ -191,7 +234,7 @@ export function CommunityFeed({
           }
           if (!res.ok) throw new Error(`post ${res.status}`);
           const row = (await res.json()) as ApiPost;
-          setPosts([row]);
+          setPosts([gen === sessionGen.current ? row : stripPostViewer(row)]);
           setHasMore(false);
           setPostNotFound(false);
           setLoadError(false);
@@ -205,7 +248,8 @@ export function CommunityFeed({
         if (seq !== feedSeq.current) return;
         if (!res.ok) throw new Error(`feed ${res.status}`);
         const data = (await res.json()) as { items?: ApiPost[]; hasMore?: boolean } | ApiPost[];
-        const rows = Array.isArray(data) ? data : (data.items ?? []);
+        const loaded = Array.isArray(data) ? data : (data.items ?? []);
+        const rows = gen === sessionGen.current ? loaded : loaded.map(stripPostViewer);
         setPosts(rows);
         setHasMore(!Array.isArray(data) && Boolean(data.hasMore));
         setLoadError(false);
@@ -227,6 +271,7 @@ export function CommunityFeed({
     /* Capture, do not advance: a sort change starts a load that advances
        the sequence and thereby invalidates this page request. */
     const seq = feedSeq.current;
+    const gen = sessionGen.current;
     setLoadingMore(true);
     try {
       const offset = (posts ?? []).length;
@@ -236,7 +281,8 @@ export function CommunityFeed({
       if (seq !== feedSeq.current) return;
       if (!res.ok) throw new Error(`feed ${res.status}`);
       const data = (await res.json()) as { items?: ApiPost[]; hasMore?: boolean };
-      const rows = data.items ?? [];
+      const loaded = data.items ?? [];
+      const rows = gen === sessionGen.current ? loaded : loaded.map(stripPostViewer);
       setPosts((prev) => {
         const seen = new Set((prev ?? []).map((p) => p.id));
         return [...(prev ?? []), ...rows.filter((r) => !seen.has(r.id))];
@@ -330,10 +376,20 @@ export function CommunityFeed({
   useEffect(
     () =>
       onSessionLost(() => {
+        /* Invalidate in-flight responses first, then strip the viewer
+           fields off the rows already on screen (posts and comments)
+           as well as the side Sets that tracked this session's acts. */
+        sessionGen.current++;
         setMyPostIds(new Set());
         setLikedIds(new Set());
         setSavedIds(new Set());
         setReportedIds(new Set());
+        setPosts((prev) => (prev ? prev.map(stripPostViewer) : prev));
+        setComments((prev) =>
+          Object.fromEntries(
+            Object.entries(prev).map(([postId, rows]) => [postId, rows.map(stripCommentViewer)]),
+          ),
+        );
       }),
     [],
   );
@@ -373,6 +429,12 @@ export function CommunityFeed({
    *  honest failure. Returns true when the caller should stop. */
   function writeFailed(status: number, postId: string | null = null): boolean {
     if (status === 401) {
+      /* The session is gone, not just this write: announce it so the
+         viewer state here and every other surface on the page (and in
+         other tabs) clears, instead of only showing a sign-in prompt
+         over the old viewer's marks. The draft is kept (this is an
+         expiry, not an explicit sign-out). */
+      announceSessionLost();
       setAuthNeeded(true, postId);
       setError(null);
     } else {
@@ -385,6 +447,7 @@ export function CommunityFeed({
   async function publish() {
     const body = text.trim();
     if (!body || publishing) return;
+    const gen = sessionGen.current;
     setPublishing(true);
     setError(null);
     setNotice(null);
@@ -436,9 +499,10 @@ export function CommunityFeed({
         status?: string;
         heldForReview?: boolean;
       };
-      setAuthNeeded(false);
+      const viewerCurrent = gen === sessionGen.current;
+      if (viewerCurrent) setAuthNeeded(false);
       if (row.id && row.status !== 'held' && !row.heldForReview) {
-        setMyPostIds((prev) => new Set(prev).add(row.id as string));
+        if (viewerCurrent) setMyPostIds((prev) => new Set(prev).add(row.id as string));
         const created: ApiPost = {
           id: row.id,
           body: row.body ?? body,
@@ -447,10 +511,10 @@ export function CommunityFeed({
           created_at: row.created_at ?? new Date().toISOString(),
           like_count: row.like_count ?? 0,
           comment_count: row.comment_count ?? 0,
-          viewer_mine: viewerEnabled ? true : undefined,
-          viewer_liked: viewerEnabled ? false : undefined,
-          viewer_saved: viewerEnabled ? false : undefined,
-          viewer_reported: viewerEnabled ? false : undefined,
+          viewer_mine: viewerCurrent && viewerEnabled ? true : undefined,
+          viewer_liked: viewerCurrent && viewerEnabled ? false : undefined,
+          viewer_saved: viewerCurrent && viewerEnabled ? false : undefined,
+          viewer_reported: viewerCurrent && viewerEnabled ? false : undefined,
         };
         setPosts((prev) => [created, ...(prev ?? []).filter((p) => p.id !== created.id)]);
       } else {
@@ -479,7 +543,7 @@ export function CommunityFeed({
   }
 
   async function act(post: ApiPost, action: 'like' | 'save' | 'delete') {
-    if (busyId) return;
+    const gen = sessionGen.current;
     const wasLiked = likedIds.has(post.id) || Boolean(viewerEnabled && post.viewer_liked);
     const wasSaved = savedIds.has(post.id) || Boolean(viewerEnabled && post.viewer_saved);
     /* One-way while the viewer surface is closed; a real toggle while open. */
@@ -487,7 +551,7 @@ export function CommunityFeed({
     if (action === 'save' && wasSaved && !viewerEnabled) return;
     const undo =
       viewerEnabled && ((action === 'like' && wasLiked) || (action === 'save' && wasSaved));
-    setBusyId(post.id);
+    if (!beginBusy(post.id, action)) return;
     setError(null);
     try {
       const res =
@@ -515,40 +579,48 @@ export function CommunityFeed({
         setPosts((prev) => (prev ?? []).filter((p) => p.id !== post.id));
       } else if (action === 'like') {
         const data = (await res.json().catch(() => ({}))) as { likeCount?: number };
-        setLikedIds((prev) => {
-          const next = new Set(prev);
-          if (undo) next.delete(post.id);
-          else next.add(post.id);
-          return next;
-        });
+        /* Session lost mid-flight: the count is public and still
+           updates, but the viewer's own mark must not come back. */
+        const viewerCurrent = gen === sessionGen.current;
+        if (viewerCurrent)
+          setLikedIds((prev) => {
+            const next = new Set(prev);
+            if (undo) next.delete(post.id);
+            else next.add(post.id);
+            return next;
+          });
         setPosts((prev) =>
           (prev ?? []).map((p) =>
             p.id === post.id
               ? {
                   ...p,
                   like_count: data.likeCount ?? p.like_count + (undo ? -1 : 1),
-                  viewer_liked: viewerEnabled ? !undo : p.viewer_liked,
+                  viewer_liked: viewerCurrent && viewerEnabled ? !undo : p.viewer_liked,
                 }
               : p,
           ),
         );
       } else {
-        setSavedIds((prev) => {
-          const next = new Set(prev);
-          if (undo) next.delete(post.id);
-          else next.add(post.id);
-          return next;
-        });
+        const viewerCurrent = gen === sessionGen.current;
+        if (viewerCurrent)
+          setSavedIds((prev) => {
+            const next = new Set(prev);
+            if (undo) next.delete(post.id);
+            else next.add(post.id);
+            return next;
+          });
         setPosts((prev) =>
           (prev ?? []).map((p) =>
-            p.id === post.id ? { ...p, viewer_saved: viewerEnabled ? !undo : p.viewer_saved } : p,
+            p.id === post.id
+              ? { ...p, viewer_saved: viewerCurrent && viewerEnabled ? !undo : p.viewer_saved }
+              : p,
           ),
         );
       }
     } catch {
       setError(L.communityActionError ?? null, post.id);
     } finally {
-      setBusyId(null);
+      endBusy(post.id, action);
     }
   }
 
@@ -557,9 +629,9 @@ export function CommunityFeed({
    *  post renders as text only. Confirm first; failure is shown, not hidden. */
   async function deletePhoto(post: ApiPost) {
     const ref = uploadedPhotoRef(post.image_url);
-    if (!ref || busyId || !L.communityDeletePhoto) return;
+    if (!ref || !L.communityDeletePhoto) return;
     if (L.communityDeletePhotoConfirm && !window.confirm(L.communityDeletePhotoConfirm)) return;
-    setBusyId(post.id);
+    if (!beginBusy(post.id, 'delete-photo')) return;
     setError(null);
     setNotice(null);
     try {
@@ -568,7 +640,10 @@ export function CommunityFeed({
         headers: { 'X-Requested-With': 'XMLHttpRequest' },
       });
       if (!res.ok) {
-        if (res.status === 401) setAuthNeeded(true, post.id);
+        if (res.status === 401) {
+          announceSessionLost();
+          setAuthNeeded(true, post.id);
+        }
         setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null, post.id);
         return;
       }
@@ -581,7 +656,7 @@ export function CommunityFeed({
     } catch {
       setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null, post.id);
     } finally {
-      setBusyId(null);
+      endBusy(post.id, 'delete-photo');
     }
   }
 
@@ -599,6 +674,7 @@ export function CommunityFeed({
     /* Sequence guard per post: closing and reopening during a load
        starts a second request, and the slower one's failure must not
        hide the list the faster one already loaded. */
+    const gen = sessionGen.current;
     const seq = (commentsSeq.current.get(post.id) ?? 0) + 1;
     commentsSeq.current.set(post.id, seq);
     const current = () => commentsSeq.current.get(post.id) === seq;
@@ -612,7 +688,11 @@ export function CommunityFeed({
       if (!res.ok) throw new Error(`comments ${res.status}`);
       const rows = (await res.json()) as ApiComment[];
       if (!current()) return;
-      setComments((prev) => ({ ...prev, [post.id]: Array.isArray(rows) ? rows : [] }));
+      const safeRows = Array.isArray(rows) ? rows : [];
+      setComments((prev) => ({
+        ...prev,
+        [post.id]: gen === sessionGen.current ? safeRows : safeRows.map(stripCommentViewer),
+      }));
     } catch {
       if (current()) setCommentsError(post.id);
     } finally {
@@ -622,8 +702,8 @@ export function CommunityFeed({
 
   async function submitComment(post: ApiPost) {
     const body = (commentTexts[post.id] ?? '').trim();
-    if (!body || busyId) return;
-    setBusyId(post.id);
+    if (!body || !beginBusy(post.id, 'comment')) return;
+    const gen = sessionGen.current;
     setError(null);
     try {
       const res = await fetch(`/api/community/posts/${post.id}/comments`, {
@@ -645,7 +725,10 @@ export function CommunityFeed({
       } else {
         setComments((prev) => ({
           ...prev,
-          [post.id]: [...(prev[post.id] ?? []), row],
+          [post.id]: [
+            ...(prev[post.id] ?? []),
+            gen === sessionGen.current ? row : stripCommentViewer(row),
+          ],
         }));
         setPosts((prev) =>
           (prev ?? []).map((p) =>
@@ -657,14 +740,14 @@ export function CommunityFeed({
     } catch {
       setError(L.communityActionError ?? null, post.id);
     } finally {
-      setBusyId(null);
+      endBusy(post.id, 'comment');
     }
   }
 
   async function submitReport(post: ApiPost) {
     const reason = reportReason.trim();
-    if (!reason || busyId) return;
-    setBusyId(post.id);
+    if (!reason || !beginBusy(post.id, 'report')) return;
+    const gen = sessionGen.current;
     setError(null);
     try {
       const res = await fetch(`/api/community/posts/${post.id}/report`, {
@@ -677,17 +760,19 @@ export function CommunityFeed({
         return;
       }
       setAuthNeeded(false);
-      setReportedIds((prev) => new Set(prev).add(post.id));
-      setPosts((prev) =>
-        (prev ?? []).map((p) => (p.id === post.id ? { ...p, viewer_reported: true } : p)),
-      );
+      if (gen === sessionGen.current) {
+        setReportedIds((prev) => new Set(prev).add(post.id));
+        setPosts((prev) =>
+          (prev ?? []).map((p) => (p.id === post.id ? { ...p, viewer_reported: true } : p)),
+        );
+      }
       setReportOpen(null);
       setReportReason('');
       if (L.communityReported) setNotice(L.communityReported, post.id);
     } catch {
       setError(L.communityActionError ?? null, post.id);
     } finally {
-      setBusyId(null);
+      endBusy(post.id, 'report');
     }
   }
 
@@ -1245,7 +1330,7 @@ export function CommunityFeed({
                           <button
                             type="button"
                             className="cm-post-delete"
-                            disabled={Boolean(busyId)}
+                            disabled={isBusy(post.id, 'delete-photo')}
                             onClick={() => void deletePhoto(post)}
                           >
                             {L.communityDeletePhoto}
@@ -1254,7 +1339,7 @@ export function CommunityFeed({
                         <button
                           type="button"
                           className="cm-post-delete"
-                          disabled={Boolean(busyId)}
+                          disabled={isBusy(post.id, 'delete')}
                           onClick={() => {
                             if (
                               !L.communityDeleteConfirm ||
@@ -1340,7 +1425,7 @@ export function CommunityFeed({
                       <button
                         type="submit"
                         className="btn primary"
-                        disabled={!reportReason.trim() || Boolean(busyId)}
+                        disabled={!reportReason.trim() || isBusy(post.id, 'report')}
                       >
                         {L.communitySend}
                       </button>
@@ -1352,7 +1437,7 @@ export function CommunityFeed({
                       type="button"
                       aria-pressed={liked}
                       className={liked ? 'is-on' : ''}
-                      disabled={Boolean(busyId) || (liked && !viewerEnabled)}
+                      disabled={isBusy(post.id, 'like') || (liked && !viewerEnabled)}
                       onClick={() => void act(post, 'like')}
                     >
                       {L.communityLike}
@@ -1377,7 +1462,7 @@ export function CommunityFeed({
                         type="button"
                         aria-pressed={saved}
                         className={saved ? 'is-on' : ''}
-                        disabled={Boolean(busyId)}
+                        disabled={isBusy(post.id, 'save')}
                         onClick={() => void act(post, 'save')}
                       >
                         {saved ? L.communitySaved : L.communitySave}
@@ -1480,7 +1565,9 @@ export function CommunityFeed({
                         <button
                           type="submit"
                           className="btn primary"
-                          disabled={!(commentTexts[post.id] ?? '').trim() || Boolean(busyId)}
+                          disabled={
+                            !(commentTexts[post.id] ?? '').trim() || isBusy(post.id, 'comment')
+                          }
                         >
                           {L.communitySend}
                         </button>

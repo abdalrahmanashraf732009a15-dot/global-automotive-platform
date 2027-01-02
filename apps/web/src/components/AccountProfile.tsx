@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { announceSessionLost, onSessionLost } from './session-state';
 
 export type AccountProfileLabels = Record<string, string>;
@@ -52,6 +52,10 @@ export function AccountProfile({
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /* Bumped whenever the profile is cleared: a load/save already in
+     flight then belongs to the old session and must not resurrect the
+     personal fields after the clear. */
+  const sessionGen = useRef(0);
 
   const apply = useCallback(
     (p: Profile) => {
@@ -70,6 +74,8 @@ export function AccountProfile({
   /* Personal data must not outlive the session: sign-out (or a 401
      anywhere on the page) drops the loaded profile and every field. */
   const clear = useCallback(() => {
+    sessionGen.current++;
+    setBusy(false);
     setProfile(null);
     setDisplayName('');
     setHandle('');
@@ -86,16 +92,20 @@ export function AccountProfile({
   useEffect(() => onSessionLost(clear), [clear]);
 
   const load = useCallback(async () => {
+    const gen = sessionGen.current;
     setState('loading');
     try {
       const res = await fetch('/api/account/profile', { cache: 'no-store' });
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) return clear();
       if (res.status === 403) return setState('forbidden');
       if (!res.ok) return setState('error');
-      apply((await res.json()) as Profile);
+      const body = (await res.json()) as Profile;
+      if (gen !== sessionGen.current) return;
+      apply(body);
       setState('ready');
     } catch {
-      setState('error');
+      if (gen === sessionGen.current) setState('error');
     }
   }, [apply, clear]);
 
@@ -105,6 +115,7 @@ export function AccountProfile({
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    const gen = sessionGen.current;
     setBusy(true);
     setNotice(null);
     setError(null);
@@ -122,6 +133,7 @@ export function AccountProfile({
           localeCode,
         }),
       });
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) {
         /* The session died under the form: clear everything personal and
            tell the rest of the page, instead of showing a save error
@@ -130,6 +142,7 @@ export function AccountProfile({
         return;
       }
       const data = (await res.json().catch(() => ({}))) as Profile & { code?: string };
+      if (gen !== sessionGen.current) return;
       if (!res.ok) {
         setError(
           data.code === 'HANDLE_TAKEN'
@@ -143,9 +156,9 @@ export function AccountProfile({
       apply(data);
       setNotice(L.profileSaved);
     } catch {
-      setError(L.profileSaveError);
+      if (gen === sessionGen.current) setError(L.profileSaveError);
     } finally {
-      setBusy(false);
+      if (gen === sessionGen.current) setBusy(false);
     }
   }
 

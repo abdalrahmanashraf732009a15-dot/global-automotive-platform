@@ -1,12 +1,21 @@
 'use client';
 
 /**
- * One same-tab signal for "the session is gone", so every account surface
- * that loaded personal data on mount (profile, penalties, garage,
- * community viewer state) clears it the moment sign-out happens or a
+ * One signal for "the session is gone", so every account surface that
+ * loaded personal data on mount (profile, penalties, garage, community
+ * viewer state, admin queues) clears it the moment sign-out happens or a
  * request comes back 401 — router.refresh() alone never remounts those
  * client components, so without this their state stayed on screen after
  * sign-out.
+ *
+ * The signal also crosses tabs: a sign-out (or a 401) in one tab clears
+ * the personal state still on screen in every other tab of this origin,
+ * instead of leaving it visible until that tab happens to refetch.
+ * BroadcastChannel carries it where available; a localStorage write (the
+ * `storage` event fires in every tab except the writer) is the fallback
+ * for browsers without it. Both transports carry the same nonce, so a
+ * tab that receives the signal twice acts on it once, and the tab that
+ * announced it never re-acts on its own echo.
  *
  * An explicit sign-out also deletes the community draft from
  * localStorage: the draft belongs to the account that wrote it and must
@@ -18,29 +27,133 @@ export const COMMUNITY_DRAFT_KEY = 'vision.community.draft.v1';
 
 const SESSION_LOST_EVENT = 'vision:session-lost';
 const SIGNED_OUT_EVENT = 'vision:signed-out';
+const CHANNEL_NAME = 'vision:session';
+/* Only a type + nonce + timestamp ever lands here — no personal data. */
+const STORAGE_SIGNAL_KEY = 'vision:session-signal';
 
-export function announceSessionLost(): void {
+type SignalType = 'session-lost' | 'signed-out';
+type Signal = { type: SignalType; nonce: string };
+
+let channel: BroadcastChannel | null = null;
+let bridgeInstalled = false;
+/* Nonces this tab already acted on (its own announcements included), so
+   the BroadcastChannel + storage double delivery fires handlers once.
+   Bounded: only the most recent few signals can still be in flight. */
+const seenNonces: string[] = [];
+
+function rememberNonce(nonce: string): boolean {
+  if (seenNonces.includes(nonce)) return false;
+  seenNonces.push(nonce);
+  if (seenNonces.length > 16) seenNonces.splice(0, seenNonces.length - 16);
+  return true;
+}
+
+function newNonce(): string {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+}
+
+function isSignal(value: unknown): value is Signal {
+  if (!value || typeof value !== 'object') return false;
+  const signal = value as Partial<Signal>;
+  return (
+    (signal.type === 'session-lost' || signal.type === 'signed-out') &&
+    typeof signal.nonce === 'string'
+  );
+}
+
+/** Fire the same-tab events for a signal, without re-broadcasting it. */
+function dispatchLocal(type: SignalType): void {
+  if (type === 'signed-out') {
+    try {
+      window.localStorage.removeItem(COMMUNITY_DRAFT_KEY);
+    } catch {
+      /* storage unavailable: nothing persisted to clear */
+    }
+    window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
+  }
   window.dispatchEvent(new Event(SESSION_LOST_EVENT));
 }
 
-export function announceSignedOut(): void {
+/** Act on a signal that arrived from another tab, at most once. */
+function receiveRemote(signal: Signal): void {
+  if (!rememberNonce(signal.nonce)) return;
+  dispatchLocal(signal.type);
+}
+
+/**
+ * Install the cross-tab listeners once per tab. Called by both the
+ * announce and subscribe paths, so a tab that only ever listens (an
+ * admin queue left open while sign-out happens elsewhere) still hears
+ * it. No-ops during SSR, where there is no window to listen on.
+ */
+function ensureCrossTabBridge(): void {
+  if (bridgeInstalled || typeof window === 'undefined') return;
+  bridgeInstalled = true;
   try {
-    window.localStorage.removeItem(COMMUNITY_DRAFT_KEY);
+    if (typeof BroadcastChannel !== 'undefined') {
+      channel = new BroadcastChannel(CHANNEL_NAME);
+      channel.onmessage = (event: MessageEvent) => {
+        if (isSignal(event.data)) receiveRemote(event.data);
+      };
+    }
   } catch {
-    /* storage unavailable: nothing persisted to clear */
+    channel = null;
   }
-  window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
-  announceSessionLost();
+  try {
+    window.addEventListener('storage', (event: StorageEvent) => {
+      if (event.key !== STORAGE_SIGNAL_KEY || !event.newValue) return;
+      try {
+        const parsed: unknown = JSON.parse(event.newValue);
+        if (isSignal(parsed)) receiveRemote(parsed);
+      } catch {
+        /* not one of our signals */
+      }
+    });
+  } catch {
+    /* storage events unavailable: BroadcastChannel still carries it */
+  }
+}
+
+function announce(type: SignalType): void {
+  if (typeof window === 'undefined') return;
+  ensureCrossTabBridge();
+  const signal: Signal = { type, nonce: newNonce() };
+  /* Mark our own nonce seen first: if another channel object in this
+     tab echoes it back, the handlers must not fire twice. */
+  rememberNonce(signal.nonce);
+  dispatchLocal(type);
+  try {
+    channel?.postMessage(signal);
+  } catch {
+    /* channel closed: the storage write below still reaches other tabs */
+  }
+  try {
+    window.localStorage.setItem(STORAGE_SIGNAL_KEY, JSON.stringify({ ...signal, at: Date.now() }));
+  } catch {
+    /* storage unavailable: BroadcastChannel already carried it */
+  }
+}
+
+export function announceSessionLost(): void {
+  announce('session-lost');
+}
+
+export function announceSignedOut(): void {
+  announce('signed-out');
 }
 
 /** Subscribe to session loss (explicit sign-out included). Returns cleanup. */
 export function onSessionLost(handler: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  ensureCrossTabBridge();
   window.addEventListener(SESSION_LOST_EVENT, handler);
   return () => window.removeEventListener(SESSION_LOST_EVENT, handler);
 }
 
 /** Subscribe to explicit sign-out only. Returns cleanup. */
 export function onSignedOut(handler: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  ensureCrossTabBridge();
   window.addEventListener(SIGNED_OUT_EVENT, handler);
   return () => window.removeEventListener(SIGNED_OUT_EVENT, handler);
 }

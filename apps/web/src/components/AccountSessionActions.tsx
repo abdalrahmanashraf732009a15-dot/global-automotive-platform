@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { announceSessionLost, announceSignedOut } from './session-state';
+import { announceSessionLost, announceSignedOut, onSessionLost } from './session-state';
 
 type State = 'loading' | 'signed-out' | 'signed-in' | 'error';
 
@@ -38,11 +38,29 @@ export function AccountSessionActions({
   const [error, setError] = useState<string | null>(null);
   const stateRef = useRef<State>('loading');
   stateRef.current = state;
+  /* Bumped whenever the session is lost (including this component's own
+     sign-out): a probe already in flight then was answered for the old
+     session, and its signed-in answer must not resurrect that state
+     after the sign-out landed. */
+  const sessionGen = useRef(0);
+
+  useEffect(
+    () =>
+      onSessionLost(() => {
+        sessionGen.current++;
+        setBusy(false);
+        setError(null);
+        setState('signed-out');
+      }),
+    [],
+  );
 
   const probe = useCallback(async (quiet = false) => {
+    const gen = sessionGen.current;
     if (!quiet) setState('loading');
     try {
       const res = await fetch('/api/moderation/me/penalties');
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) {
         /* A session that was signed in and no longer is: tell the rest
            of the page so profile/penalties clear their personal data.
@@ -54,7 +72,7 @@ export function AccountSessionActions({
       if (!res.ok && res.status !== 403) return setState('error');
       setState('signed-in');
     } catch {
-      if (!quiet) setState('error');
+      if (!quiet && gen === sessionGen.current) setState('error');
     }
   }, []);
 
@@ -76,6 +94,10 @@ export function AccountSessionActions({
   }, [probe]);
 
   async function signOut() {
+    const gen = sessionGen.current;
+    /* Any probe still in flight predates this sign-out; invalidate it
+       now so its answer cannot flip the state back to signed-in. */
+    sessionGen.current++;
     setBusy(true);
     setError(null);
     try {
@@ -90,7 +112,9 @@ export function AccountSessionActions({
       announceSignedOut();
       router.refresh();
     } catch {
-      setError(labels.signOutFailed);
+      /* Only report the failure if no session-loss clear landed while
+         the logout was in flight (that clear already signed us out). */
+      if (sessionGen.current === gen + 1) setError(labels.signOutFailed);
     } finally {
       setBusy(false);
     }

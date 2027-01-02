@@ -138,12 +138,23 @@ export function GarageBoard({
   };
   const compareIds = tray.map((entry) => entry.id);
   const searchSeq = useRef(0);
+  /* Bumped whenever the garage is cleared: a load/search/write already
+     in flight then belongs to the old session and must not resurrect
+     the personal overview or form fields after the clear. */
+  const sessionGen = useRef(0);
   const initialSelectionDone = useRef(false);
   const exactCandidate = useRef<Candidate | null>(null);
 
   /* The garage is personal data: sign-out or a lost session drops the
      loaded overview and any half-written add/edit fields. */
   const clearPersonal = useCallback(() => {
+    sessionGen.current++;
+    searchSeq.current++;
+    exactCandidate.current = null;
+    setBusy(false);
+    setSearching(false);
+    setSearched(false);
+    setSearchError(false);
     setData(null);
     setChosen(null);
     setCandidates([]);
@@ -160,16 +171,20 @@ export function GarageBoard({
   useEffect(() => onSessionLost(clearPersonal), [clearPersonal]);
 
   const load = useCallback(async () => {
+    const gen = sessionGen.current;
     setState('loading');
     try {
       const res = await fetch('/api/garage', { cache: 'no-store' });
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) return clearPersonal();
       if (res.status === 403) return setState('forbidden');
       if (!res.ok) return setState('error');
-      setData((await res.json()) as Overview);
+      const body = (await res.json()) as Overview;
+      if (gen !== sessionGen.current) return;
+      setData(body);
       setState('ready');
     } catch {
-      setState('error');
+      if (gen === sessionGen.current) setState('error');
     }
   }, [clearPersonal]);
 
@@ -226,6 +241,7 @@ export function GarageBoard({
   useEffect(() => {
     if (!initialCandidateId || initialSelectionDone.current || state !== 'ready') return;
     initialSelectionDone.current = true;
+    const gen = sessionGen.current;
     let cancelled = false;
     void (async () => {
       try {
@@ -235,7 +251,7 @@ export function GarageBoard({
         if (!res.ok) return;
         const body = (await res.json()) as { items?: Candidate[] };
         const exact = (body.items ?? []).find((c) => c.id === initialCandidateId);
-        if (!cancelled && exact) {
+        if (!cancelled && gen === sessionGen.current && exact) {
           exactCandidate.current = exact;
           setCandidates((prev) => (prev.some((c) => c.id === exact.id) ? prev : [exact, ...prev]));
           setChosen((prev) => prev ?? exact);
@@ -256,6 +272,7 @@ export function GarageBoard({
       setError(L.chooseCar);
       return;
     }
+    const gen = sessionGen.current;
     setBusy(true);
     setNotice(null);
     setError(null);
@@ -271,6 +288,7 @@ export function GarageBoard({
           isPublic,
         }),
       });
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) {
         announceSessionLost();
         return;
@@ -285,13 +303,14 @@ export function GarageBoard({
       setNotice(L.added);
       await load();
     } catch {
-      setError(L.addError);
+      if (gen === sessionGen.current) setError(L.addError);
     } finally {
-      setBusy(false);
+      if (gen === sessionGen.current) setBusy(false);
     }
   }
 
   async function saveEdit(v: Vehicle, form: FormData) {
+    const gen = sessionGen.current;
     setBusy(true);
     setNotice(null);
     setError(null);
@@ -306,6 +325,7 @@ export function GarageBoard({
           isPublic: form.get('isPublic') === 'on',
         }),
       });
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) {
         announceSessionLost();
         return;
@@ -314,14 +334,15 @@ export function GarageBoard({
       setEditing(null);
       await load();
     } catch {
-      setError(L.saveError);
+      if (gen === sessionGen.current) setError(L.saveError);
     } finally {
-      setBusy(false);
+      if (gen === sessionGen.current) setBusy(false);
     }
   }
 
   async function remove(v: Vehicle) {
     if (!window.confirm(L.removeConfirm)) return;
+    const gen = sessionGen.current;
     setBusy(true);
     setNotice(null);
     setError(null);
@@ -330,6 +351,7 @@ export function GarageBoard({
         method: 'DELETE',
         headers: WRITE_HEADERS,
       });
+      if (gen !== sessionGen.current) return;
       if (res.status === 401) {
         announceSessionLost();
         return;
@@ -338,9 +360,9 @@ export function GarageBoard({
       setNotice(L.removed);
       await load();
     } catch {
-      setError(L.saveError);
+      if (gen === sessionGen.current) setError(L.saveError);
     } finally {
-      setBusy(false);
+      if (gen === sessionGen.current) setBusy(false);
     }
   }
 

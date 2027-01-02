@@ -14,7 +14,7 @@
  * engine is reused, and a configuration that already exists is left alone.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
 import { upsertTrim } from './lib/import-identity.mjs';
@@ -22,12 +22,16 @@ import {
   slug,
   shortCode,
   engineImportKey,
-  legacyEngineCode,
+  legacyEngineImportKey,
+  legacyEngineCodes,
   statedEngineCode,
 } from './lib/engine-identity.mjs';
 import { readGeneration } from './lib/generation.mjs';
 import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
 import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
+import { mapDrivetrainCode, mapFuelType, mapSegment } from './lib/car-spec-schema.mjs';
+import { evidenceUrlsArePublic, isPublicHttpsSourceUrl } from './lib/source-url.mjs';
+import { foldBrandAlias, isPendingModel, knownBrandKey } from './lib/pending-models.mjs';
 /* The eight governed transmission types. The normaliser is TypeScript and this file is
    not, so the importer runs through tsx (`node --import tsx`, the header's documented
    command), the same runner the ingestion tests use: tsx resolves the `.ts` import, so
@@ -35,9 +39,21 @@ import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
    lives here. `--experimental-strip-types` would do the same job only from Node 22.6
    onward, and `engines` promises 22.0, so the flag is not used. */
 import { normalizeTransmission } from '../../../scripts/ingestion/normalize-transmission.ts';
+import { normalizeModelIdentity } from '../../../scripts/ingestion/model-lookup.js';
 
 const args = process.argv.slice(2);
-const FILE = args.find((arg) => !arg.startsWith('--')) ?? 'apps/web/src/data/cars-pass.json';
+const unknownFlags = args.filter(
+  (arg) => arg.startsWith('--') && arg !== '--require-source-generation',
+);
+const positional = args.filter((arg) => !arg.startsWith('--'));
+if (unknownFlags.length || positional.length > 1 || new Set(args).size !== args.length) {
+  console.error(
+    'usage: import-cars-pass.mjs [--require-source-generation] [file.json] ' +
+      '(unknown, duplicate or extra arguments are refused, never ignored)',
+  );
+  process.exit(2);
+}
+const FILE = positional[0] ?? 'apps/web/src/data/cars-pass.json';
 /* The strict path: a row with no source generation refuses the import instead of being
    marked incomplete. Off by default (META-008 BR03), because the catalogue's rows are
    sourced for everything except their generation today, and a run that refuses every row
@@ -50,10 +66,327 @@ if (!url) {
 }
 
 const data = JSON.parse(readFileSync(FILE, 'utf8'));
-const rows = data.cars.filter((c) => c.catalogue_eligible !== false);
+if (!Array.isArray(data.cars)) {
+  console.error('IMPORT FAILED input file has no cars array');
+  process.exit(1);
+}
+/* The frozen counters are part of the file's claim about itself: a truncated
+   file announcing 3063 while carrying one eligible record must refuse
+   before connecting, not import successfully under a false count. The
+   counters are required, not optional: a file whose counters were cut off
+   has not made the claim at all and imports nothing. */
+{
+  const eligible = data.cars.filter((c) => c.catalogue_eligible === true).length;
+  const expected = {
+    count: data.cars.length,
+    catalogue_count: eligible,
+    draft_count: data.cars.length - eligible,
+    /* Complete = eligible with nothing declared missing; a file claiming
+       999 complete over one eligible record refuses like any other
+       frozen counter. */
+    complete_count: data.cars.filter(
+      (c) => c.catalogue_eligible === true && !(Array.isArray(c.missing) && c.missing.length),
+    ).length,
+  };
+  for (const [field, value] of Object.entries(expected)) {
+    if (data[field] !== value) {
+      console.error(
+        `IMPORT FAILED frozen counter ${field} is ${data[field]} but the file carries ${value}`,
+      );
+      process.exit(1);
+    }
+  }
+  /* Every cited source is stored in data_sources/asset_licenses: a signed
+     or private URL must never reach the database through this path either. */
+  for (const car of data.cars) {
+    for (const field of ['sources', 'evidence']) {
+      const value = car[field];
+      if (value != null && (typeof value !== 'object' || Array.isArray(value))) {
+        console.error(`IMPORT FAILED record ${car.id} ${field} is not an object`);
+        process.exit(1);
+      }
+    }
+    /* Every stored text field is scanned, not only sources/evidence: a
+       signed URL inside engine.name or trim would be stored verbatim. */
+    if (!evidenceUrlsArePublic(JSON.stringify(car))) {
+      console.error(`IMPORT FAILED record ${car.id} carries a non-public URL in a stored field`);
+      process.exit(1);
+    }
+    for (const [field, value] of Object.entries(car.sources ?? {})) {
+      if (value != null && !isPublicHttpsSourceUrl(value)) {
+        console.error(
+          `IMPORT FAILED record ${car.id} source ${field} is not a public https document`,
+        );
+        process.exit(1);
+      }
+    }
+    for (const value of Object.values(car.evidence ?? {})) {
+      /* An evidence value is either a quote string or a {quote, source, url}
+         object — both shapes are in the snapshot. The gate scans text, so an
+         object is scanned as its JSON, the same scan the whole record gets
+         above; passing the object itself made the gate refuse every such
+         record whatever URL it carried. Anything else is not an evidence
+         shape this importer understands, so it refuses. */
+      const text =
+        typeof value === 'string'
+          ? value
+          : value !== null && typeof value === 'object' && !Array.isArray(value)
+            ? JSON.stringify(value)
+            : null;
+      if (text === null || !evidenceUrlsArePublic(text)) {
+        console.error(`IMPORT FAILED record ${car.id} evidence carries a non-public URL`);
+        process.exit(1);
+      }
+    }
+  }
+}
+const rows = data.cars.filter((c) => c.catalogue_eligible === true);
+/* Manufacturer-batch records carry no assigned market (`market: 'missing'`
+   is a declared absence, not a market) and their import is a loopback-only
+   reviewer gate. That gate must live in this importer, not only in the
+   batch wrapper: running the converted file directly against a shared or
+   production database would import held records and seed a market named
+   "missing". */
+{
+  /* The held ten never import, whichever file carries them. */
+  const pending = rows.find((c) => {
+    if (isPendingModel(c.make, c.model, c.trim)) return true;
+    /* Identity fields beside make/model carry the held name too: a
+       Chevrolet Lacetti aliasing «Optra» (or nameAr «أوبترا», slug
+       «optra») is the held model arriving by its other name, exactly
+       as the candidate pool already holds it. Alternate brand fields
+       pair with the model the same way: {make:'Toyota',
+       brandSlug:'chevrolet', model:'Optra'} must not shadow the held
+       pairing behind the make the write path happens to use. */
+    const altBrands = [
+      c.brand,
+      c.brandSlug,
+      c.brand_slug,
+      c.brandName,
+      c.brand_name,
+      c.brandAr,
+      c.brand_ar,
+      c.makeSlug,
+      c.make_slug,
+      c.manufacturer,
+      c.manufacturerSlug,
+      c.manufacturer_slug,
+      c.marque,
+    ].filter((value) => value != null && String(value).trim() !== '');
+    const identityValues = [
+      c.nameAr,
+      c.name_ar,
+      c.slug,
+      c.modelSlug,
+      c.model_slug,
+      c.modelAr,
+      c.model_ar,
+      c.alias,
+      c.alsoKnownAs,
+      c.also_known_as,
+      c.formerName,
+      c.former_name,
+      c.marketName,
+      c.market_name,
+      c.nameEn,
+      c.name_en,
+    ].filter((value) => value != null && String(value).trim() !== '');
+    if (
+      [c.model, ...identityValues].some((value) =>
+        [c.make, ...altBrands].some((brand) => isPendingModel(brand, value, c.trim)),
+      )
+    )
+      return true;
+    if (c.aliases != null && !Array.isArray(c.aliases)) return true;
+    for (const alias of Array.isArray(c.aliases) ? c.aliases : []) {
+      if (
+        typeof alias !== 'string' &&
+        !(alias && typeof alias === 'object' && !Array.isArray(alias))
+      )
+        return true;
+      if (typeof alias === 'string') {
+        if (isPendingModel(c.make, alias, c.trim)) return true;
+      } else if (alias && typeof alias === 'object' && !Array.isArray(alias)) {
+        /* Every alias-brand spelling is checked: brand:'Toyota' must not
+           shadow brandSlug:'chevrolet' carrying the held Optra. */
+        const aliasBrands = [
+          alias.brand,
+          alias.brandSlug,
+          alias.brand_slug,
+          alias.brandName,
+          alias.brand_name,
+          alias.brandAr,
+          alias.brand_ar,
+          alias.make,
+          alias.makeSlug,
+          alias.make_slug,
+          alias.manufacturer,
+          alias.manufacturerSlug,
+          alias.manufacturer_slug,
+          alias.marque,
+        ].filter((value) => value != null && String(value).trim() !== '');
+        const values = [
+          alias.name,
+          alias.nameAr,
+          alias.name_ar,
+          alias.alias_name,
+          alias.alias_name_ar,
+          alias.slug,
+          alias.alias_slug,
+          alias.model,
+          alias.modelName,
+          alias.model_name,
+          alias.modelAr,
+          alias.model_ar,
+          alias.alias,
+          alias.alsoKnownAs,
+          alias.also_known_as,
+          alias.formerName,
+          alias.former_name,
+          alias.marketName,
+          alias.market_name,
+          alias.nameEn,
+          alias.name_en,
+        ].filter((value) => value != null && String(value).trim() !== '');
+        if (
+          values.some((value) =>
+            (aliasBrands.length ? aliasBrands : [c.make]).some((aliasBrand) =>
+              isPendingModel(aliasBrand, value, c.trim),
+            ),
+          )
+        )
+          return true;
+      }
+    }
+    return false;
+  });
+  if (pending) {
+    console.error(
+      `IMPORT FAILED record ${pending.id} is ${pending.make} ${pending.model}, ` +
+        'one of the ten pending identity resolution; held from import',
+    );
+    process.exit(2);
+  }
+  /* Batch likeness is not one literal prefix: a converted file that lost
+     generated_from still declares itself in its notes and its missing
+     list, and a record declaring market missing while naming a market is
+     the same contradiction either way. */
+  const manufacturerBatch =
+    (typeof data.generated_from === 'string' && /manufacturer batch/i.test(data.generated_from)) ||
+    rows.some(
+      (c) =>
+        (typeof c.notes === 'string' && /manufacturer batch/i.test(c.notes)) ||
+        (Array.isArray(c.missing) && c.missing.includes('market')),
+    );
+  const placeholderMarkets = new Set([
+    'missing',
+    'unknown',
+    'n/a',
+    'na',
+    'none',
+    'tbd',
+    'tba',
+    'pending',
+    'unassigned',
+    'unspecified',
+    'undetermined',
+    'notstated',
+    'notassigned',
+  ]);
+  const badMarket = rows.find((c) => typeof c.market !== 'string' || !c.market.trim());
+  if (badMarket) {
+    console.error(`IMPORT FAILED record ${badMarket.id} states no market`);
+    process.exit(2);
+  }
+  const isPlaceholderMarket = (market) => {
+    const tokens = market
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z]+/g, ' ')
+      .trim()
+      .split(' ')
+      .filter(Boolean);
+    return (
+      tokens.length === 0 ||
+      placeholderMarkets.has(tokens.join('')) ||
+      tokens.some((token) => placeholderMarkets.has(token)) ||
+      placeholderMarkets.has(
+        market
+          .trim()
+          .toLowerCase()
+          .replace(/[.!]+$/, ''),
+      )
+    );
+  };
+  const missingMarket = rows.some((c) => isPlaceholderMarket(c.market));
+  if (manufacturerBatch || missingMarket) {
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(url);
+    } catch {
+      console.error('IMPORT FAILED DATABASE_URL is not a parseable URL');
+      process.exit(2);
+    }
+    const overrides = [
+      'host',
+      'hostaddr',
+      'port',
+      'user',
+      'password',
+      'dbname',
+      'options',
+      'service',
+      'servicefile',
+    ].filter((name) => parsedUrl.searchParams.has(name));
+    const envOverrides = [
+      'PGHOST',
+      'PGHOSTADDR',
+      'PGPORT',
+      'PGDATABASE',
+      'PGUSER',
+      'PGPASSWORD',
+      'PGOPTIONS',
+      'PGSERVICE',
+      'PGSERVICEFILE',
+    ].filter((name) => process.env[name]);
+    if (
+      !['postgres:', 'postgresql:'].includes(parsedUrl.protocol) ||
+      overrides.length ||
+      envOverrides.length ||
+      !['127.0.0.1', 'localhost', '::1'].includes(
+        parsedUrl.hostname.toLowerCase().replace(/^\[|\]$/g, ''),
+      )
+    ) {
+      console.error(
+        'IMPORT FAILED manufacturer-batch / market-missing records import only into a ' +
+          'loopback database named in the URL authority, with no libpq override; ' +
+          'importing them into a shared or production database is a reviewer decision',
+      );
+      process.exit(2);
+    }
+  }
+}
+{
+  const seenIds = new Set();
+  for (const row of rows) {
+    if (typeof row.id !== 'string' || !row.id.trim()) {
+      console.error('IMPORT FAILED eligible record has a blank or non-string id');
+      process.exit(1);
+    }
+    if (seenIds.has(row.id)) {
+      console.error(`IMPORT FAILED duplicate eligible record id: ${row.id}`);
+      process.exit(1);
+    }
+    seenIds.add(row.id);
+  }
+}
 /* The catalogue this importer writes. It is half the record identity (0045) and half the
    engine identity (0051), which is why it is declared before either is used. */
 const SOURCE_SYSTEM = 'cars-pass';
+/* Canonical-value gate (0064 decision 6): a source word outside the written
+   map is not stored in a canonical column and not guessed; it is listed
+   here with its raw text for a reviewer decision. */
+const canonicalRefused = [];
 
 /* 0007 made the model year nullable, so a record without one is imported with
    NULL instead of being dropped: an absent year is a lawful state. */
@@ -115,33 +448,78 @@ await client.query('BEGIN');
 
 const id = async (sql, params) => (await client.query(sql, params)).rows[0].id;
 
-async function manufacturer(name) {
+/* «Chevy»/«VW»/«Mercedes» (and a known Arabic spelling) are the brand
+   already stored as Chevrolet/Volkswagen/Mercedes-Benz, the same fold
+   every other gate applies; without it this importer created a second
+   brand row and the model lookup under it failed the whole run. */
+const brandIdentityKey = (value) =>
+  knownBrandKey(value) || foldBrandAlias(normalizeModelIdentity(value));
+async function foldedIdentityRow(table, name) {
+  const wanted = brandIdentityKey(name);
+  const rows = (await client.query(`SELECT id, name, slug FROM ${table}`)).rows.filter(
+    (row) => brandIdentityKey(row.name) === wanted || brandIdentityKey(row.slug) === wanted,
+  );
+  if (rows.length > 1) {
+    throw new Error(`${table}: "${name}" matches multiple folded identities; refusing to guess`);
+  }
+  return rows[0] ?? null;
+}
+/* A slug conflict is not identity: two Arabic names both slugify to ''
+   and two long names can share the 60-char cut, so the row a conflict
+   returns must fold to the name asked for or the run refuses. */
+async function slugIdentityRow(table, name, insertSql, params) {
   const s = slug(name);
-  return id(
+  if (!s) {
+    throw new Error(`${table}: "${name}" has no slug identity; refusing to merge it by empty slug`);
+  }
+  const { rows } = await client.query(insertSql, params);
+  const row = rows[0];
+  if (!row) throw new Error(`${table}: insert for "${name}" returned no row`);
+  if (
+    brandIdentityKey(row.name) !== brandIdentityKey(name) &&
+    brandIdentityKey(row.slug) !== brandIdentityKey(name)
+  ) {
+    throw new Error(
+      `${table}: slug ${s} already belongs to "${row.name}", not "${name}"; refusing to merge identities`,
+    );
+  }
+  return row.id;
+}
+async function manufacturer(name) {
+  const existing = await foldedIdentityRow('manufacturers', name);
+  if (existing) return existing.id;
+  return slugIdentityRow(
+    'manufacturers',
+    name,
     `WITH ins AS (
        INSERT INTO manufacturers (name, slug) VALUES ($1, $2)
-       ON CONFLICT (slug) DO NOTHING RETURNING id)
-     SELECT id FROM ins UNION ALL SELECT id FROM manufacturers WHERE slug = $2 LIMIT 1`,
-    [name, s],
+       ON CONFLICT (slug) DO NOTHING RETURNING id, name, slug)
+     SELECT id, name, slug FROM ins
+     UNION ALL SELECT id, name, slug FROM manufacturers WHERE slug = $2 LIMIT 1`,
+    [name, slug(name)],
   );
 }
 async function brand(name, manufacturerId) {
-  const s = slug(name);
-  return id(
+  const existing = await foldedIdentityRow('brands', name);
+  if (existing) return existing.id;
+  return slugIdentityRow(
+    'brands',
+    name,
     `WITH ins AS (
        INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1, $2, $3)
-       ON CONFLICT (slug) DO NOTHING RETURNING id)
-     SELECT id FROM ins UNION ALL SELECT id FROM brands WHERE slug = $3 LIMIT 1`,
-    [manufacturerId, name, s],
+       ON CONFLICT (slug) DO NOTHING RETURNING id, name, slug)
+     SELECT id, name, slug FROM ins
+     UNION ALL SELECT id, name, slug FROM brands WHERE slug = $3 LIMIT 1`,
+    [manufacturerId, name, slug(name)],
   );
 }
-async function model(brandId, name, segment) {
+async function model(brandId, name, segment, brandName) {
   /* A model slug is unique inside its brand, not across the catalogue (0046): Renault
      and Dacia both sell a Duster, Seat and Cupra both a Leon. The decision comes from the
      same module the NHTSA ingestion path uses, so the two cannot drift: found only inside
      this brand, and a miss or an ambiguity is a refusal. The lookup writes nothing; this
      importer creates no model on the way to finding out that it does not hold one. */
-  const lookup = await lookupModel(client, brandId, name);
+  const lookup = await lookupModel(client, brandId, name, [], brandName);
   if (lookup.kind !== 'found') {
     throw new Error(describeLookupRefusal(lookup));
   }
@@ -149,10 +527,15 @@ async function model(brandId, name, segment) {
      one takes the record's own classification, which is the only place the
      catalogue ever carried it (0041). */
   if (segment) {
-    await client.query('UPDATE vehicle_models SET segment = $2 WHERE id = $1 AND segment IS NULL', [
-      lookup.modelId,
-      trunc(segment, 40),
-    ]);
+    const canonicalSegment = mapSegment(segment);
+    if (canonicalSegment) {
+      await client.query(
+        'UPDATE vehicle_models SET segment = $2 WHERE id = $1 AND segment IS NULL',
+        [lookup.modelId, canonicalSegment],
+      );
+    } else {
+      canonicalRefused.push({ record: name, field: 'segment', raw: segment });
+    }
   }
   return lookup.modelId;
 } /* `written` comes from lib/generation.mjs and only from there: the code, the years and
@@ -161,10 +544,17 @@ async function model(brandId, name, segment) {
    already recorded. */
 async function generation(modelId, written) {
   /* start_year is nullable since 0007: a record without a year passes null. */
+  /* Generation code case is spelling: «Gen1» and «gen1» are one generation;
+     two folded rows refuse rather than guess. */
   const existing = await client.query(
-    'SELECT id FROM generations WHERE model_id = $1 AND code = $2 LIMIT 1',
+    'SELECT id FROM generations WHERE model_id = $1 AND lower(code) = lower($2)',
     [modelId, written.code],
   );
+  if (existing.rows.length > 1) {
+    throw new Error(
+      `generations: code "${written.code}" matches multiple folded rows; refusing to guess`,
+    );
+  }
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
     `INSERT INTO generations (model_id, code, name, start_year, end_year, source_url, retrieved_at)
@@ -180,8 +570,16 @@ async function generation(modelId, written) {
     ],
   );
 }
-async function market(code, name) {
-  const existing = await client.query('SELECT id FROM markets WHERE code = $1 LIMIT 1', [code]);
+async function market(rawCode, name) {
+  /* Market code case is spelling: «EG» and «eg» are one market, stored in
+     the canonical upper form; two folded rows refuse rather than guess. */
+  const code = String(rawCode ?? '')
+    .trim()
+    .toUpperCase();
+  const existing = await client.query('SELECT id FROM markets WHERE upper(code) = $1', [code]);
+  if (existing.rows.length > 1) {
+    throw new Error(`markets: code "${code}" matches multiple folded rows; refusing to guess`);
+  }
   if (existing.rows[0]) return existing.rows[0].id;
   return id('INSERT INTO markets (code, name) VALUES ($1, $2) RETURNING id', [code, name]);
 }
@@ -240,6 +638,7 @@ function statesEngine(r) {
     r.fuel_type ||
     e.fuel_type ||
     r.power_hp != null ||
+    r.power_kw != null ||
     r.torque_nm != null,
   );
 }
@@ -262,28 +661,81 @@ function statesEngine(r) {
 async function engine(r) {
   if (!statesEngine(r)) return null;
   const key = engineImportKey(r, SOURCE_SYSTEM);
-
-  const legacyCode = legacyEngineCode(r);
-  const legacy = await client.query(
-    'SELECT id FROM engines WHERE import_key IS NULL AND engine_code = $1 ORDER BY created_at, id',
-    [legacyCode],
+  const stated = {
+    engine_code: statedEngineCode(r),
+    name: r.engine?.name?.trim() ? r.engine.name : null,
+    layout: trunc(r.engine?.layout ?? null, 30),
+    cylinders: r.engine?.cylinders ?? null,
+    displacement_cc: r.engine?.displacement_cc ?? null,
+    fuel_type: (() => {
+      const rawFuel = r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null;
+      const canonicalFuel = rawFuel == null ? null : mapFuelType(rawFuel);
+      if (rawFuel != null && canonicalFuel == null) {
+        canonicalRefused.push({ record: r.id, field: 'fuel_type', raw: rawFuel });
+      }
+      return canonicalFuel;
+    })(),
+  };
+  /* Legacy keyless rows and keyed rows are one identity pool: adopting the
+     legacy row first used to leave a second keyed row for the same engine
+     and skip the stated-facts check entirely. */
+  const legacyCodes = legacyEngineCodes(r);
+  const legacyKey = legacyEngineImportKey(r, SOURCE_SYSTEM);
+  const existing = await client.query(
+    `SELECT id, import_key, engine_code, name, layout, cylinders, displacement_cc, fuel_type
+       FROM engines
+      WHERE import_key = ANY($1::text[])
+         OR (import_key IS NULL AND engine_code = ANY($2::text[]))
+      ORDER BY import_key = $3 DESC`,
+    [[key, legacyKey], legacyCodes, key],
   );
-  if (legacy.rows.length > 1) {
+  if (existing.rows.length > 1) {
     throw new Error(
-      `engines: ${legacy.rows.length} rows carry the pre-0051 code ${legacyCode} and no import key; choosing one for record ${r.id} is not the importer's decision`,
+      `engines: ${existing.rows.length} rows carry the folded/legacy identity for record ${r.id}; ` +
+        "choosing one is not the importer's decision",
     );
   }
-  if (legacy.rows[0]) {
-    /* The fabricated code is cleared: it was never a factory code, and this is the point
-       at which the row stops claiming to carry one. */
-    await client.query('UPDATE engines SET import_key = $2, engine_code = NULL WHERE id = $1', [
-      legacy.rows[0].id,
-      key,
-    ]);
-    enginesAdopted.push({ record: r.id, engine: legacy.rows[0].id, cleared_code: legacyCode });
-    return legacy.rows[0].id;
+  if (existing.rows[0]) {
+    const row = existing.rows[0];
+    const fabricated = row.import_key == null && legacyCodes.includes(row.engine_code);
+    for (const [field, value] of Object.entries(stated)) {
+      if (field === 'engine_code' && fabricated) continue;
+      const foldFact = (v) => String(v).trim().toLowerCase().replace(/\s+/g, ' ');
+      const differs =
+        field === 'name' || field === 'layout'
+          ? foldFact(row[field]) !== foldFact(value)
+          : String(row[field]) !== String(value);
+      if (value != null && row[field] != null && differs) {
+        throw new Error(
+          `engine identity conflict for record ${r.id}: ${field} states ${value} ` +
+            `but the engine row for this import key holds ${row[field]}`,
+        );
+      }
+    }
+    await client.query(
+      `UPDATE engines SET
+         import_key = $8,
+         engine_code = $2, name = COALESCE(name, $3),
+         layout = COALESCE(layout, $4), cylinders = COALESCE(cylinders, $5),
+         displacement_cc = COALESCE(displacement_cc, $6),
+         fuel_type = COALESCE(fuel_type, $7)
+       WHERE id = $1`,
+      [
+        row.id,
+        stated.engine_code ?? (fabricated ? null : row.engine_code),
+        stated.name,
+        stated.layout,
+        stated.cylinders,
+        stated.displacement_cc,
+        stated.fuel_type,
+        key,
+      ],
+    );
+    if (fabricated) {
+      enginesAdopted.push({ record: r.id, engine: row.id, cleared_code: row.engine_code });
+    }
+    return row.id;
   }
-
   const row = await client.query(
     `INSERT INTO engines (import_key, engine_code, name, layout, cylinders, displacement_cc, fuel_type)
      VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -291,27 +743,39 @@ async function engine(r) {
      RETURNING id`,
     [
       key,
-      statedEngineCode(r),
-      r.engine?.name ?? null,
-      trunc(r.engine?.layout ?? null, 30),
-      r.engine?.cylinders ?? null,
-      r.engine?.displacement_cc ?? null,
-      trunc(r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null, 30),
+      stated.engine_code,
+      stated.name,
+      stated.layout,
+      stated.cylinders,
+      stated.displacement_cc,
+      stated.fuel_type,
     ],
   );
   return row.rows[0].id;
 }
+/* Power in the unit the maker printed. A kW-only record carries power_kw and a
+   NULL power_hp (the gate stores kW as power_kw/power_unit and mirrors hp for
+   display only). Configuration identity is exact on hp/kW/torque, stated or
+   unstated: a different or unstated figure is a different configuration. */
 async function engineConfig(engineId, r) {
   if (engineId == null) return null;
+  /* Strict identity: an unstated torque/kW is not a wildcard. A record
+     stating no torque must not inherit a configuration whose torque is 200,
+     and a record stating one must not fill it into another record's row. */
   const existing = await client.query(
-    'SELECT id FROM engine_configurations WHERE engine_id = $1 AND power_hp IS NOT DISTINCT FROM $2 LIMIT 1',
-    [engineId, r.power_hp ?? null],
+    `SELECT id FROM engine_configurations
+      WHERE engine_id = $1
+        AND power_hp IS NOT DISTINCT FROM $2
+        AND power_kw IS NOT DISTINCT FROM $3
+        AND torque_nm IS NOT DISTINCT FROM $4
+      LIMIT 1`,
+    [engineId, r.power_hp ?? null, r.power_kw ?? null, r.torque_nm ?? null],
   );
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
-    `INSERT INTO engine_configurations (engine_id, power_hp, torque_nm)
-     VALUES ($1, $2, $3) RETURNING id`,
-    [engineId, r.power_hp ?? null, r.torque_nm ?? null],
+    `INSERT INTO engine_configurations (engine_id, power_hp, power_kw, torque_nm)
+     VALUES ($1, $2, $3, $4) RETURNING id`,
+    [engineId, r.power_hp ?? null, r.power_kw ?? null, r.torque_nm ?? null],
   );
 }
 /* No row when the record states none (0047). The old version wrote a transmission
@@ -326,25 +790,75 @@ async function engineConfig(engineId, r) {
    of eight gearboxes into a column a filter reads. */
 async function transmission(r) {
   const stated = typeof r.transmission === 'string' ? r.transmission.trim() : '';
-  if (!stated) return null;
-  const code = shortCode(stated, 30);
-  const existing = await client.query('SELECT id FROM transmissions WHERE code = $1 LIMIT 1', [
-    code,
-  ]);
-  if (existing.rows[0]) return existing.rows[0].id;
-  return id('INSERT INTO transmissions (code, type, name) VALUES ($1, $2, $3) RETURNING id', [
-    code,
-    normalizeTransmission(stated).type,
-    stated,
-  ]);
+  /* A declared absence is NULL, never a row named «missing». */
+  if (!stated || /^(missing|unknown|n\/?a|none|tbd|tba|pending|unassigned)$/i.test(stated))
+    return null;
+  /* Case/whitespace are spelling, not identity: «Automatic» and
+     «automatic» are one gearbox. Lookup also accepts the literal-spelling
+     code an earlier import wrote, and refuses if both exist. */
+  const folded = stated.toLowerCase().replace(/\s+/g, ' ');
+  const code = shortCode(folded, 30);
+  const existing = await client.query(
+    'SELECT id FROM transmissions WHERE code = ANY($1::text[]) ORDER BY code = $2 DESC',
+    [[...new Set([code, shortCode(stated, 30)])], code],
+  );
+  if (existing.rows.length > 1) {
+    throw new Error(
+      'transmissions: folded and legacy codes for "' + stated + '" are two rows; refusing to guess',
+    );
+  }
+  const type = normalizeTransmission(stated).type;
+  const transmissionCode = ['manual', 'automatic', 'cvt', 'dct', 'amt', 'single_speed'].includes(
+    type,
+  )
+    ? type
+    : null;
+  if (existing.rows[0]) {
+    if (transmissionCode) {
+      await client.query(
+        'UPDATE transmissions SET transmission_code = COALESCE(transmission_code, $2) WHERE id = $1',
+        [existing.rows[0].id, transmissionCode],
+      );
+    }
+    return existing.rows[0].id;
+  }
+  return id(
+    'INSERT INTO transmissions (code, type, name, transmission_code) VALUES ($1, $2, $3, $4) RETURNING id',
+    [code, type, stated, transmissionCode],
+  );
 }
 async function drivetrain(r) {
   const stated = typeof r.drivetrain === 'string' ? r.drivetrain.trim() : '';
-  if (!stated) return null;
-  const code = shortCode(stated, 10);
-  const existing = await client.query('SELECT id FROM drivetrains WHERE code = $1 LIMIT 1', [code]);
-  if (existing.rows[0]) return existing.rows[0].id;
-  return id('INSERT INTO drivetrains (code, name) VALUES ($1, $2) RETURNING id', [code, stated]);
+  /* A declared absence is NULL, never a row named «missing». */
+  if (!stated || /^(missing|unknown|n\/?a|none|tbd|tba|pending|unassigned)$/i.test(stated))
+    return null;
+  /* Same folding as transmission: «FWD» and «fwd» are one drivetrain, the
+     legacy literal-spelling code is adopted, both rows together refuse. */
+  const folded = stated.toLowerCase().replace(/\s+/g, ' ');
+  const code = shortCode(folded, 10);
+  const existing = await client.query(
+    'SELECT id FROM drivetrains WHERE code = ANY($1::text[]) ORDER BY code = $2 DESC',
+    [[...new Set([code, shortCode(stated, 10)])], code],
+  );
+  if (existing.rows.length > 1) {
+    throw new Error(
+      'drivetrains: folded and legacy codes for "' + stated + '" are two rows; refusing to guess',
+    );
+  }
+  const drivetrainCode = mapDrivetrainCode(stated);
+  if (existing.rows[0]) {
+    if (drivetrainCode) {
+      await client.query(
+        'UPDATE drivetrains SET drivetrain_code = COALESCE(drivetrain_code, $2) WHERE id = $1',
+        [existing.rows[0].id, drivetrainCode],
+      );
+    }
+    return existing.rows[0].id;
+  }
+  return id(
+    'INSERT INTO drivetrains (code, name, drivetrain_code) VALUES ($1, $2, $3) RETURNING id',
+    [code, stated, drivetrainCode],
+  );
 }
 
 /* The figures 0041 restores: the three the snapshot printed and the import used
@@ -368,7 +882,11 @@ function hostOf(url) {
 async function figureSource(r) {
   const field = FIGURE_FIELDS.find((f) => r[f] != null && r.sources?.[f]);
   if (!field) return null;
-  const url = String(r.sources[field]).slice(0, 500);
+  const url = String(r.sources[field]);
+  /* Half a provenance URL stored as the cited document is worse than a
+     refusal: the column holds 500 chars, so a longer source refuses. */
+  if (url.length > 500)
+    throw new Error(`import: source URL for ${field} exceeds 500 chars and would be truncated`);
   const existing = await client.query('SELECT id FROM data_sources WHERE url = $1 LIMIT 1', [url]);
   if (existing.rows[0]) return existing.rows[0].id;
   const quotes = FIGURE_FIELDS.filter((f) => r[f] != null && r.sources?.[f] === r.sources[field])
@@ -408,14 +926,36 @@ async function figureSource(r) {
    reported as duplicate_structure and not inserted. */
 async function configuration(tr, ec, tx, dt, r) {
   const byRecord = await client.query(
-    `SELECT id FROM vehicle_configurations
-      WHERE source_system = $1 AND source_record_id = $2 LIMIT 1`,
+    `SELECT id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, body_style
+       FROM vehicle_configurations
+      WHERE source_system = $1 AND source_record_id = $2 AND lifecycle = 'active' LIMIT 1`,
     [SOURCE_SYSTEM, r.id],
   );
   if (byRecord.rows[0]) {
-    return { id: byRecord.rows[0].id, created: false, matched: 'source_record' };
+    /* Identity is not a blank cheque: the same source record arriving with a
+       changed structure is a different configuration (0045 policy), not a
+       silent recognition. Refuse the whole run (rollback) until a reviewer
+       decides supersede-and-insert; never report it imported as-is. */
+    const row = byRecord.rows[0];
+    const same = (a, b) => (a ?? null) === (b ?? null);
+    if (
+      !same(row.trim_id, tr) ||
+      !same(row.engine_configuration_id, ec) ||
+      !same(row.transmission_id, tx) ||
+      !same(row.drivetrain_id, dt) ||
+      row.body_style !== null
+    ) {
+      throw new Error(
+        `identity_structure_mismatch: record ${r.id} already owns configuration ${row.id} with a different structure`,
+      );
+    }
+    return { id: row.id, created: false, matched: 'source_record' };
   }
-  /* IS NOT DISTINCT FROM, not =: since 0047 any of the three may be NULL, and
+  /* Active rows only (0057): a retired configuration frees its source record
+     and structural key for the replacement. This importer states no
+     configuration body_style, so the structural match is the body-less row;
+     a stated-body configuration is a different configuration (0057).
+     IS NOT DISTINCT FROM, not =: since 0047 any of the three may be NULL, and
      `transmission_id = NULL` is never true, so a plain comparison would miss the row
      this run wrote and insert the same configuration again. */
   const existing = await client.query(
@@ -424,6 +964,8 @@ async function configuration(tr, ec, tx, dt, r) {
        AND engine_configuration_id IS NOT DISTINCT FROM $2
        AND transmission_id IS NOT DISTINCT FROM $3
        AND drivetrain_id IS NOT DISTINCT FROM $4
+       AND body_style IS NULL
+       AND lifecycle = 'active'
      LIMIT 1`,
     [tr, ec, tx, dt],
   );
@@ -433,7 +975,11 @@ async function configuration(tr, ec, tx, dt, r) {
   const topSpeed = r.top_speed_kmh ?? null;
   if (existing.rows[0]) {
     const owner = existing.rows[0].source_record_id;
-    if (owner && owner !== r.id) {
+    const ownerSystem = existing.rows[0].source_system;
+    if (
+      (owner && !(ownerSystem === SOURCE_SYSTEM && owner === r.id)) ||
+      (!owner && ownerSystem && ownerSystem !== SOURCE_SYSTEM)
+    ) {
       /* Two records, one structural row: the first record keeps it. */
       duplicateStructure.push({
         record: r.id,
@@ -448,7 +994,8 @@ async function configuration(tr, ec, tx, dt, r) {
     await client.query(
       `UPDATE vehicle_configurations
           SET source_system = $2, source_record_id = $3
-        WHERE id = $1 AND source_record_id IS NULL`,
+        WHERE id = $1 AND source_record_id IS NULL
+          AND (source_system IS NULL OR source_system = $2)`,
       [existing.rows[0].id, SOURCE_SYSTEM, r.id],
     );
     /* A re-run fills a figure the row is missing and never overwrites one it has,
@@ -669,7 +1216,7 @@ for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
     const br = await brand(r.make, mf);
-    const md = await model(br, r.model, r.segment ?? null);
+    const md = await model(br, r.model, r.segment ?? null, r.make);
     /* The generation comes from the row's source. There is no code to build here:
        `gen-<model>-<year>` was a generation nobody documented, and a fabricated
        generation reads downstream exactly like a real one. A row whose source generation
@@ -757,7 +1304,9 @@ for (const r of rows) {
         }
       }
     }
-    imported.push(r.id);
+    /* A duplicate-structure match owns no row; counting it imported would
+       inflate the report over rows this run does not hold. */
+    if (cfg.matched !== 'duplicate_structure') imported.push(r.id);
   } catch (e) {
     const reason = e.message.split('\n')[0];
     refused.push({ id: r.id, reason });
@@ -829,6 +1378,7 @@ const report = {
      model year. */
   imported_without_model_year: withoutYear.length,
   price_not_stored: priceDropped,
+  canonical_values_refused: canonicalRefused,
   /* Nothing in this importer links a picture to a model and a version: it stages
      a draft file and a draft licence, and the link is a separate, authorised step.
      So the number of pictures this run attached to a vehicle is 0 by design, and
@@ -897,7 +1447,20 @@ const report = {
       'A factory code is stored only when the record states one, exactly as stated; NULL when it states none. Nothing is generated, and an empty or whitespace-only code is refused by the database (0051).',
   },
 };
-writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));
+{
+  /* /tmp is shared: a planted symlink at the predictable report path would
+     redirect this write over any file the operator owns. */
+  const reportPath = '/tmp/import-report.json';
+  try {
+    if (lstatSync(reportPath).isSymbolicLink())
+      throw new Error(`${reportPath} is a symbolic link; refusing to write through it`);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  const reportTmp = `/tmp/import-report.json.tmp-${process.pid}`;
+  writeFileSync(reportTmp, JSON.stringify(report, null, 1), { flag: 'wx' });
+  renameSync(reportTmp, reportPath);
+}
 console.warn(
   `No reviewed licence confidence supplied by the catalogue: no approvals or image publications attempted; ${imageStaged.length} image(s) staged or already recorded.`,
 );

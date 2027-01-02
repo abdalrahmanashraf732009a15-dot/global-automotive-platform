@@ -7,7 +7,10 @@ import { apiWithAuth } from '@/lib/server-auth';
 export const dynamic = 'force-dynamic';
 /**
  * Admin shell. Server-side session gate: anyone without a valid session goes to
- * the login page; a valid session without the admin role sees the forbidden state.
+ * the login page; a valid session with neither the admin nor the moderator role
+ * sees the forbidden state. Moderators reach moderation and penalties only —
+ * each page's own API calls still enforce their role, so an admin-only page
+ * shows its forbidden state to a moderator rather than data.
  *
  * The review console's six sections are tabs of the dashboard route (order 045),
  * so the sidebar links to `?tab=…` the way WP23's quality view does. A layout
@@ -26,7 +29,14 @@ export default async function AdminLayout({
 
   const res = await apiWithAuth('/admin/users?page=1&pageSize=1');
   if (res.status === 401) redirect(`/${locale}/login`);
-  const forbidden = res.status === 403;
+  // /admin/users is admin-only; a moderator is refused there but allowed on
+  // moderation/penalties, so only a refusal from both is the forbidden state.
+  let forbidden = false;
+  if (res.status === 403) {
+    const mod = await apiWithAuth('/admin/moderation/penalties?status=active&page=1&pageSize=1');
+    if (mod.status === 401) redirect(`/${locale}/login`);
+    forbidden = mod.status === 403;
+  }
 
   const nav = [
     { href: `/${locale}/admin`, label: t('nav.dashboard' as never) },
@@ -38,6 +48,7 @@ export default async function AdminLayout({
     { href: `/${locale}/admin?tab=3d`, label: t('nav.models3d' as never) },
     { href: `/${locale}/admin/users`, label: t('nav.users' as never) },
     { href: `/${locale}/admin/moderation`, label: t('nav.moderation' as never) },
+    { href: `/${locale}/admin/penalties`, label: t('nav.penalties' as never) },
     // The quality view is a tab of the dashboard route, not a route of its own (order 044, WP23).
     { href: `/${locale}/admin?tab=quality`, label: t('nav.quality' as never) },
     { href: `/${locale}/admin/parts`, label: t('nav.parts' as never) },

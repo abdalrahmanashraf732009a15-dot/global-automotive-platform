@@ -177,13 +177,18 @@ SELECT expect_reject_msg('content_level 0 rejected by the CHECK (trigger enabled
  $$UPDATE vehicle_configurations SET content_level = 0$$, 'ck_vcfg_content_level');
 SELECT expect_reject_msg('content_level 6 rejected by the CHECK (trigger enabled)',
  $$UPDATE vehicle_configurations SET content_level = 6$$, 'ck_vcfg_content_level');
--- 2b. same tests with the guard trigger DISABLED, so only the CHECK can fire
+-- 2b. same tests with the guard trigger DISABLED, so only the CHECK can fire.
+-- 0065's deferred octane constraint triggers leave pending trigger events on
+-- this table inside the suite's single transaction, and ALTER TABLE refuses
+-- while they pend: flush them first, restore deferral after re-enabling.
+SET CONSTRAINTS ALL IMMEDIATE;
 ALTER TABLE vehicle_configurations DISABLE TRIGGER trg_vcfg_level_guard;
 SELECT expect_reject_msg('content_level 0 rejected by the CHECK (trigger DISABLED)',
  $$UPDATE vehicle_configurations SET content_level = 0$$, 'ck_vcfg_content_level');
 SELECT expect_reject_msg('content_level 6 rejected by the CHECK (trigger DISABLED)',
  $$UPDATE vehicle_configurations SET content_level = 6$$, 'ck_vcfg_content_level');
 ALTER TABLE vehicle_configurations ENABLE TRIGGER trg_vcfg_level_guard;
+SET CONSTRAINTS ALL DEFERRED;
 -- 2c. level 1 is the default and needs nothing
 SELECT expect_accept('content_level 1 allowed with no photo and no 3D',
  $$UPDATE vehicle_configurations SET content_level = 1$$);
@@ -317,10 +322,10 @@ SELECT expect_accept('a second configuration under one named category is accepte
    VALUES ('30000000-0000-0000-0000-0000000000e8','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b')$$);
 SELECT expect_accept('the same powertrain with a stated body is a second configuration (0057)',
  $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,body_style)
-   VALUES ('30000000-0000-0000-0000-0000000000e9','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','four-door')$$);
+   VALUES ('30000000-0000-0000-0000-0000000000e9','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','sedan')$$);
 SELECT expect_reject_msg('the same configuration twice is refused (0057)',
  $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,body_style)
-   VALUES ('30000000-0000-0000-0000-0000000000ea','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','four-door')$$, 'uq_vehicle_config');
+   VALUES ('30000000-0000-0000-0000-0000000000ea','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','sedan')$$, 'uq_vehicle_config');
 
 -- ---------- 6. Stage 04 enforcement layer: migration 0004 ----------
 -- Standard 1: a published asset needs a licence, a poly count and a compression.

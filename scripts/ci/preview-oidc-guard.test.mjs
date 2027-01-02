@@ -16,6 +16,7 @@ const NOW = Date.UTC(2026, 11, 25, 21, 0, 0);
 const REPO = 'abdalrahmanashraf732009a15-dot/global-automotive-platform';
 const REPO_ID = '123456789';
 const PREVIEW_HOST = 'preview-db.internal';
+const PREVIEW_IDENTITY = `${PREVIEW_HOST}:5432/db`;
 const PROD_HOST = 'prod-db.internal';
 
 const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -157,7 +158,7 @@ test('a token without exp is refused', () => {
 });
 
 test('the database allowlist accepts only its own hosts', () => {
-  const allowedHosts = [PREVIEW_HOST];
+  const allowedHosts = [PREVIEW_IDENTITY];
   assert.equal(
     classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db`, { allowedHosts }).ok,
     true,
@@ -172,6 +173,41 @@ test('the database allowlist accepts only its own hosts', () => {
   );
 });
 
+test('same host with another port or database, and bare-host entries, refuse', () => {
+  const allowedHosts = [PREVIEW_IDENTITY];
+  assert.equal(
+    classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:6432/db`, { allowedHosts }).ok,
+    false,
+  );
+  assert.equal(
+    classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/production`, { allowedHosts }).ok,
+    false,
+  );
+  assert.equal(
+    classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db`, {
+      allowedHosts: [PREVIEW_HOST],
+    }).ok,
+    false,
+  );
+});
+
+test('query parameters cannot override the allowlisted preview host', () => {
+  const allowedHosts = [PREVIEW_IDENTITY];
+  for (const query of ['host=prod-db.internal', 'hostaddr=10.0.0.1', 'port=6432', 'service=prod']) {
+    assert.equal(
+      classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db?${query}`, { allowedHosts }).ok,
+      false,
+      query,
+    );
+  }
+  assert.equal(
+    classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db?sslmode=require`, {
+      allowedHosts,
+    }).ok,
+    true,
+  );
+});
+
 test('an empty allowlist refuses every host, including a plausible preview host', () => {
   const verdict = classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db`, {
     allowedHosts: [],
@@ -181,7 +217,7 @@ test('an empty allowlist refuses every host, including a plausible preview host'
 });
 
 test('a local host and a non-postgres scheme are refused', () => {
-  const allowedHosts = [PREVIEW_HOST];
+  const allowedHosts = [PREVIEW_IDENTITY];
   assert.equal(
     classifyDatabaseUrl('postgresql://u:p@127.0.0.1:59999/db', { allowedHosts }).ok,
     false,
@@ -195,7 +231,7 @@ test('a local host and a non-postgres scheme are refused', () => {
 
 test('a refusal never repeats the host back', () => {
   const verdict = classifyDatabaseUrl(`postgresql://u:p@${PROD_HOST}:5432/db`, {
-    allowedHosts: [PREVIEW_HOST],
+    allowedHosts: [PREVIEW_IDENTITY],
   });
   assert.equal(verdict.ok, false);
   assert.equal(verdict.reason.includes(PROD_HOST), false);
@@ -208,7 +244,7 @@ test('the guard needs the token, the allowlist and the confirmation together', (
     jwks,
     expected,
     databaseUrl: `postgresql://u:p@${PREVIEW_HOST}:5432/db`,
-    allowedHosts: [PREVIEW_HOST],
+    allowedHosts: [PREVIEW_IDENTITY],
     confirm: 'migrate-preview',
   });
   assert.equal(good.ok, true);
@@ -218,7 +254,7 @@ test('the guard needs the token, the allowlist and the confirmation together', (
     jwks,
     expected,
     databaseUrl: `postgresql://u:p@${PREVIEW_HOST}:5432/db`,
-    allowedHosts: [PREVIEW_HOST],
+    allowedHosts: [PREVIEW_IDENTITY],
     confirm: '',
   });
   assert.equal(noConfirm.ok, false);
@@ -229,9 +265,12 @@ test('the guard needs the token, the allowlist and the confirmation together', (
     jwks,
     expected,
     databaseUrl: `postgresql://u:p@${PROD_HOST}:5432/db`,
-    allowedHosts: [PREVIEW_HOST],
+    allowedHosts: [PREVIEW_IDENTITY],
     confirm: 'migrate-preview',
   });
   assert.equal(badDb.ok, false);
-  assert.match(badDb.reasons.join(' '), /database: the host is not on the preview allowlist/);
+  assert.match(
+    badDb.reasons.join(' '),
+    /database: the database identity is not on the preview allowlist/,
+  );
 });

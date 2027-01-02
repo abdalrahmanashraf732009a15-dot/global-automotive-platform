@@ -5,12 +5,14 @@ import CarsBrowser from '@/components/CarsBrowser';
 import { ApiTimeoutError, getCatalogueFacets, queryVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { displayState } from '@/lib/image-display-db';
-import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { ASSET_CARS, isDisplayed, NO_DISPLAY_STATE } from '@/lib/image-display';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { facetsFromApi, type Facets } from '@/lib/facets';
 import {
   apiQueryFor,
+  hasActiveFilters,
+  catalogueRetryHref,
   CATALOGUE_PAGE_SIZE,
   EMPTY_CATALOGUE_FILTERS,
   parseCatalogueFilters,
@@ -30,7 +32,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'cars' });
-  const home = (await import(`../../../../messages/${locale}.json`)).default as {
+  const home = (await import(`../../../../../messages/${locale}.json`)).default as {
     home: { lead: string };
   };
   return {
@@ -47,6 +49,11 @@ const NO_FACETS: Facets = {
   bodies: [],
   fuels: [],
   transmissions: [],
+  drivetrains: [],
+  seats: [],
+  doors: [],
+  categories: [],
+  maxPower: null,
 };
 
 export default async function Cars({
@@ -62,7 +69,10 @@ export default async function Cars({
   const states = await getTranslations('states');
   /* The API is the source of truth. When it cannot answer, the page says so; it
      does not fall back to a shipped file, and it does not filter a list here. */
-  const display = await displayState();
+  /* Started now, awaited with the facets below: the display decision and the
+     filter list are independent, and serialising them put both round trips
+     in front of the first paint. */
+  const displayPromise = displayState();
   let items: ReturnType<typeof toCatalogueItem>[] = [];
   let total = 0;
   let facets: Facets = NO_FACETS;
@@ -72,16 +82,31 @@ export default async function Cars({
   /* A request that ran out of time is not the same as a catalogue with nothing in
      it, and not the same as an API that refused. */
   let timedOut = false;
+  /* Read before the requests: if they fail, the retry below carries this exact
+     query back instead of dropping the visitor into the unfiltered catalogue. */
+  const rawParams = await searchParams;
+  /* Without a make in the URL the filter parse needs nothing from the facets,
+     so the vehicles request starts beside them instead of after them: three
+     independent round trips were serialised in front of the first paint. */
+  const early = rawParams.make ? null : parseCatalogueFilters(rawParams, []);
+  const vehiclesPromise = early ? queryVehicles(apiQueryFor(early.filters)) : null;
+  let display = NO_DISPLAY_STATE;
   try {
-    facets = facetsFromApi(await getCatalogueFacets());
-    const parsed = parseCatalogueFilters(await searchParams, facets.makes);
+    const [displayStateValue, facetsAnswer, earlyAnswer] = await Promise.all([
+      displayPromise,
+      getCatalogueFacets(),
+      vehiclesPromise ?? Promise.resolve(null),
+    ]);
+    display = displayStateValue;
+    facets = facetsFromApi(facetsAnswer);
+    const parsed = parseCatalogueFilters(rawParams, facets.makes);
     filters = parsed.filters;
     make = parsed.make;
     /* A brand this catalogue cannot name is answered with no results. No request
        is made without the filter, because that would widen the answer, and the
        URL is left exactly as the visitor wrote it. */
     if (!make.asked || make.resolved) {
-      const answer = await queryVehicles(apiQueryFor(filters));
+      const answer = earlyAnswer ?? (await queryVehicles(apiQueryFor(filters)));
       items = answer.items.map((vehicle) => toCatalogueItem(vehicle, display));
       total = answer.total;
       /* A page past the end is recovered rather than reported as an empty
@@ -99,15 +124,25 @@ export default async function Cars({
     unavailable = true;
     timedOut = error instanceof ApiTimeoutError;
   }
+  /* The title band's figures are the catalogue's own: models and makes from
+     the facets, configurations from the unfiltered total. Under a filter the
+     total is the result count, so the chip says results instead of dressing
+     a filtered number up as the whole catalogue. */
+  const filtered = hasActiveFilters(filters) || (make.asked && !make.resolved);
+  const heroLead =
+    !unavailable && !filtered && facets.models.length
+      ? t('leadStats', { models: facets.models.length, configs: total })
+      : t('lead');
   return (
     <PageShell>
-      <nav className="crumb" aria-label={t('title')}>
-        <Link href={`/${locale}`}>{t('crumbHome')}</Link>
-        <span aria-hidden="true">/</span>
-        <span>{t('title')}</span>
-      </nav>
-      <h1>{t('title')}</h1>
-      <p className="lead">{t('lead')}</p>
+      {unavailable ? (
+        <section className="cat-hero">
+          <div className="cat-hero-copy">
+            <h1>{t('title')}</h1>
+            <p className="lead">{heroLead}</p>
+          </div>
+        </section>
+      ) : null}
       {unavailable ? (
         <StateBlock
           kind="unavailable"
@@ -115,7 +150,7 @@ export default async function Cars({
           body={timedOut ? states('timeoutBody') : states('unavailableBody')}
           hint={states('unavailableHint')}
           actions={
-            <Link className="btn primary" href={`/${locale}/cars`}>
+            <Link className="btn primary" href={catalogueRetryHref(locale, rawParams)}>
               {states('retry')}
             </Link>
           }
@@ -129,6 +164,8 @@ export default async function Cars({
           filters={filters}
           unresolvedMake={make.asked && !make.resolved}
           displayed={isDisplayed(display, ASSET_CARS)}
+          heroTitle={t('title')}
+          heroLead={heroLead}
         />
       )}
     </PageShell>

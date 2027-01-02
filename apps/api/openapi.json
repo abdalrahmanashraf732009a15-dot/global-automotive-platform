@@ -57,7 +57,7 @@
             }
           },
           "409": {
-            "description": "Error",
+            "description": "Conflict with the current state",
             "content": {
               "application/json": {
                 "schema": {
@@ -273,7 +273,7 @@
             }
           },
           "409": {
-            "description": "Error",
+            "description": "Conflict with the current state",
             "content": {
               "application/json": {
                 "schema": {
@@ -873,7 +873,7 @@
             }
           },
           "409": {
-            "description": "Error",
+            "description": "Conflict with the current state",
             "content": {
               "application/json": {
                 "schema": {
@@ -1173,6 +1173,715 @@
         ]
       }
     },
+    "/api/v1/admin/moderation/offer-reports": {
+      "get": {
+        "operationId": "AdminModerationController_listOfferReports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferReportList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/offer-reports/{id}": {
+      "patch": {
+        "operationId": "AdminModerationController_resolveOfferReport",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveOfferReportDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolveOfferReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/penalties": {
+      "post": {
+        "operationId": "AdminModerationController_createPenalty",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePenaltyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PenaltyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      },
+      "get": {
+        "operationId": "AdminModerationController_listPenalties",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PenaltyList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/penalties/{id}/revoke": {
+      "patch": {
+        "operationId": "AdminModerationController_revokePenalty",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokePenaltyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PenaltyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/reports": {
+      "get": {
+        "operationId": "AdminModerationController_listReports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/reports/{id}": {
+      "patch": {
+        "operationId": "AdminModerationController_resolveReport",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveReportDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolveReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/dealers/queue": {
+      "get": {
+        "operationId": "PartOffersAdminController_dealerQueue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DealerQueueItem"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/dealers/{id}/review": {
+      "post": {
+        "operationId": "PartOffersAdminController_reviewDealer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewDealerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewedDealer"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/expire-stale": {
+      "post": {
+        "operationId": "PartOffersAdminController_expireStale",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpiredOffers"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/review-queue": {
+      "get": {
+        "operationId": "PartOffersAdminController_queue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewQueueItem"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/{id}/audit": {
+      "get": {
+        "operationId": "PartOffersAdminController_audit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferAuditEntry"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/{id}/detail": {
+      "get": {
+        "operationId": "PartOffersAdminController_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOfferDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
+    "/api/v1/admin/part-offers/{id}/review": {
+      "post": {
+        "operationId": "PartOffersAdminController_review",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewOfferDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewedOffer"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace-admin"
+        ]
+      }
+    },
     "/api/v1/admin/review/summary": {
       "get": {
         "operationId": "AdminController_reviewSummary",
@@ -1442,7 +2151,7 @@
             }
           },
           "409": {
-            "description": "Error",
+            "description": "Conflict with the current state",
             "content": {
               "application/json": {
                 "schema": {
@@ -2008,6 +2717,77 @@
         ]
       }
     },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Account created and signed in; sets the HttpOnly refresh cookie gap_rt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/api/v1/builds/{id}/compare/{otherId}": {
       "get": {
         "operationId": "BuildsController_compare",
@@ -2109,6 +2889,474 @@
         },
         "tags": [
           "catalogue"
+        ]
+      }
+    },
+    "/api/v1/community/photos/community/{user}/{name}": {
+      "get": {
+        "operationId": "CommunityPhotoController_serve",
+        "parameters": [
+          {
+            "name": "user",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The stored photo itself (JPEG, PNG or WebP)",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      },
+      "delete": {
+        "operationId": "CommunityPhotoController_remove",
+        "parameters": [
+          {
+            "name": "user",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedPhoto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/photos/upload": {
+      "post": {
+        "operationId": "CommunityPhotoController_upload",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadedPhoto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts": {
+      "get": {
+        "operationId": "CommunityController_feed",
+        "parameters": [
+          {
+            "name": "sort",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityFeed"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      },
+      "post": {
+        "operationId": "CommunityController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePostDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedPost"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}": {
+      "get": {
+        "operationId": "CommunityController_post",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityPost"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      },
+      "delete": {
+        "operationId": "CommunityController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedPost"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}/comments": {
+      "get": {
+        "operationId": "CommunityController_comments",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommunityComment"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      },
+      "post": {
+        "operationId": "CommunityController_comment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedComment"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}/like": {
+      "post": {
+        "operationId": "CommunityController_like",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LikedPost"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      },
+      "delete": {
+        "operationId": "CommunityController_unlike",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LikedPost"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}/report": {
+      "post": {
+        "operationId": "CommunityController_report",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportedPost"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/api/v1/community/posts/{id}/save": {
+      "post": {
+        "operationId": "CommunityController_save",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPost"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
+        ]
+      },
+      "delete": {
+        "operationId": "CommunityController_unsave",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPost"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "community"
         ]
       }
     },
@@ -2414,6 +3662,286 @@
         ]
       }
     },
+    "/api/v1/garage": {
+      "get": {
+        "operationId": "GarageController_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GarageOverviewResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "garage"
+        ]
+      }
+    },
+    "/api/v1/garage/vehicles": {
+      "post": {
+        "operationId": "GarageController_add",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddGarageVehicleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GarageVehicleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "garage"
+        ]
+      }
+    },
+    "/api/v1/garage/vehicles/{id}": {
+      "patch": {
+        "operationId": "GarageController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGarageVehicleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GarageVehicleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "garage"
+        ]
+      },
+      "delete": {
+        "operationId": "GarageController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "garage"
+        ]
+      }
+    },
     "/api/v1/media": {
       "post": {
         "operationId": "MediaController_upload",
@@ -2641,6 +4169,107 @@
         ]
       }
     },
+    "/api/v1/moderation/me/penalties": {
+      "get": {
+        "operationId": "ModerationController_myPenalties",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MyPenaltyResponse"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/v1/newsletter/subscribe": {
+      "post": {
+        "operationId": "NewsletterController_subscribe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewsletterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsletterSubscription"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "newsletter"
+        ]
+      }
+    },
+    "/api/v1/newsletter/unsubscribe": {
+      "post": {
+        "operationId": "NewsletterController_unsubscribe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewsletterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "newsletter"
+        ]
+      }
+    },
     "/api/v1/part-brands": {
       "get": {
         "operationId": "PartBrandsController_list",
@@ -2689,6 +4318,520 @@
         ]
       }
     },
+    "/api/v1/part-dealers/me": {
+      "post": {
+        "operationId": "PartDealersController_profile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DealerProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DealerProfile"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-dealers/me/offers": {
+      "get": {
+        "operationId": "PartDealersController_myOffers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MyOffer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-dealers/{slug}": {
+      "get": {
+        "operationId": "PartDealersController_dealer",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DealerPage"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers": {
+      "post": {
+        "operationId": "PartOffersController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedOffer"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/photos/parts/{dealer}/{name}": {
+      "get": {
+        "operationId": "PartPhotoController_serve",
+        "parameters": [
+          {
+            "name": "dealer",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The stored photo itself (JPEG, PNG or WebP)",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      },
+      "delete": {
+        "operationId": "PartPhotoController_remove",
+        "parameters": [
+          {
+            "name": "dealer",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedPhoto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/photos/upload": {
+      "post": {
+        "operationId": "PartPhotoController_upload",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadedPhoto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/search": {
+      "get": {
+        "operationId": "PartOffersController_search",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferSearchResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/suggestions": {
+      "get": {
+        "operationId": "PartOffersController_suggestions",
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferSuggestions"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/types": {
+      "get": {
+        "operationId": "PartOffersController_types",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartTypeInfo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}": {
+      "get": {
+        "operationId": "PartOffersController_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferDetail"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}/confirm-availability": {
+      "post": {
+        "operationId": "PartOffersController_confirm",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmedOffer"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}/report": {
+      "post": {
+        "operationId": "OfferReportController_report",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferReportDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferReportCreatedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}/sold": {
+      "post": {
+        "operationId": "PartOffersController_sold",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SoldOffer"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
+    "/api/v1/part-offers/{id}/submit": {
+      "post": {
+        "operationId": "PartOffersController_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmittedOffer"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts-marketplace"
+        ]
+      }
+    },
     "/api/v1/parts": {
       "get": {
         "operationId": "PartsController_list",
@@ -2728,6 +4871,7 @@
             "required": false,
             "in": "query",
             "schema": {
+              "maximum": 1000000,
               "default": 0,
               "type": "number"
             }
@@ -3130,6 +5274,45 @@
         ]
       }
     },
+    "/api/v1/service-centers": {
+      "get": {
+        "operationId": "ServiceCentersController_list",
+        "parameters": [
+          {
+            "name": "market",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceCenterList"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List non-placeholder service centres with hours, services, badges and explicit verification status",
+        "tags": [
+          "service-centers"
+        ]
+      }
+    },
     "/api/v1/studio/models/{modelId}/camera-presets": {
       "get": {
         "operationId": "CameraPresetsController_list",
@@ -3216,9 +5399,119 @@
                 }
               }
             }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/users/me/profile": {
+      "get": {
+        "operationId": "UsersController_profile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
           },
-          "404": {
-            "description": "Not found",
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "users"
+        ]
+      },
+      "patch": {
+        "operationId": "UsersController_updateProfile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
             "content": {
               "application/json": {
                 "schema": {
@@ -3344,6 +5637,16 @@
           },
           "401": {
             "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
             "content": {
               "application/json": {
                 "schema": {
@@ -3520,7 +5823,8 @@
                 "price-desc",
                 "year-desc",
                 "year-asc",
-                "power-desc"
+                "power-desc",
+                "weight-asc"
               ]
             }
           },
@@ -3552,6 +5856,7 @@
             "in": "query",
             "schema": {
               "minimum": 0,
+              "maximum": 1000000,
               "default": 0,
               "type": "number"
             }
@@ -3653,6 +5958,41 @@
             "schema": {
               "default": false,
               "type": "boolean"
+            }
+          },
+          {
+            "name": "drivetrainAny",
+            "required": false,
+            "in": "query",
+            "description": "Drivetrain, exact, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "minSeats",
+            "required": false,
+            "in": "query",
+            "description": "Minimum seats. A row stating no seats does not match.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "type": "number"
+            }
+          },
+          {
+            "name": "doors",
+            "required": false,
+            "in": "query",
+            "description": "Exact doors. A row stating no doors does not match.",
+            "schema": {
+              "minimum": 1,
+              "maximum": 8,
+              "type": "number"
             }
           }
         ],
@@ -3860,6 +6200,357 @@
           "phone",
           "status",
           "createdAt"
+        ]
+      },
+      "AddGarageVehicleDto": {
+        "type": "object",
+        "properties": {
+          "vehicleConfigurationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A vehicle_configuration id from GET /vehicles"
+          },
+          "nickname": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80
+          },
+          "colorName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 60
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "isPublic": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "vehicleConfigurationId"
+        ]
+      },
+      "AdminOfferDetail": {
+        "type": "object",
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/AdminOfferDetailRow"
+          },
+          "fitments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferFitment"
+            }
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferPhoto"
+            }
+          }
+        },
+        "required": [
+          "offer",
+          "fitments",
+          "photos"
+        ]
+      },
+      "AdminOfferDetailRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "seller_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "pickup_available": {
+            "type": "boolean"
+          },
+          "delivery_available": {
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warranty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "contact_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewed_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "sold_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "spam_score": {
+            "type": "number"
+          },
+          "spam_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alternate_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country_of_origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacture_year": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "other_fitments": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guided_fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "dealer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_status": {
+            "type": "string"
+          },
+          "dealer_city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "definition_id",
+          "seller_id",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "pickup_available",
+          "delivery_available",
+          "delivery_note",
+          "warranty",
+          "contact_phone",
+          "contact_whatsapp",
+          "status",
+          "completeness",
+          "stricter_review",
+          "review_note",
+          "reviewed_by",
+          "reviewed_at",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "sold_at",
+          "created_at",
+          "updated_at",
+          "spam_score",
+          "spam_reasons",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "alternate_numbers",
+          "country_of_origin",
+          "manufacture_year",
+          "description",
+          "notes",
+          "other_fitments",
+          "guided_fields",
+          "no_visible_number",
+          "fingerprint",
+          "dealer_slug",
+          "dealer_name",
+          "dealer_city",
+          "dealer_phone",
+          "dealer_whatsapp"
         ]
       },
       "AdminSummary": {
@@ -4479,6 +7170,36 @@
             "items": {
               "type": "string"
             }
+          },
+          "drivetrains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seats": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "doors": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxPower": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "required": [
@@ -4487,7 +7208,152 @@
           "years",
           "bodies",
           "fuels",
-          "transmissions"
+          "transmissions",
+          "drivetrains",
+          "seats",
+          "doors",
+          "categories",
+          "maxPower"
+        ]
+      },
+      "CommentDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CommunityComment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "author_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author_handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "viewer_mine": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "created_at"
+        ]
+      },
+      "CommunityFeed": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommunityPost"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset",
+          "hasMore"
+        ]
+      },
+      "CommunityPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_alt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "like_count": {
+            "type": "number"
+          },
+          "comment_count": {
+            "type": "number"
+          },
+          "author_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author_handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "viewer_mine": {
+            "type": "boolean"
+          },
+          "viewer_liked": {
+            "type": "boolean"
+          },
+          "viewer_saved": {
+            "type": "boolean"
+          },
+          "viewer_reported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "image_url",
+          "image_alt",
+          "created_at",
+          "like_count",
+          "comment_count"
         ]
       },
       "CompaniesList": {
@@ -4853,6 +7719,33 @@
           "nextFollowUpOn"
         ]
       },
+      "ConfirmedOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "last_confirmed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
       "ContactMessageCreated": {
         "type": "object",
         "properties": {
@@ -5029,6 +7922,208 @@
           "body"
         ]
       },
+      "CreateOfferDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateOfferReportDto": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "scam",
+              "wrong_part",
+              "wrong_price",
+              "unavailable",
+              "abusive",
+              "other"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "category",
+          "reason"
+        ]
+      },
+      "CreatePenaltyDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "warn",
+              "suspend",
+              "ban"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          },
+          "durationDays": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "userId",
+          "level",
+          "reason"
+        ]
+      },
+      "CreatePostDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreatedComment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "heldForReview": {
+            "type": "boolean"
+          },
+          "spamReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "status",
+          "created_at",
+          "heldForReview",
+          "spamReasons"
+        ]
+      },
+      "CreatedOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "definitionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "linkedToExistingDefinition": {
+            "type": "boolean"
+          },
+          "heldForReview": {
+            "type": "boolean"
+          },
+          "spamReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "completeness",
+          "stricter_review",
+          "definitionId",
+          "fingerprint",
+          "linkedToExistingDefinition",
+          "heldForReview",
+          "spamReasons"
+        ]
+      },
+      "CreatedPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_alt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "heldForReview": {
+            "type": "boolean"
+          },
+          "spamReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "image_url",
+          "image_alt",
+          "status",
+          "created_at",
+          "heldForReview",
+          "spamReasons"
+        ]
+      },
       "CurrencyItem": {
         "type": "object",
         "properties": {
@@ -5076,6 +8171,337 @@
           "currencies"
         ]
       },
+      "DealerPage": {
+        "type": "object",
+        "properties": {
+          "dealer": {
+            "$ref": "#/components/schemas/DealerPageInfo"
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DealerPageOffer"
+            }
+          },
+          "offerCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "dealer",
+          "offers",
+          "offerCount"
+        ]
+      },
+      "DealerPageInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "display_name",
+          "city",
+          "address",
+          "phone",
+          "whatsapp",
+          "description",
+          "created_at"
+        ]
+      },
+      "DealerPageOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trustLevel": {
+            "type": "string"
+          },
+          "unreviewed_fitment_count": {
+            "type": "string"
+          },
+          "photo_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "condition",
+          "price_amount",
+          "currency_code",
+          "city",
+          "completeness",
+          "expires_at",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "trustLevel",
+          "unreviewed_fitment_count",
+          "photo_url"
+        ]
+      },
+      "DealerProfile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "display_name",
+          "status",
+          "city",
+          "phone",
+          "whatsapp"
+        ]
+      },
+      "DealerProfileDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "DealerQueueItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "active_penalty_level": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "display_name",
+          "city",
+          "phone",
+          "whatsapp",
+          "status",
+          "description",
+          "address",
+          "created_at",
+          "active_penalty_level"
+        ]
+      },
+      "DeletedPhoto": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "key": {
+            "type": "string"
+          },
+          "detached": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "deleted",
+          "key",
+          "detached"
+        ]
+      },
+      "DeletedPost": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
+        ]
+      },
+      "DeletedResponse": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
+        ]
+      },
       "ErrorResponse": {
         "type": "object",
         "properties": {
@@ -5115,6 +8541,49 @@
           "timestamp"
         ]
       },
+      "ExpandedQuery": {
+        "type": "object",
+        "properties": {
+          "typeCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "numberCandidate": {
+            "type": "string"
+          },
+          "numberCandidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "typeCodes",
+          "terms",
+          "numberCandidate",
+          "numberCandidates"
+        ]
+      },
+      "ExpiredOffers": {
+        "type": "object",
+        "properties": {
+          "expired": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "expired"
+        ]
+      },
       "FacetMake": {
         "type": "object",
         "properties": {
@@ -5151,6 +8620,214 @@
           "name",
           "makeSlug",
           "makeName"
+        ]
+      },
+      "GarageActivity": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "vehicle",
+              "build"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "at"
+        ]
+      },
+      "GarageBuildResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "visibility": {
+            "type": "string"
+          },
+          "vehicleConfigurationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "visibility",
+          "vehicleConfigurationId",
+          "updatedAt"
+        ]
+      },
+      "GarageCounts": {
+        "type": "object",
+        "properties": {
+          "vehicles": {
+            "type": "number"
+          },
+          "builds": {
+            "type": "number"
+          },
+          "favorites": {
+            "type": "number"
+          },
+          "communitySaves": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "vehicles",
+          "builds",
+          "favorites",
+          "communitySaves"
+        ]
+      },
+      "GarageOverviewResponse": {
+        "type": "object",
+        "properties": {
+          "vehicles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GarageVehicleResponse"
+            }
+          },
+          "builds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GarageBuildResponse"
+            }
+          },
+          "counts": {
+            "$ref": "#/components/schemas/GarageCounts"
+          },
+          "activity": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GarageActivity"
+            }
+          }
+        },
+        "required": [
+          "vehicles",
+          "builds",
+          "counts",
+          "activity"
+        ]
+      },
+      "GarageVehicleResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleConfigurationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "make": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "trim": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "year": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "nickname": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "colorName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "vehicleConfigurationId",
+          "make",
+          "model",
+          "trim",
+          "year",
+          "nickname",
+          "colorName",
+          "notes",
+          "isPublic",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "GuidedField": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "labelAr": {
+            "type": "string"
+          },
+          "labelEn": {
+            "type": "string"
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mounting": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "labelAr",
+          "labelEn",
+          "suggestions"
         ]
       },
       "HealthCheckDto": {
@@ -5464,6 +9141,21 @@
           "created_at"
         ]
       },
+      "LikedPost": {
+        "type": "object",
+        "properties": {
+          "liked": {
+            "type": "boolean"
+          },
+          "likeCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "liked",
+          "likeCount"
+        ]
+      },
       "LivenessResponse": {
         "type": "object",
         "properties": {
@@ -5677,6 +9369,7 @@
           "status": {
             "type": "string",
             "enum": [
+              "held",
               "published",
               "hidden",
               "removed"
@@ -5710,6 +9403,7 @@
           "status": {
             "type": "string",
             "enum": [
+              "held",
               "published",
               "hidden",
               "removed"
@@ -5779,6 +9473,24 @@
               "null"
             ]
           },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "report_count": {
+            "type": "number"
+          },
+          "spam_score": {
+            "type": "number"
+          },
+          "spam_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "status": {
             "type": "string",
             "example": "published"
@@ -5798,6 +9510,10 @@
           "author_id",
           "title",
           "body",
+          "image_url",
+          "report_count",
+          "spam_score",
+          "spam_reasons",
           "status",
           "created_at",
           "updated_at"
@@ -5819,6 +9535,224 @@
         "required": [
           "total",
           "items"
+        ]
+      },
+      "MyOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alternate_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "part_type_name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "part_type_name_en": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferPhotoRef"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "condition",
+          "price_amount",
+          "currency_code",
+          "city",
+          "completeness",
+          "stricter_review",
+          "review_note",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "alternate_numbers",
+          "part_type_name_ar",
+          "part_type_name_en",
+          "photos"
+        ]
+      },
+      "MyPenaltyResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "warn",
+              "suspend",
+              "ban"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "revoked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "revoke_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "level",
+          "reason",
+          "starts_at",
+          "expires_at",
+          "revoked_at",
+          "revoke_reason",
+          "created_at",
+          "active"
+        ]
+      },
+      "NewsletterDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "NewsletterSubscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "status"
         ]
       },
       "NotificationPreferences": {
@@ -5851,6 +9785,627 @@
           "marketplaceUpdates",
           "productNews",
           "updatedAt"
+        ]
+      },
+      "OfferAuditEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actor_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "changes": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "actor_user_id",
+          "action",
+          "changes",
+          "created_at"
+        ]
+      },
+      "OfferDetail": {
+        "type": "object",
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/PublicOfferDetailRow"
+          },
+          "fitments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferFitment"
+            }
+          },
+          "unreviewedFitmentCount": {
+            "type": "number"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferPhoto"
+            }
+          },
+          "otherOffersForSamePart": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SiblingOffer"
+            }
+          }
+        },
+        "required": [
+          "offer",
+          "fitments",
+          "unreviewedFitmentCount",
+          "photos",
+          "otherOffersForSamePart"
+        ]
+      },
+      "OfferFitment": {
+        "type": "object",
+        "properties": {
+          "car_brand": {
+            "type": "string"
+          },
+          "car_model": {
+            "type": "string"
+          },
+          "year_from": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "year_to": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "generation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "engine": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trim": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mounting_position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_exclusion": {
+            "type": "boolean"
+          },
+          "trust_level": {
+            "type": "string"
+          },
+          "source_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_by_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "source_note_by_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "car_brand",
+          "car_model",
+          "year_from",
+          "year_to",
+          "generation",
+          "engine",
+          "trim",
+          "mounting_position",
+          "is_exclusion",
+          "trust_level"
+        ]
+      },
+      "OfferPhoto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "sort_order": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "url",
+          "sort_order"
+        ]
+      },
+      "OfferPhotoRef": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "url"
+        ]
+      },
+      "OfferReportCreatedResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "offer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reporter_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "scam",
+              "wrong_part",
+              "wrong_price",
+              "unavailable",
+              "abusive",
+              "other"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "offer_id",
+          "reporter_id",
+          "category",
+          "reason",
+          "status",
+          "created_at"
+        ]
+      },
+      "OfferReportList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferReportListItemResponse"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "OfferReportListItemResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "offer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reporter_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "scam",
+              "wrong_part",
+              "wrong_price",
+              "unavailable",
+              "abusive",
+              "other"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "resolved_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "resolved_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "resolution_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "resolved",
+              "dismissed",
+              null
+            ]
+          },
+          "resolution_comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "offer_status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in_review",
+              "published",
+              "sold",
+              "suspended",
+              "expired"
+            ]
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_slug": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "open_report_count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "offer_id",
+          "reporter_id",
+          "category",
+          "reason",
+          "status",
+          "resolved_by",
+          "resolved_at",
+          "resolution_reason",
+          "resolution_comment",
+          "created_at",
+          "offer_status",
+          "price_amount",
+          "currency_code",
+          "city",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "dealer_name",
+          "dealer_slug",
+          "open_report_count"
+        ]
+      },
+      "OfferSearchItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "pickup_available": {
+            "type": "boolean"
+          },
+          "delivery_available": {
+            "type": "boolean"
+          },
+          "warranty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "exact_number_match": {
+            "type": "boolean"
+          },
+          "trust_rank": {
+            "type": "number"
+          },
+          "photo_count": {
+            "type": "string"
+          },
+          "total_count": {
+            "type": "string"
+          },
+          "trustLevel": {
+            "type": "string"
+          },
+          "unreviewed_fitment_count": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "pickup_available",
+          "delivery_available",
+          "warranty",
+          "completeness",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "definition_id",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "no_visible_number",
+          "dealer_slug",
+          "dealer_name",
+          "exact_number_match",
+          "trust_rank",
+          "photo_count",
+          "total_count",
+          "trustLevel",
+          "unreviewed_fitment_count"
+        ]
+      },
+      "OfferSearchResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferSearchItem"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "take": {
+            "type": "number"
+          },
+          "skip": {
+            "type": "number"
+          },
+          "expandedQuery": {
+            "$ref": "#/components/schemas/ExpandedQuery"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "take",
+          "skip",
+          "expandedQuery"
+        ]
+      },
+      "OfferSuggestions": {
+        "type": "object",
+        "properties": {
+          "manufacturers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "marketNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartTypeSummary"
+            }
+          }
+        },
+        "required": [
+          "manufacturers",
+          "marketNames",
+          "cities",
+          "types"
         ]
       },
       "OutreachFollowUp": {
@@ -6186,6 +10741,448 @@
           "hasImage"
         ]
       },
+      "PartTypeInfo": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "synonyms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "guidedFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuidedField"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "nameAr",
+          "nameEn",
+          "synonyms",
+          "guidedFields"
+        ]
+      },
+      "PartTypeSummary": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "guidedFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuidedField"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "nameAr",
+          "nameEn",
+          "guidedFields"
+        ]
+      },
+      "PenaltyList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PenaltyResponse"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "PenaltyResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "warn",
+              "suspend",
+              "ban"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "issued_by": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "revoked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revoked_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "revoke_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suggestedLevel": {
+            "type": "string",
+            "enum": [
+              "warn",
+              "suspend",
+              "ban"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "level",
+          "reason",
+          "issued_by",
+          "starts_at",
+          "expires_at",
+          "revoked_at",
+          "created_at"
+        ]
+      },
+      "ProfileResponse": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "localeCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "countryCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "units": {
+            "type": "string"
+          },
+          "isPublic": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "userId",
+          "email",
+          "roles",
+          "localeCode",
+          "displayName",
+          "handle",
+          "bio",
+          "countryCode",
+          "units",
+          "isPublic"
+        ]
+      },
+      "PublicOfferDetailRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "pickup_available": {
+            "type": "boolean"
+          },
+          "delivery_available": {
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warranty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "contact_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alternate_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "country_of_origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacture_year": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "other_fitments": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guided_fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dealer_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "definition_id",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "pickup_available",
+          "delivery_available",
+          "delivery_note",
+          "warranty",
+          "contact_phone",
+          "contact_whatsapp",
+          "completeness",
+          "published_at",
+          "last_confirmed_at",
+          "expires_at",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "alternate_numbers",
+          "country_of_origin",
+          "manufacture_year",
+          "description",
+          "notes",
+          "other_fitments",
+          "guided_fields",
+          "no_visible_number",
+          "fingerprint",
+          "dealer_slug",
+          "dealer_name",
+          "dealer_city",
+          "dealer_phone",
+          "dealer_whatsapp"
+        ]
+      },
       "PushSubscriptionKeysDto": {
         "type": "object",
         "properties": {
@@ -6309,6 +11306,33 @@
           "contact"
         ]
       },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 128
+          },
+          "displayName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "locale": {
+            "type": "string",
+            "example": "ar",
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
       "RegisterPushSubscriptionDto": {
         "type": "object",
         "properties": {
@@ -6346,6 +11370,357 @@
           "reason"
         ]
       },
+      "ReportDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "ReportItemResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "post_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reporter_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "resolved_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "resolved_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "resolution_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "resolved",
+              "dismissed",
+              null
+            ]
+          },
+          "resolution_comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_author_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reporter_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reporter_handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_author_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_author_handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolved_by_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolved_by_handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_status": {
+            "type": "string",
+            "example": "published"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "post_id",
+          "reporter_id",
+          "reason",
+          "status",
+          "resolved_by",
+          "resolved_at",
+          "resolution_reason",
+          "resolution_comment",
+          "post_title",
+          "post_body",
+          "post_image_url",
+          "post_author_id",
+          "reporter_name",
+          "reporter_handle",
+          "post_author_name",
+          "post_author_handle",
+          "resolved_by_name",
+          "resolved_by_handle",
+          "post_status",
+          "created_at"
+        ]
+      },
+      "ReportList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportItemResponse"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "ReportedPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
+      "ResolveOfferReportDto": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "deprecated": true
+          },
+          "suspendOffer": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "ResolveOfferReportResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "offer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "resolution_reason": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolution_comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offer_suspended": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "offer_id",
+          "status",
+          "reason",
+          "resolution_reason",
+          "comment",
+          "resolution_comment",
+          "offer_suspended"
+        ]
+      },
+      "ResolveReportDto": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "deprecated": true
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "ResolveReportResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "post_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "resolution_reason": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "dismissed"
+            ]
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolution_comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "post_id",
+          "status",
+          "reason",
+          "resolution_reason",
+          "comment",
+          "resolution_comment"
+        ]
+      },
       "ReviewActionResponse": {
         "type": "object",
         "properties": {
@@ -6367,6 +11742,14 @@
           "id",
           "status"
         ]
+      },
+      "ReviewDealerDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "ReviewOfferDto": {
+        "type": "object",
+        "properties": {}
       },
       "ReviewQueue": {
         "type": "object",
@@ -6410,6 +11793,183 @@
           "statuses",
           "total",
           "items"
+        ]
+      },
+      "ReviewQueueItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "spam_score": {
+            "type": "number"
+          },
+          "spam_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "part_type_code": {
+            "type": "string"
+          },
+          "market_name": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "part_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oem_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "no_visible_number": {
+            "type": "boolean"
+          },
+          "dealer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "dealer_status": {
+            "type": "string"
+          },
+          "trust_rank": {
+            "type": "number"
+          },
+          "photo_count": {
+            "type": "string"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferPhotoRef"
+            }
+          },
+          "trustLevel": {
+            "type": "string"
+          },
+          "unreviewed_fitment_count": {
+            "type": "string"
+          },
+          "documented_unreviewed_fitment_count": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "condition",
+          "quantity",
+          "price_amount",
+          "currency_code",
+          "city",
+          "completeness",
+          "stricter_review",
+          "spam_score",
+          "spam_reasons",
+          "review_note",
+          "reviewed_at",
+          "published_at",
+          "expires_at",
+          "created_at",
+          "definition_id",
+          "part_type_code",
+          "market_name",
+          "manufacturer",
+          "part_model",
+          "manufacturer_number",
+          "oem_number",
+          "no_visible_number",
+          "dealer_id",
+          "dealer_slug",
+          "dealer_name",
+          "dealer_status",
+          "trust_rank",
+          "photo_count",
+          "photos",
+          "trustLevel",
+          "unreviewed_fitment_count",
+          "documented_unreviewed_fitment_count"
         ]
       },
       "ReviewRow": {
@@ -6516,6 +12076,60 @@
           "pending"
         ]
       },
+      "ReviewedDealer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "display_name",
+          "status"
+        ]
+      },
+      "ReviewedOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
       "RevokeLicenceResponse": {
         "type": "object",
         "properties": {
@@ -6531,6 +12145,19 @@
         "required": [
           "licenseId",
           "revoked"
+        ]
+      },
+      "RevokePenaltyDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "reason"
         ]
       },
       "RevokePushSubscriptionDto": {
@@ -6561,6 +12188,17 @@
         "required": [
           "id",
           "sessionsRevoked"
+        ]
+      },
+      "SavedPost": {
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
         ]
       },
       "ScheduleFollowUpDto": {
@@ -6703,6 +12341,116 @@
           "items"
         ]
       },
+      "ServiceCenter": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "market_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "opening_hours": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "badges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification_status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "name_ar",
+          "market_code",
+          "city",
+          "address",
+          "phone",
+          "website",
+          "latitude",
+          "longitude",
+          "opening_hours",
+          "services",
+          "badges",
+          "verification_status"
+        ]
+      },
+      "ServiceCenterList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceCenter"
+            }
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "data",
+          "count"
+        ]
+      },
       "SetRolesDto": {
         "type": "object",
         "properties": {
@@ -6741,6 +12489,125 @@
           "roles"
         ]
       },
+      "SiblingOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "price_amount": {
+            "type": "string"
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "dealer_slug": {
+            "type": "string"
+          },
+          "dealer_name": {
+            "type": "string"
+          },
+          "trust_rank": {
+            "type": "number"
+          },
+          "trustLevel": {
+            "type": "string"
+          },
+          "unreviewed_fitment_count": {
+            "type": "string"
+          },
+          "photo_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "condition",
+          "price_amount",
+          "currency_code",
+          "city",
+          "completeness",
+          "expires_at",
+          "dealer_slug",
+          "dealer_name",
+          "trust_rank",
+          "trustLevel",
+          "unreviewed_fitment_count",
+          "photo_url"
+        ]
+      },
+      "SoldOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "sold_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "sold_at"
+        ]
+      },
+      "SubmittedOffer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stricter_review": {
+            "type": "boolean"
+          },
+          "heldForReview": {
+            "type": "boolean"
+          },
+          "spamReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "stricter_review",
+          "heldForReview",
+          "spamReasons"
+        ]
+      },
       "UpdateContactStatusDto": {
         "type": "object",
         "properties": {
@@ -6758,6 +12625,35 @@
           "status"
         ]
       },
+      "UpdateGarageVehicleDto": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80
+          },
+          "colorName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 60
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "isPublic": {
+            "type": "boolean"
+          }
+        }
+      },
       "UpdateNotificationPreferencesDto": {
         "type": "object",
         "properties": {
@@ -6774,6 +12670,69 @@
             "type": "boolean"
           }
         }
+      },
+      "UpdateProfileDto": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "handle": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Lowercase letters, digits and hyphens"
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          },
+          "countryCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO country code"
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "imperial"
+            ]
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "localeCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ar",
+              "en"
+            ]
+          }
+        }
+      },
+      "UploadedPhoto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "key"
+        ]
       },
       "VapidPublicKey": {
         "type": "object",
@@ -6833,12 +12792,18 @@
               "null"
             ]
           },
+          "bodySubtype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "segment": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The model classification the record states (sedan, suv, luxury...). Null when it states none."
+            "description": "Canonical editorial segment (city, compact, midsize, luxury, sports...), separate from body style. Null when unresolved."
           },
           "storedContentLevel": {
             "type": "number",
@@ -6871,6 +12836,12 @@
               "null"
             ]
           },
+          "electrification": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "cylinders": {
             "type": [
               "number",
@@ -6895,6 +12866,24 @@
               "null"
             ]
           },
+          "powerPs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "powerBasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "torqueBasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "transmissionType": {
             "type": [
               "string",
@@ -6908,6 +12897,18 @@
             ]
           },
           "drivetrainName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transmissionCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "drivetrainCode": {
             "type": [
               "string",
               "null"
@@ -6940,6 +12941,50 @@
               "null"
             ],
             "description": "Top speed in km/h as the record states it. Null when it states none."
+          },
+          "lengthMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthMm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "deprecated": true,
+            "description": "Deprecated alias of widthBodyMm. Never filled from the undefined legacy width."
+          },
+          "widthBodyMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthWithMirrorsMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthMirrorsState": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "heightMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "wheelbaseMm": {
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "imageKey": {
             "type": [
@@ -6992,6 +13037,15 @@
               "$ref": "#/components/schemas/VehicleSource"
             }
           },
+          "specifications": {
+            "type": "object"
+          },
+          "fieldSources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleFieldSource"
+            }
+          },
           "media": {
             "description": "Only images with an approved licence. Empty when none exist.",
             "type": "array",
@@ -7014,7 +13068,80 @@
           "engine",
           "drivetrain",
           "sources",
+          "specifications",
+          "fieldSources",
           "media"
+        ]
+      },
+      "VehicleFieldSource": {
+        "type": "object",
+        "properties": {
+          "fieldCode": {
+            "type": "string"
+          },
+          "resolutionStatus": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrievedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidenceText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "measurementDefinition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rawValueText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rawUnit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "officialCheckKind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "officialCheckScope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "fieldCode",
+          "resolutionStatus",
+          "sourceUrl",
+          "retrievedAt",
+          "evidenceText",
+          "measurementDefinition",
+          "rawValueText",
+          "rawUnit",
+          "officialCheckKind",
+          "officialCheckScope"
         ]
       },
       "VehicleList": {
@@ -7105,12 +13232,18 @@
               "null"
             ]
           },
+          "bodySubtype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "segment": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The model classification the record states (sedan, suv, luxury...). Null when it states none."
+            "description": "Canonical editorial segment (city, compact, midsize, luxury, sports...), separate from body style. Null when unresolved."
           },
           "storedContentLevel": {
             "type": "number",
@@ -7143,6 +13276,12 @@
               "null"
             ]
           },
+          "electrification": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "cylinders": {
             "type": [
               "number",
@@ -7167,6 +13306,24 @@
               "null"
             ]
           },
+          "powerPs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "powerBasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "torqueBasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "transmissionType": {
             "type": [
               "string",
@@ -7180,6 +13337,18 @@
             ]
           },
           "drivetrainName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transmissionCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "drivetrainCode": {
             "type": [
               "string",
               "null"
@@ -7212,6 +13381,50 @@
               "null"
             ],
             "description": "Top speed in km/h as the record states it. Null when it states none."
+          },
+          "lengthMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthMm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "deprecated": true,
+            "description": "Deprecated alias of widthBodyMm. Never filled from the undefined legacy width."
+          },
+          "widthBodyMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthWithMirrorsMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "widthMirrorsState": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "heightMm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "wheelbaseMm": {
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "imageKey": {
             "type": [

@@ -2,6 +2,7 @@
 
 export type ModelLookup =
   | { kind: 'found'; modelId: string }
+  | { kind: 'pending'; modelId: string; normalizedName: string }
   | { kind: 'miss'; brandId: string; normalizedName: string }
   | {
       kind: 'ambiguous';
@@ -15,15 +16,19 @@ export interface ModelRow {
   name: string;
   /** Names the catalogue accepts for this row. They are read inside the same brand. */
   aliases?: readonly string[] | null;
+  brand_name?: string;
+  brandName?: string;
 }
 
 export declare function normalizeModelName(value: string): string;
+export declare function normalizeModelIdentity(value: string): string;
 
 export declare function resolveModelLookup(
   brandId: string,
   name: string,
   aliases: readonly string[],
   rows: readonly ModelRow[],
+  brandName?: string,
 ): ModelLookup;
 
 /** Read-only: the same decision, taken from the brand's rows. Never writes. */
@@ -32,6 +37,7 @@ export declare function lookupModel(
   brandId: string,
   name: string,
   aliases?: readonly string[],
+  brandName?: string,
 ): Promise<ModelLookup>;
 
 export declare function describeLookupRefusal(lookup: ModelLookup): string;

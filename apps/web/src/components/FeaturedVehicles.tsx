@@ -23,6 +23,11 @@ import { VehiclePhoto } from './VehiclePhoto';
 export type FeaturedItem = {
   id: string;
   name: string;
+  /* Make and model as the record states them, apart: splitting `name` on
+     its first space breaks a multi-word marque ("Land Rover Defender"
+     became make "Land", model "Rover Defender"). */
+  make: string;
+  model: string;
   photo: VehiclePhotoInfo | null;
   body: string | null;
   powerHp: number | null;
@@ -79,7 +84,8 @@ function inTab(item: FeaturedItem, tab: TabKey): boolean {
   if (tab === 'suv') return b.includes('suv') || b.includes('crossover');
   if (tab === 'sports') return b.includes('coupe') || b.includes('sports');
   /* No row in the catalogue is classified as a supercar, an EV or a luxury trim
-     yet. Those tabs therefore show the honest empty line, never a made-up car. */
+     yet, so those keys match nothing. The tab bar below hides any tab with no
+     car behind it instead of offering a permanently empty panel. */
   return false;
 }
 
@@ -97,31 +103,40 @@ export function FeaturedVehicles({
   displayed?: boolean;
 }) {
   const [tab, setTab] = useState<TabKey>('all');
-  const shown = items.filter((i) => inTab(i, tab));
+  /* Only tabs that hold at least one of the featured cars are drawn: a tab
+     whose category the catalogue does not carry yet (supercars, electric,
+     luxury) is a dead control, and with a single surviving tab the bar itself
+     says nothing, so it is not drawn either. The empty line below remains
+     for a band with no cars at all. */
+  const visibleTabs = TAB_KEYS.filter((key) => items.some((i) => inTab(i, key)));
+  const activeTab = visibleTabs.includes(tab) ? tab : 'all';
+  const shown = items.filter((i) => inTab(i, activeTab));
 
   return (
     <section className="sec featured" id="featured" aria-labelledby="featured-title">
       <div className="wrap">
-        <div className="feat-head">
+        <div className="feat-head home-sec-head">
           <h2 id="featured-title">{labels.title}</h2>
-          <Link prefetch={false} className="feat-all" href={`/${locale}/cars`}>
+          <Link prefetch={false} className="feat-all home-sec-all" href={`/${locale}/cars`}>
             {labels.viewAll}
           </Link>
         </div>
-        <div className="tabs" role="tablist" aria-label={labels.title}>
-          {TAB_KEYS.map((key) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={tab === key}
-              className="tab"
-              onClick={() => setTab(key)}
-            >
-              {labels[key]}
-            </button>
-          ))}
-        </div>
+        {visibleTabs.length > 1 ? (
+          <div className="tabs" role="tablist" aria-label={labels.title}>
+            {visibleTabs.map((key) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === key}
+                className="tab"
+                onClick={() => setTab(key)}
+              >
+                {labels[key]}
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         {shown.length === 0 ? (
           <p className="tabs-empty">{labels.emptyTab}</p>
@@ -151,8 +166,8 @@ export function FeaturedVehicles({
                     displayed={displayed}
                     photo={v.photo}
                     alt={v.photo?.alt || v.name}
-                    make={v.name.split(' ')[0]}
-                    model={v.name.split(' ').slice(1).join(' ')}
+                    make={v.make}
+                    model={v.model}
                     missingLabel={labels.noImage}
                   />
                 </Link>

@@ -155,9 +155,16 @@ describe('the eight covered routes', () => {
       '/api/v1/vehiclesX',
       '/api/v1/partsx/a',
       '/api/v1/auth/login',
+      '/api/v1/vehicles/2f3a/extra',
+      '/api/v1/parts/brake-pad/extra',
+      '/api/v1/search/extra',
+      '/api/v1/catalogue/facets/extra',
     ]) {
       expect(isQuotaOwnedPath(path)).toBe(false);
     }
+    // The eight are reads: a write to the same path is counted at the edge.
+    expect(isQuotaOwnedPath('/api/v1/vehicles', 'POST')).toBe(false);
+    expect(isQuotaOwnedPath('/api/v1/parts/brake-pad', 'DELETE')).toBe(false);
   });
 });
 

@@ -43,6 +43,8 @@ export default async function StudioCompare({ params }: { params: Promise<{ loca
     same: t('compare.same'),
     none: t('compare.none'),
     loading: t('compare.loading'),
+    loadError: t('compare.loadError'),
+    retry: t('compare.retry'),
     slot: t('compare.slot'),
     buildA: t('compare.buildA'),
     buildB: t('compare.buildB'),

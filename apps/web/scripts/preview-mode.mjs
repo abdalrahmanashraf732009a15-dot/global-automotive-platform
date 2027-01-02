@@ -10,7 +10,10 @@
 
 /** True only on a deployment that is both configured for preview and running as one. */
 export function isPreviewDeployment(env = process.env) {
-  return (env.GAP_PHASE ?? '').trim() === 'preview' && (env.VERCEL_ENV ?? '').trim() === 'preview';
+  return (
+    (env.GAP_PHASE ?? '').trim().toLowerCase() === 'preview' &&
+    (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'preview'
+  );
 }
 
 /** The header every response carries in preview mode. */

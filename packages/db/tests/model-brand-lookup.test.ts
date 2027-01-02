@@ -54,6 +54,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { frozenCounters } from './import-fixture.mjs';
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -290,6 +291,23 @@ if (!databaseUrl) {
       modelId: 'row-1',
     });
     assert.equal(resolveModelLookup('brand-1', 'Logan', [], rows).kind, 'miss');
+    /* A glued brand prefix is the same model, not a second row. */
+    assert.deepEqual(
+      resolveModelLookup(
+        'brand-1',
+        'ChevyCruze',
+        [],
+        [{ id: 'row-2', name: 'Cruze' }],
+        'Chevrolet',
+      ),
+      { kind: 'found', modelId: 'row-2' },
+    );
+  });
+
+  test('a record resolving through an alias onto a held row is refused as pending', () => {
+    const rows = [{ id: 'row-optra', name: 'Optra', aliases: ['Cruze'], brand_name: 'Chevrolet' }];
+    assert.equal(resolveModelLookup('brand-1', 'Cruze', [], rows, 'Chevrolet').kind, 'pending');
+    assert.equal(resolveModelLookup('brand-1', 'Cruze', [], rows).kind, 'pending');
   });
 
   test('case, spacing, hyphens and NFKC do not decide a lookup', () => {
@@ -494,7 +512,7 @@ if (!databaseUrl) {
     row.model = model;
     const dir = mkdtempSync(join(tmpdir(), 'cars-pass-fixture-'));
     const file = join(dir, 'cars.json');
-    writeFileSync(file, JSON.stringify({ cars: [row] }));
+    writeFileSync(file, JSON.stringify({ ...frozenCounters([row]), cars: [row] }));
     return file;
   }
 

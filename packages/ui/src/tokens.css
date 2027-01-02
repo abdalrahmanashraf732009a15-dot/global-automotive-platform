@@ -27,7 +27,7 @@
   /* ---- Surfaces (light identity) ---- */
   --gap-bg: #f0f3f8; /* page background — owner value */
   --gap-surface: #ffffff; /* cards, header, footer — owner value */
-  --gap-surface-2: #e8eef7; /* inset / quiet surface on the page */
+  --gap-surface-2: #eaf1fd; /* approved light-blue tint surface */ /* inset / quiet surface on the page */
   --gap-surface-3: #dfe7f2; /* pressed or selected surface */
 
   /* The studio's display area is the one deliberate dark surface (owner: the
@@ -69,9 +69,9 @@
   --gap-accent: #266ae9; /* brand fill — sampled from the reference button; white on it 4.86:1 */
   --gap-accent-ink: #ffffff; /* 4.86:1 on --gap-accent */
   --gap-accent-text: #1a5fd8; /* 5.14:1 on --gap-bg · 5.72:1 on --gap-surface */
-  --gap-accent-hover: #1557ce; /* fill hover; white on it 6.39:1 */
+  --gap-accent-hover: #1a5fd8; /* approved hover, one step deeper; white on it 5.72:1 */
   --gap-accent-active: #1552c4; /* fill active; white on it 6.92:1 */
-  --gap-accent-soft: #e4ecfc; /* tint surface; --gap-accent-text on it 4.82:1 */
+  --gap-accent-soft: #eaf1fd; /* approved tint surface; --gap-accent-text on it 5.02:1 */
   --gap-accent-soft-line: #c7d8fa; /* decorative edge of a tinted surface */
 
   /* ---- Dark blue scale (headings, footer, studio) ---- */
@@ -83,7 +83,7 @@
   --gap-inverse-accent: #7fa9ff; /* 7.85:1 on --gap-surface-inverse */
 
   /* ---- Lines ---- */
-  --gap-line: #d7dee9; /* hairline between surfaces: decorative */
+  --gap-line: #e3e9f2; /* approved border / divider */
   --gap-line-2: #c3cddc; /* stronger hairline: decorative */
   --gap-line-strong: #7e8ca3; /* 3.06:1 on --gap-bg · 3.41:1 on white — control borders */
 
@@ -104,9 +104,24 @@
   --gap-radius-xl: 24px;
   --gap-radius-pill: 999px;
 
-  --gap-shadow-sm: 0 1px 2px rgb(11 27 51 / 6%), 0 1px 3px rgb(11 27 51 / 8%);
-  --gap-shadow: 0 2px 6px rgb(11 27 51 / 6%), 0 12px 32px rgb(11 27 51 / 8%);
+  --gap-shadow-sm: 0 2px 12px rgb(11 27 51 / 6%); /* approved card shadow */
+  --gap-shadow: 0 8px 28px rgb(11 27 51 / 12%); /* approved card hover shadow */
   --gap-shadow-lg: 0 8px 24px rgb(11 27 51 / 10%), 0 24px 64px rgb(11 27 51 / 12%);
+
+  /* ---- Specialist order aliases (38-page literal match) ----
+   * Same measured values, the order's names; one source of truth. */
+  --vision-navy: var(--gap-navy-800);
+  --vision-blue: var(--gap-accent);
+  --vision-bg: var(--gap-bg);
+  --vision-card: var(--gap-surface);
+  --vision-text: var(--gap-fg);
+  --vision-muted: var(--gap-fg-dim);
+  --vision-border: var(--gap-line);
+  --vision-success: var(--gap-success);
+  --vision-danger: var(--gap-error);
+  --radius-card: var(--gap-radius-lg);
+  --radius-btn: var(--gap-radius-pill);
+  --shadow-card: var(--gap-shadow-sm);
 
   /* ---- Spacing (4px base) ---- */
   --gap-space-1: 4px;
@@ -128,16 +143,28 @@
   --gap-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --gap-text-xs: 12px;
-  --gap-text-sm: 13px;
-  --gap-text-base: 15px;
+  --gap-text-sm: 14px; /* approved secondary size */
+  --gap-text-base: 16px; /* approved body size (desktop/tablet) */
   --gap-text-md: 17px;
   --gap-text-lg: 20px;
   --gap-text-xl: 24px;
-  --gap-text-2xl: 30px;
-  --gap-text-3xl: 38px;
+  --gap-text-2xl: 32px; /* approved section heading (H2) */
+  --gap-text-3xl: 56px; /* approved hero heading (H1) */
   --gap-leading-tight: 1.2;
   --gap-leading: 1.6;
   --gap-leading-loose: 1.85;
+
+  /* ---- Approved layout geometry (VISION design spec, 2026-12-31) ---- */
+  --gap-content-max: 1280px;
+  --gap-page-gutter: 80px; /* desktop; 32px tablet / 16px mobile in globals */
+  --gap-header-h: 72px; /* desktop; 64px tablet / 60px mobile in globals */
+  --gap-section-gap: 72px;
+  --gap-card-pad: 20px;
+  --gap-studio-light-bg: #f7faff; /* approved light 3D studio ground */
+  /* Approved status hues for fills/icons; text uses the darker AA tokens above. */
+  --gap-success-fill: #1e9e6a;
+  --gap-warning-fill: #e8a13a;
+  --gap-error-fill: #d64545;
 
   /* ---- Motion ---- */
   --gap-dur: 160ms;
@@ -180,7 +207,7 @@
   padding: 0 var(--gap-space-6);
   font: 600 var(--gap-text-base) var(--gap-font-ui);
   border: 1px solid transparent;
-  border-radius: var(--gap-radius-pill);
+  border-radius: var(--gap-radius); /* approved button radius 12px */
   cursor: pointer;
   background: var(--gap-accent);
   color: var(--gap-accent-ink); /* 4.62:1 */
@@ -268,7 +295,7 @@
   min-height: 48px;
   padding: 0 var(--gap-space-4);
   border: 1px solid var(--gap-line-strong);
-  border-radius: var(--gap-radius-sm);
+  border-radius: var(--gap-radius); /* approved input radius 12px */
   background: var(--gap-surface);
   color: var(--gap-fg);
   font: 400 var(--gap-text-base) var(--gap-font-ui);

@@ -1,8 +1,9 @@
 name: CI
 on:
   push:
-    branches: [main, fix/stage-02-1, feat/vision-phase-a]
+    branches: [main, fix/stage-02-1, feat/vision-phase-a, feat/vision-approved-design-parts]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -24,10 +25,14 @@ jobs:
       - name: LOD budgets (tools/3d/verify-lods.mjs, no deps)
         run: node tools/3d/verify-lods.mjs
       - run: pnpm install --frozen-lockfile
+      - name: The CI gate, preview guard, schema inventory and migrate plan refuse what they must
+        run: pnpm test:wave-zero
       - name: The served real-device bundle still matches tools/real-device/app.js
         run: pnpm build:real-device --check
       - run: pnpm lint
       - run: pnpm format:check
+      - name: The schema documents still match the migration chain
+        run: node scripts/schema-docs.mjs --check
       - run: pnpm typecheck
       - run: pnpm check:licenses
       # Order 018/022: the image inventory. No database in this job, so the audit
@@ -38,7 +43,7 @@ jobs:
         run: |
           node apps/web/scripts/gen-asset-manifest.mjs
           pnpm exec prettier --write apps/web/public/models/asset_manifest.json
-          git diff --exit-code apps/web/public/models/asset_manifest.json
+          git diff --exit-code apps/web/public/models/asset_manifest.json && test -z "$(git status --porcelain -- apps/web/public/models/asset_manifest.json)"
       - name: A demo-grade 3D model is never published (order 015 B.3)
         run: bash scripts/lint-demo-grade.sh
       - name: The same rule as a test, so a skipped shell lint still fails here
@@ -118,6 +123,10 @@ jobs:
 
       - name: The parts pipeline's own tests
         run: pnpm test:parts
+      - name: The 595 export, candidate-pool and importer library contracts
+        run: pnpm --filter @gap/db test:candidate-pool && pnpm --filter @gap/db test:importer-lib
+      - name: Generation validation refuses invalid rows
+        run: pnpm test:generations && pnpm validate:generations
       - name: The service-centre rules
         run: pnpm test:centers
 
@@ -165,25 +174,31 @@ jobs:
         run: python3 tools/dataset/test_rowcounts.py
       - name: Dedupe provenance still matches the tree
         run: python3 tools/dataset/dedupe.py --check
+      # Same vendored openpyxl as the lint job's determinism step: without it this job
+      # used whatever openpyxl the runner happened to preinstall, and a different
+      # version rewrites docProps/app.xml, so the committed workbook never reproduced.
       - name: Regenerating the dataset changes nothing
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.py-deps
         run: |
+          python3 tools/ci/python-deps.py
+          python3 -c "import openpyxl; print('openpyxl', openpyxl.__version__, openpyxl.__file__)"
           python3 tools/dataset/export.py
-          drift="$(git status --porcelain -- data)"
-          if [ -n "$drift" ]; then
-            echo "the dataset tools do not reproduce the committed files:"
-            echo "$drift"
-            exit 1
-          fi
+          # Byte-identical for every regenerated file except dataset.xlsx, whose
+          # deflate stream depends on the runner's zlib build; the checker compares
+          # that workbook entry by entry (decompressed bytes + zip metadata), so a
+          # content change still fails and only the compression encoding may differ.
+          python3 tools/dataset/check_export_drift.py
       # Order 048: the two gates this branch adds run here, in the job that already has the
       # repository and Node. `validate:all-data:check` runs the fifteen data-quality checks and
       # refuses a committed report that no longer describes the dataset. `check:performance-budget`
-      # measures the static payload on disk and refuses to pass on Lighthouse evidence older than
-      # three days: a stale report is reported as stale and the Core Web Vitals surface is then
-      # not measured at all, rather than passed on numbers from code that has since changed.
+      # here measures the static payload only, explicitly partial: first-load JS is measured by
+      # the web-build bundle gate and Core Web Vitals by the a11y-lighthouse job, so this step
+      # must not read as a full performance pass on stale committed Lighthouse evidence.
       - name: Validate all data
         run: pnpm validate:all-data:check
       - name: Validate performance budget
-        run: pnpm check:performance-budget
+        run: pnpm check:performance-budget -- --allow-partial
       # WP44: the parts feeds are data too. Every row must name the catalogue page it was read
       # from, and a part number has to be the shape the catalogue prints.
       - name: Parts feeds name their source page (WP44)
@@ -209,6 +224,27 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:db
+      # Every db test file runs here, not a named subset: the migration suites
+      # (0061 reference-only marking of the 9,521 transferred fitment claims,
+      # 0063-0067 behaviour, 0009 rollback) and the import-identity suites are
+      # publish gates, and a suite nobody runs cannot turn this job red. The glob
+      # includes model-brand-lookup.test.ts, which in CI refuses to run unless the
+      # step carries this job's service identity (see the dedicated step below),
+      # so this step passes the same runner-assigned container and network.
+      - name: Every db test file (tests/*.test.ts)
+        env:
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
+        run: pnpm --filter @gap/db test
+      # The .mjs suites refuse anything but a local gap_test_* database with
+      # VISION_TEST_DB=synthetic-local-only (they truncate importer tables;
+      # the engine suite leaves the whole snapshot behind), so they cannot
+      # run on this job's gap_dev. The runner creates a fresh gap_test_*
+      # database per file on this job's postgres service, migrates it, runs
+      # the file, and drops it.
+      - name: Every db .mjs suite on its own fresh gap_test_* database
+        run: node packages/db/scripts/run-db-tests.mjs
+      - run: pnpm test:backup
       # The model lookup is brand-scoped: the same slug under two brands must answer each
       # brand its own row, and a miss or an ambiguity must refuse rather than link. This
       # runs the real ingestion entry point against the postgres service above, on a
@@ -222,12 +258,11 @@ jobs:
           CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
           CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: pnpm --filter @gap/db test:model-lookup
-      # The mutation tests disable each trigger in turn and assert the row it should
-      # reject is rejected, then restore. Not wired before: the job ran the constraint
-      # tests and the rollback test only, so a trigger that stopped enforcing anything
-      # stayed green. It is red today (84 of 87, three 0008 triggers absent) and is
-      # expected to stay red until that decision lands; a gate that is red for a real
-      # reason is worth more than one that is not run.
+      # The mutation tests disable each of the five Stage 04 guards (migrations
+      # 0004/0005) in turn and require the constraint suite
+      # (CONSTRAINT_TESTS_EXPECTED rows) to notice, then restore on a fresh
+      # database and require every row to pass. Wired here so a trigger that
+      # stops enforcing anything turns this job red instead of staying green.
       - run: pnpm --filter @gap/db test:mutations
       - run: pnpm db:rollback:test
       # The licence function and the constraint the 0018 down/up pair has to leave intact.
@@ -269,7 +304,7 @@ jobs:
       # J3 drift check: regenerate the schema types from a throwaway migrated
       # database and fail if the committed file differs.
       - run: pnpm db:types
-      - run: git diff --exit-code packages/db/src/generated/db-types.ts
+      - run: git diff --exit-code packages/db/src/generated/db-types.ts && test -z "$(git status --porcelain -- packages/db/src/generated/db-types.ts)"
 
   api:
     name: API tests with coverage gate (80%)
@@ -292,11 +327,42 @@ jobs:
       TEST_REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @gap/api test
+      - name: OpenAPI breaking check against the base commit
+        env:
+          OPENAPI_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # workflow_dispatch and a first push carry no PR base / before commit:
+          # fall back to the merge-base with main, and on main itself to the
+          # parent commit, so the check compares against something real instead
+          # of failing deterministically or comparing the contract with itself.
+          if [ -z "$OPENAPI_BASE" ] || [ "$OPENAPI_BASE" = "0000000000000000000000000000000000000000" ]; then
+            OPENAPI_BASE="$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)"
+          fi
+          if [ -n "$OPENAPI_BASE" ] && [ "$(git rev-parse "$OPENAPI_BASE" 2>/dev/null)" = "$(git rev-parse HEAD)" ]; then
+            OPENAPI_BASE="$(git rev-parse HEAD^1 2>/dev/null || true)"
+          fi
+          if [ -z "$OPENAPI_BASE" ]; then
+            echo "No base commit is available for the OpenAPI breaking check" >&2
+            exit 2
+          fi
+          # No bare `--` separator: pnpm forwards it literally to the script
+          # (unlike npm). The script accepts that form too, but the canonical
+          # invocation keeps the doubled separator from coming back.
+          pnpm --filter @gap/api openapi:breaking --base "$OPENAPI_BASE"
+      # Same command as the package's test script, plus the JSON report the
+      # annotation step below reads. Logs and artifacts need admin rights;
+      # annotations do not, so the failing test names travel with the check.
+      - name: API tests with coverage gate
+        id: api-test
+        run: pnpm --filter @gap/api exec jest --runInBand --coverage --json --outputFile=/tmp/api-jest.json
+      - name: Name the failing API tests in annotations (titles only, no messages)
+        if: failure() && steps.api-test.outcome == 'failure'
+        run: node tools/ci/failure-annotations.mjs jest /tmp/api-jest.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: api-coverage, path: apps/api/coverage/lcov-report, retention-days: 30 }
@@ -320,6 +386,12 @@ jobs:
       WEB_ORIGIN: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -372,11 +444,7 @@ jobs:
           CI_QUOTA_PROFILE: ${{ github.workspace }}/ops/ci/rate-limits.ci.json
         run: |
           (pnpm --filter @gap/api run start:ci > /tmp/api.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
-            sleep 2
-          done
-          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+          node tools/ci/wait-for-http.mjs "API health" http://localhost:4000/health 180 /tmp/api.log
       - name: The catalogue client reads the API, never a data file (its own tests)
         env:
           TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.test.json
@@ -421,6 +489,12 @@ jobs:
       WEB_ORIGIN: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
       # A pull_request run checks out a merge commit, so GITHUB_SHA is not the
       # pull request's head. The gate records both, so a report can be tied to the
       # commit a reader sees on the PR.
@@ -442,20 +516,12 @@ jobs:
           CI_QUOTA_PROFILE: ${{ github.workspace }}/ops/ci/rate-limits.ci.json
         run: |
           (pnpm --filter @gap/api run start:ci > /tmp/api.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
-            sleep 2
-          done
-          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+          node tools/ci/wait-for-http.mjs "API health" http://localhost:4000/health 180 /tmp/api.log
       - run: pnpm --filter @gap/web build
       - name: Start web and wait
         run: |
           (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
-            sleep 2
-          done
-          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+          node tools/ci/wait-for-http.mjs "web /ar" http://localhost:3000/ar 180 /tmp/web.log
       - run: pnpm --filter @gap/ui build-storybook
       - name: Serve Storybook static build
         run: |
@@ -477,7 +543,11 @@ jobs:
           }
         run: node apps/web/scripts/axe.mjs
       - name: Lighthouse CI (mobile, five runs per URL, median of 5, every run counted, thresholds in apps/web/lighthouse.config.json)
+        id: lighthouse
         run: node apps/web/scripts/lighthouse-ci.mjs
+      - name: Name the failing Lighthouse measurements in annotations (numbers only)
+        if: failure() && steps.lighthouse.outcome == 'failure'
+        run: node tools/ci/failure-annotations.mjs lighthouse docs/evidence/lighthouse/gate-summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -510,6 +580,12 @@ jobs:
       WEB_ORIGIN: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
       WEB_BASE: http://localhost:3000
       SEED_TEST_PASSWORD: ci_only_synthetic_password_not_real
     steps:
@@ -530,20 +606,12 @@ jobs:
           CI_QUOTA_PROFILE: ${{ github.workspace }}/ops/ci/rate-limits.ci.json
         run: |
           (pnpm --filter @gap/api run start:ci > /tmp/api.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:4000/health && exit 0
-            sleep 2
-          done
-          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+          node tools/ci/wait-for-http.mjs "API health" http://localhost:4000/health 180 /tmp/api.log
       - run: pnpm --filter @gap/web build
       - name: Start web and wait
         run: |
           (pnpm --filter @gap/web start > /tmp/web-${{ github.run_id }}-${{ github.run_attempt }}.log 2>&1 &)
-          for i in $(seq 1 30); do
-            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
-            sleep 2
-          done
-          echo "web did not start"; tail -50 /tmp/web-${{ github.run_id }}-${{ github.run_attempt }}.log; exit 1
+          node tools/ci/wait-for-http.mjs "web /ar" http://localhost:3000/ar 180 /tmp/web-${{ github.run_id }}-${{ github.run_attempt }}.log
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
       - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
         id: chromium
@@ -554,7 +622,13 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_NAME: /tmp/playwright-chromium-${{ github.run_id }}-${{ github.run_attempt }}.json
           SEARCH_TRACE_LINK: /tmp/search-trace-link-${{ github.run_id }}-${{ github.run_attempt }}.json
         run: pnpm --filter @gap/web exec playwright test --project=chromium --reporter=list,json
-      # The only thing this job may publish about a Chromium failure: a small summary built
+      # Failing spec titles as annotations: readable without admin rights,
+      # unlike the log and artifacts. Titles, file and line only - no error
+      # messages, which can carry page content.
+      - name: Name the failing Chromium specs in annotations (titles only)
+        if: always() && steps.chromium.outcome == 'failure'
+        run: node tools/ci/failure-annotations.mjs playwright /tmp/playwright-chromium-${{ github.run_id }}-${{ github.run_attempt }}.json
+      # The only file this job may publish about a Chromium failure: a small summary built
       # from allowlisted fields. No test-results, no trace, no screenshot and no
       # error-context - the repository is public, and a trace of the admin or login spec
       # carries a session cookie. The script fails closed: anything unexpected means it
@@ -582,8 +656,14 @@ jobs:
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
       - name: e2e WebKit (the same specs, Safari engine)
+        id: webkit
         if: always()
-        run: pnpm --filter @gap/web exec playwright test --project=webkit
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: /tmp/playwright-webkit-${{ github.run_id }}-${{ github.run_attempt }}.json
+        run: pnpm --filter @gap/web exec playwright test --project=webkit --reporter=list,json
+      - name: Name the failing WebKit specs in annotations (titles only)
+        if: always() && steps.webkit.outcome == 'failure'
+        run: node tools/ci/failure-annotations.mjs playwright /tmp/playwright-webkit-${{ github.run_id }}-${{ github.run_attempt }}.json
       # The studio mounts its viewer only after its launch control is pressed, so the
       # Lighthouse URL set never measures activation: the three.js chunk, the GLB and the
       # HDRI are all fetched after the click. This runs the 3D timing script against the

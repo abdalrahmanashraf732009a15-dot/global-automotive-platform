@@ -68,7 +68,8 @@ export type CarsGateReason =
   | 'no-state'
   | 'no-image-row'
   | 'image-unpublished'
-  | 'image-withheld';
+  | 'image-withheld'
+  | 'image-not-displayed';
 
 export type CarsGateVerdict = { serve: boolean; reason: CarsGateReason };
 
@@ -96,6 +97,12 @@ export function gateCarsFile(facts: CarsGateFacts): CarsGateVerdict {
      and if the car it was placed on has been hidden the bytes are hidden with it. */
   if (imageRows.some((row) => row.display_status === 'withheld')) {
     return { serve: false, reason: 'image-withheld' };
+  }
+  /* `not_displayed` is the column default and what publish-approve leaves behind:
+     a published row that was never marked displayed is hidden on every page, so
+     its direct URL is refused too. Only `displayed` on every row serves. */
+  if (imageRows.some((row) => row.display_status !== 'displayed')) {
+    return { serve: false, reason: 'image-not-displayed' };
   }
   if (imageRows.some((row) => row.status !== 'published')) {
     return { serve: false, reason: 'image-unpublished' };

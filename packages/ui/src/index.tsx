@@ -1,6 +1,8 @@
 'use client';
 import {
+  useEffect,
   useId,
+  useRef,
   useState,
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
@@ -150,16 +152,61 @@ export function Modal({
   title,
   children,
   onClose,
+  closeLabel,
 }: {
   open: boolean;
   title: string;
   children: ReactNode;
   onClose: () => void;
+  closeLabel?: string;
 }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const restoreRef = useRef<Element | null>(null);
+  /* Callers pass onClose inline, so depending on it re-ran the effect
+     (and its focus restore) on every render — typing in a modal field
+     threw focus back to the opener behind the backdrop. */
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    restoreRef.current = document.activeElement;
+    const box = boxRef.current;
+    const focusables = () =>
+      box
+        ? [
+            ...box.querySelectorAll<HTMLElement>(
+              'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+            ),
+          ].filter((el) => !el.hasAttribute('disabled'))
+        : [];
+    (focusables()[0] ?? box)?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseRef.current();
+      if (e.key !== 'Tab') return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (restoreRef.current instanceof HTMLElement) restoreRef.current.focus();
+    };
+  }, [open]);
   if (!open) return null;
   return (
     <div className="gap-modal-backdrop" onClick={onClose}>
       <div
+        ref={boxRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -168,7 +215,7 @@ export function Modal({
       >
         <h2>{title}</h2>
         {children}
-        <Button variant="secondary" onClick={onClose}>
+        <Button variant="secondary" onClick={onClose} aria-label={closeLabel ?? title}>
           ×
         </Button>
       </div>

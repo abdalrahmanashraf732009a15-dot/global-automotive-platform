@@ -154,6 +154,11 @@ export class MediaUploadService {
     const imageKey = `media/${imageSha.slice(0, 8)}-${randomUUID()}`;
     const evidenceKey = `evidence/${evidenceSha.slice(0, 8)}-${randomUUID()}${evidenceKind === 'pdf' ? '.pdf' : '.webp'}`;
     const client = await this.db.pool.connect();
+    const writtenKeys: string[] = [];
+    const put = async (key: string, data: Buffer) => {
+      await this.storage.put(key, data);
+      writtenKeys.push(key);
+    };
     try {
       await client.query('BEGIN');
       const cfgRow = await client.query<{ trim_id: string; production_year_id: string }>(
@@ -227,16 +232,17 @@ export class MediaUploadService {
         evidence_sha256: evidenceSha,
         ip_sha256: ipHash(input.actorIp),
       });
+      /* Files first, commit last: a storage failure rolls the DB back, and
+         any later failure deletes the files written so far. The reverse
+         order could commit rows pointing at files that never landed. */
+      await put(`${imageKey}/original.webp`, processed.webp);
+      for (const s of processed.sizes) await put(`${imageKey}/w${s.width}.webp`, s.data);
+      await put(evidenceKey, input.evidence);
       await client.query('COMMIT');
-
-      // Files are written AFTER the commit: a disk failure cannot leave DB rows pointing nowhere.
-      await this.storage.put(`${imageKey}/original.webp`, processed.webp);
-      for (const s of processed.sizes)
-        await this.storage.put(`${imageKey}/w${s.width}.webp`, s.data);
-      await this.storage.put(evidenceKey, input.evidence);
       return { mediaAssetId: mediaId, licenseId };
     } catch (err) {
       await client.query('ROLLBACK').catch(() => {});
+      await Promise.all(writtenKeys.map((key) => this.storage.delete(key).catch(() => {})));
       throw err;
     } finally {
       client.release();
@@ -282,13 +288,27 @@ export class MediaUploadService {
       // published content still uses. Then deprecate the licence. The API's
       // effective content level drops immediately because it is computed live.
       await client.query(
-        `UPDATE vehicle_images SET status = 'draft', updated_at = now() WHERE license_id = $1`,
-        [licId],
+        `UPDATE vehicle_images SET status = 'draft', display_status = 'withheld',
+              display_status_reason = 'licence revoked', display_status_updated_at = now(),
+              display_status_updated_by = $2, updated_at = now() WHERE license_id = $1`,
+        [licId, actorUserId],
       );
+      /* display_status too: the web image gates read it (with the
+         licence family), not status, so a displayed registry record
+         kept being served after its licence was revoked. */
       await client.query(
-        `UPDATE media_assets SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+        `UPDATE media_assets SET status = 'draft', display_status = 'not_displayed', updated_at = now() WHERE license_id = $1`,
         [licId],
       );
+      /* Same for the other published tables the revocation guard counts
+         (3D assets/models, product images): revoking a licence a live
+         3D model uses otherwise failed whole and changed nothing. */
+      for (const table of ['assets_3d', 'vehicle_3d_models', 'product_images']) {
+        await client.query(
+          `UPDATE ${table} SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+          [licId],
+        );
+      }
       await client.query(
         `UPDATE asset_licenses SET verification_status = 'deprecated', updated_at = now() WHERE id = $1`,
         [licId],

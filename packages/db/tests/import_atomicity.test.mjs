@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
+import { frozenCounters, seedBrandsModels } from './import-fixture.mjs';
 
 /**
  * REVIEW-ONLY, SYNTHETIC-LOCAL-ONLY test for import atomicity and record identity
@@ -104,8 +105,30 @@ function diff(a, b) {
   return [...keys].filter((k) => a[k] !== b[k]).map((k) => `${k}: ${a[k]} → ${b[k]}`);
 }
 
+/* Every make/model this file imports. The importer refuses a record whose
+   model has no row under its brand, so reset plants them after truncating —
+   including the lock test's 1500 slow models, seeded in one batch. */
+const SEED_RECORDS = [
+  { make: 'Testmake One', model: 'Testmodel One' },
+  { make: 'Testmake One', model: 'Testmodel Two' },
+  { make: 'Testmake Two', model: 'Testmodel Three' },
+  { make: 'Testmake Dup', model: 'Testmodel Dup' },
+  { make: 'Testmake Comp', model: 'Testmodel Comp' },
+  { make: 'Testmake Same', model: 'Testmodel One' },
+  { make: 'Testmake Same', model: 'Testmodel Two' },
+  { make: 'Testmake Lock', model: 'Testmodel Lock' },
+  { make: 'Testmake Lock', model: 'Testmodel Lock Two' },
+  { make: 'Testmake Rerun', model: 'Testmodel One' },
+  { make: 'Testmake Rerun', model: 'Testmodel Two' },
+  ...Array.from({ length: 1500 }, (_, i) => ({
+    make: 'Testmake Slow',
+    model: `Testmodel ${i}`,
+  })),
+];
+
 async function reset(client) {
   await client.query(`TRUNCATE ${IMPORTER_TABLES.join(', ')} RESTART IDENTITY CASCADE`);
+  await seedBrandsModels(client, SEED_RECORDS);
 }
 
 /** A record shaped like the real snapshot, with a synthetic id, make and model. */
@@ -143,7 +166,7 @@ function record(id, make, model, overrides = {}) {
     price: 30000,
     dimensions_mm: { length: 4500 },
     image: null,
-    sources: { 'engine.displacement_cc': 'https://example.invalid/spec.pdf' },
+    sources: { 'engine.displacement_cc': 'https://example.com/spec.pdf' },
     catalogue_eligible: true,
     ...overrides,
   };
@@ -166,7 +189,7 @@ function runImport(file) {
 function fixture(records) {
   const dir = mkdtempSync(join(tmpdir(), 'import-fixture-'));
   const file = join(dir, 'cars.json');
-  writeFileSync(file, JSON.stringify({ cars: records }, null, 1));
+  writeFileSync(file, JSON.stringify({ ...frozenCounters(records), cars: records }, null, 1));
   return file;
 }
 
@@ -407,12 +430,19 @@ test('the import lock is released on the ordinary paths and when the process is 
     const child = spawn(process.execPath, [IMPORTER, many], {
       cwd: process.cwd(),
       env: { ...process.env, DATABASE_URL: url },
-      stdio: 'ignore',
+      stdio: ['ignore', 'ignore', 'pipe'],
+    });
+    let childStderr = '';
+    child.stderr.on('data', (chunk) => {
+      childStderr += chunk;
     });
     /* Poll instead of sleeping a fixed time: the run is long, but how long it takes to take
-       the lock is not fixed, and a fixed sleep makes this test flaky. */
+       the lock is not fixed, and a fixed sleep makes this test flaky. The importer
+       validates all 1500 records before it connects, so on a slow machine the lock can
+       legitimately take well over ten seconds to appear; poll until it does or the child
+       exits, and say which happened. */
     let during = 0;
-    for (let i = 0; i < 100 && during === 0; i += 1) {
+    for (let i = 0; i < 1800 && during === 0 && child.exitCode === null; i += 1) {
       await new Promise((r) => setTimeout(r, 100));
       during = await lockCount();
     }
@@ -423,7 +453,10 @@ test('the import lock is released on the ordinary paths and when the process is 
       setTimeout(r, 5000);
     });
     const after = await lockCount();
-    assert.ok(during >= 1, `the killed run held the lock (saw ${during})`);
+    assert.ok(
+      during >= 1,
+      `the killed run held the lock (saw ${during}, child exit ${child.exitCode}: ${childStderr.slice(-400)})`,
+    );
     assert.equal(after, 0, 'killing the process released the advisory lock');
   } finally {
     await reset(client);

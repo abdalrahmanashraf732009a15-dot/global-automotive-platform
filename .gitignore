@@ -29,3 +29,7 @@ apps/web/test-results/
 # a repository artifact. The validator reads them only with --offline.
 data/ingestion-manifests/
 
+
+# Full database backups and internal live-model exports contain private data
+/backups/
+data/internal/

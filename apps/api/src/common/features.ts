@@ -11,6 +11,8 @@
  * The defaults are the order's own: store off, dealers off, the service centres
  * and the general contact form on.
  */
+import { isProductionDeployment } from '../config/surface-flags';
+
 export type FeatureName =
   'FEATURE_STORE' | 'FEATURE_DEALERS' | 'FEATURE_WORKSHOPS' | 'FEATURE_CONTACT';
 
@@ -46,9 +48,13 @@ function read(name: FeatureName, fallback: boolean): boolean {
 
 /** The flags as this process reads them right now. */
 export function features(): Features {
+  /* Store/dealers are hidden surfaces, not production switches: a variable
+     on a production deployment must not open them. Opening either needs a
+     deliberate code/decision change, as with the other closed surfaces. */
+  const production = isProductionDeployment(process.env);
   return {
-    store: read('FEATURE_STORE', FEATURE_DEFAULTS.store),
-    dealers: read('FEATURE_DEALERS', FEATURE_DEFAULTS.dealers),
+    store: !production && read('FEATURE_STORE', FEATURE_DEFAULTS.store),
+    dealers: !production && read('FEATURE_DEALERS', FEATURE_DEFAULTS.dealers),
     workshops: read('FEATURE_WORKSHOPS', FEATURE_DEFAULTS.workshops),
     contact: read('FEATURE_CONTACT', FEATURE_DEFAULTS.contact),
   };

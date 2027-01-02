@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), 'check-phase.mjs');
 
@@ -67,6 +68,23 @@ test('refusal 4: NODE_ENV=production with no GAP_PHASE is refused', () => {
   const r = run({ NODE_ENV: 'production' });
   assert.equal(r.code, 1);
   assert.match(r.stderr, /NODE_ENV=production with no GAP_PHASE set/);
+});
+
+test('refusal 4b: padded/mixed-case NODE_ENV= Production still refuses with no GAP_PHASE', () => {
+  const r = run({ NODE_ENV: ' Production ' });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /NODE_ENV=production with no GAP_PHASE set/);
+});
+
+test('refusal 5: a Vercel production deployment in private phase is refused', () => {
+  const r = run({
+    NODE_ENV: 'production',
+    VERCEL_ENV: 'production',
+    GAP_PHASE: 'private',
+    WEB_ORIGIN: 'http://localhost:3000',
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /VERCEL_ENV=production requires GAP_PHASE=public/);
 });
 
 test('production passes once the phase is stated as private', () => {
@@ -163,8 +181,7 @@ test('preview: refused on a production deployment', () => {
     WEB_ORIGIN: 'https://gap.example',
   });
   assert.equal(r.code, 1);
-  assert.match(r.stderr, /GAP_PHASE=preview is refused here/);
-  assert.match(r.stderr, /VERCEL_ENV=preview \(got "production"\)/);
+  assert.match(r.stderr, /VERCEL_ENV=production requires GAP_PHASE=public \(got "preview"\)/);
 });
 
 test('preview: refused with no VERCEL_ENV at all (a laptop, or a misconfigured deploy)', () => {
@@ -233,10 +250,10 @@ test('public mode is refused on a preview deployment', () => {
     WEB_ORIGIN: PREVIEW_ORIGIN,
   });
   assert.equal(r.code, 1);
-  assert.match(r.stderr, /GAP_PHASE=public is refused on a Vercel preview deployment/);
+  assert.match(r.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview \(got "public"\)/);
 });
 
-test('private mode still refuses a production origin, preview or not', () => {
+test('private mode on a preview deployment is refused before origin checks', () => {
   const r = run({
     GAP_PHASE: 'private',
     VERCEL_ENV: 'preview',
@@ -244,5 +261,59 @@ test('private mode still refuses a production origin, preview or not', () => {
     WEB_ORIGIN: PREVIEW_ORIGIN,
   });
   assert.equal(r.code, 1);
-  assert.match(r.stderr, /refuses a production origin/);
+  assert.match(r.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview/);
+});
+
+test('preview deployment refuses GAP_PHASE=private even with a localhost origin', () => {
+  const r = run({
+    VERCEL_ENV: 'preview',
+    GAP_PHASE: 'private',
+    PUBLIC_REGISTRATION: 'open',
+    WEB_ORIGIN: 'http://localhost:3000',
+    NODE_ENV: 'production',
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview \(got "private"\)/);
+});
+
+test('deployment declarations are case-insensitive like surface flags', () => {
+  const refused = run({
+    VERCEL_ENV: 'Preview',
+    GAP_PHASE: 'private',
+    PUBLIC_REGISTRATION: 'open',
+    WEB_ORIGIN: 'http://localhost:3000',
+    NODE_ENV: 'production',
+  });
+  assert.equal(refused.code, 1);
+  assert.match(refused.stderr, /VERCEL_ENV=preview requires GAP_PHASE=preview/);
+  const ok = run({
+    VERCEL_ENV: 'PREVIEW',
+    GAP_PHASE: ' Preview ',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: PREVIEW_ORIGIN,
+  });
+  assert.equal(ok.code, 0, ok.stderr);
+});
+
+test('build and start run the phase gate explicitly (pnpm skips pre/post scripts)', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.match(
+    pkg.scripts.build,
+    /^node scripts\/check-phase\.mjs && node scripts\/build-sw\.mjs && next build$/,
+  );
+  assert.match(pkg.scripts.start, /^node scripts\/check-phase\.mjs && next start/);
+  assert.equal(pkg.scripts.prebuild, undefined);
+  assert.equal(pkg.scripts.prestart, undefined);
+});
+
+test('direct next build/start paths also run the phase gate', () => {
+  const config = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
+  const instrumentation = readFileSync(
+    new URL('../src/instrumentation.ts', import.meta.url),
+    'utf8',
+  );
+  assert.match(config, /assertPhaseGate\(\)/);
+  assert.match(config, /VERCEL_ENV/);
+  assert.match(instrumentation, /assertPhaseGate\(\)/);
+  assert.match(instrumentation, /trim\(\)\.toLowerCase\(\) !== 'production'/);
 });

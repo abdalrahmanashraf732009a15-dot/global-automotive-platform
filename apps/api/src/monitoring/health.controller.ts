@@ -48,8 +48,9 @@ export class HealthController {
   constructor(private readonly health: HealthService) {}
 
   /**
-   * Readiness: every dependency probed now. 503 only when the database is
-   * down, which is the documented failure of this route.
+   * Readiness: every dependency probed now. 503 when the database is down
+   * or the applied migrations do not match this build — serving traffic on
+   * the wrong schema is not ready, however alive the process is.
    */
   @Get()
   @ApiOkResponse({
@@ -63,6 +64,11 @@ export class HealthController {
       throw new ServiceUnavailableException({
         code: 'DATABASE_DOWN',
         message: 'Database is not reachable',
+      });
+    if (report.checks.some((check) => check.name === 'migrations' && check.status === 'down'))
+      throw new ServiceUnavailableException({
+        code: 'MIGRATIONS_MISMATCH',
+        message: 'Applied migrations do not match this build',
       });
     return report;
   }

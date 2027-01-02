@@ -1,13 +1,18 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
-import { listCatalogueFacets } from '@/lib/api';
-import workshops from '../../data/workshops.json';
+import { getAllVehiclesResult, type VehicleSummary } from '@/lib/catalog';
+import { listCatalogueFacets, listPartTypes } from '@/lib/api';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
+import { BRAND_MARKS } from '@/components/brand-marks';
+import { SearchAutocomplete, type SearchSuggestion } from '@/components/SearchAutocomplete';
+import { FEATURES } from '@/lib/features';
+import { valuesOf } from '@/lib/catalogue-filters';
+import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
+import { StateBlock } from '@/components/StateBlock';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -25,14 +30,12 @@ import { BrandLogo } from '@/components/BrandLogo';
    stays null and the card draws its dash; nothing is filled in here. */
 type CarRow = VehicleSummary;
 
-const HERO_WORKSHOPS = (workshops as unknown as unknown[]).length;
-
 /* The catalogue is the API's, so this page is rendered per request instead of
    being baked at build time. A build used to succeed without an API only because
    the page read a committed file; baking an "unavailable" home page into the
    deploy would be worse than rendering it when someone asks. When the API is down
-   at request time the page fails to the error boundary and never serves a file in
-   its place. */
+   at request time the home page stays up with an honest unavailable state and
+   never serves a file or stale counts in its place. */
 export const dynamic = 'force-dynamic';
 
 /* The eight slots the frame draws, filled by the marques that actually hold the
@@ -131,43 +134,93 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations('werks');
   const ui = await getTranslations('ui');
+  const v = await getTranslations('vision');
+  const states = await getTranslations('states');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
-  /* The display state comes from the database, one read per request (order 027).
-     The hero frame is the owner's own render, displayed since his decision of
-     2026-12-14; the band keeps its stage and its copy either way. */
-  const display = await displayState();
+  /* The page's four reads are independent, so they run together and fail
+     apart: the display state (order 027; it already fails closed to no
+     picture), the catalogue list, the catalogue-wide facets, and the part
+     types. One failing must not blank or mislabel the others — in
+     particular a facets failure only dashes the hero counts, it does not
+     raise the catalogue-unavailable banner over a live catalogue. */
+  const [displayAnswer, vehiclesAnswer, facetsAnswer, partTypesAnswer] = await Promise.allSettled([
+    displayState(),
+    getAllVehiclesResult(),
+    listCatalogueFacets(),
+    listPartTypes(),
+  ]);
+  const display: DisplayState = displayAnswer.status === 'fulfilled' ? displayAnswer.value : {};
   const heroShown = isDisplayed(display, ASSET_HOME_HERO) || isDisplayed(display, 'img-home-hero');
 
-  /* The catalogue is the API's, read once for this request: the hero's counts,
-     the brand row, the body and market selects and the featured band all read the
-     same list, so none of them can disagree with the catalogue a visitor opens
-     next. A row the API does not return is not on this page. */
-  const vehicles = await getAllVehicles();
+  /* The catalogue is the API's, read once for this request: the brand row and
+     the featured band read the same list, so neither can disagree with the
+     catalogue a visitor opens next. A row the API does not return is not on
+     this page, and only this read failing is "catalogue unavailable". */
+  const vehicles: VehicleSummary[] =
+    vehiclesAnswer.status === 'fulfilled' ? vehiclesAnswer.value.items : [];
+  const catalogueUnavailable = vehiclesAnswer.status === 'rejected';
+  /* The list walk stops at its cap, so past it the brand row and the featured
+     band are chosen from the first slice only. That is stated with the real
+     numbers below instead of letting the slice pass for the whole catalogue;
+     the hero counts are facets over every vehicle and are not capped. */
+  const catalogueCapped = vehiclesAnswer.status === 'fulfilled' && vehiclesAnswer.value.capped;
+  const catalogueTotal =
+    vehiclesAnswer.status === 'fulfilled' ? vehiclesAnswer.value.total : vehicles.length;
   /* The band's two counts are catalogue-wide, from the facets the API computes over
      every vehicle. Counting this page's list would print the fetch's own ceiling once
      the catalogue passed it, and the band would stop moving while the catalogue grew.
      Models and brands are distinct values, and the label says models: a configuration
-     is not a car. */
-  let heroCars = 0;
-  let heroBrands = 0;
-  try {
-    const facets = await listCatalogueFacets();
-    heroCars = facets.models.length;
-    heroBrands = facets.makes.length;
-  } catch {
-    heroCars = 0;
-    heroBrands = 0;
-  }
+     is not a car. No facets, no counts: the band prints its dash. */
+  const facets = facetsAnswer.status === 'fulfilled' ? facetsAnswer.value : null;
+  const heroCars: number | null = facets ? facets.models.length : null;
+  const heroBrands: number | null = facets ? facets.makes.length : null;
+  /* Make/model suggestions are not serialized into this page any more:
+     every make and model (plus a datalist copy of each) travelled in the
+     home HTML for a list most visitors never open. The combobox fetches
+     the header search's cached /api/search/suggestions on first focus;
+     only the parts group below, which that endpoint does not carry,
+     still travels inline. */
+  /* Design 11 parts group: real part types with their market names and
+     synonyms, from the same types endpoint the market itself uses. No types
+     list, no parts group; car search still works. */
+  const searchSuggestions: SearchSuggestion[] =
+    partTypesAnswer.status === 'fulfilled'
+      ? partTypesAnswer.value.map((type) => {
+          const name = locale === 'ar' ? type.nameAr : type.nameEn;
+          return {
+            value: name,
+            label: name,
+            keywords: (type.synonyms ?? []).join(' '),
+            group: 'part' as const,
+            href: `/${locale}/parts?q=${encodeURIComponent(name)}`,
+            detail: ui('searchPart'),
+          };
+        })
+      : [];
 
   const brands = topMarques(vehicles, 8);
-  const bodies = [...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))] as string[];
+  /* Body options come from the facets when they answered — catalogue-wide,
+     not just this fetch's rows — and from the list itself when they did
+     not. Either way they pass through the catalogue page's own reading of
+     its `body` field (`valuesOf`: trimmed, at most the API's 32 characters,
+     no case-only duplicates), so every option offered here is a value that
+     filter will actually apply instead of silently dropping. */
+  const bodies = facets
+    ? valuesOf(facets.bodies)
+    : valuesOf(vehicles.map((v) => v.bodyStyle).filter((v): v is string => Boolean(v)));
+  /* Display label only: the submitted/filter value stays the record's
+     own body string, but «sedan»/«suv» are not Arabic page words. */
+  const bodyLabel = (b: string) =>
+    resolveSpecLabel(specLabel('body', b, locale === 'ar' ? 'ar' : 'en'), ui)?.text ?? b;
 
   /* The frame's band is one row of four cards, chosen for variety; the rest of
      the catalogue sits behind View All. */
   const featured: FeaturedItem[] = pickFeatured(vehicles, 4).map((car) => ({
     id: car.id,
     name: `${car.make} ${car.model}`,
+    make: car.make,
+    model: car.model,
     body: car.bodyStyle ?? null,
     photo: photoOf(car, display),
     powerHp: car.powerHp ?? null,
@@ -183,8 +236,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {/* 01 — hero: the dark stage from the frame, with the car on the far side */}
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-media">
-          {heroShown ? (
+        {/* Approved hero backdrop: a CSS wireframe globe over a fine grid.
+            It is decoration behind the copy, never a layout column, so an
+            absent hero photograph folds away instead of leaving an empty
+            half (desktop) or an empty block (mobile). */}
+        <div className="hero-globe" aria-hidden="true" />
+        {heroShown ? (
+          <div className="hero-media">
             <picture>
               <source
                 media="(max-width: 900px)"
@@ -203,20 +261,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 fetchPriority="high"
               />
             </picture>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">{ui('heroEyebrow')}</p>
-            {/* Three lines of copy, each on its own line: the spans are blocks,
-                so the heading reads as a stack. The space between them is the
-                separator the line breaks stand in for: without it the heading's
-                own text runs together as "The world ofautomotive,reimagined."
-                for anyone reading it out, selecting it or copying it, in either
-                language. The spaces do not change the stacked layout. */}
+            {/* Two lines, as approved: each span is a block line, and the
+                space between them is the separator the line break stands
+                in for when the heading is read out or copied. */}
             <h1 id="hero-title">
-              <span>{ui('heroLine1')}</span> <span>{ui('heroLine2')}</span>{' '}
-              <span>{ui('heroLine3')}</span>
+              <span>{ui('heroLine1')}</span>{' '}
+              <span>
+                {ui('heroLine2')} {ui('heroLine3')}
+              </span>
             </h1>
             <p className="lede">{ui('heroLede')}</p>
 
@@ -259,7 +316,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     strokeLinecap="round"
                   />
                 </svg>
-                <input type="search" name="q" placeholder={ui('searchPlaceholder')} />
+                <SearchAutocomplete
+                  id="vision-hero-search"
+                  name="q"
+                  placeholder={ui('searchPlaceholder')}
+                  maxLength={64}
+                  dir="auto"
+                  suggestions={searchSuggestions}
+                  lazySuggestionsUrl="/api/search/suggestions"
+                  makeLabel={ui('searchMake')}
+                  modelLabel={ui('searchModel')}
+                  recentLabel={ui('recentSearches')}
+                  clearLabel={ui('clearRecentSearches')}
+                  clearInputLabel={ui('clearSearchInput')}
+                  removeRecentLabel={ui('removeRecentSearch')}
+                  keyboardHintsLabel={ui('searchKeyboardHints')}
+                  noSuggestionsLabel={ui('searchNoSuggestions')}
+                  viewAllLabel={ui('searchViewAll')}
+                  viewAllHref={`/${locale}/cars`}
+                  makeDetailTemplate={ui('searchMakeModels')}
+                  partLabel={ui('searchPart')}
+                />
               </label>
               <div className="hs-row">
                 <label className="hs-field">
@@ -268,7 +345,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     <option value="">{ui('searchBody')}</option>
                     {bodies.map((b) => (
                       <option key={b} value={b}>
-                        {b}
+                        {bodyLabel(b)}
                       </option>
                     ))}
                   </select>
@@ -307,65 +384,42 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </div>
             </form>
 
-            <div className="actions">
-              <Link className="btn primary" href={`/${locale}/cars`}>
-                {ui('ctaExplore')}
-                <svg
-                  className="chev"
-                  viewBox="0 0 24 24"
-                  width={16}
-                  height={16}
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M4 12h15m-6-6 6 6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-              <Link className="btn ghost" href={`/${locale}/about`}>
-                {ui('ctaDiscover')}
-              </Link>
-            </div>
-
-            {/* The frame's three figures. They are the band's own copy, not a
-                count of the catalogue: the disclosure line in the footer says
-                what they are. */}
-            <ul className="hero-stats">
+            {/* The approved trust strip under the search: three honest
+                promises the site actually keeps, no figures. The real
+                counts live in the navy statistics band further down. */}
+            <ul className="hero-trust">
               <li>
                 <svg
                   className="ico"
                   viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
+                  width={22}
+                  height={22}
                   aria-hidden="true"
                   focusable="false"
                 >
-                  <path
-                    d="M3 15.5h18M5 15.5 7 9h10l2 6.5M6.5 19h2M15.5 19h2"
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeWidth="1.7"
+                  />
+                  <path
+                    d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
                   />
                 </svg>
-                <span>
-                  <b>{heroCars}</b>
-                  <span>{ui('statVehicles')}</span>
-                </span>
+                <span>{v('homeTrustSpecs')}</span>
               </li>
               <li>
                 <svg
                   className="ico"
                   viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
+                  width={22}
+                  height={22}
                   aria-hidden="true"
                   focusable="false"
                 >
@@ -373,69 +427,162 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     d="M12 3.5 19 6v5.5c0 4-3 7.2-7 9-4-1.8-7-5-7-9V6z"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.6"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="m8.8 12 2.2 2.2 4.2-4.4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>
-                  <b>{heroBrands}</b>
-                  <span>{ui('statBrands')}</span>
-                </span>
+                <span>{v('homeTrustSources')}</span>
               </li>
               <li>
                 <svg
                   className="ico"
                   viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
+                  width={22}
+                  height={22}
                   aria-hidden="true"
                   focusable="false"
                 >
                   <path
-                    d="M14.7 6.3a3.6 3.6 0 0 1 4.6 4.6l-8 8-3.4.6.6-3.4 8-8Z"
+                    d="M5 20V10M12 20V4M19 20v-7"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="m4 20 4.5-4.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
+                    strokeWidth="2.2"
                     strokeLinecap="round"
                   />
                 </svg>
-                <span>
-                  <b>{HERO_WORKSHOPS}</b>
-                  <span>{ui('statWorkshops')}</span>
-                </span>
+                <span>{v('homeTrustCompare')}</span>
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      {/* Explore by brand: the frame's eight slots. Each slot is the marque's own
-          vector mark from Wikimedia Commons, drawn in one ink; a marque with no
-          clean vector falls back to its name set as a wordmark. The licence table
-          records every file (owner decision, 2026-12-10). */}
-      <section className="brandrow" aria-labelledby="brands-title">
+      {/* Quick access: the approved six tiles, every one a real route.
+          The frame's news tile has no news route behind it, so parts
+          takes its place rather than a dead link. */}
+      <section className="home-sec home-quick" aria-labelledby="quick-title">
         <div className="wrap">
-          <h2 id="brands-title">{ui('brandsTitle')}</h2>
-          <p className="brandrow-lead">{ui('brandsLead')}</p>
-          <ul>
-            {brands.map((b) => (
-              <li key={b}>
-                <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
-                  <BrandLogo make={b} />
-                  <span className="brand-name">{b}</span>
+          <div className="home-sec-head">
+            <h2 id="quick-title">{v('homeQuickTitle')}</h2>
+          </div>
+          <ul className="quick-tiles">
+            {(
+              [
+                {
+                  href: `/${locale}/cars`,
+                  label: v('homeQuickBrand'),
+                  icon: 'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15.5 15.5 20 20M11 8v6M8 11h6',
+                },
+                {
+                  href: `/${locale}/studio`,
+                  label: v('homeQuickStudio'),
+                  icon: 'M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12 20 7.5M12 12v9M12 12 4 7.5',
+                },
+                {
+                  href: `/${locale}/cars`,
+                  label: v('homeQuickFeatured'),
+                  icon: 'm12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z',
+                },
+                {
+                  href: `/${locale}/cars`,
+                  label: v('homeQuickSpecs'),
+                  icon: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7',
+                },
+                {
+                  href: `/${locale}/cars/compare`,
+                  label: v('homeQuickCompare'),
+                  icon: 'M8 4v13M4 8l4-4 4 4M16 20V7M12 16l4 4 4-4',
+                },
+                {
+                  href: `/${locale}/parts`,
+                  label: v('homeQuickParts'),
+                  icon: 'M14.7 6.3a3.6 3.6 0 0 1 4.6 4.6l-8 8-3.4.6.6-3.4 8-8Z',
+                },
+              ] as const
+            ).map((tile) => (
+              <li key={tile.label}>
+                <Link href={tile.href}>
+                  <svg
+                    className="ico"
+                    viewBox="0 0 24 24"
+                    width={30}
+                    height={30}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.7}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d={tile.icon} />
+                  </svg>
+                  <span>{tile.label}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      {catalogueUnavailable ? (
+        <section className="wrap" aria-label={states('unavailableTitle')}>
+          <StateBlock
+            kind="unavailable"
+            title={states('unavailableTitle')}
+            body={states('unavailableBody')}
+            hint={states('unavailableHint')}
+            actions={
+              <Link className="btn primary" href={`/${locale}`}>
+                {states('retry')}
+              </Link>
+            }
+          />
+        </section>
+      ) : null}
+
+      {/* Explore by brand: the frame's eight slots. Each slot is the marque's own
+          vector mark from Wikimedia Commons, drawn in one ink; a marque with no
+          clean vector falls back to its name set as a wordmark. The licence table
+          records every file (owner decision, 2026-12-10). */}
+      {brands.length > 0 ? (
+        <section className="brandrow" aria-labelledby="brands-title">
+          <div className="wrap">
+            <div className="home-sec-head">
+              <h2 id="brands-title">{ui('brandsTitle')}</h2>
+              <Link className="home-sec-all" href={`/${locale}/cars`}>
+                {v('homeViewAll')}
+              </Link>
+            </div>
+            <p className="brandrow-lead">{ui('brandsLead')}</p>
+            <ul>
+              {brands.map((b) => {
+                /* A marque with no vector mark falls back to its name set
+                   as a wordmark; printing the name under it again reads
+                   as a duplicate, so the visible name is dropped and the
+                   link keeps it for assistive tech only. */
+                const wordmark = !BRAND_MARKS[b] || BRAND_MARKS[b].kind === 'text';
+                return (
+                  <li key={b}>
+                    <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
+                      <BrandLogo make={b} />
+                      <span className={wordmark ? 'sr-only' : 'brand-name'}>{b}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {/* Featured vehicles: the frame's band under the brands */}
       {featured.length > 0 ? (
@@ -461,6 +608,209 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             dash: ui('notAvailable'),
           }}
         />
+      ) : null}
+
+      {/* Approved home order continues: body types, the 3D studio section,
+          compare, parts + workshops, community, final call. Every card and
+          button leads to a real route; the studio entry goes to car
+          selection first, never to an empty studio. */}
+
+      <section className="home-sec" aria-labelledby="home-studio-title">
+        <div className="wrap">
+          <div className="home-studio">
+            <div className="home-studio-copy">
+              <span className="home-studio-badge">{v('homeStudioBadge')}</span>
+              <h2 id="home-studio-title">{v('homeStudioTitle')}</h2>
+              <p>{v('homeStudioLead')}</p>
+              <ul className="home-studio-chips">
+                <li>{v('homeStudioChipRotate')}</li>
+                <li>{v('homeStudioChipSave')}</li>
+                <li>{v('homeStudioChipVisual')}</li>
+              </ul>
+              <Link className="btn primary" href={`/${locale}/studio`}>
+                {v('homeStudioCta')}
+              </Link>
+            </div>
+            <div className="home-studio-art" aria-hidden="true">
+              <svg
+                className="ico home-studio-svg"
+                viewBox="0 0 560 240"
+                width={560}
+                height={240}
+                role="presentation"
+                focusable="false"
+              >
+                <defs>
+                  <linearGradient id="hs-body" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#266ae9" />
+                    <stop offset="0.55" stopColor="#266ae9" stopOpacity="0.25" />
+                    <stop offset="1" stopColor="#266ae9" stopOpacity="0.05" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M30 168 C70 160 110 156 150 150 L205 104 C225 88 255 80 300 80 L380 80 C420 80 450 96 478 122 L520 138 C540 146 548 156 546 168 L540 182 L470 182 A42 42 0 0 0 386 182 L190 182 A42 42 0 0 0 106 182 L38 182 C28 182 24 172 30 168 Z"
+                  fill="url(#hs-body)"
+                  stroke="#266ae9"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M215 106 L255 88 L320 88 L320 118 L200 124 Z M335 88 L385 88 C415 88 440 102 462 120 L335 118 Z"
+                  fill="#eaf1fd"
+                  stroke="#266ae9"
+                  strokeWidth="1.5"
+                />
+                {[148, 428].map((cx) => (
+                  <g key={cx}>
+                    <circle cx={cx} cy="182" r="34" fill="#0b1b33" />
+                    <circle cx={cx} cy="182" r="17" fill="none" stroke="#ffffff" strokeWidth="3" />
+                    <circle cx={cx} cy="182" r="4" fill="#ffffff" />
+                  </g>
+                ))}
+                {Array.from({ length: 9 }, (_, i) => (
+                  <line
+                    key={i}
+                    x1={60 + i * 55}
+                    y1="70"
+                    x2={60 + i * 55}
+                    y2="210"
+                    stroke="#266ae9"
+                    strokeOpacity="0.18"
+                  />
+                ))}
+                {Array.from({ length: 4 }, (_, i) => (
+                  <line
+                    key={i}
+                    x1="30"
+                    y1={90 + i * 36}
+                    x2="546"
+                    y2={90 + i * 36}
+                    stroke="#266ae9"
+                    strokeOpacity="0.18"
+                  />
+                ))}
+              </svg>
+            </div>
+            {/* The approved bottom dock: the modification sections sit
+                in one bar under the car, each opening the real studio
+                chooser. The paint dots are decoration only. */}
+            <nav className="home-studio-dock" aria-label={v('homeStudioDockLabel')}>
+              <Link href={`/${locale}/studio`}>
+                {v('homeStudioDockPaint')}
+                <span className="dock-dots" aria-hidden="true">
+                  <i className="is-navy" />
+                  <i className="is-blue" />
+                  <i className="is-white" />
+                  <i className="is-red" />
+                </span>
+              </Link>
+              <Link href={`/${locale}/studio`}>{v('homeStudioDockWheels')}</Link>
+              <Link href={`/${locale}/studio`}>{v('homeStudioDockInterior')}</Link>
+              <Link href={`/${locale}/studio`}>{v('homeStudioDockEnvironment')}</Link>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      {/* Approved trio + community row: parts, dealers, workshops as
+          three cards with exact empty image slots (no photograph is
+          linked yet, so the slot stays an honest empty panel), then
+          community beside compare. Dealers stay locked in production;
+          the card leads to the dealers route, which says so. */}
+      <section className="home-sec home-trio-sec" aria-labelledby="home-parts-title">
+        <div className="wrap home-trio">
+          <article className="home-card">
+            <div className="home-card-slot" aria-hidden="true" />
+            <h2 id="home-parts-title">{v('homePartsTitle')}</h2>
+            <p>{v('homePartsLead')}</p>
+            <Link className="btn primary" href={`/${locale}/parts`}>
+              {v('homePartsCta')}
+            </Link>
+          </article>
+          <article className="home-card">
+            <div className="home-card-slot" aria-hidden="true" />
+            <h2>{v('homeDealersTitle')}</h2>
+            <p>{v('homeDealersLead')}</p>
+            <Link className="btn ghost" href={`/${locale}/dealers`}>
+              {v('homeDealersCta')}
+            </Link>
+          </article>
+          {FEATURES.WORKSHOPS ? (
+            <article className="home-card">
+              <div className="home-card-slot" aria-hidden="true" />
+              <h2>{v('homeWorkshopsTitle')}</h2>
+              <p>{v('homeWorkshopsLead')}</p>
+              <Link className="btn ghost" href={`/${locale}/workshops`}>
+                {v('homeWorkshopsCta')}
+              </Link>
+            </article>
+          ) : null}
+        </div>
+      </section>
+      <section className="home-sec home-community-sec" aria-labelledby="home-community-title">
+        <div className="wrap home-community-row">
+          <article className="home-card home-community-card">
+            <h2 id="home-community-title">{v('homeCommunityTitle')}</h2>
+            <p>{v('homeCommunityLead')}</p>
+            <Link className="btn ghost" href={`/${locale}/community`}>
+              {v('homeCommunityCta')}
+            </Link>
+          </article>
+          <article className="home-card">
+            <h2>{v('homeCompareTitle')}</h2>
+            <p>{v('homeCompareLead')}</p>
+            <Link className="btn primary" href={`/${locale}/cars/compare`}>
+              {v('homeCompareCta')}
+            </Link>
+          </article>
+        </div>
+      </section>
+      {/* Navy statistics band: every figure is read from the API for
+          this request (facets for models/brands/body types, the
+          catalogue total for configurations). No facets, no figure —
+          the dash stands instead of an invented or stale number. */}
+      <section className="home-stats" aria-label={v('homeStatsTitle')}>
+        <div className="wrap">
+          <ul>
+            <li>
+              <b dir="ltr">{heroCars ?? '—'}</b>
+              <span>{v('statModels')}</span>
+            </li>
+            <li>
+              <b dir="ltr">{heroBrands ?? '—'}</b>
+              <span>{v('statBrands')}</span>
+            </li>
+            <li>
+              <b dir="ltr">{catalogueUnavailable ? '—' : catalogueTotal}</b>
+              <span>{v('statConfigurations')}</span>
+            </li>
+            <li>
+              <b dir="ltr">{facets ? facets.bodies.length : '—'}</b>
+              <span>{v('statBodyTypes')}</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Closing call, as approved: one navy banner, one real door. */}
+      <section className="home-sec home-cta-sec" aria-labelledby="home-cta-title">
+        <div className="wrap">
+          <div className="home-cta">
+            <div className="home-cta-copy">
+              <h2 id="home-cta-title">{v('homeCtaTitle')}</h2>
+              <p>{v('homeCtaLead')}</p>
+              <Link className="btn primary" href={`/${locale}/cars`}>
+                {v('homeCtaButton')}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      {catalogueCapped ? (
+        <section className="wrap">
+          <p className="sect-note" role="status">
+            {ui('catalogueCapped', { shown: vehicles.length, total: catalogueTotal })}
+          </p>
+        </section>
       ) : null}
     </>
   );

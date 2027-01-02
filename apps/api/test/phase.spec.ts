@@ -57,7 +57,10 @@ describe('assertPhaseAllowed: private (the internal demo, unchanged)', () => {
     );
     expect(() =>
       assertPhaseAllowed({ webOrigins: [PREVIEW_ORIGIN], vercelEnv: 'preview' }),
-    ).toThrow(/refuses a production origin/);
+    ).toThrow(/VERCEL_ENV=preview requires GAP_PHASE=preview/);
+    expect(() =>
+      assertPhaseAllowed({ phase: 'private', webOrigins: [LOCAL], vercelEnv: 'preview' }),
+    ).toThrow(/VERCEL_ENV=preview requires GAP_PHASE=preview/);
   });
 
   it('refuses an origin it cannot parse', () => {
@@ -70,6 +73,17 @@ describe('assertPhaseAllowed: private (the internal demo, unchanged)', () => {
     expect(() => assertPhaseAllowed({ nodeEnv: 'production', webOrigins: [LOCAL] })).toThrow(
       /NODE_ENV=production with no GAP_PHASE/,
     );
+  });
+
+  it('refuses a Vercel production deployment in private phase', () => {
+    expect(() =>
+      assertPhaseAllowed({
+        nodeEnv: 'production',
+        phase: 'private',
+        vercelEnv: 'production',
+        webOrigins: [LOCAL],
+      }),
+    ).toThrow(/VERCEL_ENV=production requires GAP_PHASE=public/);
   });
 
   it('allows NODE_ENV=production once the phase is stated as private', () => {
@@ -97,8 +111,22 @@ describe('assertPhaseAllowed: preview (the restricted third mode)', () => {
 
   it('refuses preview on a production deployment', () => {
     expect(() => assertPhaseAllowed(preview({ vercelEnv: 'production' }))).toThrow(
-      /GAP_PHASE=preview is refused here/,
+      /VERCEL_ENV=production requires GAP_PHASE=public/,
     );
+  });
+
+  it('reads deployment declarations case-insensitively, like surface flags', () => {
+    /* `VERCEL_ENV=Preview` used to open review surfaces (flags lowercase)
+       while skipping preview isolation (this gate compared literally). */
+    expect(assertPhaseAllowed(preview({ phase: ' Preview ', vercelEnv: 'PREVIEW' }))).toBe(
+      'preview',
+    );
+    expect(() =>
+      assertPhaseAllowed({ phase: 'private', webOrigins: [LOCAL], vercelEnv: 'Preview' }),
+    ).toThrow(/VERCEL_ENV=preview requires GAP_PHASE=preview/);
+    expect(() =>
+      assertPhaseAllowed({ phase: 'private', webOrigins: [LOCAL], vercelEnv: 'Production' }),
+    ).toThrow(/VERCEL_ENV=production requires GAP_PHASE=public/);
   });
 
   it('refuses preview with no VERCEL_ENV at all', () => {
@@ -164,7 +192,7 @@ describe('assertPhaseAllowed: public (unchanged rules, plus the preview refusal)
         vercelEnv: 'preview',
         webOrigins: [PREVIEW_ORIGIN],
       }),
-    ).toThrow(/GAP_PHASE=public is refused on a Vercel preview deployment/);
+    ).toThrow(/VERCEL_ENV=preview requires GAP_PHASE=preview/);
   });
 
   it('refuses public mode without the licensed-assets flag', () => {

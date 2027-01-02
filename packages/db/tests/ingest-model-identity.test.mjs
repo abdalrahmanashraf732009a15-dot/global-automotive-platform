@@ -4,19 +4,18 @@ import pg from 'pg';
 import { upsertModel } from '../../../scripts/ingestion/ingest-nhtsa.ts';
 
 /**
- * REVIEW-ONLY, SYNTHETIC-LOCAL-ONLY: the ingestion path's model identity (import fix §6).
+ * SYNTHETIC-LOCAL-ONLY: the ingestion path's model identity (import fix §6).
  *
  * `upsertModel` used `ON CONFLICT (slug)` and fell back to a lookup by slug alone. Under
  * 0046 the conflict target fails with 42P10 and the fallback would hand one brand another
- * brand's model row.
+ * brand's model row. The lookup is now brand-scoped and lookup-only: a model the brand
+ * does not already hold is a refusal, never a creation (model-brand-lookup.test.ts
+ * covers the same decision end to end; this file pins the ingestion entry point).
  *
- * Manual run, not CI: this file needs a PostgreSQL that the caller supplies, and the
- * repository's test jobs do not start one for it. It is run by hand against a throwaway
- * local database (gap_test_*), and the guard below refuses anything else. CI does not
- * execute it, and nothing here claims it does.
+ * Run by packages/db/scripts/run-db-tests.mjs on a fresh gap_test_* database, or by hand
+ * from packages/db, which is where `pg` resolves:
  *
- * Run from packages/db, which is where `pg` resolves:
- *
+ *   VISION_TEST_DB=synthetic-local-only \
  *   DATABASE_URL=postgresql://…@127.0.0.1:54329/gap_test_nhtsa \
  *     node --import tsx --test packages/db/tests/ingest-model-identity.test.mjs
  */
@@ -38,7 +37,7 @@ if (process.env.VISION_TEST_DB !== 'synthetic-local-only' || !localHost || !thro
   process.exit(2);
 }
 
-test('a new model is inserted, and the same brand and slug returns that row again', async () => {
+test('a held model is returned, and a miss refuses and creates nothing', async () => {
   const client = new pg.Client({ connectionString: url });
   await client.connect();
   let manufacturerId = '';
@@ -53,12 +52,24 @@ test('a new model is inserted, and the same brand and slug returns that row agai
       [manufacturerId],
     );
 
-    const [createdId, created] = await upsertModel(client, brandId, 'Duster', 'duster');
-    assert.equal(created, true, 'the first call inserts');
+    await assert.rejects(
+      () => upsertModel(client, brandId, 'Duster'),
+      /no row named "duster" under brand .*: refused, nothing created/,
+      'a model the brand does not hold is refused',
+    );
+    const empty = await client.query(
+      `SELECT count(*)::int AS n FROM vehicle_models WHERE brand_id = $1`,
+      [brandId],
+    );
+    assert.equal(empty.rows[0].n, 0, 'the refusal created nothing');
 
-    const [againId, againCreated] = await upsertModel(client, brandId, 'Duster', 'duster');
-    assert.equal(againCreated, false, 'the second call reuses');
-    assert.equal(againId, createdId, 'and reuses the same row');
+    const seededId = await one(
+      `INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1, 'Duster', 'duster') RETURNING id`,
+      [brandId],
+    );
+    const [foundId, created] = await upsertModel(client, brandId, 'Duster');
+    assert.equal(created, false, 'a held model is reused, never created');
+    assert.equal(foundId, seededId, 'and it is the seeded row');
   } finally {
     if (brandId) await client.query('DELETE FROM vehicle_models WHERE brand_id = $1', [brandId]);
     if (brandId) await client.query('DELETE FROM brands WHERE id = $1', [brandId]);
@@ -85,8 +96,13 @@ test('two brands may hold one slug, and each gets its own row', async () => {
         [manufacturerId, name, `nhtsa-${name.toLowerCase()}`],
       );
       brands.push(brandId);
-      const [modelId, created] = await upsertModel(client, brandId, 'Duster', 'duster');
-      assert.equal(created, true, `${name}'s Duster is its own row`);
+      const seededId = await one(
+        `INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1, 'Duster', 'duster') RETURNING id`,
+        [brandId],
+      );
+      const [modelId, created] = await upsertModel(client, brandId, 'Duster');
+      assert.equal(created, false, `${name}'s Duster is reused, not created`);
+      assert.equal(modelId, seededId, `${name} gets its own row`);
       ids.push(modelId);
     }
     assert.notEqual(ids[0], ids[1], 'the two brands do not share a model row');
@@ -101,9 +117,8 @@ test('two brands may hold one slug, and each gets its own row', async () => {
 });
 
 test('the same brand and name with a different slug reuses the row (uq_model_name)', async () => {
-  /* The realistic conflict the read-back exists for: uq_model_name is (brand_id, name), so a
-     record whose name is already there under another slug cannot insert, and the lookup has
-     to find it by name rather than hand back nothing. */
+  /* uq_model_name is (brand_id, name): a record whose name is already there under
+     another slug must find that row by name, not refuse or duplicate it. */
   const client = new pg.Client({ connectionString: url });
   await client.connect();
   let manufacturerId = '';
@@ -123,8 +138,8 @@ test('the same brand and name with a different slug reuses the row (uq_model_nam
       [brandId],
     );
 
-    /* Same brand, same name, a different slug: the insert conflicts on uq_model_name. */
-    const [reusedId, created] = await upsertModel(client, brandId, 'Duster', 'duster-renamed');
+    /* Same brand, same name, a different slug on the held row. */
+    const [reusedId, created] = await upsertModel(client, brandId, 'Duster');
     assert.equal(created, false, 'nothing new is inserted');
     assert.equal(reusedId, firstId, 'the row found by name is returned');
 

@@ -40,14 +40,18 @@ test.describe('WebGL disabled', () => {
   test('the studio still shows its stage, and has no canvas to lose (AR + EN)', async ({
     page,
   }) => {
-    for (const locale of ['ar', 'en']) {
+    const headings = {
+      ar: /اختر سيارتك للاستوديو/,
+      en: 'Choose your car for the 3D Studio',
+    } as const;
+    for (const locale of ['ar', 'en'] as const) {
       await page.goto(`/${locale}/studio`);
-      // The stage is a still of the car: the page a device without WebGL gets is
-      // the page every device gets.
-      const stage = page.locator('.studio-hero img');
-      await expect(stage).toBeVisible({ timeout: 30_000 });
-      const src = await stage.getAttribute('src');
-      expect(src).toMatch(/\/models\/stage-hero(-\d+)?\.webp$/);
+      // The approved entry is car selection first, drawn without a renderer:
+      // the page a device without WebGL gets is the page every device gets.
+      await expect(page.getByRole('heading', { name: headings[locale], level: 1 })).toBeVisible({
+        timeout: 30_000,
+      });
+      await expect(page.locator('.studio-chooser-card')).toHaveCount(3);
       // and there is no canvas anywhere on the page to fall back from
       await expect(page.locator('canvas')).toHaveCount(0);
       expect(await page.evaluate(() => typeof window.__studio)).toBe('undefined');

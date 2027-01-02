@@ -14,11 +14,14 @@
  *      with a verifier, a date and a reason that names the licence. Anything
  *      else fails the run with exit 1.
  *
- * It writes the full inventory to docs/reports/image-inventory.json and prints
- * a summary. `--json` prints the same object instead of the summary.
+ * It prints a summary and is read-only by default, so CI and the local gate
+ * cannot dirty the tree or erase committed database evidence. `--write`
+ * explicitly writes docs/reports/image-inventory.json; `--json` prints the
+ * inventory object instead of the summary.
  *
  *   pnpm audit:licenses
  *   pnpm audit:licenses --json
+ *   pnpm audit:licenses --write
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -27,6 +30,7 @@ import {
   licenceFamily,
   type DbAsset,
 } from '../../packages/db/src/image-inventory';
+import { inventoryForWrite, shouldWriteInventory } from './audit-inventory-write';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const ALLOWED = [
@@ -229,8 +233,17 @@ async function main(): Promise<void> {
   };
 
   const out = join(ROOT, 'docs/reports/image-inventory.json');
-  if (existsSync(join(ROOT, 'docs/reports'))) {
-    writeFileSync(out, `${JSON.stringify(inventory, null, 2)}\n`);
+  const write = shouldWriteInventory(process.argv);
+  if (write && existsSync(join(ROOT, 'docs/reports'))) {
+    let existing: unknown = null;
+    if (existsSync(out)) {
+      try {
+        existing = JSON.parse(readFileSync(out, 'utf8')) as unknown;
+      } catch {
+        existing = null;
+      }
+    }
+    writeFileSync(out, `${JSON.stringify(inventoryForWrite(inventory, existing), null, 2)}\n`);
   }
 
   if (process.argv.includes('--json')) {
@@ -269,7 +282,11 @@ async function main(): Promise<void> {
     console.log(
       `  files with no record: ${filesWithoutRecords.length ? filesWithoutRecords.join(', ') : 'none'}`,
     );
-    console.log(`inventory written to ${relative(ROOT, out)}`);
+    console.log(
+      write
+        ? `inventory written to ${relative(ROOT, out)}`
+        : `inventory not written (read-only audit; pass --write to update ${relative(ROOT, out)})`,
+    );
   }
 
   if (findings.length) {

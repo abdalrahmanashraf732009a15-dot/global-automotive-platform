@@ -20,23 +20,32 @@ export default async function NotFound() {
   const locale = await getLocale();
   return (
     <PageShell>
-      <h1 dir="ltr">404</h1>
-      <StateBlock
-        kind="search"
-        title={t('title')}
-        body={t('body')}
-        actions={
-          <>
-            <Link className="btn primary" href={`/${locale}`}>
-              {t('home')}
-            </Link>
-            <Link className="btn ghost" href={`/${locale}/cars`}>
-              {t('catalog')}
-            </Link>
-          </>
-        }
-        hint={states('unavailableHint')}
-      />
+      <div className="vv-state-wrap">
+        <div className="vv-state-art" aria-hidden="true">
+          <span className="vv-hero-ring" />
+          <span className="vv-hero-ring vv-hero-ring-2" />
+          <span className="vv-hero-road" />
+        </div>
+        <h1 className="vv-state-code" dir="ltr">
+          404
+        </h1>
+        <StateBlock
+          kind="search"
+          title={t('title')}
+          body={t('body')}
+          actions={
+            <>
+              <Link className="btn primary" href={`/${locale}`}>
+                {t('home')}
+              </Link>
+              <Link className="btn ghost" href={`/${locale}/cars`}>
+                {t('catalog')}
+              </Link>
+            </>
+          }
+          hint={states('unavailableHint')}
+        />
+      </div>
     </PageShell>
   );
 }

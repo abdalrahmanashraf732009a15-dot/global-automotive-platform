@@ -6,8 +6,10 @@
  * states none is listed by id, because it is the row somebody has to source
  * before it can enter the catalogue.
  *
- * Exit code is 1 when a row yields a generation the source did not state, which
- * would mean a fabricated code found its way back in. Nothing else fails here.
+ * Exit code is 1 when a row states a generation that is not usable (the
+ * import refuses it), so an invalid row can never pass this gate silently.
+ * Rows stating no generation are reported, not failed: they are imported
+ * and marked missing.
  *
  * Run: node scripts/dataset/validate-generations.mjs [path-to-cars-pass.json]
  */
@@ -53,7 +55,7 @@ if (incomplete.length)
 
 console.log(lines.join('\n'));
 
-if (sourced.length + incomplete.length + invalid.length !== cars.length) {
-  console.error('a row produced a generation the source did not state');
+if (invalid.length > 0) {
+  console.error(`${invalid.length} row(s) state a generation that is not usable`);
   process.exit(1);
 }

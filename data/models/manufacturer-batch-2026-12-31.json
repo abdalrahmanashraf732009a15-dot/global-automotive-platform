@@ -1,0 +1,185 @@
+{
+  "batch": "egypt-demand-first-25",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Audi A3 (rank 25) already exists as Audi A3 Sedan in cars-pass.json; not a new model",
+    "Mercedes-Benz C 180 (41) and E 200 (47) unify with existing C-Class/E-Class; do not count twice",
+    "Hyundai Elantra AD (23) is a different generation from the documented Elantra 2025 (48) and still lacks its own manufacturer document"
+  ],
+  "no_manufacturer_document_found": [
+    { "make": "Chery", "model": "Arrizo 5", "rank": 37 },
+    { "make": "Chery", "model": "Tiggo 4 Pro", "rank": 43 },
+    { "make": "Suzuki", "model": "Alto", "rank": 40 },
+    { "make": "Renault", "model": "Logan", "rank": 45 }
+  ],
+  "partial": [
+    {
+      "documented": "280 kW/381 hp, 2999 cc",
+      "make": "Mercedes-Benz",
+      "missing": ["year"],
+      "model": "GLS",
+      "rank": 32,
+      "source_url": "https://media.mercedes-benz.com/en/article/11c23fab-c5dd-4db3-b724-83bb096c5886",
+      "trim": "450 4MATIC"
+    },
+    {
+      "documented": "215 hp, 1.6L THP",
+      "make": "Peugeot",
+      "missing": ["year"],
+      "model": "408",
+      "rank": 42,
+      "source_url": "https://www.media.stellantis.com/me-en/peugeot/press/the-new-peugeot-408-launches-in-the-egyptian-market"
+    },
+    {
+      "documented": "83 kW, engine 151A1, 1499 cc petrol",
+      "make": "BAIC",
+      "missing": ["year"],
+      "model": "U5 Plus",
+      "note": "2022 appears in the file name/URL only, not inside the document",
+      "rank": 36,
+      "source_url": "https://www.baicglobal.com/file/upload/2022/09/20/U5%20PLUS%20Specifications_20220920144803A007.pdf"
+    },
+    {
+      "documented": "engine Z12E; Japan sale 13 Dec 2023 / Jan 2024",
+      "make": "Suzuki",
+      "missing": ["power"],
+      "model": "Swift",
+      "rank": 31,
+      "source_url": "https://www.globalsuzuki.com/globalnews/2023/pdf/1206.pdf"
+    },
+    {
+      "documented": "DHT hybrid system power 142 kW",
+      "make": "Chery",
+      "missing": ["year", "combustion engine identity"],
+      "model": "Tiggo 8",
+      "rank": 30,
+      "source_url": "http://www.cheryinternational.com/be/en/tiggo8.html",
+      "trim": "CSH PHEV"
+    },
+    {
+      "documented": "156 hp, 1.5L turbo 4-cylinder, 2025 MODEL YEAR in brochure",
+      "make": "Jetour",
+      "missing": ["manufacturer-source decision"],
+      "model": "Dashing",
+      "note": "regional distributor site, not the global manufacturer; reviewer decision needed",
+      "rank": 44,
+      "source_url": "https://www.jetouruae.com/static/pdfs/jetour-dashing1_5t-2025my.pdf",
+      "trim": "1.5T"
+    }
+  ],
+  "pending_year_evidence": [
+    {
+      "engine": "FireFly 1.5L petrol turbo 4-cylinder + 48V e-motor 15 kW",
+      "make": "Fiat",
+      "model": "Tipo",
+      "note": "release dated 15 Feb 2022, orders February, delivery April; Model Year 2022 is written explicitly only for the 500X in the same release",
+      "power": "130 hp",
+      "rank": 8,
+      "source_url": "https://www.media.stellantis.com/em-en/fiat/press/new-500x-hybrid-and-tipo-hybrid-the-fiat-line-up-is-now-100-electrified",
+      "trim": "Hybrid",
+      "year": "missing"
+    }
+  ],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "LAR, 1485 cc, DOHC 16V DVVT petrol",
+      "evidence": "The All-New Optra 2026, Technical Data p.141",
+      "make": "Chevrolet",
+      "model": "Optra",
+      "power": "73 kW @5800 (Rated) / 70 kW net",
+      "rank": 4,
+      "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/owners-manual/2026/optra/optra-owners-manual-EN.pdf",
+      "year": 2026
+    },
+    {
+      "engine": "3.6L Pentastar V6",
+      "make": "Jeep",
+      "model": "Grand Cherokee",
+      "power": "293 hp",
+      "rank": 11,
+      "source_url": "https://www.media.stellantis.com/em-en/jeep/press/all-new-2022-jeep-grand-cherokee-the-most-technologically-advanced-4x4-capable-and-luxurious-grand-cherokee-yet",
+      "year": 2022
+    },
+    {
+      "engine": "2.0L TwinPower Turbo 4-cylinder (B48B20O2), 1998 cc",
+      "make": "BMW",
+      "model": "X3",
+      "power": "255 hp @4700-6500",
+      "rank": 15,
+      "source_url": "https://newsroom.bmwgroup.com/americas/the-all-new-2025-bmw-x3",
+      "trim": "30 xDrive",
+      "year": 2025
+    },
+    {
+      "engine": "2.0L TwinPower Turbo, 1998 cc",
+      "make": "BMW",
+      "model": "X1",
+      "power": "241 hp @4500-6500",
+      "rank": 16,
+      "source_url": "https://newsroom.bmwgroup.com/americas/en-ca/the-all-new-2023-bmw-x1-en-ca",
+      "trim": "xDrive28i",
+      "year": 2023
+    },
+    {
+      "engine": "3.0L V6 single-turbo",
+      "make": "Porsche",
+      "model": "Cayenne",
+      "power": "348 hp",
+      "rank": 18,
+      "source_url": "https://newsroom.porsche.com/en_US/2023/products/Porsche_Presents_The_2024_Cayenne.html",
+      "year": 2024
+    },
+    {
+      "engine": "3.0L inline-6 TwinPower Turbo, 2998 cc, 48V mild hybrid",
+      "make": "BMW",
+      "model": "X5",
+      "power": "375 hp",
+      "rank": 20,
+      "source_url": "https://newsroom.bmwgroup.com/americas/en-ca/the-new-2024-bmw-x5-and-x6",
+      "trim": "xDrive40i",
+      "year": 2024
+    },
+    {
+      "engine": "2.0L turbocharged inline-4",
+      "evidence": "MY26 written inside the document",
+      "make": "Porsche",
+      "model": "Macan",
+      "power": "261 hp @5000-6500",
+      "rank": 22,
+      "source_url": "https://newsroom.porsche.com/dam/jcr:1d75f76f-bf06-4840-931b-06cfc25c1be7/20260106_Macan_TechSpecs.pdf",
+      "year": 2026
+    },
+    {
+      "engine": "Smartstream G2.0 petrol, 1999 cc DOHC",
+      "evidence": "2025 ELANTRA",
+      "make": "Hyundai",
+      "model": "Elantra",
+      "power": "149 ps @6200",
+      "rank": 48,
+      "source_url": "https://org1.hyundai.com/content/dam/hyundai/bh/en/data/marketing/brochure/product/elantra-2023/25ELANTRADIGITAL.pdf",
+      "year": 2025
+    },
+    {
+      "engine": "1.5L Turbo",
+      "make": "Chevrolet",
+      "model": "Captiva",
+      "power": "143 HP",
+      "rank": 26,
+      "source_url": "https://news.chevroletarabia.com/en/chevrolet/newsroom.detail.html/Pages/news/me/en/2024/chevrolet/03-28-seven-wonders-of-2024-chevrolet-captiva.html",
+      "year": 2024
+    },
+    {
+      "engine": "FireFly 1.5L petrol turbo 4-cylinder + 48V e-motor",
+      "evidence": "Model Year 2022 written explicitly",
+      "make": "Fiat",
+      "model": "500X",
+      "power": "130 hp",
+      "rank": 34,
+      "source_url": "https://www.media.stellantis.com/em-en/fiat/press/new-500x-hybrid-and-tipo-hybrid-the-fiat-line-up-is-now-100-electrified",
+      "trim": "Hybrid",
+      "year": 2022
+    }
+  ],
+  "status": "importer ready: import-manufacturer-batch.mjs seeds models and imports the 10 ready rows (verified on PGlite dev-db, idempotent, image placeholder, market missing); not imported into any production database"
+}

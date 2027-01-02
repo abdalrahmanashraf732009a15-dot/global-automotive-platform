@@ -1,5 +1,6 @@
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { Db } from '../db/db.module';
+import { assertPublicExternalPhotoUrl } from '../media/external-photo-url';
 import { APP_CONFIG, AppConfig } from '../config/env';
 import {
   NotificationPreferences,
@@ -112,6 +113,15 @@ export class PushService {
     userId: string,
     dto: RegisterPushSubscriptionDto,
   ): Promise<PushSubscriptionRecord> {
+    /* The server will POST to this endpoint: a private/loopback host is
+       SSRF once sending is wired, so the public-host gate runs before
+       storage and again before every send (legacy rows included). */
+    assertPublicExternalPhotoUrl(dto.endpoint);
+    if (!dto.endpoint.startsWith('https://'))
+      throw new BadRequestException({
+        code: 'PUSH_ENDPOINT_NOT_HTTPS',
+        message: 'push endpoint must be https on a public host',
+      });
     const rows = await this.db.query<PushTokenRow>(
       `INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, user_agent)
        VALUES ($1, $2, $3, $4, $5)
@@ -259,6 +269,19 @@ export class PushService {
     let failed = 0;
     let removed = 0;
     for (const token of tokens) {
+      try {
+        assertPublicExternalPhotoUrl(token.endpoint);
+        if (!token.endpoint.startsWith('https://')) throw new Error('not https');
+      } catch {
+        failed += 1;
+        await this.db.query(
+          `UPDATE push_tokens
+              SET disabled_at = now(), disabled_reason = 'failed', updated_at = now()
+            WHERE id = $1`,
+          [token.id],
+        );
+        continue;
+      }
       const target: PushTarget = {
         endpoint: token.endpoint,
         p256dh: token.p256dh,

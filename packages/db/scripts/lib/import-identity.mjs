@@ -10,6 +10,10 @@
  *
  * Both halves are needed. The index alone turns a duplicate into an error the importer
  * does not handle; the lookup alone leaves the rule unenforced for any other writer.
+ *
+ * Since 0057 the name keys are partial on active rows: a retired category keeps
+ * its name for its references, and a re-import must create/find the active
+ * replacement instead of resurrecting the retired row.
  */
 
 /**
@@ -24,12 +28,33 @@
  * @param {string | null} name
  * @returns {Promise<string>} the trim id
  */
-export async function upsertTrim(client, productionYearId, name) {
+export async function upsertTrim(client, productionYearId, rawName) {
+  /* " GT ", "GT", "" and NULL are two identities, not four: trim the name
+     and fold blank to NULL so every caller shares the active-row index. */
+  if (rawName != null && typeof rawName !== 'string') {
+    throw new Error(`trim name must be text or null, got ${typeof rawName}`);
+  }
+  /* A declared absence («missing» trim) is NULL, not a trim named missing. */
+  const name =
+    typeof rawName === 'string' &&
+    rawName.trim() &&
+    !/^(missing|unknown|n\/?a|none|tbd|tba|pending|unassigned)$/i.test(rawName.trim())
+      ? rawName.trim()
+      : null;
   const find = async () => {
     const { rows } = await client.query(
-      'SELECT id FROM trims WHERE production_year_id = $1 AND name IS NOT DISTINCT FROM $2 LIMIT 1',
+      `SELECT id FROM trims
+        WHERE production_year_id = $1 AND lifecycle = 'active'
+          AND (($2::text IS NULL AND (name IS NULL OR btrim(name) = ''))
+               OR lower(btrim(name)) = lower(btrim($2)))
+        ORDER BY created_at, id`,
       [productionYearId, name],
     );
+    if (rows.length > 1) {
+      throw new Error(
+        `trims: ${rows.length} active rows fold to ${JSON.stringify(name)} for production year ${productionYearId}; refusing to guess`,
+      );
+    }
     return rows[0]?.id ?? null;
   };
 

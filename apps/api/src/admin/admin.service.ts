@@ -293,7 +293,7 @@ export class AdminService {
     const spec = this.spec(table);
     return this.transaction(async (client) => {
       const before = await this.lockRow(client, spec, id);
-      const status = await this.applyRejection(client, spec, id, dto.reason, actor);
+      const status = await this.applyRejection(client, spec, id, before, dto.reason, actor);
       await this.audit(client, actor, 'admin.review.reject', spec.table, id, {
         before: before.status,
         after: status,
@@ -317,6 +317,15 @@ export class AdminService {
     reason: string,
     actor: Actor,
   ): Promise<string> {
+    /* Approval is a pending-state transition only. Archived/published and
+       rejected/deprecated rows are terminal here; the generic and bulk
+       routes must not resurrect them around a dedicated console gate. */
+    if (!spec.pendingStatuses.includes(before.status)) {
+      throw new ConflictException({
+        code: before.status === 'verified' ? 'ALREADY_VERIFIED' : 'INVALID_TRANSITION',
+        message: `Cannot approve a ${spec.table} row from ${before.status}`,
+      });
+    }
     if (spec.kind === 'verification') {
       if (before.status === 'verified')
         throw new ConflictException({
@@ -352,14 +361,18 @@ export class AdminService {
           message: `The reason must name the licence family (${licence.family})`,
         });
       await this.setContext(client, actor, reason, null);
-      await client.query(
-        `UPDATE public.media_assets
+      try {
+        await client.query(
+          `UPDATE public.media_assets
             SET display_status = 'displayed', display_verified_by = $2,
                 display_verified_at = now(), display_reason = $3, display_note = $3,
                 updated_at = now()
-          WHERE id = $1`,
-        [id, actor.id, reason],
-      );
+            WHERE id = $1`,
+          [id, actor.id, reason],
+        );
+      } catch (err) {
+        throw mapDbError(err);
+      }
       return 'displayed';
     }
 
@@ -373,10 +386,14 @@ export class AdminService {
         message: 'Published content needs an approved licence (verified, commercial use, evidence)',
       });
     await this.setContext(client, actor, reason, null);
-    await client.query(
-      `UPDATE public.${spec.table} SET status = 'published', updated_at = now() WHERE id = $1`,
-      [id],
-    );
+    try {
+      await client.query(
+        `UPDATE public.${spec.table} SET status = 'published', updated_at = now() WHERE id = $1`,
+        [id],
+      );
+    } catch (err) {
+      throw mapDbError(err);
+    }
     return 'published';
   }
 
@@ -384,11 +401,53 @@ export class AdminService {
     client: PoolClient,
     spec: ReviewTableSpec,
     id: string,
+    before: RowState,
     reason: string,
     actor: Actor,
   ): Promise<string> {
+    /* Rejection is a live-state transition (pending review or an explicit
+       takedown of a live row), never a no-op audit on a terminal row and
+       never a rewrite of deprecated/archived history. */
+    const rejectable =
+      spec.kind === 'verification'
+        ? ['unverified', 'in_review', 'verified']
+        : spec.kind === 'display'
+          ? ['displayed']
+          : ['draft', 'in_review', 'published'];
+    if (!rejectable.includes(before.status)) {
+      throw new ConflictException({
+        code: 'INVALID_TRANSITION',
+        message: `Cannot reject a ${spec.table} row from ${before.status}`,
+      });
+    }
     await this.setContext(client, actor, reason, null);
     if (spec.kind === 'verification') {
+      /* Rejecting a licence must also withdraw what it displayed: the
+         web image gates read media_assets.display_status, so a
+         displayed record kept being served under a rejected licence. */
+      if (spec.table === 'asset_licenses') {
+        await client.query(
+          `UPDATE public.vehicle_images SET status = 'draft', display_status = 'withheld',
+              display_status_reason = 'licence revoked', display_status_updated_at = now(),
+              display_status_updated_by = $2, updated_at = now() WHERE license_id = $1`,
+          [id, actor.id],
+        );
+        await client.query(
+          `UPDATE public.media_assets
+              SET status = 'draft', display_status = 'not_displayed', updated_at = now()
+            WHERE license_id = $1`,
+          [id],
+        );
+        /* The revocation guard also counts published 3D/product content:
+           leaving it published made the rejection itself fail and roll
+           back, so the licence stayed verified and the content live. */
+        for (const table of ['assets_3d', 'vehicle_3d_models', 'product_images']) {
+          await client.query(
+            `UPDATE public.${table} SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+            [id],
+          );
+        }
+      }
       await client.query(
         `UPDATE public.${spec.table}
             SET verification_status = 'rejected', updated_at = now()

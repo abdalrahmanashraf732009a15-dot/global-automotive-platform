@@ -12,7 +12,7 @@ export function BrandMark() {
     <>
       <svg
         className="brand-mark"
-        viewBox="0 0 33 30"
+        viewBox="-1 -1 35 32"
         width={33}
         height={30}
         aria-hidden="true"

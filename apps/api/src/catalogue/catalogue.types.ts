@@ -29,4 +29,13 @@ export class CatalogueFacets {
   @ApiProperty({ type: [String] }) bodies!: string[];
   @ApiProperty({ type: [String] }) fuels!: string[];
   @ApiProperty({ type: [String] }) transmissions!: string[];
+  @ApiProperty({ type: [String] }) drivetrains!: string[];
+  @ApiProperty({ type: [Number] }) seats!: number[];
+  @ApiProperty({ type: [Number] }) doors!: number[];
+  /** The catalogue category tabs at least one row matches, so a control only
+   *  offers a category that can answer with a car. */
+  @ApiProperty({ type: [String] }) categories!: string[];
+  /** The strongest stated power in hp, or null when no row states one: the
+   *  ceiling a minimum-power control may offer thresholds under. */
+  @ApiProperty({ type: Number, nullable: true }) maxPower!: number | null;
 }

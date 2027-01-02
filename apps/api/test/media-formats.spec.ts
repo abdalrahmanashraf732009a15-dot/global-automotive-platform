@@ -22,7 +22,12 @@ describe('media upload accepts the other two declared image formats', () => {
   let adminTok: string;
   let vcfgId: string;
 
+  const savedUploadEnv = process.env.VISION_ADMIN_MEDIA_UPLOAD;
+
   beforeAll(async () => {
+    /* Admin media upload is storage-gated and closed by default; open it
+       explicitly for this non-production suite (closed proven elsewhere). */
+    process.env.VISION_ADMIN_MEDIA_UPLOAD = 'open';
     app = await createApp();
     await createUser(p, 'j8-media@example.test', PW, { role: 'admin' });
     adminTok = (
@@ -39,6 +44,8 @@ describe('media upload accepts the other two declared image formats', () => {
   afterAll(async () => {
     await p.end();
     await app.close();
+    if (savedUploadEnv === undefined) delete process.env.VISION_ADMIN_MEDIA_UPLOAD;
+    else process.env.VISION_ADMIN_MEDIA_UPLOAD = savedUploadEnv;
   });
 
   const square = () =>

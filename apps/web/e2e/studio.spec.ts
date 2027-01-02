@@ -57,11 +57,16 @@ test.describe('memory leaks', () => {
       }));
     const baseline = await read();
     expect(baseline.geometries).toBeGreaterThan(0);
-    const modelSel = page.locator('select').first();
+    // The viewer's own model select, inside the viewer mount: the approved
+    // studio panel covers the viewer's controls, so the select is not
+    // visible and a plain selectOption waits for visibility forever. This
+    // test measures GPU memory across model switches, not the panel, so it
+    // drives the select with force and keeps every assertion below as it was.
+    const modelSel = page.locator('[data-studio-viewer] select').first();
     for (let i = 0; i < 20; i++) {
       const next = i % 2 === 0 ? 'suv' : 'coupe';
       const prevLoads = await page.evaluate(() => Number(window.__studio?.loads ?? 0));
-      await modelSel.selectOption(next);
+      await modelSel.selectOption(next, { force: true });
       // Wait for the switch to be finished, not merely started: a new completed load AND
       // nothing still in flight, so the geometry count is never sampled mid-teardown. The
       // assertion at the end is unchanged.

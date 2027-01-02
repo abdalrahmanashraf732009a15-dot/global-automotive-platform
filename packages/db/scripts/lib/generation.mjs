@@ -36,6 +36,8 @@ export const GENERATION_FIELDS = Object.freeze([
   'retrieved_at',
 ]);
 
+import { isPublicHttpsSourceUrl } from './source-url.mjs';
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CODE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
@@ -72,6 +74,8 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
   const { facelift, source_url: sourceUrl, retrieved_at: retrievedAt } = generation;
 
   if (typeof code !== 'string' || code.length === 0) problems.push('code is empty');
+  else if (/^(missing|unknown|n\/?a|none|tbd|tba|pending|unassigned)$/i.test(code.trim()))
+    problems.push('code is a placeholder, not a generation');
   else if (code.length > MAX_CODE_LENGTH) problems.push(`code is longer than ${MAX_CODE_LENGTH}`);
   else if (!CODE.test(code)) problems.push('code is not an identifier (letters, digits, . _ -)');
 
@@ -99,17 +103,27 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
   }
 
   if (typeof facelift !== 'boolean') problems.push('facelift is not a boolean');
-  if (typeof sourceUrl !== 'string' || !/^https?:\/\/\S+$/.test(sourceUrl))
-    problems.push('source_url is not an http(s) URL');
-  if (typeof retrievedAt !== 'string' || !DATE.test(retrievedAt))
+  if (!isPublicHttpsSourceUrl(sourceUrl)) problems.push('source_url is not a public https URL');
+  if (
+    typeof retrievedAt !== 'string' ||
+    !DATE.test(retrievedAt) ||
+    Number.isNaN(Date.parse(`${retrievedAt}T00:00:00Z`)) ||
+    new Date(`${retrievedAt}T00:00:00Z`).toISOString().slice(0, 10) !== retrievedAt
+  )
     problems.push('retrieved_at is not a YYYY-MM-DD date');
+  else if (Number.isInteger(currentYear) && retrievedAt > `${currentYear}-12-31`)
+    /* Retrieval cannot postdate the current year; model years may run one
+       year ahead, documents already read may not. */
+    problems.push('retrieved_at is in the future');
 
   if (problems.length > 0) return { ok: false, problems, notes };
 
   if (typeof year !== 'number' || !Number.isInteger(year)) {
     notes.push('the row states no year, so the generation range is not checkable');
   } else if (startYear === null) {
-    notes.push('the generation states no start_year, so the range is not checkable');
+    if (endYear !== null && year > endYear)
+      problems.push(`year ${year} is after the generation ended (${endYear})`);
+    else notes.push('the generation states no start_year, so the lower range is not checkable');
   } else {
     const upper = endYear === null ? latest : endYear;
     if (year < startYear)

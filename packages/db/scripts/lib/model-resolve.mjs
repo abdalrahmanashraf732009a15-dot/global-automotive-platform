@@ -23,8 +23,8 @@ export { describeLookupRefusal };
  * @param {string} name
  * @param {string[]} [aliases]
  */
-export function lookupModel(client, brandId, name, aliases = []) {
-  return lookupModelInBrand(client, brandId, name, aliases);
+export function lookupModel(client, brandId, name, aliases = [], brandName) {
+  return lookupModelInBrand(client, brandId, name, aliases, brandName);
 }
 
 /**
@@ -35,7 +35,13 @@ export function lookupModel(client, brandId, name, aliases = []) {
  * @returns {Promise<string>}
  */
 export async function resolveModel(client, record) {
-  const lookup = await lookupModel(client, record.brandId, record.name, record.aliases ?? []);
+  const lookup = await lookupModel(
+    client,
+    record.brandId,
+    record.name,
+    record.aliases ?? [],
+    record.brandName,
+  );
   if (lookup.kind !== 'found') {
     throw new Error(describeLookupRefusal(lookup));
   }

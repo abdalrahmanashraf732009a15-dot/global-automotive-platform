@@ -276,6 +276,201 @@
       ]
     },
     {
+      "id": "mazda-3-hatchback",
+      "kind": "vehicle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "mazda-3-hatchback.high.glb",
+          "bytes": 1597540,
+          "triangles": 186811,
+          "primitives": 43,
+          "nodes": [
+            {
+              "name": "Object_5",
+              "role": "other"
+            },
+            {
+              "name": "Object_7",
+              "role": "other"
+            },
+            {
+              "name": "Object_9",
+              "role": "other"
+            },
+            {
+              "name": "Object_11",
+              "role": "other"
+            },
+            {
+              "name": "Object_13",
+              "role": "other"
+            },
+            {
+              "name": "Object_16",
+              "role": "other"
+            },
+            {
+              "name": "Object_18",
+              "role": "other"
+            },
+            {
+              "name": "Object_20",
+              "role": "other"
+            },
+            {
+              "name": "Object_22",
+              "role": "other"
+            },
+            {
+              "name": "Object_24",
+              "role": "other"
+            },
+            {
+              "name": "Object_27",
+              "role": "other"
+            },
+            {
+              "name": "Object_29",
+              "role": "other"
+            },
+            {
+              "name": "Object_31",
+              "role": "other"
+            },
+            {
+              "name": "Object_33",
+              "role": "other"
+            },
+            {
+              "name": "Object_35",
+              "role": "other"
+            },
+            {
+              "name": "Object_38",
+              "role": "other"
+            },
+            {
+              "name": "Object_40",
+              "role": "other"
+            },
+            {
+              "name": "Object_42",
+              "role": "other"
+            },
+            {
+              "name": "Object_44",
+              "role": "other"
+            },
+            {
+              "name": "Object_46",
+              "role": "other"
+            },
+            {
+              "name": "Object_50",
+              "role": "other"
+            },
+            {
+              "name": "Object_52",
+              "role": "other"
+            },
+            {
+              "name": "Object_54",
+              "role": "other"
+            },
+            {
+              "name": "Object_56",
+              "role": "other"
+            },
+            {
+              "name": "Object_58",
+              "role": "other"
+            },
+            {
+              "name": "Object_60",
+              "role": "other"
+            },
+            {
+              "name": "Object_62",
+              "role": "other"
+            },
+            {
+              "name": "Object_64",
+              "role": "other"
+            },
+            {
+              "name": "Object_66",
+              "role": "other"
+            },
+            {
+              "name": "Object_68",
+              "role": "other"
+            },
+            {
+              "name": "Object_70",
+              "role": "other"
+            },
+            {
+              "name": "Object_72",
+              "role": "other"
+            },
+            {
+              "name": "Object_74",
+              "role": "other"
+            },
+            {
+              "name": "Object_76",
+              "role": "other"
+            },
+            {
+              "name": "Object_78",
+              "role": "other"
+            },
+            {
+              "name": "Object_80",
+              "role": "other"
+            },
+            {
+              "name": "Object_82",
+              "role": "other"
+            },
+            {
+              "name": "Object_84",
+              "role": "other"
+            },
+            {
+              "name": "Object_86",
+              "role": "other"
+            },
+            {
+              "name": "Object_88",
+              "role": "other"
+            },
+            {
+              "name": "Object_90",
+              "role": "other"
+            },
+            {
+              "name": "Object_92",
+              "role": "other"
+            },
+            {
+              "name": "Object_94",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [-1.775, 0.002, -0.658],
+            "max": [1.21, 0.972, 0.658],
+            "size": [2.985, 0.971, 1.316]
+          },
+          "anchors": {
+            "focus": [-0.282, 0.487, 0]
+          }
+        }
+      ]
+    },
+    {
       "id": "suv",
       "kind": "vehicle",
       "lods": [

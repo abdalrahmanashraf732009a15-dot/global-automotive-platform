@@ -22,8 +22,11 @@ const AUDIT = `SELECT id, table_name, record_id, old_status, new_status, confide
 export class VdvService {
   constructor(@Inject(Db) private readonly db: Db) {}
 
-  async getStatus(id: string) {
+  async getStatus(id: string, includeAudit = false) {
     const [configuration] = await this.configuration(id);
+    if (!includeAudit) {
+      return { ...configuration, verified_by: null, latest_audit: null };
+    }
     const [latestAudit] = await this.db.query<VerificationAuditEntry>(AUDIT, [id, 1]);
     return { ...configuration, latest_audit: latestAudit ?? null };
   }
@@ -48,6 +51,11 @@ export class VdvService {
       confidence > 100
     ) {
       throw new BadRequestException('Confidence must be an integer from 90 to 100');
+    }
+    /* 0073: the database door refuses an approval with no reason; refuse it
+       here too, before querying, so the caller hears it from the API. */
+    if (!reason || reason.trim() === '') {
+      throw new BadRequestException('A reason is required to mark a row verified');
     }
     await this.db.query('SELECT public.fn_approve_verified($1, $2, $3, $4, $5)', [
       table,

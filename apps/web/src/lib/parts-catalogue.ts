@@ -46,10 +46,12 @@ export async function loadParts(
   filters: { brand?: string; category?: string; take?: number; skip?: number } = {},
 ): Promise<PartsListLoad> {
   try {
+    /* The list is the page; the filter facets only narrow it. A facet
+       endpoint failing degrades the filters, never the whole list. */
     const [parts, brands, categories] = await Promise.all([
       listParts(filters),
-      listPartBrands(),
-      listPartCategories(),
+      listPartBrands().catch(() => []),
+      listPartCategories().catch(() => []),
     ]);
     return { state: 'ok', parts, brands, categories };
   } catch (error) {

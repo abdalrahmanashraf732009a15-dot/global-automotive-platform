@@ -134,27 +134,45 @@ export class HealthService {
    * a failed check rather than a number nobody looks at.
    */
   private async migrationsDetail(): Promise<string> {
-    const rows = await this.db.query<{ applied: number }>(
-      'SELECT count(*)::int AS applied FROM pgmigrations',
-    );
-    const applied = rows[0].applied;
-    const expected = this.expectedMigrations();
-    if (expected === null)
-      throw new SkippedCheck(
-        `migrations: ${applied} applied, no expected count (set MIGRATIONS_EXPECTED)`,
+    const rows = await this.db.query<{ name: string }>('SELECT name FROM pgmigrations');
+    const appliedNames = rows.map((r) => r.name.replace(/\.sql$/, ''));
+    const applied = appliedNames.length;
+    const configured = this.cfg.expectedMigrations;
+    if (typeof configured === 'number' && configured > 0 && applied !== configured)
+      throw new Error(`migrations: ${applied} applied, ${configured} expected`);
+    /* A count alone can match while the set differs (a missing required
+       migration plus an unrelated one), including when MIGRATIONS_EXPECTED
+       is set. Compare names with the files this build ships; if they cannot
+       be read, readiness is unknown and must fail closed, not skip. */
+    const shipped = this.shippedMigrations();
+    if (shipped === null)
+      throw new Error(
+        `migrations: ${applied} applied, shipped migration set unreadable; readiness unknown`,
       );
-    if (applied !== expected)
-      throw new Error(`migrations: ${applied} applied, ${expected} expected`);
-    return `migrations: ${applied} applied, ${expected} expected`;
+    if (typeof configured === 'number' && configured > 0 && configured !== shipped.length)
+      throw new Error(
+        `migrations: ${applied} applied, ${configured} configured, ${shipped.length} shipped`,
+      );
+    const appliedSet = new Set(appliedNames);
+    const shippedSet = new Set(shipped);
+    const missing = shipped.filter((name) => !appliedSet.has(name));
+    const extra = appliedNames.filter((name) => !shippedSet.has(name));
+    if (missing.length > 0 || extra.length > 0)
+      throw new Error(
+        `migrations: ${applied} applied, ${shipped.length} expected; ` +
+          `missing ${missing.slice(0, 3).join(', ') || 'none'}` +
+          (extra.length > 0 ? `; unexpected ${extra.slice(0, 3).join(', ')}` : ''),
+      );
+    return `migrations: ${applied} applied, ${shipped.length} expected`;
   }
 
-  /** MIGRATIONS_EXPECTED when set, otherwise the migration files this build has. */
-  private expectedMigrations(): number | null {
-    const configured = this.cfg.expectedMigrations;
-    if (typeof configured === 'number' && configured > 0) return configured;
+  /** Migration names this build ships, or null when the directory is unreadable. */
+  private shippedMigrations(): string[] | null {
     try {
-      const files = readdirSync(this.cfg.migrationsDir).filter((name) => MIGRATION_FILE.test(name));
-      return files.length > 0 ? files.length : null;
+      const files = readdirSync(this.cfg.migrationsDir)
+        .filter((name) => MIGRATION_FILE.test(name))
+        .map((name) => name.replace(/\.sql$/, ''));
+      return files.length > 0 ? files : null;
     } catch {
       return null;
     }

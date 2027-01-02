@@ -6,7 +6,7 @@
  * must not turn the check into "anything goes".
  *
  * The unit tests below say what the decision is; the data tests say what it meets in
- * this repository: the 199 owner files, the 54 illustrations of the earlier pass, and
+ * this repository: the 199 delivered owner files plus the later M4 picture, the 54 illustrations of the earlier pass, and
  * the mapping between the owner's delivery and the rows the importer reads. The last
  * group is the linkability report (META-008 BR02 (b)): how many owner pictures can be
  * attached to a model and a version today, recomputed here so the number in
@@ -107,11 +107,11 @@ function resolveCarFile(image, files) {
   return files.get(stem) ?? null;
 }
 
-test('the owner asset records 199 files, all owner-image, and every one is accepted', () => {
+test('the owner asset records the delivered files plus the M4 picture, all owner-image', () => {
   const owner = asset('cars-pass-images');
   assert.ok(owner, 'cars-pass-images is missing from docs/licenses/images.json');
   assert.equal(owner.kind, 'owner-image');
-  assert.equal(owner.files.length, 199);
+  assert.equal(owner.files.length, 200);
   assert.equal(ownerMap.pictures.length, 199);
   for (const file of owner.files) assert.equal(isServableImageKind(owner.kind), true, file);
 });
@@ -132,7 +132,7 @@ test('every asset the importer may not stage is refused, whatever it holds', () 
   const derivatives = asset('img-derivatives-840-1680');
   assert.equal(derivatives.kind, 'image');
   assert.equal(isServableImageKind(derivatives.kind), false);
-  assert.equal(derivatives.files.length, 517);
+  assert.equal(derivatives.files.length, 519);
   const refused = images.assets.filter((a) => !isServableImageKind(a.kind ?? null));
   assert.ok(refused.length >= 14, `only ${refused.length} assets are refused`);
   for (const a of refused) {
@@ -208,7 +208,7 @@ test('the linkability report matches the data', () => {
      version, and the models that would change. The expected numbers are the ones
      docs/reports/owner-images-linkability.md states; when the data moves, that page
      and this test move together. */
-  const rows = carsPass.cars.filter((c) => c.catalogue_eligible !== false);
+  const rows = carsPass.cars.filter((c) => c.catalogue_eligible === true);
   const files = carFileIndex();
   const ownerFiles = new Set(ownerMap.pictures.map((p) => p.image_file));
   const withImage = rows.filter((r) => typeof r.image === 'string' && r.image !== '');

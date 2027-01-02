@@ -16,6 +16,7 @@ import { AccountsModule } from './accounts/accounts.module';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { BuildsModule } from './builds/builds.module';
+import { GarageModule } from './garage/garage.module';
 import { CurrencyModule } from './currency/currency.module';
 import { StudioModule } from './studio/studio.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
@@ -49,8 +50,10 @@ import { features } from './common/features';
 import { MonitoringModule } from './monitoring/monitoring.module';
 import { LicensesModule } from './licenses/licenses.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
+import { ModerationModule } from './moderation/moderation.module';
 import { MediaModule } from './media/media.module';
 import { PartsModule } from './parts/parts.module';
+import { ServiceCentersModule } from './service-centers/service-centers.module';
 import { PushModule } from './push/push.module';
 import { SearchModule } from './search/search.module';
 import { SecurityModule } from './security/security.module';
@@ -121,9 +124,11 @@ export class AppModule implements NestModule {
         LicensesModule,
         MonitoringModule,
         PartsModule,
-        MarketplaceModule,
+        ServiceCentersModule,
         CommunityModule,
+        ModerationModule,
         BuildsModule,
+        GarageModule,
         StudioModule,
         SearchModule,
         CurrencyModule,

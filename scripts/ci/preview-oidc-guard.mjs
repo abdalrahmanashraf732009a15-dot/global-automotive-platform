@@ -4,7 +4,7 @@
 // Three things are decided together, because passing any one of them alone proves nothing:
 // the OIDC token is a real token from GitHub for this repository (signature checked against
 // GitHub's published keys, then the claims), the run was started by hand on an allowed ref,
-// and the connection string points at a host that is on the preview allowlist. A missing
+// and the connection string points at a host:port/database identity on the preview allowlist. A missing
 // allowlist is a refusal, never a pass.
 import { createPublicKey, verify as cryptoVerify } from 'node:crypto';
 
@@ -14,7 +14,11 @@ export const OIDC_JWKS_URL = 'https://token.actions.githubusercontent.com/.well-
 /** Only a hand-started run may migrate. */
 export const ALLOWED_EVENTS = ['workflow_dispatch'];
 /** Refs a preview migration may run on. */
-export const ALLOWED_REF_PREFIXES = ['refs/heads/feat/vision-phase-a', 'refs/heads/wave-zero/'];
+export const ALLOWED_REF_PREFIXES = [
+  'refs/heads/feat/vision-phase-a',
+  'refs/heads/feat/vision-approved-design-parts',
+  'refs/heads/wave-zero/',
+];
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '0.0.0.0', 'host.docker.internal']);
 
 function b64urlToBuffer(value) {
@@ -109,7 +113,11 @@ export function verifyOidcClaims(claims, expected) {
     reasons.push(`event_name is not one of ${ALLOWED_EVENTS.join(', ')}`);
   }
   const ref = String(claims.ref ?? '');
-  if (!ALLOWED_REF_PREFIXES.some((prefix) => ref === prefix || ref.startsWith(prefix))) {
+  if (
+    !ALLOWED_REF_PREFIXES.some(
+      (prefix) => ref === prefix || (prefix.endsWith('/') && ref.startsWith(prefix)),
+    )
+  ) {
     reasons.push('ref is not on the allowed list');
   }
   if (expected.sha && claims.sha !== expected.sha)
@@ -135,13 +143,23 @@ export function verifyOidcToken(token, jwks, expected) {
 /**
  * Whether a connection string points at the preview database.
  *
- * The allowlist is the identity: a host that is not on it is refused, and so is an empty
- * allowlist. Local hosts are refused by name before the list is consulted. The refusal never
- * repeats the host back, so a log line cannot carry it.
+ * The allowlist is the identity, in `host:port/database` form: host alone
+ * is not enough, because preview and production can share a host with a
+ * different port or database. A bare-host entry is refused as malformed
+ * rather than widened. Local hosts are refused before the list is
+ * consulted. The refusal never repeats the identity back.
  */
 export function classifyDatabaseUrl(rawUrl, options = {}) {
+  /* Host is case-insensitive; the database name is not (quoted PostgreSQL
+     identifiers keep case), so only the host part is lowercased. */
   const allowed = (options.allowedHosts ?? [])
-    .map((h) => String(h).trim().toLowerCase())
+    .map((h) => {
+      const entry = String(h).trim();
+      const slash = entry.indexOf('/');
+      return slash === -1
+        ? entry.toLowerCase()
+        : entry.slice(0, slash).toLowerCase() + entry.slice(slash);
+    })
     .filter(Boolean);
   if (allowed.length === 0) {
     return { ok: false, reason: 'no preview host allowlist is configured, so no host is accepted' };
@@ -155,12 +173,42 @@ export function classifyDatabaseUrl(rawUrl, options = {}) {
   if (!/^postgres(ql)?:$/.test(url.protocol)) {
     return { ok: false, reason: 'the connection string is not a postgres URL' };
   }
+  const overrideKeys = new Set([
+    'host',
+    'hostaddr',
+    'port',
+    'dbname',
+    'user',
+    'password',
+    'passfile',
+    'service',
+    'servicefile',
+    'options',
+    'channel_binding',
+    'load_balance_mode',
+  ]);
+  for (const key of url.searchParams.keys()) {
+    if (overrideKeys.has(key.toLowerCase())) {
+      return { ok: false, reason: 'connection parameters must not override the preview host' };
+    }
+  }
+  if (url.hash) return { ok: false, reason: 'the connection string must not carry a fragment' };
   const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '');
   if (LOCAL_HOSTS.has(host))
     return { ok: false, reason: 'a local host is never the preview database' };
-  if (!allowed.includes(host))
-    return { ok: false, reason: 'the host is not on the preview allowlist' };
-  return { ok: true, reason: 'the host is on the preview allowlist' };
+  const port = url.port || '5432';
+  let database = '';
+  try {
+    database = decodeURIComponent(url.pathname.replace(/^\//, ''));
+  } catch {
+    return { ok: false, reason: 'the connection string database name is not readable' };
+  }
+  if (!database || database.includes('/'))
+    return { ok: false, reason: 'the connection string must name exactly one database' };
+  const identity = `${host}:${port}/${database}`;
+  if (!allowed.includes(identity))
+    return { ok: false, reason: 'the database identity is not on the preview allowlist' };
+  return { ok: true, reason: 'the database identity is on the preview allowlist' };
 }
 
 /** The whole gate, as one decision. */

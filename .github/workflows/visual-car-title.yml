@@ -39,7 +39,7 @@ on:
         required: true
         type: string
   # The catalogue path: a pull request into main, guarded at the job below to this
-  # branch and to this repository. Not `pull_request_target`, and not a push.
+  # repository. Not `pull_request_target`, and not a push.
   pull_request:
     branches: [main]
 
@@ -49,14 +49,16 @@ permissions:
 jobs:
   visual:
     name: Car page screenshots (ar + en)
-    # The manual path runs as it always did. The pull-request path runs only for a
-    # pull request into main whose head is this branch and whose head repository is
-    # this repository: a fork's pull request never reaches these steps.
+    # The manual path runs as it always did. The pull-request path runs for a
+    # pull request into main whose head repository is this repository: a fork's
+    # pull request never reaches these steps. The head branch name is deliberately
+    # not part of the guard: naming one feature branch made this job silently skip
+    # every later branch (including feat/vision-approved-design-parts), while the
+    # same-repository condition is the actual trust boundary for these steps.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'pull_request' &&
       github.event.pull_request.base.ref == 'main' &&
-      github.event.pull_request.head.ref == 'feat/catalogue-server-search' &&
       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -70,6 +72,12 @@ jobs:
       WEB_BASE: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # CI serves the production build on localhost only, so it declares the
+      # private phase explicitly: `next start` sets NODE_ENV=production and
+      # the phase gate (instrumentation) refuses an undeclared phase, which
+      # answered /ar with 500. Private + localhost origin is the internal
+      # demo the gate allows; it opens nothing public.
+      GAP_PHASE: private
       # Recorded in the catalogue manifest, so the receipt names the head that was
       # checked out and the base it will merge into.
       PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
@@ -527,7 +535,7 @@ jobs:
                 VALUES (manufacturer, 'Fixture Motors ' || i, 'fixture-motors-' || i)
                 RETURNING id INTO brand;
               INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment, status)
-                VALUES (brand, 'Fixture Model ' || i, 'fixture-model-' || i, 'sedan', 'family', 'published')
+                VALUES (brand, 'Fixture Model ' || i, 'fixture-model-' || i, 'sedan', 'midsize', 'published')
                 RETURNING id INTO model;
               INSERT INTO generations (model_id, code, name, start_year, end_year)
                 VALUES (model, 'FX' || i, 'Fixture Generation ' || i, 2024, 2025)

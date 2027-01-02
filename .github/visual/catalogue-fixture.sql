@@ -21,7 +21,11 @@ BEGIN
    WHERE brand_id = target;
 END $$;
 
--- The two spellings the page must keep apart, on the same row set, so the facets
--- answer can be checked for both of them at once.
-UPDATE engines SET fuel_type = 'Petrol' WHERE id IN (SELECT id FROM engines ORDER BY id LIMIT 1);
-UPDATE engines SET fuel_type = 'petrol (gasoline)' WHERE id IN (SELECT id FROM engines ORDER BY id OFFSET 1 LIMIT 1);
+-- Stored fuel values are canonical since migration 0064
+-- (ck_engines_fuel_type allows only petrol/diesel/hybrid/plug_in_hybrid/
+-- electric/hydrogen_fuel_cell), so the fixture must not resurrect the legacy
+-- spellings 'Petrol' / 'petrol (gasoline)' in the table: doing so now fails
+-- the whole job before any screenshot is taken. The legacy spelling is still
+-- exercised where it actually survives — in the URL/filter input
+-- (?fuelAny=Petrol), which the API's written fuel map folds to 'petrol' and
+-- catalogue-capture.mjs checks end to end.

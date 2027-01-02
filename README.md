@@ -138,7 +138,7 @@ Two gates keep the file honest, both inside the `api` job:
 **A breaking change needs a version bump.** After regenerating and before committing, run
 
 ```bash
-pnpm --filter @gap/api openapi:breaking -- --base origin/feat/vision-phase-a
+pnpm --filter @gap/api openapi:breaking --base origin/feat/vision-phase-a
 ```
 
 It compares the working-tree document with the same file at the base ref and exits 1 when a

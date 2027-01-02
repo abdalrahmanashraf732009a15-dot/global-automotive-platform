@@ -37,6 +37,12 @@ if (!existsSync(cataloguePath)) {
 const catalogue = JSON.parse(readFileSync(cataloguePath, 'utf8'));
 const models = catalogue.models ?? [];
 const threshold = catalogue.threshold ?? 70;
+/* The threshold is policy, not data: a hand edit lowering it in the same
+   file it judges must not pass. (An empty models list is legitimate: every
+   candidate so far was rejected, and rejections are checked below.) */
+if (!Array.isArray(models)) problems.push('catalogue models is not a list');
+if (typeof threshold !== 'number' || threshold < 70)
+  problems.push(`threshold ${threshold} is below the policy floor of 70`);
 
 for (const row of models) {
   const where = `${row.id ?? row.uid ?? 'unknown row'}`;

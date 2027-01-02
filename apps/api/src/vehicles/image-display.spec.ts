@@ -131,6 +131,8 @@ describe('isGeneratedLicenseType', () => {
     expect(isGeneratedLicenseType('project_generated')).toBe(true);
     expect(isGeneratedLicenseType('generated-image')).toBe(true);
     expect(isGeneratedLicenseType(' PROJECT_GENERATED ')).toBe(true);
+    expect(isGeneratedLicenseType('PROJECT-GENERATED')).toBe(true);
+    expect(isGeneratedLicenseType('project generated')).toBe(true);
   });
 
   it('rejects photographs and absent values', () => {
@@ -159,7 +161,8 @@ describe('servableImageSql', () => {
 
   it('lets every non-generated licence through without a reason', () => {
     expect(sql).toContain('l.license_type IS NULL');
-    expect(sql).toContain("l.license_type NOT IN ('project_generated', 'generated-image')");
+    expect(sql).toContain("NOT IN ('project_generated', 'generated_image')");
+    expect(sql).toContain('regexp_replace(lower(coalesce(l.license_type');
   });
 
   it('asks a generated picture for a reason that names generation, as a whole word', () => {

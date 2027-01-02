@@ -49,3 +49,23 @@ test('every blocked category names a real need and a real label', () => {
     assert.doesNotMatch(category.needs, /\./, `${category.id}: needs must be a bare key`);
   }
 });
+
+test('every garage board label resolves where the page reads it', () => {
+  const page = readFileSync(
+    new URL('../src/app/[locale]/garage/page.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(page, /getTranslations\('pages\.garage\.activity'\)/);
+  assert.match(page, /title=\{activity\.closedTitle\}/);
+  assert.match(page, /body=\{activity\.closedBody\}/);
+  const block = /const boardLabels = Object\.fromEntries\(\s*\[([\s\S]*?)\]\.map/.exec(page)?.[1];
+  assert.ok(block, 'garage board label list is present');
+  const keys = [...block.matchAll(/'([A-Za-z]+)'/g)].map((m) => m[1]);
+  assert.ok(keys.length > 40, `expected the full garage label list, got ${keys.length}`);
+  for (const key of keys) {
+    const path = key === 'toStudio' ? `pages.garage.${key}` : `pages.garage.activity.${key}`;
+    assert.ok(resolves(path), `${path} does not resolve in both locales`);
+  }
+  assert.ok(resolves('pages.garage.activity.closedTitle'));
+  assert.ok(resolves('pages.garage.activity.closedBody'));
+});

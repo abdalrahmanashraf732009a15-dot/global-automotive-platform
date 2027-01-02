@@ -10,9 +10,9 @@ import { hiddenSurfaceMiddleware } from './hidden-surface.middleware';
 
 type Recorded = { status?: number; body?: unknown; nextCalled: boolean };
 
-function run(url: string, headers: Record<string, string> = {}): Recorded {
+function run(url: string, headers: Record<string, string> = {}, method = 'GET'): Recorded {
   const recorded: Recorded = { nextCalled: false };
-  const req = { originalUrl: url, url, headers } as unknown as Request;
+  const req = { originalUrl: url, url, headers, method } as unknown as Request;
   const res = {
     status(code: number) {
       recorded.status = code;
@@ -66,6 +66,13 @@ describe('hiddenSurfaceMiddleware', () => {
     expect(run('/orders/2026/12').status).toBe(410);
   });
 
+  it('matches canonical and legacy API paths, not only unversioned paths', () => {
+    for (const path of ['/api/v1/cart', '/api/cart/items', '/api/v1/dealers', '/api/dealers']) {
+      expect(run(path).status).toBe(410);
+    }
+    expect(run('/api/v1/cartography').nextCalled).toBe(true);
+  });
+
   it('drops the query string before matching', () => {
     expect(run('/dealers?region=cairo').status).toBe(410);
   });
@@ -95,6 +102,17 @@ describe('hiddenSurfaceMiddleware', () => {
     process.env.FEATURE_DEALERS = 'true';
     expect(run('/dealers').nextCalled).toBe(true);
     expect(run('/cart').status).toBe(410);
+  });
+
+  it('matches the path Express will serve: case and dot segments change nothing', () => {
+    process.env.FEATURE_WORKSHOPS = 'false';
+    process.env.FEATURE_CONTACT = 'false';
+    expect(run('/API/V1/SERVICE-CENTERS').status).toBe(410);
+    expect(run('/api/v1/./service-centers').status).toBe(410);
+    expect(run('/API/V1/CONTACT', {}, 'POST').status).toBe(410);
+    expect(run('/api/v1/./contact', {}, 'POST').status).toBe(410);
+    expect(run('/api/v1/contact/.', {}, 'POST').status).toBe(410);
+    expect(run('/api/v1/contactography', {}, 'POST').nextCalled).toBe(true);
   });
 
   it('keeps the service centres and the contact form open whatever the other flags say', () => {

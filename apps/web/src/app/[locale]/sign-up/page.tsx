@@ -2,10 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BrandMark } from '@/components/BrandMark';
+import { SignUpCard } from './SignUpCard';
+import { AuthPanelArt } from '@/components/ApprovedVisual';
+import { publicRegistrationOpen } from '@/lib/surface-flags';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
+
+/* Surface/registration flags are deployment state, not build state: render
+   per request so a branch-review build can never bake an open surface into
+   a production response. The API and proxies remain the authority. */
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -14,18 +22,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.signUp' });
-  return { title: t('title'), description: t('lead'), robots: { index: false, follow: false } };
+  return {
+    title: t('title'),
+    description: publicRegistrationOpen() ? t('lead') : t('leadClosed'),
+    robots: { index: false, follow: false },
+  };
 }
 
-/** Sign up (design page 21), as a page of its own.
- *
- *  There is no account system behind this site: the API carries login, logout and
- *  refresh, and no register route, and no table to write a person into. So the page
- *  states that registration is closed, and every control is inert on the element
- *  itself — `disabled`, not styled to look disabled. Nothing here is a form: there
- *  is no <form> element, no action, no handler and no request, so a keystroke or an
- *  Enter has nowhere to go. The link at the foot is the only thing that responds,
- *  and it goes to sign-in. */
+/** Sign up (design page 21), as a page of its own — never stacked with
+ *  sign-in. Public registration is closed by default and accounts are
+ *  issued by the administration (reviewer decision), so while
+ *  PUBLIC_REGISTRATION is not `open` the card states that up front instead
+ *  of drawing a form that can only be refused; the API remains the
+ *  authority and still refuses with REGISTRATION_CLOSED. */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -35,6 +44,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <main className="auth">
       <aside className="auth-brand">
+        <AuthPanelArt />
         <span className="auth-mark">
           <BrandMark />
         </span>
@@ -49,47 +59,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </aside>
 
       <section className="auth-card" aria-labelledby="signup-title">
-        <h2 id="signup-title">{t('cardTitle')}</h2>
-        <p className="auth-sub">{t('cardSub')}</p>
+        {/* While registration is closed the heading states that up front
+            instead of promising an account the card then refuses. */}
+        <h2 id="signup-title">{publicRegistrationOpen() ? t('cardTitle') : t('closedTitle')}</h2>
+        <p className="auth-sub">{publicRegistrationOpen() ? t('cardSub') : t('cardSubClosed')}</p>
 
-        <div className="auth-closed">
-          <h3>{t('closedTitle')}</h3>
-          <p>{t('closedBody')}</p>
-        </div>
-
-        <div className="auth-form" aria-describedby="signup-closed">
-          <label className="auth-lab">
-            <span>{t('fullName')}</span>
-            <input type="text" autoComplete="name" disabled aria-disabled="true" />
-          </label>
-          <label className="auth-lab">
-            <span>{t('email')}</span>
-            <input type="email" autoComplete="email" disabled aria-disabled="true" />
-          </label>
-          <label className="auth-lab">
-            <span>{t('phone')}</span>
-            <input type="tel" autoComplete="tel" disabled aria-disabled="true" />
-          </label>
-          <label className="auth-lab">
-            <span>{t('password')}</span>
-            <input type="password" autoComplete="new-password" disabled aria-disabled="true" />
-          </label>
-          <label className="auth-lab">
-            <span>{t('confirmPassword')}</span>
-            <input type="password" autoComplete="new-password" disabled aria-disabled="true" />
-          </label>
-          <label className="auth-remember">
-            <input type="checkbox" disabled aria-disabled="true" />
-            <span>{t('agree')}</span>
-          </label>
-          <button type="button" className="btn primary" disabled aria-disabled="true">
-            {t('createAccount')}
-          </button>
-        </div>
-
-        <p className="auth-note" id="signup-closed">
-          {t('haveAccount')} <Link href={`/${locale}/sign-in`}>{t('signIn')}</Link>
-        </p>
+        <SignUpCard locale={locale} registrationOpen={publicRegistrationOpen()} />
 
         <p className="auth-legal">
           <Link href={`/${locale}/terms`}>{f('terms')}</Link>

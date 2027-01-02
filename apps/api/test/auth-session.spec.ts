@@ -92,6 +92,30 @@ describe('auth session tokens', () => {
       .expect(200);
   });
 
+  it('logout with the pre-rotation token revokes the rotated successor too', async () => {
+    const first = await login().expect(200);
+    const rt = cookieValue(first.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
+    const refreshed = await http()
+      .post(v1('/auth/refresh'))
+      .set('Cookie', `gap_rt=${rt}`)
+      .set('X-Forwarded-For', fwd())
+      .expect(200);
+    const next = cookieValue(
+      refreshed.headers['set-cookie'] as unknown as string[],
+      'gap_rt',
+    ) as string;
+    await http()
+      .post(v1('/auth/logout'))
+      .set('Cookie', `gap_rt=${rt}`)
+      .set('X-Forwarded-For', fwd())
+      .expect(204);
+    await http()
+      .post(v1('/auth/refresh'))
+      .set('Cookie', `gap_rt=${next}`)
+      .set('X-Forwarded-For', fwd())
+      .expect(401);
+  });
+
   it('login refuses fields the contract does not define', async () => {
     const res = await http()
       .post(v1('/auth/login'))

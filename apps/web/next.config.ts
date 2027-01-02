@@ -1,9 +1,22 @@
 import { execSync } from 'node:child_process';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { assertPhaseGate } from './scripts/phase-gate.mjs';
 import { PREVIEW_ROBOTS_HEADER, isPreviewDeployment } from './scripts/preview-mode.mjs';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+/* A platform build command may call `next build` directly instead of the
+   package script. On a Vercel production/preview deployment (or an explicit
+   public/preview phase anywhere) the phase gate therefore runs while the
+   config loads, before any page is built. Local/private builds keep using
+   the package-script gate and are not forced to declare a phase. */
+if (
+  ['production', 'preview'].includes((process.env.VERCEL_ENV ?? '').trim().toLowerCase()) ||
+  ['public', 'preview'].includes((process.env.GAP_PHASE ?? '').trim().toLowerCase())
+) {
+  assertPhaseGate();
+}
 
 /**
  * The commit this build was made from. It is exposed twice: as the x-gap-build-sha
@@ -74,6 +87,31 @@ export default withNextIntl(
      `pg` is a Node package with a native-free but dynamic require path, so Next
      keeps it out of the bundle and loads it from node_modules at run time. */
     serverExternalPackages: ['pg'],
+    /**
+     * The image optimizer may only fetch loopback sources that are not behind
+     * the display gate. Catalogue pictures (`/cars/*`), section cards, AI
+     * renders and the world map are answered by the gate route handlers,
+     * which 404 a withheld picture; an optimizer request for one (the CI
+     * failure was `/_next/image?url=/cars/840/car-audi-a6-....jpg` with a
+     * WebP Accept header) made Next fetch its own origin over loopback,
+     * receive the gate's refusal, and log an upstream-image failure for a
+     * picture that was correctly withheld — and a served copy would sit in
+     * the optimizer cache after the record withheld it. `localPatterns` is
+     * an allowlist, so gated prefixes are refused before any fetch, while
+     * optimization stays enabled for the ungated public artwork. No remote
+     * source is allowed at all: every picture this site shows is its own
+     * file or an uploaded photo served through the same-origin proxies.
+     */
+    images: {
+      remotePatterns: [],
+      localPatterns: [
+        { pathname: '/icons/**' },
+        { pathname: '/images/hero/**' },
+        { pathname: '/models/**' },
+        { pathname: '/studio/**' },
+        { pathname: '/hdri/**' },
+      ],
+    },
     env: { NEXT_PUBLIC_GAP_BUILD_SHA: sha },
     /**
      * Every user agent gets its metadata in <head>, not streamed after the shell.
@@ -106,7 +144,23 @@ export default withNextIntl(
      */
     async rewrites() {
       return {
-        beforeFiles: [{ source: '/cars/:path*', destination: '/api/media/cars/:path*' }],
+        beforeFiles: [
+          { source: '/cars/:path*', destination: '/api/media/cars/:path*' },
+          /* The same direct-URL hole for the withheld public groups:
+             section cards, AI renders (and their manifest), world map. */
+          {
+            source: '/images/sections/:path*',
+            destination: '/api/media/public/images/sections/:path*',
+          },
+          {
+            source: '/images/vehicles/ai/:path*',
+            destination: '/api/media/public/images/vehicles/ai/:path*',
+          },
+          {
+            source: '/images/maps/world-ne-110m.svg',
+            destination: '/api/media/public/images/maps/world-ne-110m.svg',
+          },
+        ],
         afterFiles: [],
         fallback: [],
       };
@@ -117,6 +171,13 @@ export default withNextIntl(
           source: '/:path*',
           headers: [
             { key: 'x-gap-build-sha', value: sha },
+            { key: 'X-Frame-Options', value: 'DENY' },
+            { key: 'X-Content-Type-Options', value: 'nosniff' },
+            { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+            {
+              key: 'Permissions-Policy',
+              value: 'camera=(), microphone=(), geolocation=(), payment=()',
+            },
             /* META-011 item 8: the browser headers every route carries. The preview policy
                below comes from scripts/preview-mode.mjs, which carries its own tests, so the
                header a browser gets and the header a test asserts cannot drift apart. */

@@ -17,7 +17,18 @@ export function resolveStoreErrorMode(
   path: string,
 ): StoreErrorMode {
   if (configured) return configured;
-  return unversionedPath(path).startsWith('/auth') ? 'closed' : 'open';
+  /* Express routing is case-insensitive and resolves dot segments, so the
+     policy must classify the path the router actually serves:
+     /API/V1/AUTH/REFRESH and /api/v1/./auth/register reach the auth handlers
+     and must fail closed, not slip past a literal lowercase prefix. */
+  const segments: string[] = [];
+  for (const segment of path.split('?')[0].toLowerCase().split('/')) {
+    if (!segment || segment === '.') continue;
+    if (segment === '..') segments.pop();
+    else segments.push(segment);
+  }
+  const route = unversionedPath(`/${segments.join('/')}`);
+  return route === '/auth' || route.startsWith('/auth/') ? 'closed' : 'open';
 }
 
 const counts = { open: 0, closed: 0, total: 0 };

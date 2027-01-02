@@ -278,6 +278,19 @@ test('the asset record displayed, the image row archived: 404 on every path', as
   );
 });
 
+test('the asset record displayed, the image row published but not_displayed: 404 on every path', async () => {
+  await assertRefused(
+    DISPLAYED,
+    [{ status: 'published', display_status: 'not_displayed' }],
+    'displayed record + not_displayed row',
+  );
+  await assertRefused(
+    DISPLAYED,
+    [PUBLISHED_ROW, { status: 'published', display_status: 'not_displayed' }],
+    'one displayed row + one not_displayed row',
+  );
+});
+
 test('the image row displayed, the asset record withheld: 404 on every path', async () => {
   /* `media_assets.display_status` is CHECKed to displayed/not_displayed in the schema,
      so `withheld` cannot be stored there today; `not_displayed` is the value that means

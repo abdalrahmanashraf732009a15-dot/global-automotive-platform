@@ -1,0 +1,255 @@
+{
+  "batch": "egypt-demand-tail-dealer-next-25-g",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Scope: Egypt-demand ranks 228-236 first, skipping Audi A1 (228) and Hyundai Bayon (230) already in cars-pass.json and BMW 550 (231) unifying with existing 5 Series, leaving 6 demand models; then the first 19 uncovered names in egypt-dealer-catalogue-names-2026-12-17.json file order, per the plan in docs/data/models-filters-glb-db-2026-12-31.md section 1 (dealer names after the demand list)",
+    "Rank meaning: demand entries carry their egypt-demand-500 rank (229-236); dealer entries carry their 1-based row number in the dealer catalogue file (Stelvio row 2 through BMW X7 row 30), not a demand rank",
+    "Dealer skips before BMW X7: Alfa Romeo Tonale already in cars-pass.json; Stelvio Quadrifoglio and Giulia Quadrifoglio are trims of Stelvio/Giulia counted here; Audi A6/A3/A5 exist as A6 Sedan (data/vehicles) and A3 Sedan/A5 Sedan in cars-pass.json; Audi Q3/Q7/Q8 already in cars-pass.json; BAIC BJ30 and U5 Plus counted in earlier batches; BMW X6 exists in data/vehicles and X5/X3/X1 counted in earlier batches",
+    "BAIC ALL NEW X7 is the dealer name; the manufacturer specification document names the car X7, kept as the dealer name in partial and not counted ready; BAIC X55 II and X55e are kept as separate dealer names, neither counted ready",
+    "Hyundai Ix20 is named ix20 in the manufacturer document; Saab 9 3 is kept as the demand name; Bestune b70/t33/t55 dealer casing is written B70/T33/T55 as the manufacturer writes it"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Brilliance",
+      "model": "V5",
+      "note": "no V5 document stating power and engine identity found on a Brilliance manufacturer domain; figures found only on third-party sites",
+      "rank": 229
+    },
+    {
+      "make": "Toyota",
+      "model": "Belta",
+      "note": "no Belta document stating power and engine identity found on a Toyota manufacturer domain; figures found only on third-party sites",
+      "rank": 233
+    },
+    {
+      "make": "Saab",
+      "model": "9 3",
+      "note": "no 9-3 document found on a Saab manufacturer domain; press-release text found only in third-party copies",
+      "rank": 235
+    },
+    {
+      "make": "Bestune",
+      "model": "T33",
+      "note": "no T33 document found on an FAW manufacturer domain; figures found only on third-party sites",
+      "rank": 23
+    },
+    {
+      "make": "Bestune",
+      "model": "T55",
+      "note": "no T55 document stating power and engine identity found on an FAW manufacturer domain; figures found only on third-party and distributor sites",
+      "rank": 24
+    }
+  ],
+  "partial": [
+    {
+      "documented": "ix20 Performance: 1.4 MPi petrol engine produces maximum power of 90 ps at 6,000 rpm",
+      "make": "Hyundai",
+      "missing": ["year"],
+      "model": "Ix20",
+      "note": "manufacturer performance page states engine and power but writes no model year",
+      "rank": 232,
+      "source_url": "https://org1.hyundai.com/template_en/en/find-a-car/ix20/performance",
+      "year": null
+    },
+    {
+      "documented": "New Alfa 147 introduces the spirited 150 bhp 1.9 JTD 16v M-Jet engine",
+      "make": "Alfa Romeo",
+      "missing": ["year"],
+      "model": "147",
+      "note": "manufacturer press document states engine and power; 18 Oct 2004 is the document date, not written as model year",
+      "rank": 234,
+      "source_url": "https://www.media.stellantis.com/em-en/alfa-romeo/press/new-alfa-147",
+      "year": null
+    },
+    {
+      "documented": "Bentayga S Black Edition features Bentley's 4.0-litre, twin-scroll turbocharged V8 petrol engine; the engine develops 542 bhp (550 PS)",
+      "make": "Bentley",
+      "missing": ["year"],
+      "model": "Bentayga",
+      "note": "manufacturer news document states engine and power; Bentley News 2024 is the news year, not written as model year for the car",
+      "rank": 236,
+      "source_url": "https://www.bentleymedia.com/en/newsitem/1568",
+      "year": null
+    },
+    {
+      "documented": "The BJ60 is equipped with a 2.0T efficient engine coupled with a 48 V electric motor, delivering robust power output of 266 horsepower",
+      "make": "BAIC",
+      "missing": ["year"],
+      "model": "BJ60",
+      "note": "manufacturer news document states engine and power but writes no model year",
+      "rank": 13,
+      "source_url": "https://www.baicglobal.com/news/newsRelease/detail/225",
+      "year": null
+    },
+    {
+      "documented": "The BJ80 is powered by a 3.0T V6 all-aluminum engine; the twin-turbocharging system delivers 420N·m of torque",
+      "make": "BAIC",
+      "missing": ["year", "power"],
+      "model": "BJ80",
+      "note": "manufacturer document states the engine and torque but no power figure and no model year",
+      "rank": 14,
+      "source_url": "https://www.baicglobal.com/news/newsRelease/detail/167",
+      "year": null
+    },
+    {
+      "documented": "BAIC BJ40 PLUS is powered by a 2000cc turbocharged four-cylinder gas engine; the engine puts out 221 horsepower",
+      "make": "BAIC",
+      "missing": ["year"],
+      "model": "BJ40 Plus",
+      "note": "manufacturer news document states engine and power; GIIAS 2024 is the show, not written as model year",
+      "rank": 15,
+      "source_url": "https://www.baicglobal.com/news/newsRelease/detail/218",
+      "year": null
+    },
+    {
+      "documented": "X7 Specifications: Engine mode 1.5TD (A156T1H), Displacement 1499, Max. power (kw/rpm) 138/5500",
+      "make": "BAIC",
+      "missing": ["year"],
+      "model": "ALL NEW X7",
+      "note": "manufacturer specification document names the car X7, not ALL NEW X7, and writes no model year",
+      "rank": 16,
+      "source_url": "https://www.baicglobal.com/file/upload/2022/09/02/X7%28C62X-M05%29%20Specifications_20220902145026A006.pdf",
+      "year": null
+    },
+    {
+      "documented": "BAIC X55 II: Mohe Powered 1.5T Engine; 2021 top 10 engine",
+      "make": "BAIC",
+      "missing": ["year", "power"],
+      "model": "X55 II",
+      "note": "manufacturer document names the 1.5T engine but states no power figure; 2021 is the engine award year, not written as model year",
+      "rank": 17,
+      "source_url": "https://www.baicglobal.com/news/newsRelease/detail/76",
+      "year": null
+    },
+    {
+      "documented": "X55e e-DRIVE range-extender technology: driven by an electric motor and recharged by an internal combustion engine, combined range of over 1,000 km",
+      "make": "BAIC",
+      "missing": ["year", "power", "engine identity"],
+      "model": "X55e",
+      "note": "manufacturer launch document names no specific engine or motor and states no power figure or model year; figures found only on third-party sites",
+      "rank": 18,
+      "source_url": "https://www.baicglobal.com/news/newsRelease/detail/310",
+      "year": null
+    },
+    {
+      "documented": "EU5 Specifications: 120kW E-motor",
+      "make": "BAIC",
+      "missing": ["year"],
+      "model": "EU5",
+      "note": "manufacturer specification document states the e-motor power but writes no model year",
+      "rank": 20,
+      "source_url": "https://www.baicglobal.com/file/upload/2022/08/09/EU5%20Specifications_20220809172635A014.pdf",
+      "year": null
+    },
+    {
+      "documented": "Eight models–the BJ30, BJ40, BJ60, BJ80, U5P, X35, X55, and X7–will be comprehensively introduced to the Bahrain market",
+      "make": "BAIC",
+      "missing": ["year", "power", "engine identity"],
+      "model": "X35",
+      "note": "manufacturer launch document names the X35 but states no engine identity, power figure or model year for it",
+      "rank": 21,
+      "source_url": "https://www.baicglobal.com/news/newsRelease/detail/232",
+      "year": null
+    },
+    {
+      "documented": "Bestune B70: CA4GC 1.8-liter turbo charged all aluminum engine delivers 137 kW at 5,500 ~ 6,000 rpm",
+      "make": "Bestune",
+      "missing": ["year"],
+      "model": "B70",
+      "note": "manufacturer specification page states engine and power but writes no model year",
+      "rank": 22,
+      "source_url": "https://www.faw.com/fawen/ppycp7968/passenger_cars/518352/index.html",
+      "year": null
+    },
+    {
+      "documented": "The BMW iX3 50 xDrive with an output of 463 hp and dual-motor all-wheel drive; powered by two electric motors",
+      "make": "BMW",
+      "missing": ["year"],
+      "model": "iX3",
+      "note": "manufacturer press document states motors and power; summer 2026 is the market launch, not written as model year",
+      "rank": 25,
+      "source_url": "https://newsroom.bmwgroup.com/americas/download/15ad69ce-b71b-44e3-9619-caf112d0efa9/20261020102750365-356.pdf",
+      "year": null
+    },
+    {
+      "documented": "BMW iX2 xDrive30: two highly integrated drive units together generate a system output of 230 kW/313 hp",
+      "make": "BMW",
+      "missing": ["year"],
+      "model": "iX2",
+      "note": "manufacturer press document states drive units and power; March 2024 is the market launch, not written as model year",
+      "rank": 26,
+      "source_url": "https://newsroom.bmwgroup.com/apac/the-all-new-bmw-x2-and-the-first-ever-bmw-ix2",
+      "year": null
+    },
+    {
+      "documented": "BMW iX1 eDrive20: drive torque sent by one electric motor to the front wheels; Max system output: 110 kW / 147 hp",
+      "make": "BMW",
+      "missing": ["year"],
+      "model": "iX1",
+      "note": "manufacturer press document states motor and power but writes no model year",
+      "rank": 27,
+      "source_url": "https://newsroom.bmwgroup.com/apac/the-first-ever-bmw-ix1-and-bmw-x1-m35i-xdrive-now-available-in-singapore",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "2.0-liter, direct-injection turbocharged engine",
+      "evidence": "2024 Alfa Romeo Stelvio Fact Sheet; The Competizione is matched with Alfa Romeo's 2.0-liter, direct-injection turbocharged engine delivering 280 horsepower",
+      "make": "Alfa Romeo",
+      "model": "Stelvio",
+      "power": "280 horsepower",
+      "rank": 2,
+      "source_url": "https://media.stellantisnorthamerica.com/newsrelease.do?id=25328&mid=",
+      "trim": "Competizione",
+      "year": 2024
+    },
+    {
+      "engine": "2.0-liter, direct-injection turbocharged engine",
+      "evidence": "2024 Alfa Romeo Giulia Fact Sheet; The 2024 Alfa Romeo Giulia delivers race-inspired performance; The Competizione is matched with Alfa Romeo's 2.0-liter, direct-injection turbocharged engine delivering 280 horsepower",
+      "make": "Alfa Romeo",
+      "model": "Giulia",
+      "power": "280 horsepower",
+      "rank": 3,
+      "source_url": "https://media.stellantisnorthamerica.com/newsrelease.do?id=27463&mid=446",
+      "trim": "Competizione",
+      "year": 2024
+    },
+    {
+      "engine": "electric motor of the BMW i5 eDrive40, located at the rear axle",
+      "evidence": "The All-New 2024 BMW 5 Series; BMW i5 eDrive40: 335 hp; The electric motor of the BMW i5 eDrive40, located at the rear axle, generates a maximum power outbput of 335 hp",
+      "make": "BMW",
+      "model": "i5",
+      "power": "335 hp",
+      "rank": 28,
+      "source_url": "https://newsroom.bmwgroup.com/americas/the-all-new-2024-bmw-5-series",
+      "trim": "eDrive40",
+      "year": 2024
+    },
+    {
+      "engine": "dual, electrically-excited synchronous motors",
+      "evidence": "the new 2024 BMW i4 xDrive40; equipped with dual, electrically-excited synchronous motors producing a combined 396 hp",
+      "make": "BMW",
+      "model": "i4",
+      "power": "396 hp",
+      "rank": 29,
+      "source_url": "https://newsroom.bmwgroup.com/americas/en-ca/bmw-group-canada-announces-the-new-bmw-i4-xdrive40-expanding-the-i4-range-with-an-additional-xdrive-all-wheel-drive-variant",
+      "trim": "xDrive40",
+      "year": 2024
+    },
+    {
+      "engine": "3.0-litre TwinPower Turbo inline 6-cylinder",
+      "evidence": "The new 2023 BMW X7; The X7 xDrive40i is powered by a 3.0-litre TwinPower Turbo inline 6-cylinder; Its maximum output of 375 hp is up by 40 compared to its predecessor",
+      "make": "BMW",
+      "model": "X7",
+      "power": "375 hp",
+      "rank": 30,
+      "source_url": "https://newsroom.bmwgroup.com/americas/en-ca/the-new-bmw-x7-en-ca",
+      "trim": "xDrive40i",
+      "year": 2023
+    }
+  ],
+  "status": "5 ready, 15 partial, 5 without a sufficient manufacturer document; the 5 ready converted to manufacturer-batch-2026-12-31-g.cars-pass.json and import-verified twice (idempotent: 5 models created then 0, 5 configurations both runs) on a local loopback PGlite only (47 migrations), market and image declared missing; not imported into any shared or production database"
+}

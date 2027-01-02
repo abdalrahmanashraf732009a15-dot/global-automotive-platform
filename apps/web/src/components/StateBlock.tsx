@@ -70,18 +70,26 @@ export function StateBlock({
   body,
   hint,
   actions,
+  headingLevel = 2,
 }: {
   kind?: StateKind;
   tone?: 'info' | 'error' | 'warning';
   title: string;
-  body: string;
+  body?: string;
   hint?: string;
   actions?: ReactNode;
+  headingLevel?: 1 | 2;
 }) {
+  const Heading = headingLevel === 1 ? 'h1' : 'h2';
   const resolvedTone =
     tone ?? (kind === 'error' ? 'error' : kind === 'offline' ? 'warning' : 'info');
   return (
-    <div className="state" data-tone={resolvedTone} data-state={kind} role="status">
+    <div
+      className="state"
+      data-tone={resolvedTone}
+      data-state={kind}
+      role={resolvedTone === 'error' ? 'alert' : 'status'}
+    >
       <span className="state-icon" aria-hidden="true">
         <svg
           className="icon"
@@ -98,8 +106,8 @@ export function StateBlock({
           {ICONS[kind]}
         </svg>
       </span>
-      <p className="state-title">{title}</p>
-      <p className="state-body">{body}</p>
+      <Heading className="state-title">{title}</Heading>
+      {body ? <p className="state-body">{body}</p> : null}
       {actions ? <div className="state-actions">{actions}</div> : null}
       {hint ? <p className="state-hint">{hint}</p> : null}
     </div>

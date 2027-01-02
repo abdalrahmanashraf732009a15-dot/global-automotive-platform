@@ -1,0 +1,241 @@
+{
+  "batch": "egypt-demand-next-25-e",
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Citroen C3 (176), Renault Captur (185), Ford Kuga (190) and Chery Tiggo 7 Pro (191) already exist in cars-pass.json; skipped, do not count twice",
+    "Kia Grand Cerato (184) is the Egypt market name; manufacturer documents found name the car Cerato, not Grand Cerato",
+    "Skoda Octavia A8 (181) is a generation name; manufacturer documents found name the car Octavia / fourth generation, with no single document writing the A8 name together with model year, power and engine identity",
+    "Fiat Fiat Grand Punto (196) is named Grande Punto in the manufacturer document; BMW 420 (197) is named 420i in the manufacturer document; Mercedes-Benz S 500 (186) is an S-Class trim name in the manufacturer document, counted once as a demand name in ready",
+    "Speranza A620 (188) is the Egypt market name for the Chery Eastar; no manufacturer document under the A620 name was found",
+    "Chery Chery Envy (171) and Geely Gelly Emgrand (187) are kept as the demand names Envy and Emgrand; neither has a manufacturer document under the doubled-brand name"
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "Chery",
+      "model": "Chery Envy",
+      "note": "no Envy document found on a Chery manufacturer domain",
+      "rank": 171
+    },
+    {
+      "make": "Brilliance",
+      "model": "Fsv",
+      "note": "no FSV document found on a Brilliance manufacturer domain",
+      "rank": 172
+    },
+    {
+      "make": "SEAT",
+      "model": "Toledo",
+      "note": "manufacturer material found is heritage only (1992 Olympic Toledo Electric); no Toledo document stating power and engine identity",
+      "rank": 178
+    },
+    {
+      "make": "Jetour",
+      "model": "X70S",
+      "note": "no X70S document found on a Jetour manufacturer domain",
+      "rank": 182
+    },
+    {
+      "make": "Lada",
+      "model": "2107",
+      "note": "no 2107 document found on a Lada/AvtoVAZ manufacturer domain",
+      "rank": 183
+    },
+    {
+      "make": "Speranza",
+      "model": "A620",
+      "note": "Egypt market name for the Chery Eastar; no manufacturer document under the A620 name was found",
+      "rank": 188
+    },
+    {
+      "make": "Hyundai",
+      "model": "Atos",
+      "note": "no Atos document stating power and engine identity found on hyundai.com",
+      "rank": 193
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "Mercedes Benz Cle 200",
+      "note": "CLE 200 power/engine figures found only on third-party sites, not in a Mercedes-Benz manufacturer document",
+      "rank": 198
+    }
+  ],
+  "partial": [
+    {
+      "documented": "Getz 1.1 L / 1.3 L engine sizes in Hyundai's oil specification table",
+      "make": "Hyundai",
+      "missing": ["year", "power"],
+      "model": "Getz",
+      "note": "manufacturer page states engine sizes only; no model year or power figure for the Getz",
+      "rank": 170,
+      "source_url": "https://www.hyundai.com/in/en/connect-to-service/maintenance/oils-consumables",
+      "year": null
+    },
+    {
+      "documented": "new Fiesta 1.0-litre EcoBoost Hybrid engine available with 125 PS and 155 PS power outputs",
+      "make": "Ford",
+      "missing": ["year"],
+      "model": "Fiesta",
+      "note": "release dated September 16, 2021; 2021 is the release date, not written as model year inside the document",
+      "rank": 173,
+      "source_url": "https://media.ford.com/content/dam/fordmedia/Europe/documents/productReleases/Fiesta/2021FordFiesta_EU.pdf",
+      "year": null
+    },
+    {
+      "documented": "Chevrolet Spark specifications: Ecotec 1.0L engine, displacement 999 cc, power 75 ps/6,500 rpm",
+      "make": "Chevrolet",
+      "missing": ["year"],
+      "model": "Spark",
+      "note": "the specification document itself writes no model year (2016 appears only in the URL path)",
+      "rank": 174,
+      "source_url": "https://media.gm.com/content/media/kr/en/chevrolet/vehicles/spark/2016/_jcr_content/iconrow/textfile/file.res/Spec_Chevrolet%20Spark_Eng.docx",
+      "year": null
+    },
+    {
+      "documented": "ix35 Fuel Cell maximum output of the fuel cell is 100 kw or 136 ps",
+      "make": "Hyundai",
+      "missing": ["year"],
+      "model": "IX 35",
+      "note": "manufacturer documents found cover the ix35 Fuel Cell only, not the petrol ix35, and write no model year",
+      "rank": 177,
+      "source_url": "https://www.hyundai.com/pacific/en/find-a-car/ix35-fuelcell/highlights",
+      "year": null
+    },
+    {
+      "documented": "HAVAL JOLION is equipped with a 1.5T engine and a 7DCT dual-clutch transmission",
+      "make": "Haval",
+      "missing": ["year", "power"],
+      "model": "Jolion",
+      "note": "GWM manufacturer news states the engine but no power figure or model year; power figures found only on third-party sites",
+      "rank": 179,
+      "source_url": "https://www.gwm-global.com/news/3401800.html",
+      "year": null
+    },
+    {
+      "documented": "fourth-generation Octavia 1.5 TSI EVO engine, 110 kW (150 PS)",
+      "make": "Skoda",
+      "missing": ["year"],
+      "model": "Octavia A8",
+      "note": "generation name; the press kit names the car Octavia / fourth generation and writes no model year or A8 name",
+      "rank": 181,
+      "source_url": "https://cdn.skoda-storyboard.com/2020/03/06_Press_Kit_SKODA_OCTAVIA_Engines.pdf",
+      "year": null
+    },
+    {
+      "documented": "Cerato 1.6 Gamma engine, displacement 1,591 cc, max power 128 ps",
+      "make": "Kia",
+      "missing": ["year"],
+      "model": "Grand Cerato",
+      "note": "Egypt market name is Grand Cerato; the brochure names the car Cerato and its September 2021 print date is not written as model year",
+      "rank": 184,
+      "source_url": "http://kia.com/content/dam/kwcms/sg/en/pdf/Brochure/CeratoBrochureSpecsSheet_Sep2021.pdf",
+      "year": null
+    },
+    {
+      "documented": "Emgrand built on the BMA platform; first sedan from the BMA Architecture",
+      "make": "Geely",
+      "missing": ["year", "power", "engine identity"],
+      "model": "Gelly Emgrand",
+      "note": "manufacturer model page states no engine identity, power figure or model year; figures found only on distributor/third-party sites",
+      "rank": 187,
+      "source_url": "https://www.geely.com/en/models/emgrand",
+      "year": null
+    },
+    {
+      "documented": "Ciaz Smart Hybrid DDiS 200 Variable Geometry Turbocharger engine paired with the ISG",
+      "make": "Suzuki",
+      "missing": ["year", "power"],
+      "model": "Ciaz",
+      "note": "manufacturer release states the engine but no power figure, and writes no model year",
+      "rank": 189,
+      "source_url": "https://www.marutisuzuki.com/corporate/media/press-releases/2015/september/ciaz-smart-hybrid-launched",
+      "year": null
+    },
+    {
+      "documented": "all-new C3 Aircross Hybrid 136: 1.2 PureTech engine, displacement 1,199 cm3, develops 100 kW/136 bhp",
+      "make": "Citroen",
+      "missing": ["year"],
+      "model": "C3 Aircross",
+      "note": "release dated June 19th, 2024; 2024 is the release date, not written as model year",
+      "rank": 192,
+      "source_url": "https://www.media.stellantis.com/em-en/citroen/press/all-new-citroen-c3-aircross-the-most-affordable-and-comfortable-multi-energies-compact-suv-available-with-7-seats",
+      "year": null
+    },
+    {
+      "documented": "EcoSport 1.0-litre EcoBoost 125 PS petrol engine (Cairo release); EcoSport Black 1.5-litre three-cylinder petrol engine delivers 91kW",
+      "make": "Ford",
+      "missing": ["year"],
+      "model": "Ecosport",
+      "note": "manufacturer releases state engine and power but write no model year for the car",
+      "rank": 195,
+      "source_url": "https://media.ford.com/content/dam/fordmedia/fmea/Morocco/2019/03/Put%20the%20Fun%20in%20Functional%20How%20Ford%20EcoSport%20Fits%20Your%20Day%20to%20Night%20to%20Weekend%20Lifestyle%20en.docx",
+      "year": null
+    },
+    {
+      "documented": "Grande Punto petrol engines: 65 bhp 1.2 8v and new 77 bhp 1.4 8v",
+      "make": "Fiat",
+      "missing": ["year"],
+      "model": "Fiat Grand Punto",
+      "note": "named Grande Punto in the manufacturer document; published 2005-07-28 is a publication date, not written as model year",
+      "rank": 196,
+      "source_url": "https://www.media.stellantis.com/em-en/fiat/press/preview-introducing-grande-punto",
+      "year": null
+    },
+    {
+      "documented": "BMW 420i Coupé four-cylinder in-line petrol engine, capacity 1,998 cc, output 135 kW/184 hp",
+      "make": "BMW",
+      "missing": ["year"],
+      "model": "420",
+      "note": "named 420i in the manufacturer document; market launch October 2020 is a launch date, not written as model year",
+      "rank": 197,
+      "source_url": "https://newsroom.bmwgroup.com/global/the-all-new-bmw-4-series-coupe/",
+      "year": null
+    }
+  ],
+  "pending_year_evidence": [],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "1.3 litre four-cylinder 16-valve DOHC VVT engine",
+      "evidence": "the 2022 Proton Saga is powered by a proven 1.3 litre four-cylinder 16-valve DOHC VVT engine with a maximum output of 95 PS at 5,750 rpm",
+      "make": "Proton",
+      "model": "Saga",
+      "power": "95 PS",
+      "rank": 175,
+      "source_url": "https://www.proton.com/happenings/2022/may/proton-launches-the-new-2022-saga",
+      "year": 2022
+    },
+    {
+      "engine": "3.7-liter V-6 engine",
+      "evidence": "The new 2010 Jeep Liberty Renegade; A 3.7-liter V-6 engine is standard on all Jeep Liberty models, including the new Renegade. The 3.7-liter engine produces 210 horsepower (157 kW) @ 5,200 rpm",
+      "make": "Jeep",
+      "model": "Liberty",
+      "power": "210 horsepower",
+      "rank": 180,
+      "source_url": "https://www.media.stellantis.com/uk-en/jeep/press/jeep-brand-broadens-vehicle-lineup-with-three-new-models",
+      "trim": "Renegade",
+      "year": 2010
+    },
+    {
+      "engine": "3.0L Inline-6 Turbo with 48-Volt Mild Hybrid system and Electric Auxiliary Compressor",
+      "evidence": "2022 Mercedes-Benz S-Class Sedan; Mercedes-Benz S 500 4MATIC Sedan; Engine 3.0L Inline-6 Turbo with 48-Volt Mild Hybrid system and Electric Auxiliary Compressor, displacement 2,999 cc, internal combustion engine 429 hp @ 5,500-6,100 rpm",
+      "make": "Mercedes-Benz",
+      "model": "S 500",
+      "power": "429 hp",
+      "rank": 186,
+      "source_url": "https://media.mbusa.com/download-media/32737",
+      "trim": "4MATIC",
+      "year": 2022
+    },
+    {
+      "engine": "Smartstream G1.5 gasoline",
+      "evidence": "CRETA 2021; Smartstream G1.5 gasoline; A maximum power of 115ps at 6,300rpm and a maximum torque of 14.7kg·m at 4,500rpm",
+      "make": "Hyundai",
+      "model": "Creta",
+      "power": "115ps",
+      "rank": 194,
+      "source_url": "https://www.hyundai.com/pacific/en/find-a-car/creta-2021/performance",
+      "year": 2021
+    }
+  ],
+  "status": "4 ready, 13 partial, 8 without a sufficient manufacturer document; the 4 ready converted to manufacturer-batch-2026-12-31-e.cars-pass.json and import-verified twice (idempotent) on a local loopback PGlite only, market and image declared missing; not imported into any shared or production database"
+}

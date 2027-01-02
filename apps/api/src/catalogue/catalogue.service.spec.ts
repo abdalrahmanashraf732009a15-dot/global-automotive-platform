@@ -60,6 +60,27 @@ describe('CatalogueService — the controls come from the records, as written', 
     expect(facets.bodies).toEqual([]);
   });
 
+  it('reads drivetrain, seats and doors facets', async () => {
+    const facets = await serviceFor([
+      row('drivetrain', 'awd'),
+      row('seats', '7'),
+      row('doors', '5'),
+    ]).facets();
+    expect(facets.drivetrains).toEqual(['awd']);
+    expect(facets.seats).toEqual([7]);
+    expect(facets.doors).toEqual([5]);
+  });
+
+  it('reads category and strongest-power facets', async () => {
+    const facets = await serviceFor([
+      row('category', 'hybrid'),
+      row('category', 'suv'),
+      row('maxPower', '707.0'),
+    ]).facets();
+    expect(facets.categories).toEqual(['hybrid', 'suv']);
+    expect(facets.maxPower).toBe(707);
+  });
+
   it('answers with every list present even when the catalogue is empty', async () => {
     const facets = await serviceFor([]).facets();
     expect(facets).toEqual({
@@ -69,6 +90,11 @@ describe('CatalogueService — the controls come from the records, as written', 
       bodies: [],
       fuels: [],
       transmissions: [],
+      drivetrains: [],
+      seats: [],
+      doors: [],
+      categories: [],
+      maxPower: null,
     });
   });
 });

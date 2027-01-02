@@ -6,14 +6,19 @@ import Link from 'next/link';
 import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
 import { FEATURES } from '@/lib/features';
+import { RegistrationHeaderLink } from '@/components/SurfaceGate';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
+import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { MobileMenu } from '@/components/MobileMenu';
 import { NavLinks } from '@/components/NavLinks';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
+import { SessionRefresh } from '@/components/SessionRefresh';
 import { SiteFooter } from '@/components/SiteFooter';
+import { BottomNav } from '@/components/BottomNav';
+import { HeaderSearch } from '@/components/HeaderSearch';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -81,7 +86,6 @@ export const viewport: Viewport = {
 
 type Messages = {
   brand: string;
-  ui: { accountsClosed: string };
   nav: { label: string; home: string; cars: string; studio: string; language: string };
   werks: {
     skip: string;
@@ -103,7 +107,33 @@ type Messages = {
     langShort: string;
     langLabel: string;
   };
-  states: { offline: string };
+  states: { offline: string; backOnline: string; dismiss: string; retry: string };
+  ui: {
+    searchPlaceholder: string;
+    searchSubmit: string;
+    searchMake: string;
+    searchModel: string;
+    recentSearches: string;
+    clearRecentSearches: string;
+    clearSearchInput: string;
+    removeRecentSearch: string;
+    searchKeyboardHints: string;
+    searchNoSuggestions: string;
+    searchLoading: string;
+    searchClose: string;
+    searchUnavailable: string;
+    searchViewAll: string;
+    searchMakeModels: string;
+  };
+  vision: {
+    navParts: string;
+    navCompare: string;
+    navStudio3d: string;
+    navAccount: string;
+    navFavorites: string;
+    navCarsShort: string;
+    brandDescriptor: string;
+  };
 };
 
 export default async function LocaleLayout({
@@ -135,15 +165,52 @@ export default async function LocaleLayout({
      The dealer directory is dropped here as well while FEATURES.DEALERS is off
      (order 060 WP57): the page answers 404, so a bar link to it would be a dead
      end. The route and its components stay in the build. */
+  /* Approved header (2026-12-31): home, cars, compare, parts, workshops,
+     community, plus a distinct 3D Studio entry that clearly signals the 3D
+     inside and leads to car selection first. */
   const navItems = [
     { href: `/${locale}`, label: w.nav.home, exact: true },
     { href: `/${locale}/cars`, label: w.nav.explore },
-    { href: `/${locale}/workshops`, label: w.nav.workshops },
+    { href: `/${locale}/cars/compare`, label: m.vision.navCompare },
+    { href: `/${locale}/parts`, label: m.vision.navParts },
+    ...(FEATURES.WORKSHOPS ? [{ href: `/${locale}/workshops`, label: w.nav.workshops }] : []),
     ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
     { href: `/${locale}/community`, label: w.nav.community },
   ];
+  /* Registration is closed in production by reviewer decision: do not
+     advertise a sign-up door that can only refuse. The direct /sign-up page
+     still states the closed state; entry points appear only where public
+     registration is explicitly open on a non-production deployment. */
+  /* Registration state is per-request (SurfaceGate), never baked into this
+     layout's static HTML: a preview build must not advertise sign-up in
+     production, where registration is hard-closed. */
+  const mobileLinks = [
+    ...navItems,
+    { href: `/${locale}/studio`, label: m.vision.navStudio3d },
+    { href: `/${locale}/sign-in`, label: w.nav.login },
+  ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+      {locale === 'ar' ? (
+        <head>
+          {/* Both Arabic faces up front: the fallback swap itself was the
+              layout shift on /ar/cars (CLS 0.101, web font loaded). */}
+          <link
+            rel="preload"
+            href="/fonts/NotoKufiArabic.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+          <link
+            rel="preload"
+            href="/fonts/Cairo.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        </head>
+      ) : null}
       <body>
         {/* The Arabic face, declared only on the pages that draw Arabic. It used to
             sit in the global stylesheet, where an English page still fetched its
@@ -175,72 +242,50 @@ export default async function LocaleLayout({
           <header className="top">
             <div className="wrap inner">
               <Link prefetch={false} className="brand" href={`/${locale}`}>
-                {/* Order 068 §15: the lockup is the VISION mark and nothing else. The
-                    tagline element is gone rather than restyled: with the base's own
-                    'VISION' text it printed the site name twice, and with the platform name
-                    it broke the order. The footer carries no tagline either. */}
+                {/* Approved lockup (design 01/36): the VISION mark and word
+                    with the descriptor under it. The descriptor is the
+                    approved «موقع السيارات», never the site name repeated. */}
                 <span className="brand-lock">
                   <BrandMark />
+                  <span className="brand-tag">{m.vision.brandDescriptor}</span>
                 </span>
-                <span className="sr-only"> — {m.brand}</span>
               </Link>
               <NavLinks brandLabel={w.nav.label} items={navItems} />
               <div className="top-tools">
-                {/* Accounts are not open yet: the sign-in that exists is the admin
-                    console's, so sending a visitor there would be the wrong door.
-                    Both controls keep the reference's shape and stay inert until
-                    there is an account system behind them. */}
+                {/* Sign-in is the public account door (parts, community);
+                    the admin console has its own /login. */}
                 <span className="top-account">
-                  <Link
-                    prefetch={false}
-                    className="btn ghost top-btn"
-                    href={`/${locale}/sign-in`}
-                    title={m.ui.accountsClosed}
-                  >
+                  <Link prefetch={false} className="btn ghost top-btn" href={`/${locale}/sign-in`}>
                     {w.nav.login}
                   </Link>
-                  <Link
-                    prefetch={false}
-                    className="top-icon"
-                    href={`/${locale}/cars`}
-                    aria-label={w.nav.search}
-                  >
-                    <svg
-                      className="ico"
-                      viewBox="0 0 24 24"
-                      width={18}
-                      height={18}
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <circle
-                        cx="11"
-                        cy="11"
-                        r="7"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                      />
-                      <path
-                        d="m16.2 16.2 4.3 4.3"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </Link>
                 </span>
+                {/* Instant search, outside .top-account so it stays reachable
+                    on phones where the account pair is shed. Without
+                    JavaScript the trigger is still a link to /search. */}
+                <HeaderSearch
+                  locale={locale}
+                  labels={{
+                    search: w.nav.search,
+                    placeholder: m.ui.searchPlaceholder,
+                    submit: m.ui.searchSubmit,
+                    close: m.ui.searchClose,
+                    loading: m.ui.searchLoading,
+                    unavailable: m.ui.searchUnavailable,
+                    make: m.ui.searchMake,
+                    model: m.ui.searchModel,
+                    recent: m.ui.recentSearches,
+                    clear: m.ui.clearRecentSearches,
+                    clearInput: m.ui.clearSearchInput,
+                    removeRecent: m.ui.removeRecentSearch,
+                    hints: m.ui.searchKeyboardHints,
+                    noSuggestions: m.ui.searchNoSuggestions,
+                    viewAll: m.ui.searchViewAll,
+                    makeModels: m.ui.searchMakeModels,
+                  }}
+                />
                 {/* The accessible name must contain the visible text, or WCAG 2.5.3
                     (label in name) fails and axe reports label-content-name-mismatch. */}
-                <Link
-                  prefetch={false}
-                  className="lang"
-                  href={`/${other}`}
-                  hrefLang={other}
-                  lang={other}
-                  dir={otherDir}
-                >
+                <LanguageSwitch locale={locale} other={other} otherDir={otherDir}>
                   <svg
                     className="icon"
                     viewBox="0 0 24 24"
@@ -269,22 +314,59 @@ export default async function LocaleLayout({
                   <span className="sr-only">
                     {w.langShort} — {w.langLabel}
                   </span>
-                </Link>
-                <span
-                  className="btn primary top-btn"
-                  aria-disabled="true"
-                  title={m.ui.accountsClosed}
+                </LanguageSwitch>
+                <Link
+                  prefetch={false}
+                  className="btn studio-3d-btn top-btn"
+                  href={`/${locale}/studio`}
                 >
-                  {w.nav.signup}
-                </span>
-                <MobileMenu label={w.nav.menu} navLabel={w.nav.label} links={navItems} />
+                  <svg
+                    className="ico"
+                    viewBox="0 0 24 24"
+                    width={18}
+                    height={18}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.7}
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12 20 7.5M12 12v9M12 12 4 7.5" />
+                  </svg>
+                  {m.vision.navStudio3d}
+                </Link>
+                <RegistrationHeaderLink locale={locale} label={w.nav.signup} />
+                <MobileMenu
+                  label={w.nav.menu}
+                  navLabel={w.nav.label}
+                  links={mobileLinks}
+                  registrationLink={{ href: `/${locale}/sign-up`, label: w.nav.signup }}
+                />
               </div>
             </div>
           </header>
           <main id="content">{children}</main>
           <SiteFooter locale={locale} />
-          <OfflineNotice message={m.states.offline} />
+          <BottomNav
+            locale={locale}
+            labels={{
+              home: w.nav.home,
+              cars: m.vision.navCarsShort,
+              compare: m.vision.navCompare,
+              favorites: m.vision.navFavorites,
+              account: m.vision.navAccount,
+              label: w.nav.label,
+            }}
+          />
+          <OfflineNotice
+            message={m.states.offline}
+            onlineMessage={m.states.backOnline}
+            retryLabel={m.states.retry}
+            dismissLabel={m.states.dismiss}
+          />
           <ServiceWorkerRegister />
+          <SessionRefresh />
         </NextIntlClientProvider>
       </body>
     </html>

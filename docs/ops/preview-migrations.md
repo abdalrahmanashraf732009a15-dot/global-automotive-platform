@@ -12,11 +12,14 @@ push trigger, so a branch update cannot migrate a database by accident. The job 
 Before the job connects, `scripts/ci/preview-oidc-guard.mjs` decides whether it may. It checks
 the run's OIDC token signature against GitHub's published keys, then the claims (`iss`, `aud`,
 `sub`, `repository`, `repository_id`, `event_name`, `ref`, `sha`, `environment`, `exp`, `nbf`),
-and then the connection string against the preview host allowlist. A host that is not on the
+and then the connection string against the preview database-identity allowlist
+(`host:port/database` entries; a bare host is malformed and refused, because
+preview and production can share a host). An identity that is not on the
 allowlist is refused, and so is an empty allowlist. The guard prints every reason it refuses
 and the job stops before `pnpm db:migrate:deploy`.
 
-The allowlist comes from the `PREVIEW_DB_ALLOWED_HOSTS` repository variable, and the connection
+The allowlist comes from the `PREVIEW_DB_ALLOWED_HOSTS` repository variable
+(comma-separated `host:port/database` identities, despite the historical name), and the connection
 string from the `preview` environment's `PREVIEW_DATABASE_URL`. Neither lives in this repository.
 
 ## Running it

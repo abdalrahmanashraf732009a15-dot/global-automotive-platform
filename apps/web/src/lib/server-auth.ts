@@ -1,6 +1,8 @@
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import { clientAddress } from './client-ip';
 import { apiBase } from './api-base';
 import { apiRequestPolicy, trustedSourceHeaders } from './api-trusted-source';
+import { isProductionDeployment } from './surface-flags';
 
 /**
  * Web-side session handling (Stage 03, J5).
@@ -24,9 +26,11 @@ const base = apiBase;
 // a plain-http origin (WebKit does; Chromium treats localhost as trustworthy) then never
 // presents the session, so the login bounces back to the login page.
 const secure = () =>
-  process.env.COOKIE_SECURE !== undefined
-    ? process.env.COOKIE_SECURE !== 'false'
-    : process.env.NODE_ENV === 'production';
+  isProductionDeployment(process.env)
+    ? true
+    : process.env.COOKIE_SECURE !== undefined
+      ? process.env.COOKIE_SECURE !== 'false'
+      : (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 
 export async function setSessionCookies(access: string, refresh: string | null) {
   const jar = await cookies();
@@ -49,8 +53,8 @@ export async function setSessionCookies(access: string, refresh: string | null) 
 
 export async function clearSessionCookies() {
   const jar = await cookies();
-  jar.delete(ACCESS_COOKIE);
-  jar.delete(REFRESH_COOKIE_WEB);
+  jar.delete({ name: ACCESS_COOKIE, path: '/' });
+  jar.delete({ name: REFRESH_COOKIE_WEB, path: '/api/auth' });
 }
 
 export function parseRefreshFromSetCookie(setCookie: string | null): string | null {
@@ -65,15 +69,30 @@ export async function refreshSession(): Promise<boolean> {
   const rt = jar.get(REFRESH_COOKIE_WEB)?.value;
   if (!rt) return false;
   const refreshUrl = `${base()}/auth/refresh`;
-  const res = await fetch(refreshUrl, {
-    method: 'POST',
-    headers: {
-      Cookie: `gap_rt=${encodeURIComponent(rt)}`,
-      ...(await trustedSourceHeaders(refreshUrl)),
-    },
-    ...apiRequestPolicy(process.env),
-    cache: 'no-store',
-  });
+  /* Same per-visitor forwarding as login: without it every refresh shares the
+     web server's rate-limit bucket. Outside a request scope headers() throws;
+     then no address is forwarded, which is the previous behaviour. */
+  let address: string | null = null;
+  try {
+    address = clientAddress(await headers());
+  } catch {
+    address = null;
+  }
+  let res: Response;
+  try {
+    res = await fetch(refreshUrl, {
+      method: 'POST',
+      headers: {
+        ...(address ? { 'X-Forwarded-For': address } : {}),
+        Cookie: `gap_rt=${encodeURIComponent(rt)}`,
+        ...(await trustedSourceHeaders(refreshUrl)),
+      },
+      ...apiRequestPolicy(process.env),
+      cache: 'no-store',
+    });
+  } catch {
+    return false;
+  }
   if (!res.ok) return false;
   const body = (await res.json()) as { access?: string };
   if (!body.access) return false;
@@ -97,15 +116,31 @@ export async function apiWithAuth(path: string, init: RequestInit = {}): Promise
     const token = await getAccessToken();
     const headers = new Headers(init.headers);
     if (token) headers.set('Authorization', `Bearer ${token}`);
-    if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+    /* FormData must keep fetch's generated multipart boundary; an explicit
+       JSON content type here breaks every proxied photo upload even when
+       the upload surface is open for branch review. */
+    if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type'))
+      headers.set('Content-Type', 'application/json');
     const url = `${base()}${path}`;
     for (const [name, value] of Object.entries(await trustedSourceHeaders(url)))
       headers.set(name, value);
     return fetch(url, { ...init, headers, ...apiRequestPolicy(process.env), cache: 'no-store' });
   };
-  let res = await call();
-  if (res.status === 401 && (await refreshSession())) res = await call();
-  return res;
+  try {
+    let res = await call();
+    /* A caller that already hung up (its signal aborted) must not be
+       retried under a refreshed session: the write it asked for is
+       cancelled, and re-issuing it after the refresh would land a
+       mutation nobody is waiting for under whoever holds the session
+       now. The signal is never passed to the refresh itself — rotating
+       the session is not the caller's to cancel mid-flight. */
+    if (res.status === 401 && !init.signal?.aborted && (await refreshSession())) {
+      if (!init.signal?.aborted) res = await call();
+    }
+    return res;
+  } catch {
+    return Response.json({ message: 'API unavailable' }, { status: 502 });
+  }
 }
 
 export function csrfOk(req: Request): boolean {

@@ -12,6 +12,7 @@ import { MetricsRegistry } from './monitoring/metrics.registry';
 import { hiddenSurfaceMiddleware } from './common/hidden-surface.middleware';
 import { traceMiddleware } from './monitoring/trace-context';
 import { mountSwagger } from './openapi/swagger';
+import { openApiDocsShouldMount } from './config/surface-flags';
 import {
   API_PREFIX,
   UNVERSIONED_ROUTES,
@@ -92,5 +93,7 @@ export function configureApp(
   );
   app.useGlobalFilters(new ErrorFilter(tracker));
   // WP39: Swagger UI at /api/docs, the same document at /api/docs-json (./openapi/swagger.ts).
-  mountSwagger(app);
+  // META-011: local/test docs mount by default; production and declared
+  // preview/private review deployments serve them only on OPENAPI_DOCS=public.
+  if (openApiDocsShouldMount(cfg.openApiDocs, process.env)) mountSwagger(app);
 }

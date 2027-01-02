@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { useSurfaceState } from './SurfaceGate';
 
 /**
  * The below-760px menu.
@@ -18,11 +19,15 @@ export function MobileMenu({
   label,
   navLabel,
   links,
+  registrationLink,
 }: {
   label: string;
   navLabel: string;
   links: { href: string; label: string; exact?: boolean }[];
+  registrationLink?: { href: string; label: string };
 }) {
+  const { registrationOpen } = useSurfaceState();
+  const allLinks = registrationOpen && registrationLink ? [...links, registrationLink] : links;
   const [open, setOpen] = useState(false);
   /* The current page is marked in the panel as well as in the desktop nav, so
      the red "you are here" state is the same in both. */
@@ -56,7 +61,7 @@ export function MobileMenu({
       <div className="mmenu-panel">
         <nav aria-label={navLabel}>
           <ul>
-            {links.map((l) => (
+            {allLinks.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

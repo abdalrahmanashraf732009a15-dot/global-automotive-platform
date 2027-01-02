@@ -22,14 +22,24 @@
  *    isolated. It is returned as fixed text, and that message key is left alone.
  *  - a value outside the table has no key and no fixed text: the caller prints the
  *    record's own value, and `unlabelled()` still reports it.
- *  - the gearbox is not translated at all. `transmission` is free text in the record
- *    ("7 gears, automatic transmission DSG"), so the page prints that text exactly,
- *    inside an LTR isolation: no translation, no shortening, no inference. Turning it
- *    into a label means reading `transmission_type`, which is a separate task with
- *    real data.
+ *  - the gearbox free text is not translated. `transmission` can be a stated
+ *    description ("7 gears, automatic transmission DSG"), so the page prints
+ *    that text exactly, inside an LTR isolation: no translation, no shortening,
+ *    no inference. The two closed values the facets actually carry — "manual"
+ *    and "automatic" — are not descriptions, they are enum words, and they
+ *    print their approved label like every other enum here; anything longer
+ *    stays the record's own text.
  */
 
-export type SpecKind = 'body' | 'fuel' | 'drive' | 'transmission';
+export type SpecKind =
+  | 'body'
+  | 'fuel'
+  | 'drive'
+  | 'transmission'
+  | 'aspiration'
+  | 'segment'
+  | 'electrification'
+  | 'bodySubtype';
 export type Locale = 'ar' | 'en';
 
 /**
@@ -59,6 +69,38 @@ const BODY: Record<string, Keyed> = {
   estate: { key: 'spec_body_estate' },
   coupe: { key: 'spec_body_coupe' },
   roadster: { key: 'spec_body_roadster' },
+  liftback: { key: 'spec_body_liftback' },
+  convertible: { key: 'spec_body_convertible' },
+  van: { key: 'spec_body_van' },
+  pickup: { key: 'spec_body_pickup' },
+  truck: { key: 'spec_body_truck' },
+  micro_kei: { key: 'spec_body_micro_kei' },
+  other_documented: { key: 'spec_other_documented' },
+  /* Live facet values outside the canonical 0064 set (batch 11): the
+     catalogue tiles printed these raw («bus», «minivan») in Arabic. Every
+     spelling the record carries maps to an approved label; the URL value
+     itself never changes. */
+  bus: { key: 'spec_body_bus' },
+  minibus: { key: 'spec_body_minibus' },
+  coach: { key: 'spec_body_bus' },
+  minivan: { key: 'spec_body_minivan' },
+  'mini van': { key: 'spec_body_minivan' },
+  mini_van: { key: 'spec_body_minivan' },
+  microvan: { key: 'spec_body_microvan' },
+  crossover: { key: 'spec_body_subtype_crossover' },
+  cuv: { key: 'spec_body_subtype_crossover' },
+  saloon: { key: 'spec_body_sedan' },
+  cabriolet: { key: 'spec_body_convertible' },
+  'station wagon': { key: 'spec_body_wagon' },
+  'station wagon (estate)': { key: 'spec_body_wagon' },
+  'pickup truck': { key: 'spec_body_pickup' },
+  'pick-up': { key: 'spec_body_pickup' },
+  micro: { key: 'spec_body_micro_kei' },
+  kei: { key: 'spec_body_micro_kei' },
+  'micro/kei': { key: 'spec_body_micro_kei' },
+  targa: { key: 'spec_body_targa' },
+  fastback: { key: 'spec_body_fastback' },
+  limousine: { key: 'spec_body_limousine' },
 };
 
 /* SUV has no key and no translation: the ruling is Latin capitals, isolated. */
@@ -66,10 +108,16 @@ const SUV: SpecLabel = { text: 'SUV', ltr: true };
 
 const FUEL: Record<string, Keyed> = {
   petrol: { key: 'spec_fuel_petrol' },
+  /* The facets carry both spellings of the same fuel ("gasoline" in the
+     filter rail, "petrol" on the cards): one approved word for both. */
+  gasoline: { key: 'spec_fuel_petrol' },
   diesel: { key: 'spec_fuel_diesel' },
   hybrid: { key: 'spec_fuel_hybrid' },
   plug_in_hybrid: { key: 'spec_fuel_plug_in_hybrid' },
+  'plug-in hybrid': { key: 'spec_fuel_plug_in_hybrid' },
+  'plug in hybrid': { key: 'spec_fuel_plug_in_hybrid' },
   electric: { key: 'spec_fuel_electric' },
+  hydrogen_fuel_cell: { key: 'spec_fuel_hydrogen_fuel_cell' },
 };
 
 /* The two four-wheel entries keep different keys on purpose: their English differs
@@ -85,7 +133,72 @@ const DRIVE: Record<string, Keyed> = {
   '4wd': { key: 'spec_drive_four_wheel' },
 };
 
+/* Aspiration is stored as a snake_case enum (naturally_aspirated,
+   turbocharged), so the raw value is never a label a visitor should read. */
+const ASPIRATION: Record<string, Keyed> = {
+  naturally_aspirated: { key: 'spec_aspiration_naturally_aspirated' },
+  turbocharged: { key: 'spec_aspiration_turbocharged' },
+  supercharged: { key: 'spec_aspiration_supercharged' },
+};
+
+/* The model's segment classification, stored as a bare English word. */
+const SEGMENT: Record<string, Keyed> = {
+  economy: { key: 'spec_segment_economy' },
+  mid: { key: 'spec_segment_mid' },
+  premium: { key: 'spec_segment_premium' },
+  luxury: { key: 'spec_segment_luxury' },
+  sports: { key: 'spec_segment_sports' },
+  electric: { key: 'spec_segment_electric' },
+  city: { key: 'spec_segment_city' },
+  subcompact: { key: 'spec_segment_subcompact' },
+  compact: { key: 'spec_segment_compact' },
+  midsize: { key: 'spec_segment_midsize' },
+  full_size: { key: 'spec_segment_full_size' },
+  supercar: { key: 'spec_segment_supercar' },
+  off_road: { key: 'spec_segment_off_road' },
+  commercial: { key: 'spec_segment_commercial' },
+  other_documented: { key: 'spec_other_documented' },
+};
+
+/* Closed electrification enum (0064): the raw snake_case value is not a
+   label a visitor should read («mild_hybrid» in the Arabic compare). */
+const ELECTRIFICATION: Record<string, Keyed> = {
+  none: { key: 'spec_electrification_none' },
+  mild_hybrid: { key: 'spec_electrification_mild_hybrid' },
+  full_hybrid: { key: 'spec_electrification_full_hybrid' },
+  plug_in_hybrid: { key: 'spec_electrification_plug_in_hybrid' },
+  battery_electric: { key: 'spec_electrification_battery_electric' },
+  fuel_cell: { key: 'spec_electrification_fuel_cell' },
+  range_extender: { key: 'spec_electrification_range_extender' },
+};
+
+/* body_subtype is a sub-description of suv, never a body of its own. */
+const BODY_SUBTYPE: Record<string, Keyed> = {
+  crossover: { key: 'spec_body_subtype_crossover' },
+};
+
+const TRANSMISSION: Record<string, Keyed> = {
+  manual: { key: 'spec_transmission_manual' },
+  automatic: { key: 'spec_transmission_automatic' },
+};
+
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');
+
+/* Dataset sentinels for "no value recorded" are not values. Printing one
+   verbatim showed visitors the raw word "unknown" (e.g. for the gearbox);
+   returning null lets each caller state its own localised missing state
+   («غير مسجّل» / "Not recorded") instead, without inventing a value. */
+const MISSING_SENTINELS = new Set([
+  'unknown',
+  'not_recorded',
+  'not recorded',
+  'not_stated',
+  'not stated',
+  'not_specified',
+  'not specified',
+  'n/a',
+  'null',
+]);
 
 export function specLabel(
   kind: SpecKind,
@@ -96,18 +209,39 @@ export function specLabel(
 ): SpecLabel | null {
   if (raw == null || raw.trim() === '') return null;
   const key = normalise(raw);
+  if (MISSING_SENTINELS.has(key)) return null;
 
-  /* Free text from the record: printed exactly as stored, and always isolated. trim()
-     is used only to notice an empty value; the text itself is not trimmed, and the
-     isolation does not depend on the value looking Latin — the caller draws it inside
-     a bdi in every case. */
+  /* The closed gearbox values print their approved label; free text from the
+     record is printed exactly as stored, and always isolated. trim() is used
+     only to notice an empty value; the text itself is not trimmed, and the
+     isolation does not depend on the value looking Latin — the caller draws it
+     inside a bdi in every case. */
   if (kind === 'transmission') {
+    const closed = TRANSMISSION[key];
+    if (closed) return { key: closed.key, ltr: false };
     return raw.trim() === '' ? null : { text: raw, ltr: true };
   }
 
-  if (kind === 'body' && key === 'suv') return SUV;
+  if (
+    kind === 'body' &&
+    (key === 'suv' || key === 'sport utility vehicle' || key === 'suv (sport utility vehicle)')
+  )
+    return SUV;
 
-  const table = kind === 'body' ? BODY : kind === 'fuel' ? FUEL : DRIVE;
+  const table =
+    kind === 'body'
+      ? BODY
+      : kind === 'fuel'
+        ? FUEL
+        : kind === 'aspiration'
+          ? ASPIRATION
+          : kind === 'segment'
+            ? SEGMENT
+            : kind === 'electrification'
+              ? ELECTRIFICATION
+              : kind === 'bodySubtype'
+                ? BODY_SUBTYPE
+                : DRIVE;
   const hit = table[key];
   if (hit) return { key: hit.key, ltr: hit.ltr === true };
 
@@ -122,14 +256,49 @@ export function unlabelled(kind: SpecKind, values: Iterable<string | null | unde
     kind === 'body'
       ? /* 'suv' is approved too, and it is not in BODY because it has no key: the SUV label
          is fixed text, so the report would otherwise call an approved value unlabelled. */
-        new Set([...Object.keys(BODY), 'suv'])
+        new Set([
+          ...Object.keys(BODY),
+          'suv',
+          'sport utility vehicle',
+          'suv (sport utility vehicle)',
+        ])
       : kind === 'fuel'
         ? new Set(Object.keys(FUEL))
         : kind === 'drive'
           ? new Set(Object.keys(DRIVE))
-          : new Set<string>();
-  if (kind === 'transmission') return [];
-  return [...new Set([...values].filter((v): v is string => !!v && !known.has(normalise(v))))];
+          : kind === 'aspiration'
+            ? new Set(Object.keys(ASPIRATION))
+            : kind === 'segment'
+              ? new Set(Object.keys(SEGMENT))
+              : kind === 'electrification'
+                ? new Set(Object.keys(ELECTRIFICATION))
+                : kind === 'bodySubtype'
+                  ? new Set(Object.keys(BODY_SUBTYPE))
+                  : kind === 'transmission'
+                    ? new Set(Object.keys(TRANSMISSION))
+                    : new Set<string>();
+  /* Free-text gearboxes are the record's own words, not unlabelled enums:
+     only a value that looks like a closed enum word and has no label is
+     reported, never a stated description. */
+  if (kind === 'transmission')
+    return [
+      ...new Set(
+        [...values].filter(
+          (v): v is string =>
+            !!v &&
+            /^[a-z][a-z_-]*$/.test(normalise(v)) &&
+            !known.has(normalise(v)) &&
+            !MISSING_SENTINELS.has(normalise(v)),
+        ),
+      ),
+    ];
+  return [
+    ...new Set(
+      [...values].filter(
+        (v): v is string => !!v && !known.has(normalise(v)) && !MISSING_SENTINELS.has(normalise(v)),
+      ),
+    ),
+  ];
 }
 
 /**

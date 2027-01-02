@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { normalizeTransmission } from '../../../scripts/ingestion/normalize-transmission.ts';
+import { mapDrivetrainCode } from '../scripts/lib/car-spec-schema.mjs';
 
 /**
  * Contract checks for the candidate that carries 0047 and 0048, without a database.
@@ -220,6 +221,7 @@ const importerSandbox = () => {
     shortCode: s.shortCode,
     trunc: s.trunc,
     normalizeTransmission,
+    mapDrivetrainCode,
   });
   return { api, calls: s.calls };
 };
@@ -264,6 +266,11 @@ test('the importer writes no drivetrain row when the record states none', async 
   const insert = second.calls.filter((c) => c.sql.startsWith('INSERT INTO drivetrains'));
   assert.equal(insert.length, 1);
   assert.equal(insert[0].params[1], 'AWD');
+  assert.equal(
+    insert[0].params[2],
+    'awd',
+    'the governed drivetrain code is stored beside the stated name',
+  );
   assert.equal(insert[0].params.includes('Unknown'), false);
 });
 

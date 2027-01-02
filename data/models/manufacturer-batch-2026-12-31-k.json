@@ -1,0 +1,200 @@
+{
+  "batch": "dealer-catalogue-next-25-k",
+  "configurations_not_counted": [
+    "Hyundai I30 FB (row 129), i30 HB (row 130), I30 Station Wagon (row 127, batch J) under i30",
+    "Hyundai IONIQ 5 N (row 131), IONIQ 5 FL (row 135) under IONIQ 5",
+    "Hyundai ELANTRA AD (row 137) under Elantra, already counted in batch A",
+    "JAECOO J7 SHS (row 145) under J7; JAECOO J8 SHS (row 147) under J8",
+    "Jeep Grand Cherokee (row 152) already counted in batch A; Grand Cherokee L (row 153) configuration under Grand Cherokee"
+  ],
+  "gate": "model year written inside an official manufacturer document + manufacturer source + power figure + engine identity; anything not in the manufacturer document stays missing",
+  "name_unification": [
+    "Reviewer ruling applied: body/performance/powertrain variants and alternate names are configurations under the model, not distinct models, unless the manufacturer's official name is genuinely different and documented as a distinct model with distinct specifications. The 2000 goal counts distinct models only; no count inflation by body variants, performance variants or alternate names.",
+    "Scope: dealer catalogue rows 128-153 after batch J ended at Hyundai I30 Station Wagon (row 127). Rank = 1-based row in egypt-dealer-catalogue-names-2026-12-17.json. Next batch L starts at row 154 (Jetour DASHING).",
+    "Configurations not counted as models: Hyundai I30 FB / i30 HB / I30 Station Wagon under i30; IONIQ 5 N and IONIQ 5 FL under IONIQ 5; ELANTRA AD under Elantra (already counted in batch A); JAECOO J7 SHS under J7 and J8 SHS under J8; Jeep Grand Cherokee L under Grand Cherokee (already counted in batch A, row 152 skipped as already counted).",
+    "Retroactive note on batch J under this ruling: GV80 Coupe, G70 Shooting Brake and Electrified variants are configurations under GV80/G70/G80/GV70 unless documented as distinct models; batch J counts are not inflated further here and the correction is left for the reviewer's cumulative count.",
+    "Model years written by manufacturers as MY27/22MY/24MY are recorded as the corresponding model year with the literal form kept in evidence."
+  ],
+  "no_manufacturer_document_found": [
+    {
+      "make": "JAECOO",
+      "missing": ["year", "power", "engine"],
+      "model": "J5",
+      "note": "Global manufacturer page lists JAECOO J5 ICE/EV by name only, no specifications.",
+      "rank": 143,
+      "source_url": "https://www.omodajaecoo.com/global/sias/"
+    },
+    {
+      "make": "JAECOO",
+      "missing": ["year", "power", "engine"],
+      "model": "J7",
+      "note": "Global manufacturer page lists JAECOO J7 ICE and J7 SHS-P configuration by name only; SHS is a configuration under J7, not a distinct model.",
+      "rank": 144,
+      "source_url": "https://www.omodajaecoo.com/global/sias/"
+    },
+    {
+      "make": "JAECOO",
+      "missing": ["year", "power", "engine"],
+      "model": "J8",
+      "note": "Global manufacturer page lists JAECOO J8 ICE by name only; J8 SHS is a configuration under J8, not a distinct model.",
+      "rank": 146,
+      "source_url": "https://www.omodajaecoo.com/global/sias/"
+    }
+  ],
+  "partial": [
+    {
+      "documented": "1.5T 140PS 48V Mild Hybrid; Max Power (PS/kW) 140 / 103",
+      "make": "Hyundai",
+      "missing": ["year"],
+      "model": "i30",
+      "note": "Hatchback/Tourer brochure states no model year inside it; FB/HB/Station Wagon are configurations under i30. An i30 Sedan MY25 document passes the gate for the Sedan configuration only and its values were not transferred; reviewer to decide if it proves the model.",
+      "rank": 129,
+      "source_url": "https://dmassets.hyundai.com/is/content/hyundaiautoever/New_i30_Brochurepdf",
+      "year": null
+    },
+    {
+      "documented": "Model Year 27; 168.1 (229) kW (PS) RWD; 239 (325) kW (PS) AWD",
+      "make": "Hyundai",
+      "missing": ["engine"],
+      "model": "IONIQ 6",
+      "note": "Motor type not written in the Model Year 27 document; IONIQ 6 N is a performance configuration and its values were not transferred. A Hyundai USA regional page would make it ready 2025 if the reviewer accepts regional manufacturer domains.",
+      "rank": 133,
+      "source_url": "https://dmassets.hyundai.com/is/content/hyundaiautoever/IONIQ_6_Tech_Specpdf",
+      "year": 2027
+    },
+    {
+      "documented": "Max power 135 kW; Engine model HFC4GC1.6E; 1.5TGDI+7DCT",
+      "make": "JAC",
+      "missing": ["year"],
+      "model": "JS8 Pro",
+      "note": "Manufacturer PDF states power and engine code but no model year.",
+      "rank": 138,
+      "source_url": "https://jacen.jac.com.cn/pdf/JS8PRO.pdf",
+      "year": null
+    },
+    {
+      "documented": "JS6 2026 Specs; Max power 135 kW; Displacement 1499",
+      "make": "JAC",
+      "missing": ["engine"],
+      "model": "JS6",
+      "note": "No engine name/code stated; JS6 PHEV is a configuration under JS6 and its engine values were not transferred.",
+      "rank": 139,
+      "source_url": "https://jacen.jac.com.cn/spec-js62026/",
+      "year": 2026
+    },
+    {
+      "documented": "JS2 PRO configuration: Vehicle Net power 77 kW; Engine technology VVT; Displacement <=1.5",
+      "make": "JAC",
+      "missing": ["year", "engine"],
+      "model": "JS2",
+      "note": "JS2 PRO is a configuration under JS2.",
+      "rank": 140,
+      "source_url": "https://jacen.jac.com.cn/spec-js2pro/",
+      "year": null
+    },
+    {
+      "documented": "Manufacturer JS4 PRO page extracted text states weight/top speed/tank/boot only",
+      "make": "JAC",
+      "missing": ["year", "power", "engine"],
+      "model": "JS4",
+      "note": "JS4 PRO is a configuration under JS4.",
+      "rank": 141,
+      "source_url": "https://jacen.jac.com.cn/spec-js4pro/",
+      "year": null
+    },
+    {
+      "documented": "1.5 Turbo Engine with New Technology; configurations 1.5T+6MT and 1.5T+CVT",
+      "make": "JAC",
+      "missing": ["year", "power"],
+      "model": "J7",
+      "note": "Power figure not extractable as text from the manufacturer page/PDF; dealer figures not taken.",
+      "rank": 142,
+      "source_url": "https://jacen.jac.com.cn/models/j7/",
+      "year": null
+    }
+  ],
+  "reading_date": "2026-12-31",
+  "ready": [
+    {
+      "engine": "Permanent Magnet Synchronous Motor (PMSM)",
+      "evidence": "MY27 written inside the specification tables (7 SEAT (MY27)); RWD Long Range 160kW (218PS); Permanent Magnet Synchronous Motor (PMSM)",
+      "make": "Hyundai",
+      "model": "IONIQ 9",
+      "power": "160kW (218PS)",
+      "rank": 128,
+      "source_url": "https://dmassets.hyundai.com/is/content/hyundaiautoever/IONIQ_9_Tech_and_Spec_Guidepdf",
+      "year": 2027
+    },
+    {
+      "engine": "Smartstream G3.5",
+      "evidence": "2025 STARIA; Max. Power 272 ps/6,400 rpm; Smartstream G3.5",
+      "make": "Hyundai",
+      "model": "Staria",
+      "power": "272 ps",
+      "rank": 132,
+      "source_url": "https://org.hyundai.com/content/dam/hyundai/bh/en/data/marketing/brochure/product/staria-2021/25STARIADigital.pdf",
+      "year": 2025
+    },
+    {
+      "engine": "Smartstream G2.5 T-GDi",
+      "evidence": "2024 SANTA FE; Max. Power (PS / rpm) 281 / 5,800; Smartstream G2.5 T-GDi",
+      "make": "Hyundai",
+      "model": "Santa Fe",
+      "power": "281 ps",
+      "rank": 134,
+      "source_url": "https://www.hyundai.com/content/dam/hyundai/bh/en/data/marketing/brochure/product/santafe-2023/24SANTAFE.pdf",
+      "year": 2024
+    },
+    {
+      "engine": "Smartstream G2.5 GDi",
+      "evidence": "2025 TUCSON; Max. Power (ps / rpm) 190 / 6,100; Smartstream G2.5 GDi",
+      "make": "Hyundai",
+      "model": "Tucson",
+      "power": "190 ps",
+      "rank": 136,
+      "source_url": "https://www.hyundai.com/content/dam/hyundai/bh/en/data/marketing/brochure/product/tucson-2024/25TUCSONDigital.pdf",
+      "year": 2025
+    },
+    {
+      "engine": "Ingenium 163PS Diesel FWD, Inline-4, 16 valve, direct injection, 1997 cc",
+      "evidence": "JAGUAR E-PACE 22MY TECHNICAL DATA; Max Power 163PS (120kW); Ingenium 163PS Diesel FWD",
+      "make": "Jaguar",
+      "model": "E-PACE",
+      "power": "163PS (120kW)",
+      "rank": 148,
+      "source_url": "https://jlrnewsroom.media/wp-content/uploads/2021/05/Jaguar-E-PACE_22MY_Tech_Data_190521.pdf",
+      "year": 2022
+    },
+    {
+      "engine": "Ingenium 163PS MHEV Diesel AWD, Inline-4, 16 valve, direct injection, 1997 cc",
+      "evidence": "JAGUAR F-PACE 24MY - TECHNICAL DATA; Max Power 163PS / 120kW; Ingenium 163PS MHEV Diesel AWD",
+      "make": "Jaguar",
+      "model": "F-PACE",
+      "power": "163PS / 120kW",
+      "rank": 149,
+      "source_url": "https://jlrnewsroom.media/wp-content/uploads/2022/12/Jaguar_F-PACE_24MY_Technical_Data_Sheet_141222.pdf",
+      "year": 2024
+    },
+    {
+      "engine": "EV400 (AWD), Two permanent magnet electric motors; synchronous, 90kWh Li-ion battery",
+      "evidence": "JAGUAR I-PACE 24MY - TECHNICAL DATA; Total system power 400 PS (294 kW); EV400 (AWD)",
+      "make": "Jaguar",
+      "model": "I-PACE",
+      "power": "400 PS (294 kW)",
+      "rank": 150,
+      "source_url": "https://jlrnewsroom.media/wp-content/uploads/2023/01/Jaguar_I-PACE_24MY_Technical_Data_Sheet-1.pdf",
+      "year": 2024
+    },
+    {
+      "engine": "Inline-4; 16 valve DOHC, turbocharged, direct injection, 1997 cc",
+      "evidence": "JAGUAR F-TYPE 22MY TECHNICAL DATA; Max Power 300PS (221kW); F-TYPE 300PS RWD Coupe",
+      "make": "Jaguar",
+      "model": "F-TYPE",
+      "power": "300PS (221kW)",
+      "rank": 151,
+      "source_url": "https://jlrnewsroom.media/wp-content/uploads/2021/04/JAGUAR-F-TYPE-22MY-TECH-DATA.pdf",
+      "year": 2022
+    }
+  ],
+  "status": "8 ready, 7 partial, 3 without a sufficient manufacturer document, 8 dealer names unified as configurations/already counted; converted and import-verified on local loopback PGlite only, market and image declared missing; not imported into any shared or production database"
+}

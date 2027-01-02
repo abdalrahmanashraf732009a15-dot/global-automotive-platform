@@ -1,78 +1,132 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { BrandMark } from './BrandMark';
+import { FooterGate } from './FooterGate';
+import { NewsletterForm } from './NewsletterForm';
+import { FEATURES } from '@/lib/features';
 
 /**
- * The one footer every public page shares (rendered by the locale layout, so it
- * is present on all of them: home, explore, car detail, studio, compare,
- * measure, about, services, contact, privacy, terms, login).
- *
- * Owner directive 2026-12-09: brand, About, Explore, Automotive Services,
- * Contact, Privacy Policy, Terms, language selection, copyright.
- *
- * Every link here resolves to a route that exists. The footer deliberately does
- * not link to accounts, the garage, the community, dealers, markets or the
- * workshop directory: those are excluded from Phase 1 or have no data yet, and
- * a footer link that opens a page with nothing on it is worse than no link.
+ * Approved VISION footer (design 01/02/36, left side):
+ * - detailed navy footer on public pages, five columns: brand + tagline,
+ *   quick links, services, support, and contact + newsletter, over a
+ *   bottom bar with rights, privacy / terms / cookies and the language
+ *   switch. Every link resolves to a route that exists; no invented
+ *   email, phone, address or social account is printed — «تواصل معنا»
+ *   leads to the real contact page and the newsletter keeps its real
+ *   POST /api/newsletter behaviour.
+ * - minimal on sign-in / sign-up: rights + privacy + terms only.
+ * - none inside the full-screen studio.
+ * Mobile stacks the columns above the bottom navigation.
  */
 export async function SiteFooter({ locale }: { locale: string }) {
   const t = await getTranslations('footer');
+  const v = await getTranslations('vision');
   const other = locale === 'ar' ? 'en' : 'ar';
   const otherLabel = locale === 'ar' ? 'English' : 'العربية';
 
-  return (
+  const detailed = (
     <footer className="site-foot">
       <div className="wrap site-foot-inner">
-        <div>
+        <div className="site-foot-brandcol">
           <Link prefetch={false} className="site-foot-brand" href={`/${locale}`}>
             <BrandMark />
+            <span className="brand-tag">{v('brandDescriptor')}</span>
           </Link>
-          <p className="site-foot-note">{t('note')}</p>
-          {/* One disclosure line for the whole site: the home band's three
-              figures are presentation copy and every car picture is a render. */}
+          <p className="site-foot-note">{v('footerTagline')}</p>
           <p className="site-foot-demo">{t('demo')}</p>
         </div>
 
-        <nav className="site-foot-col" aria-label={t('explore')}>
-          <h2>{t('explore')}</h2>
+        <nav className="site-foot-col" aria-label={v('footerQuick')}>
+          <h2>{v('footerQuick')}</h2>
           <ul>
             <li>
+              <Link prefetch={false} href={`/${locale}`}>
+                {v('footerHome')}
+              </Link>
+            </li>
+            <li>
               <Link prefetch={false} href={`/${locale}/cars`}>
-                {t('exploreCars')}
+                {v('footerCars')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/cars/compare`}>
+                {v('footerCompare')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/parts`}>
+                {v('footerParts')}
               </Link>
             </li>
             <li>
               <Link prefetch={false} href={`/${locale}/studio`}>
-                {t('studio')}
-              </Link>
-            </li>
-            <li>
-              <Link prefetch={false} href={`/${locale}/services`}>
-                {t('services')}
+                {v('footerStudio')}
               </Link>
             </li>
           </ul>
         </nav>
 
-        <nav className="site-foot-col" aria-label={t('company')}>
-          <h2>{t('company')}</h2>
+        <nav className="site-foot-col" aria-label={v('footerServicesCol')}>
+          <h2>{v('footerServicesCol')}</h2>
+          <ul>
+            {FEATURES.WORKSHOPS ? (
+              <>
+                <li>
+                  <Link prefetch={false} href={`/${locale}/workshops`}>
+                    {v('footerWorkshops')}
+                  </Link>
+                </li>
+                <li>
+                  <Link prefetch={false} href={`/${locale}/services`}>
+                    {v('footerServices')}
+                  </Link>
+                </li>
+              </>
+            ) : null}
+            <li>
+              <Link prefetch={false} href={`/${locale}/community`}>
+                {v('footerCommunity')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/garage?tab=saved`}>
+                {v('footerGarage')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/search`}>
+                {v('footerSearch')}
+              </Link>
+            </li>
+            <li>
+              <Link prefetch={false} href={`/${locale}/account`}>
+                {v('footerAccount')}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <nav className="site-foot-col" aria-label={v('footerSupport')}>
+          <h2>{v('footerSupport')}</h2>
           <ul>
             <li>
               <Link prefetch={false} href={`/${locale}/about`}>
-                {t('about')}
+                {v('footerAbout')}
               </Link>
             </li>
             <li>
-              <Link prefetch={false} href={`/${locale}/contact`}>
-                {t('contact')}
+              <Link prefetch={false} href={`/${locale}/faq`}>
+                {v('footerFaq')}
               </Link>
             </li>
-          </ul>
-        </nav>
-
-        <nav className="site-foot-col" aria-label={t('legal')}>
-          <h2>{t('legal')}</h2>
-          <ul>
+            {FEATURES.CONTACT ? (
+              <li>
+                <Link prefetch={false} href={`/${locale}/contact`}>
+                  {v('footerContactLink')}
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link prefetch={false} href={`/${locale}/privacy`}>
                 {t('privacy')}
@@ -85,10 +139,49 @@ export async function SiteFooter({ locale }: { locale: string }) {
             </li>
           </ul>
         </nav>
+
+        <div className="site-foot-col site-foot-contact">
+          <h2>{v('footerContact')}</h2>
+          <ul>
+            {FEATURES.CONTACT ? (
+              <li>
+                <Link prefetch={false} href={`/${locale}/contact`}>
+                  {v('footerContactLink')}
+                </Link>
+              </li>
+            ) : null}
+            <li>
+              <Link prefetch={false} href={`/${locale}/about`}>
+                {v('footerAbout')}
+              </Link>
+            </li>
+          </ul>
+          <NewsletterForm
+            labels={{
+              title: v('newsTitle'),
+              placeholder: v('newsPlaceholder'),
+              submit: v('newsSubmit'),
+              ok: v('newsOk'),
+              err: v('newsErr'),
+              invalid: v('newsInvalid'),
+            }}
+          />
+        </div>
       </div>
 
       <div className="wrap site-foot-bottom">
         <p style={{ margin: 0 }}>{t('rights')}</p>
+        <nav className="site-foot-legal" aria-label={t('legal')}>
+          <Link prefetch={false} href={`/${locale}/privacy`}>
+            {t('privacy')}
+          </Link>
+          <Link prefetch={false} href={`/${locale}/terms`}>
+            {t('terms')}
+          </Link>
+          <Link prefetch={false} href={`/${locale}/privacy#cookies`}>
+            {v('footerCookies')}
+          </Link>
+        </nav>
         <nav className="site-foot-langs" aria-label={t('language')}>
           <Link
             prefetch={false}
@@ -113,4 +206,22 @@ export async function SiteFooter({ locale }: { locale: string }) {
       </div>
     </footer>
   );
+
+  const minimal = (
+    <footer className="site-foot site-foot-minimal">
+      <div className="wrap site-foot-bottom">
+        <p style={{ margin: 0 }}>{t('rights')}</p>
+        <nav className="site-foot-legal" aria-label={t('legal')}>
+          <Link prefetch={false} href={`/${locale}/privacy`}>
+            {t('privacy')}
+          </Link>
+          <Link prefetch={false} href={`/${locale}/terms`}>
+            {t('terms')}
+          </Link>
+        </nav>
+      </div>
+    </footer>
+  );
+
+  return <FooterGate detailed={detailed} minimal={minimal} />;
 }

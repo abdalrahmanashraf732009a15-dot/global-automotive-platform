@@ -174,7 +174,11 @@ export async function importParts(
         brandIds.set(part.brand.toLowerCase(), brandId);
       }
       const sourceId = await ensureSource(client, part.sourceKey);
-      await client.query(
+      /* Re-import never edits a live row: a published or verified product
+         keeps its reviewed content and state. The feed row is refused
+         explicitly instead of silently demoting it to unverified while it
+         stays published. */
+      const upserted = await client.query<{ id: string }>(
         `INSERT INTO products
            (product_brand_id, category_id, sku, mpn, name, slug, description, status,
             source_id, source_url, source_fetched_at, verification_status)
@@ -184,7 +188,10 @@ export async function importParts(
            mpn = EXCLUDED.mpn, name = EXCLUDED.name, description = EXCLUDED.description,
            source_id = EXCLUDED.source_id, source_url = EXCLUDED.source_url,
            source_fetched_at = EXCLUDED.source_fetched_at,
-           verification_status = EXCLUDED.verification_status, updated_at = now()`,
+           verification_status = EXCLUDED.verification_status, updated_at = now()
+         WHERE products.status <> 'published'
+           AND products.verification_status <> 'verified'
+         RETURNING id`,
         [
           brandId,
           categoryId,
@@ -198,6 +205,13 @@ export async function importParts(
           part.fetchedAt,
         ],
       );
+      if (!upserted.rows[0]) {
+        refused.push({
+          sku: part.sku,
+          reason: 'already published or verified; re-import does not edit a live product',
+        });
+        continue;
+      }
       written += 1;
     }
     await client.query('COMMIT');
@@ -220,11 +234,14 @@ async function main(): Promise<void> {
   const check = validateFeed(parts);
   for (const row of check.refused) console.error(`refused ${row.sku}: ${row.reason}`);
   console.log(`feed: ${check.accepted.length} accepted, ${check.refused.length} refused`);
+  if (check.refused.length) process.exitCode = 1;
   if (process.argv.includes('--dry-run') || !check.accepted.length) return;
   const client = await connect();
   try {
     const result = await importParts(client, parts);
     console.log(`wrote ${result.written} parts`);
+    for (const row of result.refused) console.error(`refused ${row.sku}: ${row.reason}`);
+    if (result.refused.length) process.exitCode = 1;
   } finally {
     await client.end();
   }

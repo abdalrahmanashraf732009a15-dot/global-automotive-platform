@@ -24,6 +24,8 @@ import {
   interiorColourAt,
 } from '@/lib/3d/studio-config';
 import { RENDER_SETTINGS } from '@/lib/3d/part-catalog';
+import { isSnapshotDataUrlWithinCap, snapshotPixelRatio } from '@/lib/3d/studio-limits';
+import { materialGroup, type MaterialGroup, type StageParams } from '@/lib/3d/studio-stage';
 
 declare global {
   interface Window {
@@ -33,7 +35,7 @@ declare global {
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
 /** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
-type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
+type ModelId = 'coupe' | 'suv' | 'mazda-3-hatchback' | 'test_sport_001' | 'test_suv_001';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
@@ -79,6 +81,59 @@ function disposeObjectDeep(root: import('three').Object3D) {
   });
 }
 
+/**
+ * Applies the design stage's paint + material-group tints to a set of
+ * materials. Used both by the stage effect (displayed car) and by the
+ * load effect (replacement car, before the atomic swap), so a swapped-in
+ * car never flashes its shipped colours.
+ */
+function applyStageMaterials(
+  paintMats: import('three').MeshPhysicalMaterial[],
+  groupMats: Partial<Record<MaterialGroup, import('three').Material[]>>,
+  st: StageParams,
+) {
+  for (const m of paintMats) {
+    m.color.set(st.paintColor);
+    m.metalness = st.finish.metal;
+    m.roughness = st.finish.rough;
+    m.clearcoat = st.finish.clearcoat;
+    m.clearcoatRoughness = st.finish.clearcoatRough;
+    m.needsUpdate = true;
+  }
+  const tint = (
+    group: MaterialGroup,
+    color: string,
+    opts: { rough?: number; opacity?: number; emissive?: number } = {},
+  ) => {
+    for (const mat of groupMats[group] ?? []) {
+      const m = mat as import('three').MeshStandardMaterial;
+      if (opts.emissive !== undefined) {
+        if (m.emissive) {
+          m.emissive.set(color);
+          m.emissiveIntensity = opts.emissive;
+        }
+      } else if (m.color) {
+        m.color.set(color);
+      }
+      if (opts.rough !== undefined && 'roughness' in m) m.roughness = opts.rough;
+      if (opts.opacity !== undefined) {
+        m.transparent = opts.opacity < 0.99;
+        m.opacity = opts.opacity;
+      }
+      m.needsUpdate = true;
+    }
+  };
+  tint('rim', st.rimColor, { rough: st.rimRough });
+  tint('tyre', st.tyreColor, { rough: st.tyreRough });
+  tint('glass', '#10161f', { opacity: st.glassOpacity, rough: 0.08 });
+  tint('lights', st.lightsColor, { emissive: st.lightsIntensity });
+  tint('interior', st.interiorColor, { rough: 0.8 });
+  tint('grille', st.grilleColor, { rough: st.grilleRough });
+  tint('splitter', st.splitterColor, { rough: st.splitterRough });
+  tint('bumper', st.bumperColor, { rough: st.bumperRough });
+  tint('exhaust', st.exhaustColor, { rough: st.exhaustRough });
+}
+
 type Props = {
   /**
    * The viewer's own control strip: presets, the model/paint/wheels/lod selects and the
@@ -87,11 +142,49 @@ type Props = {
    * than showing two sets of controls for one renderer (WP46).
    */
   chrome?: boolean;
+  /** Body chosen in the studio chooser; the viewer must open on it. */
+  initialModel?: 'coupe' | 'suv' | 'mazda-3-hatchback';
+  /**
+   * Controlled requested model: changing it loads the new car into this
+   * same viewer (no remount), and the car already on screen stays until
+   * the new one has loaded completely. The approved studio passes this
+   * instead of keying the viewer by model, which used to throw the old
+   * car away before the new one was even fetched.
+   */
+  model?: 'coupe' | 'suv' | 'mazda-3-hatchback';
+  /**
+   * Requested vs displayed model, for the owner's title/credit/stats/
+   * download name: those must name the car actually on screen, never a
+   * requested car that is still loading or failed to load.
+   */
+  onModelStateChange?: (state: {
+    requestedModel: ModelId;
+    displayedModel: ModelId | null;
+    loading: boolean;
+    loadError: boolean;
+  }) => void;
+  /**
+   * Approved-design stage parameters: when present the design panel drives
+   * the real model (paint/finish/glass/lights/wheels/environment/lighting)
+   * and the canvas is transparent so the page's generated backdrop shows
+   * through. Null/absent keeps the viewer's own controls in charge.
+   */
+  stage?: StageParams | null;
+  /** Real model facts for the info panel: triangles and GLB bytes as loaded. */
+  onModelStats?: (stats: { triangles: number; bytes: number }) => void;
+  /** True while WebGL is unavailable/lost, so panels can disable dead controls. */
+  onGlStateChange?: (unavailable: boolean) => void;
+  /**
+   * A replacement-wheel GLB failed to load: the previous wheels stay on the
+   * car and the design owner reverts its selection to this design.
+   */
+  onWheelDesignFailed?: (previous: Wheels) => void;
   labels: {
     model: string;
     lod: string;
     coupe: string;
     suv: string;
+    mazda3: string;
     testSport: string;
     testSuv: string;
     loading: string;
@@ -120,6 +213,10 @@ type Props = {
     canvasHint: string;
     /** Shown when the model itself could not be fetched or parsed. */
     loadFailed: string;
+    /** Retry button beside the load-failure message. */
+    retry: string;
+    /** Shown when a replacement-wheel GLB failed; previous wheels remain. */
+    wheelLoadFailed: string;
     /** Shown when the environment map failed but the car still renders. */
     envFailed: string;
     /** Shown beside the interior presets when the model has no interior geometry. */
@@ -154,13 +251,43 @@ type MeasureData = {
   seconds: number;
 };
 
-export default function StudioViewer({ labels, chrome = true }: Props) {
+export default function StudioViewer({
+  labels,
+  chrome = true,
+  initialModel,
+  model: modelProp,
+  stage = null,
+  onModelStats,
+  onGlStateChange,
+  onWheelDesignFailed,
+  onModelStateChange,
+}: Props) {
+  const stageRef = useRef<StageParams | null>(stage);
+  stageRef.current = stage;
+  const statsRef = useRef(onModelStats);
+  statsRef.current = onModelStats;
+  const glStateChangeRef = useRef(onGlStateChange);
+  glStateChangeRef.current = onGlStateChange;
+  const wheelFailedRef = useRef(onWheelDesignFailed);
+  wheelFailedRef.current = onWheelDesignFailed;
+  const modelStateRef = useRef(onModelStateChange);
+  modelStateRef.current = onModelStateChange;
   const mount = useRef<HTMLDivElement>(null);
-  const [model, setModel] = useState<ModelId>('coupe');
+  /* Requested vs displayed, kept apart on purpose: `model` is what was
+     asked for (select, chooser, share link); `displayed` is the car
+     actually in the scene, swapped atomically only after the new GLB
+     has loaded, parsed and been measured. A failed switch therefore
+     leaves the previous car, its credit, its stats and its bounds
+     exactly as they were, beside the retry message. */
+  const [model, setModel] = useState<ModelId>(modelProp ?? initialModel ?? 'coupe');
+  const [displayed, setDisplayed] = useState<{ model: ModelId; lod: number } | null>(null);
+  const displayedRef = useRef<{ model: ModelId; lod: number } | null>(null);
   /* The credit for the model on screen, from the licence register (order 068 §6): a model
      whose licence asks for attribution shows it beside the model, and a model with no
-     register record shows nothing rather than an invented credit. */
-  const credit = creditFor(model);
+     register record shows nothing rather than an invented credit. It names
+     the displayed model only — crediting a car that failed to load while
+     another is on screen would be a false attribution. */
+  const credit = displayed ? creditFor(displayed.model) : null;
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
   const [wheels, setWheels] = useState<Wheels>('original');
@@ -170,7 +297,13 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   const [stats, setStats] = useState('');
   const [busy, setBusy] = useState(true);
   const [progress, setProgress] = useState<number | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [loadRetry, setLoadRetry] = useState(0);
+  const busyRef = useRef(true);
+  busyRef.current = busy;
+  const loadErrorRef = useRef(false);
+  loadErrorRef.current = loadError;
+  const [wheelError, setWheelError] = useState(false);
   const [bounds, setBounds] = useState<AssetBounds | null>(null);
   const boundsRef = useRef<AssetBounds | null>(null);
   const fittedRef = useRef(false);
@@ -205,11 +338,22 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
      so they cannot drift from what is on screen. */
   const [exposure, setExposure] = useState(EXPOSURE_DEFAULT);
   const [interiorColour, setInteriorColour] = useState<string | null>(null);
+  const paintRef = useRef(paint);
+  paintRef.current = paint;
+  const interiorColourRef = useRef(interiorColour);
+  interiorColourRef.current = interiorColour;
   const hydrated = useRef(false);
   /* The stats line ("coupe Low: 5,450 tris, load 933 ms, 1 fps") is developer telemetry:
      it names LOD levels, triangle counts and frame rates to a visitor. Behind ?debug=1
      (or NEXT_PUBLIC_STUDIO_DEBUG=1) it stays available for the measurement work. */
   const [debug, setDebug] = useState(false);
+  const debugRef = useRef(false);
+  /* The last wheel design that actually loaded, per model: a failed swap
+     reverts to it instead of leaving the car wheel-less. */
+  const lastGoodWheels = useRef<{ model: ModelId; design: Wheels }>({
+    model: initialModel ?? 'coupe',
+    design: 'original',
+  });
   const wroteOnce = useRef(false);
 
   const R = useRef<{
@@ -225,7 +369,10 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     paintMats: import('three').MeshPhysicalMaterial[];
     /** Materials whose mesh or material name says interior: the interior tint recolours these. */
     interiorMats: import('three').Material[];
+    /** Stage material groups (glass/tyre/rim/lights/trim…) for the design panel. */
+    groupMats: Partial<Record<MaterialGroup, import('three').Material[]>>;
     origWheelNodes: import('three').Object3D[];
+    hiddenByWheelSwap?: import('three').Object3D[];
     wheelClones?: import('three').Object3D;
     envTex?: import('three').Texture;
     tris: number;
@@ -245,6 +392,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   }>({
     paintMats: [],
     interiorMats: [],
+    groupMats: {},
     origWheelNodes: [],
     tris: 0,
     loadMs: 0,
@@ -269,7 +417,8 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     setMeasureOn(q.get('measure') === '1');
-    setDebug(q.get('debug') === '1' || process.env.NEXT_PUBLIC_STUDIO_DEBUG === '1');
+    debugRef.current = q.get('debug') === '1' || process.env.NEXT_PUBLIC_STUDIO_DEBUG === '1';
+    setDebug(debugRef.current);
     const l = q.get('lod');
     if (l === '0' || l === '1' || l === '2') {
       setLodSel(Number(l));
@@ -313,7 +462,9 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       const w = el.clientWidth;
       const h = el.clientHeight;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true });
+        /* alpha so the design stage can show the page backdrop through the
+           canvas; with a scene background set (viewer mode) it stays opaque. */
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       } catch {
         setGlState('unsupported');
         return;
@@ -341,7 +492,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       rnd.domElement.addEventListener('webglcontextrestored', onRestored);
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#1A1D24');
+      scene.background = stageRef.current ? null : new THREE.Color('#1A1D24');
       scene.add(new THREE.HemisphereLight('#ffffff', '#2B303A', 0.6));
       const sun = new THREE.DirectionalLight('#ffffff', 2.4);
       sun.position.set(4, 6, 3);
@@ -353,10 +504,43 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       sun.shadow.camera.bottom = -5;
       sun.shadow.bias = -0.0005;
       scene.add(sun);
+      if (stageRef.current) {
+        /* Night-hall rim light: two blue edge lights from behind the car
+           so the silhouette separates from the dark backdrop the way the
+           approved studio shot does. Design stage only; the plain viewer
+           keeps its neutral light. */
+        for (const x of [-5, 5]) {
+          const rim = new THREE.DirectionalLight('#3d8bff', 2.6);
+          rim.position.set(x, 2.2, -4.5);
+          scene.add(rim);
+        }
+        const under = new THREE.PointLight('#2f7bff', 12, 9, 1.8);
+        under.position.set(0, 0.25, 2.6);
+        scene.add(under);
+        /* Neon floor ring around the turntable disc. */
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(3.28, 3.42, 96),
+          new THREE.MeshBasicMaterial({
+            color: '#4da3ff',
+            transparent: true,
+            opacity: 0.9,
+            side: THREE.DoubleSide,
+          }),
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.012;
+        scene.add(ring);
+      }
       // ground: dark disc + a shadow-catcher plane just above it
       const floor = new THREE.Mesh(
-        new THREE.CircleGeometry(7, 48),
-        new THREE.MeshStandardMaterial({ color: '#0A0C10', roughness: 0.9 }),
+        new THREE.CircleGeometry(stageRef.current ? 3.4 : 7, 48),
+        new THREE.MeshStandardMaterial({
+          color: stageRef.current ? '#0d1730' : '#0A0C10',
+          roughness: stageRef.current ? 0.35 : 0.9,
+          metalness: stageRef.current ? 0.4 : 0,
+          transparent: Boolean(stageRef.current),
+          opacity: stageRef.current ? 0.58 : 1,
+        }),
       );
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
@@ -432,7 +616,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
           frames = 0;
           last = now;
           window.__studio = {
-            model: R.current.model ?? model,
+            model: R.current.model ?? displayedRef.current?.model ?? model,
             lod: R.current.effLod,
             loadMs: R.current.loadMs,
             ttfMs: R.current.tff,
@@ -448,9 +632,13 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
             loads: R.current.loads,
             inFlight: R.current.inFlight,
           };
-          setStats(
-            `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
-          );
+          /* The stats line is debug-only telemetry: updating its state every
+             second re-rendered the whole viewer for a line nobody sees. */
+          if (debugRef.current) {
+            setStats(
+              `${R.current.model ?? displayedRef.current?.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
+            );
+          }
         }
         /* One fit as soon as both the canvas and the model's bounds exist: the
            bounds can arrive before the renderer is built, so a single effect on
@@ -510,6 +698,15 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         R.current.envTex = undefined;
       }
       sun?.shadow.map?.dispose();
+      /* No material/bounds references survive the renderer: a restored
+         context must not tint disposed materials or frame the new
+         scene from the dead model's bounds while it reloads. */
+      R.current.paintMats = [];
+      R.current.interiorMats = [];
+      R.current.groupMats = {};
+      R.current.origWheelNodes = [];
+      R.current.hiddenByWheelSwap = [];
+      R.current.fitBounds = undefined;
       controls?.dispose();
       rnd?.dispose();
       rnd?.forceContextLoss();
@@ -520,16 +717,33 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     };
   }, [glEpoch]);
 
-  // Keep the render-loop ref in sync with the selected model. The rAF tick
-  // lives in a mount-only effect, so a bare `model` capture there goes stale
-  // after a model switch (wrong stats label, wrong window.__studio.model).
   useEffect(() => {
-    R.current.model = model;
-  }, [model]);
+    glStateChangeRef.current?.(glState !== null);
+  }, [glState]);
+
+  /* Controlled requested model (approved studio car switch): follow the
+     prop into the same viewer instead of remounting it. */
+  useEffect(() => {
+    if (modelProp && modelProp !== model) setModel(modelProp);
+  }, [modelProp]);
+
+  useEffect(() => {
+    modelStateRef.current?.({
+      requestedModel: model,
+      displayedModel: displayed?.model ?? null,
+      loading: busy,
+      loadError,
+    });
+  }, [model, displayed, busy, loadError]);
+
+  /* R.current.model is the displayed model, written only by the atomic
+     swap in the load effect: the stats tick and window.__studio must
+     never name a requested car that is not on screen yet. */
 
   // The configuration lives in the query string, so a design survives a reload, a Back
   // and a link sent to someone else. replaceState, so it adds no history entries.
   useEffect(() => {
+    if (stageRef.current) return; // design share links own the URL there
     if (!hydrated.current) return;
     if (!wroteOnce.current) {
       wroteOnce.current = true;
@@ -548,9 +762,19 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   // Read that configuration once, after the device policy has picked its defaults and
   // before anything writes the URL back.
   useEffect(() => {
+    if (stageRef.current) {
+      /* The design owner passed the model and design as props (share link
+         ?car=&d=): stale viewer params (v/p/w) must not override them. */
+      hydrated.current = true;
+      return;
+    }
     const q = new URLSearchParams(window.location.search);
     const v = q.get('v');
-    if (v === 'coupe' || v === 'suv' || v === 'test_sport_001' || v === 'test_suv_001') setModel(v);
+    if (
+      !modelProp &&
+      (v === 'coupe' || v === 'suv' || v === 'test_sport_001' || v === 'test_suv_001')
+    )
+      setModel(v);
     const p = Number(q.get('p'));
     if (Number.isInteger(p) && p >= 0 && p < PAINTS.length) setPaint(p);
     const w = q.get('w');
@@ -581,77 +805,87 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (sun.shadow as any).map = null;
     if (quality === 'auto') R.current.autoCheckUntil = performance.now() + 3000;
-  }, [level, quality, glEpoch]);
+  }, [level, quality, glEpoch, rendererReady]);
 
-  // ---------- model load (model or effective LOD change) ----------
+  // ---------- model load (requested model or effective LOD change) ----------
+  /* The previous car stays on screen until the requested one has fully
+     loaded, parsed, had its materials classified and its fit bounds
+     measured — all in locals. Only then does one synchronous swap
+     replace car/materials/bounds/stats/displayed together and dispose
+     the old car. A failure at any point before the swap (download,
+     parse, bounds, materials) leaves the displayed car untouched and
+     shows the retry message beside it; nothing at the start of this
+     effect removes or disposes what is on screen. */
   useEffect(() => {
     let cancelled = false;
+    /* Cancelling actually stops the download now, not only its
+       application: switching models quickly used to stack whole GLB
+       downloads competing with the one on screen. Thirty seconds is the
+       ceiling for a hung request, after which the retry state shows
+       instead of «loading» forever. */
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30_000);
+    const requested = model;
+    let counted = false;
+    let pendingCar: import('three').Group | null = null;
+    let pendingLoaded: { dispose: () => void } | null = null;
+    let swapped = false;
     (async () => {
+      /* Loading state first, even before the renderer exists (context
+         restore): download/snapshot stay closed until the swap. */
+      setBusy(true);
+      setLoadError(false);
+      setProgress(null);
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
-      // remove previous car, freeing geometry, materials AND their textures
-      if (R.current.car) {
-        scene.remove(R.current.car);
-        disposeObjectDeep(R.current.car);
-        R.current.car = undefined;
-        R.current.paintMats = [];
-        R.current.origWheelNodes = [];
-      }
-      if (R.current.wheelClones) {
-        scene.remove(R.current.wheelClones);
-        disposeObjectDeep(R.current.wheelClones);
-        R.current.wheelClones = undefined;
-      }
-      setBusy(true);
-      // Publish the in-flight state immediately: the stats tick only runs once a second, so
-      // a reader could otherwise sample while a load is still in flight and see the previous
-      // model's geometries beside the new one. This changes only what the viewer reports.
+      /* Publish the in-flight state immediately: the stats tick only runs
+         once a second, so a reader could otherwise sample while a load is
+         still in flight. This changes only what the viewer reports; the
+         displayed car's stats/tris/bytes stay until the swap. */
       R.current.inFlight += 1;
+      counted = true;
       if (window.__studio) window.__studio.inFlight = R.current.inFlight;
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
       /* The manifest owns where a model lives: an absolute url, or a file under its
          baseUrl, or - when the manifest does not describe this model - the local
          convention the committed models use. No host is assumed here. */
-      let url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      /* The Mazda ships one file (high): without the manifest the
+         conventional medium/low path is a 404 for a model that exists,
+         so its local fallback is the high file at every level, and the
+         level recorded is the one actually loaded. */
+      let url = `/models/${requested}.${requested === 'mazda-3-hatchback' ? 'high' : LOD_NAMES[effLod]}.glb`;
+      let actualLod = requested === 'mazda-3-hatchback' ? 0 : effLod;
       try {
         const manifest = await loadAssetManifest();
-        const vehicle = findVehicle(manifest, model);
+        const vehicle = findVehicle(manifest, requested);
         const level = effLod === 1 || effLod === 2 ? effLod : 0;
         const entry = vehicle ? lodFor(vehicle, level) : undefined;
-        if (entry) url = assetUrl(entry, manifest);
+        if (entry) {
+          url = assetUrl(entry, manifest);
+          actualLod = entry.level;
+        }
       } catch {
         /* no manifest, or it does not describe this model: keep the local path */
       }
-      let loaded;
-      try {
-        setLoadError(null);
-        setProgress(0);
-        loaded = await loadGlb(url, { onProgress: (p) => setProgress(p.ratio) });
-      } catch (e) {
-        // A failed load shows the reason instead of a blank canvas.
-        setLoadError(e instanceof Error ? e.message : String(e));
-        setProgress(null);
-        setBusy(false);
-        R.current.inFlight = Math.max(0, R.current.inFlight - 1);
-        if (window.__studio) window.__studio.inFlight = R.current.inFlight;
-        return;
-      }
+      if (cancelled) return;
+      setProgress(0);
+      const loaded = await loadGlb(url, {
+        signal: controller.signal,
+        onProgress: (p) => {
+          if (!cancelled) setProgress(p.ratio);
+        },
+      });
+      pendingLoaded = loaded;
+      if (cancelled) return;
       setProgress(null);
-      const gltf = { scene: loaded.scene };
-      if (cancelled) {
-        // loaded but already superseded: free what we parsed before dropping it
-        loaded.dispose();
-        R.current.inFlight = Math.max(0, R.current.inFlight - 1);
-        if (window.__studio) window.__studio.inFlight = R.current.inFlight;
-        return;
-      }
-      R.current.loadMs = Math.round(performance.now() - t0);
-      R.current.glbBytes = loaded.bytes;
-      R.current.effLod = effLod;
+      /* Build the replacement entirely in locals: normalise, classify
+         materials, measure the fit box. The displayed car, its
+         materials and its bounds are not touched here. */
       const car = new THREE.Group();
-      car.add(gltf.scene);
-      const box = new THREE.Box3().setFromObject(gltf.scene);
+      pendingCar = car;
+      car.add(loaded.scene);
+      const box = new THREE.Box3().setFromObject(loaded.scene);
       const size = box.getSize(new THREE.Vector3());
       const s = 4.6 / Math.max(size.x, size.z);
       car.scale.setScalar(s);
@@ -661,6 +895,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       let tris = 0;
       const paintMats: import('three').MeshPhysicalMaterial[] = [];
       const interiorMats: import('three').Material[] = [];
+      const groupMats: Partial<Record<MaterialGroup, import('three').Material[]>> = {};
       const wheelNodes: import('three').Object3D[] = [];
       car.traverse((o) => {
         const m = o as import('three').Mesh;
@@ -672,12 +907,21 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         const meshName = (m.name || '').toLowerCase();
         for (const mat of mats) {
           const n = (mat.name || '').toLowerCase();
+          /* Stage groups: recorded per model in studio-stage (the Mazda's
+             generic Material.xxx names included). A material shared by
+             several meshes is tinted once, through every mesh it paints. */
+          const group = materialGroup(requested, mat.name || '');
+          if (group && group !== 'paint') {
+            const list = (groupMats[group] ??= []);
+            if (!list.includes(mat)) list.push(mat);
+          }
           /* The interior tint targets the interior material by name: the coupe ships
              Interior_Azura_Black_0, the test vehicles a material called interior. */
-          if (/interior/.test(n) || /interior/.test(meshName)) interiorMats.push(mat);
+          if (/interior/.test(n) || /interior/.test(meshName) || group === 'interior')
+            interiorMats.push(mat);
           if (/shadow/.test(n)) {
             m.visible = false; // baked shadow quad replaced by real shadows
-          } else if (/body/.test(n) && !/glass|optics/.test(n)) {
+          } else if (group === 'paint' || (/body/.test(n) && !/glass|optics/.test(n))) {
             // normalise to MeshPhysicalMaterial so clearcoat always works
             let phys = mat as import('three').MeshPhysicalMaterial;
             if (!(phys as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) {
@@ -703,15 +947,14 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         // Some exports group the whole car under a "Wheel_" node (suv.lod*). A mesh is
         // only a wheel when its material is not a body/glass/optics material.
         const matNames = mats.map((x) => (x.name || '').toLowerCase()).join(' ');
-        if (namedLikeWheel && !/body|glass|optics/.test(matNames)) {
+        /* The Mazda names nothing: its four tyre meshes are the wheel
+           anchors (rim/hub meshes at the same corners hide with them via
+           the corner test in the wheel-swap effect). */
+        const isTyreMesh = mats.some((x) => materialGroup(requested, x.name || '') === 'tyre');
+        if ((namedLikeWheel && !/body|glass|optics/.test(matNames)) || isTyreMesh) {
           wheelNodes.push(m);
         }
       });
-      R.current.tris = tris;
-      R.current.paintMats = paintMats;
-      R.current.origWheelNodes = wheelNodes;
-      R.current.interiorMats = interiorMats;
-      R.current.car = car;
       /* The declared box in the manifest and the model on screen are not the same
          size: the viewer normalises every model to the same longest side. Meshes only,
          so a ground plane, a light or an empty cannot stretch the box the camera
@@ -737,45 +980,144 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         const m = o as import('three').Mesh;
         if (!m.isMesh || !m.geometry) return;
         const bb = new THREE.Box3().setFromObject(m);
-        const size = bb.getSize(new THREE.Vector3());
+        const meshSize = bb.getSize(new THREE.Vector3());
         const kept =
-          shown(m) && size.y >= 0.2 && !/shadow|ground|plane|floor|body_shell/i.test(m.name);
+          shown(m) && meshSize.y >= 0.2 && !/shadow|ground|plane|floor|body_shell/i.test(m.name);
         if (debug)
           rows.push({
             n: m.name || '(noname)',
-            s: [size.x, size.y, size.z].map((v) => Number(v.toFixed(2))),
+            s: [meshSize.x, meshSize.y, meshSize.z].map((v) => Number(v.toFixed(2))),
             v: shown(m),
             in: kept,
           });
         if (kept) meshBox.union(bb);
       });
       if (debug) console.log('FITBOX', JSON.stringify(rows));
+      /* An empty measured box resets fitBounds at the swap instead of
+         leaving the previous car's bounds framing the new one. */
+      let fitBounds: AssetBounds | undefined;
       if (!meshBox.isEmpty()) {
         const mn = meshBox.min;
         const mx = meshBox.max;
-        R.current.fitBounds = {
+        fitBounds = {
           min: [mn.x, mn.y, mn.z],
           max: [mx.x, mx.y, mx.z],
           size: [mx.x - mn.x, mx.y - mn.y, mx.z - mn.z],
         };
       }
-      fitRef.current();
-      scene.add(car);
-      R.current.loads += 1;
-      R.current.inFlight = Math.max(0, R.current.inFlight - 1);
-      if (window.__studio) {
-        window.__studio.loads = R.current.loads;
-        window.__studio.inFlight = R.current.inFlight;
+      /* Paint/design the replacement before it is shown, so the swap
+         never flashes the GLB's shipped colours. The effects re-apply
+         on busy flipping false with the latest values. */
+      const st = stageRef.current;
+      if (st) {
+        applyStageMaterials(paintMats, groupMats, st);
+      } else {
+        const p = PAINTS[paintRef.current];
+        for (const m of paintMats) {
+          m.color.set(p.color);
+          m.metalness = p.metal;
+          m.roughness = p.rough;
+          m.clearcoat = p.cc;
+          m.clearcoatRoughness = p.ccRough;
+          m.needsUpdate = true;
+        }
+        const colour = interiorColourAt(interiorColourRef.current);
+        if (colour) {
+          for (const m of interiorMats) {
+            const mat = m as import('three').MeshStandardMaterial;
+            if (!mat.color) continue;
+            /* Record the shipped colour before tinting, or the interior
+               effect would capture the tint as the base and clearing
+               the tint later would keep it. */
+            const ud = mat.userData as { studioBaseColor?: string; studioTint?: string | null };
+            if (!ud.studioBaseColor)
+              ud.studioBaseColor = `#${mat.color.getHexString()}`.toLowerCase();
+            ud.studioTint = colour.key;
+            mat.color.set(colour.color);
+          }
+        }
       }
+      if (cancelled) return;
+      /* ---- atomic swap: everything that names or draws the displayed
+         car changes together, in one synchronous step ---- */
+      const oldCar = R.current.car;
+      const oldWheelClones = R.current.wheelClones;
+      R.current.car = car;
+      R.current.paintMats = paintMats;
+      R.current.interiorMats = interiorMats;
+      R.current.groupMats = groupMats;
+      R.current.origWheelNodes = wheelNodes;
+      R.current.hiddenByWheelSwap = [];
+      R.current.wheelClones = undefined;
+      R.current.fitBounds = fitBounds;
+      R.current.tris = tris;
+      R.current.glbBytes = loaded.bytes;
+      R.current.effLod = actualLod;
+      R.current.loadMs = Math.round(performance.now() - t0);
+      R.current.model = requested;
+      scene.add(car);
+      if (oldWheelClones) {
+        scene.remove(oldWheelClones);
+        disposeObjectDeep(oldWheelClones);
+      }
+      if (oldCar && oldCar !== car) {
+        scene.remove(oldCar);
+        disposeObjectDeep(oldCar);
+      }
+      swapped = true;
+      pendingCar = null;
+      pendingLoaded = null;
+      const nextDisplayed = { model: requested, lod: actualLod };
+      displayedRef.current = nextDisplayed;
+      setDisplayed(nextDisplayed);
+      /* The new car's wheel anchors are originals again: a wheel design
+         that was good on the previous car is not yet good on this one. */
+      lastGoodWheels.current = { model: requested, design: 'original' };
+      fittedRef.current = false;
+      fitAspectRef.current = stageAspectRef.current();
+      fitRef.current();
+      R.current.loads += 1;
+      if (window.__studio) window.__studio.loads = R.current.loads;
+      setLoadError(false);
       setBusy(false);
-    })().catch((e) => console.error('studio load failed', e));
+      statsRef.current?.({ triangles: Math.round(tris), bytes: loaded.bytes });
+    })()
+      .catch((e) => {
+        if (cancelled) return;
+        console.error('studio load failed', e);
+        /* A failure before the swap — download, parse, bounds or
+           materials — keeps the previous car on screen with its stats
+           and credit; only the retry state is new. The half-built
+           replacement is freed, never shown. */
+        if (!swapped) {
+          if (pendingCar) disposeObjectDeep(pendingCar);
+          else pendingLoaded?.dispose();
+          setProgress(null);
+          setLoadError(true);
+          setBusy(false);
+        }
+      })
+      .finally(() => {
+        clearTimeout(timer);
+        if (counted) {
+          R.current.inFlight = Math.max(0, R.current.inFlight - 1);
+          if (window.__studio) window.__studio.inFlight = R.current.inFlight;
+        }
+        /* A superseded load that never swapped frees what it parsed. */
+        if (cancelled && !swapped) {
+          if (pendingCar) disposeObjectDeep(pendingCar);
+          else pendingLoaded?.dispose();
+        }
+      });
     return () => {
       cancelled = true;
+      controller.abort();
     };
-  }, [model, effLod, rendererReady, glEpoch]);
+  }, [model, effLod, rendererReady, glEpoch, loadRetry]);
 
   // ---------- paint ----------
   useEffect(() => {
+    if (stageRef.current) return; // the design stage owns paint there
     const p = PAINTS[paint];
     for (const m of R.current.paintMats) {
       m.color.set(p.color);
@@ -797,6 +1139,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
      shader, and writing it unconditionally cost two recompiles per model switch — most of
      the time the 20-switch leak test spends, which timed out in CI at 180 s. */
   useEffect(() => {
+    if (stageRef.current) return; // the design stage owns the interior tint
     const colour = interiorColourAt(interiorColour);
     const wantedKey = colour?.key ?? null;
     for (const m of R.current.interiorMats) {
@@ -821,65 +1164,208 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
 
   // ---------- exposure (WP46) ----------
   useEffect(() => {
+    if (stageRef.current) return; // the design stage owns exposure
     const { renderer } = R.current;
     if (!renderer) return;
     renderer.toneMappingExposure = clampExposure(exposure);
   }, [exposure, rendererReady, glEpoch]);
 
+  // ---------- design stage (approved studio) ----------
+  /* Applies the panel's design to the real model: paint colour + finish,
+     glass opacity, lamp emissive, interior/trim tints, rim/tyre shades,
+     exposure, key light and reflection intensity. Runs on every design
+     change and again after a model load (busy flips false). */
+  useEffect(() => {
+    const st = stage;
+    if (!st) return;
+    const { renderer, scene, sun, paintMats, groupMats } = R.current;
+    applyStageMaterials(paintMats, groupMats, st);
+    if (renderer) renderer.toneMappingExposure = st.lighting.exposure;
+    if (sun) {
+      sun.intensity = st.lighting.sunIntensity * st.env.sun;
+      sun.color.set(st.lighting.sunColor);
+    }
+    if (scene) {
+      scene.background = null;
+      scene.environmentIntensity = st.env.envIntensity;
+    }
+    /* Replacement-wheel clones carry their own rim material. */
+    R.current.wheelClones?.traverse((o) => {
+      const m = o as import('three').Mesh;
+      if (!m.isMesh) return;
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      for (const mat of mats) {
+        if (/rim/i.test(mat.name)) {
+          const std = mat as import('three').MeshStandardMaterial;
+          std.color.set(st.rimColor);
+          std.roughness = st.rimRough;
+          std.needsUpdate = true;
+        }
+        if (/tire|tyre/i.test(mat.name)) {
+          const std = mat as import('three').MeshStandardMaterial;
+          std.color.set(st.tyreColor);
+          std.roughness = st.tyreRough;
+          std.needsUpdate = true;
+        }
+      }
+    });
+  }, [stage, busy, rendererReady]);
+
   // ---------- wheels ----------
+  const wheelDesign = stage ? stage.wheelDesign : wheels;
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
     (async () => {
       const { THREE, scene, car, origWheelNodes } = R.current;
-      if (!THREE || !scene || !car) return;
-      // remove previous clones, restore originals
-      if (R.current.wheelClones) {
-        scene.remove(R.current.wheelClones);
-        disposeObjectDeep(R.current.wheelClones);
-        R.current.wheelClones = undefined;
+      if (!THREE || !scene || !car || !displayed) return;
+      const restoreOriginals = () => {
+        for (const n of R.current.hiddenByWheelSwap ?? []) n.visible = true;
+        R.current.hiddenByWheelSwap = [];
+        origWheelNodes.forEach((n) => (n.visible = true));
+      };
+      const removeClones = () => {
+        if (R.current.wheelClones) {
+          scene.remove(R.current.wheelClones);
+          disposeObjectDeep(R.current.wheelClones);
+          R.current.wheelClones = undefined;
+        }
+      };
+      if (wheelDesign === 'original') {
+        removeClones();
+        restoreOriginals();
+        lastGoodWheels.current = { model: displayed?.model ?? model, design: 'original' };
+        setWheelError(false);
+        return;
       }
-      origWheelNodes.forEach((n) => (n.visible = true));
-      if (wheels === 'original' || origWheelNodes.length === 0) return;
-      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-      const loader = new GLTFLoader();
-      // anchors from the original wheel meshes (world space, after normalisation)
-      car.updateMatrixWorld(true);
-      const box = new THREE.Box3();
-      origWheelNodes.forEach((n) => box.expandByObject(n));
-      const c = box.getCenter(new THREE.Vector3());
-      const diameter = box.getSize(new THREE.Vector3()).y;
-      const scale = diameter / 2 / 0.415;
-      origWheelNodes.forEach((n) => (n.visible = false));
-      const gltf = await loader.loadAsync(`/models/wheel-${wheels}.glb`);
+      /* Load the replacement BEFORE touching what is on the car: hiding the
+         originals first meant a failed GLB left a wheel-less car with the
+         new design still selected and no message. */
+      let gltf: { scene: import('three').Group };
+      let anchors: { center: import('three').Vector3; diameter: number }[];
+      let diameter: number;
+      try {
+        if (origWheelNodes.length === 0) throw new Error('no wheel anchors');
+        car.updateMatrixWorld(true);
+        anchors = origWheelNodes.map((n) => {
+          const box = new THREE.Box3().setFromObject(n);
+          return {
+            center: box.getCenter(new THREE.Vector3()),
+            diameter: box.getSize(new THREE.Vector3()).y,
+          };
+        });
+        diameter = Math.max(...anchors.map((a) => a.diameter));
+        if (!diameter) throw new Error('no wheel anchors');
+        /* Through loadGlb so the swap can be cancelled and timed out:
+           a hung wheel file used to leave the new design selected over
+           the old wheels with no message at all. */
+        const loadedWheel = await loadGlb(`/models/wheel-${wheelDesign}.glb`, {
+          signal: controller.signal,
+        });
+        gltf = { scene: loadedWheel.scene as import('three').Group };
+      } catch (e) {
+        if (cancelled) return;
+        console.error('wheel swap failed', e);
+        /* Previous wheels (originals or clones) are still on the car; say so
+           and revert the selection to the design actually shown. */
+        setWheelError(true);
+        const previous =
+          lastGoodWheels.current.model === displayed?.model
+            ? lastGoodWheels.current.design
+            : 'original';
+        if (previous !== wheelDesign) {
+          if (stageRef.current) wheelFailedRef.current?.(previous);
+          else setWheels(previous);
+        }
+        return;
+      }
       if (cancelled) {
         disposeObjectDeep(gltf.scene);
         return;
       }
+      const scale = diameter / 0.83; // wheel GLBs are 0.83 units across
+      /* The wheel GLB's axle is +x; a car whose length runs along x (the
+         Mazda) needs the axle turned to z. */
+      const carSize = new THREE.Box3().setFromObject(car).getSize(new THREE.Vector3());
+      const axleAlongZ = carSize.x > carSize.z;
       const group = new THREE.Group();
-      // mirror the single anchor across x=0 and z=0 to get all four corners
-      for (const sx of [1, -1])
-        for (const sz of [1, -1]) {
-          const w = gltf.scene.clone(true);
-          w.scale.setScalar(scale);
-          w.position.set(c.x * sx, c.y, c.z * sz);
-          if (sx < 0) w.rotation.y = Math.PI;
-          w.traverse((o) => {
-            const m = o as import('three').Mesh;
-            if (m.isMesh) m.castShadow = true;
-          });
-          group.add(w);
+      for (const a of anchors) {
+        const w = gltf.scene.clone(true);
+        w.scale.setScalar(scale);
+        w.position.copy(a.center);
+        if (axleAlongZ) w.rotation.y = Math.PI / 2;
+        w.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (m.isMesh) m.castShadow = true;
+        });
+        group.add(w);
+      }
+      /* Clones share geometry/materials with gltf.scene, so it is not
+         disposed here; disposing the clones frees them. */
+      /* Swap only now that the replacement exists: hide the original corner
+         hardware (tyre, rim, hub, disc) so it does not poke through. */
+      restoreOriginals();
+      const hidden: import('three').Object3D[] = [];
+      car.traverse((o) => {
+        const m = o as import('three').Mesh;
+        if (!m.isMesh || !m.visible) return;
+        const box = new THREE.Box3().setFromObject(m);
+        const c = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const atCorner = anchors.some(
+          (a) => Math.hypot(c.x - a.center.x, c.z - a.center.z) < diameter * 0.42,
+        );
+        if (atCorner && size.y < diameter * 1.15 && c.y < diameter * 1.05) {
+          m.visible = false;
+          hidden.push(m);
         }
+      });
+      R.current.hiddenByWheelSwap = hidden;
+      removeClones();
       R.current.wheelClones = group;
       scene.add(group);
-    })().catch((e) => console.error('wheel swap failed', e));
+      lastGoodWheels.current = { model: displayed?.model ?? model, design: wheelDesign };
+      setWheelError(false);
+      /* Re-apply rim/tyre colours to the fresh clones. */
+      if (stageRef.current) {
+        const st = stageRef.current;
+        group.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (!m.isMesh) return;
+          const mats = Array.isArray(m.material) ? m.material : [m.material];
+          for (const mat of mats) {
+            const std = mat as import('three').MeshStandardMaterial;
+            /* Colour AND roughness: fresh clones otherwise kept the
+               GLB's sheen under the design's colour until the next
+               stage change happened to re-apply it. */
+            if (/rim/i.test(mat.name)) {
+              std.color.set(st.rimColor);
+              std.roughness = st.rimRough;
+              std.needsUpdate = true;
+            }
+            if (/tire|tyre/i.test(mat.name)) {
+              std.color.set(st.tyreColor);
+              std.roughness = st.tyreRough;
+              std.needsUpdate = true;
+            }
+          }
+        });
+      }
+    })()
+      .catch((e) => console.error('wheel swap failed', e))
+      .finally(() => clearTimeout(timer));
     return () => {
       cancelled = true;
+      controller.abort();
     };
-  }, [wheels, busy]);
+  }, [wheelDesign, busy, displayed]);
 
   // ---------- HDRI environment ----------
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15_000);
     (async () => {
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
@@ -892,28 +1378,55 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         env === 'studio'
           ? `photo_studio_01_${res}.hdr`
           : `kloofendal_48d_partly_cloudy_puresky_${res}.hdr`;
-      const tex = await new RGBELoader().loadAsync(`/hdri/${file}`);
+      /* Fetched with a signal so a hung HDRI times out into the error
+         state (previous environment kept) instead of leaving the body
+         near-black with no message. */
+      const hdriRes = await fetch(`/hdri/${file}`, { signal: controller.signal });
+      if (!hdriRes.ok) throw new Error(`hdri ${file}: HTTP ${hdriRes.status}`);
+      const parsed = new RGBELoader().parse(await hdriRes.arrayBuffer());
+      const tex = new THREE.DataTexture(
+        parsed.data as unknown as Uint16Array<ArrayBuffer>,
+        parsed.width,
+        parsed.height,
+        THREE.RGBAFormat,
+        parsed.type,
+      );
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      tex.needsUpdate = true;
       if (cancelled) {
         tex.dispose();
         return;
       }
       tex.mapping = THREE.EquirectangularReflectionMapping;
       scene.environment = tex;
-      scene.background = tex;
-      scene.backgroundBlurriness = 0.4;
-      scene.backgroundIntensity = 0.3;
-      scene.environmentIntensity = 0.9;
+      if (stageRef.current) {
+        /* Design stage: the HDRI is reflections only; the visible backdrop
+           is the page's generated night-city scene behind the canvas. */
+        scene.background = null;
+        scene.environmentIntensity = stageRef.current.env.envIntensity;
+      } else {
+        scene.background = tex;
+        scene.backgroundBlurriness = 0.4;
+        scene.backgroundIntensity = 0.3;
+        scene.environmentIntensity = 0.9;
+      }
       R.current.envTex?.dispose();
       R.current.envTex = tex;
       setEnvError(false);
-    })().catch((e) => {
-      setEnvError(true);
-      console.error('hdri load failed', e);
-    });
+    })()
+      .catch((e) => {
+        if (cancelled) return;
+        setEnvError(true);
+        console.error('hdri load failed', e);
+      })
+      .finally(() => clearTimeout(timer));
     return () => {
       cancelled = true;
+      controller.abort();
     };
-  }, [env, R.current.renderer, glEpoch]);
+  }, [env, rendererReady, glEpoch]);
 
   // ---------- measure panel data ----------
   useEffect(() => {
@@ -931,7 +1444,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         userAgent: navigator.userAgent,
         gpu: R.current.gpu ?? 'not available',
         devicePixelRatio: window.devicePixelRatio,
-        model,
+        model: displayedRef.current?.model ?? model,
         lod: r.effLod,
         glbBytes: r.glbBytes,
         timeToFirstFrameMs: r.tff,
@@ -957,10 +1470,14 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     if (!camera || !controls) return;
     const step = 0.12;
     const off = camera.position.clone().sub(controls.target);
+    const r = off.length();
+    if (!r) return;
     const sph = {
-      r: off.length(),
+      r,
       theta: Math.atan2(off.x, off.z),
-      phi: Math.acos(off.y / off.length()),
+      /* Clamp: floating point can push y/r a hair past 1 near the
+         poles, and acos of that is NaN — the camera would vanish. */
+      phi: Math.acos(Math.min(1, Math.max(-1, off.y / r))),
     };
     if (e.key === 'ArrowLeft') sph.theta -= step;
     else if (e.key === 'ArrowRight') sph.theta += step;
@@ -971,7 +1488,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     camera.position.set(
       controls.target.x + sph.r * Math.sin(sph.phi) * Math.sin(sph.theta),
       controls.target.y + sph.r * Math.cos(sph.phi),
-      controls.target.z + sph.r * Math.sin(sph.theta),
+      controls.target.z + sph.r * Math.sin(sph.phi) * Math.cos(sph.theta),
     );
     controls.update();
   }, []);
@@ -1006,6 +1523,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     return () => window.removeEventListener('gap:preset', onPreset);
   }, []);
 
+  const viewerReadyOnce = useRef(false);
   /* ---------- the configurator's control surface (WP46) ----------
      The studio's build page is a separate client tree, so it drives this renderer the
      same way the preset buttons do: one window event per intent. Nothing here replaces
@@ -1019,14 +1537,10 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       if (preset.kind === 'interior' && !hasInterior) return;
       setPresetCode(code);
       presetRef.current = code;
-      const b = boundsRef.current;
-      if (!b) return;
-      const cam = resolveCamera(preset, b);
-      window.dispatchEvent(
-        new CustomEvent('gap:preset', {
-          detail: { position: cam.position, target: cam.target, fov: cam.fov },
-        }),
-      );
+      /* Fit from the measured mesh box (fitCamera), not the manifest box:
+         the manifest bounds are the file's raw units, and resolving a
+         preset from them put the camera inside the normalised Mazda. */
+      fitRef.current();
     },
     [hasInterior],
   );
@@ -1063,20 +1577,59 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
        straight after the draw: the canvas has no preserveDrawingBuffer, so the pixels
        are only there inside the same task as the render. */
     const onSnapshot = () => {
-      const { renderer, scene, camera } = R.current;
-      if (!renderer || !scene || !camera) {
+      const { renderer, scene, camera, car } = R.current;
+      /* No loaded model (still loading, load failed, or context lost) means
+         an empty stage: refuse instead of succeeding with a blank capture. */
+      /* While a switch is loading or has failed, the picture would
+         name/show a car the design no longer claims: refuse instead
+         of exporting the previous car under the new design. */
+      if (
+        !renderer ||
+        !scene ||
+        !camera ||
+        !car ||
+        busyRef.current ||
+        loadErrorRef.current ||
+        renderer.getContext().isContextLost()
+      ) {
         window.dispatchEvent(
-          new CustomEvent('gap:snapshot:result', { detail: { dataUrl: '', error: 'no-renderer' } }),
+          new CustomEvent('gap:snapshot:result', {
+            detail: {
+              dataUrl: '',
+              error: busyRef.current
+                ? 'model-loading'
+                : loadErrorRef.current
+                  ? 'model-load-failed'
+                  : car
+                    ? 'no-renderer'
+                    : 'no-model',
+            },
+          }),
         );
         return;
       }
       const previous = renderer.getPixelRatio();
       let dataUrl = '';
       let error = '';
+      let width = 0;
+      let height = 0;
       try {
-        renderer.setPixelRatio(RENDER_SETTINGS.pixelRatio);
+        /* Capped ratio (studio-limits): a large stage scales down to the
+           snapshot edge/pixel ceiling instead of exporting an unbounded
+           PNG; a normal stage keeps the render ratio unchanged. */
+        const cssWidth = renderer.domElement.clientWidth || renderer.domElement.width / previous;
+        const cssHeight = renderer.domElement.clientHeight || renderer.domElement.height / previous;
+        renderer.setPixelRatio(snapshotPixelRatio(cssWidth, cssHeight, RENDER_SETTINGS.pixelRatio));
         renderer.render(scene, camera);
+        width = renderer.domElement.width;
+        height = renderer.domElement.height;
         dataUrl = renderer.domElement.toDataURL('image/png');
+        if (!isSnapshotDataUrlWithinCap(dataUrl)) {
+          /* Inside the dimension cap but past the encoded-size cap:
+             refused, so no consumer downloads or stores it. */
+          dataUrl = '';
+          error = 'snapshot-too-large';
+        }
       } catch (e) {
         error = e instanceof Error ? e.message : 'render-failed';
       } finally {
@@ -1085,17 +1638,19 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       }
       window.dispatchEvent(
         new CustomEvent('gap:snapshot:result', {
-          detail: {
-            dataUrl,
-            error,
-            width: renderer.domElement.width,
-            height: renderer.domElement.height,
-          },
+          detail: { dataUrl, error, width, height },
         }),
       );
     };
     window.addEventListener('gap:set-design', onSetDesign);
     window.addEventListener('gap:snapshot', onSnapshot);
+    if (!viewerReadyOnce.current) {
+      viewerReadyOnce.current = true;
+      /* The panel may have read a design link before this chunk mounted; tell
+         it the listener exists so it can push that design now. Once only:
+         re-announcing would undo a compare view showing the factory car. */
+      window.dispatchEvent(new CustomEvent('gap:viewer-ready'));
+    }
     return () => {
       window.removeEventListener('gap:set-design', onSetDesign);
       window.removeEventListener('gap:snapshot', onSnapshot);
@@ -1104,8 +1659,15 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
 
   /* Outward: a panel reads the design the renderer is actually showing, so a change
      made with the viewer's own swatches appears in the build panel too. */
+  const outwardOnce = useRef(false);
   useEffect(() => {
     if (!hydrated.current) return;
+    if (!outwardOnce.current) {
+      /* Mount defaults are not a visitor change: reporting them overwrote a
+         design the panel had just read from a share link. */
+      outwardOnce.current = true;
+      return;
+    }
     window.dispatchEvent(
       new CustomEvent('gap:design-changed', {
         detail: { model, paint, wheels, env, exposure, interiorColour },
@@ -1116,10 +1678,14 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   useEffect(() => {
     window.dispatchEvent(
       new CustomEvent('gap:capabilities', {
-        detail: { model, hasInterior, ready: Boolean(bounds) && !loadError },
+        detail: {
+          model: displayed?.model ?? model,
+          hasInterior,
+          ready: Boolean(bounds) && Boolean(displayed),
+        },
       }),
     );
-  }, [model, hasInterior, bounds, loadError]);
+  }, [model, displayed, hasInterior, bounds]);
 
   /* The stage's own aspect ratio, read from the live canvas. */
   const stageAspect = useCallback(() => {
@@ -1139,8 +1705,13 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       const { camera, controls } = R.current;
       const b = R.current.fitBounds ?? boundsRef.current;
       if (!camera || !controls || !b) return false;
-      const preset =
+      const found =
         DEFAULT_CAMERA_PRESETS.find((p) => p.code === code) ?? DEFAULT_CAMERA_PRESETS[0];
+      /* Preset azimuths assume the car's length runs along z. A model whose
+         length runs along x (the Mazda) needs every azimuth turned a
+         quarter, or "side" lands on the rear bumper at close range. */
+      const preset =
+        b.size[0] > b.size[2] ? { ...found, azimuthDeg: found.azimuthDeg - 90 } : found;
       const aspect = stageAspect();
       const cam = refitCamera(resolveCamera(preset, b, undefined, aspect), b, aspect);
       /* A car is bottom heavy in frame: the sills and the near wheel project below the
@@ -1161,23 +1732,38 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   // Phase A: the manifest gives the model's bounding box, so the six named presets work
   // even for a model that has no camera_presets rows yet. The database rows, when they
   // exist, are rendered separately and win because a stored position beats a computed one.
+  /* Bounds/interior describe the displayed car: they switch only when
+     the displayed model does (the atomic swap), never at request time,
+     so a loading or failed switch keeps framing and gating the car
+     that is actually on screen. */
   useEffect(() => {
     let alive = true;
+    /* Previous model's bounds must not frame or gate the new displayed
+       car while its manifest entry loads. */
+    setBounds(null);
+    boundsRef.current = null;
+    setHasInterior(false);
+    if (!displayed) return;
     loadAssetManifest()
       .then((m) => {
-        const v = findVehicle(m, model);
+        const v = findVehicle(m, displayed.model);
         if (!alive || !v) return;
-        const lvl = effLod === 0 || effLod === 1 ? effLod : 2;
+        const lvl = displayed.lod === 0 || displayed.lod === 1 ? displayed.lod : 2;
         const lod = lodFor(v, lvl);
         setBounds(lod.bounds);
         boundsRef.current = lod.bounds;
         setHasInterior(lod.nodes.some((n) => n.role === 'interior'));
       })
-      .catch(() => setBounds(null));
+      .catch(() => {
+        /* Manifest unreachable: presets stay disabled rather than
+           framing from another model's bounds; the measured fitBounds
+           still frames the displayed car. */
+        if (alive) setBounds(null);
+      });
     return () => {
       alive = false;
     };
-  }, [model, effLod]);
+  }, [displayed]);
 
   /* The stage changes size when the window does (and the stage is the whole width
      of a phone), so the renderer is resized with it and the camera refits. Without
@@ -1232,7 +1818,24 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     fontSize: '0.85rem',
     cursor: 'pointer',
   } as const;
-  const posterSrc = `/models/poster-${model}.webp`;
+  /* Only the coupe and SUV have a poster still. Showing the coupe's image
+     under the Mazda's (or a test model's) name was a wrong-car fallback. */
+  /* Poster/label name the displayed car; before the first load lands
+     they name the requested one (there is no previous car to keep). */
+  const shownModel = displayed?.model ?? model;
+  const posterSrc =
+    shownModel === 'coupe' || shownModel === 'suv' ? `/models/poster-${shownModel}.webp` : null;
+  const modelLabel =
+    shownModel === 'mazda-3-hatchback'
+      ? labels.mazda3
+      : shownModel === 'coupe'
+        ? labels.coupe
+        : shownModel === 'suv'
+          ? labels.suv
+          : shownModel === 'test_sport_001'
+            ? labels.testSport
+            : labels.testSuv;
+  const glUnavailable = glState !== null;
 
   return (
     <div className="studio-viewer">
@@ -1241,8 +1844,13 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
           {DEFAULT_CAMERA_PRESETS.map((p) => {
             /* Interior views exist only for a model that has interior geometry, and no
                preset does anything once the model itself failed to load. */
+            /* A failed switch leaves the displayed car fully usable:
+               presets only die when nothing is displayed at all. */
             const unavailable =
-              !bounds || Boolean(loadError) || (p.kind === 'interior' && !hasInterior);
+              glUnavailable ||
+              !bounds ||
+              (!displayed && loadError) ||
+              (p.kind === 'interior' && !hasInterior);
             return (
               <li key={p.code}>
                 <button
@@ -1281,7 +1889,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
           })}
         </ul>
       )}
-      {!labels.storedPresets && !hasInterior && (
+      {chrome && !labels.storedPresets && !hasInterior && (
         <p id="studio-no-interior" className="note" data-no-interior="1">
           {labels.noInterior}
         </p>
@@ -1294,9 +1902,14 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       {loadError && (
         <p data-load-error="1" role="alert">
           {labels.loadFailed}{' '}
-          <span className="note" dir="ltr" style={{ fontSize: 13 }}>
-            ({loadError})
-          </span>
+          <button type="button" style={presetBtn} onClick={() => setLoadRetry((x) => x + 1)}>
+            {labels.retry}
+          </button>
+        </p>
+      )}
+      {wheelError && (
+        <p data-wheel-error="1" role="alert">
+          {labels.wheelLoadFailed}
         </p>
       )}
       {chrome && (
@@ -1306,18 +1919,25 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
               {labels.model}{' '}
               <select
                 style={sel}
+                disabled={glUnavailable}
                 value={model}
                 onChange={(e) => setModel(e.target.value as ModelId)}
               >
                 <option value="coupe">{labels.coupe}</option>
                 <option value="suv">{labels.suv}</option>
+                <option value="mazda-3-hatchback">{labels.mazda3}</option>
                 <option value="test_sport_001">{labels.testSport}</option>
                 <option value="test_suv_001">{labels.testSuv}</option>
               </select>
             </label>
             <label>
               {labels.paint}{' '}
-              <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
+              <select
+                style={sel}
+                disabled={glUnavailable || Boolean(stage)}
+                value={paint}
+                onChange={(e) => setPaint(Number(e.target.value))}
+              >
                 {PAINTS.map((p, i) => (
                   <option key={p.key} value={i}>
                     {labels.paints[p.key] ?? p.key}
@@ -1329,6 +1949,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
               {labels.wheels}{' '}
               <select
                 style={sel}
+                disabled={glUnavailable || Boolean(stage)}
                 value={wheels}
                 onChange={(e) => setWheels(e.target.value as Wheels)}
               >
@@ -1339,7 +1960,12 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
             </label>
             <label>
               {labels.env}{' '}
-              <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>
+              <select
+                style={sel}
+                disabled={glUnavailable}
+                value={env}
+                onChange={(e) => setEnv(e.target.value as Env)}
+              >
                 <option value="studio">{labels.envStudio}</option>
                 <option value="outdoor">{labels.envOutdoor}</option>
               </select>
@@ -1348,6 +1974,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
               {labels.quality}{' '}
               <select
                 style={sel}
+                disabled={glUnavailable}
                 value={quality}
                 onChange={(e) => setQuality(e.target.value as Quality)}
               >
@@ -1361,6 +1988,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
               {labels.lod}{' '}
               <select
                 style={sel}
+                disabled={glUnavailable}
                 value={String(lodSel)}
                 onChange={(e) =>
                   setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))
@@ -1368,7 +1996,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
               >
                 <option value="auto">{labels.lodAuto}</option>
                 {([0, 1, 2] as const).map((n) => (
-                  <option key={n} value={n}>
+                  <option key={n} value={n} disabled={model === 'mazda-3-hatchback' && n !== 0}>
                     {[labels.qHigh, labels.qMedium, labels.qLow][n]}
                   </option>
                 ))}
@@ -1379,29 +2007,43 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       )}
       {glState === null ? (
         <>
+          {/* Interactive orbit surface, not an image: role=img hid the
+              keyboard interaction from assistive tech. A labelled group
+              described by the arrow-key hint says what it is and how
+              to drive it. */}
           <div
             className="studio-stage"
             ref={mount}
-            role="img"
+            role="group"
             aria-label={labels.viewerLabel}
+            aria-describedby="studio-canvas-hint"
             tabIndex={0}
             onKeyDown={onCanvasKey}
           />
-          {chrome && (
-            <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
+          {chrome ? (
+            <p id="studio-canvas-hint" style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>
+              {labels.canvasHint}
+            </p>
+          ) : (
+            /* Design mode shows the drag hint visually; the keyboard
+               hint still reaches screen readers. */
+            <p id="studio-canvas-hint" className="sr-only">
+              {labels.canvasHint}
+            </p>
           )}
           {envError && (
             <p role="status" data-env-error="1">
               {labels.envFailed}
             </p>
           )}
-          {/* A failed load has no stats to report; the old "0 tris" line read as a claim. */}
-          {!loadError && busy && (
+          {busy && (
             <p aria-live="polite" dir="ltr">
               {labels.loading}
             </p>
           )}
-          {!loadError && !busy && debug && (
+          {/* Stats belong to the displayed car and survive a failed
+              switch; with nothing displayed there are no stats to claim. */}
+          {displayed && !busy && debug && (
             <p aria-live="polite" dir="ltr" data-debug-stats="1">
               {stats} — {labels.active}: {level}
             </p>
@@ -1409,13 +2051,16 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         </>
       ) : (
         <div data-testid="studio-webgl-fallback">
-          {/* static poster: a rendered still of the repo's own CC-BY model, no
-            third-party asset; localized message explains the fallback */}
-          <img
-            src={posterSrc}
-            alt={model === 'coupe' ? labels.coupe : labels.suv}
-            style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 12 }}
-          />
+          {/* Static poster only when it is this model's own still; otherwise
+              no image rather than another car's. Controls above are disabled
+              and the message explains why. */}
+          {posterSrc ? (
+            <img
+              src={posterSrc}
+              alt={modelLabel}
+              style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 12 }}
+            />
+          ) : null}
           <p role="status">{glState === 'lost' ? labels.contextLost : labels.webglUnavailable}</p>
         </div>
       )}

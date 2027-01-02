@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { engineImportKey, legacyEngineCode } from '../scripts/lib/engine-identity.mjs';
+import { frozenCounters, seedBrandsModels } from './import-fixture.mjs';
 
 /**
  * REVIEW-ONLY, SYNTHETIC-LOCAL-ONLY test for engine identity and the re-import (0051).
@@ -155,6 +156,10 @@ test('the snapshot imports with every stated engine figure, and a second run cha
       { configs: 0, engines: 0 },
       'this test imports the whole snapshot and leaves it; point it at a fresh gap_test_* database',
     );
+    /* The importer refuses a record whose model has no row under its brand,
+       so the snapshot's brands/models are planted first, as the catalogue
+       seed plants them for the real import. */
+    await seedBrandsModels(client, eligible);
   } finally {
     await client.end();
   }
@@ -323,10 +328,11 @@ test('two records whose engines differ only in capacity stay two engines, on the
     { ...base, id: 'engine-test-twin-base', trim: 'Base' },
     { ...base, id: 'engine-test-twin-sport', trim: 'Sport' },
   ];
-  writeFileSync(file, JSON.stringify({ cars: records }));
+  writeFileSync(file, JSON.stringify({ ...frozenCounters(records), cars: records }));
 
   const client = await connect();
   try {
+    await seedBrandsModels(client, records);
     const first = runImport(file);
     assert.equal(first.failed, null, 'the synthetic import must succeed');
     assert.equal(first.report.imported, 2);
@@ -378,10 +384,11 @@ test('a stated factory code is stored as stated, and a code too long for the col
     catalogue_eligible: true,
     image: null,
   };
-  writeFileSync(stated, JSON.stringify({ cars: [record] }));
+  writeFileSync(stated, JSON.stringify({ ...frozenCounters([record]), cars: [record] }));
 
   const client = await connect();
   try {
+    await seedBrandsModels(client, [record]);
     const run = runImport(stated);
     assert.equal(run.failed, null, 'the import must succeed');
     const row = await client.query(
@@ -404,6 +411,7 @@ test('a stated factory code is stored as stated, and a code too long for the col
   writeFileSync(
     tooLong,
     JSON.stringify({
+      ...frozenCounters([record]),
       cars: [
         {
           ...record,

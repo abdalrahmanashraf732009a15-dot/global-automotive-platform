@@ -60,8 +60,27 @@ export async function processImage(buf: Buffer): Promise<ProcessedImage> {
     if (w > width) continue; // never upscale
     sizes.push({
       width: w,
-      data: await img.clone().resize({ width: w }).webp({ quality: 80 }).toBuffer(),
+      data: await img.clone().rotate().resize({ width: w }).webp({ quality: 80 }).toBuffer(),
     });
   }
   return { width, height, webp, sizes };
+}
+
+/**
+ * Re-encode a user upload in its own format with ALL metadata stripped
+ * (EXIF incl. GPS and device data) and EXIF orientation applied. Community
+ * and part photos were stored raw, so a phone photo served back carried
+ * its location to anyone who fetched the file. Decoding here also rejects
+ * pixel bombs and files that only carry image magic bytes.
+ */
+export async function stripUploadedPhoto(
+  buf: Buffer,
+  ext: 'jpg' | 'png' | 'webp',
+): Promise<Buffer> {
+  const img = sharp(buf, { limitInputPixels: MAX_PIXELS }).rotate();
+  const meta = await img.metadata();
+  if (!meta.width || !meta.height) throw new Error('UNREADABLE_IMAGE');
+  if (ext === 'jpg') return img.jpeg({ quality: 90 }).toBuffer();
+  if (ext === 'png') return img.png({ compressionLevel: 9 }).toBuffer();
+  return img.webp({ quality: 90 }).toBuffer();
 }

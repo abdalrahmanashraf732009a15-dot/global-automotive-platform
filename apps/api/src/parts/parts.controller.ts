@@ -1,18 +1,18 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { ApiErrors } from '../common/error-response';
-import { Cacheable } from '../common/public-cache';
 import { ListPartsDto } from './list-parts.dto';
 import { PartsService } from './parts.service';
 import { PartBrandOption, PartCategoryOption, PartDetail, PartList } from './parts.types';
 
 @ApiTags('parts')
+/* No public cache on catalogue parts: a rejected/deprecated part must
+   disappear on the next request, not after a cache window. */
 @Controller('parts')
 export class PartsController {
   constructor(private readonly parts: PartsService) {}
 
   @Get()
-  @Cacheable(30)
   @ApiOkResponse({ type: PartList })
   @ApiErrors(400)
   list(@Query() q: ListPartsDto): Promise<PartList> {
@@ -20,7 +20,6 @@ export class PartsController {
   }
 
   @Get(':slug')
-  @Cacheable(30)
   @ApiOkResponse({ type: PartDetail })
   /* No 400 is documented here, and that is a measurement rather than a preference: a
      slug is a path segment with a primitive metatype, which the global ValidationPipe
@@ -41,7 +40,6 @@ export class PartBrandsController {
   constructor(private readonly parts: PartsService) {}
 
   @Get()
-  @Cacheable(30)
   @ApiOkResponse({ type: [PartBrandOption] })
   list(): Promise<PartBrandOption[]> {
     return this.parts.brands();
@@ -54,7 +52,6 @@ export class PartCategoriesController {
   constructor(private readonly parts: PartsService) {}
 
   @Get()
-  @Cacheable(30)
   @ApiOkResponse({ type: [PartCategoryOption] })
   list(): Promise<PartCategoryOption[]> {
     return this.parts.categories();

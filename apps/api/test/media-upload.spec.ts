@@ -78,7 +78,13 @@ describe('media upload with licence evidence', () => {
   let userTok: string;
   let vcfgId: string;
 
+  const savedUploadEnv = process.env.VISION_ADMIN_MEDIA_UPLOAD;
+
   beforeAll(async () => {
+    /* Admin media upload is storage-gated and closed by default; open it
+       explicitly for this non-production suite so the guard matrix below
+       measures roles, not the surface lock (proven closed elsewhere). */
+    process.env.VISION_ADMIN_MEDIA_UPLOAD = 'open';
     app = await createApp({}, logs);
     const adminId = await createUser(p, 'j4-admin@example.test', PW, { role: 'admin' });
     await createUser(p, 'j4-moderator@example.test', PW, { role: 'moderator' });
@@ -94,6 +100,8 @@ describe('media upload with licence evidence', () => {
   afterAll(async () => {
     await app.close();
     await p.end();
+    if (savedUploadEnv === undefined) delete process.env.VISION_ADMIN_MEDIA_UPLOAD;
+    else process.env.VISION_ADMIN_MEDIA_UPLOAD = savedUploadEnv;
   });
 
   const uploadReq = (tok: string | null) => {
@@ -296,10 +304,21 @@ describe('media upload with licence evidence', () => {
       licenseId,
       adminUser.rows[0].id,
     ]);
-    await p.query(`UPDATE media_assets SET status = 'published' WHERE id = $1`, [mediaAssetId]);
-    await p.query(`UPDATE vehicle_images SET status = 'published' WHERE media_asset_id = $1`, [
-      mediaAssetId,
-    ]);
+    /* Published and displayed, with the display evidence 0019 requires:
+       the API serves only published + displayed pictures. */
+    await p.query(
+      `UPDATE media_assets SET status = 'published', display_status = 'displayed',
+              display_verified_by = $2, display_verified_at = now(),
+              display_reason = 'CC-BY licence approved'
+        WHERE id = $1`,
+      [mediaAssetId, adminUser.rows[0].id],
+    );
+    await p.query(
+      `UPDATE vehicle_images SET status = 'published', display_status = 'displayed',
+              display_status_reason = 'CC-BY licence approved'
+        WHERE media_asset_id = $1`,
+      [mediaAssetId],
+    );
     await p.query(`UPDATE vehicle_configurations SET content_level = 2 WHERE id = $1`, [vcfgId]);
 
     const detailAfter = await request(app.getHttpServer())
@@ -319,10 +338,12 @@ describe('media upload with licence evidence', () => {
       licenseId,
     ]);
     expect(lic.rows[0].verification_status).toBe('deprecated');
-    const vimg = await p.query('SELECT status FROM vehicle_images WHERE media_asset_id = $1', [
-      mediaAssetId,
-    ]);
+    const vimg = await p.query(
+      'SELECT status, display_status FROM vehicle_images WHERE media_asset_id = $1',
+      [mediaAssetId],
+    );
     expect(vimg.rows[0].status).toBe('draft');
+    expect(vimg.rows[0].display_status).toBe('withheld');
 
     const detailRevoked = await request(app.getHttpServer())
       .get(v1(`/vehicles/${vcfgId}`))

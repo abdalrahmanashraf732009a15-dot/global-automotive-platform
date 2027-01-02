@@ -14,6 +14,54 @@
       "reason": "The same product name inside a sentence on the community page: a brand word, not prose."
     },
     {
+      "file": "apps/web/src/app/[locale]/community/[id]/page.tsx",
+      "rule": "jsx-text",
+      "text": "VISION",
+      "reason": "The same product name inside a sentence on the community post detail page: a brand word, not prose."
+    },
+    {
+      "file": "apps/web/src/components/CommunityFeed.tsx",
+      "rule": "jsx-text",
+      "text": "V",
+      "reason": "The single-letter VISION monogram in the community avatar mark. A brand initial, identical in both locales and never translated, like the VISION wordmark."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-text",
+      "text": "VISION",
+      "reason": "The studio wordmark in both bars. The product name stays VISION in both locales and is never translated."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-text",
+      "text": "3D Studio",
+      "reason": "The studio brand lockup beside the VISION wordmark in both bars, identical in both locales and never translated."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-expression",
+      "text": " MB",
+      "reason": "The megabyte unit suffix beside a Latin-digit file size in a dir=ltr cell; the unit symbol is identical in both locales."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-text",
+      "text": "3D",
+      "reason": "The 3D badge on the studio chooser cards and stage. The same token in both locales (vision.homeStudioBadge is '3D' in ar and en), a technology mark, not prose."
+    },
+    {
+      "file": "apps/web/src/components/StudioApproved.tsx",
+      "rule": "jsx-attribute",
+      "text": "aria-label=\"VISION 3D\"",
+      "reason": "The stage car's accessible name is the same VISION 3D brand lockup, identical in both locales."
+    },
+    {
+      "file": "apps/web/src/app/[locale]/cars/[id]/page.tsx",
+      "rule": "jsx-text",
+      "text": "3D",
+      "reason": "The 3D mark on the car page studio banner. The same token in both locales, a technology mark, not prose."
+    },
+    {
       "file": "apps/web/src/components/SiteFooter.tsx",
       "rule": "string-arabic",
       "text": "العربية",
@@ -70,6 +118,54 @@
       "file": "packages/ui/src/palette.stories.tsx",
       "rule": "*",
       "reason": "Storybook documentation of the palette: the labels name design tokens and measured contrast ratios, and the file is not part of the site."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-text",
+      "text": "الصفحة الرئيسية",
+      "reason": "Same boundary: the Arabic way home when retry cannot recover."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-text",
+      "text": "Home",
+      "reason": "Same boundary: the English way home when retry cannot recover."
+    },
+    {
+      "file": "apps/web/src/lib/workshop-place.ts",
+      "rule": "string-arabic",
+      "text": "بني سويف",
+      "reason": "A multi-word Arabic place name keying the workshop place table, paired in the same entry with its English canonical filter value; the table is bilingual data the search haystack reads, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
+    },
+    {
+      "file": "apps/web/src/lib/workshop-place.ts",
+      "rule": "string-arabic",
+      "text": "شمال سيناء",
+      "reason": "A multi-word Arabic place name keying the workshop place table, paired in the same entry with its English canonical filter value; the table is bilingual data the search haystack reads, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
+    },
+    {
+      "file": "apps/web/src/lib/workshop-place.ts",
+      "rule": "string-arabic",
+      "text": "البحر الأحمر",
+      "reason": "A multi-word Arabic place name keying the workshop place table, paired in the same entry with its English canonical filter value; the table is bilingual data the search haystack reads, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
+    },
+    {
+      "file": "apps/web/src/lib/workshop-place.ts",
+      "rule": "string-arabic",
+      "text": "جنوب سيناء",
+      "reason": "A multi-word Arabic place name keying the workshop place table, paired in the same entry with its English canonical filter value; the table is bilingual data the search haystack reads, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
+    },
+    {
+      "file": "apps/web/src/lib/workshop-filters.ts",
+      "rule": "string-arabic",
+      "text": "إم جي",
+      "reason": "A multi-word Arabic brand name keying the workshop brand table, paired in the same entry with its stored English brand; the table is bilingual matching data for a filter value written in Arabic, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
+    },
+    {
+      "file": "apps/web/src/lib/workshop-filters.ts",
+      "rule": "string-arabic",
+      "text": "بي إم دبليو",
+      "reason": "A multi-word Arabic brand name keying the workshop brand table, paired in the same entry with its stored English brand; the table is bilingual matching data for a filter value written in Arabic, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
     }
   ]
 }

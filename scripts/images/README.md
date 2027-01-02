@@ -9,15 +9,17 @@ real.
 
 ## Files
 
-| File                   | What it does                                                                                             |
-| ---------------------- | -------------------------------------------------------------------------------------------------------- |
-| `license-validator.ts` | The gate: allowed and rejected licences, `validateImageLicense`, `requireAttribution`, `attributionLine` |
-| `wikimedia-client.ts`  | Wikimedia Commons search, licence filter applied before any download                                     |
-| `pexels-client.ts`     | Pexels search (`PEXELS_API_KEY`)                                                                         |
-| `unsplash-client.ts`   | Unsplash search (`UNSPLASH_ACCESS_KEY`)                                                                  |
-| `downloader.ts`        | Download and verify: content type, container signature, header dimensions, byte ceiling, SHA-256         |
-| `upload-to-r2.ts`      | Store to Cloudflare R2 when configured, local directory otherwise                                        |
-| `tests/`               | The gate's tests and the header parsers' tests                                                           |
+| File                               | What it does                                                                                             |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `license-validator.ts`             | The gate: allowed and rejected licences, `validateImageLicense`, `requireAttribution`, `attributionLine` |
+| `wikimedia-client.ts`              | Wikimedia Commons search, licence filter applied before any download                                     |
+| `pexels-client.ts`                 | Pexels search (`PEXELS_API_KEY`)                                                                         |
+| `unsplash-client.ts`               | Unsplash search (`UNSPLASH_ACCESS_KEY`)                                                                  |
+| `downloader.ts`                    | Download and verify: content type, container signature, header dimensions, byte ceiling, SHA-256         |
+| `upload-to-r2.ts`                  | Store to Cloudflare R2 when configured, local directory otherwise                                        |
+| `batch-image-manifest.ts`          | Validate a proposed Wikimedia attachment + market decision for batch rows; attaches nothing              |
+| `validate-batch-image-manifest.ts` | Read-only CLI for the manifest validator (no network, download, database or write)                       |
+| `tests/`                           | The gate's tests and the header parsers' tests                                                           |
 
 ## Licences
 

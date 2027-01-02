@@ -90,6 +90,16 @@ test('the two four-wheel values keep different keys, and the same Arabic', () =>
   assert.equal(en(specLabel('drive', '4wd', 'en')), 'four-wheel drive');
 });
 
+test('gasoline and the closed gearbox values print their approved Arabic label', () => {
+  assert.equal(ar(specLabel('fuel', 'gasoline', 'ar')), 'بنزين');
+  assert.equal(ar(specLabel('fuel', 'Gasoline', 'ar')), 'بنزين');
+  assert.equal(ar(specLabel('transmission', 'manual', 'ar')), 'يدوي');
+  assert.equal(ar(specLabel('transmission', 'automatic', 'ar')), 'أوتوماتيك');
+  assert.equal(en(specLabel('transmission', 'manual', 'en')), 'manual');
+  assert.deepEqual(unlabelled('fuel', ['gasoline', 'petrol']), []);
+  assert.deepEqual(unlabelled('transmission', ['manual', 'automatic']), []);
+});
+
 test('the gearbox is printed exactly as the record states it', () => {
   const raw = '7 gears, automatic transmission DSG';
   const label = specLabel('transmission', raw, 'ar');
@@ -138,7 +148,7 @@ test('a mixed value keeps both scripts exactly', () => {
 });
 
 test('an unknown value prints the record value, as it did before the words moved', () => {
-  assert.deepEqual(specLabel('body', 'targa', 'ar'), { text: 'targa', ltr: true });
+  assert.deepEqual(specLabel('body', 'speedster', 'ar'), { text: 'speedster', ltr: true });
   assert.equal(specLabel('body', '', 'ar'), null);
   assert.equal(specLabel('body', null, 'ar'), null);
 });
@@ -162,7 +172,7 @@ test('an unknown value still shows on the card and the page: Latin, Arabic and m
   /* The regression this guards: returning a key for an unapproved value would have resolved
      to null and dropped the value from the card, where it used to print. */
   const cases: Array<['body' | 'fuel' | 'drive', string, boolean]> = [
-    ['body', 'targa', true],
+    ['body', 'speedster', true],
     ['body', 'بيك أب', false],
     ['body', 'SUV Coupé', true],
     ['fuel', 'hydrogen', true],
@@ -199,4 +209,69 @@ test('a known value is resolved through the translator, and isolated only when L
      Latin one is printed as it is. Only SUV and free text are isolated. */
   const english = shown('fuel', 'plug_in_hybrid', 'en');
   assert.deepEqual(english, { text: 'plug-in hybrid', isolated: 'plug-in hybrid' });
+});
+
+test('aspiration and segment resolve to approved labels in both locales', () => {
+  assert.equal(ar(specLabel('aspiration', 'naturally_aspirated', 'ar')), 'تنفس طبيعي');
+  assert.equal(ar(specLabel('aspiration', 'turbocharged', 'ar')), 'تيربو');
+  assert.equal(en(specLabel('aspiration', 'supercharged', 'en')), 'supercharged');
+  assert.equal(ar(specLabel('segment', 'economy', 'ar')), 'اقتصادية');
+  assert.equal(ar(specLabel('segment', 'mid', 'ar')), 'متوسطة');
+  assert.equal(en(specLabel('segment', 'luxury', 'en')), 'luxury');
+  assert.deepEqual(unlabelled('aspiration', ['turbocharged', 'electric_motor']), [
+    'electric_motor',
+  ]);
+  assert.equal(ar(specLabel('segment', 'supercar', 'ar')), 'سوبر كار');
+  assert.deepEqual(unlabelled('segment', ['mid', 'supercar']), []);
+});
+
+test('electrification, body subtype and other_documented resolve, never raw', () => {
+  assert.equal(ar(specLabel('electrification', 'mild_hybrid', 'ar')), 'هايبرد خفيف');
+  assert.equal(en(specLabel('electrification', 'battery_electric', 'en')), 'battery electric');
+  assert.equal(ar(specLabel('bodySubtype', 'crossover', 'ar')), 'كروس أوفر');
+  assert.equal(ar(specLabel('body', 'other_documented', 'ar')), 'أخرى موثقة');
+  assert.equal(en(specLabel('segment', 'other_documented', 'en')), 'other (documented)');
+  assert.deepEqual(unlabelled('electrification', ['mild_hybrid', 'none']), []);
+  assert.deepEqual(unlabelled('bodySubtype', ['crossover']), []);
+});
+
+test('missing-value sentinels print nothing, so callers state the localised missing state', () => {
+  for (const raw of ['unknown', 'Unknown', ' UNKNOWN ', 'not_recorded', 'not_stated', 'n/a']) {
+    assert.equal(specLabel('transmission', raw, 'ar'), null, raw);
+    assert.equal(specLabel('transmission', raw, 'en'), null, raw);
+    assert.equal(specLabel('body', raw, 'ar'), null, raw);
+    assert.equal(specLabel('fuel', raw, 'en'), null, raw);
+  }
+  assert.deepEqual(unlabelled('body', ['unknown', 'speedster']), ['speedster']);
+});
+
+test('live facet body values outside the canonical set resolve to Arabic, never raw', () => {
+  /* Batch 11: catalogue body tiles printed «bus»/«minivan» raw in Arabic. */
+  const cases: Array<[string, string, string]> = [
+    ['bus', 'حافلة', 'bus'],
+    ['minibus', 'حافلة صغيرة', 'minibus'],
+    ['minivan', 'ميني فان', 'minivan'],
+    ['mini van', 'ميني فان', 'minivan'],
+    ['microvan', 'ميكرو فان', 'microvan'],
+    ['crossover', 'كروس أوفر', 'crossover'],
+    ['saloon', 'سيدان', 'sedan'],
+    ['cabriolet', 'مكشوفة', 'convertible'],
+    ['station wagon (estate)', 'ستيشن', 'estate'],
+    ['pick-up', 'بيك أب', 'pickup'],
+    ['targa', 'تارجا', 'targa'],
+    ['fastback', 'فاست باك', 'fastback'],
+    ['limousine', 'ليموزين', 'limousine'],
+  ];
+  for (const [value, arabic, english] of cases) {
+    assert.equal(ar(specLabel('body', value, 'ar')), arabic, value);
+    assert.equal(en(specLabel('body', value, 'en')), english, value);
+  }
+  assert.deepEqual(specLabel('body', 'SUV (Sport Utility Vehicle)', 'ar'), {
+    text: 'SUV',
+    ltr: true,
+  });
+  assert.deepEqual(
+    unlabelled('body', [...cases.map(([value]) => value), 'suv (sport utility vehicle)']),
+    [],
+  );
 });

@@ -18,7 +18,7 @@
  * restore, and exits non-zero.
  */
 import { randomBytes } from 'node:crypto';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -32,6 +32,7 @@ import {
   readManifest,
   redactUrl,
   report,
+  sha256File,
   type BackupManifest,
   type CheckResult,
 } from './lib.js';
@@ -40,10 +41,12 @@ import {
   dropDatabase,
   hasTables,
   migrationHead,
+  pgConnection,
   pgRestoreBin,
   psql,
   run,
   tableNames,
+  urlForDatabase,
 } from './pg.js';
 
 const USAGE = `Restore a backup, and check what came back.
@@ -122,12 +125,6 @@ function parseOptions(argv: readonly string[]): Options | null {
   };
 }
 
-function urlForDatabase(url: string, name: string): string {
-  const copy = new URL(url);
-  copy.pathname = `/${name}`;
-  return copy.toString();
-}
-
 function compareWithManifest(target: string, manifest: BackupManifest): CheckResult[] {
   const checks: CheckResult[] = [];
   const tables = tableNames(target);
@@ -187,6 +184,15 @@ async function main(argv: readonly string[]): Promise<number> {
   const manifest = readManifest(options.manifest);
   const dumpPath = options.manifest.replace(/\.manifest\.json$/, '');
   if (!existsSync(dumpPath)) throw new Error(`${dumpPath} does not exist`);
+  /* Integrity first: never replay a corrupted or truncated dump into a
+     database and diagnose it afterwards. */
+  const dumpBytes = statSync(dumpPath).size;
+  const dumpSha256 = sha256File(dumpPath);
+  if (dumpBytes !== manifest.bytes || dumpSha256 !== manifest.sha256) {
+    throw new Error(
+      `dump integrity check failed: size ${dumpBytes} (manifest ${manifest.bytes}), sha256 ${dumpSha256} (manifest ${manifest.sha256})`,
+    );
+  }
   console.log(
     `restore: ${manifest.file} (${humanBytes(manifest.bytes)}, ${manifest.table_count} tables, ${manifest.row_count} rows)`,
   );
@@ -215,10 +221,23 @@ async function main(argv: readonly string[]): Promise<number> {
   let failed = false;
   try {
     const startedAt = Date.now();
+    const connection = pgConnection(target);
     run(
       pgRestoreBin(),
-      ['--no-owner', '--exit-on-error', `--dbname=${target}`, dumpPath],
+      [
+        '--no-owner',
+        '--exit-on-error',
+        /* Atomic replay: a failed --force restore rolls back instead of
+           leaving a half-cleaned, half-restored database. */
+        '--single-transaction',
+        /* --force means the restore replaces what is there; without
+           --clean/--if-exists pg_restore fails on the first CREATE TABLE. */
+        ...(options.force && !options.scratch ? ['--clean', '--if-exists'] : []),
+        `--dbname=${connection.database}`,
+        dumpPath,
+      ],
       `pg_restore of ${dumpPath}`,
+      connection.env,
     );
     const elapsed = Date.now() - startedAt;
     console.log(`restore: pg_restore finished in ${elapsed} ms`);
@@ -231,6 +250,10 @@ async function main(argv: readonly string[]): Promise<number> {
         console.log(`restore: ${databaseName(target)} was left in place so it can be inspected`);
       }
     }
+  } catch (error) {
+    /* Keep a failed scratch restore for inspection, as documented. */
+    failed = true;
+    throw error;
   } finally {
     if (scratchName !== null && !failed && !options.keep) {
       dropDatabase(options.databaseUrl as string, scratchName);
@@ -241,7 +264,11 @@ async function main(argv: readonly string[]): Promise<number> {
   }
 
   if (failed) return 1;
-  console.log(`restore: done, ${databaseName(target)} matches the backup`);
+  console.log(
+    options.verify
+      ? `restore: done, ${databaseName(target)} matches the backup`
+      : `restore: done, ${databaseName(target)} restored without manifest verification (--no-verify)`,
+  );
   return 0;
 }
 

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { safeProxyPath } from '@/lib/proxy-path';
 import { apiWithAuth, csrfOk } from '@/lib/server-auth';
 
 /**
@@ -7,9 +8,11 @@ import { apiWithAuth, csrfOk } from '@/lib/server-auth';
  */
 async function proxy(req: Request, path: string[], method: string) {
   if (method !== 'GET' && !csrfOk(req)) return NextResponse.json({ code: 'CSRF' }, { status: 403 });
+  const safe = safeProxyPath(path);
+  if (safe === null) return NextResponse.json({ code: 'BAD_PROXY_PATH' }, { status: 400 });
   const url = new URL(req.url);
   const body = method === 'GET' ? undefined : await req.text();
-  const res = await apiWithAuth(`/admin/${path.join('/')}${url.search}`, { method, body });
+  const res = await apiWithAuth(`/admin/${safe}${url.search}`, { method, body });
   const text = await res.text();
   return new NextResponse(text, {
     status: res.status,

@@ -15,7 +15,57 @@ export const GATE_STEPS = [
   {
     id: 'quality',
     ci: { workflow: 'ci.yml', job: 'Lint, format, types' },
-    local: { command: 'sh', args: ['-c', 'pnpm lint && pnpm format:check && pnpm typecheck'] },
+    // Every non-install step of the CI job, in CI order. The one step left
+    // out is the advisory `pnpm audit --prod`: it needs the network and is
+    // continue-on-error in CI, so it never decides acceptance.
+    local: {
+      command: 'sh',
+      args: [
+        '-c',
+        [
+          'node tools/3d/verify-lods.mjs',
+          'pnpm test:wave-zero',
+          'pnpm build:real-device --check',
+          'pnpm lint',
+          'pnpm format:check',
+          'node scripts/schema-docs.mjs --check',
+          'pnpm typecheck',
+          'pnpm check:licenses',
+          'pnpm audit:licenses',
+          'node apps/web/scripts/gen-asset-manifest.mjs',
+          'pnpm exec prettier --write apps/web/public/models/asset_manifest.json',
+          'git diff --exit-code apps/web/public/models/asset_manifest.json && test -z "$(git status --porcelain -- apps/web/public/models/asset_manifest.json)"',
+          'bash scripts/lint-demo-grade.sh',
+          'node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts',
+          'TSX_TSCONFIG_PATH=$PWD/apps/web/tsconfig.test.json node --import tsx --test --test-name-pattern "committed snapshot" apps/web/tests/catalog.test.ts',
+          'pnpm python:deps',
+          'PYTHONPATH=$PWD/.py-deps python3 tools/dataset/test_export_deterministic.py',
+          'pnpm check:bidi',
+          'pnpm check:phase',
+          'pnpm test:i18n',
+          'pnpm --filter @gap/web test:unit',
+          'pnpm test:phase',
+          'pnpm test:i18n-render',
+          'pnpm i18n:check',
+          'pnpm check:contrast',
+          'pnpm test:ingestion',
+          'pnpm test:images',
+          'pnpm test:licenses',
+          'pnpm validate:licenses',
+          'pnpm test:company',
+          'pnpm test:models',
+          'pnpm validate:models',
+          'pnpm test:parts',
+          'pnpm --filter @gap/db test:candidate-pool && pnpm --filter @gap/db test:importer-lib',
+          'pnpm test:generations',
+          'pnpm validate:generations',
+          'pnpm test:centers',
+          'pnpm check:legal',
+          'node tools/legal/check-legal.mjs --self-test',
+        ].join(' && '),
+      ],
+    },
+    note: 'advisory network step `pnpm audit --prod` not run locally; it cannot fail the CI job either',
   },
   {
     id: 'dataset',
@@ -23,7 +73,28 @@ export const GATE_STEPS = [
       workflow: 'ci.yml',
       job: 'Dataset invariants (schema, coverage, row counts, dedupe provenance)',
     },
-    local: { command: 'pnpm', args: ['validate:all-data:check'] },
+    local: {
+      command: 'sh',
+      args: [
+        '-c',
+        [
+          'python3 tools/dataset/validate.py --baseline',
+          'python3 tools/dataset/invariants.py',
+          'python3 tools/dataset/quality_selftest.py',
+          'python3 tools/dataset/quality.py',
+          'python3 tools/dataset/rowcounts.py --check',
+          'python3 tools/dataset/test_rowcounts.py',
+          'python3 tools/dataset/dedupe.py --check',
+          'python3 tools/ci/python-deps.py',
+          'PYTHONPATH=$PWD/.py-deps python3 tools/dataset/export.py',
+          'PYTHONPATH=$PWD/.py-deps python3 tools/dataset/check_export_drift.py',
+          'pnpm validate:all-data:check',
+          'pnpm check:performance-budget -- --allow-partial',
+          'pnpm validate:parts',
+        ].join(' && '),
+      ],
+    },
+    note: 'row-count and dedupe checks read git history, so a shallow clone cannot reproduce this job',
   },
   {
     id: 'database',
@@ -31,8 +102,34 @@ export const GATE_STEPS = [
       workflow: 'ci.yml',
       job: 'Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container',
     },
-    local: { command: 'sh', args: ['-c', 'pnpm test:db && pnpm db:rollback:test'] },
-    note: 'needs a local postgres 16 with the migrations applied',
+    local: {
+      command: 'sh',
+      args: [
+        '-c',
+        [
+          'pnpm test:db',
+          'pnpm --filter @gap/db test',
+          'node packages/db/scripts/run-db-tests.mjs',
+          'pnpm test:backup',
+          'pnpm --filter @gap/db test:model-lookup',
+          'pnpm --filter @gap/db test:mutations',
+          'pnpm db:rollback:test',
+          'pnpm --filter @gap/db test:license-approval',
+          'pnpm --filter @gap/db test:seed',
+          'pnpm db:migrate:deploy',
+          'pnpm db:seed',
+          'pnpm tsx scripts/ingestion/validate-all.ts --min-vpic 0',
+          'pnpm --filter @gap/db test:image-registry',
+          'pnpm validate:image-registry',
+          'pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-data.ts',
+          'pnpm validate:licenses --database',
+          'pnpm --filter @gap/db test:backup-restore',
+          'pnpm db:types',
+          'git diff --exit-code packages/db/src/generated/db-types.ts && test -z "$(git status --porcelain -- packages/db/src/generated/db-types.ts)"',
+        ].join(' && '),
+      ],
+    },
+    note: 'needs a local postgres 16 (DATABASE_URL) and postgresql-client-16 for backup-restore; PGlite runs are not this gate',
   },
   {
     id: 'compose',
@@ -46,12 +143,27 @@ export const GATE_STEPS = [
   {
     id: 'api',
     ci: { workflow: 'ci.yml', job: 'API tests with coverage gate (80%)' },
-    local: { command: 'pnpm', args: ['--filter', '@gap/api', 'test'] },
+    local: {
+      command: 'sh',
+      args: [
+        '-c',
+        // The base must not be HEAD: after a commit, comparing the committed
+        // openapi.json with HEAD compares it with itself and every committed
+        // break passes. CI compares against the PR base / push-before; the
+        // local mirror compares against the merge-base with main (override
+        // with OPENAPI_BASE). No resolvable base fails the step, like CI.
+        'BASE="${OPENAPI_BASE:-$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null)}"; if [ -n "$BASE" ] && [ "$(git rev-parse "$BASE" 2>/dev/null)" = "$(git rev-parse HEAD)" ]; then BASE="$(git rev-parse HEAD^1 2>/dev/null)"; fi; test -n "$BASE" && test "$(git rev-parse "$BASE")" != "$(git rev-parse HEAD)" && pnpm --filter @gap/api openapi:breaking -- --base "$BASE" && pnpm --filter @gap/api test',
+      ],
+    },
   },
   {
     id: 'web-build',
     ci: { workflow: 'ci.yml', job: 'Web build + Storybook build (against the real API)' },
-    local: { command: 'pnpm', args: ['--filter', '@gap/web', 'build'] },
+    local: {
+      command: 'sh',
+      args: ['-c', 'pnpm --filter @gap/web build && pnpm --filter @gap/ui build-storybook'],
+    },
+    note: 'CI also seeds/imports a postgres catalogue, builds the API, runs the catalogue tests and the bundle budget; those need the database job setup and are not reproduced here',
   },
   {
     id: 'a11y-lighthouse',
@@ -75,24 +187,98 @@ export const GATE_STEPS = [
     note: 'shares the local axe command with a11y-lighthouse; the every-page sweep needs a running server',
   },
   {
+    id: 'data-ci',
+    ci: { workflow: 'data-ci.yml', job: 'validate' },
+    local: null,
+    note: 'no local equivalent: it migrates and seeds a throwaway postgres 16, then runs the live NHTSA/Wikimedia ingestion before validate-data',
+  },
+  {
+    id: 'governance',
+    ci: { workflow: 'governance.yml', job: 'Prohibited-actions matrix (META-010 §1)' },
+    local: {
+      command: 'sh',
+      args: [
+        '-c',
+        'node tools/governance/check-prohibited-actions-matrix.mjs && node scripts/governance/build-matrix.mjs && git diff --exit-code docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md && test -z "$(git status --porcelain -- docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md)"',
+      ],
+    },
+  },
+  {
+    id: 'visual',
+    ci: { workflow: 'visual-car-title.yml', job: 'Car page screenshots (ar + en)' },
+    local: null,
+    note: 'manual dispatch, or a same-repository pull request into main; needs seeded postgres, API, web server and a browser',
+  },
+  {
     id: '3d-smoke',
     ci: { workflow: '3d-ci.yml', job: 'Optimizer smoke (coupe)' },
     local: null,
-    note: 'no local command yet',
+    note: 'no local equivalent: downloads the pinned Blender 5.3.1 tarball and runs scripts/3d/optimize_glb.py inside it',
   },
   {
     id: '3d-models',
     ci: { workflow: '3d-ci.yml', job: 'Optimize the four studio vehicles' },
     local: null,
-    note: 'no local command yet',
+    note: 'no local equivalent: same pinned Blender download, twelve optimize_glb.py runs and the artifacts summary',
   },
   {
     id: '3d-target',
     ci: { workflow: '3d-ci.yml', job: 'Achievable-savings target (per model)' },
     local: null,
-    note: 'no local command yet',
+    note: 'no local equivalent: consumes the 3d-models job artifacts, which only exist inside that CI run',
   },
 ];
+
+/**
+ * Workflows that are deliberately not acceptance gates: they run only on
+ * workflow_dispatch and mutate a shared database. They are named here so a
+ * missing gate entry reads as a decision, not an omission. The drift test
+ * in gate.test.mjs requires every workflow job to be either a GATE_STEPS
+ * entry or listed here.
+ */
+export const MANUAL_WORKFLOWS = [
+  {
+    workflow: 'preview-migrate.yml',
+    jobId: 'migrate',
+    note: 'workflow_dispatch only; migrates the preview database',
+  },
+  {
+    workflow: 'production-migrate.yml',
+    jobId: 'migrate',
+    note: 'workflow_dispatch only; migrates production (0053 then 0054), never an acceptance gate',
+  },
+];
+
+/**
+ * The jobs a workflow file declares, as `{ id, name }` where name falls back
+ * to the job id (GitHub's own display rule). Deliberately a small line
+ * parser, not YAML: it only has to see the two-space job ids under `jobs:`
+ * and their four-space `name:`, and the drift test fails loudly if a
+ * workflow is ever written in a shape it cannot read.
+ */
+export function parseWorkflowJobs(text) {
+  const jobs = [];
+  let inJobs = false;
+  for (const line of text.split('\n')) {
+    if (line === 'jobs:') {
+      inJobs = true;
+      continue;
+    }
+    if (!inJobs) continue;
+    const job = line.match(
+      /^ {2}(?:"([A-Za-z0-9_-]+)"|'([A-Za-z0-9_-]+)'|([A-Za-z0-9_-]+)):\s*(?:#.*)?$/,
+    );
+    if (job) {
+      const id = job[1] ?? job[2] ?? job[3];
+      jobs.push({ id, name: id });
+      continue;
+    }
+    const name = line.match(/^ {4}(?:"name"|'name'|name): (.+)$/);
+    if (name && jobs.length > 0)
+      jobs[jobs.length - 1].name = name[1].trim().replace(/^(["'])(.*)\1$/, '$2');
+  }
+  return jobs;
+}
 
 /** Gates that exist only for wave zero, with no CI job behind them. */
 export const EXTRA_STEPS = [
@@ -131,7 +317,13 @@ export const EXTRA_STEPS = [
     ci: null,
     local: {
       command: 'node',
-      args: ['--test', 'scripts/ci/gate.test.mjs', 'scripts/ci/preview-oidc-guard.test.mjs'],
+      args: [
+        '--test',
+        'scripts/ci/gate.test.mjs',
+        'scripts/ci/preview-oidc-guard.test.mjs',
+        'scripts/ci/schema-inventory.test.mjs',
+        'scripts/ci/production-migrate-plan.test.mjs',
+      ],
     },
   },
 ];
@@ -155,7 +347,15 @@ export function selectSteps(steps, only) {
 
 export function parseArgs(argv) {
   const options = { only: [], list: false, dryRun: false, certify: null };
+  const seen = new Set();
   for (const arg of argv) {
+    const flag = arg.startsWith('--only=')
+      ? '--only'
+      : arg.startsWith('--certify=')
+        ? '--certify'
+        : arg;
+    if (seen.has(flag)) throw new Error(`duplicate argument: ${flag}`);
+    seen.add(flag);
     if (arg === '--list') options.list = true;
     else if (arg === '--dry-run') options.dryRun = true;
     else if (arg.startsWith('--only=')) {
@@ -164,8 +364,11 @@ export function parseArgs(argv) {
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
-    } else if (arg.startsWith('--certify=')) options.certify = arg.slice('--certify='.length);
-    else if (arg.startsWith('--')) throw new Error(`unknown flag: ${arg}`);
+      if (options.only.length === 0) throw new Error('--only needs at least one gate step');
+    } else if (arg.startsWith('--certify=')) {
+      options.certify = arg.slice('--certify='.length).trim();
+      if (!options.certify) throw new Error('--certify needs a file path');
+    } else throw new Error(`unknown argument: ${arg}`);
   }
   return options;
 }
@@ -204,7 +407,7 @@ export async function runGate({ steps, exec }) {
   }
   const failed = results.find((r) => r.status === 'fail') ?? null;
   const unmapped = results.filter((r) => r.status === 'unmapped');
-  return { ok: !failed, failed, unmapped, results };
+  return { ok: !failed && unmapped.length === 0, failed, unmapped, results };
 }
 
 export function formatSummary(results, ok) {
@@ -225,7 +428,10 @@ export function formatSummary(results, ok) {
 }
 
 /** The record of a run: what ran, against which CI job, on which head. */
-export function formatCertificate(results, { headSha, startedAt, ok, unmappedTotal }) {
+export function formatCertificate(
+  results,
+  { headSha, startedAt, ok, unmappedTotal, partial = false, dirty = false, notRun = [] },
+) {
   const rows = results.map((r) => {
     const ci = r.ci ? `${r.ci.workflow} / ${r.ci.job}` : 'wave zero (no CI job)';
     const verdict =
@@ -238,9 +444,13 @@ export function formatCertificate(results, { headSha, startedAt, ok, unmappedTot
     '',
     `- head: \`${headSha}\``,
     `- started: ${startedAt}`,
-    `- result: ${ok ? 'no failing step' : 'a step failed'}`,
+    `- result: ${ok ? 'all selected gates passed' : 'incomplete or failed'}`,
+    `- partial selection: ${partial ? 'yes' : 'no'}`,
+    `- dirty worktree: ${dirty ? 'yes' : 'no'}`,
+    `- steps not run: ${notRun.length ? notRun.join(', ') : 'none'}`,
     `- gates without a local command: ${unmapped}`,
     `- equivalence with CI: **not claimed** while ${unmapped} gate(s) have no local command`,
+    `- manual workflows excluded by decision, not omission: ${MANUAL_WORKFLOWS.map((w) => `${w.workflow} (${w.note})`).join('; ')}`,
     '',
     '| gate | CI job it stands for | result | time | note |',
     '|---|---|---|---|---|',
@@ -268,6 +478,9 @@ async function main() {
         : `no local command (${step.note})`;
       console.log(`${step.id}\t${ci}\t${local}`);
     }
+    for (const manual of MANUAL_WORKFLOWS) {
+      console.log(`(manual)\t${manual.workflow} / ${manual.jobId}\texcluded: ${manual.note}`);
+    }
     return 0;
   }
   if (options.dryRun) {
@@ -288,18 +501,38 @@ async function main() {
       child.on('close', (code) => resolve(code ?? 1));
     });
   const startedAt = new Date().toISOString();
+  const startHead = headSha();
+  const worktreeDirty = () => {
+    try {
+      return execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim().length > 0;
+    } catch {
+      return true;
+    }
+  };
+  const startDirty = worktreeDirty();
   const { ok, results } = await runGate({ steps, exec });
-  console.log(`\n${formatSummary(results, ok)}`);
+  const endHead = headSha();
+  const dirty = startDirty || worktreeDirty() || endHead !== startHead;
+  const completeOk = ok && options.only.length === 0 && !dirty && results.length === steps.length;
+  console.log(`\n${formatSummary(results, completeOk)}`);
   if (options.certify) {
     const { writeFileSync } = await import('node:fs');
     const unmappedTotal = steps.filter((step) => !step.local).length;
     writeFileSync(
       options.certify,
-      formatCertificate(results, { headSha: headSha(), startedAt, ok, unmappedTotal }),
+      formatCertificate(results, {
+        headSha: startHead,
+        startedAt,
+        ok: completeOk,
+        unmappedTotal,
+        partial: options.only.length > 0,
+        dirty,
+        notRun: steps.slice(results.length).map((s) => s.id),
+      }),
     );
     console.log(`certificate: ${options.certify}`);
   }
-  return ok ? 0 : 1;
+  return completeOk ? 0 : 1;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

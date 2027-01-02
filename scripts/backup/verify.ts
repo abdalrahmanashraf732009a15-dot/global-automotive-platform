@@ -16,7 +16,8 @@
  * the source has moved on since the backup. That is drift, not corruption, so it is reported
  * rather than failed unless --require-no-drift is given (useful right after a backup).
  */
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import {
@@ -37,8 +38,10 @@ import { dumpTableOfContents, psql, scanDump, tableNames } from './pg.js';
 const USAGE = `Verify a backup dump against its manifest.
 
   tsx scripts/backup/verify.ts --manifest FILE [options]
+  tsx scripts/backup/verify.ts --latest DIR [options]
 
   --manifest FILE       the .manifest.json written next to the dump
+  --latest DIR          verify the newest .manifest.json in DIR (the documented daily check)
   --dump FILE           check this dump instead of the one the manifest names
   --database-url URL    also compare the dump with the live database
   --require-no-drift    fail when the live database has moved on since the backup
@@ -46,7 +49,7 @@ const USAGE = `Verify a backup dump against its manifest.
   --max-age-hours N     fail when the backup is older than N hours (a freshness check)
   --help                this text
 
-Environment: DATABASE_URL, PG_RESTORE, PSQL.
+Environment: PG_RESTORE, PSQL. The live-database comparison runs only with an explicit --database-url.
 Exit codes: 0 every check passed, 1 a check failed, 2 a usage mistake.`;
 
 interface Options {
@@ -60,15 +63,34 @@ interface Options {
 
 function parseOptions(argv: readonly string[]): Options | null {
   const args = parseArgs(argv, {
-    value: ['manifest', 'dump', 'database-url', 'samples', 'max-age-hours'],
+    value: ['manifest', 'latest', 'dump', 'database-url', 'samples', 'max-age-hours'],
     flag: ['require-no-drift', 'help'],
   });
   if (args.flags.has('help')) {
     console.log(USAGE);
     return null;
   }
-  const manifest = args.values.get('manifest');
-  if (manifest === undefined) throw new UsageError('--manifest is required');
+  const latestDir = args.values.get('latest');
+  let manifest = args.values.get('manifest');
+  if (manifest !== undefined && latestDir !== undefined)
+    throw new UsageError('pass either --manifest or --latest, not both');
+  if (manifest === undefined && latestDir !== undefined) {
+    let entries: string[];
+    try {
+      entries = readdirSync(latestDir).filter((name) => name.endsWith('.manifest.json'));
+    } catch {
+      throw new UsageError(`--latest ${latestDir}: cannot read that directory`);
+    }
+    if (entries.length === 0)
+      throw new UsageError(`--latest ${latestDir}: no .manifest.json found there`);
+    entries.sort(
+      (a, b) =>
+        statSync(join(latestDir, b)).mtimeMs - statSync(join(latestDir, a)).mtimeMs ||
+        b.localeCompare(a),
+    );
+    manifest = join(latestDir, entries[0] as string);
+  }
+  if (manifest === undefined) throw new UsageError('--manifest or --latest is required');
   const samples = Number(args.values.get('samples') ?? 5);
   if (!Number.isInteger(samples) || samples < 0) {
     throw new UsageError('--samples must be a whole number, 0 or more');
@@ -81,7 +103,9 @@ function parseOptions(argv: readonly string[]): Options | null {
   return {
     manifest,
     dump: args.values.get('dump'),
-    databaseUrl: args.values.get('database-url') ?? process.env.DATABASE_URL?.trim(),
+    // Explicit only: the four file checks need no database, and an ambient
+    // DATABASE_URL must not fail a sound dump on an unreachable server.
+    databaseUrl: args.values.get('database-url'),
     requireNoDrift: args.flags.has('require-no-drift'),
     samples,
     maxAgeHours,

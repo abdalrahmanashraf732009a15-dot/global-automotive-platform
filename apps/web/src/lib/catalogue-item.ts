@@ -21,6 +21,8 @@ export type CatalogueItem = {
   bodyStyle: string | null;
   segment?: string | null;
   fuelType?: string | null;
+  electrification?: string | null;
+  bodySubtype?: string | null;
   transmission?: string | null;
   image?: string | null;
   photo?: CarPhotoInfo | null;
@@ -30,11 +32,21 @@ export type CatalogueItem = {
   torqueNm: number | null;
   displacementCc: number | null;
   zeroToHundred?: number | null;
-  /* Read on the compare board only. */
+  /* Read on the compare board only: every figure the list answer carries,
+     so a comparison is not thinner than the cars' own pages. */
+  engineName?: string | null;
+  powerKw?: number | null;
+  transmissionGears?: number | null;
+  drivetrain?: string | null;
+  seats?: number | null;
+  doors?: number | null;
+  topSpeedKmh?: number | null;
   cylinders?: number | null;
   wheelbaseMm?: number | null;
   lengthMm?: number | null;
   widthMm?: number | null;
+  widthBodyMm?: number | null;
+  widthWithMirrorsMm?: number | null;
   heightMm?: number | null;
 };
 
@@ -53,6 +65,8 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
        luxury tabs matched nothing, which is the bug order 062's follow-up named. */
     segment: v.segment ?? null,
     fuelType: v.fuelType ?? null,
+    electrification: v.electrification ?? null,
+    bodySubtype: v.bodySubtype ?? null,
     transmission: v.transmissionType ?? null,
     image: v.imageKey ?? null,
     photo: carPhoto(v.imageKey ?? null, display),
@@ -61,5 +75,22 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     torqueNm: v.torqueNm ?? null,
     displacementCc: v.displacementCc ?? null,
     zeroToHundred: v.acceleration0To100 ?? null,
+    /* The compare board's rows: the list answer carries these, and leaving
+       them unmapped kept the cylinders and dimensions rows off the board
+       for every car, however complete its record. */
+    engineName: v.engineName ?? null,
+    powerKw: v.powerKw ?? null,
+    transmissionGears: v.transmissionGears ?? null,
+    drivetrain: v.drivetrainName ?? null,
+    seats: v.seats ?? null,
+    doors: v.doors ?? null,
+    topSpeedKmh: v.topSpeedKmh ?? null,
+    cylinders: v.cylinders ?? null,
+    lengthMm: v.lengthMm ?? null,
+    widthMm: v.widthBodyMm ?? v.widthMm ?? null,
+    widthBodyMm: v.widthBodyMm ?? null,
+    widthWithMirrorsMm: v.widthWithMirrorsMm ?? null,
+    heightMm: v.heightMm ?? null,
+    wheelbaseMm: v.wheelbaseMm ?? null,
   };
 }

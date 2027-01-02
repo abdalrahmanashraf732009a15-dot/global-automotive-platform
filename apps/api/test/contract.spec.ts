@@ -79,7 +79,10 @@ describe('API contract vs apps/api/openapi.json', () => {
   const covered = new Set<string>();
   const exercised = new Set<string>();
   let plainTok: string;
+  let plainId: string;
   let presetModelId: string;
+  let presetLicenceId: string;
+  let presetEvidenceId: string;
   let buildModelId: string;
   let buildIds: string[] = [];
 
@@ -89,7 +92,7 @@ describe('API contract vs apps/api/openapi.json', () => {
     await createUser(db, 'j7-admin@example.test', PW, { role: 'admin' });
     await createUser(db, 'j7-moderator@example.test', PW, { role: 'moderator' });
     userId = await createUser(db, 'j7-user@example.test', PW);
-    await createUser(db, 'j7-plain@example.test', PW);
+    plainId = await createUser(db, 'j7-plain@example.test', PW);
     const post = await db.query<{ id: string }>(
       `INSERT INTO community_posts (user_id, post_type, title, body, visibility, status)
        VALUES ($1,'build','Synthetic contract post','body','public','published') RETURNING id`,
@@ -114,10 +117,30 @@ describe('API contract vs apps/api/openapi.json', () => {
       'SELECT id FROM generations ORDER BY sort_order LIMIT 1',
     );
     presetModelId = randomUUID();
+    /* Presets serve only a published model under an approved 3D licence. */
+    presetLicenceId = randomUUID();
+    presetEvidenceId = randomUUID();
+    const presetActor = await db.query<{ id: string }>(
+      `SELECT id FROM users WHERE email = 'j7-admin@example.test'`,
+    );
     await db.query(
-      `INSERT INTO vehicle_3d_models (id, generation_id, name, status)
-       VALUES ($1, $2, 'contract test model', 'draft')`,
-      [presetModelId, gen.rows[0].id],
+      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256)
+       VALUES ($1,'k/contract-camera-evidence.pdf','application/pdf',1,repeat('e',64))`,
+      [presetEvidenceId],
+    );
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, evidence_media_asset_id, license_scope)
+       VALUES ($1,'CC-BY-4.0','https://example.test/contract-camera-license','Test author',true,true,'Model by Test author, CC BY 4.0',$2,'3d')`,
+      [presetLicenceId, presetEvidenceId],
+    );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      presetLicenceId,
+      presetActor.rows[0].id,
+    ]);
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name, status, license_id, poly_count)
+       VALUES ($1, $2, 'contract test model', 'published', $3, 250000)`,
+      [presetModelId, gen.rows[0].id, presetLicenceId],
     );
     for (const [code, kind, sort] of [
       ['exterior_front_quarter', 'exterior', 0],
@@ -181,6 +204,10 @@ describe('API contract vs apps/api/openapi.json', () => {
     await db.query('DELETE FROM vehicle_3d_models WHERE id = ANY($1::uuid[])', [
       [presetModelId, buildModelId],
     ]);
+    await db.query('ALTER TABLE asset_licenses DISABLE TRIGGER trg_license_revocation_guard');
+    await db.query('DELETE FROM asset_licenses WHERE id = $1', [presetLicenceId]);
+    await db.query('ALTER TABLE asset_licenses ENABLE TRIGGER trg_license_revocation_guard');
+    await db.query('DELETE FROM media_assets WHERE id = $1', [presetEvidenceId]);
     await db.end();
     await app.close();
   });
@@ -213,6 +240,25 @@ describe('API contract vs apps/api/openapi.json', () => {
     expect(ok ? null : `${method} ${path} -> ${status}: ${ajv.errorsText()}`).toBeNull();
   };
 
+  /* The photo-serve operations answer the image itself, not JSON: the
+     documented schema is the binary string under the image content types.
+     Exercising one means the bytes and the content type are what the
+     document declares, which is checked here instead of through ajv. */
+  const checkBinary = (path: string, res: request.Response) => {
+    const documented = servedPath(path);
+    covered.add(`GET ${documented}`);
+    exercised.add(`GET ${documented} 200`);
+    const op = committed.paths[documented]?.get as
+      | { responses?: Record<string, { content?: Record<string, { schema?: unknown }> }> }
+      | undefined;
+    expect(op).toBeDefined();
+    const content = op?.responses?.['200']?.content ?? {};
+    expect(content['image/png']?.schema).toEqual({ type: 'string', format: 'binary' });
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('image/png');
+    expect(res.body.length).toBeGreaterThan(0);
+  };
+
   it('every documented route responds as documented', async () => {
     const http = app.getHttpServer();
     const bearer = (t: string) => ({ Authorization: `Bearer ${t}` });
@@ -234,15 +280,20 @@ describe('API contract vs apps/api/openapi.json', () => {
     const found = await request(http).get(v1('/search?q=toyota')).expect(200);
     check('GET', '/search', 200, found.body);
 
-    /* The catalogue page's own controls. The six keys are the whole answer: a
-       seventh would be a contract change the document does not describe. */
+    /* The catalogue page's own controls. The eleven keys are the whole answer: a
+       twelfth would be a contract change the document does not describe. */
     const facets = await request(http).get(v1('/catalogue/facets')).expect(200);
     check('GET', '/catalogue/facets', 200, facets.body);
     expect(Object.keys(facets.body).sort()).toEqual([
       'bodies',
+      'categories',
+      'doors',
+      'drivetrains',
       'fuels',
       'makes',
+      'maxPower',
       'models',
+      'seats',
       'transmissions',
       'years',
     ]);
@@ -251,10 +302,13 @@ describe('API contract vs apps/api/openapi.json', () => {
     for (const suffix of ['', '/audit']) {
       const vdvPath = `/vdv/configurations/{id}${suffix}`;
       const read = (id: string) => request(http).get(v1(`/vdv/configurations/${id}${suffix}`));
-      check('GET', vdvPath, 200, (await read(vid).set(bearer(userTok)).expect(200)).body);
+      const token = suffix === '/audit' ? adminTok : userTok;
+      check('GET', vdvPath, 200, (await read(vid).set(bearer(token)).expect(200)).body);
       check('GET', vdvPath, 401, (await read(vid).expect(401)).body);
-      check('GET', vdvPath, 400, (await read('not-a-uuid').set(bearer(userTok)).expect(400)).body);
-      check('GET', vdvPath, 404, (await read(absent).set(bearer(userTok)).expect(404)).body);
+      if (suffix === '/audit')
+        check('GET', vdvPath, 403, (await read(vid).set(bearer(userTok)).expect(403)).body);
+      check('GET', vdvPath, 400, (await read('not-a-uuid').set(bearer(token)).expect(400)).body);
+      check('GET', vdvPath, 404, (await read(absent).set(bearer(token)).expect(404)).body);
     }
 
     // Stage 04 criterion 3: the studio's named camera views, interior included.
@@ -274,6 +328,17 @@ describe('API contract vs apps/api/openapi.json', () => {
 
     // Stage 04 criterion 3: A-B comparison refuses what the SQL function cannot, and
     // (IDOR fix) refuses a caller who is not allowed to read both of the builds.
+    // Saved builds sit behind the garage surface, closed by default: open it
+    // explicitly for this block, as the account/garage block below does, or
+    // every compare answers 403 FEATURE_CLOSED before the service runs.
+    const savedGarageEnv = {
+      garage: process.env.VISION_GARAGE,
+      vercel: process.env.VERCEL_ENV,
+      phase: process.env.GAP_PHASE,
+    };
+    process.env.VISION_GARAGE = 'open';
+    delete process.env.VERCEL_ENV;
+    process.env.GAP_PHASE = 'private';
     const badCompare = await request(http)
       .get(v1(`/builds/not-a-uuid/compare/${randomUUID()}`))
       .set(bearer(userTok))
@@ -301,6 +366,13 @@ describe('API contract vs apps/api/openapi.json', () => {
     check('GET', '/builds/{id}/compare/{otherId}', 200, compare.body);
     expect(compare.body.buildA).toBe(buildIds[0]);
     expect(Array.isArray(compare.body.rows)).toBe(true);
+    const restoreGarage = (key: string, value: string | undefined) => {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    };
+    restoreGarage('VISION_GARAGE', savedGarageEnv.garage);
+    restoreGarage('VERCEL_ENV', savedGarageEnv.vercel);
+    restoreGarage('GAP_PHASE', savedGarageEnv.phase);
 
     const loginRes = await request(http)
       .post(v1('/auth/login'))
@@ -366,6 +438,22 @@ describe('API contract vs apps/api/openapi.json', () => {
     check('PATCH', '/admin/moderation/items/{type}/{id}', 200, patched.body);
 
     const vcfg = await db.query<{ id: string }>('SELECT id FROM vehicle_configurations LIMIT 1');
+    // Admin media upload is branch-review only (temporary local disk);
+    // open it explicitly for this non-production contract run.
+    delete process.env.VISION_ADMIN_MEDIA_UPLOAD;
+    const closedUpload = await request(http)
+      .post(v1('/media'))
+      .set(bearer(adminTok))
+      .attach('file', await png(), 'c.png')
+      .attach('evidence', PDF(), 'e.pdf')
+      .field('vehicleConfigurationId', vcfg.rows[0].id)
+      .field('viewType', 'exterior')
+      .field('licenseType', 'CC-BY-4.0')
+      .field('sourceUrl', 'https://example.test/contract-synthetic')
+      .field('sourceName', 'Contract synthetic')
+      .field('commercialUseAllowed', 'true');
+    check('POST', '/media', 403, closedUpload.body);
+    process.env.VISION_ADMIN_MEDIA_UPLOAD = 'open';
     const upload = await request(http)
       .post(v1('/media'))
       .set(bearer(adminTok))
@@ -471,6 +559,605 @@ describe('API contract vs apps/api/openapi.json', () => {
       .set(bearer(adminTok))
       .expect(200);
     check('GET', '/admin/companies/outreach/queue', 200, queue.body);
+
+    // Parts marketplace, community, newsletter and service centres: the
+    // operations the approved design added. They are exercised end to end
+    // here - dealer profile, admin approval, offer draft to sold, the
+    // public reads, and a community post through like/comment/save/report -
+    // so every documented response is validated against a real body, and
+    // the fixtures are removed again at the end of the block.
+    {
+      const pngBytes = await png();
+      const uploadPhoto = async (path: string, token: string) => {
+        const res = await request(http)
+          .post(v1(path))
+          .set(bearer(token))
+          .attach('file', pngBytes, 'contract.png')
+          .expect(201);
+        check('POST', path, 201, res.body);
+        return res.body as { url: string; key: string };
+      };
+      const servePhoto = async (documented: string, url: string) => {
+        const res = await request(http)
+          .get(v1(url))
+          .buffer(true)
+          .parse((response, callback) => {
+            const chunks: Buffer[] = [];
+            response.on('data', (chunk: Buffer) => chunks.push(chunk));
+            response.on('end', () => callback(null, Buffer.concat(chunks)));
+          })
+          .expect(200);
+        checkBinary(documented, res);
+      };
+
+      const types = await request(http).get(v1('/part-offers/types')).expect(200);
+      check('GET', '/part-offers/types', 200, types.body);
+      const suggestions = await request(http)
+        .get(v1('/part-offers/suggestions?q=contract'))
+        .expect(200);
+      check('GET', '/part-offers/suggestions', 200, suggestions.body);
+      const centers = await request(http).get(v1('/service-centers')).expect(200);
+      check('GET', '/service-centers', 200, centers.body);
+
+      const profile = await request(http)
+        .post(v1('/part-dealers/me'))
+        .set(bearer(userTok))
+        .send({
+          displayName: 'Contract Dealer',
+          city: 'Cairo',
+          address: '1 Contract St',
+          phone: '01000000000',
+          whatsapp: '01000000000',
+          description: 'Contract fixture dealer.',
+        })
+        .expect(201);
+      check('POST', '/part-dealers/me', 201, profile.body);
+      const dealerQueue = await request(http)
+        .get(v1('/admin/part-offers/dealers/queue'))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/part-offers/dealers/queue', 200, dealerQueue.body);
+      const dealerReview = await request(http)
+        .post(v1(`/admin/part-offers/dealers/${profile.body.id}/review`))
+        .set(bearer(adminTok))
+        .send({ action: 'approve' })
+        .expect(201);
+      check('POST', '/admin/part-offers/dealers/{id}/review', 201, dealerReview.body);
+
+      /* Storage decision: part-photo upload is branch-review only and
+         hard-closed in production until free durable storage is proven.
+         Closed by default here, then opened explicitly for this
+         non-production contract run; external URLs stay allowed and are
+         verified at approval below. */
+      const savedPartUploadEnv = {
+        upload: process.env.VISION_PART_PHOTO_UPLOAD,
+        vercel: process.env.VERCEL_ENV,
+        phase: process.env.GAP_PHASE,
+      };
+      delete process.env.VISION_PART_PHOTO_UPLOAD;
+      const closedPartUpload = await request(http)
+        .post(v1('/part-offers/photos/upload'))
+        .set(bearer(userTok))
+        .attach('file', pngBytes, 'contract.png')
+        .expect(403);
+      expect(closedPartUpload.body.code).toBe('FEATURE_CLOSED');
+      process.env.VISION_PART_PHOTO_UPLOAD = 'open';
+      delete process.env.VERCEL_ENV;
+      process.env.GAP_PHASE = 'private';
+      const partPhoto = await uploadPhoto('/part-offers/photos/upload', userTok);
+      /* Three distinct photos: the same file twice is refused at submit. */
+      const partPhotoMounting = await uploadPhoto('/part-offers/photos/upload', userTok);
+      const created = await request(http)
+        .post(v1('/part-offers'))
+        .set(bearer(userTok))
+        .send({
+          partTypeCode: 'spark-plug',
+          marketName: 'بوجيهات',
+          manufacturer: 'ContractNGK',
+          partModel: 'BKR6E',
+          manufacturerNumber: 'BKR6E-11',
+          oemNumber: '22401-1P115',
+          alternateNumbers: ['ALT-CONTRACT'],
+          countryOfOrigin: 'Japan',
+          manufactureYear: 2024,
+          description: 'Contract fixture offer.',
+          notes: 'Contract note.',
+          guidedFields: { threadSize: 'M14' },
+          fitments: [
+            {
+              carBrand: 'Toyota',
+              carModel: 'Corolla',
+              yearFrom: 2015,
+              yearTo: 2020,
+              engine: '1.6',
+              trim: 'GLI',
+              mountingPosition: 'front',
+            },
+          ],
+          photos: [
+            { kind: 'full', url: partPhoto.url },
+            { kind: 'label', url: 'https://example.com/contract-label.jpg' },
+            { kind: 'mounting', url: partPhotoMounting.url },
+          ],
+          condition: 'new',
+          quantity: 4,
+          priceAmount: 350,
+          currencyCode: 'EGP',
+          city: 'Cairo',
+          pickupAvailable: true,
+          deliveryAvailable: true,
+          deliveryNote: 'Contract delivery.',
+          warranty: 'Contract warranty.',
+          contactPhone: '01000000000',
+          contactWhatsapp: '01000000000',
+          saveAsDraft: true,
+        })
+        .expect(201);
+      check('POST', '/part-offers', 201, created.body);
+      const offerId = created.body.id as string;
+
+      const mine = await request(http)
+        .get(v1('/part-dealers/me/offers'))
+        .set(bearer(userTok))
+        .expect(200);
+      check('GET', '/part-dealers/me/offers', 200, mine.body);
+      const submitted = await request(http)
+        .post(v1(`/part-offers/${offerId}/submit`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/part-offers/{id}/submit', 201, submitted.body);
+      const reviewQueue = await request(http)
+        .get(v1('/admin/part-offers/review-queue'))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/part-offers/review-queue', 200, reviewQueue.body);
+      const adminDetail = await request(http)
+        .get(v1(`/admin/part-offers/${offerId}/detail`))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/part-offers/{id}/detail', 200, adminDetail.body);
+      /* External photo links are verified before display: approval without
+         the reviewer's confirmation is refused. */
+      const unverified = await request(http)
+        .post(v1(`/admin/part-offers/${offerId}/review`))
+        .set(bearer(adminTok))
+        .send({ action: 'approve', oemChecked: true })
+        .expect(400);
+      expect(unverified.body.code).toBe('EXTERNAL_PHOTOS_UNVERIFIED');
+      const reviewed = await request(http)
+        .post(v1(`/admin/part-offers/${offerId}/review`))
+        .set(bearer(adminTok))
+        .send({
+          action: 'approve',
+          oemChecked: true,
+          externalPhotosChecked: true,
+          note: 'Contract approval.',
+        })
+        .expect(201);
+      check('POST', '/admin/part-offers/{id}/review', 201, reviewed.body);
+      const audit = await request(http)
+        .get(v1(`/admin/part-offers/${offerId}/audit`))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/part-offers/{id}/audit', 200, audit.body);
+
+      const search = await request(http).get(v1('/part-offers/search?q=ContractNGK'));
+      if (search.status !== 200)
+        throw new Error(`part-offers search answered ${search.status} ${search.body?.code ?? ''}`);
+      expect(search.status).toBe(200);
+      check('GET', '/part-offers/search', 200, search.body);
+      const offerDetail = await request(http)
+        .get(v1(`/part-offers/${offerId}`))
+        .expect(200);
+      check('GET', '/part-offers/{id}', 200, offerDetail.body);
+      const dealerPage = await request(http)
+        .get(v1(`/part-dealers/${profile.body.slug}`))
+        .expect(200);
+      check('GET', '/part-dealers/{slug}', 200, dealerPage.body);
+      const confirmed = await request(http)
+        .post(v1(`/part-offers/${offerId}/confirm-availability`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/part-offers/{id}/confirm-availability', 201, confirmed.body);
+      /* Confirming availability continues publication of an offer with
+         locally stored photos, so the upload surface stayed open until
+         here; restore the environment now. */
+      if (savedPartUploadEnv.upload === undefined) delete process.env.VISION_PART_PHOTO_UPLOAD;
+      else process.env.VISION_PART_PHOTO_UPLOAD = savedPartUploadEnv.upload;
+      if (savedPartUploadEnv.vercel === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = savedPartUploadEnv.vercel;
+      if (savedPartUploadEnv.phase === undefined) delete process.env.GAP_PHASE;
+      else process.env.GAP_PHASE = savedPartUploadEnv.phase;
+      const expired = await request(http)
+        .post(v1('/admin/part-offers/expire-stale'))
+        .set(bearer(adminTok))
+        .expect(201);
+      check('POST', '/admin/part-offers/expire-stale', 201, expired.body);
+
+      // Buyer offer reports while the fixture offer is still live: create,
+      // the one-open-report conflict, the dealer's own-offer refusal, then
+      // the admin queue and its one-time resolution.
+      const offerReportBody = {
+        category: 'wrong_part',
+        reason: 'Contract offer report.',
+      };
+      const offerReported = await request(http)
+        .post(v1(`/part-offers/${offerId}/report`))
+        .set(bearer(plainTok))
+        .send(offerReportBody)
+        .expect(201);
+      check('POST', '/part-offers/{id}/report', 201, offerReported.body);
+      const offerReportId = offerReported.body.id as string;
+      const duplicateOfferReport = await request(http)
+        .post(v1(`/part-offers/${offerId}/report`))
+        .set(bearer(plainTok))
+        .send(offerReportBody)
+        .expect(409);
+      check('POST', '/part-offers/{id}/report', 409, duplicateOfferReport.body);
+      const ownOfferReport = await request(http)
+        .post(v1(`/part-offers/${offerId}/report`))
+        .set(bearer(userTok))
+        .send(offerReportBody)
+        .expect(403);
+      check('POST', '/part-offers/{id}/report', 403, ownOfferReport.body);
+      const offerReports = await request(http)
+        .get(v1(`/admin/moderation/offer-reports?status=open&offerId=${offerId}`))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/moderation/offer-reports', 200, offerReports.body);
+      expect(
+        (offerReports.body.items as { id: string }[]).some((item) => item.id === offerReportId),
+      ).toBe(true);
+      const offerReportResolved = await request(http)
+        .patch(v1(`/admin/moderation/offer-reports/${offerReportId}`))
+        .set(bearer(adminTok))
+        .send({ action: 'resolved', comment: 'Contract resolution.', suspendOffer: false })
+        .expect(200);
+      check('PATCH', '/admin/moderation/offer-reports/{id}', 200, offerReportResolved.body);
+
+      /* The public photo route serves a live published offer's photo;
+         after the sale it answers 404, so read it while still live. */
+      await servePhoto('/part-offers/photos/parts/{dealer}/{name}', partPhoto.url);
+      const sold = await request(http)
+        .post(v1(`/part-offers/${offerId}/sold`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/part-offers/{id}/sold', 201, sold.body);
+
+      const [, partOwner, partName] = partPhoto.key.split('/');
+      const partDeleted = await request(http)
+        .delete(v1(`/part-offers/photos/parts/${partOwner}/${partName}`))
+        .set(bearer(userTok))
+        .expect(200);
+      check('DELETE', '/part-offers/photos/parts/{dealer}/{name}', 200, partDeleted.body);
+
+      /* Storage decision: community photo upload is branch-review only and
+         hard-closed in production until durable storage is proven. Closed
+         by default here, then opened explicitly for this non-production
+         contract run; serve/delete below run after restoring the closed
+         state, proving supervision/removal stay available. */
+      const savedUploadEnv = {
+        upload: process.env.VISION_COMMUNITY_PHOTO_UPLOAD,
+        vercel: process.env.VERCEL_ENV,
+        phase: process.env.GAP_PHASE,
+      };
+      delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
+      const closedUpload = await request(http)
+        .post(v1('/community/photos/upload'))
+        .set(bearer(plainTok))
+        .attach('file', pngBytes, 'contract.png')
+        .expect(403);
+      expect(closedUpload.body.code).toBe('FEATURE_CLOSED');
+      process.env.VISION_COMMUNITY_PHOTO_UPLOAD = 'open';
+      delete process.env.VERCEL_ENV;
+      process.env.GAP_PHASE = 'private';
+      const communityPhoto = await uploadPhoto('/community/photos/upload', plainTok);
+      const post = await request(http)
+        .post(v1('/community/posts'))
+        .set(bearer(plainTok))
+        .send({
+          body: 'Contract community post.',
+          imageUrl: communityPhoto.url,
+          imageAlt: 'Contract photo',
+        })
+        .expect(201);
+      check('POST', '/community/posts', 201, post.body);
+      if (savedUploadEnv.upload === undefined) delete process.env.VISION_COMMUNITY_PHOTO_UPLOAD;
+      else process.env.VISION_COMMUNITY_PHOTO_UPLOAD = savedUploadEnv.upload;
+      if (savedUploadEnv.vercel === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = savedUploadEnv.vercel;
+      if (savedUploadEnv.phase === undefined) delete process.env.GAP_PHASE;
+      else process.env.GAP_PHASE = savedUploadEnv.phase;
+      const newPostId = post.body.id as string;
+      const feed = await request(http).get(v1('/community/posts')).expect(200);
+      check('GET', '/community/posts', 200, feed.body);
+      const singlePost = await request(http)
+        .get(v1(`/community/posts/${newPostId}`))
+        .expect(200);
+      check('GET', '/community/posts/{id}', 200, singlePost.body);
+      const liked = await request(http)
+        .post(v1(`/community/posts/${newPostId}/like`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/community/posts/{id}/like', 201, liked.body);
+      const comment = await request(http)
+        .post(v1(`/community/posts/${newPostId}/comments`))
+        .set(bearer(userTok))
+        .send({ body: 'Contract comment.' })
+        .expect(201);
+      check('POST', '/community/posts/{id}/comments', 201, comment.body);
+      const comments = await request(http)
+        .get(v1(`/community/posts/${newPostId}/comments`))
+        .expect(200);
+      check('GET', '/community/posts/{id}/comments', 200, comments.body);
+      const saved = await request(http)
+        .post(v1(`/community/posts/${newPostId}/save`))
+        .set(bearer(userTok))
+        .expect(201);
+      check('POST', '/community/posts/{id}/save', 201, saved.body);
+
+      /* Account, garage and community-viewer surfaces are expanded-launch
+         surfaces, closed by default and opened only explicitly (recognised
+         production included). Open them for this contract run so every
+         documented operation is exercised; closed 403s are proven in the
+         error suite. */
+      const savedSurfaceEnv = {
+        account: process.env.VISION_ACCOUNT,
+        garage: process.env.VISION_GARAGE,
+        viewer: process.env.VISION_COMMUNITY_VIEWER,
+        vercel: process.env.VERCEL_ENV,
+        phase: process.env.GAP_PHASE,
+      };
+      process.env.VISION_ACCOUNT = 'open';
+      process.env.VISION_GARAGE = 'open';
+      process.env.VISION_COMMUNITY_VIEWER = 'open';
+      delete process.env.VERCEL_ENV;
+      process.env.GAP_PHASE = 'private';
+      try {
+        const unliked = await request(http)
+          .delete(v1(`/community/posts/${newPostId}/like`))
+          .set(bearer(userTok))
+          .expect(200);
+        check('DELETE', '/community/posts/{id}/like', 200, unliked.body);
+        const unsaved = await request(http)
+          .delete(v1(`/community/posts/${newPostId}/save`))
+          .set(bearer(userTok))
+          .expect(200);
+        check('DELETE', '/community/posts/{id}/save', 200, unsaved.body);
+
+        const profileBefore = await request(http)
+          .get(v1('/users/me/profile'))
+          .set(bearer(plainTok))
+          .expect(200);
+        check('GET', '/users/me/profile', 200, profileBefore.body);
+        const profileAfter = await request(http)
+          .patch(v1('/users/me/profile'))
+          .set(bearer(plainTok))
+          .send({
+            displayName: 'Contract Plain',
+            handle: 'contract-plain',
+            bio: null,
+            countryCode: null,
+            units: 'metric',
+            isPublic: false,
+            localeCode: 'ar',
+          })
+          .expect(200);
+        check('PATCH', '/users/me/profile', 200, profileAfter.body);
+
+        const garageBefore = await request(http)
+          .get(v1('/garage'))
+          .set(bearer(plainTok))
+          .expect(200);
+        check('GET', '/garage', 200, garageBefore.body);
+        const cfg = await db.query<{ id: string }>(
+          'SELECT id FROM vehicle_configurations ORDER BY created_at LIMIT 1',
+        );
+        const garageAdded = await request(http)
+          .post(v1('/garage/vehicles'))
+          .set(bearer(plainTok))
+          .send({
+            vehicleConfigurationId: cfg.rows[0].id,
+            nickname: null,
+            colorName: null,
+            notes: null,
+            isPublic: false,
+          })
+          .expect(201);
+        check('POST', '/garage/vehicles', 201, garageAdded.body);
+        const garageVehicleId = garageAdded.body.id as string;
+        const garageUpdated = await request(http)
+          .patch(v1(`/garage/vehicles/${garageVehicleId}`))
+          .set(bearer(plainTok))
+          .send({ nickname: 'Contract car', colorName: 'Blue', notes: null, isPublic: true })
+          .expect(200);
+        check('PATCH', '/garage/vehicles/{id}', 200, garageUpdated.body);
+        const garageRemoved = await request(http)
+          .delete(v1(`/garage/vehicles/${garageVehicleId}`))
+          .set(bearer(plainTok))
+          .expect(200);
+        check('DELETE', '/garage/vehicles/{id}', 200, garageRemoved.body);
+      } finally {
+        const restore = (key: string, value: string | undefined) => {
+          if (value === undefined) delete process.env[key];
+          else process.env[key] = value;
+        };
+        restore('VISION_ACCOUNT', savedSurfaceEnv.account);
+        restore('VISION_GARAGE', savedSurfaceEnv.garage);
+        restore('VISION_COMMUNITY_VIEWER', savedSurfaceEnv.viewer);
+        restore('VERCEL_ENV', savedSurfaceEnv.vercel);
+        restore('GAP_PHASE', savedSurfaceEnv.phase);
+      }
+
+      const reported = await request(http)
+        .post(v1(`/community/posts/${newPostId}/report`))
+        .set(bearer(userTok))
+        .send({ reason: 'Contract report.' })
+        .expect(201);
+      check('POST', '/community/posts/{id}/report', 201, reported.body);
+      const communityReportId = reported.body.id as string;
+      const communityReports = await request(http)
+        .get(v1('/admin/moderation/reports?status=open'))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/moderation/reports', 200, communityReports.body);
+      expect(
+        (communityReports.body.items as { id: string }[]).some(
+          (item) => item.id === communityReportId,
+        ),
+      ).toBe(true);
+      const communityReportResolved = await request(http)
+        .patch(v1(`/admin/moderation/reports/${communityReportId}`))
+        .set(bearer(adminTok))
+        .send({ action: 'resolved', comment: 'Contract resolution.' })
+        .expect(200);
+      check('PATCH', '/admin/moderation/reports/{id}', 200, communityReportResolved.body);
+
+      // Penalties: issue a short warn to the plain fixture user, prove the
+      // user can see it and the admin queue lists it, then revoke it.
+      const penalty = await request(http)
+        .post(v1('/admin/moderation/penalties'))
+        .set(bearer(adminTok))
+        .send({
+          userId: plainId,
+          level: 'warn',
+          reason: 'Contract penalty.',
+          durationDays: 1,
+        })
+        .expect(201);
+      check('POST', '/admin/moderation/penalties', 201, penalty.body);
+      const penaltyId = penalty.body.id as string;
+      const myPenalties = await request(http)
+        .get(v1('/moderation/me/penalties'))
+        .set(bearer(plainTok))
+        .expect(200);
+      check('GET', '/moderation/me/penalties', 200, myPenalties.body);
+      expect(
+        (myPenalties.body as { id: string; active: boolean }[]).some(
+          (item) => item.id === penaltyId && item.active,
+        ),
+      ).toBe(true);
+      const penalties = await request(http)
+        .get(v1(`/admin/moderation/penalties?status=active&userId=${plainId}`))
+        .set(bearer(adminTok))
+        .expect(200);
+      check('GET', '/admin/moderation/penalties', 200, penalties.body);
+      expect((penalties.body.items as { id: string }[]).some((item) => item.id === penaltyId)).toBe(
+        true,
+      );
+      const penaltyRevoked = await request(http)
+        .patch(v1(`/admin/moderation/penalties/${penaltyId}/revoke`))
+        .set(bearer(adminTok))
+        .send({ reason: 'Contract revocation.' })
+        .expect(200);
+      check('PATCH', '/admin/moderation/penalties/{id}/revoke', 200, penaltyRevoked.body);
+
+      await servePhoto('/community/photos/community/{user}/{name}', communityPhoto.url);
+      const [, communityOwner, communityName] = communityPhoto.key.split('/');
+      const communityDeleted = await request(http)
+        .delete(v1(`/community/photos/community/${communityOwner}/${communityName}`))
+        .set(bearer(plainTok))
+        .expect(200);
+      check('DELETE', '/community/photos/community/{user}/{name}', 200, communityDeleted.body);
+      const removed = await request(http)
+        .delete(v1(`/community/posts/${newPostId}`))
+        .set(bearer(plainTok))
+        .expect(200);
+      check('DELETE', '/community/posts/{id}', 200, removed.body);
+
+      const subscribed = await request(http)
+        .post(v1('/newsletter/subscribe'))
+        .send({ email: 'contract-newsletter@j7.test', locale: 'ar' })
+        .expect(201);
+      check('POST', '/newsletter/subscribe', 201, subscribed.body);
+      const unsubscribed = await request(http)
+        .post(v1('/newsletter/unsubscribe'))
+        .send({ email: 'contract-newsletter@j7.test' })
+        .expect(403);
+      check('POST', '/newsletter/unsubscribe', 403, unsubscribed.body);
+
+      // Public registration is closed on the main contract app (its 403 is
+      // exercised in the error suite). A second app with registration open
+      // proves the created account, the duplicate-email conflict, and the
+      // route's own throttle without weakening the main app's config.
+      const registrationEmail = 'contract-register@j7.test';
+      const registrationApp = await createApp({ publicRegistrationOpen: true });
+      try {
+        const registrationHttp = registrationApp.getHttpServer();
+        const registrationBody = {
+          email: registrationEmail,
+          password: PW,
+          displayName: 'Contract Register',
+          locale: 'ar',
+        };
+        const registered = await request(registrationHttp)
+          .post(v1('/auth/register'))
+          .set('X-Forwarded-For', '10.8.0.1')
+          .send(registrationBody)
+          .expect(201);
+        check('POST', '/auth/register', 201, registered.body);
+        expect(cookieValue(registered.headers['set-cookie'], 'gap_rt')).toBeTruthy();
+
+        const duplicateRegistration = await request(registrationHttp)
+          .post(v1('/auth/register'))
+          .set('X-Forwarded-For', '10.8.0.2')
+          .send(registrationBody)
+          .expect(409);
+        check('POST', '/auth/register', 409, duplicateRegistration.body);
+
+        let throttledRegistration: request.Response | undefined;
+        for (let i = 0; i < 8; i++) {
+          throttledRegistration = await request(registrationHttp)
+            .post(v1('/auth/register'))
+            .set('X-Forwarded-For', '10.8.0.3')
+            .send(registrationBody);
+          if (throttledRegistration.status === 429) break;
+          expect(throttledRegistration.status).toBe(409);
+        }
+        expect(throttledRegistration?.status).toBe(429);
+        check('POST', '/auth/register', 429, throttledRegistration?.body);
+      } finally {
+        await registrationApp.close();
+        await db.query(
+          `DELETE FROM auth_sessions
+            WHERE user_id IN (SELECT id FROM users WHERE email = $1)`,
+          [registrationEmail],
+        );
+        await db.query(
+          `DELETE FROM user_profiles
+            WHERE user_id IN (SELECT id FROM users WHERE email = $1)`,
+          [registrationEmail],
+        );
+        await db.query(
+          `DELETE FROM user_roles
+            WHERE user_id IN (SELECT id FROM users WHERE email = $1)`,
+          [registrationEmail],
+        );
+        await db.query(`DELETE FROM users WHERE email = $1`, [registrationEmail]);
+      }
+
+      // The fixtures go again, children before parents.
+      await db.query(`DELETE FROM audit_logs WHERE entity_id = ANY($1::uuid[])`, [
+        [offerId, profile.body.id, offerReportId, communityReportId, penaltyId],
+      ]);
+      await db.query(`DELETE FROM part_offer_reports WHERE id = $1`, [offerReportId]);
+      await db.query(`DELETE FROM user_penalties WHERE id = $1`, [penaltyId]);
+      await db.query(`DELETE FROM part_offer_photos WHERE offer_id = $1`, [offerId]);
+      await db.query(`DELETE FROM part_offers WHERE id = $1`, [offerId]);
+      await db.query(`DELETE FROM part_fitments WHERE definition_id = $1`, [
+        created.body.definitionId,
+      ]);
+      await db.query(`DELETE FROM part_definitions WHERE id = $1`, [created.body.definitionId]);
+      await db.query(`DELETE FROM sellers WHERE id = $1`, [profile.body.id]);
+      await db.query(`DELETE FROM community_reports WHERE post_id = $1`, [newPostId]);
+      await db.query(`DELETE FROM community_saves WHERE post_id = $1`, [newPostId]);
+      await db.query(`DELETE FROM likes WHERE post_id = $1`, [newPostId]);
+      await db.query(`DELETE FROM comments WHERE post_id = $1`, [newPostId]);
+      await db.query(`DELETE FROM community_posts WHERE id = $1`, [newPostId]);
+      await db.query(`DELETE FROM newsletter_subscriptions WHERE email = $1`, [
+        'contract-newsletter@j7.test',
+      ]);
+    }
   }, 120_000);
 
   it('every documented error response is produced by the real API with the documented shape', async () => {
@@ -513,9 +1200,31 @@ describe('API contract vs apps/api/openapi.json', () => {
     fail('POST', '/auth/login', 429, last as request.Response);
     fail('POST', '/auth/refresh', 401, await request(http).post(v1('/auth/refresh')));
 
+    // POST /auth/register on the main app: validation still answers 400, and
+    // a valid body is refused because public registration is closed here.
+    // The open-registration 201/409/429 paths run in the success suite.
+    fail(
+      'POST',
+      '/auth/register',
+      400,
+      await request(http)
+        .post(v1('/auth/register'))
+        .set('X-Forwarded-For', '10.7.1.1')
+        .send({ email: 'nope', password: 'short' }),
+    );
+    fail(
+      'POST',
+      '/auth/register',
+      403,
+      await request(http)
+        .post(v1('/auth/register'))
+        .set('X-Forwarded-For', '10.7.1.2')
+        .send({ email: 'contract-closed@j7.test', password: PW }),
+    );
+
     // GET /users/me
     fail('GET', '/users/me', 401, await request(http).get(v1('/users/me')));
-    // A valid token for an account that is no longer active gets USER_NOT_FOUND.
+    // A valid token for an account that is no longer active gets 401 (no documented 404).
     await createUser(db, 'j7-gone@example.test', PW);
     const goneTok = (
       await request(http)
@@ -525,7 +1234,190 @@ describe('API contract vs apps/api/openapi.json', () => {
         .expect(200)
     ).body.access as string;
     await db.query(`UPDATE users SET status = 'suspended' WHERE email = 'j7-gone@example.test'`);
-    fail('GET', '/users/me', 404, await request(http).get(v1('/users/me')).set(bearer(goneTok)));
+    fail('GET', '/users/me', 401, await request(http).get(v1('/users/me')).set(bearer(goneTok)));
+
+    /* Account/garage surfaces: closed by default in this environment, so a
+       signed-in caller gets 403 FEATURE_CLOSED and a signed-out caller 401.
+       Then open them explicitly (non-production) for the 400/404/409s. */
+    const savedSurfaceEnv = {
+      account: process.env.VISION_ACCOUNT,
+      garage: process.env.VISION_GARAGE,
+      vercel: process.env.VERCEL_ENV,
+      phase: process.env.GAP_PHASE,
+    };
+    delete process.env.VISION_ACCOUNT;
+    delete process.env.VISION_GARAGE;
+    fail('GET', '/users/me/profile', 401, await request(http).get(v1('/users/me/profile')));
+    fail(
+      'PATCH',
+      '/users/me/profile',
+      401,
+      await request(http).patch(v1('/users/me/profile')).send({ displayName: 'Nope' }),
+    );
+    fail('GET', '/garage', 401, await request(http).get(v1('/garage')));
+    fail(
+      'POST',
+      '/garage/vehicles',
+      401,
+      await request(http).post(v1('/garage/vehicles')).send({ vehicleConfigurationId: NIL }),
+    );
+    fail(
+      'PATCH',
+      '/garage/vehicles/{id}',
+      401,
+      await request(http)
+        .patch(v1(`/garage/vehicles/${NIL}`))
+        .send({ nickname: 'Nope' }),
+    );
+    fail(
+      'DELETE',
+      '/garage/vehicles/{id}',
+      401,
+      await request(http).delete(v1(`/garage/vehicles/${NIL}`)),
+    );
+    fail(
+      'GET',
+      '/users/me/profile',
+      403,
+      await request(http).get(v1('/users/me/profile')).set(bearer(userTok)),
+    );
+    fail(
+      'PATCH',
+      '/users/me/profile',
+      403,
+      await request(http)
+        .patch(v1('/users/me/profile'))
+        .set(bearer(userTok))
+        .send({ displayName: 'Closed' }),
+    );
+    fail('GET', '/garage', 403, await request(http).get(v1('/garage')).set(bearer(userTok)));
+    fail(
+      'POST',
+      '/garage/vehicles',
+      403,
+      await request(http)
+        .post(v1('/garage/vehicles'))
+        .set(bearer(userTok))
+        .send({ vehicleConfigurationId: NIL }),
+    );
+    fail(
+      'PATCH',
+      '/garage/vehicles/{id}',
+      403,
+      await request(http)
+        .patch(v1(`/garage/vehicles/${NIL}`))
+        .set(bearer(userTok))
+        .send({ nickname: 'Closed' }),
+    );
+    fail(
+      'DELETE',
+      '/garage/vehicles/{id}',
+      403,
+      await request(http)
+        .delete(v1(`/garage/vehicles/${NIL}`))
+        .set(bearer(userTok)),
+    );
+    process.env.VISION_ACCOUNT = 'open';
+    process.env.VISION_GARAGE = 'open';
+    delete process.env.VERCEL_ENV;
+    process.env.GAP_PHASE = 'private';
+    try {
+      /* A suspended account is 401 on the profile routes too, as on
+         GET /users/me: no documented 404 there. */
+      fail(
+        'GET',
+        '/users/me/profile',
+        401,
+        await request(http).get(v1('/users/me/profile')).set(bearer(goneTok)),
+      );
+      fail(
+        'PATCH',
+        '/users/me/profile',
+        401,
+        await request(http)
+          .patch(v1('/users/me/profile'))
+          .set(bearer(goneTok))
+          .send({ displayName: 'Gone' }),
+      );
+      fail(
+        'PATCH',
+        '/users/me/profile',
+        400,
+        await request(http)
+          .patch(v1('/users/me/profile'))
+          .set(bearer(userTok))
+          .send({ handle: 'BAD HANDLE!' }),
+      );
+      /* The success suite gave the plain user the handle contract-plain. */
+      fail(
+        'PATCH',
+        '/users/me/profile',
+        409,
+        await request(http)
+          .patch(v1('/users/me/profile'))
+          .set(bearer(userTok))
+          .send({ displayName: 'Contract User', handle: 'contract-plain' }),
+      );
+      fail(
+        'POST',
+        '/garage/vehicles',
+        400,
+        await request(http)
+          .post(v1('/garage/vehicles'))
+          .set(bearer(userTok))
+          .send({ vehicleConfigurationId: 'not-a-uuid' }),
+      );
+      fail(
+        'POST',
+        '/garage/vehicles',
+        404,
+        await request(http)
+          .post(v1('/garage/vehicles'))
+          .set(bearer(userTok))
+          .send({ vehicleConfigurationId: NIL }),
+      );
+      fail(
+        'PATCH',
+        '/garage/vehicles/{id}',
+        400,
+        await request(http)
+          .patch(v1('/garage/vehicles/not-a-uuid'))
+          .set(bearer(userTok))
+          .send({ nickname: 'Nope' }),
+      );
+      fail(
+        'PATCH',
+        '/garage/vehicles/{id}',
+        404,
+        await request(http)
+          .patch(v1(`/garage/vehicles/${NIL}`))
+          .set(bearer(userTok))
+          .send({ nickname: 'Nope' }),
+      );
+      fail(
+        'DELETE',
+        '/garage/vehicles/{id}',
+        400,
+        await request(http).delete(v1('/garage/vehicles/not-a-uuid')).set(bearer(userTok)),
+      );
+      fail(
+        'DELETE',
+        '/garage/vehicles/{id}',
+        404,
+        await request(http)
+          .delete(v1(`/garage/vehicles/${NIL}`))
+          .set(bearer(userTok)),
+      );
+    } finally {
+      const restore = (key: string, value: string | undefined) => {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      };
+      restore('VISION_ACCOUNT', savedSurfaceEnv.account);
+      restore('VISION_GARAGE', savedSurfaceEnv.garage);
+      restore('VERCEL_ENV', savedSurfaceEnv.vercel);
+      restore('GAP_PHASE', savedSurfaceEnv.phase);
+    }
 
     // vehicles
     fail('GET', '/vehicles', 400, await request(http).get(v1('/vehicles?take=-5')));
@@ -670,7 +1562,131 @@ describe('API contract vs apps/api/openapi.json', () => {
       await request(http).patch(mod('post', NIL)).set(bearer(adminTok)).send(body),
     );
 
-    // media
+    // Community reports, offer reports and penalties: the same admin guard
+    // and validation shape on every queue, plus each resolver's 404.
+    for (const path of [
+      '/admin/moderation/reports',
+      '/admin/moderation/offer-reports',
+      '/admin/moderation/penalties',
+    ]) {
+      fail(
+        'GET',
+        path,
+        400,
+        await request(http)
+          .get(v1(`${path}?status=nope`))
+          .set(bearer(adminTok)),
+      );
+      fail('GET', path, 401, await request(http).get(v1(path)));
+      fail('GET', path, 403, await request(http).get(v1(path)).set(bearer(plainTok)));
+    }
+    for (const [path, url, payload] of [
+      [
+        '/admin/moderation/reports/{id}',
+        (id: string) => v1(`/admin/moderation/reports/${id}`),
+        { action: 'resolved' },
+      ],
+      [
+        '/admin/moderation/offer-reports/{id}',
+        (id: string) => v1(`/admin/moderation/offer-reports/${id}`),
+        { action: 'resolved' },
+      ],
+      [
+        '/admin/moderation/penalties/{id}/revoke',
+        (id: string) => v1(`/admin/moderation/penalties/${id}/revoke`),
+        { reason: 'contract error test' },
+      ],
+    ] as const) {
+      fail(
+        'PATCH',
+        path,
+        400,
+        await request(http).patch(url('x')).set(bearer(adminTok)).send(payload),
+      );
+      fail('PATCH', path, 401, await request(http).patch(url(NIL)).send(payload));
+      fail(
+        'PATCH',
+        path,
+        403,
+        await request(http).patch(url(NIL)).set(bearer(plainTok)).send(payload),
+      );
+      fail(
+        'PATCH',
+        path,
+        404,
+        await request(http).patch(url(NIL)).set(bearer(adminTok)).send(payload),
+      );
+    }
+    const penaltyBody = { userId: plainId, level: 'warn', reason: 'contract error test' };
+    fail(
+      'POST',
+      '/admin/moderation/penalties',
+      400,
+      await request(http)
+        .post(v1('/admin/moderation/penalties'))
+        .set(bearer(adminTok))
+        .send({ userId: 'x', level: 'nope', reason: 'x' }),
+    );
+    fail(
+      'POST',
+      '/admin/moderation/penalties',
+      401,
+      await request(http).post(v1('/admin/moderation/penalties')).send(penaltyBody),
+    );
+    fail(
+      'POST',
+      '/admin/moderation/penalties',
+      403,
+      await request(http)
+        .post(v1('/admin/moderation/penalties'))
+        .set(bearer(plainTok))
+        .send(penaltyBody),
+    );
+    fail(
+      'POST',
+      '/admin/moderation/penalties',
+      404,
+      await request(http)
+        .post(v1('/admin/moderation/penalties'))
+        .set(bearer(adminTok))
+        .send({ ...penaltyBody, userId: NIL }),
+    );
+    fail(
+      'GET',
+      '/moderation/me/penalties',
+      401,
+      await request(http).get(v1('/moderation/me/penalties')),
+    );
+    const offerReportBody = { category: 'other', reason: 'contract error test' };
+    fail(
+      'POST',
+      '/part-offers/{id}/report',
+      400,
+      await request(http)
+        .post(v1('/part-offers/x/report'))
+        .set(bearer(plainTok))
+        .send(offerReportBody),
+    );
+    fail(
+      'POST',
+      '/part-offers/{id}/report',
+      401,
+      await request(http)
+        .post(v1(`/part-offers/${NIL}/report`))
+        .send(offerReportBody),
+    );
+    fail(
+      'POST',
+      '/part-offers/{id}/report',
+      404,
+      await request(http)
+        .post(v1(`/part-offers/${NIL}/report`))
+        .set(bearer(plainTok))
+        .send(offerReportBody),
+    );
+
+    // media (admin upload surface opened explicitly, as in the success suite)
+    process.env.VISION_ADMIN_MEDIA_UPLOAD = 'open';
     fail(
       'POST',
       '/media',

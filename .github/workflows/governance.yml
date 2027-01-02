@@ -5,8 +5,9 @@ name: Governance
 # not name a workflow, so the gate lives here and ci.yml is left as it was.
 on:
   push:
-    branches: [main]
+    branches: [main, feat/vision-approved-design-parts]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,4 +29,4 @@ jobs:
       - name: The committed files are what the source generates (no hand edits)
         run: |
           node scripts/governance/build-matrix.mjs
-          git diff --exit-code docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md
+          git diff --exit-code docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md && test -z "$(git status --porcelain -- docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md)"

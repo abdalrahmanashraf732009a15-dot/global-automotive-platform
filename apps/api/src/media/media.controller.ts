@@ -30,6 +30,7 @@ import { Roles } from '../common/roles.decorator';
 import { RolesGuard } from '../common/roles.guard';
 import { MEDIA_MAX_BYTES_DEFAULT } from '../config/env';
 import { MediaUploadService } from './media-upload.service';
+import { requireSurfaceOpen, surfaceGuard } from '../config/surface-flags';
 
 /** Minimal shape of a multer memory-storage file (avoids the global Express.Multer namespace). */
 interface UploadedFile {
@@ -77,6 +78,7 @@ export class MediaController {
 
   @ApiCreatedResponse({ type: MediaUploadResponse })
   @ApiErrors(400, 401, 403, 404)
+  @UseGuards(surfaceGuard('adminMediaUpload'))
   @Post()
   @ApiConsumes('multipart/form-data')
   @ApiBody({ description: 'image + evidence files plus licence fields' })
@@ -104,6 +106,11 @@ export class MediaController {
         code: 'FILES_REQUIRED',
         message: 'Both "file" (image) and "evidence" (licence evidence PDF or image) are required',
       });
+    /* Admin vehicle media writes to the same temporary local disk as the
+       community/part uploads, so it follows the same production lock:
+       branch-review only until durable storage is proven. Licence read and
+       revoke below stay available for supervision. */
+    requireSurfaceOpen('adminMediaUpload');
     return this.uploads.upload({
       image: image.buffer,
       evidence: evidence.buffer,

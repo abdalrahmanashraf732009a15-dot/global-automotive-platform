@@ -41,7 +41,7 @@ async function run(disable: string | null) {
         [disable],
       );
       if (t.rows.length !== 1) throw new Error(`trigger ${disable} not found exactly once`);
-      await client.query(`ALTER TABLE ${t.rows[0].rel} DISABLE TRIGGER ${disable}`);
+      await client.query(`ALTER TABLE "${t.rows[0].rel}" DISABLE TRIGGER "${disable}"`);
     }
     let error = '';
     try {
@@ -94,7 +94,13 @@ const restored = await run(null);
 console.log(
   `\nRESTORED (fresh clean database, all triggers enabled): ${restored.passed}/${restored.rows} passed (expected ${EXPECTED})`,
 );
-if (restored.failed.length || restored.missing.length || restored.rows !== EXPECTED) bad = true;
+if (
+  restored.failed.length ||
+  restored.missing.length ||
+  restored.rows !== EXPECTED ||
+  restored.error
+)
+  bad = true;
 console.log(
   bad
     ? '\nRESULT: FAIL'

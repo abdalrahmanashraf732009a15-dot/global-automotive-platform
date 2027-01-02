@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
-import { filterVehicles, getAllVehicles } from '@/lib/catalog';
+import { filterVehicles, getAllVehiclesResult } from '@/lib/catalog';
 import { carPhoto } from '@/lib/car-photos';
 import { FEATURES } from '@/lib/features';
 import { MARKET } from '@/lib/market';
 import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
+import { LockedSurface, PageHero } from '@/components/ApprovedVisual';
+import { demoPreviewEnabled } from '@/lib/demo-preview';
 
 /* The rows this page prints, built from the API's own records: the same cars the
    grid and the car pages read, so a market here holds the same cars a visitor sees
@@ -55,7 +56,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.markets' });
-  return { title: t('title'), description: t('lead') };
+  return {
+    title: t('title'),
+    description: t('lead'),
+    robots: FEATURES.MARKETS ? undefined : { index: false, follow: true },
+  };
 }
 
 /**
@@ -84,18 +89,46 @@ export default async function Page({
   }>;
 }) {
   const { locale } = await params;
-  /* Hidden, not deleted (order 060 WP55): the site publishes Egypt only, so a page
-     whose whole subject is choosing between markets has nothing to offer. The page
-     and the records it draws stay in the build for the phase that adds a second
-     market; with FEATURES.MARKETS off the address answers 404. */
-  if (!FEATURES.MARKETS) notFound();
+  /* Locked by decision, not a generic 404, and before any catalogue read:
+     the approved frame disabled, with no market data at all. */
+  if (!FEATURES.MARKETS && !demoPreviewEnabled()) {
+    setRequestLocale(locale);
+    const t = await getTranslations('pages.markets');
+    const v = await getTranslations('vision');
+    return (
+      <PageShell>
+        <nav className="crumbs" aria-label={t('crumb')}>
+          <Link href={`/${locale}`}>{t('crumbHome')}</Link>
+          <span aria-hidden="true">/</span>
+          <span>{t('crumb')}</span>
+        </nav>
+        <LockedSurface
+          locale={locale}
+          title={t('title')}
+          body={v('visualMarketsLockedBody')}
+          badge={v('visualLockedBadge')}
+          note={v('visualLockedNote')}
+          cards={[t('mapTitle'), t('selectedTitle'), t('brandsTitle')]}
+          actions={
+            <Link className="btn primary" href={`/${locale}/cars`}>
+              {v('visualBrowseCars')}
+            </Link>
+          }
+        />
+      </PageShell>
+    );
+  }
   const { region, zone, category, q } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('pages.markets');
   const ui = await getTranslations('ui');
 
   const display = await displayState();
-  const vehicles = await getAllVehicles();
+  /* The list walk stops at its cap: when it does, every count and row below
+     is counted from the first slice, and the page says so with the real
+     numbers instead of presenting the slice as the whole catalogue. */
+  const catalogue = await getAllVehiclesResult();
+  const vehicles = catalogue.items;
   const cars: CarRow[] = vehicles.map((c) => ({
     id: c.id,
     make: c.make,
@@ -151,12 +184,21 @@ export default async function Page({
         <span>{t('crumb')}</span>
       </nav>
 
-      <h1>{t('title')}</h1>
-      <p className="lead">{t('lead')}</p>
+      <PageHero title={t('title')} lead={t('lead')} />
+      {demoPreviewEnabled() && !FEATURES.MARKETS ? (
+        <p className="vv-demo-banner" role="note">
+          <strong>{(await getTranslations({ locale, namespace: 'vision' }))('demoBannerTitle')}</strong>
+        </p>
+      ) : null}
       {/* The owner's decision of 2026-12-09: only the markets the database holds
           are shown, labelled as what is available today, and the page says the
           coverage grows in steps. Egypt and the Gulf are not listed until their
           records exist. */}
+      {catalogue.capped ? (
+        <p className="sect-note" role="status">
+          {t('catalogueCapped', { shown: vehicles.length, total: catalogue.total })}
+        </p>
+      ) : null}
       {markets.length > 0 ? (
         <p className="markets-scope">
           <b>{t('availableNow')}:</b> <span dir="ltr">{markets.join(' · ')}</span>

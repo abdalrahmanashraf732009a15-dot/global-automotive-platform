@@ -54,25 +54,30 @@ function hits(pattern) {
   return FILES.filter((path) => pattern.test(code(path))).map(relative);
 }
 
-test('the flags are the order: store and dealers off, service centres and contact on', () => {
+test('the flags are the order: store/dealers off, workshops/contact on unless killed', () => {
   const features = read(join(SRC, 'lib/features.ts'));
   assert.match(features, /STORE:\s*false/);
   assert.match(features, /DEALERS:\s*false/);
-  assert.match(features, /WORKSHOPS:\s*true/);
-  assert.match(features, /CONTACT:\s*true/);
+  assert.match(features, /get WORKSHOPS\(\) \{\s*return envFeature\('FEATURE_WORKSHOPS'\);/);
+  assert.match(features, /get CONTACT\(\) \{\s*return envFeature\('FEATURE_CONTACT'\);/);
 });
 
-test('the dealer page is hidden behind its flag rather than deleted', () => {
+test('the dealer page is locked behind its flag rather than deleted', () => {
   const page = read(join(SRC, 'app/[locale]/dealers/page.tsx'));
-  assert.match(page, /if \(!FEATURES\.DEALERS\) notFound\(\);/);
+  assert.match(page, /if \(!FEATURES\.DEALERS && !demo\) \{/);
+  assert.match(page, /demoPreviewEnabled/);
+  assert.match(page, /LockedSurface/);
+  assert.doesNotMatch(page, /notFound\(\)/);
   // The page itself still exists, with the components and the records behind it.
   assert.match(page, /DealersBrowser/);
   assert.match(page, /DEALER/);
 });
 
-test('the market browser is hidden, because the site publishes one market', () => {
+test('the market browser is locked, because the site publishes one market', () => {
   const page = read(join(SRC, 'app/[locale]/markets/page.tsx'));
-  assert.match(page, /if \(!FEATURES\.MARKETS\) notFound\(\);/);
+  assert.match(page, /if \(!FEATURES\.MARKETS && !demoPreviewEnabled\(\)\) \{/);
+  assert.match(page, /LockedSurface/);
+  assert.doesNotMatch(page, /notFound\(\)/);
 });
 
 test('the navigation links to the dealer directory only while it is on', () => {
@@ -101,8 +106,14 @@ test('no cart control is drawn anywhere', () => {
 });
 
 test('no component draws a price', () => {
+  // Approved parts marketplace (2026-12-31) shows dealer offer prices; car/store
+  // prices stay prohibited everywhere else.
+  const allowed = new Set(['components/MyPartOffers.tsx', 'components/SellPartForm.tsx']);
   const components = FILES.filter((path) => relative(path).startsWith('components/'));
-  const withPrice = components.filter((path) => /price/i.test(code(path))).map(relative);
+  const withPrice = components
+    .filter((path) => /price/i.test(code(path)))
+    .map(relative)
+    .filter((f) => !allowed.has(f));
   assert.deepEqual(withPrice, []);
 });
 
@@ -135,7 +146,29 @@ test('no page and no component draws a price or a cost, not only the components'
   // The first version of this test walked components/ only, so the studio's cost
   // panel in app/[locale]/studio/page.tsx was never read. Every source file under
   // src/ is covered now, pages included.
-  const offenders = FILES.filter((path) => /price|cost/i.test(code(path))).map(relative);
+  const allowed = new Set([
+    'app/[locale]/parts/dealers/[slug]/page.tsx',
+    'app/[locale]/parts/offers/[id]/page.tsx',
+    'app/[locale]/parts/page.tsx',
+    'components/MyPartOffers.tsx',
+    // Admin review of dealer offers shows the dealer's asking amount.
+    'app/[locale]/admin/parts/PartsAdmin.tsx',
+    'components/SellPartForm.tsx',
+    // Offer-report moderation shows the dealer's asking amount and the
+    // wrong_price report category; neither is a platform price.
+    'app/[locale]/admin/moderation/OfferReportsAdmin.tsx',
+    'lib/offer-report.ts',
+    'lib/api.ts',
+    // Formats a dealer's stated asking amount on the allowed parts surfaces
+    // above; it invents no platform price, finance or installment figure.
+    'lib/money.ts',
+    // Maps the API's English offer-refusal details to translated keys;
+    // it draws no price, it only recognises the refusal wording.
+    'lib/offer-errors.ts',
+  ]);
+  const offenders = FILES.filter((path) => /price|cost/i.test(code(path)))
+    .map(relative)
+    .filter((f) => !allowed.has(f));
   assert.deepEqual(offenders, []);
 });
 
@@ -155,12 +188,17 @@ test('no message carries a price, a cost line or a money amount', () => {
       if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${path}[${i}]`));
       if (node && typeof node === 'object') {
         for (const [key, value] of Object.entries(node)) {
-          if (/price|cost/i.test(key)) problems.push(`${locale} ${path}.${key} is a price key`);
+          if (
+            /price|cost/i.test(key) &&
+            !path.startsWith('partsMarket') &&
+            path !== 'admin.moderation.offerReports.categories'
+          )
+            problems.push(`${locale} ${path}.${key} is a price key`);
           walk(value, path ? `${path}.${key}` : key);
         }
         return;
       }
-      if (typeof node === 'string' && MONEY.test(node)) {
+      if (typeof node === 'string' && MONEY.test(node) && !path.startsWith('partsMarket')) {
         problems.push(`${locale} ${path} = ${JSON.stringify(node)}`);
       }
     };
@@ -169,12 +207,14 @@ test('no message carries a price, a cost line or a money amount', () => {
   assert.deepEqual(problems, []);
 });
 
-test('neither the header nor the footer carries the platform name', () => {
-  // Order 068 §15. The lockup is the VISION mark alone: a tagline that repeats the site
-  // name prints "VISION" twice, and a tagline carrying the platform name breaks the order,
-  // so the element is gone and this test asserts the absence rather than a string.
+test('the header lockup carries the approved descriptor, never the platform name', () => {
+  // Approved design 01/36 supersedes order 068 §15: the lockup is the VISION
+  // mark and word with the descriptor «موقع السيارات» under it. What stays
+  // banned is a tagline repeating the site name or carrying the old platform
+  // name, so the descriptor comes from vision.brandDescriptor only.
   const layout = read(new URL('../src/app/[locale]/layout.tsx', import.meta.url).pathname);
-  assert.doesNotMatch(layout, /brand-tag/, 'the header lockup still renders a tagline');
+  assert.match(layout, /brand-tag/, 'the header lockup lost its approved descriptor');
+  assert.match(layout, /brandDescriptor/, 'the descriptor is not the approved message');
   for (const locale of ['en', 'ar']) {
     const messages = JSON.parse(read(join(MESSAGES, `${locale}.json`)));
     assert.equal(messages.werks.nav.tagline, undefined, `${locale}: header tagline is back`);
@@ -184,6 +224,8 @@ test('neither the header nor the footer carries the platform name', () => {
       `${locale}: studio bar tagline is back`,
     );
     assert.doesNotMatch(JSON.stringify(messages), /Global Automotive Platform/);
+    assert.ok(messages.vision.brandDescriptor, `${locale}: approved descriptor is missing`);
+    assert.doesNotMatch(messages.vision.brandDescriptor, /VISION/);
   }
 });
 

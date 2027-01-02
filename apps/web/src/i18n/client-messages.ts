@@ -18,9 +18,26 @@
  * strings go in CLIENT_PAGE_NAMESPACES, which are picked out of `pages` one by one so
  * the rest of `pages` stays on the server.
  */
-export const CLIENT_MESSAGE_ROOTS = ['cars', 'ui', 'admin', 'states', 'country'] as const;
+export const CLIENT_MESSAGE_ROOTS = [
+  'car',
+  'cars',
+  'ui',
+  'admin',
+  'states',
+  'country',
+  'vision',
+  'partsMarket',
+  'search',
+  'footer',
+] as const;
 
-export const CLIENT_PAGE_NAMESPACES = ['workshops', 'dealers', 'signIn', 'contact'] as const;
+export const CLIENT_PAGE_NAMESPACES = [
+  'workshops',
+  'dealers',
+  'signIn',
+  'signUp',
+  'contact',
+] as const;
 
 /** The object handed to NextIntlClientProvider. */
 export function pickClientMessages(messages: Record<string, unknown>): Record<string, unknown> {

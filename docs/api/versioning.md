@@ -102,7 +102,7 @@ diffs the working-tree document against a base ref and exits non-zero when a bre
 change ships without a version bump:
 
 ```bash
-pnpm --filter @gap/api openapi:breaking -- --base origin/feat/vision-phase-a
+pnpm --filter @gap/api openapi:breaking --base origin/feat/vision-phase-a
 ```
 
 ## Deprecation policy

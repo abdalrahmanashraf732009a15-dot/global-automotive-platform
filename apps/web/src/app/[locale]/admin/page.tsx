@@ -89,7 +89,26 @@ export default async function AdminPage({
 
   const ok = one(search, 'ok');
   const error = one(search, 'error');
-  const notice = ok ? t(`notices.${ok}` as never) : null;
+  // Only notices the actions actually emit; an arbitrary ?ok= must not render
+  // a success banner (or a missing translation key), and the bulk banner
+  // needs the plausible counts sections.tsx already validates.
+  const NOTICE_KEYS = new Set(['3d', 'approve', 'bulk', 'images', 'reject', 'manufacturers']);
+  const bulkCountsPlausible = (() => {
+    const approved = Number(one(search, 'approved'));
+    const requestedCount = Number(one(search, 'requested'));
+    return (
+      Number.isInteger(approved) &&
+      Number.isInteger(requestedCount) &&
+      approved >= 0 &&
+      requestedCount >= 1 &&
+      requestedCount <= 500 &&
+      approved <= requestedCount
+    );
+  })();
+  const notice =
+    NOTICE_KEYS.has(ok) && (ok !== 'bulk' || bulkCountsPlausible)
+      ? t(`notices.${ok}` as never)
+      : null;
   const failure = error ? t(`errors.${ERROR_KEYS[error] ?? 'save'}` as never) : null;
 
   return (
@@ -143,8 +162,12 @@ async function DashboardTab({ locale }: { locale: string }) {
   const summary = res.ok ? ((await res.json()) as Summary) : null;
   return (
     <>
-      <h1>{t('dashboard.title' as never)}</h1>
-      <div className="admin-cards">
+      <header className="vv-hero">
+        <div className="vv-hero-copy">
+          <h1>{t('dashboard.title' as never)}</h1>
+        </div>
+      </header>
+      <div className="admin-cards" aria-label={t('dashboard.title' as never)}>
         <div className="gap-card">
           <p className="admin-stat">{summary?.users ?? '—'}</p>
           <p>{t('dashboard.usersTotal' as never)}</p>

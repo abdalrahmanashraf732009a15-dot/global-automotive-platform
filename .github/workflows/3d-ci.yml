@@ -2,7 +2,7 @@ name: 3D optimizer
 
 on:
   push:
-    branches: [main, feat/vision-phase-a]
+    branches: [main, feat/vision-phase-a, feat/vision-approved-design-parts]
   pull_request:
   workflow_dispatch:
 

@@ -25,10 +25,11 @@ export class ListPartsDto {
   @Max(100)
   take?: number;
 
-  @ApiPropertyOptional({ default: 0 })
+  @ApiPropertyOptional({ default: 0, maximum: 1_000_000 })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(0)
+  @Max(1_000_000)
   skip?: number;
 }

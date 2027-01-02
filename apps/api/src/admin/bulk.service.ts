@@ -1,4 +1,4 @@
-import { HttpException, Injectable } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
 import { PoolClient } from 'pg';
 import { AdminService, Actor, mapDbError } from './admin.service';
 import { ipSha256 } from './admin-users.service';
@@ -20,6 +20,16 @@ export class BulkService {
 
   async approve(table: string, dto: BulkApproveDto, actor: Actor): Promise<BulkApproveResponse> {
     const spec = this.admin.spec(table);
+    /* Compatibility is approved one scoped claim at a time. A bulk call
+       cannot show each car scope/source/reference-only state, so allowing
+       it would let unreviewed transferred claims pass as verified. */
+    if (spec.table === 'compatibility_records') {
+      throw new BadRequestException({
+        code: 'COMPATIBILITY_BULK_APPROVAL_FORBIDDEN',
+        message:
+          'compatibility records must be approved individually after checking scope and source',
+      });
+    }
     const ids = [...new Set(dto.ids)];
     const confidence = dto.confidence ?? 100;
 

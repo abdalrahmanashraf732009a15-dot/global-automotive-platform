@@ -25,7 +25,7 @@ export type TokenGetter = () => Promise<string | null | undefined>;
 
 /** True only on a Vercel preview deployment, whatever phase the code is configured for. */
 export function isPreviewDeploymentEnv(env: Record<string, string | undefined>): boolean {
-  return (env.VERCEL_ENV ?? '').trim() === 'preview';
+  return (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'preview';
 }
 
 /** The API origin this app is configured with, with no trailing slash. */

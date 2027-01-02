@@ -1,6 +1,41 @@
 import { config as loadDotenv } from 'dotenv';
-import { resolve } from 'node:path';
+import { existsSync, readdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { previewLeakedVariables, type Phase } from './phase';
+import { isProductionDeployment, publicRegistrationOpen } from './surface-flags';
+
+/**
+ * Where this build's migration files live, found by walking up from this
+ * module instead of counting `..` segments. The count differed by build
+ * layout: the production build emits `dist/config/env.js` (four levels below
+ * the repository root) while the CI build emits `dist-ci/src/config/env.js`
+ * (five), so a fixed `../../../../packages/db/migrations` resolved to the
+ * nonexistent `apps/packages/db/migrations` under the CI entrypoint. The
+ * health check then reported the shipped migration set unreadable and
+ * `/health` answered 503 MIGRATIONS_MISMATCH forever, however healthy the
+ * database was — every CI job that waits on `/health` timed out. Walking up
+ * to the first ancestor that actually holds `packages/db/migrations` with
+ * migration files in it is correct for `src`, `dist` and `dist-ci` alike.
+ * When no ancestor holds it (a deployment shipping only the built API), the
+ * historical fixed path is returned and readiness fails closed exactly as
+ * before unless MIGRATIONS_DIR/MIGRATIONS_EXPECTED is set.
+ */
+export function resolveMigrationsDir(fromDir: string = __dirname): string {
+  let dir = resolve(fromDir);
+  for (let depth = 0; depth < 10; depth += 1) {
+    const candidate = join(dir, 'packages', 'db', 'migrations');
+    try {
+      if (existsSync(candidate) && readdirSync(candidate).some((f) => /^\d{4}_.+\.sql$/.test(f)))
+        return candidate;
+    } catch {
+      /* unreadable ancestor: keep walking, the fallback below fails closed */
+    }
+    const parent = dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return resolve(fromDir, '../../../../packages/db/migrations');
+}
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
@@ -34,12 +69,22 @@ export interface AppConfig {
    * assertPhaseAllowed is what refuses a phase; this field is what the process reports.
    */
   phase: Phase;
+  /** True for a production runtime/deployment, whatever phase label it carries. */
+  productionRuntime: boolean;
   /**
    * Whether public registration is switched on (META-011 preview mode). Closed unless
-   * PUBLIC_REGISTRATION=open, and a preview deployment refuses to boot with it open.
+   * PUBLIC_REGISTRATION=open on a non-production deployment; production is
+   * hard-closed and a preview deployment refuses to boot with it open.
    */
   publicRegistrationOpen: boolean;
   databaseUrl: string;
+  /**
+   * Postgres pool ceiling. Sourced from DATABASE_POOL_MAX, default 10.
+   * The local PGlite verification database (scripts/dev-db.mjs) serves one
+   * connection at a time and drops the rest, so a local e2e run against it
+   * sets this to 1; a real Postgres keeps the default.
+   */
+  databasePoolMax: number;
   webOrigins: string[];
   jwtAccessSecret: string;
   cookieSecure: boolean;
@@ -75,7 +120,7 @@ export interface AppConfig {
    * produced it. Empty by default, so an unconfigured deployment grants no service quota.
    */
   quotaServiceTokens: Record<string, string>;
-  /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
+  /** Local media storage root (LocalDiskDriver): temporary, not durable production storage. */
   mediaDir: string;
   /** Max upload size in bytes. PROPOSED default 10 MB (not owner-approved). */
   mediaMaxBytes: number;
@@ -116,9 +161,9 @@ export interface AppConfig {
   /**
    * Bearer token a scraper must present to read `/metrics` (META-011 item 8).
    *
-   * Null is a supported state, not a misconfiguration: it keeps the documented open scrape
-   * path in ops/monitoring/prometheus.yml working. Setting it turns the gate on for the API
-   * and requires the scraper to be configured with the same value.
+   * Null keeps the documented open scrape path only for local development.
+   * Production/preview/public runtimes fail closed without it; setting it
+   * requires the scraper to be configured with the same value.
    */
   metricsScrapeToken: string | null;
   /**
@@ -136,13 +181,13 @@ export interface AppConfig {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const phase = ((env.GAP_PHASE ?? '').trim() || 'private') as Phase;
+  const phase = ((env.GAP_PHASE ?? '').trim().toLowerCase() || 'private') as Phase;
   const preview = phase === 'preview';
   /* META-011: a preview deployment reads its own database and its own session secret, and
      refuses to boot when the production names are present at all. That is structural rather
      than a promise: the preview cannot fall back to the production values, because it is
      never given them. The gate in assertPhaseAllowed then checks the rest of the mode. */
-  if (preview) {
+  if (preview || (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'preview') {
     const leaked = previewLeakedVariables(env);
     if (leaked.length > 0) {
       throw new Error(
@@ -162,7 +207,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
      misconfiguration: the API would start against a database that does not exist, and the
      first request would fail instead of the process refusing to boot. */
   const databaseUrl = (preview ? env.PREVIEW_DATABASE_URL : env.DATABASE_URL)?.trim();
-  if (env.NODE_ENV === 'production' && !databaseUrl) {
+  if ((env.NODE_ENV ?? '').trim().toLowerCase() === 'production' && !databaseUrl) {
     throw new Error(
       preview
         ? 'PREVIEW_DATABASE_URL must be set explicitly in a preview deployment'
@@ -170,19 +215,29 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     );
   }
   return {
-    port: Number(env.API_PORT ?? 4000),
+    port: intRange('API_PORT', env.API_PORT, 4000, 1, 65535),
     phase,
-    publicRegistrationOpen: (env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open',
+    productionRuntime:
+      (env.NODE_ENV ?? '').trim().toLowerCase() === 'production' ||
+      (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production',
+    publicRegistrationOpen: publicRegistrationOpen(env),
     databaseUrl: databaseUrl || 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
+    databasePoolMax: intRange('DATABASE_POOL_MAX', env.DATABASE_POOL_MAX, 10, 1, 100),
     webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean),
     jwtAccessSecret: secret,
-    cookieSecure: env.COOKIE_SECURE !== 'false',
+    /* COOKIE_SECURE=false is for local/CI http runs; on a real production
+       deployment it must not strip Secure from session cookies. */
+    /* Production is wider than Vercel: GAP_PHASE=public (or an undeclared
+       production runtime) off Vercel is still production, so a copied
+       COOKIE_SECURE=false cannot strip Secure there either. Declared
+       preview/private review on http keeps the local override. */
+    cookieSecure: env.COOKIE_SECURE !== 'false' || isProductionDeployment(env),
     accessTtlSeconds: 15 * 60,
     refreshTtlDays: 30,
-    rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE ?? 60),
+    rateLimitPerMinute: intAtLeast('RATE_LIMIT_PER_MINUTE', env.RATE_LIMIT_PER_MINUTE, 60, 1),
     securityRateLimitPerMinute: intAtLeast(
       'SECURITY_RATE_LIMIT_PER_MINUTE',
       env.SECURITY_RATE_LIMIT_PER_MINUTE,
@@ -239,8 +294,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     expectedMigrations: env.MIGRATIONS_EXPECTED?.trim()
       ? intAtLeast('MIGRATIONS_EXPECTED', env.MIGRATIONS_EXPECTED, 1, 1)
       : null,
-    migrationsDir:
-      env.MIGRATIONS_DIR?.trim() || resolve(__dirname, '../../../../packages/db/migrations'),
+    migrationsDir: env.MIGRATIONS_DIR?.trim() || resolveMigrationsDir(),
     metricsScrapeToken: scrapeToken(env.METRICS_SCRAPE_TOKEN),
     openApiDocs: openApiDocsMode(env.OPENAPI_DOCS),
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
@@ -347,7 +401,7 @@ function storeErrorMode(raw: string | undefined): 'open' | 'closed' | null {
  * API cannot see real client IPs, so IP rate limits key on the proxy address instead.
  */
 export function proxyStartupWarnings(cfg: AppConfig, nodeEnv: string | undefined): string[] {
-  if (nodeEnv === 'production' && cfg.trustProxyHops === 0) {
+  if ((nodeEnv ?? '').trim().toLowerCase() === 'production' && cfg.trustProxyHops === 0) {
     return [
       'TRUST_PROXY_HOPS=0 while NODE_ENV=production: if a reverse proxy fronts this API, ' +
         'client IPs resolve to the proxy address and rate limits are shared by all proxied traffic. ' +

@@ -8,53 +8,94 @@ This file is the register. Order 022 fixed the reservations below; order 016 fix
 new migration needs a written plan in its pull request description before it is run; order 046
 recorded the WP21 numbers and the state of `0017`-`0021`.
 
+Historical exception: `0009` has two files (`0009_add_display_status.sql` and
+`0009_api_read_indexes.sql`). They are already in the chain, apply in filename order, and the
+number is never reused; this is recorded here so the duplicate is a known exception, not a
+precedent for a new number.
+
 ## Reserved numbers
 
-| Number | Work package  | What it adds                                                    | State                                                                                                                       |
-| ------ | ------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 0013   | WP14          | currencies                                                      | in use                                                                                                                      |
-| 0014   | WP15          | contact_users                                                   | in use                                                                                                                      |
-| 0015   | WP17          | outreach                                                        | in use                                                                                                                      |
-| 0016   | WP22          | translations                                                    | in use                                                                                                                      |
-| 0017   | —             | —                                                               | reserved (D12/D18, owner approval)                                                                                          |
-| 0018   | —             | CC-BY-SA enforcement                                            | in use (`0018_cc_by_sa_rejected.sql`)                                                                                       |
-| 0019   | —             | image cleanup                                                   | in use (`0019_image_cleanup.sql`)                                                                                           |
-| 0020   | —             | —                                                               | reserved (D12/D18, owner approval)                                                                                          |
-| 0021   | —             | —                                                               | reserved (D12/D18, owner approval)                                                                                          |
-| 0022   | WP21          | parts and service centres                                       | approved (order 042)                                                                                                        |
-| 0023   | WP21          | verification for the WP21 tables                                | approved (order 046)                                                                                                        |
-| 0024   | 046 §6        | manufacturers provenance                                        | in use (`0024_manufacturers_provenance.sql`)                                                                                |
-| 0025   | WP28          | push_tokens, notification_preferences                           | in use (`0025_push_notifications.sql`)                                                                                      |
-| 0026   | 048           | manufacturers source required                                   | approved (order 048)                                                                                                        |
-| 0027   | 056 §WP42     | legacy seed rows back to unverified                             | in use (`0027_seed_backfill.sql`)                                                                                           |
-| 0028   | WP44          | parts expansion, fitment provenance and dedupe                  | in use (`0028_parts_expansion.sql`)                                                                                         |
-| 0029   | WP59          | AI images marked not displayed                                  | reserved, held by #246                                                                                                      |
-| 0030   | WP61          | parts for the Egypt catalogue                                   | reserved, held by #243                                                                                                      |
-| 0031   | WP46          | vehicle model provenance                                        | reserved, held by #235                                                                                                      |
-| 0032   | WP58          | vehicle model provenance (300 models)                           | dropped on rebase                                                                                                           |
-| 0033   | WP66          | garage                                                          | reserved                                                                                                                    |
-| 0034   | WP67          | favourites                                                      | reserved                                                                                                                    |
-| 0035   | WP68          | notifications                                                   | reserved                                                                                                                    |
-| 0036   | WP69          | preferences                                                     | reserved                                                                                                                    |
-| 0037   | WP82          | variants                                                        | reserved                                                                                                                    |
-| 0038   | —             | released (WP50 moved to 0041)                                   | reserved, unused (order 068)                                                                                                |
-| 0039   | —             | held by #250                                                    | reserved, held by #250                                                                                                      |
-| 0040   | WP45b         | service_centers.city_ar                                         | in use (`0040_service_centers_city_ar.sql`)                                                                                 |
-| 0041   | WP50          | seats, doors, top speed on the config                           | in use (`0041_vehicle_figures.sql`)                                                                                         |
-| 0042   | 068 §4 / #242 | asset_licenses.license_scope: the 2D/3D licence split           | in use (`0042_licence_scope.sql`, order 068)                                                                                |
-| 0043   | —             | verified-row edit demotes the row                               | held elsewhere (`0043_verified_row_edit_demotes.sql`, commit d9ab8a43, not on main)                                         |
-| 0044   | 079           | one unnamed trim per production year                            | in use (`0044_trim_null_uniqueness.sql`, import fix §5)                                                                     |
-| 0045   | 079           | a configuration knows its source record                         | in use (`0045_vehicle_config_source_identity.sql`, import fix §7)                                                           |
-| 0046   | 079           | a model slug is unique inside its brand                         | in use (`0046_model_slug_per_brand.sql`, import fix §6)                                                                     |
-| 0047   | 079           | a configuration may state no engine, transmission or drivetrain | in use (`0047_nullable_powertrain_refs.sql`, import fix §7)                                                                 |
-| 0048   | 079           | `search_catalog` keeps a configuration with no powertrain       | in use (`0048_search_catalog_nullable_powertrain.sql`, import fix §7)                                                       |
-| 0049   | —             | held by separate work                                           | reserved, not on `main`                                                                                                     |
-| 0050   | A–E           | the reviewer's specification fields on the configuration        | in use (`0050_vehicle_specification_fields.sql`)                                                                            |
-| 0051   | engine code   | an engine's factory code may be unknown; identity is internal   | in use (`0051_engine_identity_nullable_code.sql`, owner order 22 Dec 2026)                                                  |
-| 0052   | —             | a generation records where its production years came from       | in use (`0052_generation_provenance.sql`, reviewer order 22 Dec 2026)                                                       |
-| 0055   | #119          | the search folds a dash on both operands                        | approved by owner, 2026-12-26, explicit rule 2 exception; production application pending (`0055_search_dash_normalize.sql`) |
-| 0056   | search fix    | `search_catalog` keeps a configuration with no powertrain       | reserved by this change; PR #325 open, not merged; no database has applied it                                               |
-| 0057   | named trims   | a named trim category holds many configurations                 | approved by owner, 2026-12-27, explicit rule 2 exception; PR open, not merged; no database has applied it                   |
+Rows `0001`–`0012` are the baseline chain that predates the reservation
+register; they are listed so the register covers every file in
+`packages/db/migrations/`, which `scripts/ci/schema-inventory.test.mjs`
+now checks. Their "what it adds" is read from the filenames, not from a
+work-package record.
+
+| Number | Work package        | What it adds                                                                                                                                  | State                                                                                                                                                                                             |
+| ------ | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0001   | baseline            | baseline v1.3.1 schema                                                                                                                        | in use (`0001_baseline_v1.3.1.sql`)                                                                                                                                                               |
+| 0002   | baseline            | auth sessions and roles                                                                                                                       | in use (`0002_auth_sessions_and_roles.sql`)                                                                                                                                                       |
+| 0003   | baseline            | spec block uniqueness                                                                                                                         | in use (`0003_spec_block_uniqueness.sql`)                                                                                                                                                         |
+| 0004   | baseline            | S04 enforcement                                                                                                                               | in use (`0004_s04_enforcement.sql`)                                                                                                                                                               |
+| 0005   | baseline            | S04 fitment consistency                                                                                                                       | in use (`0005_s04_fitment_consistency.sql`)                                                                                                                                                       |
+| 0006   | baseline            | vehicle price and acceleration                                                                                                                | in use (`0006_vehicle_price_and_acceleration.sql`)                                                                                                                                                |
+| 0007   | baseline            | model year nullable                                                                                                                           | in use (`0007_model_year_nullable.sql`)                                                                                                                                                           |
+| 0008   | baseline            | car row uniqueness                                                                                                                            | in use (`0008_car_row_uniqueness.sql`)                                                                                                                                                            |
+| 0009   | baseline            | display status; API read indexes (documented duplicate, see above)                                                                            | in use (`0009_add_display_status.sql`, `0009_api_read_indexes.sql`)                                                                                                                               |
+| 0010   | baseline            | schema hardening                                                                                                                              | in use (`0010_schema_hardening.sql`)                                                                                                                                                              |
+| 0011   | baseline            | search functions                                                                                                                              | in use (`0011_search_functions.sql`)                                                                                                                                                              |
+| 0012   | baseline            | confidence guard                                                                                                                              | in use (`0012_confidence_guard.sql`)                                                                                                                                                              |
+| 0013   | WP14                | currencies                                                                                                                                    | in use                                                                                                                                                                                            |
+| 0014   | WP15                | contact_users                                                                                                                                 | in use                                                                                                                                                                                            |
+| 0015   | WP17                | outreach                                                                                                                                      | in use                                                                                                                                                                                            |
+| 0016   | WP22                | translations                                                                                                                                  | in use                                                                                                                                                                                            |
+| 0017   | —                   | —                                                                                                                                             | reserved (D12/D18, owner approval)                                                                                                                                                                |
+| 0018   | —                   | CC-BY-SA enforcement                                                                                                                          | in use (`0018_cc_by_sa_rejected.sql`)                                                                                                                                                             |
+| 0019   | —                   | image cleanup                                                                                                                                 | in use (`0019_image_cleanup.sql`)                                                                                                                                                                 |
+| 0020   | —                   | —                                                                                                                                             | reserved (D12/D18, owner approval)                                                                                                                                                                |
+| 0021   | —                   | —                                                                                                                                             | reserved (D12/D18, owner approval)                                                                                                                                                                |
+| 0022   | WP21                | parts and service centres                                                                                                                     | in use (`0022_parts_and_service_centers.sql`, approved order 042)                                                                                                                                 |
+| 0023   | WP21                | verification for the WP21 tables                                                                                                              | in use (`0023_extend_approve_verified.sql`, approved order 046)                                                                                                                                   |
+| 0024   | 046 §6              | manufacturers provenance                                                                                                                      | in use (`0024_manufacturers_provenance.sql`)                                                                                                                                                      |
+| 0025   | WP28                | push_tokens, notification_preferences                                                                                                         | in use (`0025_push_notifications.sql`)                                                                                                                                                            |
+| 0026   | 048                 | manufacturers source required                                                                                                                 | in use (`0026_manufacturers_source_required.sql`, approved order 048)                                                                                                                             |
+| 0027   | 056 §WP42           | legacy seed rows back to unverified                                                                                                           | in use (`0027_seed_backfill.sql`)                                                                                                                                                                 |
+| 0028   | WP44                | parts expansion, fitment provenance and dedupe                                                                                                | in use (`0028_parts_expansion.sql`)                                                                                                                                                               |
+| 0029   | WP59                | AI images marked not displayed                                                                                                                | reserved, held by #246                                                                                                                                                                            |
+| 0030   | WP61                | parts for the Egypt catalogue                                                                                                                 | reserved, held by #243                                                                                                                                                                            |
+| 0031   | WP46                | vehicle model provenance                                                                                                                      | reserved, held by #235                                                                                                                                                                            |
+| 0032   | WP58                | vehicle model provenance (300 models)                                                                                                         | dropped on rebase                                                                                                                                                                                 |
+| 0033   | WP66                | garage                                                                                                                                        | reserved                                                                                                                                                                                          |
+| 0034   | WP67                | favourites                                                                                                                                    | reserved                                                                                                                                                                                          |
+| 0035   | WP68                | notifications                                                                                                                                 | reserved                                                                                                                                                                                          |
+| 0036   | WP69                | preferences                                                                                                                                   | reserved                                                                                                                                                                                          |
+| 0037   | WP82                | variants                                                                                                                                      | reserved                                                                                                                                                                                          |
+| 0038   | —                   | released (WP50 moved to 0041)                                                                                                                 | reserved, unused (order 068)                                                                                                                                                                      |
+| 0039   | —                   | held by #250                                                                                                                                  | reserved, held by #250                                                                                                                                                                            |
+| 0040   | WP45b               | service_centers.city_ar                                                                                                                       | in use (`0040_service_centers_city_ar.sql`)                                                                                                                                                       |
+| 0041   | WP50                | seats, doors, top speed on the config                                                                                                         | in use (`0041_vehicle_figures.sql`)                                                                                                                                                               |
+| 0042   | 068 §4 / #242       | asset_licenses.license_scope: the 2D/3D licence split                                                                                         | in use (`0042_licence_scope.sql`, order 068)                                                                                                                                                      |
+| 0043   | —                   | verified-row edit demotes the row                                                                                                             | held elsewhere (`0043_verified_row_edit_demotes.sql`, commit d9ab8a43, not on main)                                                                                                               |
+| 0044   | 079                 | one unnamed trim per production year                                                                                                          | in use (`0044_trim_null_uniqueness.sql`, import fix §5)                                                                                                                                           |
+| 0045   | 079                 | a configuration knows its source record                                                                                                       | in use (`0045_vehicle_config_source_identity.sql`, import fix §7)                                                                                                                                 |
+| 0046   | 079                 | a model slug is unique inside its brand                                                                                                       | in use (`0046_model_slug_per_brand.sql`, import fix §6)                                                                                                                                           |
+| 0047   | 079                 | a configuration may state no engine, transmission or drivetrain                                                                               | in use (`0047_nullable_powertrain_refs.sql`, import fix §7)                                                                                                                                       |
+| 0048   | 079                 | `search_catalog` keeps a configuration with no powertrain                                                                                     | in use (`0048_search_catalog_nullable_powertrain.sql`, import fix §7)                                                                                                                             |
+| 0049   | —                   | held by separate work                                                                                                                         | reserved, not on `main`                                                                                                                                                                           |
+| 0050   | A–E                 | the reviewer's specification fields on the configuration                                                                                      | in use (`0050_vehicle_specification_fields.sql`)                                                                                                                                                  |
+| 0051   | engine code         | an engine's factory code may be unknown; identity is internal                                                                                 | in use (`0051_engine_identity_nullable_code.sql`, owner order 22 Dec 2026)                                                                                                                        |
+| 0052   | —                   | a generation records where its production years came from                                                                                     | in use (`0052_generation_provenance.sql`, reviewer order 22 Dec 2026)                                                                                                                             |
+| 0053   | generation source   | generation `retrieved_at`; production year may stand without a generation                                                                     | in use (`0053_generation_source_or_missing.sql`)                                                                                                                                                  |
+| 0054   | search              | `search_catalog` finds a car with no generation                                                                                               | in use (`0054_search_without_generation.sql`)                                                                                                                                                     |
+| 0055   | #119                | the search folds a dash on both operands                                                                                                      | in use on this branch (`0055_search_dash_normalize.sql`); approved by owner, 2026-12-26, explicit rule 2 exception; production application pending                                                |
+| 0056   | search fix          | `search_catalog` keeps a configuration with no powertrain                                                                                     | in use on this branch (`0056_search_keeps_null_powertrain.sql`); production application not proven from the repo                                                                                  |
+| 0057   | named trims         | a named trim category holds many configurations                                                                                               | approved by owner, 2026-12-27, explicit rule 2 exception; in use on this branch (`0057_trim_categories.sql`); production application not proven from the repo                                     |
+| 0058   | parts/dealers       | final parts-and-dealers marketplace system                                                                                                    | in use (`0058_parts_dealers_marketplace.sql`)                                                                                                                                                     |
+| 0059   | service centres     | hours, services, badges and reviewer link                                                                                                     | in use (`0059_service_center_hours_services_badges.sql`)                                                                                                                                          |
+| 0060   | community           | community photo/saves/reports and newsletter subscriptions                                                                                    | in use (`0060_community_newsletter.sql`)                                                                                                                                                          |
+| 0061   | fitment claims      | mark transferred NGK/ATE claims reference-only                                                                                                | in use (`0061_mark_transferred_fitment_claims.sql`); production row state not proven from the repo                                                                                                |
+| 0062   | moderation          | spam holds, user penalties and part-offer reports                                                                                             | in use (`0062_moderation_penalties_offer_reports.sql`)                                                                                                                                            |
+| 0063   | active catalogue    | search serves active trims/configurations; whole source-provenance pairs                                                                      | in use on this branch (`0063_active_catalogue_search.sql`); not applied to any shared/production database by this change                                                                          |
+| 0064   | car-spec nine       | per-field provenance, qualified width/consumption/battery, hydrogen, canonical values, model aliases/identity, payload/towing/pickup/off-road | in use on this branch (`0064_car_spec_nine_schema.sql`); production applied level not proven from the repo; no model batch                                                                        |
+| 0065   | 0050 gaps           | fuel/octane gate, octane raw scale/conversion, equipment qualifiers, spec contradiction checks                                                | in use on this branch (`0065_vehicle_specification_qualifiers.sql`); production applied level not proven from the repo; no model batch                                                            |
+| 0066   | report resolution   | optional moderator comment; resolution reason is the decision type (community + offer reports)                                                | in use on this branch (`0066_report_resolution_comment.sql`); production applied level not proven from the repo                                                                                   |
+| 0067   | dimensions check    | official-check kind/scope on field_provenance; dimensions resolution view (documented not_published resolves)                                 | in use on this branch (`0067_dimensions_resolution_official_check.sql`); production applied level not proven from the repo; no model batch, no value invented                                     |
+| 0068   | community reports   | one open report per reporter/post (partial unique index)                                                                                      | in use on this branch (`0068_community_report_open_unique.sql`); production applied level not proven from the repo; existing duplicate open rows must be moderator-resolved before apply          |
+| 0069   | search gate         | search_catalog excludes rejected/deprecated configurations and published products                                                             | in use on this branch (`0069_search_rejected_gate.sql`); production applied level not proven from the repo; unverified rows stay searchable                                                       |
+| 0070   | search active gate  | search_catalog excludes inactive brands/manufacturers                                                                                         | in use on this branch (`0070_search_active_brand_gate.sql`); production applied level not proven from the repo; deactivating a manufacturer removes its cars from search, list, detail and facets |
+| 0071   | fitment attribution | part_fitments creator/source-note user attribution for separation of duties                                                                   | in use on this branch (`0071_fitment_creator_attribution.sql`); production applied level not proven from the repo; legacy unattributed claims are not raisable until re-declared                  |
+| 0072   | dimensions category | car_spec_dimensions_resolution single category per field, conflict first                                                                      | in use on this branch (`0072_dimensions_single_category.sql`); production applied level not proven from the repo; category counts sum to eight                                                    |
+| 0073   | approve gate        | fn_approve_verified pending-only (unverified/in_review) with a non-empty reason                                                               | in use on this branch (`0073_approve_verified_pending_only.sql`); production applied level not proven from the repo; rejected/deprecated rows can no longer be resurrected to verified            |
 
 In one line, as the orders state it:
 
@@ -148,3 +189,129 @@ database has applied it, and production application is pending.
 Add the row to the table above and one line to
 [`docs/architecture/decisions.md`](architecture/decisions.md), in the same change that creates the
 migration. The register is the index; the decision log carries the reason.
+
+`0063` is this change's: 0057 made trim/configuration identity partial on
+`lifecycle = 'active'` but changed no reader, so retired rows still appeared
+in `search_catalog`. 0063 preserves 0056's search body and adds the active
+condition to vehicle hits plus an active-configuration existence condition to
+brand/model hits; the API list/detail/facets and importer identity lookups
+apply the same rule in code. It also refuses half-written source provenance
+(a source-record pair with one side missing/blank, a `retrieved_at` with no
+source, a blank `source_url`, and a self-pointing or authorless catalog
+alias). It writes no row; a database already holding a half state fails
+closed for an explicit data decision. Rollback restores 0056's search body
+and drops only 0063's checks.
+
+`0064` is the nine-schema car-spec package. Inventory first (decision 8):
+0041, 0045, 0050, 0052 and 0057 are present on this branch and 0063 was
+in-flight parallel work when 0064 was written, so 0064 builds on 0063's
+search body; the production database's applied level is **not proven from
+the repository** and is not claimed. Plain ADD/CREATE statements fail
+closed on divergence. It adds per-field provenance with one active record
+per entity/field and supersedes history; qualified body/mirrors width
+(legacy `width_mm` deprecated and excluded from qualified display);
+consumption and electric/hydrogen range qualified by measurement cycle
+and market with no cycle conversion (`not_stated` stored but unqualified);
+separate battery gross/usable (legacy capacity deprecated) with structured
+AC/DC charge power and SOC windows; hydrogen/fuel-cell fields; canonical
+controlled values for fuel, electrification, body, segment, transmission/
+drivetrain codes, airbag positions and power/torque bases, mapped only by
+the written map in `packages/db/scripts/lib/car-spec-schema.mjs`, with
+unmapped legacy values preserved raw in `car_spec_value_quarantine` and
+their canonical column nulled so completeness stays blocked; approved
+Arabic model names in `translations` gated by `model_name_ar` provenance
+with origin, plus separate `model_aliases` (collision stops approval;
+alias/Arabic search reaches the same model) and
+`model_identity_relations` (`catalog_aliases` remains only for retired
+catalogue rows); and payload, towing, pickup-bed dimensions and off-road
+angles. Resolution completeness (every field verified, not published after
+inspection, not applicable with reason, or declared derived for duplicate
+units only) is reported separately from value coverage by
+`car_spec_resolution_summary`; `not_recorded` and open conflicts block
+completeness, and price stays outside publication/completeness. Rollback
+refuses while provenance, aliases, relations, quarantine/mapped values or
+any new-schema data exist, and restores 0063's search body. No model batch
+was imported and no value was invented by this migration.
+
+`0065` closes the gaps `0050` named in its own header and column comments
+that `0064` left open, without editing either published migration: the
+fuel/octane rule becomes a deferred cross-table gate (octane only beside
+petrol, hybrid, plug-in hybrid, or a range extender's petrol generator;
+never diesel, plain electric, hydrogen or unstated fuel, with a fail-closed
+pre-check on rows already violating it); the octane raw figure, its RON/AKI
+scale and whether it was converted become structured qualifier columns
+coherent with the rating (0050's F1), with legacy unqualified ratings and
+AKI conversions outside the defined 87/91/93 table flagged in
+`car_spec_unqualified_configurations` rather than backfilled; the equipment
+qualifiers 0050 said were not recorded (parking-sensor end, CarPlay/Android
+Auto wired-versus-wireless, powered-seat scope, audio-system brand) become
+closed-set columns that may only sit beside a true boolean; and the A-E
+columns refuse blank free text, airbag positions beside a zero count or
+with duplicated codes, and usable battery capacity above gross. It invents
+no vocabulary for the free-text fields 0050 deliberately left open, writes
+and backfills no value, and imports no model batch. Rollback refuses while
+any qualifier column carries a value and restores 0064's view and 0050's
+comments verbatim.
+
+`0066` records the reviewer DTO decision on report resolution: the moderator
+comment is optional, not mandatory. `resolution_reason` on both
+`community_reports` and `part_offer_reports` records the decision type
+(`resolved`/`dismissed`) and nothing else; a comment written at closure is
+stored in `resolution_comment` and shown in admin. Existing closed offer
+reports move their old mandatory comment into `resolution_comment` so no
+moderator text is lost; existing closed community reports get the decision
+type as reason with resolver/time left NULL (unknown, not invented).
+Rollback moves the comment back into the offer `resolution_reason` and drops
+the added columns.
+
+`0067` records the owner dimensions criterion for the 2000, relayed by the
+reviewer: a documented `not_published_by_source` resolution after a specific
+official check completes spec filling for that field, no new batches are
+created for full-dimensions strictness, and the candidate pool is ordered
+officially-complete first and impossible last with a documented resolution.
+0064 required the checked source, URL, date and evidence; 0067 adds the
+check kind and scope, refuses a value on an unpublished resolution, and
+adds `car_spec_dimensions_resolution`, which counts only a fully documented
+unpublished record as resolved and keeps `officially_complete` (every
+dimension field value-verified) separate. The requirement is `NOT VALID`
+so pre-0067 rows are not silently repaired or invented; the view counts
+them unresolved until their check is recorded. Rollback refuses while any
+record carries official-check evidence. No model batch and no spec filling
+here: filling stays with the reviewer.
+
+`0068` adds a partial unique index so one reporter can hold only one open
+community report per post, matching the service refusal and holding under
+concurrency. It deletes nothing: if a shared database already has duplicate
+open rows, a moderator resolves them before apply rather than the migration
+inventing a decision. Rollback drops only the index.
+
+`0069` closes the search side of the publish gate: `search_catalog` gains
+the same rejected/deprecated exclusion catalogue list/detail already had,
+in brand/model existence, vehicle hits and part hits, including the bare
+vehicle/part concept answers. Unverified rows stay searchable and labelled.
+It rewrites no row; rollback restores 0064's function body verbatim.
+
+`0070` makes the admin manufacturer switch real in search: `search_catalog`
+gains `brands.is_active`/`manufacturers.is_active` predicates in every
+vehicle branch (0069's body otherwise), matching the API list/detail/facets
+gate. It rewrites no row; rollback restores 0069's function body verbatim.
+Before applying to production, the applied level and any inactive
+brand/manufacturer rows carrying live cars must be reported, because those
+cars leave the public catalogue by design once this lands.
+
+`0071` attributes every part fitment claim and its source note to the user
+who declared them, so a reviewer who also deals cannot raise their own
+claim through another dealer's offer on the shared definition. Legacy rows
+stay unattributed and unraisable until another dealer re-declares them.
+Rollback drops only the two attribution columns.
+
+`0072` gives each dimension field one category in
+`car_spec_dimensions_resolution` (conflict first), so category counts sum
+to eight and `officially_complete` cannot stand beside an open conflict.
+It rewrites no row; rollback restores the 0067 view body verbatim.
+
+`0073` closes the database approval door: `fn_approve_verified` approves
+only pending rows (`unverified`/`in_review`) and requires a non-empty
+reason, matching the API rule, so a rejected or deprecated row cannot be
+resurrected to `verified` by another caller. It rewrites no row; rollback
+restores the 0023 function body verbatim.

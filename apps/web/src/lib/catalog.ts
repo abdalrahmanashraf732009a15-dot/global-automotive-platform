@@ -193,13 +193,34 @@ export async function withinSearchBudget<T>(work: Promise<T>, trace: SearchTrace
 }
 
 /**
- * Every vehicle the catalogue holds, in the API's own order.
+ * The vehicles the list walk reaches, in the API's own order.
  *
  * The list endpoint pages at 100, so this walks the pages rather than printing
- * the first hundred and calling it the catalogue.
+ * the first hundred and calling it the catalogue — but the walk itself stops
+ * at a cap (see `getAllVehiclesResult`), so past the cap this is the first
+ * slice, not every vehicle. A page that prints or counts from this list must
+ * use `getAllVehiclesResult` and state the cap, or narrow its query so the
+ * cap cannot omit anything it needs.
  */
 export async function getAllVehicles(): Promise<VehicleSummary[]> {
   return (await listAllVehicles()).items;
+}
+
+/**
+ * The same walk, with the catalogue's own total beside it.
+ *
+ * `listAllVehicles` stops at a cap, so a page that offers the list as a
+ * picker over the whole catalogue must know when it is holding only the
+ * first slice: `capped` is that fact, for the page to state plainly
+ * instead of silently omitting every car past the cap.
+ */
+export async function getAllVehiclesResult(): Promise<{
+  items: VehicleSummary[];
+  total: number;
+  capped: boolean;
+}> {
+  const { items, total } = await listAllVehicles();
+  return { items, total, capped: total > items.length };
 }
 
 /**

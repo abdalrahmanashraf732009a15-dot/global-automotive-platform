@@ -50,7 +50,9 @@ async function axeClean(page: Page, label: string) {
             run: (
               d: Document,
               o: object,
-            ) => Promise<{ violations: { impact: string; id: string }[] }>;
+            ) => Promise<{
+              violations: { impact: string; id: string; nodes: { target: string[] }[] }[];
+            }>;
           };
         }
       ).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }),
@@ -59,7 +61,13 @@ async function axeClean(page: Page, label: string) {
   console.log(
     `axe ${label}: ${serious.length} serious/critical (${JSON.stringify(serious.map((v) => v.id))})`,
   );
-  expect(serious).toEqual([]);
+  expect(
+    serious.map((v) => v.id),
+    `axe serious/critical on ${label}: ${serious
+      .map((v) => `${v.id} @ ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)
+      .join('; ')
+      .slice(0, 300)}`,
+  ).toEqual([]);
 }
 
 async function shot(page: Page, name: string, locale: string, width: number) {

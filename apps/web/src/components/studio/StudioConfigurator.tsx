@@ -20,6 +20,7 @@ import {
   type WheelDesign,
 } from '@/lib/3d/studio-config';
 import type { CameraPresetCode } from '@/lib/camera-presets';
+import { isSnapshotDataUrlWithinCap } from '@/lib/3d/studio-limits';
 import { DECLARED_CATEGORIES, LIGHTING_OPTIONS, WHEEL_OPTIONS } from '@/lib/3d/part-catalog';
 import StudioBlockedPanel from './StudioBlockedPanel';
 import StudioCompare from './StudioCompare';
@@ -45,6 +46,13 @@ const StudioViewer = dynamic(() => import('../StudioViewer'), {
 });
 
 const SAVE_KEY = 'vision.studio.designs.v1';
+/** Saved-design tokens kept on this device; the save path already trimmed
+ *  to this, and the read path now bounds itself the same way. */
+const MAX_SAVED_TOKENS = 12;
+/** A real design token is ~60 characters; anything far past this is not one. */
+const MAX_SAVED_TOKEN_CHARS = 512;
+/** Raw stored value ceiling: past this the list is unreadable, not parsed. */
+const MAX_SAVED_RAW_CHARS = 256 * 1024;
 
 export type StudioBuildLabels = {
   title: string;
@@ -96,6 +104,8 @@ export type StudioBuildLabels = {
     busy: string;
     download: string;
     error: string;
+    /** Snapshot rendered but past the size cap; falls back to `error` until wired. */
+    tooLarge?: string;
     fileName: string;
   };
   share: {
@@ -105,6 +115,10 @@ export type StudioBuildLabels = {
     share: string;
     copied: string;
     count: string;
+    /** Carries the cap as {limit}; replaced in the browser, like `count`. */
+    limitReached?: string;
+    /** The browser refused/unreadable storage; this build was not saved. */
+    saveFailed?: string;
   };
   webglUnavailable: string;
 };
@@ -121,8 +135,13 @@ function readSaved(): string[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(SAVE_KEY);
-    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
-    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : [];
+    if (!raw || raw.length > MAX_SAVED_RAW_CHARS) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed)
+      ? parsed
+          .filter((v): v is string => typeof v === 'string' && v.length <= MAX_SAVED_TOKEN_CHARS)
+          .slice(0, MAX_SAVED_TOKENS)
+      : [];
   } catch {
     return [];
   }
@@ -145,13 +164,24 @@ export default function StudioConfigurator({
   const [renderError, setRenderError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(0);
+  /* A refused save says why (limit reached / storage refused) instead of
+     silently keeping the old count as if the build had saved. */
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const [compareOn, setCompareOn] = useState(false);
+  const [glUnavailable, setGlUnavailable] = useState(false);
+  const designRef = useRef(design);
+  designRef.current = design;
   /* The design the renderer last reported. While a compare is on, the stage shows the
      factory car, so the panel keeps the visitor's design and shows the difference. */
   const reported = useRef<StudioDesign | null>(null);
 
   useEffect(() => {
-    setDesign(readDesign());
+    const initial = readDesign();
+    setDesign(initial);
+    designRef.current = initial;
+    /* The design link (?d=) must reach the viewer, not only the panel. If
+       the viewer chunk has not mounted yet, gap:viewer-ready re-pushes. */
+    window.dispatchEvent(new CustomEvent('gap:set-design', { detail: initial }));
     setSaved(readSaved().length);
   }, []);
 
@@ -171,20 +201,34 @@ export default function StudioConfigurator({
     const onSnapshot = (e: Event) => {
       const detail = (e as CustomEvent<{ dataUrl?: string; error?: string }>).detail;
       setRenderBusy(false);
-      if (detail?.dataUrl) {
+      if (detail?.dataUrl && isSnapshotDataUrlWithinCap(detail.dataUrl)) {
         setRenderImage(detail.dataUrl);
         setRenderError(null);
       } else {
-        setRenderError(detail?.error ?? 'render-failed');
+        /* A snapshot past the size cap is refused like a failed render,
+           and the previous image is cleared so it cannot pass as this
+           render's result. The too-large cause keeps its own code so the
+           panel can name it instead of the generic render error. */
+        if (detail?.dataUrl) setRenderImage(null);
+        setRenderError(
+          detail?.error === 'snapshot-too-large' || detail?.dataUrl
+            ? 'snapshot-too-large'
+            : (detail?.error ?? 'render-failed'),
+        );
       }
+    };
+    const onViewerReady = () => {
+      window.dispatchEvent(new CustomEvent('gap:set-design', { detail: designRef.current }));
     };
     window.addEventListener('gap:design-changed', onChanged);
     window.addEventListener('gap:capabilities', onCapabilities);
     window.addEventListener('gap:snapshot:result', onSnapshot);
+    window.addEventListener('gap:viewer-ready', onViewerReady);
     return () => {
       window.removeEventListener('gap:design-changed', onChanged);
       window.removeEventListener('gap:capabilities', onCapabilities);
       window.removeEventListener('gap:snapshot:result', onSnapshot);
+      window.removeEventListener('gap:viewer-ready', onViewerReady);
     };
   }, []);
 
@@ -195,6 +239,9 @@ export default function StudioConfigurator({
 
   const apply = useCallback(
     (patch: Partial<StudioDesign>) => {
+      /* Editing after a refused save: the old refusal no longer describes
+         this build, so it does not linger over the new one. */
+      setSaveNotice(null);
       push({ ...design, ...patch });
     },
     [design, push],
@@ -202,8 +249,15 @@ export default function StudioConfigurator({
 
   /* The link is the design, so it is written as the visitor changes the car: a reload,
      a Back or a copy of the address bar all reopen the same build. */
+  const wroteDesignUrl = useRef(false);
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (!wroteDesignUrl.current) {
+      /* First run is the factory default before the link is read; writing it
+         would replace the shared design in the address bar. */
+      wroteDesignUrl.current = true;
+      return;
+    }
     const url = `${window.location.pathname}?${designQuery(design)}`;
     window.history.replaceState(null, '', url);
   }, [design]);
@@ -255,15 +309,42 @@ export default function StudioConfigurator({
 
   const onSave = useCallback(() => {
     const token = encodeDesign(design);
+    /* An unreadable oversize stored value is left untouched rather than
+       overwritten as if the saved list had been empty — and the refusal
+       is said out loud, not swallowed. */
+    try {
+      const raw = window.localStorage.getItem(SAVE_KEY);
+      if (raw && raw.length > MAX_SAVED_RAW_CHARS) {
+        setSaveNotice(labels.share.saveFailed ?? null);
+        return;
+      }
+    } catch {
+      setSaveNotice(labels.share.saveFailed ?? null);
+      return;
+    }
     const list = readSaved();
-    const next = [token, ...list.filter((t) => t !== token)].slice(0, 12);
+    /* At the cap a new build is refused, never saved by silently
+       evicting the oldest design (same rule as the approved studio).
+       Re-saving an already-saved build only moves it to the front. */
+    if (list.length >= MAX_SAVED_TOKENS && !list.includes(token)) {
+      setSaved(list.length);
+      setSaveNotice(
+        labels.share.limitReached?.replace('{limit}', String(MAX_SAVED_TOKENS)) ?? null,
+      );
+      return;
+    }
+    const next = [token, ...list.filter((t) => t !== token)].slice(0, MAX_SAVED_TOKENS);
     try {
       window.localStorage.setItem(SAVE_KEY, JSON.stringify(next));
       setSaved(next.length);
+      setSaveNotice(null);
     } catch {
+      /* The browser refused the write: this build was not saved and the
+         designs already stored are unchanged. */
       setSaved(list.length);
+      setSaveNotice(labels.share.saveFailed ?? null);
     }
-  }, [design]);
+  }, [design, labels.share.limitReached, labels.share.saveFailed]);
 
   const onToggleCompare = useCallback(() => {
     setCompareOn((on) => {
@@ -283,11 +364,17 @@ export default function StudioConfigurator({
 
       <div className="studio-build-body">
         <div className="studio-build-stage" data-studio-build-stage="1">
-          <StudioViewer labels={viewerLabels} chrome={false} />
+          <StudioViewer labels={viewerLabels} chrome={false} onGlStateChange={setGlUnavailable} />
+          {glUnavailable ? (
+            <p className="studio-build-hint" role="status" data-webgl-unavailable="1">
+              {labels.webglUnavailable}
+            </p>
+          ) : null}
           <div className="studio-build-view">
             <button
               type="button"
               className="studio-build-action"
+              disabled={glUnavailable}
               aria-pressed={!inside}
               onClick={() => apply({ camera: '360' })}
               data-view="outside"
@@ -298,7 +385,7 @@ export default function StudioConfigurator({
               type="button"
               className="studio-build-action"
               aria-pressed={inside}
-              disabled={!interiorAvailable}
+              disabled={glUnavailable || !interiorAvailable}
               aria-describedby={interiorAvailable ? undefined : 'studio-build-no-interior'}
               onClick={() => apply({ camera: 'interior_driver' })}
               data-view="inside"
@@ -315,6 +402,7 @@ export default function StudioConfigurator({
 
         <div className="studio-build-panels">
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.model}
             value={design.model}
             options={(['coupe', 'suv', 'test_sport_001', 'test_suv_001'] as StudioModelId[]).map(
@@ -324,6 +412,7 @@ export default function StudioConfigurator({
           />
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.body}
             value={BODY_PAINTS[design.paint]?.key ?? null}
             options={BODY_PAINTS.map((paint) => ({
@@ -338,6 +427,7 @@ export default function StudioConfigurator({
           />
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.wheels}
             value={design.wheels}
             options={WHEEL_OPTIONS.map((wheel) => ({
@@ -348,6 +438,7 @@ export default function StudioConfigurator({
           />
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.lighting}
             value={design.env}
             options={LIGHTING_OPTIONS.map((option) => ({
@@ -361,6 +452,7 @@ export default function StudioConfigurator({
             <legend className="studio-build-legend">{labels.exposureLabel}</legend>
             <input
               className="studio-build-range"
+              disabled={glUnavailable}
               type="range"
               min={EXPOSURE_MIN}
               max={EXPOSURE_MAX}
@@ -376,6 +468,7 @@ export default function StudioConfigurator({
           </fieldset>
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.interior}
             value={design.interiorColour ?? 'shipped'}
             hint={interiorAvailable ? undefined : labels.insideUnavailable}
@@ -391,6 +484,7 @@ export default function StudioConfigurator({
           />
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.camera}
             value={design.camera}
             options={(
@@ -412,7 +506,11 @@ export default function StudioConfigurator({
             label={labels.render.label}
             busyLabel={labels.render.busy}
             downloadLabel={labels.render.download}
-            errorLabel={labels.render.error}
+            errorLabel={
+              renderError === 'snapshot-too-large'
+                ? (labels.render.tooLarge ?? labels.render.error)
+                : labels.render.error
+            }
             fileName={labels.render.fileName}
             imageUrl={renderImage}
             busy={renderBusy}
@@ -446,6 +544,7 @@ export default function StudioConfigurator({
             copiedLabel={labels.share.copied}
             saveCountLabel={labels.share.count.replace('{count}', String(saved))}
             saveCount={saved}
+            saveNotice={saveNotice}
             copied={copied}
             onSave={onSave}
             onShare={onShare}

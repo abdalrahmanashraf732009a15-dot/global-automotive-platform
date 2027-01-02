@@ -16,6 +16,7 @@ import {
   selectExpired,
   validateManifest,
 } from '../lib.js';
+import { pgConnection, urlForDatabase } from '../pg.js';
 
 describe('parseArgs', () => {
   const spec = { value: ['out', 'retention-days'], flag: ['dry-run'] } as const;
@@ -274,5 +275,38 @@ describe('validateManifest', () => {
 
   it('refuses something that is not an object', () => {
     assert.throws(() => validateManifest([1, 2, 3]), /not a JSON object/);
+  });
+});
+
+describe('urlForDatabase', () => {
+  it('strips query parameters that would redirect a scratch restore', () => {
+    const url = urlForDatabase(
+      'postgresql://gap@db.example:5432/anything?dbname=production&host=prod.example&sslmode=require#frag',
+      'gap_restore_abcd1234',
+    );
+    assert.equal(url, 'postgresql://gap@db.example:5432/gap_restore_abcd1234?sslmode=require');
+  });
+});
+
+describe('pgConnection', () => {
+  it('refuses libpq override parameters instead of ignoring them', () => {
+    assert.throws(
+      () => pgConnection('postgresql://gap@localhost:5432/dev?host=prod.example&dbname=prod'),
+      /override parameter\(s\) host, dbname/,
+    );
+  });
+
+  it('strips inherited PG* settings so the URL alone decides the target', () => {
+    const saved = process.env.PGSERVICE;
+    process.env.PGSERVICE = 'production';
+    try {
+      const { env } = pgConnection('postgresql://gap@localhost:5432/dev');
+      assert.equal(env.PGSERVICE, undefined);
+      assert.equal(env.PGHOST, 'localhost');
+      assert.equal(env.PGDATABASE, 'dev');
+    } finally {
+      if (saved === undefined) delete process.env.PGSERVICE;
+      else process.env.PGSERVICE = saved;
+    }
   });
 });

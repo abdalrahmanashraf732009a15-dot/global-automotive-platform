@@ -57,18 +57,20 @@ export const DEFAULT_CAMERA_PRESETS: readonly CameraPreset[] = [
        near corner of the car projected far larger than the far one: the bumper ran off
        the frame. The same framing from further back with a narrower lens keeps the car
        in the frame without stretching it. */
-    azimuthDeg: 35,
-    elevationDeg: 12,
-    distanceFactor: 1.9,
-    fovDeg: 26,
+    /* Approved studio framing: front three-quarter, lower and closer
+       than the first pass, like the reference hall shot. */
+    azimuthDeg: 38,
+    elevationDeg: 7,
+    distanceFactor: 1.55,
+    fovDeg: 30,
     sortOrder: 0,
   },
   {
     code: 'exterior_front_quarter',
     kind: 'exterior',
-    azimuthDeg: 45,
-    elevationDeg: 18,
-    distanceFactor: 1.8,
+    azimuthDeg: 42,
+    elevationDeg: 8,
+    distanceFactor: 1.5,
     fovDeg: 40,
     sortOrder: 1,
   },

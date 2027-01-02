@@ -10,6 +10,11 @@
  *  - A navigation to `/{en,ar}/admin` or `/{en,ar}/login`: untouched, no read
  *    and no write. A signed-in page in a cache is a page the next person at this
  *    device can open after the session ended.
+ *  - A navigation to a flagged account/garage/community/auth surface:
+ *    network only, with the offline page as the only fallback. Its HTML
+ *    carries the deployment's surface/registration state, so a copy stored
+ *    while a branch review was open must never answer after production has
+ *    hard-closed that surface.
  *  - Any other navigation: network first, so a page is never stale while the
  *    network answers. The copy is kept only if it may be kept; on failure the
  *    cached copy of that URL answers, then `/offline.html`.
@@ -59,8 +64,13 @@
  * deletes every cache whose name it does not recognise, so `vision-runtime-v2` and its
  * pictures go. A device that never opens the site again keeps its copy — see the note
  * on `/cars/` below.
+ *
+ * v4 (2026-12-31): flagged account/garage/community/auth navigations left the
+ * runtime cache for the same reason: their HTML states whether a branch-review
+ * surface or public registration is open in that deployment. The bump clears
+ * any v3 copy that could otherwise answer offline with yesterday's flag state.
  */
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v8';
 const PRECACHE = `vision-precache-${CACHE_VERSION}`;
 const RUNTIME = `vision-runtime-${CACHE_VERSION}`;
 const CURRENT_CACHES = new Set([PRECACHE, RUNTIME]);
@@ -94,6 +104,23 @@ const IMMUTABLE_PREFIXES = ['/_next/static/'];
  * gate sends `max-age=0, must-revalidate`, so any later request revalidates and the
  * copy is replaced by the 404; but nothing can reach a device that never asks again.
  */
+/* Public image groups answered by the display gate, like /cars/: a stored
+   copy would draw a picture after its record withheld it. The optimizer
+   path is checked separately because its URL carries the gated source in
+   the query string. */
+const GATED_IMAGE_PREFIXES = ['/cars/', '/images/sections/', '/images/vehicles/ai/'];
+const GATED_IMAGE_PATHS = new Set(['/images/maps/world-ne-110m.svg']);
+/** Pathname of an optimizer `url` parameter, relative or absolute spelling. */
+function gatedImageSource(value) {
+    if (!value)
+        return '';
+    try {
+        return new URL(value, 'https://vision.invalid').pathname;
+    }
+    catch {
+        return value;
+    }
+}
 const REVALIDATE_PREFIXES = [
     '/_next/image',
     '/icons/',
@@ -108,6 +135,12 @@ const REVALIDATE_PREFIXES = [
  * about them reaches a cache even if a response ever forgot its Cache-Control.
  */
 const NEVER_CACHE_NAVIGATION = /^\/(?:en|ar)\/(?:admin|login)(?:\/|$)/;
+/**
+ * Pages whose HTML is rendered from deployment surface/registration flags.
+ * They are fetched from the network and never read from or written to a
+ * cache; offline, only the generic offline page may answer.
+ */
+const FLAGGED_SURFACE_NAVIGATION = /^\/(?:en|ar)\/(?:account|garage|community|sign-in|sign-up|parts\/sell|cars\/compare)(?:\/|$)/;
 const worker = self;
 worker.addEventListener('install', (event) => {
     event.waitUntil((async () => {
@@ -146,11 +179,23 @@ worker.addEventListener('fetch', (event) => {
     if (isNavigation) {
         if (NEVER_CACHE_NAVIGATION.test(url.pathname))
             return;
+        if (FLAGGED_SURFACE_NAVIGATION.test(url.pathname)) {
+            event.respondWith(navigationFromNetwork(request, event, false));
+            return;
+        }
         event.respondWith(navigationFromNetwork(request, event));
         return;
     }
     if (IMMUTABLE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {
         event.respondWith(immutableFromCache(request, event));
+        return;
+    }
+    if (GATED_IMAGE_PATHS.has(url.pathname) ||
+        GATED_IMAGE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix)) ||
+        (url.pathname === '/_next/image' &&
+            GATED_IMAGE_PREFIXES.some((prefix) => gatedImageSource(url.searchParams.get('url')).startsWith(prefix))) ||
+        (url.pathname === '/_next/image' &&
+            GATED_IMAGE_PATHS.has(gatedImageSource(url.searchParams.get('url'))))) {
         return;
     }
     if (REVALIDATE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {
@@ -208,9 +253,11 @@ async function touch(request) {
 /**
  * Network first: a page is never stale while the network answers. The cached
  * copy of the same URL is the first fallback, the offline page the second, so a
- * navigation that fails still lands on a page of this site.
+ * navigation that fails still lands on a page of this site. Flagged surfaces
+ * pass `useCache=false`: no copy is read or written, and only the generic
+ * offline page may answer when the network cannot.
  */
-async function navigationFromNetwork(request, event) {
+async function navigationFromNetwork(request, event, useCache = true) {
     // The document is stored under its URL, not under the navigation request: a
     // navigation Request cannot be re-issued as a cache key, and Next varies the
     // document on its own router headers, which change between two visits to the
@@ -218,14 +265,16 @@ async function navigationFromNetwork(request, event) {
     const key = new Request(request.url);
     try {
         const response = await fetch(request);
-        if (storable(response))
+        if (useCache && storable(response))
             keep(event, RUNTIME, key, await complete(response));
         return response;
     }
     catch {
-        const cached = await caches.match(key, { ignoreVary: true });
-        if (cached)
-            return cached;
+        if (useCache) {
+            const cached = await caches.match(key, { ignoreVary: true });
+            if (cached)
+                return cached;
+        }
         const offline = await caches.match(OFFLINE_URL);
         if (offline)
             return offline;
@@ -257,6 +306,16 @@ async function staleWhileRevalidate(request, event) {
             const response = await fetch(request).catch(() => null);
             if (response && storable(response))
                 await put(RUNTIME, request, await complete(response));
+            else if (response &&
+                (response.status === 404 ||
+                    response.status === 410 ||
+                    /\b(?:private|no-store)\b/i.test(response.headers.get('cache-control') ?? ''))) {
+                /* A decisive refusal means the asset was removed or withheld;
+                   keeping the stale copy would serve it forever. Network failure
+                   (response === null) is the only case that keeps it for offline. */
+                const cache = await caches.open(RUNTIME);
+                await cache.delete(request, { ignoreVary: true });
+            }
             else
                 await touch(request);
         })().catch(() => undefined));

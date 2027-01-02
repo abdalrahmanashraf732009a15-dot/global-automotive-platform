@@ -15,6 +15,17 @@ import type { ServiceKey } from './workshops';
  * if the filter had applied. A known service category that no published row
  * carries yet is a real filter, not an invalid one — it parses into
  * `services` and simply matches zero rows.
+ *
+ * The page parameter has one canonical spelling, the same on the server and
+ * in the browser: absent for the first page, otherwise the plain decimal
+ * page number with no leading zeros, sign, fraction or repeats, capped at
+ * WORKSHOP_PAGE_MAX. Anything else (`page=1`, `page=002`, `page=-3`,
+ * `page=2x`, `page=999999`) is rewritten to that spelling —
+ * `canonicalWorkshopPageQuery` says how — instead of leaving an address
+ * that disagrees with the page actually shown. A well-formed page past the
+ * last one is left alone: the browser shows the last page for it, the same
+ * recovery the catalogue, search and parts pages make, and the address
+ * keeps what the visitor asked for.
  */
 
 export interface WorkshopFilters {
@@ -43,8 +54,12 @@ export const EMPTY_WORKSHOP_FILTERS: WorkshopFilters = {
   page: 1,
 };
 
-const QUERY_MAX = 200;
-const PAGE_MAX = 10_000;
+/** The longest search text the address carries; the input stops there too,
+    so a typed search and the shared link it produces read the same. */
+export const WORKSHOP_QUERY_MAX = 200;
+
+/** The pager's ceiling: a larger page number is this page, spelled so. */
+export const WORKSHOP_PAGE_MAX = 10_000;
 
 function valuesOf(raw: string | string[] | undefined): string[] {
   if (raw === undefined) return [];
@@ -56,6 +71,65 @@ function valuesOf(raw: string | string[] | undefined): string[] {
 
 function firstOf(raw: string | string[] | undefined): string {
   return valuesOf(raw)[0] ?? '';
+}
+
+/**
+ * The page a raw `page` value means. Only a plain run of digits is a page:
+ * a sign, a fraction, an exponent or a comma-joined pair is junk and means
+ * the first page, not a page read part-way (`page=2x` is not page two).
+ * Leading zeros read as the number they pad, zero and anything past the
+ * ceiling clamp into range. The digit run is measured before it is
+ * converted, so a page written with hundreds of digits clamps instead of
+ * overflowing to a non-finite number. With the parameter repeated, the
+ * first value is the one that counts, as with city and brand.
+ */
+export function normalizeWorkshopPage(raw: string | string[] | undefined): number {
+  const value = (Array.isArray(raw) ? (raw[0] ?? '') : (raw ?? '')).trim();
+  if (!/^\d+$/.test(value)) return 1;
+  const digits = value.replace(/^0+/, '');
+  if (!digits) return 1;
+  if (digits.length > String(WORKSHOP_PAGE_MAX).length) return WORKSHOP_PAGE_MAX;
+  return Math.min(Math.max(1, Number(digits)), WORKSHOP_PAGE_MAX);
+}
+
+/**
+ * The query string with its `page` parameter spelled canonically, or null
+ * when it already is. Only the page entries are touched: every other
+ * parameter — a filter, an unknown value the notice names, a tracking
+ * parameter the directory does not own — is carried over as it arrived, so
+ * normalizing the address never changes the result set it describes. The
+ * server redirects to this spelling and the browser replaces the address
+ * with it, so both agree on the one address a view lives at.
+ */
+export function canonicalWorkshopPageQuery(
+  input: string | URLSearchParams | Record<string, string | string[] | undefined>,
+): string | null {
+  const params =
+    input instanceof URLSearchParams
+      ? new URLSearchParams(input)
+      : typeof input === 'string'
+        ? new URLSearchParams(input)
+        : (() => {
+            const built = new URLSearchParams();
+            for (const [key, value] of Object.entries(input)) {
+              if (value === undefined) continue;
+              for (const entry of Array.isArray(value) ? value : [value]) {
+                built.append(key, entry);
+              }
+            }
+            return built;
+          })();
+  const entries = params.getAll('page');
+  if (!entries.length) return null;
+  const page = normalizeWorkshopPage(entries);
+  /* The first page is spelled by absence, so any entry meaning it — and
+     any entry that is not exactly the canonical digits, or a repeat — is
+     rewritten. A single entry already spelled so needs nothing, wherever
+     in the query string it sits. */
+  if (entries.length === 1 && page > 1 && entries[0] === String(page)) return null;
+  params.delete('page');
+  if (page > 1) params.set('page', String(page));
+  return params.toString();
 }
 
 /**
@@ -87,16 +161,13 @@ export function parseWorkshopFilters(
   const brand = firstOf(params.brand);
   if (brand && !valid.brands.includes(brand)) invalid.push({ field: 'brand', value: brand });
 
-  const rawPage = firstOf(params.page);
-  const page = /^\d+$/.test(rawPage) ? Math.min(Math.max(1, Number(rawPage)), PAGE_MAX) : 1;
-
   return {
     filters: {
       city: invalid.some((entry) => entry.field === 'city') ? '' : city,
       brand: invalid.some((entry) => entry.field === 'brand') ? '' : brand,
-      query: firstOf(params.q).slice(0, QUERY_MAX),
+      query: firstOf(params.q).slice(0, WORKSHOP_QUERY_MAX),
       services,
-      page,
+      page: normalizeWorkshopPage(params.page),
     },
     invalid,
   };
@@ -106,20 +177,23 @@ export function parseWorkshopFilters(
  * The query string for a filter set, defaults omitted so the plain
  * directory keeps its plain address. Invalid values are written back as
  * they arrived: sharing or going back must reproduce the same notice, not
- * silently heal the link into a different result set.
+ * silently heal the link into a different result set. The page and the
+ * search text are written in the same canonical shape the parser reads,
+ * so the address this produces parses back to the state that produced it.
  */
 export function workshopFiltersQuery(
   filters: WorkshopFilters,
   invalid: readonly InvalidWorkshopFilter[] = [],
 ): string {
   const params = new URLSearchParams();
-  const query = filters.query.trim();
+  const query = filters.query.trim().slice(0, WORKSHOP_QUERY_MAX);
   if (query) params.set('q', query);
   if (filters.city) params.set('city', filters.city);
   if (filters.brand) params.set('brand', filters.brand);
   for (const service of filters.services) params.append('service', service);
   for (const entry of invalid) params.append(entry.field, entry.value);
-  if (filters.page > 1) params.set('page', String(filters.page));
+  const page = normalizeWorkshopPage(String(filters.page));
+  if (page > 1) params.set('page', String(page));
   return params.toString();
 }
 

@@ -15,6 +15,23 @@ import { SearchAutocomplete } from '@/components/SearchAutocomplete';
  *  for exactly that so the pager's arithmetic matches what came back. */
 const PAGE_SIZE = 24;
 
+/** The «expires on» segment for an offer, or nothing when the API's date
+    cannot be read: formatting an invalid date throws, and one malformed
+    row must not take the whole list down with it. */
+function expirySegment(
+  value: string | null | undefined,
+  locale: string,
+  label: (date: string) => string,
+): string {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const formatted = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', {
+    dateStyle: 'medium',
+  }).format(date);
+  return `${label(formatted)} · `;
+}
+
 /* Publication and marketplace state are mutable: an ISR copy can keep
    showing an empty catalogue after a part is published, or a sold/suspended
    offer after it leaves the market. This page reads the API per request;
@@ -214,9 +231,12 @@ export default async function PartsPage({
         </p>
         <form method="get" action={`/${locale}/parts`}>
           {/* The catalogue half of the state rides along, so searching offers
-              does not silently clear the brand/category below; the page resets, a new search starts at page one. */}
+              does not silently clear the brand/category — or the catalogue
+              page — below. Only the offer search's own page resets: it is
+              not carried, so a new search starts at its first page. */}
           {brand ? <input type="hidden" name="brand" value={brand} /> : null}
           {category ? <input type="hidden" name="category" value={category} /> : null}
+          {page > 1 ? <input type="hidden" name="page" value={page} /> : null}
           <label>
             {market('q')}
             {/* Design 11 instant suggestions: the market name is the only
@@ -358,13 +378,9 @@ export default async function PartsPage({
                       {Number(offer.photo_count ?? 0) > 0
                         ? `${market('photoCount', { count: Number(offer.photo_count) })} · `
                         : ''}
-                      {offer.expires_at
-                        ? `${market('expiresOn', {
-                            date: new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', {
-                              dateStyle: 'medium',
-                            }).format(new Date(offer.expires_at)),
-                          })} · `
-                        : ''}
+                      {expirySegment(offer.expires_at, locale, (date) =>
+                        market('expiresOn', { date }),
+                      )}
                       <strong>
                         {formatPriceAmount(offer.price_amount, locale)}{' '}
                         {offer.currency_code === 'EGP'

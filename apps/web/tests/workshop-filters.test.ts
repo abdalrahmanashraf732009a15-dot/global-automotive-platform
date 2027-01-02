@@ -9,6 +9,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   EMPTY_WORKSHOP_FILTERS,
+  canonicalWorkshopPageQuery,
+  normalizeWorkshopPage,
   parseWorkshopFilters,
   parseWorkshopSearch,
   workshopFiltersQuery,
@@ -86,4 +88,98 @@ test('page reads whole and clamps; junk is page one', () => {
   assert.equal(parseWorkshopFilters({ page: '0' }, VALID).filters.page, 1);
   assert.equal(parseWorkshopFilters({ page: '999999' }, VALID).filters.page, 10_000);
   assert.ok(!workshopFiltersQuery(EMPTY_WORKSHOP_FILTERS).includes('page='));
+});
+
+test('page normalization: only a plain digit run is a page', () => {
+  assert.equal(normalizeWorkshopPage(undefined), 1);
+  assert.equal(normalizeWorkshopPage(''), 1);
+  assert.equal(normalizeWorkshopPage('1'), 1);
+  assert.equal(normalizeWorkshopPage('002'), 2);
+  assert.equal(normalizeWorkshopPage('000'), 1);
+  assert.equal(normalizeWorkshopPage('-3'), 1);
+  assert.equal(normalizeWorkshopPage('+2'), 1);
+  assert.equal(normalizeWorkshopPage('2.0'), 1);
+  assert.equal(normalizeWorkshopPage('2e3'), 1);
+  assert.equal(normalizeWorkshopPage('2,3'), 1);
+  assert.equal(normalizeWorkshopPage(' 2 '), 2);
+  assert.equal(normalizeWorkshopPage('10000'), 10_000);
+  assert.equal(normalizeWorkshopPage('010001'), 10_000);
+  /* Hundreds of digits clamp instead of overflowing. */
+  assert.equal(normalizeWorkshopPage('9'.repeat(400)), 10_000);
+  /* Repeated, the first value counts, as with city and brand. */
+  assert.equal(normalizeWorkshopPage(['3', '2']), 3);
+  assert.equal(normalizeWorkshopPage(['', '3']), 1);
+});
+
+test('a canonical page parameter needs no rewrite, wherever it sits', () => {
+  assert.equal(canonicalWorkshopPageQuery(''), null);
+  assert.equal(canonicalWorkshopPageQuery('?city=Cairo'), null);
+  assert.equal(canonicalWorkshopPageQuery('?page=2'), null);
+  assert.equal(canonicalWorkshopPageQuery('?page=27&city=Cairo'), null);
+  assert.equal(canonicalWorkshopPageQuery('?city=Cairo&page=10000'), null);
+  assert.equal(canonicalWorkshopPageQuery({ page: '2', city: 'Cairo' }), null);
+  assert.equal(canonicalWorkshopPageQuery(new URLSearchParams('page=2')), null);
+});
+
+test('a non-canonical page parameter rewrites to the one spelling', () => {
+  /* The first page is spelled by absence. */
+  assert.equal(canonicalWorkshopPageQuery('?page=1'), '');
+  assert.equal(canonicalWorkshopPageQuery('?page=0'), '');
+  assert.equal(canonicalWorkshopPageQuery('?page=-3'), '');
+  assert.equal(canonicalWorkshopPageQuery('?page=2x'), '');
+  assert.equal(canonicalWorkshopPageQuery('?page='), '');
+  assert.equal(canonicalWorkshopPageQuery('?page'), '');
+  assert.equal(canonicalWorkshopPageQuery('?page=2,3'), '');
+  /* Leading zeros, padding and repeats collapse to the plain number. */
+  assert.equal(canonicalWorkshopPageQuery('?page=002'), 'page=2');
+  assert.equal(canonicalWorkshopPageQuery('?page=%202%20'), 'page=2');
+  assert.equal(canonicalWorkshopPageQuery('?page=2&page=3'), 'page=2');
+  assert.equal(canonicalWorkshopPageQuery('?page=2&page=2'), 'page=2');
+  assert.equal(canonicalWorkshopPageQuery('?page=1&page=2'), '');
+  /* Past the ceiling, the ceiling itself, spelled plainly. */
+  assert.equal(canonicalWorkshopPageQuery('?page=999999'), 'page=10000');
+  assert.equal(canonicalWorkshopPageQuery(`?page=${'9'.repeat(400)}`), 'page=10000');
+});
+
+test('normalizing the page carries every other parameter over untouched', () => {
+  assert.equal(
+    canonicalWorkshopPageQuery('?city=Cairo&service=warp_drive&utm_source=share&page=01'),
+    'city=Cairo&service=warp_drive&utm_source=share',
+  );
+  assert.equal(
+    canonicalWorkshopPageQuery('?q=%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&page=003'),
+    'q=%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&page=3',
+  );
+  /* The server's record shape and the browser's search string agree. */
+  assert.equal(
+    canonicalWorkshopPageQuery({
+      city: 'Cairo',
+      service: ['ac_cooling', 'warp_drive'],
+      page: '01',
+    }),
+    'city=Cairo&service=ac_cooling&service=warp_drive',
+  );
+  /* The rewritten address parses to the page the original meant. */
+  for (const raw of ['?page=002', '?page=-3', '?page=999999', '?city=Cairo&page=1']) {
+    const rewritten = canonicalWorkshopPageQuery(raw);
+    assert.notEqual(rewritten, null);
+    assert.equal(
+      parseWorkshopSearch(`?${rewritten}`, VALID).filters.page,
+      parseWorkshopSearch(raw, VALID).filters.page,
+    );
+    assert.equal(canonicalWorkshopPageQuery(`?${rewritten}`), null);
+  }
+});
+
+test('the serializer only ever writes a canonical page and bounded query', () => {
+  const base = { ...EMPTY_WORKSHOP_FILTERS };
+  assert.equal(workshopFiltersQuery({ ...base, page: 1 }), '');
+  assert.equal(workshopFiltersQuery({ ...base, page: 0 }), '');
+  assert.equal(workshopFiltersQuery({ ...base, page: -3 }), '');
+  assert.equal(workshopFiltersQuery({ ...base, page: 2.5 }), '');
+  assert.equal(workshopFiltersQuery({ ...base, page: Number.NaN }), '');
+  assert.equal(workshopFiltersQuery({ ...base, page: 999_999 }), 'page=10000');
+  const long = workshopFiltersQuery({ ...base, query: 'x'.repeat(500) });
+  assert.equal(new URLSearchParams(long).get('q')?.length, 200);
+  assert.equal(parseWorkshopSearch(`?${long}`, VALID).filters.query.length, 200);
 });

@@ -15,6 +15,8 @@ import {
 } from '@/lib/workshops';
 import {
   EMPTY_WORKSHOP_FILTERS,
+  WORKSHOP_QUERY_MAX,
+  canonicalWorkshopPageQuery,
   parseWorkshopSearch,
   workshopFiltersQuery,
   type InvalidWorkshopFilter,
@@ -35,6 +37,48 @@ import {
 function pageWindow(current: number, pages: number): number[] {
   const wanted = new Set([1, pages, current - 1, current, current + 1]);
   return [...wanted].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+}
+
+/**
+ * Rewrite a non-canonical `page` parameter in place (`page=1`, `page=002`,
+ * `page=-3`, a page past the ceiling) to the spelling the server redirects
+ * to. replaceState, never push: normalizing the address is not a step the
+ * visitor took, so it must not become a history entry the back button has
+ * to cross, and every other parameter and the hash ride along untouched.
+ */
+function normalizeWorkshopPageInAddress() {
+  const canonical = canonicalWorkshopPageQuery(window.location.search);
+  if (canonical === null) return;
+  const url = `${window.location.pathname}${canonical ? `?${canonical}` : ''}${window.location.hash}`;
+  window.history.replaceState(null, '', url);
+}
+
+/** The service tags a card may draw: a category outside the taxonomy has
+    no label in either language, so it is left off the card the same way
+    the detail page leaves it off, instead of asking for a missing message. */
+function knownServices(workshop: Workshop) {
+  return workshop.services.filter((s) => SERVICE_CATEGORIES.includes(s));
+}
+
+function sameFilters(a: WorkshopFilters, b: WorkshopFilters): boolean {
+  return (
+    a.city === b.city &&
+    a.brand === b.brand &&
+    a.query === b.query &&
+    a.page === b.page &&
+    a.services.length === b.services.length &&
+    a.services.every((s, i) => s === b.services[i])
+  );
+}
+
+function sameInvalid(
+  a: readonly InvalidWorkshopFilter[],
+  b: readonly InvalidWorkshopFilter[],
+): boolean {
+  return (
+    a.length === b.length &&
+    a.every((entry, i) => entry.field === b[i].field && entry.value === b[i].value)
+  );
 }
 
 export function WorkshopsBrowser({
@@ -74,16 +118,40 @@ export function WorkshopsBrowser({
     mode: 'push' | 'replace' = 'push',
     nextInvalid: InvalidWorkshopFilter[] = invalid,
   ) => {
+    /* Re-applying the state already shown — the current page's own button,
+       reset over an untouched directory — is not a step: pushing it would
+       leave a history entry the back button crosses without anything on
+       screen changing. The address is still normalized, in place. */
+    if (sameFilters(next, filters) && sameInvalid(nextInvalid, invalid)) {
+      normalizeWorkshopPageInAddress();
+      return;
+    }
     setFilters(next);
     setInvalid(nextInvalid);
-    const qs = workshopFiltersQuery(next, nextInvalid);
-    const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    /* Parameters the directory does not own (a tracking parameter on a
+       shared link) and the hash survive a filter change; only the five
+       filter parameters are rewritten, in their canonical spelling. */
+    const params = new URLSearchParams(window.location.search);
+    for (const key of ['q', 'city', 'brand', 'service', 'page']) params.delete(key);
+    for (const [key, value] of new URLSearchParams(workshopFiltersQuery(next, nextInvalid))) {
+      params.append(key, value);
+    }
+    const qs = params.toString();
+    const url = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     if (mode === 'push') window.history.pushState(null, '', url);
     else window.history.replaceState(null, '', url);
   };
 
+  /* The server already redirects a non-canonical page parameter, so this
+     covers the addresses it never saw: a client-side arrival, a restored
+     history entry, an entry written before this normalization existed. */
+  useEffect(() => {
+    normalizeWorkshopPageInAddress();
+  }, []);
+
   useEffect(() => {
     const onPopState = () => {
+      normalizeWorkshopPageInAddress();
       const parsed = parseWorkshopSearch(window.location.search, {
         services: SERVICE_CATEGORIES,
         cities,
@@ -149,7 +217,17 @@ export function WorkshopsBrowser({
           <span>{t('city')}</span>
           <select
             value={city}
-            onChange={(e) => apply({ ...filters, city: e.target.value, page: 1 })}
+            onChange={(e) =>
+              /* Choosing a city answers an unknown one in the address:
+                 keeping that invalid entry would match nothing on screen
+                 while the written address (the chosen city first) parses
+                 back to results on reload or share. */
+              apply(
+                { ...filters, city: e.target.value, page: 1 },
+                'push',
+                invalid.filter((entry) => entry.field !== 'city'),
+              )
+            }
           >
             <option value="">{t('anyCity')}</option>
             {cities.map((c) => (
@@ -163,10 +241,18 @@ export function WorkshopsBrowser({
           <span>{t('brand')}</span>
           <select
             value={brand}
-            onChange={(e) => apply({ ...filters, brand: e.target.value, page: 1 })}
+            onChange={(e) =>
+              apply(
+                { ...filters, brand: e.target.value, page: 1 },
+                'push',
+                invalid.filter((entry) => entry.field !== 'brand'),
+              )
+            }
           >
             <option value="">{t('anyBrand')}</option>
-            {BRANDS.map((b) => (
+            {/* A row with no brand stated must not add a second empty
+                option beside «any brand». */}
+            {BRANDS.filter(Boolean).map((b) => (
               <option key={b} value={b}>
                 {b}
               </option>
@@ -178,6 +264,7 @@ export function WorkshopsBrowser({
           <input
             type="search"
             value={query}
+            maxLength={WORKSHOP_QUERY_MAX}
             onChange={(e) => apply({ ...filters, query: e.target.value, page: 1 }, 'replace')}
             placeholder={t('searchPlaceholder')}
           />
@@ -286,9 +373,9 @@ export function WorkshopsBrowser({
                           {w.street}
                         </p>
                       ) : null}
-                      {w.services.length ? (
+                      {knownServices(w).length ? (
                         <p className="ws-card-tags">
-                          {w.services.map((s) => (
+                          {knownServices(w).map((s) => (
                             <span key={s}>{t(`service.${s}`)}</span>
                           ))}
                         </p>

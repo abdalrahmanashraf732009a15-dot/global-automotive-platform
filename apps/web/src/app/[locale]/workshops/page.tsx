@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { WorkshopsBrowser } from '@/components/WorkshopsBrowser';
 import { FEATURES } from '@/lib/features';
 import { BRANDS, SERVICE_CATEGORIES, WORKSHOPS, citiesOf } from '@/lib/workshops';
-import { parseWorkshopFilters } from '@/lib/workshop-filters';
+import { canonicalWorkshopPageQuery, parseWorkshopFilters } from '@/lib/workshop-filters';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,12 +47,22 @@ export default async function Page({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
-  const initial = parseWorkshopFilters(await searchParams, {
+  if (!FEATURES.WORKSHOPS) notFound();
+  const raw = await searchParams;
+  /* One canonical spelling for the page parameter, decided by the same
+     helper the browser uses: `page=1`, `page=002`, `page=-3`, `page=2x`
+     and a page past the ceiling redirect to the address the shown page
+     actually lives at, with every other parameter — filters and unknown
+     values included — carried over untouched. */
+  const canonical = canonicalWorkshopPageQuery(raw);
+  if (canonical !== null) {
+    redirect(`/${locale}/workshops${canonical ? `?${canonical}` : ''}`);
+  }
+  const initial = parseWorkshopFilters(raw, {
     services: SERVICE_CATEGORIES,
     cities: citiesOf(WORKSHOPS),
     brands: BRANDS,
   });
-  if (!FEATURES.WORKSHOPS) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('pages.workshops');
 

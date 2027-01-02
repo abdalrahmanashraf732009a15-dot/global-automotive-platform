@@ -31,6 +31,7 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
   const t = await getTranslations({ locale, namespace: 'pages.contact' as never });
   return (
     <ContentPage
+      locale={locale}
       title={t('title' as never)}
       lead={t('lead' as never)}
       sections={t.raw('sections' as never) as { h: string; p: string }[]}

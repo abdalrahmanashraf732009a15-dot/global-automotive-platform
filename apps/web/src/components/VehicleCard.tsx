@@ -95,8 +95,7 @@ export function VehicleCard({
       {bodyText ? (
         <p className="vc-strip">
           <svg
-            className="ico"
-            className="vc-strip-icon"
+            className="ico vc-strip-icon"
             viewBox="0 0 16 16"
             width="16"
             height="16"

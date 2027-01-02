@@ -87,7 +87,7 @@ export default async function PartDealerPage({
           {s(d.display_name)}
         </span>
       </nav>
-      <section className="market-card market-dealer-head">
+      <section className="market-card market-dealer-head vv-hero">
         <h1 dir="auto">{s(d.display_name)}</h1>
         <p>
           {s(d.city)}

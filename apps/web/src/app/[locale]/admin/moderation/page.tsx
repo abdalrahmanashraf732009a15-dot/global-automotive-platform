@@ -13,9 +13,17 @@ export default async function AdminModerationPage({
   const t = await getTranslations({ locale, namespace: 'admin.moderation' as never });
   return (
     <>
-      <h1>{t('title' as never)}</h1>
-      <ModerationAdmin />
-      <OfferReportsAdmin />
+      <header className="vv-hero">
+        <div className="vv-hero-copy">
+          <h1>{t('title' as never)}</h1>
+        </div>
+      </header>
+      <section className="market-card" aria-label={t('title' as never)}>
+        <ModerationAdmin />
+      </section>
+      <section className="market-card" aria-label={t('title' as never)}>
+        <OfferReportsAdmin />
+      </section>
     </>
   );
 }

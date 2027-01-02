@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
+import { PageHero } from '@/components/ApprovedVisual';
 import { serviceWorkshopCounts } from '@/lib/workshops';
 import { FEATURES } from '@/lib/features';
 
@@ -63,25 +64,62 @@ export default async function Services({ params }: { params: Promise<{ locale: s
      sees what the page used to say rather than a silently missing string. */
   const state = t.raw('state' as never) as { title: string; body: string };
   const nav = await getTranslations({ locale, namespace: 'werks.nav' as never });
+  const v = await getTranslations({ locale, namespace: 'vision' });
 
   return (
     <PageShell>
-      <h1>{t('title' as never)}</h1>
-      <p className="lead">{t('lead' as never)}</p>
-      <h2>{t('categoriesTitle' as never)}</h2>
+      <PageHero title={t('title' as never)} lead={t('lead' as never)} />
+      <div className="vv-tabs" role="tablist" aria-label={t('title' as never)}>
+        <Link
+          className="vv-tab is-on"
+          role="tab"
+          aria-selected="true"
+          href={`/${locale}/workshops`}
+        >
+          {v('visualWorkshopsTab')}
+        </Link>
+        <button
+          type="button"
+          className="vv-tab"
+          role="tab"
+          aria-selected="false"
+          disabled
+          aria-disabled="true"
+        >
+          {v('visualDealersTab')} · {v('visualLockedBadge')}
+        </button>
+      </div>
+      <div className="vv-results-head">
+        <h2>{t('categoriesTitle' as never)}</h2>
+      </div>
       {categories.length ? (
-        <ul className="partrow">
+        <ul className="vv-service-grid">
           {categories.map((c) => (
             <li key={c.key}>
-              {FEATURES.WORKSHOPS ? (
-                <Link href={`/${locale}/workshops?service=${encodeURIComponent(c.key)}`}>
-                  {c.label} ({c.count.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US')})
-                </Link>
-              ) : (
-                <span>
-                  {c.label} ({c.count.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US')})
+              <Link
+                className="vv-service-card"
+                href={`/${locale}/workshops?service=${encodeURIComponent(c.key)}`}
+              >
+                <span className="vv-service-orb" aria-hidden="true">
+                  <svg
+                    width="26"
+                    height="26"
+                    className="vv-ico vv-ico-lg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z" />
+                  </svg>
                 </span>
-              )}
+                <b>{c.label}</b>
+                <span>({c.count.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US')})</span>
+              </Link>
             </li>
           ))}
         </ul>

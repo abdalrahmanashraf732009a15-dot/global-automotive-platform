@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { foldSearchText } from '@/lib/search-fold';
+import { useConfirmDialog } from './ConfirmDialog';
 import {
   attemptFor,
   contentFingerprint,
@@ -129,6 +130,7 @@ export function CommunityFeed({
   postId?: string;
 }) {
   const [posts, setPosts] = useState<ApiPost[] | null>(null);
+  const { requestConfirm, dialog: confirmDialog } = useConfirmDialog();
   const [loadError, setLoadError] = useState(false);
   const [postNotFound, setPostNotFound] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -924,7 +926,8 @@ export function CommunityFeed({
     const gen = sessionGen.current;
     const ref = uploadedPhotoRef(post.image_url);
     if (!ref || !L.communityDeletePhoto) return;
-    if (L.communityDeletePhotoConfirm && !window.confirm(L.communityDeletePhotoConfirm)) return;
+    if (L.communityDeletePhotoConfirm && !(await requestConfirm(L.communityDeletePhotoConfirm)))
+      return;
     if (!beginBusy(post.id, 'delete-photo')) return;
     const controller = beginWrite(`${post.id}:delete-photo`);
     setError(null);
@@ -1316,6 +1319,29 @@ export function CommunityFeed({
             {L.communityNewPost ? (
               <h2 className="cm-composer-title">{L.communityNewPost}</h2>
             ) : null}
+            {!viewerEnabled && L.visualCommunityLockedComposer ? (
+              <p className="vv-composer-lock" role="note">
+                <svg
+                  width="18"
+                  height="18"
+                  className="vv-ico"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="4.5" y="10.5" width="15" height="9.5" rx="2" />
+                  <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+                </svg>
+                {L.visualCommunityLockedComposer}
+                {L.visualLockedBadge ? (
+                  <span className="vv-trust">{L.visualLockedBadge}</span>
+                ) : null}
+              </p>
+            ) : null}
             {dragging ? <p className="cm-drop">{L.communityDrop}</p> : null}
             <div className="cm-composer-row">
               <span className="cm-avatar" aria-hidden="true">
@@ -1329,7 +1355,7 @@ export function CommunityFeed({
                 placeholder={L.communityComposerPlaceholder}
                 aria-label={L.communityComposerPlaceholder}
                 aria-describedby="cm-char-counter"
-                disabled={publishing}
+                disabled={publishing || !viewerEnabled}
                 onChange={(e) => {
                   setText(e.target.value);
                   saveDraft(e.target.value, alt);
@@ -1523,7 +1549,7 @@ export function CommunityFeed({
               <button
                 type="button"
                 className="btn primary cm-publish"
-                disabled={!text.trim() || publishing}
+                disabled={!text.trim() || publishing || !viewerEnabled}
                 onClick={() => void publish()}
               >
                 {L.communityPublish}
@@ -1674,11 +1700,13 @@ export function CommunityFeed({
                           className="cm-post-delete"
                           disabled={isBusy(post.id, 'delete')}
                           onClick={() => {
-                            if (
-                              !L.communityDeleteConfirm ||
-                              window.confirm(L.communityDeleteConfirm)
-                            )
+                            if (!L.communityDeleteConfirm) {
                               void act(post, 'delete');
+                            } else {
+                              void requestConfirm(L.communityDeleteConfirm).then((ok) => {
+                                if (ok) void act(post, 'delete');
+                              });
+                            }
                           }}
                         >
                           {L.communityDelete}
@@ -2001,6 +2029,7 @@ export function CommunityFeed({
           </div>
         </div>
       ) : null}
+      {confirmDialog}
     </div>
   );
 }

@@ -36,12 +36,12 @@ test('the list cap is stated or narrowed away, never silent', () => {
     markets,
     /t\('catalogueCapped', \{ shown: vehicles\.length, total: catalogue\.total \}\)/,
   );
-  /* Markets stays a 404 while closed, before any catalogue read. */
+  /* Markets stays locked while closed, before any catalogue read. */
   assert.ok(
-    markets.indexOf('if (!FEATURES.MARKETS) notFound();') <
-      markets.indexOf('getAllVehiclesResult()'),
-    'markets 404 precedes the catalogue read',
+    markets.indexOf('if (!FEATURES.MARKETS) {') < markets.indexOf('getAllVehiclesResult()'),
+    'markets locked page precedes the catalogue read',
   );
+  assert.match(markets, /LockedSurface/);
   /* The car page only prerenders a slice, so it asks for that slice instead
      of walking the capped list and discarding the rest. */
   assert.match(car, /queryVehicles\(\{ take: PRERENDERED_CARS \}\)/);

@@ -162,8 +162,12 @@ async function DashboardTab({ locale }: { locale: string }) {
   const summary = res.ok ? ((await res.json()) as Summary) : null;
   return (
     <>
-      <h1>{t('dashboard.title' as never)}</h1>
-      <div className="admin-cards">
+      <header className="vv-hero">
+        <div className="vv-hero-copy">
+          <h1>{t('dashboard.title' as never)}</h1>
+        </div>
+      </header>
+      <div className="admin-cards" aria-label={t('dashboard.title' as never)}>
         <div className="gap-card">
           <p className="admin-stat">{summary?.users ?? '—'}</p>
           <p>{t('dashboard.usersTotal' as never)}</p>

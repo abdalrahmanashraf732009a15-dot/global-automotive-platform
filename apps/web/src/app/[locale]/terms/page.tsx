@@ -18,6 +18,7 @@ export default async function Terms({ params }: { params: Promise<{ locale: stri
   const t = await getTranslations({ locale, namespace: 'pages.terms' as never });
   return (
     <ContentPage
+      locale={locale}
       title={t('title' as never)}
       lead={t('lead' as never)}
       sections={t.raw('sections' as never) as { h: string; p: string }[]}

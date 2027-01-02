@@ -8,6 +8,7 @@ import { formatPriceAmount } from '@/lib/money';
 import { foldSearchText } from '@/lib/search-fold';
 import { offerErrorKey, offerRefusalDetails } from '@/lib/offer-errors';
 import { announceSessionLost, onSessionLost } from './session-state';
+import { useConfirmDialog } from './ConfirmDialog';
 
 interface MyOffer {
   id: string;
@@ -50,6 +51,7 @@ export function isPastWindow(offer: Pick<MyOffer, 'status' | 'expires_at'>, now 
 export function MyPartOffers() {
   const t = useTranslations('partsMarket');
   const locale = useLocale();
+  const { requestConfirm, dialog: confirmDialog } = useConfirmDialog();
   const [offers, setOffers] = useState<MyOffer[] | null>(null);
   const [loadState, setLoadState] = useState<'loading' | 'signed-out' | 'error' | 'ready'>(
     'loading',
@@ -111,7 +113,7 @@ export function MyPartOffers() {
   }, [load]);
 
   async function act(offer: MyOffer, action: Action) {
-    if (action === 'sold' && !window.confirm(t('soldConfirm'))) return;
+    if (action === 'sold' && !(await requestConfirm(t('soldConfirm')))) return;
     const gen = sessionGen.current;
     setBusyId(offer.id);
     setNotice(null);
@@ -157,7 +159,7 @@ export function MyPartOffers() {
   async function deletePhoto(url: string) {
     const ref = uploadedPhotoRef(url);
     if (!ref || busyPhoto) return;
-    if (!window.confirm(t('deletePhotoConfirm'))) return;
+    if (!(await requestConfirm(t('deletePhotoConfirm')))) return;
     const gen = sessionGen.current;
     setBusyPhoto(url);
     setNotice(null);
@@ -654,6 +656,7 @@ export function MyPartOffers() {
           </button>
         </nav>
       ) : null}
+      {confirmDialog}
     </section>
   );
 }

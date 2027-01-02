@@ -62,17 +62,21 @@ test('the flags are the order: store/dealers off, workshops/contact on unless ki
   assert.match(features, /get CONTACT\(\) \{\s*return envFeature\('FEATURE_CONTACT'\);/);
 });
 
-test('the dealer page is hidden behind its flag rather than deleted', () => {
+test('the dealer page is locked behind its flag rather than deleted', () => {
   const page = read(join(SRC, 'app/[locale]/dealers/page.tsx'));
-  assert.match(page, /if \(!FEATURES\.DEALERS\) notFound\(\);/);
+  assert.match(page, /if \(!FEATURES\.DEALERS\) \{/);
+  assert.match(page, /LockedSurface/);
+  assert.doesNotMatch(page, /notFound\(\)/);
   // The page itself still exists, with the components and the records behind it.
   assert.match(page, /DealersBrowser/);
   assert.match(page, /DEALER/);
 });
 
-test('the market browser is hidden, because the site publishes one market', () => {
+test('the market browser is locked, because the site publishes one market', () => {
   const page = read(join(SRC, 'app/[locale]/markets/page.tsx'));
-  assert.match(page, /if \(!FEATURES\.MARKETS\) notFound\(\);/);
+  assert.match(page, /if \(!FEATURES\.MARKETS\) \{/);
+  assert.match(page, /LockedSurface/);
+  assert.doesNotMatch(page, /notFound\(\)/);
 });
 
 test('the navigation links to the dealer directory only while it is on', () => {

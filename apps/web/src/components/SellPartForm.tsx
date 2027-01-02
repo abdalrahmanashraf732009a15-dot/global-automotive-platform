@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import type { PartTypeOption } from '@/lib/api';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { offerErrorKey, offerRefusalDetails } from '@/lib/offer-errors';
+import { useConfirmDialog } from './ConfirmDialog';
 
 /**
  * The dealer sell form, in the order the system thinks: dealer profile, a few
@@ -57,6 +58,7 @@ export function SellPartForm({
   photoUploadEnabled: boolean;
 }) {
   const t = useTranslations('partsMarket');
+  const { requestConfirm, dialog: confirmDialog } = useConfirmDialog();
   const [typeCode, setTypeCode] = useState(types[0]?.code ?? '');
   const type = useMemo(() => types.find((x) => x.code === typeCode), [types, typeCode]);
   const [guided, setGuided] = useState<Record<string, string>>({});
@@ -118,7 +120,7 @@ export function SellPartForm({
     const photo = photos[index];
     if (!photo?.url.trim() || photoBusy !== null) return;
     const ref = uploadedPhotoRef(photo.url);
-    if (ref && !window.confirm(t('deletePhotoConfirm'))) return;
+    if (ref && !(await requestConfirm(t('deletePhotoConfirm')))) return;
     setPhotoBusy(index);
     setPhotoError(null);
     setPhotoNotice(null);
@@ -985,6 +987,7 @@ export function SellPartForm({
           ) : null}
         </p>
       ) : null}
+      {confirmDialog}
     </form>
   );
 }

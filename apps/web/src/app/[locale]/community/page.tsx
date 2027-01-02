@@ -5,6 +5,7 @@ import PageShell from '@/components/PageShell';
 import { CommunityFeed } from '@/components/CommunityFeed';
 import { communityLabels } from '@/components/community-labels';
 import { publicRegistrationOpen, surfaceOpen } from '@/lib/surface-flags';
+import { PageHero } from '@/components/ApprovedVisual';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -54,17 +55,37 @@ export default async function Community({ params }: { params: Promise<{ locale: 
         <span aria-hidden="true">/</span>
         <span>{t('title')}</span>
       </p>
-      <h1>
-        VISION <span className="accent">{t('title')}</span>
-      </h1>
-      <p className="lead">{t('lead')}</p>
-      <CommunityFeed
-        labels={labels}
-        locale={locale}
-        viewerEnabled={surfaceOpen('communityViewer')}
-        photoUploadEnabled={surfaceOpen('communityPhotoUpload')}
-        registrationOpen={publicRegistrationOpen()}
+      <PageHero
+        title={
+          <>
+            VISION <span className="accent">{t('title')}</span>
+          </>
+        }
+        lead={t('lead')}
       />
+      <div className="vv-community-layout">
+        <CommunityFeed
+          labels={labels}
+          locale={locale}
+          viewerEnabled={surfaceOpen('communityViewer')}
+          photoUploadEnabled={surfaceOpen('communityPhotoUpload')}
+          registrationOpen={publicRegistrationOpen()}
+        />
+        <aside className="vv-rail" aria-label={t('railTrending')}>
+          <section className="vv-rail-card">
+            <h2>{t('railTrending')}</h2>
+            <p>{t('railEmpty')}</p>
+          </section>
+          <section className="vv-rail-card">
+            <h2>{t('railCreators')}</h2>
+            <p>{t('railEmpty')}</p>
+          </section>
+          <section className="vv-rail-card">
+            <h2>{t('railTags')}</h2>
+            <p>{t('closedNote')}</p>
+          </section>
+        </aside>
+      </div>
     </PageShell>
   );
 }

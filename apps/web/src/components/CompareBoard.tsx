@@ -640,8 +640,7 @@ export function CompareBoard({
           />
           <span>{labels.highlight}</span>
           <svg
-            className="ico"
-            className="cmp-help"
+            className="ico cmp-help"
             viewBox="0 0 16 16"
             width="16"
             height="16"
@@ -763,8 +762,7 @@ export function CompareBoard({
               {c.bodyStyle ? (
                 <p className="vc-strip">
                   <svg
-                    className="ico"
-                    className="vc-strip-icon"
+                    className="ico vc-strip-icon"
                     viewBox="0 0 16 16"
                     width="16"
                     height="16"
@@ -900,8 +898,7 @@ export function CompareBoard({
                   <tr className="cmp-section">
                     <td colSpan={cars.length + 1}>
                       <svg
-                        className="ico"
-                        className="cmp-section-icon"
+                        className="ico cmp-section-icon"
                         viewBox="0 0 16 16"
                         width="16"
                         height="16"

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { PageHero } from '@/components/ApprovedVisual';
 import { SellPartForm } from '@/components/SellPartForm';
 import { StateBlock } from '@/components/StateBlock';
 import { listPartTypes } from '@/lib/api';
@@ -37,7 +38,7 @@ export default async function SellPartPage({ params }: { params: Promise<{ local
   } catch {
     return (
       <PageShell>
-        <h1>{t('sellTitle')}</h1>
+        <PageHero title={t('sellTitle')} />
         <StateBlock
           kind="unavailable"
           title={states('unavailableTitle')}
@@ -58,7 +59,7 @@ export default async function SellPartPage({ params }: { params: Promise<{ local
        collecting a full submission that can only be refused. */
     return (
       <PageShell>
-        <h1>{t('sellTitle')}</h1>
+        <PageHero title={t('sellTitle')} />
         <StateBlock
           kind="empty"
           title={t('noPartTypesTitle')}
@@ -74,8 +75,7 @@ export default async function SellPartPage({ params }: { params: Promise<{ local
   }
   return (
     <PageShell>
-      <h1>{t('sellTitle')}</h1>
-      <p className="lead">{t('sellLead')}</p>
+      <PageHero title={t('sellTitle')} lead={t('sellLead')} />
       <SellPartForm
         types={types}
         locale={locale}

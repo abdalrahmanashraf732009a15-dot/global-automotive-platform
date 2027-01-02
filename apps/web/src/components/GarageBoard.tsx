@@ -10,6 +10,7 @@ import {
 } from '@/lib/car-actions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { announceSessionLost, onSessionLost } from './session-state';
+import { useConfirmDialog } from './ConfirmDialog';
 import { attemptFor, contentFingerprint, type ClientAttempt } from '@/lib/client-attempt';
 
 export type GarageLabels = Record<string, string>;
@@ -111,6 +112,7 @@ export function GarageBoard({
   initialTab?: Tab;
 }) {
   const [state, setState] = useState<State>('loading');
+  const { requestConfirm, dialog: confirmDialog } = useConfirmDialog();
   const [data, setData] = useState<Overview | null>(null);
   const [tab, setTab] = useState<Tab>(initialTab);
   const [query, setQuery] = useState(initialQuery);
@@ -570,7 +572,7 @@ export function GarageBoard({
   }
 
   async function remove(v: Vehicle) {
-    if (!window.confirm(L.removeConfirm)) return;
+    if (!(await requestConfirm(L.removeConfirm ?? ''))) return;
     if (!beginBusy(`remove:${v.id}`)) return;
     const controller = beginWrite(`remove:${v.id}`);
     const gen = sessionGen.current;
@@ -1161,6 +1163,7 @@ export function GarageBoard({
           )}
         </section>
       ) : null}
+      {confirmDialog}
     </div>
   );
 }

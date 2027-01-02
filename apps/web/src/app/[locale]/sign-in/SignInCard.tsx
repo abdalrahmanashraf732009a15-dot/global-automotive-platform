@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { safeNext } from '@/lib/auth-next';
 import { announceSessionChanged } from '@/components/session-state';
+import { FieldError } from '@/components/ApprovedVisual';
 
 /** The card half of the public sign-in screen: a real form against
  *  /api/auth/login (the same session the dealer parts flow uses).
@@ -33,6 +34,7 @@ export function SignInCard({
      LoginForm pattern — and adopt anything typed or autofilled before
      hydration instead of resetting it. */
   const [hydrated, setHydrated] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   useEffect(() => {
     if (emailRef.current?.value) setEmail(emailRef.current.value);
     if (passwordRef.current?.value) setPassword(passwordRef.current.value);
@@ -93,46 +95,104 @@ export function SignInCard({
         ) : null}
         <label className="auth-lab">
           <span>{t('email')}</span>
-          <input
-            ref={emailRef}
-            type="email"
-            autoComplete="username"
-            required
-            aria-invalid={!!fieldErrors.email}
-            aria-describedby={fieldErrors.email ? 'signin-email-error' : undefined}
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setFieldErrors((f) => ({ ...f, email: undefined }));
-            }}
-          />
+          <span className="vv-input-wrap">
+            <svg
+              width="18"
+              height="18"
+              className="vv-ico"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="3" y="5.5" width="18" height="13" rx="2" />
+              <path d="m3.5 7 8.5 6 8.5-6" />
+            </svg>
+            <input
+              ref={emailRef}
+              type="email"
+              autoComplete="username"
+              required
+              aria-invalid={!!fieldErrors.email}
+              aria-describedby={fieldErrors.email ? 'signin-email-error' : undefined}
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setFieldErrors((f) => ({ ...f, email: undefined }));
+              }}
+            />
+          </span>
           {fieldErrors.email ? (
-            <span className="auth-field-error" id="signin-email-error" role="alert">
-              {fieldErrors.email}
-            </span>
+            <FieldError id="signin-email-error">{fieldErrors.email}</FieldError>
           ) : null}
         </label>
         <label className="auth-lab">
           <span>{t('password')}</span>
-          <input
-            ref={passwordRef}
-            type="password"
-            autoComplete="current-password"
-            required
-            aria-invalid={!!fieldErrors.password}
-            aria-describedby={fieldErrors.password ? 'signin-password-error' : undefined}
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              setFieldErrors((f) => ({ ...f, password: undefined }));
-            }}
-          />
+          <span className="vv-input-wrap">
+            <svg
+              width="18"
+              height="18"
+              className="vv-ico"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="4.5" y="10.5" width="15" height="9.5" rx="2" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            </svg>
+            <input
+              ref={passwordRef}
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              required
+              aria-invalid={!!fieldErrors.password}
+              aria-describedby={fieldErrors.password ? 'signin-password-error' : undefined}
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setFieldErrors((f) => ({ ...f, password: undefined }));
+              }}
+            />
+            <button
+              type="button"
+              className="vv-eye"
+              aria-pressed={showPassword}
+              aria-label={showPassword ? v('visualHidePassword') : v('visualShowPassword')}
+              onClick={() => setShowPassword((x) => !x)}
+            >
+              <svg
+                width="18"
+                height="18"
+                className="vv-ico"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </span>
           {fieldErrors.password ? (
-            <span className="auth-field-error" id="signin-password-error" role="alert">
-              {fieldErrors.password}
-            </span>
+            <FieldError id="signin-password-error">{fieldErrors.password}</FieldError>
           ) : null}
         </label>
+        <p className="vv-forgot-row">
+          <Link href={`/${locale}/recovery`}>{v('visualForgotPassword')}</Link>
+        </p>
         <button type="submit" className="btn primary" disabled={busy || !hydrated}>
           {busy ? t('signingIn') : t('submit')}
         </button>

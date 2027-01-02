@@ -79,6 +79,9 @@ export async function communityLabels(locale: string) {
     'communityVisibilityPublic',
     'communityNewPost',
     'communityPhotoOptional',
+    'visualCommunityLockedComposer',
+    'visualLockedBadge',
+    'visualLockedNote',
   ] as const;
   for (const k of optionalKeys) {
     if (v.has(k as never)) labels[k] = v(k as never);

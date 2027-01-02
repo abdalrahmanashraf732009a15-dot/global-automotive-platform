@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { onSessionLost } from '@/components/session-state';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
 
 /**
  * واجهة إدارة قطع — the parts admin queue.
@@ -140,6 +141,7 @@ export function PartsAdmin({
   const t = useTranslations('admin.parts' as never);
   const tc = useTranslations('admin.common' as never);
   const locale = useLocale();
+  const { requestConfirm, dialog: confirmDialog } = useConfirmDialog();
   const [status, setStatus] = useState('in_review');
   const [trust, setTrust] = useState('');
   const [search, setSearch] = useState('');
@@ -370,7 +372,7 @@ export function PartsAdmin({
           : 'dealerSuspendConfirmNamed') as never,
       { dealer: dealer.display_name } as never,
     );
-    if (!window.confirm(confirmText)) return;
+    if (!(await requestConfirm(confirmText))) return;
     setBusyDealer(dealer.id);
     setNotice(null);
     try {
@@ -393,12 +395,12 @@ export function PartsAdmin({
     const ref = uploadedPhotoRef(photo.url);
     if (!ref || busyPhoto) return;
     if (
-      !window.confirm(
+      !(await requestConfirm(
         t(
           'deletePhotoConfirmNamed' as never,
           { offer: offer.market_name, dealer: offer.dealer_name, kind: photo.kind } as never,
         ),
-      )
+      ))
     )
       return;
     setBusyPhoto(photo.url);
@@ -1044,6 +1046,7 @@ export function PartsAdmin({
           </div>
         ) : null}
       </Modal>
+      {confirmDialog}
     </>
   );
 }

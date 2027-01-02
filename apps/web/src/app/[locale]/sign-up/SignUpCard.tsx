@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { safeNext } from '@/lib/auth-next';
 import { announceSessionChanged } from '@/components/session-state';
+import { FieldError, LockIcon } from '@/components/ApprovedVisual';
 
 /** The card half of the sign-up screen: a real form against
  *  /api/auth/register. Sign-up only — signing in to an existing account is
@@ -48,6 +49,7 @@ export function SignUpCard({
      LoginForm pattern — and adopt anything typed or autofilled before
      hydration instead of resetting it. */
   const [hydrated, setHydrated] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   useEffect(() => {
     if (nameRef.current?.value) setFullName(nameRef.current.value);
     if (emailRef.current?.value) setEmail(emailRef.current.value);
@@ -116,9 +118,56 @@ export function SignUpCard({
     return (
       <>
         <div className="auth-closed">
-          <h3>{t('closedTitle')}</h3>
+          <h3>
+            <LockIcon /> {t('closedTitle')}
+          </h3>
           <p>{t('closedBody')}</p>
         </div>
+        <form
+          className="auth-form vv-disabled-form"
+          aria-disabled="true"
+          onSubmit={(e) => e.preventDefault()}
+        >
+          <fieldset disabled>
+            <label className="auth-lab">
+              <span>{t('fullName')}</span>
+              <input type="text" autoComplete="name" />
+            </label>
+            <label className="auth-lab">
+              <span>{t('email')}</span>
+              <span className="vv-input-wrap">
+                <svg
+                  width="18"
+                  height="18"
+                  className="vv-ico"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="3" y="5.5" width="18" height="13" rx="2" />
+                  <path d="m3.5 7 8.5 6 8.5-6" />
+                </svg>
+                <input type="email" autoComplete="email" />
+              </span>
+            </label>
+            <label className="auth-lab">
+              <span>{t('password')}</span>
+              <input type="password" autoComplete="new-password" />
+            </label>
+            <label className="auth-lab">
+              <span>{t('confirmPassword')}</span>
+              <input type="password" autoComplete="new-password" />
+            </label>
+            <button type="submit" className="btn primary">
+              {t('createAccount')}
+            </button>
+          </fieldset>
+        </form>
         <p className="auth-note">
           {v('authHaveAccount')} <Link href={`/${locale}/sign-in`}>{v('authLogin')}</Link>
         </p>
@@ -167,34 +216,71 @@ export function SignUpCard({
             }}
           />
           {fieldErrors.email ? (
-            <span className="auth-field-error" id="signup-email-error" role="alert">
-              {fieldErrors.email}
-            </span>
+            <FieldError id="signup-email-error">{fieldErrors.email}</FieldError>
           ) : null}
         </label>
         <label className="auth-lab">
           <span>
             {t('password')} — {t('passwordHint')}
           </span>
-          <input
-            ref={passwordRef}
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={10}
-            maxLength={128}
-            aria-invalid={!!fieldErrors.password}
-            aria-describedby={fieldErrors.password ? 'signup-password-error' : undefined}
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              setFieldErrors((f) => ({ ...f, password: undefined }));
-            }}
-          />
+          <span className="vv-input-wrap">
+            <svg
+              width="18"
+              height="18"
+              className="vv-ico"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="4.5" y="10.5" width="15" height="9.5" rx="2" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            </svg>
+            <input
+              ref={passwordRef}
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
+              required
+              minLength={10}
+              maxLength={128}
+              aria-invalid={!!fieldErrors.password}
+              aria-describedby={fieldErrors.password ? 'signup-password-error' : undefined}
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setFieldErrors((f) => ({ ...f, password: undefined }));
+              }}
+            />
+            <button
+              type="button"
+              className="vv-eye"
+              aria-pressed={showPassword}
+              aria-label={showPassword ? v('visualHidePassword') : v('visualShowPassword')}
+              onClick={() => setShowPassword((x) => !x)}
+            >
+              <svg
+                width="18"
+                height="18"
+                className="vv-ico"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </span>
           {fieldErrors.password ? (
-            <span className="auth-field-error" id="signup-password-error" role="alert">
-              {fieldErrors.password}
-            </span>
+            <FieldError id="signup-password-error">{fieldErrors.password}</FieldError>
           ) : null}
         </label>
         <label className="auth-lab">
@@ -215,9 +301,7 @@ export function SignUpCard({
             }}
           />
           {fieldErrors.confirm ? (
-            <span className="auth-field-error" id="signup-confirm-error" role="alert">
-              {fieldErrors.confirm}
-            </span>
+            <FieldError id="signup-confirm-error">{fieldErrors.confirm}</FieldError>
           ) : null}
         </label>
         <label className="auth-remember">
@@ -238,9 +322,7 @@ export function SignUpCard({
           </span>
         </label>
         {fieldErrors.agree ? (
-          <span className="auth-field-error" id="signup-agree-error" role="alert">
-            {fieldErrors.agree}
-          </span>
+          <FieldError id="signup-agree-error">{fieldErrors.agree}</FieldError>
         ) : null}
         <button type="submit" className="btn primary" disabled={busy || !hydrated}>
           {busy ? t('creating') : t('createAccount')}

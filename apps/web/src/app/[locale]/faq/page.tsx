@@ -25,6 +25,8 @@ export default async function Faq({ params }: { params: Promise<{ locale: string
   const t = await getTranslations({ locale, namespace: 'pages.faq' as never });
   return (
     <ContentPage
+      locale={locale}
+      accordion
       title={t('title' as never)}
       lead={t('lead' as never)}
       sections={t.raw('sections' as never) as { h: string; p: string }[]}

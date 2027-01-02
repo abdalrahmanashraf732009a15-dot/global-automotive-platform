@@ -12,6 +12,6 @@ import type { ReactNode } from 'react';
 export function FooterGate({ detailed, minimal }: { detailed: ReactNode; minimal: ReactNode }) {
   const pathname = usePathname() ?? '';
   if (/\/studio(\/|$)/.test(pathname)) return null;
-  if (/\/(sign-in|sign-up|login)(\/|$)/.test(pathname)) return <>{minimal}</>;
+  if (/\/(sign-in|sign-up|login|recovery)(\/|$)/.test(pathname)) return <>{minimal}</>;
   return <>{detailed}</>;
 }

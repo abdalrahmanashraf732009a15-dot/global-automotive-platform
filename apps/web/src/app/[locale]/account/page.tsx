@@ -6,6 +6,7 @@ import { MyPenalties } from '@/components/MyPenalties';
 import { AccountSessionActions } from '@/components/AccountSessionActions';
 import { AccountProfile } from '@/components/AccountProfile';
 import { publicRegistrationOpen, surfaceOpen } from '@/lib/surface-flags';
+import { LockIcon, PageHero } from '@/components/ApprovedVisual';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -99,11 +100,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <span aria-hidden="true">/</span>
         <span>{t('title')}</span>
       </p>
-      <h1>{t('title')}</h1>
-      <p className="lead">{t('lead')}</p>
+      <PageHero title={t('title')} lead={t('lead')} />
 
-      <div className="sect">
-        <aside className="sect-rail" aria-label={t('railTitle')}>
+      <div className="sect vv-shell-layout">
+        <aside className="sect-rail vv-side-card" aria-label={t('railTitle')}>
           <h2>{t('railTitle')}</h2>
           {groups.map((g) => (
             <div className="sect-group" key={g.title}>
@@ -112,9 +112,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 {g.items.map((i, idx) => (
                   <li key={i}>
                     {sectionHrefs[idx] && (profileOpen || idx === 1) ? (
-                      <a href={sectionHrefs[idx]}>{i}</a>
+                      <a className="vv-side-link" href={sectionHrefs[idx]}>
+                        {i}
+                      </a>
                     ) : (
-                      i
+                      <span className="vv-side-link" aria-disabled="true">
+                        {i} <LockIcon />
+                      </span>
                     )}
                   </li>
                 ))}

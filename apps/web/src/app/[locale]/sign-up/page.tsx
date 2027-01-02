@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BrandMark } from '@/components/BrandMark';
 import { SignUpCard } from './SignUpCard';
+import { AuthPanelArt } from '@/components/ApprovedVisual';
 import { publicRegistrationOpen } from '@/lib/surface-flags';
 
 export function generateStaticParams() {
@@ -43,6 +44,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <main className="auth">
       <aside className="auth-brand">
+        <AuthPanelArt />
         <span className="auth-mark">
           <BrandMark />
         </span>

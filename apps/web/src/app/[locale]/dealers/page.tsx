@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { DealersBrowser } from '@/components/DealersBrowser';
 import { DealerFlow } from '@/components/DealerFlow';
 import { APPROVED_DEALERS } from '@/lib/dealers';
 import { FEATURES } from '@/lib/features';
+import { LockedSurface, PageHero } from '@/components/ApprovedVisual';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -42,13 +42,43 @@ export async function generateMetadata({
  * FEATURES.DEALERS on cannot publish an unapproved dealer count.
  */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
-  /* Hidden, not deleted (order 060 WP57): with FEATURES.DEALERS off the address
-     answers 404, the dealer records and both components stay in the build for the
-     phase that turns it back on, and no link points here. */
-  if (!FEATURES.DEALERS) notFound();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.dealers');
+  const v = await getTranslations('vision');
+  /* Locked by decision, not a generic 404: the approved frame is drawn
+     disabled with no dealer data at all until approved dealers publish. */
+  if (!FEATURES.DEALERS) {
+    return (
+      <PageShell>
+        <nav className="crumbs" aria-label={t('crumb')}>
+          <Link href={`/${locale}`}>{t('crumbHome')}</Link>
+          <span aria-hidden="true">/</span>
+          <span>{t('crumb')}</span>
+        </nav>
+        <LockedSurface
+          locale={locale}
+          title={t('title')}
+          lead={t('lead')}
+          body={v('visualDealersLockedBody')}
+          badge={v('visualLockedBadge')}
+          note={v('visualLockedNote')}
+          tabs={[v('visualDealersTab'), v('visualWorkshopsTab')]}
+          cards={[t('title'), t('search'), t('city')]}
+          actions={
+            <>
+              <Link className="btn primary" href={`/${locale}/cars`}>
+                {v('visualBrowseCars')}
+              </Link>
+              <Link className="btn ghost" href={`/${locale}/parts`}>
+                {v('visualBrowseParts')}
+              </Link>
+            </>
+          }
+        />
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
@@ -58,8 +88,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <span>{t('crumb')}</span>
       </nav>
 
-      <h1>{t('title')}</h1>
-      <p className="lead">{t('lead')}</p>
+      <PageHero title={t('title')} lead={t('lead')} />
 
       <DealersBrowser dealers={APPROVED_DEALERS} />
 

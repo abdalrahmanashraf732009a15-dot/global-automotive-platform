@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { PageHero } from '@/components/ApprovedVisual';
 import { MyPartOffers } from '@/components/MyPartOffers';
 
 export const dynamic = 'force-dynamic';
@@ -27,8 +28,7 @@ export default async function MyOffersPage({ params }: { params: Promise<{ local
   const t = await getTranslations({ locale, namespace: 'partsMarket' });
   return (
     <PageShell>
-      <h1>{t('myOffers')}</h1>
-      <p className="lead">{t('myOffersLead')}</p>
+      <PageHero title={t('myOffers')} lead={t('myOffersLead')} />
       <p>
         <Link className="btn primary" href={`/${locale}/parts/sell`}>
           {t('sellNewPart')}

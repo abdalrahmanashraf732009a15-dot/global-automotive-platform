@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { WorkshopsBrowser } from '@/components/WorkshopsBrowser';
+import { LockIcon, PageHero } from '@/components/ApprovedVisual';
 import { FEATURES } from '@/lib/features';
 import { BRANDS, SERVICE_CATEGORIES, WORKSHOPS, citiesOf } from '@/lib/workshops';
 import { canonicalWorkshopPageQuery, parseWorkshopFilters } from '@/lib/workshop-filters';
@@ -65,6 +66,7 @@ export default async function Page({
   });
   setRequestLocale(locale);
   const t = await getTranslations('pages.workshops');
+  const v = await getTranslations('vision');
 
   return (
     <PageShell>
@@ -74,8 +76,22 @@ export default async function Page({
         <span>{t('crumb')}</span>
       </nav>
 
-      <h1>{t('title')}</h1>
-      <p className="lead">{t('lead')}</p>
+      <PageHero title={t('title')} lead={t('lead')} />
+      <div className="vv-tabs" role="tablist" aria-label={t('title')}>
+        <span className="vv-tab is-on" role="tab" aria-selected="true">
+          {v('visualWorkshopsTab')}
+        </span>
+        <button
+          type="button"
+          className="vv-tab"
+          role="tab"
+          aria-selected="false"
+          disabled
+          aria-disabled="true"
+        >
+          <LockIcon /> {v('visualDealersTab')} · {v('visualLockedBadge')}
+        </button>
+      </div>
 
       <WorkshopsBrowser workshops={WORKSHOPS} initial={initial} />
     </PageShell>

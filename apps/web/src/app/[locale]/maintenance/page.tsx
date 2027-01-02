@@ -33,27 +33,34 @@ export default async function Maintenance({ params }: { params: Promise<{ locale
   const currentLocale = await getLocale();
   return (
     <PageShell>
-      <StateBlock
-        headingLevel={1}
-        kind="unavailable"
-        title={t('maintenanceTitle')}
-        body={t('maintenanceBody')}
-        actions={
-          <>
-            {/* Retry goes home, not back to this page: once maintenance ends
+      <div className="vv-state-wrap">
+        <div className="vv-state-art" aria-hidden="true">
+          <span className="vv-hero-ring" />
+          <span className="vv-hero-ring vv-hero-ring-2" />
+          <span className="vv-hero-road" />
+        </div>
+        <StateBlock
+          headingLevel={1}
+          kind="unavailable"
+          title={t('maintenanceTitle')}
+          body={t('maintenanceBody')}
+          actions={
+            <>
+              {/* Retry goes home, not back to this page: once maintenance ends
                 a self-link would trap the visitor on the maintenance state. */}
-            <Link className="btn primary" href={`/${currentLocale}`}>
-              {t('home')}
-            </Link>
-            {FEATURES.CONTACT ? (
-              <Link className="btn ghost" href={`/${currentLocale}/contact`}>
-                {t('contact')}
+              <Link className="btn primary" href={`/${currentLocale}`}>
+                {t('home')}
               </Link>
-            ) : null}
-          </>
-        }
-        hint={t('maintenanceHint')}
-      />
+              {FEATURES.CONTACT ? (
+                <Link className="btn ghost" href={`/${currentLocale}/contact`}>
+                  {t('contact')}
+                </Link>
+              ) : null}
+            </>
+          }
+          hint={t('maintenanceHint')}
+        />
+      </div>
     </PageShell>
   );
 }

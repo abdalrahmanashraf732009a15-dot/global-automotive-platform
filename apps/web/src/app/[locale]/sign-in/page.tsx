@@ -3,9 +3,8 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BrandMark } from '@/components/BrandMark';
 import { SignInCard } from './SignInCard';
+import { AuthPanelArt } from '@/components/ApprovedVisual';
 import { publicRegistrationOpen } from '@/lib/surface-flags';
-import workshops from '@/data/workshops.json';
-import { FEATURES } from '@/lib/features';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -38,11 +37,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations('pages.signIn');
   const f = await getTranslations('footer');
 
-  const workshopCount = Array.isArray(workshops) ? workshops.length : 0;
-
   return (
     <main className="auth">
       <aside className="auth-brand">
+        <AuthPanelArt />
         <span className="auth-mark">
           <BrandMark />
         </span>
@@ -54,14 +52,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <em>{t('panelLine2')}</em>
         </h1>
         <p className="auth-lede">{t('panelLede')}</p>
-        {FEATURES.WORKSHOPS ? (
-          <ul className="auth-stats">
-            <li>
-              <b dir="ltr">{workshopCount.toLocaleString('en-US')}</b>
-              <span>{t('statWorkshops')}</span>
-            </li>
-          </ul>
-        ) : null}
       </aside>
 
       <section className="auth-card" aria-labelledby="signin-title">

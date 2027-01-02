@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
-import { StateBlock } from '@/components/StateBlock';
 import { GarageBoard } from '@/components/GarageBoard';
+import { LockedSurface, PageHero } from '@/components/ApprovedVisual';
 import { surfaceOpen } from '@/lib/surface-flags';
 import { garageAddId, garageAddQuery } from '@/lib/garage-link';
 
@@ -67,6 +67,7 @@ export default async function Page({
      message bundles; reading them from pages.garage rendered the key paths
      themselves (pages.garage.loading, …) instead of the words. */
   const boardT = await getTranslations('pages.garage.activity');
+  const v = await getTranslations('vision');
   const garageOpen = surfaceOpen('garage');
   const boardLabels = Object.fromEntries(
     [
@@ -152,10 +153,7 @@ export default async function Page({
         <span>{t('crumb')}</span>
       </nav>
 
-      <div className="sec-head">
-        <h1>{t('title')}</h1>
-        <p className="lead">{garageOpen ? t('lead') : t('leadClosed')}</p>
-      </div>
+      {garageOpen ? <PageHero title={t('title')} lead={t('lead')} /> : null}
 
       {garageOpen ? (
         <GarageBoard
@@ -166,10 +164,15 @@ export default async function Page({
           initialTab={query.tab === 'saved' ? 'saved' : 'all'}
         />
       ) : (
-        <StateBlock
-          kind="empty"
+        <LockedSurface
+          locale={locale}
+          heading={t('title')}
           title={activity.closedTitle}
           body={activity.closedBody}
+          badge={v('visualLockedBadge')}
+          note={v('visualLockedNote')}
+          tabs={[boardT('tabAll'), boardT('tabCars'), boardT('tabBuilds'), boardT('tabSaved')]}
+          cards={[boardT('statVehicles'), boardT('statBuilds'), boardT('statFavorites')]}
           actions={
             <>
               <Link className="btn primary" href={`/${locale}/cars`}>

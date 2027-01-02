@@ -6,6 +6,7 @@ import PageShell from '@/components/PageShell';
 import { CommunityFeed } from '@/components/CommunityFeed';
 import { communityLabels } from '@/components/community-labels';
 import { publicRegistrationOpen, surfaceOpen } from '@/lib/surface-flags';
+import { PageHero } from '@/components/ApprovedVisual';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -49,12 +50,18 @@ export default async function CommunityPostPage({
         <span aria-hidden="true">/</span>
         <span>{v('communityPostTitle')}</span>
       </p>
-      <h1>
-        VISION <span className="accent">{v('communityPostTitle')}</span>
-      </h1>
-      <p>
-        <Link href={`/${locale}/community`}>{v('communityBackToCommunity')}</Link>
-      </p>
+      <PageHero
+        title={
+          <>
+            VISION <span className="accent">{v('communityPostTitle')}</span>
+          </>
+        }
+        actions={
+          <Link className="btn ghost" href={`/${locale}/community`}>
+            {v('communityBackToCommunity')}
+          </Link>
+        }
+      />
       <CommunityFeed
         labels={labels}
         locale={locale}

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { listCatalogueFacets } from '@/lib/api';
 import { BrandMark } from '@/components/BrandMark';
 import { LoginForm } from './LoginForm';
+import { AuthPanelArt } from '@/components/ApprovedVisual';
 
 // Session-gated: never prerender this route at build time.
 export const dynamic = 'force-dynamic';
@@ -37,26 +37,10 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations({ locale, namespace: 'admin.login' as never });
   const t2 = await getTranslations({ locale, namespace: 'footer' });
 
-  let models = 0;
-  let makes = 0;
-  /* Both numbers come from the catalogue's own facets, computed over every vehicle,
-     and both are distinct values of the thing the label names. The model count used to
-     be the vehicle list's `total`, which counts configurations - a different unit from
-     the label - and the make count was counted from one page of that list, which is a
-     handful of rows in catalogue order: a page that held one marque printed "1 makes"
-     beside a whole catalogue. One source, one unit, both locales. */
-  try {
-    const facets = await listCatalogueFacets();
-    models = facets.models.length;
-    makes = facets.makes.length;
-  } catch {
-    models = 0;
-    makes = 0;
-  }
-
   return (
     <main className="auth">
       <aside className="auth-brand">
+        <AuthPanelArt />
         <span className="auth-mark">
           <BrandMark />
         </span>
@@ -68,18 +52,6 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
           <span>{t('heroLine1' as never)}</span> <em>{t('heroLine2' as never)}</em>
         </h1>
         <p className="auth-lede">{t('heroLede' as never)}</p>
-        {models ? (
-          <ul className="auth-stats">
-            <li>
-              <b dir="ltr">{models.toLocaleString('en-US')}</b>
-              <span>{t('statModels' as never)}</span>
-            </li>
-            <li>
-              <b dir="ltr">{makes.toLocaleString('en-US')}</b>
-              <span>{t('statMakes' as never)}</span>
-            </li>
-          </ul>
-        ) : null}
       </aside>
 
       <section className="auth-card" aria-labelledby="auth-title">

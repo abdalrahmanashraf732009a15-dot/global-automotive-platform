@@ -32,23 +32,25 @@ export default function RouteError({
 
   return (
     <div className="wrap page">
-      <StateBlock
-        headingLevel={1}
-        kind="error"
-        title={t('errorTitle')}
-        body={t('errorBody')}
-        hint={t('errorHint')}
-        actions={
-          <>
-            <button type="button" className="btn primary" onClick={() => reset()}>
-              {t('retry')}
-            </button>
-            <Link className="btn ghost" href={`/${locale}`}>
-              {t('home')}
-            </Link>
-          </>
-        }
-      />
+      <div className="vv-state-wrap">
+        <StateBlock
+          headingLevel={1}
+          kind="error"
+          title={t('errorTitle')}
+          body={t('errorBody')}
+          hint={t('errorHint')}
+          actions={
+            <>
+              <button type="button" className="btn primary" onClick={() => reset()}>
+                {t('retry')}
+              </button>
+              <Link className="btn ghost" href={`/${locale}`}>
+                {t('home')}
+              </Link>
+            </>
+          }
+        />
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import raw from '@/data/workshops.json';
 import { canonicalCity } from './workshop-place';
 
-export { canonicalCity, phoneHref } from './workshop-place';
+export { canonicalCity, phoneHref, placeLabel, placeSearchTerms } from './workshop-place';
 
 /**
  * The workshop directory's records, mapped from the collected official locator

@@ -6,7 +6,7 @@ import PageShell from '@/components/PageShell';
 import { CopyTextButton } from '@/components/CopyTextButton';
 import { ShareButton } from '@/components/ShareButton';
 import { FEATURES } from '@/lib/features';
-import { WORKSHOPS, phoneHref, relatedWorkshops, workshopById } from '@/lib/workshops';
+import { WORKSHOPS, phoneHref, placeLabel, relatedWorkshops, workshopById } from '@/lib/workshops';
 
 /**
  * Workshop detail (approved design 06).
@@ -58,7 +58,13 @@ export default async function Page({
       ? countryNames(workshop.countryCode)
       : workshop.countryCode
     : '';
-  const address = [workshop.street, workshop.district, workshop.city, workshop.postalCode, country]
+  const address = [
+    workshop.street,
+    workshop.district,
+    placeLabel(workshop.city, locale),
+    workshop.postalCode,
+    country,
+  ]
     .filter(Boolean)
     .join(', ');
   const related = relatedWorkshops(workshop);
@@ -240,7 +246,7 @@ export default async function Page({
                     ) : null}
                     <h3 dir="auto">{w.name}</h3>
                     <p className="ws-card-place" dir="auto">
-                      {[w.district, w.city].filter(Boolean).join(', ')}
+                      {[w.district, placeLabel(w.city, locale)].filter(Boolean).join(', ')}
                     </p>
                     {w.services.length ? (
                       <p className="ws-card-tags">

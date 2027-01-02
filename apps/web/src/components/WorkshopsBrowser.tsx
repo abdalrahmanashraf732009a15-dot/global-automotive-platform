@@ -12,6 +12,8 @@ import {
   SERVICE_CATEGORIES,
   citiesOf,
   phoneHref,
+  placeLabel,
+  placeSearchTerms,
   type Workshop,
 } from '@/lib/workshops';
 import {
@@ -185,7 +187,7 @@ export function WorkshopsBrowser({
           w.name,
           w.nameAr ?? '',
           w.brand,
-          w.city ?? '',
+          ...placeSearchTerms(w.city),
           w.district ?? '',
           w.street ?? '',
           ...w.servicesStated,
@@ -244,7 +246,7 @@ export function WorkshopsBrowser({
             <option value="">{t('anyCity')}</option>
             {cities.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {placeLabel(c, locale)}
               </option>
             ))}
           </select>
@@ -398,7 +400,11 @@ export function WorkshopsBrowser({
                       ) : null}
                       <h3 dir="auto">{locale === 'ar' && w.nameAr ? w.nameAr : w.name}</h3>
                       <p className="ws-card-place" dir="auto">
-                        {[w.district, w.city, w.countryCode ? countryName(w.countryCode) : '']
+                        {[
+                          w.district,
+                          placeLabel(w.city, locale),
+                          w.countryCode ? countryName(w.countryCode) : '',
+                        ]
                           .filter(Boolean)
                           .join(', ')}
                       </p>

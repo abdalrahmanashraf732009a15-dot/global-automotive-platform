@@ -89,13 +89,36 @@ test('the console forms gate every sensitive submit behind disclosure + tick', (
   // review (approve+reject share one mapped gate), bulk, manufacturers, images, 3D
   assert.equal(sections.match(/<ConfirmGate/g)?.length, 5);
   assert.equal(sections.match(/<ConfirmTick/g)?.length, 5);
+  /* Batch7: every gate names its exact action, target and consequence —
+     per-direction title/body/tick keys with the row interpolated, never
+     the generic common.confirm tick or a shared confirmTitle/Body. */
   for (const key of [
-    'review.${action}Title',
-    'manufacturers.confirmTitle',
-    'images.confirmTitle',
-    'models3d.confirmTitle',
+    'review.${action}ConfirmTitle',
+    'review.${action}ConfirmBody',
+    'review.${action}ConfirmTick',
+    'bulk.confirmTitle',
+    'bulk.confirmBody',
+    'bulk.confirmTick',
+    "manufacturers.${row.is_active ? 'deactivate' : 'activate'}ConfirmTitle",
+    "manufacturers.${row.is_active ? 'deactivate' : 'activate'}ConfirmBody",
+    "manufacturers.${row.is_active ? 'deactivate' : 'activate'}ConfirmTick",
+    "images.${shown ? 'hide' : 'show'}ConfirmTitle",
+    "images.${shown ? 'hide' : 'show'}ConfirmBody",
+    "images.${shown ? 'hide' : 'show'}ConfirmTick",
+    "models3d.${published ? 'archive' : 'publish'}ConfirmTitle",
+    "models3d.${published ? 'archive' : 'publish'}ConfirmBody",
+    "models3d.${published ? 'archive' : 'publish'}ConfirmTick",
   ]) {
     assert.ok(sections.includes(key), `confirmation copy used: ${key}`);
+  }
+  assert.doesNotMatch(sections, /common\.confirm/, 'no generic confirm tick left');
+  assert.doesNotMatch(
+    sections,
+    /(manufacturers|images|models3d)\.confirm(Title|Body)'/,
+    'no shared generic title/body left',
+  );
+  for (const param of ['target: row.label ?? row.id', 'name: row.name', 'version: row.version']) {
+    assert.ok(sections.includes(param), `target interpolated: ${param}`);
   }
 });
 
@@ -138,4 +161,93 @@ test('account rail anchors exist exactly once and all four items link', () => {
   }
   assert.ok(page.includes("'#account-session'"));
   assert.match(page, /profileOpen \|\| idx === 1/, 'closed surface: session link only');
+});
+
+test('client confirm dialogs name the exact action, target and consequence (batch7)', () => {
+  const users = read('../src/app/[locale]/admin/users/UsersAdmin.tsx');
+  for (const key of [
+    'confirmRolesTitle',
+    'confirmRolesBody',
+    'confirmRolesButton',
+    'confirmRevokeTitle',
+    'confirmRevokeBody',
+    'confirmRevokeButton',
+  ]) {
+    assert.ok(users.includes(key), `users confirmation copy: ${key}`);
+  }
+  assert.match(users, /from: savedRoles\.join/, 'roles change reads from -> to');
+  assert.match(users, /sessions: pending\.sessions/, 'revoke names the session count');
+
+  const penalties = read('../src/app/[locale]/admin/penalties/PenaltiesAdmin.tsx');
+  for (const key of [
+    'issueConfirmTitle',
+    'issueConfirmBody',
+    'issueConfirmButton',
+    'revokeConfirmTitle',
+    'revokeConfirmBody',
+    'revokeConfirmButton',
+  ]) {
+    assert.ok(penalties.includes(key), `penalties confirmation copy: ${key}`);
+  }
+  assert.doesNotMatch(penalties, /t\('confirm' as never\)/, 'no generic confirm button left');
+
+  const moderation = read('../src/app/[locale]/admin/moderation/ModerationAdmin.tsx');
+  for (const key of ['confirmItemButton', 'confirmReportButton', 'confirmReport']) {
+    assert.ok(moderation.includes(key), `moderation confirmation copy: ${key}`);
+  }
+  assert.doesNotMatch(moderation, /t\('confirm' as never\)/, 'no generic confirm button left');
+
+  const offerReports = read('../src/app/[locale]/admin/moderation/OfferReportsAdmin.tsx');
+  for (const key of [
+    'offerReports.confirmResolvedBody',
+    'offerReports.confirmResolvedSuspendBody',
+    'offerReports.confirmDismissedBody',
+    'offerReports.confirmResolvedSuspendButton',
+  ]) {
+    assert.ok(offerReports.includes(key), `offer-report confirmation copy: ${key}`);
+  }
+  assert.doesNotMatch(offerReports, /t\('confirm' as never\)/, 'no generic confirm button left');
+
+  const parts = read('../src/app/[locale]/admin/parts/PartsAdmin.tsx');
+  for (const key of [
+    'confirmApproveBody',
+    'confirmRejectBody',
+    'confirmSuspendBody',
+    'confirmApproveButton',
+    'dealerApproveConfirmNamed',
+    'dealerSuspendConfirmNamed',
+    'dealerReinstateConfirmNamed',
+    'deletePhotoConfirmNamed',
+  ]) {
+    assert.ok(parts.includes(key), `parts confirmation copy: ${key}`);
+  }
+  assert.match(parts, /dealer: dealer\.display_name/, 'dealer confirm names the dealer');
+  assert.doesNotMatch(parts, /t\('confirm' as never\)/, 'no generic confirm button left');
+});
+
+test('studio refusals name their cause: save limit, snapshot too large, build-save failure', () => {
+  const approved = read('../src/components/StudioApproved.tsx');
+  assert.match(approved, /plan\.reason === 'count'/, 'count cap told apart from size cap');
+  for (const label of [
+    'studioSaveLimitReached',
+    'studioSaveListTooLarge',
+    'studioSnapshotTooLarge',
+    'studioBuildSaveFailed',
+  ]) {
+    assert.ok(approved.includes(label), `approved studio notice: ${label}`);
+  }
+  assert.match(approved, /detail\?\.error === 'snapshot-too-large'/);
+  assert.match(approved, /MAX_SAVED_DESIGNS/, 'limit notice carries the real cap');
+
+  const configurator = read('../src/components/studio/StudioConfigurator.tsx');
+  assert.match(
+    configurator,
+    /list\.length >= MAX_SAVED_TOKENS && !list\.includes\(token\)/,
+    'build save refuses at the cap instead of evicting the oldest',
+  );
+  for (const label of ['limitReached', 'saveFailed', 'tooLarge']) {
+    assert.ok(configurator.includes(label), `build studio notice: ${label}`);
+  }
+  const share = read('../src/components/studio/StudioShare.tsx');
+  assert.match(share, /data-save-notice/, 'refused build save is shown, not silent');
 });

@@ -448,7 +448,14 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
       <Modal
         closeLabel={tc('close' as never)}
         open={!!pendingIssue}
-        title={t('issueTitle' as never)}
+        title={
+          pendingIssue
+            ? t(
+                'issueConfirmTitle' as never,
+                { level: t(`level.${pendingIssue.level}` as never) } as never,
+              )
+            : t('issueTitle' as never)
+        }
         onClose={() => {
           if (!issuing) setPendingIssue(null);
         }}
@@ -470,9 +477,27 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
                 : penaltyEffectiveDays(pendingIssue)}
             </p>
             <p className="admin-hint">{t(`levelEffect.${pendingIssue.level}` as never)}</p>
+            <p>
+              {t(
+                'issueConfirmBody' as never,
+                {
+                  level: t(`level.${pendingIssue.level}` as never),
+                  userId: pendingIssue.userId,
+                  duration:
+                    penaltyEffectiveDays(pendingIssue) === null
+                      ? t('permanent' as never)
+                      : String(penaltyEffectiveDays(pendingIssue)),
+                } as never,
+              )}
+            </p>
             <div className="admin-actions">
               <Button onClick={() => void issue()} disabled={issuing}>
-                {issuing ? t('issuing' as never) : t('confirm' as never)}
+                {issuing
+                  ? t('issuing' as never)
+                  : t(
+                      'issueConfirmButton' as never,
+                      { level: t(`level.${pendingIssue.level}` as never) } as never,
+                    )}
               </Button>
               <Button
                 variant="secondary"
@@ -491,7 +516,14 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
       <Modal
         closeLabel={tc('close' as never)}
         open={!!revoking}
-        title={t('revokeTitle' as never)}
+        title={
+          revoking
+            ? t(
+                'revokeConfirmTitle' as never,
+                { level: t(`level.${revoking.level}` as never) } as never,
+              )
+            : t('revokeTitle' as never)
+        }
         onClose={() => {
           if (!busy) setRevoking(null);
         }}
@@ -501,6 +533,16 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
             {revokeError ? <Alert tone="error">{revokeError}</Alert> : null}
             <p>
               {t(`level.${revoking.level}` as never)} — {revoking.reason}
+            </p>
+            <p>
+              {t(
+                'revokeConfirmBody' as never,
+                {
+                  level: t(`level.${revoking.level}` as never),
+                  userId: revoking.user_id,
+                  expires: revoking.expires_at ? fmt(revoking.expires_at) : t('permanent' as never),
+                } as never,
+              )}
             </p>
             <p>{t('reasonRequired' as never)}</p>
             <TextField
@@ -515,7 +557,10 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
                 onClick={() => void revoke()}
                 disabled={busy || !isValidRevokeReason(revokeReason)}
               >
-                {t('confirm' as never)}
+                {t(
+                  'revokeConfirmButton' as never,
+                  { level: t(`level.${revoking.level}` as never) } as never,
+                )}
               </Button>
               <Button
                 variant="secondary"

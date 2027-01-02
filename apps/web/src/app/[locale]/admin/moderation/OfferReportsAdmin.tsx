@@ -347,6 +347,16 @@ export function OfferReportsAdmin() {
               <strong>{action.report.market_name}</strong> · {action.report.dealer_name} —{' '}
               <span dir="auto">{action.report.reason}</span>
             </p>
+            <p>
+              {t(
+                (action.next === 'dismissed'
+                  ? 'offerReports.confirmDismissedBody'
+                  : suspendOffer
+                    ? 'offerReports.confirmResolvedSuspendBody'
+                    : 'offerReports.confirmResolvedBody') as never,
+                { offer: action.report.market_name, dealer: action.report.dealer_name } as never,
+              )}
+            </p>
             <p>{t('offerReports.commentOptional' as never)}</p>
             <label htmlFor="offer-report-resolution">
               {t('offerReports.resolutionComment' as never)}
@@ -379,7 +389,15 @@ export function OfferReportsAdmin() {
               <p>{t('offerReports.dismissNote' as never)}</p>
             )}
             <Button onClick={() => void apply()} disabled={busy}>
-              {busy ? t('offerReports.working' as never) : t('confirm' as never)}
+              {busy
+                ? t('offerReports.working' as never)
+                : t(
+                    (action.next === 'dismissed'
+                      ? 'offerReports.confirmDismissedButton'
+                      : suspendOffer
+                        ? 'offerReports.confirmResolvedSuspendButton'
+                        : 'offerReports.confirmResolvedButton') as never,
+                  )}
             </Button>
           </div>
         ) : null}

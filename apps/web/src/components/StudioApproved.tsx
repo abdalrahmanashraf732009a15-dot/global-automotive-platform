@@ -28,12 +28,31 @@ import {
 } from '@/lib/3d/studio-stage';
 import {
   DIALOG_FOCUSABLE_SELECTOR,
+  MAX_SAVED_DESIGNS,
   MAX_SAVED_RAW_CHARS,
+  MAX_SNAPSHOT_EDGE,
   isSnapshotDataUrlWithinCap,
   isSnapshotSizeWithinCap,
   nextTrapIndex,
   planSavedDesigns,
 } from '@/lib/3d/studio-limits';
+
+/* Specific save/snapshot notices (batch7): each refusal names its own
+   cause and what did not happen, instead of one generic failure. The
+   generic label stays as the fallback until the new vision keys are
+   wired into the page's label list, so a notice is never blank. */
+function saveLimitNotice(L: StudioLabels): string {
+  return (L.studioSaveLimitReached ?? L.studioSaveFailed).replace(
+    '{limit}',
+    String(MAX_SAVED_DESIGNS),
+  );
+}
+function snapshotTooLargeNotice(L: StudioLabels): string {
+  return (L.studioSnapshotTooLarge ?? L.studioSnapshotFailed).replace(
+    '{limit}',
+    String(MAX_SNAPSHOT_EDGE),
+  );
+}
 
 const SAVE_KEY = 'vision.studio.designs.v2';
 const FAVOURITE_KEY = 'vision.studio.favourite.v1';
@@ -323,24 +342,32 @@ export function StudioApproved({
          value past the parse ceiling is refused, never overwritten. */
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw && raw.length > MAX_SAVED_RAW_CHARS) {
-        setNotice(L.studioSaveFailed);
+        /* The stored list itself is past the readable ceiling: refuse
+           without overwriting it, and say that is why nothing saved. */
+        setNotice(L.studioSaveListTooLarge ?? L.studioSaveFailed);
         return;
       }
       const entry: SavedDesign = { model, savedAt: Date.now(), design };
       const plan = planSavedDesigns(parseSavedDesigns(raw), entry);
       if (!plan.ok) {
-        /* At the count/size cap: refuse and say the save did not happen;
-           older designs are never evicted silently to make room. The
-           visitor deletes one from the summary, then saves again. */
-        setNotice(L.studioSaveFailed);
+        /* At the count/size cap: refuse and say which cap stopped the
+           save; older designs are never evicted silently to make room.
+           The visitor deletes one from the summary, then saves again. */
+        setNotice(
+          plan.reason === 'count'
+            ? saveLimitNotice(L)
+            : (L.studioSaveListTooLarge ?? L.studioSaveFailed),
+        );
         return;
       }
       localStorage.setItem(SAVE_KEY, plan.serialized);
       setSaved(plan.list);
       setNotice(L.studioSaved);
     } catch {
-      /* A failed save must not read as a saved design. */
-      setNotice(L.studioSaveFailed);
+      /* The browser refused the write (storage unavailable or full):
+         this build was not saved, and the notice says so instead of
+         reading as a saved design. */
+      setNotice(L.studioBuildSaveFailed ?? L.studioSaveFailed);
     }
   }
 
@@ -406,9 +433,16 @@ export function StudioApproved({
       snapshotInFlight.current = false;
       const detail = (e as CustomEvent<{ dataUrl: string; error: string }>).detail;
       if (!detail?.dataUrl || !isSnapshotDataUrlWithinCap(detail.dataUrl)) {
-        /* Missing, failed, or past the snapshot size cap (studio-limits):
-           refused out loud, not downloaded. */
-        setNotice(L.studioSnapshotFailed);
+        /* Past the snapshot size cap (studio-limits) is its own message —
+           the picture rendered but was too large to hand over — while a
+           missing/failed render keeps the generic one. Either way the
+           refusal is out loud and nothing is downloaded. */
+        setNotice(
+          detail?.error === 'snapshot-too-large' ||
+            (detail?.dataUrl && !isSnapshotDataUrlWithinCap(detail.dataUrl))
+            ? snapshotTooLargeNotice(L)
+            : L.studioSnapshotFailed,
+        );
         return;
       }
       /* The canvas is transparent over the generated backdrop, so the
@@ -416,7 +450,7 @@ export function StudioApproved({
       const img = new Image();
       img.onload = () => {
         if (!isSnapshotSizeWithinCap(img.width, img.height)) {
-          setNotice(L.studioSnapshotFailed);
+          setNotice(snapshotTooLargeNotice(L));
           return;
         }
         const canvas = document.createElement('canvas');
@@ -443,7 +477,7 @@ export function StudioApproved({
         );
         const href = canvas.toDataURL('image/png');
         if (!isSnapshotDataUrlWithinCap(href)) {
-          setNotice(L.studioSnapshotFailed);
+          setNotice(snapshotTooLargeNotice(L));
           return;
         }
         const a = document.createElement('a');

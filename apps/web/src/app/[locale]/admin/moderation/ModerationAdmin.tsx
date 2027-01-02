@@ -745,6 +745,31 @@ export function ModerationAdmin() {
             )}
             <p>
               {action.kind === 'item'
+                ? t(
+                    `confirmItem${action.next[0].toUpperCase()}${action.next.slice(1)}Body` as never,
+                    {
+                      type:
+                        action.item.type === 'post'
+                          ? t('typePost' as never)
+                          : t('typeComment' as never),
+                      from: KNOWN_STATUSES.includes(action.item.status)
+                        ? t(`status.${action.item.status}` as never)
+                        : action.item.status,
+                    } as never,
+                  )
+                : t(
+                    `confirmReport${action.next === 'resolved' ? 'Resolved' : 'Dismissed'}Body` as never,
+                    {
+                      author: personLabel(
+                        action.report.post_author_name,
+                        action.report.post_author_handle,
+                        action.report.post_author_id,
+                      ),
+                    } as never,
+                  )}
+            </p>
+            <p>
+              {action.kind === 'item'
                 ? t('reasonRequired' as never)
                 : t('reportCommentOptional' as never)}
             </p>
@@ -760,7 +785,21 @@ export function ModerationAdmin() {
               onClick={() => void apply()}
               disabled={busy || (action.kind === 'item' && reason.trim().length < 3)}
             >
-              {t('confirm' as never)}
+              {action.kind === 'item'
+                ? t(
+                    'confirmItemButton' as never,
+                    {
+                      action: t(`action.${action.next}` as never),
+                      type:
+                        action.item.type === 'post'
+                          ? t('typePost' as never)
+                          : t('typeComment' as never),
+                    } as never,
+                  )
+                : t(
+                    'confirmReportButton' as never,
+                    { action: t(`reportAction.${action.next}` as never) } as never,
+                  )}
             </Button>
           </div>
         ) : null}

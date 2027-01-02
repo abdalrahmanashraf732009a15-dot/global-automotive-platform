@@ -303,8 +303,36 @@ export function UsersAdmin() {
               /* Confirmation step: the exact account and outcome, read
                  before anything is sent. Cancel returns to the detail
                  with nothing executed. */
-              <div role="alertdialog" aria-label={tc('confirm' as never)}>
-                <p dir="ltr">{pending.email}</p>
+              <div
+                role="alertdialog"
+                aria-label={
+                  pending.kind === 'roles'
+                    ? t('confirmRolesTitle' as never, { email: pending.email } as never)
+                    : t('confirmRevokeTitle' as never, { email: pending.email } as never)
+                }
+              >
+                <p>
+                  <strong>
+                    {pending.kind === 'roles'
+                      ? t('confirmRolesTitle' as never, { email: pending.email } as never)
+                      : t('confirmRevokeTitle' as never, { email: pending.email } as never)}
+                  </strong>
+                </p>
+                <p>
+                  {pending.kind === 'roles'
+                    ? t(
+                        'confirmRolesBody' as never,
+                        {
+                          email: pending.email,
+                          from: savedRoles.join(', '),
+                          to: pending.roles.join(', '),
+                        } as never,
+                      )
+                    : t(
+                        'confirmRevokeBody' as never,
+                        { email: pending.email, sessions: pending.sessions } as never,
+                      )}
+                </p>
                 {pending.kind === 'roles' ? (
                   <p>
                     {t('colRoles' as never)}:{' '}
@@ -325,8 +353,8 @@ export function UsersAdmin() {
                     disabled={busy}
                   >
                     {pending.kind === 'roles'
-                      ? t('saveRoles' as never)
-                      : t('revokeSessions' as never)}
+                      ? t('confirmRolesButton' as never, { email: pending.email } as never)
+                      : t('confirmRevokeButton' as never, { email: pending.email } as never)}
                   </Button>
                   <Button variant="secondary" onClick={() => setPending(null)} disabled={busy}>
                     {tc('cancel' as never)}

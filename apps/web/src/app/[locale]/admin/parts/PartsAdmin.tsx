@@ -362,12 +362,14 @@ export function PartsAdmin({
   }
 
   async function reviewDealer(dealer: Dealer, kind: 'approve' | 'suspend' | 'reinstate') {
-    const confirmText =
-      kind === 'approve'
-        ? t('dealerApproveConfirm' as never)
+    const confirmText = t(
+      (kind === 'approve'
+        ? 'dealerApproveConfirmNamed'
         : kind === 'reinstate'
-          ? t('dealerReinstateConfirm' as never)
-          : t('dealerSuspendConfirm' as never);
+          ? 'dealerReinstateConfirmNamed'
+          : 'dealerSuspendConfirmNamed') as never,
+      { dealer: dealer.display_name } as never,
+    );
     if (!window.confirm(confirmText)) return;
     setBusyDealer(dealer.id);
     setNotice(null);
@@ -386,10 +388,19 @@ export function PartsAdmin({
     }
   }
 
-  async function deletePhoto(offerId: string, photo: OfferPhoto) {
+  async function deletePhoto(offer: QueueOffer, photo: OfferPhoto) {
+    const offerId = offer.id;
     const ref = uploadedPhotoRef(photo.url);
     if (!ref || busyPhoto) return;
-    if (!window.confirm(t('deletePhotoConfirm' as never))) return;
+    if (
+      !window.confirm(
+        t(
+          'deletePhotoConfirmNamed' as never,
+          { offer: offer.market_name, dealer: offer.dealer_name, kind: photo.kind } as never,
+        ),
+      )
+    )
+      return;
     setBusyPhoto(photo.url);
     setNotice(null);
     try {
@@ -801,7 +812,7 @@ export function PartsAdmin({
                                     <Button
                                       variant="secondary"
                                       disabled={busyPhoto === photo.url}
-                                      onClick={() => void deletePhoto(o.id, photo)}
+                                      onClick={() => void deletePhoto(o, photo)}
                                     >
                                       {t('deletePhoto' as never)}
                                     </Button>
@@ -960,6 +971,16 @@ export function PartsAdmin({
               · {action.offer.dealer_name}
             </p>
             <p>
+              {t(
+                (action.kind === 'approve'
+                  ? 'confirmApproveBody'
+                  : action.kind === 'reject'
+                    ? 'confirmRejectBody'
+                    : 'confirmSuspendBody') as never,
+                { offer: action.offer.market_name, dealer: action.offer.dealer_name } as never,
+              )}
+            </p>
+            <p>
               {action.kind === 'approve'
                 ? t('noteOptional' as never)
                 : t('reasonRequired' as never)}
@@ -1008,7 +1029,13 @@ export function PartsAdmin({
                     !oemChecked)
                 }
               >
-                {t('confirm' as never)}
+                {t(
+                  (action.kind === 'approve'
+                    ? 'confirmApproveButton'
+                    : action.kind === 'reject'
+                      ? 'confirmRejectButton'
+                      : 'confirmSuspendButton') as never,
+                )}
               </Button>{' '}
               <Button variant="secondary" disabled={busy} onClick={() => setAction(null)}>
                 {t('cancel' as never)}

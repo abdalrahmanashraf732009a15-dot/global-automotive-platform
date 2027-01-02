@@ -15,6 +15,7 @@ export default function StudioShare({
   copiedLabel,
   saveCountLabel,
   saveCount,
+  saveNotice,
   copied,
   onSave,
   onShare,
@@ -26,6 +27,8 @@ export default function StudioShare({
   copiedLabel: string;
   saveCountLabel: string;
   saveCount: number;
+  /** Why the last save was refused (limit/storage), or null when it saved. */
+  saveNotice?: string | null;
   copied: boolean;
   onSave: () => void;
   onShare: () => void;
@@ -44,6 +47,11 @@ export default function StudioShare({
       <p className="studio-build-hint" data-save-count={saveCount}>
         {saveCountLabel}
       </p>
+      {saveNotice ? (
+        <p className="studio-build-error" role="alert" data-save-notice="1">
+          {saveNotice}
+        </p>
+      ) : null}
       <p className="studio-build-hint" role="status" data-copied={copied ? '1' : '0'}>
         {copied ? copiedLabel : savedLabel}
       </p>

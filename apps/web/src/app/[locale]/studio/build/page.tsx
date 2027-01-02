@@ -142,6 +142,7 @@ export default async function StudioBuildPage({ params }: { params: Promise<{ lo
       busy: b('render.busy'),
       download: b('render.download'),
       error: b('render.error'),
+      tooLarge: b('render.tooLarge'),
       fileName: b('render.fileName'),
     },
     share: {
@@ -151,6 +152,8 @@ export default async function StudioBuildPage({ params }: { params: Promise<{ lo
       share: b('share.share'),
       copied: b('share.copied'),
       count: b.raw('share.count') as string,
+      limitReached: b.raw('share.limitReached') as string,
+      saveFailed: b('share.saveFailed'),
     },
     webglUnavailable: t('webglUnavailable'),
   };

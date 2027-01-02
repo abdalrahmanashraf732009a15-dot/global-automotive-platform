@@ -113,8 +113,14 @@ export default async function Studio({
     'studioRearView',
     'studioModelOnlyNote',
     'studioInfoToggle',
+    'studioSaveListTooLarge',
+    'studioBuildSaveFailed',
   ] as const;
   const labels = Object.fromEntries(keys.map((k) => [k, v(k)]));
+  /* {limit} templates travel raw: the client replaces the placeholder with
+     the real cap, so next-intl must not try to format them here. */
+  labels.studioSaveLimitReached = v.raw('studioSaveLimitReached') as string;
+  labels.studioSnapshotTooLarge = v.raw('studioSnapshotTooLarge') as string;
   const arStudio = await getTranslations({ locale: 'ar', namespace: 'studio' });
   const enStudio = await getTranslations({ locale: 'en', namespace: 'studio' });
   const requested = sp.car ?? sp.model;

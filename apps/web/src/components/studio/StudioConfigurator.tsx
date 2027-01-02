@@ -104,6 +104,8 @@ export type StudioBuildLabels = {
     busy: string;
     download: string;
     error: string;
+    /** Snapshot rendered but past the size cap; falls back to `error` until wired. */
+    tooLarge?: string;
     fileName: string;
   };
   share: {
@@ -113,6 +115,10 @@ export type StudioBuildLabels = {
     share: string;
     copied: string;
     count: string;
+    /** Carries the cap as {limit}; replaced in the browser, like `count`. */
+    limitReached?: string;
+    /** The browser refused/unreadable storage; this build was not saved. */
+    saveFailed?: string;
   };
   webglUnavailable: string;
 };
@@ -158,6 +164,9 @@ export default function StudioConfigurator({
   const [renderError, setRenderError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(0);
+  /* A refused save says why (limit reached / storage refused) instead of
+     silently keeping the old count as if the build had saved. */
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const [compareOn, setCompareOn] = useState(false);
   const [glUnavailable, setGlUnavailable] = useState(false);
   const designRef = useRef(design);
@@ -198,9 +207,14 @@ export default function StudioConfigurator({
       } else {
         /* A snapshot past the size cap is refused like a failed render,
            and the previous image is cleared so it cannot pass as this
-           render's result. */
+           render's result. The too-large cause keeps its own code so the
+           panel can name it instead of the generic render error. */
         if (detail?.dataUrl) setRenderImage(null);
-        setRenderError(detail?.error ?? 'render-failed');
+        setRenderError(
+          detail?.error === 'snapshot-too-large' || detail?.dataUrl
+            ? 'snapshot-too-large'
+            : (detail?.error ?? 'render-failed'),
+        );
       }
     };
     const onViewerReady = () => {
@@ -225,6 +239,9 @@ export default function StudioConfigurator({
 
   const apply = useCallback(
     (patch: Partial<StudioDesign>) => {
+      /* Editing after a refused save: the old refusal no longer describes
+         this build, so it does not linger over the new one. */
+      setSaveNotice(null);
       push({ ...design, ...patch });
     },
     [design, push],
@@ -293,22 +310,41 @@ export default function StudioConfigurator({
   const onSave = useCallback(() => {
     const token = encodeDesign(design);
     /* An unreadable oversize stored value is left untouched rather than
-       overwritten as if the saved list had been empty. */
+       overwritten as if the saved list had been empty — and the refusal
+       is said out loud, not swallowed. */
     try {
       const raw = window.localStorage.getItem(SAVE_KEY);
-      if (raw && raw.length > MAX_SAVED_RAW_CHARS) return;
+      if (raw && raw.length > MAX_SAVED_RAW_CHARS) {
+        setSaveNotice(labels.share.saveFailed ?? null);
+        return;
+      }
     } catch {
+      setSaveNotice(labels.share.saveFailed ?? null);
       return;
     }
     const list = readSaved();
+    /* At the cap a new build is refused, never saved by silently
+       evicting the oldest design (same rule as the approved studio).
+       Re-saving an already-saved build only moves it to the front. */
+    if (list.length >= MAX_SAVED_TOKENS && !list.includes(token)) {
+      setSaved(list.length);
+      setSaveNotice(
+        labels.share.limitReached?.replace('{limit}', String(MAX_SAVED_TOKENS)) ?? null,
+      );
+      return;
+    }
     const next = [token, ...list.filter((t) => t !== token)].slice(0, MAX_SAVED_TOKENS);
     try {
       window.localStorage.setItem(SAVE_KEY, JSON.stringify(next));
       setSaved(next.length);
+      setSaveNotice(null);
     } catch {
+      /* The browser refused the write: this build was not saved and the
+         designs already stored are unchanged. */
       setSaved(list.length);
+      setSaveNotice(labels.share.saveFailed ?? null);
     }
-  }, [design]);
+  }, [design, labels.share.limitReached, labels.share.saveFailed]);
 
   const onToggleCompare = useCallback(() => {
     setCompareOn((on) => {
@@ -470,7 +506,11 @@ export default function StudioConfigurator({
             label={labels.render.label}
             busyLabel={labels.render.busy}
             downloadLabel={labels.render.download}
-            errorLabel={labels.render.error}
+            errorLabel={
+              renderError === 'snapshot-too-large'
+                ? (labels.render.tooLarge ?? labels.render.error)
+                : labels.render.error
+            }
             fileName={labels.render.fileName}
             imageUrl={renderImage}
             busy={renderBusy}
@@ -504,6 +544,7 @@ export default function StudioConfigurator({
             copiedLabel={labels.share.copied}
             saveCountLabel={labels.share.count.replace('{count}', String(saved))}
             saveCount={saved}
+            saveNotice={saveNotice}
             copied={copied}
             onSave={onSave}
             onShare={onShare}

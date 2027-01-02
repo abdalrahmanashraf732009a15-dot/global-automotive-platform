@@ -306,8 +306,18 @@ export async function ReviewSection({ locale, search }: { locale: string; search
                     <ConfirmGate
                       key={action}
                       label={t(`review.${action}` as never)}
-                      title={t(`review.${action}Title` as never)}
-                      body={t('common.reasonHint' as never)}
+                      title={t(
+                        `review.${action}ConfirmTitle` as never,
+                        { target: row.label ?? row.id } as never,
+                      )}
+                      body={t(
+                        `review.${action}ConfirmBody` as never,
+                        {
+                          target: row.label ?? row.id,
+                          table: t(`review.tables.${table}` as never),
+                          status: t(`statuses.${row.status}` as never),
+                        } as never,
+                      )}
                     >
                       <form action={reviewAction} className="admin-row-form">
                         <input type="hidden" name="locale" value={locale} />
@@ -343,7 +353,12 @@ export async function ReviewSection({ locale, search }: { locale: string; search
                             />
                           </>
                         ) : null}
-                        <ConfirmTick label={t('common.confirm' as never)} />
+                        <ConfirmTick
+                          label={t(
+                            `review.${action}ConfirmTick` as never,
+                            { target: row.label ?? row.id } as never,
+                          )}
+                        />
                         <button className="gap-btn" type="submit">
                           {t(`review.${action}` as never)}
                         </button>
@@ -453,11 +468,11 @@ export async function BulkSection({ locale, search }: { locale: string; search: 
             pasted list and Enter in the reason field approve nothing. */}
         <ConfirmGate
           label={t('bulk.submit' as never)}
-          title={t('bulk.title' as never)}
-          body={`${t('bulk.lede' as never)} ${t('bulk.limit' as never)}`}
+          title={t('bulk.confirmTitle' as never)}
+          body={t('bulk.confirmBody' as never)}
         >
           <div className="admin-actions">
-            <ConfirmTick label={t('common.confirm' as never)} />
+            <ConfirmTick label={t('bulk.confirmTick' as never)} />
             <button className="gap-btn" type="submit">
               {t('bulk.submit' as never)}
             </button>
@@ -760,8 +775,14 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
                         ? t('manufacturers.deactivate' as never)
                         : t('manufacturers.activate' as never)
                     }
-                    title={t('manufacturers.confirmTitle' as never)}
-                    body={t('manufacturers.confirmBody' as never)}
+                    title={t(
+                      `manufacturers.${row.is_active ? 'deactivate' : 'activate'}ConfirmTitle` as never,
+                      { name: row.name } as never,
+                    )}
+                    body={t(
+                      `manufacturers.${row.is_active ? 'deactivate' : 'activate'}ConfirmBody` as never,
+                      { name: row.name, brands: row.brands, models: row.models } as never,
+                    )}
                   >
                     <form action={companyStatusAction} className="admin-row-form">
                       <input type="hidden" name="locale" value={locale} />
@@ -772,7 +793,12 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
                         name="is_active"
                         value={row.is_active ? 'false' : 'true'}
                       />
-                      <ConfirmTick label={t('common.confirm' as never)} />
+                      <ConfirmTick
+                        label={t(
+                          `manufacturers.${row.is_active ? 'deactivate' : 'activate'}ConfirmTick` as never,
+                          { name: row.name } as never,
+                        )}
+                      />
                       <button className="gap-btn" type="submit">
                         {row.is_active
                           ? t('manufacturers.deactivate' as never)
@@ -883,8 +909,14 @@ export async function ImagesSection({ locale, search }: { locale: string; search
                   <td>
                     <ConfirmGate
                       label={shown ? t('images.hide' as never) : t('images.show' as never)}
-                      title={t('images.confirmTitle' as never)}
-                      body={t('images.confirmBody' as never)}
+                      title={t(
+                        `images.${shown ? 'hide' : 'show'}ConfirmTitle` as never,
+                        { target: row.alt_text ?? row.storage_key } as never,
+                      )}
+                      body={t(
+                        `images.${shown ? 'hide' : 'show'}ConfirmBody` as never,
+                        { target: row.alt_text ?? row.storage_key } as never,
+                      )}
                     >
                       <form action={imageDisplayAction} className="admin-row-form">
                         <input type="hidden" name="locale" value={locale} />
@@ -911,7 +943,12 @@ export async function ImagesSection({ locale, search }: { locale: string; search
                             />
                           </>
                         )}
-                        <ConfirmTick label={t('common.confirm' as never)} />
+                        <ConfirmTick
+                          label={t(
+                            `images.${shown ? 'hide' : 'show'}ConfirmTick` as never,
+                            { target: row.alt_text ?? row.storage_key } as never,
+                          )}
+                        />
                         <button className="gap-btn" type="submit">
                           {shown ? t('images.hide' as never) : t('images.show' as never)}
                         </button>
@@ -1029,8 +1066,18 @@ export async function Models3dSection({ locale, search }: { locale: string; sear
                       label={
                         published ? t('models3d.archive' as never) : t('models3d.publish' as never)
                       }
-                      title={t('models3d.confirmTitle' as never)}
-                      body={t('models3d.confirmBody' as never)}
+                      title={t(
+                        `models3d.${published ? 'archive' : 'publish'}ConfirmTitle` as never,
+                        { name: row.name, version: row.version } as never,
+                      )}
+                      body={t(
+                        `models3d.${published ? 'archive' : 'publish'}ConfirmBody` as never,
+                        {
+                          name: row.name,
+                          version: row.version,
+                          vehicle: row.vehicle ?? '—',
+                        } as never,
+                      )}
                     >
                       <form action={modelStatusAction} className="admin-row-form">
                         <input type="hidden" name="locale" value={locale} />
@@ -1041,7 +1088,12 @@ export async function Models3dSection({ locale, search }: { locale: string; sear
                           name="status"
                           value={published ? 'archived' : 'published'}
                         />
-                        <ConfirmTick label={t('common.confirm' as never)} />
+                        <ConfirmTick
+                          label={t(
+                            `models3d.${published ? 'archive' : 'publish'}ConfirmTick` as never,
+                            { name: row.name } as never,
+                          )}
+                        />
                         <button className="gap-btn" type="submit">
                           {published
                             ? t('models3d.archive' as never)

@@ -897,7 +897,17 @@
       "warranty": "Warranty as written by the dealer",
       "deliveryNote": "Delivery note as written by the dealer",
       "dealerDescription": "Dealer description as written",
-      "dealerAddress": "Dealer address as written"
+      "dealerAddress": "Dealer address as written",
+      "confirmApproveBody": "The offer “{offer}” from dealer {dealer} is approved and published to buyers. Unreviewed fitments stay unreviewed and are never shown as confirmed.",
+      "confirmRejectBody": "The offer “{offer}” from dealer {dealer} is rejected back to draft and will not be published. The reason you write is recorded in the decision log.",
+      "confirmSuspendBody": "The offer “{offer}” from dealer {dealer} is suspended and leaves buyer search. The reason you write is recorded in the decision log.",
+      "confirmApproveButton": "Approve & publish this offer",
+      "confirmRejectButton": "Reject this offer to draft",
+      "confirmSuspendButton": "Suspend this offer",
+      "dealerApproveConfirmNamed": "Approve dealer “{dealer}”? Their approved offers will be able to show to buyers.",
+      "dealerSuspendConfirmNamed": "Suspend dealer “{dealer}”? While suspended they cannot create new offers or submit them for review, and their offers cannot be approved.",
+      "dealerReinstateConfirmNamed": "Return dealer “{dealer}” to review? They go back to pending, not straight to approved.",
+      "deletePhotoConfirmNamed": "Delete the “{kind}” photo file from the offer “{offer}” by dealer {dealer} from the server for good? The offer stays without it, and this cannot be undone."
     },
     "users": {
       "title": "Users",
@@ -921,7 +931,13 @@
         "forbidden": "Your account does not have access to users admin.",
         "lastAdmin": "This would remove the last admin. The change was refused.",
         "ownRole": "You cannot change your own roles."
-      }
+      },
+      "confirmRolesTitle": "Change the roles of {email}?",
+      "confirmRolesBody": "The roles of {email} change from ({from}) to exactly ({to}): any role not in the new list is removed from the account, including admin or moderator if they are not listed.",
+      "confirmRolesButton": "Save roles for {email}",
+      "confirmRevokeTitle": "Revoke all sessions of {email}?",
+      "confirmRevokeBody": "All {sessions} active sessions of {email} end and the account is signed out on every device and browser; it must sign in again. The account and its roles do not change.",
+      "confirmRevokeButton": "Revoke sessions of {email}"
     },
     "moderation": {
       "title": "Moderation",
@@ -1042,7 +1058,13 @@
           "generic": "Could not apply the action. Try again."
         },
         "resolutionComment": "Resolution comment (optional)",
-        "commentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type."
+        "commentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type.",
+        "confirmResolvedBody": "The report on the offer “{offer}” from dealer {dealer} closes as resolved, and the offer itself is not suspended in this step.",
+        "confirmResolvedSuspendBody": "The report on the offer “{offer}” from dealer {dealer} closes as resolved, and the offer is suspended in the same step and leaves buyer search immediately.",
+        "confirmDismissedBody": "The report on the offer “{offer}” from dealer {dealer} is dismissed and closed, and the offer and dealer stay exactly as they are.",
+        "confirmResolvedButton": "Close report as resolved",
+        "confirmResolvedSuspendButton": "Close report and suspend offer",
+        "confirmDismissedButton": "Dismiss and close report"
       },
       "reportComment": "Resolution comment (optional)",
       "reportCommentOptional": "The comment is optional. When written it is stored with the report and shown here; the recorded resolution reason is the decision type.",
@@ -1058,7 +1080,14 @@
         "duplicate_content": "duplicate content",
         "repeated_text": "repeated text",
         "warned_user": "warned user"
-      }
+      },
+      "confirmItemPublishedBody": "This {type} (currently: {from}) becomes published and visible to people. The reason you write is recorded in the audit log.",
+      "confirmItemHiddenBody": "This {type} (currently: {from}) is hidden and no longer visible to people, but stays in the moderation record. The reason you write is recorded in the audit log.",
+      "confirmItemRemovedBody": "This {type} (currently: {from}) is marked removed and taken out of public view. The reason you write is recorded in the audit log.",
+      "confirmItemButton": "{action} this {type}",
+      "confirmReportResolvedBody": "The report on the post by {author} closes as resolved. This step alone does not change the post itself; that is done from the content actions.",
+      "confirmReportDismissedBody": "The report on the post by {author} is dismissed and closed with no action, and the post stays as it is.",
+      "confirmReportButton": "Confirm: {action}"
     },
     "penalties": {
       "title": "Penalties",
@@ -1129,7 +1158,13 @@
         "invalidReason": "Write a reason of 3 to 500 characters.",
         "invalidDuration": "Duration must be a whole number of days, 1 to 3650, or empty for the default.",
         "invalidRevokeReason": "Write a revoke reason of 3 to 500 characters."
-      }
+      },
+      "issueConfirmTitle": "Issue penalty: {level}?",
+      "issueConfirmBody": "A “{level}” penalty applies to account {userId} from now, duration: {duration} (days, unless it reads permanent). The user sees the level, reason and expiry on their account page, and the penalty is recorded in the audit log.",
+      "issueConfirmButton": "Issue the “{level}” penalty",
+      "revokeConfirmTitle": "Revoke the “{level}” penalty?",
+      "revokeConfirmBody": "The “{level}” penalty on account {userId} (was due to expire: {expires}) stops being enforced at once, and stays in the history as a revoked penalty with the revoke reason you write.",
+      "revokeConfirmButton": "Revoke the “{level}” penalty"
     },
     "tabs": {
       "label": "Admin tabs"
@@ -1251,7 +1286,13 @@
         "vehicle_images": "Vehicle pictures",
         "vehicle_3d_models": "3D models",
         "assets_3d": "3D files"
-      }
+      },
+      "approveConfirmTitle": "Approve “{target}”?",
+      "rejectConfirmTitle": "Reject “{target}”?",
+      "approveConfirmBody": "You are approving the row “{target}” in {table} (currently: {status}). The approval passes the database gate and is recorded under your name with the reason you write.",
+      "rejectConfirmBody": "You are rejecting the row “{target}” in {table} (currently: {status}). The rejection is recorded under your name with your reason, and the row will not be approved.",
+      "approveConfirmTick": "Yes, approve “{target}”",
+      "rejectConfirmTick": "Yes, reject “{target}”"
     },
     "statuses": {
       "unverified": "Unverified",
@@ -1283,7 +1324,10 @@
       "limit": "The limit is five hundred rows per request.",
       "empty": "Enter at least one id.",
       "reason": "Reason",
-      "reasonHint": "One reason, recorded with every row in the batch."
+      "reasonHint": "One reason, recorded with every row in the batch.",
+      "confirmTitle": "Approve every row listed above?",
+      "confirmBody": "Every id listed above will be approved in the table chosen above, at most 500 rows, and each row passes the same gate a single approval does. The one reason you wrote is recorded with every row in the batch, and rows not listed are untouched.",
+      "confirmTick": "Yes, approve all the listed rows"
     },
     "audit": {
       "title": "Audit trail",
@@ -1333,7 +1377,13 @@
       "allDisplay": "All",
       "displayed": "Displayed",
       "notDisplayed": "Not displayed",
-      "search": "Search files"
+      "search": "Search files",
+      "showConfirmTitle": "Display the picture “{target}”?",
+      "hideConfirmTitle": "Withdraw the picture “{target}”?",
+      "showConfirmBody": "The picture “{target}” will appear on the site. The reason you write must name the licence family and is recorded with the display decision.",
+      "hideConfirmBody": "The picture “{target}” will be removed from the site at once. The picture file and its licence record stay, and you can display it again later.",
+      "showConfirmTick": "Yes, display “{target}”",
+      "hideConfirmTick": "Yes, withdraw “{target}”"
     },
     "models3d": {
       "title": "3D models",
@@ -1352,7 +1402,13 @@
       "licenceRequired": "Publishing needs an approved licence.",
       "confirmTitle": "Change model status",
       "confirmBody": "Publishing makes the model available in the studio; archiving withdraws it.",
-      "search": "Search by name"
+      "search": "Search by name",
+      "publishConfirmTitle": "Publish the model “{name}” (version {version})?",
+      "archiveConfirmTitle": "Archive the model “{name}” (version {version})?",
+      "publishConfirmBody": "The model “{name}” version {version} ({vehicle}) becomes available in the studio. Publishing needs an approved licence; without one the request is refused.",
+      "archiveConfirmBody": "The model “{name}” version {version} ({vehicle}) is withdrawn from the studio and no longer available to visitors. The model and its files stay.",
+      "publishConfirmTick": "Yes, publish “{name}”",
+      "archiveConfirmTick": "Yes, archive “{name}”"
     },
     "errors": {
       "save": "Could not save the change.",
@@ -1394,7 +1450,13 @@
       "saved": "Manufacturer status updated.",
       "confirmTitle": "Change manufacturer status",
       "confirmBody": "The status does not delete brands or models, but it keeps them out of the catalogue.",
-      "search": "Search by manufacturer"
+      "search": "Search by manufacturer",
+      "activateConfirmTitle": "Activate “{name}”?",
+      "deactivateConfirmTitle": "Deactivate “{name}”?",
+      "activateConfirmBody": "“{name}” becomes active again, and its {brands} brands and {models} models can return to the catalogue. Nothing is deleted.",
+      "deactivateConfirmBody": "“{name}” becomes inactive: its {brands} brands and {models} models are not deleted, but they stay out of the catalogue while it is inactive.",
+      "activateConfirmTick": "Yes, activate “{name}”",
+      "deactivateConfirmTick": "Yes, deactivate “{name}”"
     }
   },
   "studioMeasure": {
@@ -1824,7 +1886,8 @@
       "allCurrencies": "All currencies",
       "allCategories": "All categories",
       "localOffer": "Local offer",
-      "noMatches": "No vehicle in this market matches these filters."
+      "noMatches": "No vehicle in this market matches these filters.",
+      "catalogueCapped": "The figures and cars on this page are counted from the first {shown} of {total} cars in the catalogue."
     },
     "workshops": {
       "title": "Workshops and services",
@@ -2380,7 +2443,8 @@
     "searchNoSuggestions": "No matching suggestions — press search for a free search",
     "searchLoading": "Loading suggestions…",
     "searchClose": "Close search",
-    "searchUnavailable": "Suggestions are unavailable right now — you can still search freely."
+    "searchUnavailable": "Suggestions are unavailable right now — you can still search freely.",
+    "catalogueCapped": "The brand row and featured cars below are chosen from the first {shown} of {total} cars in the catalogue."
   },
   "compare": {
     "title": "Compare Vehicles",
@@ -2662,7 +2726,8 @@
       "busy": "Rendering",
       "download": "Download the PNG",
       "error": "The render did not come back. Try again.",
-      "fileName": "vision-studio-design.png"
+      "fileName": "vision-studio-design.png",
+      "tooLarge": "The picture rendered but is larger than the allowed size, so it was not offered for download. Shrink the browser window and try again."
     },
     "share": {
       "title": "Save and share",
@@ -2670,7 +2735,9 @@
       "saved": "Nothing saved in this browser yet.",
       "share": "Copy the link",
       "copied": "Link copied",
-      "count": "{count} designs saved in this browser"
+      "count": "{count} designs saved in this browser",
+      "limitReached": "Save limit reached: {limit} designs are already saved in this browser, so this build was not saved and no older design was deleted. Copy the share link to keep it.",
+      "saveFailed": "The browser refused to save this build, or the saved list could not be read, so it was not saved and your saved designs are unchanged. Copy the share link."
     }
   },
   "studioReviews": {
@@ -3185,7 +3252,11 @@
     "studioRearView": "Rear",
     "studioModelOnlyNote": "Visual customisation on a licensed 3D model, with no link to catalogue specs or price.",
     "studioInfoToggle": "Model info",
-    "communityHeldForReview": "Your post is held for review before publishing"
+    "communityHeldForReview": "Your post is held for review before publishing",
+    "studioSaveLimitReached": "Save limit reached: {limit} designs are already saved on this device, so this design was not saved. Delete an older design from the summary, then save again — nothing was deleted automatically.",
+    "studioSaveListTooLarge": "The saved-designs list on this device is larger than the allowed size, so this design was not saved and the existing list is unchanged. Delete older designs from the summary, or copy the share link.",
+    "studioSnapshotTooLarge": "The picture came out larger than the download limit (longest edge {limit}px), so it was not downloaded. Shrink the browser window and try again.",
+    "studioBuildSaveFailed": "The browser refused to save this design on this device (storage unavailable or full), so it was not saved and your previously saved designs are unchanged. Copy the share link so you do not lose it."
   },
   "penalties": {
     "title": "My penalties",

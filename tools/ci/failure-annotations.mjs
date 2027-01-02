@@ -156,7 +156,7 @@ export function playwrightFailures(report) {
              assertion without publishing page text or cookies. */
           const message = (test.results ?? [])
             .flatMap((r) => r.errors ?? [])
-            .map((e) => String(e.message ?? '').replace(/\u001b\[[0-9;]*m/g, ''))
+            .map((e) => String(e.stack ?? e.message ?? '').replace(/\u001b\[[0-9;]*m/g, ''))
             .find(Boolean);
           const first = message
             ?.split('\n')

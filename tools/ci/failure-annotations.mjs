@@ -172,7 +172,7 @@ export function playwrightFailures(report) {
             first
               ?.replace(/https?:\/\/\S+/g, '<url>')
               .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '<email>')
-              .slice(0, 160),
+              .slice(0, 320),
             axeIds.length ? `axe ${axeIds.join(',')}` : '',
             received ? `received ${received}` : '',
             message

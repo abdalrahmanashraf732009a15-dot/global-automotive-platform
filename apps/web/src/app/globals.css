@@ -9696,7 +9696,14 @@ textarea {
 .news-form {
   margin-top: 18px;
   display: grid;
+  /* minmax(0, ...) + min-width: 0 below: the email row's min-content
+     (input intrinsic width + gap + button) is 377px, which overflowed a
+     390px phone by 3px in English. The row must shrink, not the page grow. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+}
+.news-form > * {
+  min-width: 0;
 }
 .news-label {
   font-weight: 700;

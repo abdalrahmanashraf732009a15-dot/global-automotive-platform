@@ -22,6 +22,13 @@ export interface StudioOption {
   value?: number;
   /** Secondary visual parameter (style variant). */
   variant?: number;
+  /**
+   * Paint finish the option name itself promises (metallic/pearl/gloss/
+   * matte). Picking such a paint sets design.finish in the same undo
+   * step, so «Matte Blue» never renders gloss because the separate
+   * finish control happened to be left on gloss.
+   */
+  finish?: string;
 }
 
 export interface StudioCategory {
@@ -97,6 +104,26 @@ export const STUDIO_CATEGORIES: StudioCategory[] = [
       id: `paint-${i + 1}`,
       color,
       variant: i,
+      /* Only the names that say a finish out loud carry one (see the
+         approvedCatalog paint names): metallic blue, pearl white/blue/
+         rose/black, gloss black, matte black/blue/red/green/grey/white.
+         Every other shade leaves the visitor's finish choice alone. */
+      finish: (
+        {
+          4: 'metallic',
+          6: 'pearl',
+          11: 'gloss',
+          12: 'matte',
+          28: 'matte',
+          29: 'matte',
+          30: 'matte',
+          31: 'matte',
+          32: 'matte',
+          33: 'pearl',
+          34: 'pearl',
+          42: 'pearl',
+        } as Record<number, string>
+      )[i + 1],
     })),
   },
   {

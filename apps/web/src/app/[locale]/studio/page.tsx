@@ -100,6 +100,7 @@ export default async function Studio({
     'studioUnavailableTitle',
     'studioUnavailableBody',
     'studioTintOnlyNote',
+    'studioEnvironmentNote',
     'studioExterior',
     'studioEngine',
     'studioSound',

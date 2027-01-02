@@ -123,3 +123,26 @@ export function nextTrapIndex(current: number, count: number, shiftKey: boolean)
   if (current < 0 || current >= count) return shiftKey ? count - 1 : 0;
   return shiftKey ? (current - 1 + count) % count : (current + 1) % count;
 }
+
+/**
+ * Roving-tabindex step for the studio dock (one Tab stop for the whole
+ * category row): arrows move visually, so in RTL ArrowLeft is «next»
+ * (the row runs right-to-left) and ArrowRight is «previous»; Home/End
+ * jump to the ends. Wraps at both ends. Null for keys the dock does
+ * not own, so Tab/Enter/Space keep their native behaviour.
+ */
+export function nextDockIndex(
+  current: number,
+  count: number,
+  key: string,
+  rtl: boolean,
+): number | null {
+  if (count <= 0) return null;
+  if (key === 'Home') return 0;
+  if (key === 'End') return count - 1;
+  const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+  const backward = rtl ? 'ArrowRight' : 'ArrowLeft';
+  if (key !== forward && key !== backward) return null;
+  const at = current < 0 || current >= count ? 0 : current;
+  return key === forward ? (at + 1) % count : (at - 1 + count) % count;
+}

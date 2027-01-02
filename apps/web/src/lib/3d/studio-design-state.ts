@@ -76,7 +76,15 @@ export function encodeDesign(design: StudioDesignState): string {
 
 export function decodeDesign(token: string): StudioDesignState | null {
   try {
-    return sanitizeDesign(JSON.parse(decodeURIComponent(atob(token))) as unknown);
+    const parsed = JSON.parse(decodeURIComponent(atob(token))) as unknown;
+    /* A token that decodes to JSON but not to a design object (123,
+       "x", [], null) is a broken link, not a design: returning the
+       defaults here opened the studio silently as if the link had
+       worked. Null lets the caller show the invalid-link notice.
+       sanitizeDesign stays lenient for saved entries, whose shape is
+       this device's own. */
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return sanitizeDesign(parsed);
   } catch {
     return null;
   }

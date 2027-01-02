@@ -23,6 +23,7 @@ import {
 } from '@/lib/3d/studio-design-state';
 import {
   PAINT_FINISHES,
+  optionSwatchBackground,
   stageFromDesign,
   unavailableCategories,
   type StudioModelKey,
@@ -34,6 +35,7 @@ import {
   MAX_SNAPSHOT_EDGE,
   isSnapshotDataUrlWithinCap,
   isSnapshotSizeWithinCap,
+  nextDockIndex,
   nextTrapIndex,
   planSavedDesigns,
 } from '@/lib/3d/studio-limits';
@@ -142,6 +144,29 @@ const MODEL_CREDIT: Record<StudioModelKey, { author: string; licence: string; ur
   },
 };
 
+/** Skyline silhouettes (x, width, height in a 1000x220 box), shared by
+ *  the on-screen backdrop and the download composite. */
+const CITY_BUILDINGS = [
+  [0, 46, 90],
+  [52, 34, 130],
+  [92, 58, 78],
+  [156, 40, 150],
+  [202, 66, 104],
+  [274, 38, 168],
+  [318, 54, 92],
+  [378, 44, 138],
+  [428, 70, 84],
+  [504, 40, 156],
+  [550, 58, 108],
+  [614, 36, 176],
+  [656, 62, 96],
+  [724, 44, 142],
+  [774, 56, 88],
+  [836, 40, 160],
+  [882, 64, 102],
+  [952, 48, 128],
+] as const;
+
 /**
  * Approved 3D Studio, design-match build (2027-01-01): dark luxury studio
  * with a generated night-city backdrop, VISION header, the selected
@@ -199,12 +224,28 @@ export function StudioApproved({
   const [favourite, setFavourite] = useState<string | null>(null);
   const [modelStats, setModelStats] = useState<{ triangles: number; bytes: number } | null>(null);
   const [glUnavailable, setGlUnavailable] = useState(false);
+  /* Requested (`model`) vs displayed: the viewer keeps the previous car
+     on screen until the requested one loads completely, and reports
+     what is actually displayed. Title, credit, stats, unavailable
+     categories and the download name follow the displayed car only. */
+  const [displayedModel, setDisplayedModel] = useState<string | null>(null);
+  const [modelLoading, setModelLoading] = useState(true);
+  const [modelLoadError, setModelLoadError] = useState(false);
+  /* Change-car chooser as an overlay over the live studio: unmounting
+     to the chooser (the old setModel(null)) threw the displayed car
+     away before its replacement was even chosen. */
+  const [chooserOpen, setChooserOpen] = useState(false);
+  const chooserRef = useRef<HTMLDivElement>(null);
+  /* Roving tabindex for the dock: one Tab stop, arrows move within. */
+  const [dockIndex, setDockIndex] = useState(0);
+  const panelFocusPending = useRef(false);
   const modelInfoRef = useRef<HTMLHeadingElement>(null);
   const summaryDialogRef = useRef<HTMLDivElement>(null);
   const compareDialogRef = useRef<HTMLDivElement>(null);
   const snapshotInFlight = useRef(false);
   useStudioDialog(summaryOpen, summaryDialogRef, () => setSummaryOpen(false));
   useStudioDialog(compareOpen, compareDialogRef, () => setCompareOpen(false));
+  useStudioDialog(chooserOpen, chooserRef, () => setChooserOpen(false));
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -236,10 +277,28 @@ export function StudioApproved({
      top of the page. */
   const closePanel = () => {
     setPanelOpen(false);
+    const index = STUDIO_CATEGORIES.findIndex((c) => c.id === activeCat);
+    if (index >= 0) setDockIndex(index);
     requestAnimationFrame(() => {
       document.querySelector<HTMLElement>(`[data-cat="${activeCat}"]`)?.focus();
     });
   };
+
+  /* Opening the panel from the dock moves focus into it (first
+     focusable element); closing returns focus to the dock button
+     (closePanel above), so keyboard users are never dropped to the
+     page body or left tabbing through a panel they cannot see. */
+  useEffect(() => {
+    if (!panelOpen || !panelFocusPending.current) return;
+    panelFocusPending.current = false;
+    requestAnimationFrame(() => {
+      const panel = document.getElementById('studio-panel');
+      const first = Array.from(
+        panel?.querySelectorAll<HTMLElement>(DIALOG_FOCUSABLE_SELECTOR) ?? [],
+      ).find((el) => el.getClientRects().length > 0);
+      first?.focus({ preventScroll: true });
+    });
+  }, [panelOpen, activeCat]);
 
   useEffect(() => {
     if (summaryOpen || compareOpen || !panelOpen) return;
@@ -248,14 +307,14 @@ export function StudioApproved({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [summaryOpen, compareOpen, panelOpen]);
+  }, [summaryOpen, compareOpen, panelOpen, activeCat]);
 
   /* Escape, focus trap and focus restoration for the two modal dialogs
      live in useStudioDialog above. */
 
-  useEffect(() => {
-    setModelStats(null);
-  }, [model]);
+  /* Model stats are not cleared on a car switch: they describe the
+     displayed car and are replaced only by the viewer's swap callback,
+     so a failed switch keeps the displayed car's real numbers. */
 
   const cat = STUDIO_CATEGORIES.find((c) => c.id === activeCat) ?? null;
   const chosen = useMemo(() => {
@@ -264,10 +323,17 @@ export function StudioApproved({
     return map;
   }, [selections]);
   const stage = useMemo(() => stageFromDesign(design), [design]);
-  const modelKey = (
+  const requestedKey = (
     model === 'suv' || model === 'mazda-3-hatchback' ? model : 'coupe'
   ) as StudioModelKey;
-  const unavailable = unavailableCategories(modelKey);
+  const displayedKey = (
+    displayedModel === 'suv' || displayedModel === 'mazda-3-hatchback' || displayedModel === 'coupe'
+      ? displayedModel
+      : null
+  ) as StudioModelKey | null;
+  /* Categories gate on the car on screen; before the first load lands
+     there is no displayed car, so the requested one is the only claim. */
+  const unavailable = unavailableCategories(displayedKey ?? requestedKey);
 
   const lastCustomColour = useRef<{ catId: string; at: number } | null>(null);
 
@@ -284,10 +350,33 @@ export function StudioApproved({
     lastCustomColour.current = null;
     const nextCustom = { ...customColors };
     delete nextCustom[catId];
+    /* A paint whose name promises a finish (metallic/pearl/gloss/matte)
+       sets that finish in the same apply — one undo step restores both
+       colour and finish, and the car never renders «Matte Blue» gloss. */
+    const option = STUDIO_CATEGORIES.find((c) => c.id === catId)?.options.find(
+      (o) => o.id === optionId,
+    );
     apply({
       ...design,
       selections: { ...selections, [catId]: optionId },
       customColors: nextCustom,
+      ...(catId === 'paint' && option?.finish ? { finish: option.finish } : {}),
+    });
+  }
+
+  function resetSection(catId: string) {
+    lastCustomColour.current = null;
+    const nextCustom = { ...customColors };
+    delete nextCustom[catId];
+    apply({
+      ...design,
+      /* The category default, not its first option: environment opens
+         on env-8 (city night), so resetting it to options[0] (white
+         studio) was a change dressed as a reset. Paint reset also
+         returns the finish to gloss. */
+      selections: { ...selections, [catId]: STUDIO_DEFAULTS[catId] },
+      customColors: nextCustom,
+      ...(catId === 'paint' ? { finish: 'gloss' } : {}),
     });
   }
 
@@ -450,7 +539,20 @@ export function StudioApproved({
     window.dispatchEvent(new CustomEvent('gap:set-design', { detail: { camera: code } }));
   }
 
+  /* Download is closed while a switch is loading or has failed, and
+     until a car is displayed at all: the picture and its file name
+     must be the displayed car under the current design, never the
+     previous car exported as the requested one. */
+  const downloadDisabled =
+    glUnavailable ||
+    modelLoading ||
+    modelLoadError ||
+    !displayedKey ||
+    requestedKey !== displayedKey;
+
   function download() {
+    if (downloadDisabled || !displayedKey) return;
+    const downloadModel = displayedKey;
     /* One snapshot at a time: a second click while the first is rendering
        would stack listeners and download twice from one result. */
     if (snapshotInFlight.current) return;
@@ -493,15 +595,57 @@ export function StudioApproved({
         grad.addColorStop(1, stage.env.sky[1]);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        /* City themes show a skyline behind the car on screen; the
+           download composites the same silhouettes instead of quietly
+           dropping them to a bare gradient. */
+        if (stage.env.city) {
+          const sx = canvas.width / 1000;
+          const sy = (canvas.height * 0.48) / 220;
+          const base = canvas.height;
+          ctx.fillStyle = stage.env.glow;
+          ctx.globalAlpha = 0.22;
+          ctx.beginPath();
+          ctx.ellipse(canvas.width / 2, base, canvas.width * 0.52, 60 * sy, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          for (const [x, w, h] of CITY_BUILDINGS) {
+            ctx.fillStyle = 'rgba(7,13,29,0.88)';
+            ctx.fillRect(x * sx, base - h * sy, w * sx, h * sy);
+            ctx.fillStyle = 'rgba(255,217,160,0.75)';
+            for (let r = 0; r < Math.floor(h / 22); r++) {
+              for (let cIdx = 0; cIdx < Math.max(1, Math.floor(w / 16)); cIdx++) {
+                if ((x + r * 3 + cIdx * 5) % 3 === 0) {
+                  ctx.fillRect(
+                    (x + 6 + cIdx * 16) * sx,
+                    base - (h - 10 - r * 22) * sy,
+                    6 * sx,
+                    8 * sy,
+                  );
+                }
+              }
+            }
+          }
+        }
         ctx.drawImage(img, 0, 0);
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        ctx.font = `${Math.max(14, canvas.width / 60)}px sans-serif`;
-        const credit = MODEL_CREDIT[modelKey];
-        ctx.fillText(
-          `VISION 3D Studio · ${modelName(model)} · ${credit.author} · ${credit.licence}`,
-          16,
-          canvas.height - 16,
-        );
+        const credit = MODEL_CREDIT[downloadModel];
+        const creditText = `VISION 3D Studio · ${modelName(downloadModel)} · ${credit.author} · ${credit.licence}`;
+        const fontSize = Math.max(14, canvas.width / 60);
+        ctx.font = `${fontSize}px sans-serif`;
+        /* Readable on every backdrop: white credit text on the light
+           environment gradients was near-invisible, so the line sits
+           on a dark backing pill in the composite. */
+        const textWidth = ctx.measureText(creditText).width;
+        ctx.fillStyle = 'rgba(5,9,20,0.78)';
+        const pillY = canvas.height - fontSize - 24;
+        if (typeof ctx.roundRect === 'function') {
+          ctx.beginPath();
+          ctx.roundRect(8, pillY, textWidth + 20, fontSize + 16, 10);
+          ctx.fill();
+        } else {
+          ctx.fillRect(8, pillY, textWidth + 20, fontSize + 16);
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.fillText(creditText, 18, canvas.height - 18);
         const href = canvas.toDataURL('image/png');
         if (!isSnapshotDataUrlWithinCap(href)) {
           setNotice(snapshotTooLargeNotice(L));
@@ -509,7 +653,7 @@ export function StudioApproved({
         }
         const a = document.createElement('a');
         a.href = href;
-        a.download = `vision-studio-${model ?? 'coupe'}.png`;
+        a.download = `vision-studio-${downloadModel}.png`;
         a.click();
       };
       img.onerror = () => setNotice(L.studioSnapshotFailed);
@@ -546,53 +690,87 @@ export function StudioApproved({
     setInfoOpen(false);
   }
 
-  /* ---- Car selection first (entry from home / header) ---- */
-  if (!model && !viewer) {
-    return (
-      <div className="studio-approved studio-chooser">
-        <div className="studio-chooser-bar">
-          <b className="studio-wordmark">
-            VISION <span>3D Studio</span>
-          </b>
+  const onModelStateChange = (state: {
+    requestedModel: string;
+    displayedModel: string | null;
+    loading: boolean;
+    loadError: boolean;
+  }) => {
+    setDisplayedModel(state.displayedModel);
+    setModelLoading(state.loading);
+    setModelLoadError(state.loadError);
+    /* The viewer's own model select (viewer mode) is a car switch too:
+       keep the requested model in step with it. */
+    if (state.requestedModel !== model) setModel(state.requestedModel);
+  };
+
+  /* ---- Car selection (entry from home / header, and change-car) ---- */
+  /* One chooser, two mounts: as the entry page before any car exists,
+     and as a dialog overlay over the live studio when changing car —
+     the overlay keeps the viewer (and the displayed car) mounted
+     underneath, so cancelling or a failed load of the new car leaves
+     the previous car exactly as it was. */
+  const renderChooser = (overlay: boolean) => (
+    <div
+      ref={overlay ? chooserRef : undefined}
+      tabIndex={overlay ? -1 : undefined}
+      role={overlay ? 'dialog' : undefined}
+      aria-modal={overlay ? true : undefined}
+      aria-label={overlay ? L.studioChooseTitle : undefined}
+      className={`studio-approved studio-chooser${overlay ? ' studio-chooser-overlay' : ''}`}
+    >
+      <div className="studio-chooser-bar">
+        <b className="studio-wordmark">
+          VISION <span>3D Studio</span>
+        </b>
+        {overlay ? (
+          <button type="button" className="studio-bar-btn" onClick={() => setChooserOpen(false)}>
+            {L.studioClose}
+          </button>
+        ) : (
           <Link className="btn ghost" href={`/${locale}`}>
             {L.studioExit}
           </Link>
-        </div>
-        <div className="wrap studio-chooser-body">
-          <h1>{L.studioChooseTitle}</h1>
-          <p className="lead">{L.studioChooseLead}</p>
-          <div className="studio-chooser-grid">
-            {[
-              { id: 'mazda-3-hatchback', name: L.studioMazda3 },
-              { id: 'coupe', name: L.studioCoupe },
-              { id: 'suv', name: L.studioSuv },
-            ].map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                className="studio-chooser-card"
-                onClick={() => setModel(m.id)}
-              >
-                <span className="home-studio-badge">3D</span>
-                <CarArt model={m.id} chosen={chosen} customColors={customColors} />
-                <b>{m.name}</b>
-                <span>{L.studioReady}</span>
-              </button>
-            ))}
-          </div>
-          {notice ? (
-            <p className="studio-approved-notice" role="status">
-              {notice}
-            </p>
-          ) : null}
-          <p className="studio-chooser-note">{L.studioCatalogNote}</p>
-          <Link className="btn ghost" href={`/${locale}/cars`}>
-            {L.studioBrowseCatalog}
-          </Link>
-        </div>
+        )}
       </div>
-    );
-  }
+      <div className="wrap studio-chooser-body">
+        <h1>{L.studioChooseTitle}</h1>
+        <p className="lead">{L.studioChooseLead}</p>
+        <div className="studio-chooser-grid">
+          {[
+            { id: 'mazda-3-hatchback', name: L.studioMazda3 },
+            { id: 'coupe', name: L.studioCoupe },
+            { id: 'suv', name: L.studioSuv },
+          ].map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className="studio-chooser-card"
+              onClick={() => {
+                setModel(m.id);
+                setChooserOpen(false);
+              }}
+            >
+              <span className="home-studio-badge">3D</span>
+              <CarArt model={m.id} chosen={chosen} customColors={customColors} />
+              <b>{m.name}</b>
+              <span>{L.studioReady}</span>
+            </button>
+          ))}
+        </div>
+        {notice ? (
+          <p className="studio-approved-notice" role="status">
+            {notice}
+          </p>
+        ) : null}
+        <p className="studio-chooser-note">{L.studioCatalogNote}</p>
+        <Link className="btn ghost" href={`/${locale}/cars`}>
+          {L.studioBrowseCatalog}
+        </Link>
+      </div>
+    </div>
+  );
+  if (!model && !viewer) return renderChooser(false);
 
   const paint = customColors.paint ?? chosen.paint.color ?? '#266ae9';
   /* Categories this model has no part for keep their stored selection
@@ -609,7 +787,7 @@ export function StudioApproved({
     ...changedCustom,
     ...(design.finish !== 'gloss' ? ['finish'] : []),
   ]).size;
-  const credit = MODEL_CREDIT[modelKey];
+  const credit = displayedKey ? MODEL_CREDIT[displayedKey] : null;
   const catUnavailable = cat ? unavailable.has(cat.id) : false;
 
   const actions = (
@@ -632,7 +810,12 @@ export function StudioApproved({
         {isFavourite ? '♥ ' : '♡ '}
         {isFavourite ? L.studioFavourited : L.studioFavourite}
       </button>
-      <button type="button" className="studio-action" disabled={glUnavailable} onClick={download}>
+      <button
+        type="button"
+        className="studio-action"
+        disabled={downloadDisabled}
+        onClick={download}
+      >
         {L.studioDownload}
       </button>
       <button type="button" className="studio-action" onClick={() => void share()}>
@@ -651,8 +834,11 @@ export function StudioApproved({
           VISION <span>3D Studio</span>
         </b>
         <div className="studio-approved-title">
-          <b>{modelName(model)}</b>
-          <button type="button" className="studio-linklike" onClick={() => setModel(null)}>
+          {/* The title names the displayed car; while the first car is
+              still loading it says so instead of naming a car that is
+              not on screen (or that failed to load). */}
+          <b>{displayedKey ? modelName(displayedKey) : viewerLabels.loading}</b>
+          <button type="button" className="studio-linklike" onClick={() => setChooserOpen(true)}>
             {L.studioChangeCar}
           </button>
         </div>
@@ -725,33 +911,33 @@ export function StudioApproved({
         {viewer ? (
           <div data-studio-viewer="1" className="studio-approved-viewer">
             <StudioViewer
-              key={modelKey}
               labels={viewerLabels}
-              initialModel={modelKey}
+              model={requestedKey}
               stage={stage}
               onModelStats={setModelStats}
               onGlStateChange={setGlUnavailable}
               onWheelDesignFailed={onWheelDesignFailed}
+              onModelStateChange={onModelStateChange}
             />
           </div>
         ) : (
           <div data-studio-viewer="1" className="studio-approved-viewer studio-design-viewer">
             <StudioViewer
-              key={modelKey}
               labels={viewerLabels}
               chrome={false}
-              initialModel={modelKey}
+              model={requestedKey}
               stage={stage}
               onModelStats={setModelStats}
               onGlStateChange={setGlUnavailable}
               onWheelDesignFailed={onWheelDesignFailed}
+              onModelStateChange={onModelStateChange}
             />
           </div>
         )}
         <span className="home-studio-badge studio-stage-badge">3D</span>
         {!viewer ? <span className="studio-drag-hint">{L.studioDrag360}</span> : null}
       </div>
-      {model === 'mazda-3-hatchback' ? (
+      {displayedKey === 'mazda-3-hatchback' && credit ? (
         <p className="studio-model-credit" data-model-credit="mazda-3-hatchback">
           <a href={credit.url} rel="license noopener noreferrer" target="_blank">
             {L.studioMazdaCredit}
@@ -764,7 +950,7 @@ export function StudioApproved({
           className={`studio-info${infoOpen ? ' is-open' : ''}`}
           aria-label={L.studioModelInfo}
         >
-          <h2>{modelName(model)}</h2>
+          <h2>{displayedKey ? modelName(displayedKey) : viewerLabels.loading}</h2>
           <p className="studio-info-note">{L.studioModelOnlyNote}</p>
           <h3>{L.studioQuickSpecs}</h3>
           <dl className="studio-quick">
@@ -858,10 +1044,16 @@ export function StudioApproved({
             <div>
               <dt>{L.studioLicence}</dt>
               <dd dir="ltr">
-                {credit.author} ·{' '}
-                <a href={credit.url} rel="license noopener noreferrer" target="_blank">
-                  {credit.licence}
-                </a>
+                {credit ? (
+                  <>
+                    {credit.author} ·{' '}
+                    <a href={credit.url} rel="license noopener noreferrer" target="_blank">
+                      {credit.licence}
+                    </a>
+                  </>
+                ) : (
+                  '…'
+                )}
               </dd>
             </div>
           </dl>
@@ -892,9 +1084,11 @@ export function StudioApproved({
                 className="studio-linklike"
                 disabled={
                   glUnavailable ||
-                  (selections[cat.id] === cat.options[0].id && !customColors[cat.id])
+                  (selections[cat.id] === STUDIO_DEFAULTS[cat.id] &&
+                    !customColors[cat.id] &&
+                    (cat.id !== 'paint' || design.finish === 'gloss'))
                 }
-                onClick={() => pick(cat.id, cat.options[0].id)}
+                onClick={() => resetSection(cat.id)}
               >
                 {L.studioResetSection}
               </button>
@@ -915,6 +1109,11 @@ export function StudioApproved({
           L.studioTintOnlyNote ? (
             <p className="studio-unavailable" role="note">
               {L.studioTintOnlyNote}
+            </p>
+          ) : null}
+          {!catUnavailable && cat.id === 'environment' && L.studioEnvironmentNote ? (
+            <p className="studio-unavailable" role="note">
+              {L.studioEnvironmentNote}
             </p>
           ) : null}
           {catUnavailable ? (
@@ -966,7 +1165,7 @@ export function StudioApproved({
                       >
                         <span
                           className="studio-option-swatch"
-                          style={{ background: o.color ?? paint }}
+                          style={{ background: optionSwatchBackground(cat.id, o) ?? paint }}
                           aria-hidden="true"
                         />
                         <span>{optionLabel(cat, o)}</span>
@@ -1001,7 +1200,7 @@ export function StudioApproved({
 
       {viewer ? null : (
         <nav className="studio-dock" aria-label={L.studioCategoriesLabel}>
-          {STUDIO_CATEGORIES.map((c) => {
+          {STUDIO_CATEGORIES.map((c, index) => {
             const on = activeCat === c.id && panelOpen;
             const isChanged =
               changed.includes(c) || (Boolean(customColors[c.id]) && !unavailable.has(c.id));
@@ -1012,9 +1211,22 @@ export function StudioApproved({
                 type="button"
                 data-cat={c.id}
                 disabled={glUnavailable}
-                aria-pressed={on}
+                /* Disclosure, not a toggle button: aria-expanded says
+                   the state; aria-pressed on top of it contradicted it.
+                   aria-controls only while the panel exists in the DOM. */
                 aria-expanded={on}
-                aria-controls="studio-panel"
+                aria-controls={panelOpen ? 'studio-panel' : undefined}
+                tabIndex={index === dockIndex ? 0 : -1}
+                onFocus={() => setDockIndex(index)}
+                onKeyDown={(e) => {
+                  const next = nextDockIndex(index, STUDIO_CATEGORIES.length, e.key, ar);
+                  if (next === null) return;
+                  e.preventDefault();
+                  setDockIndex(next);
+                  document
+                    .querySelector<HTMLElement>(`[data-cat="${STUDIO_CATEGORIES[next].id}"]`)
+                    ?.focus();
+                }}
                 aria-label={
                   off
                     ? `${catTitle(c)} — ${L.studioUnavailableTitle}`
@@ -1024,8 +1236,12 @@ export function StudioApproved({
                 }
                 className={`studio-dock-item${on ? ' is-on' : ''}${off ? ' is-off' : ''}`}
                 onClick={() => {
-                  if (activeCat === c.id) setPanelOpen((o) => !o);
-                  else openCategory(c.id);
+                  if (activeCat === c.id && panelOpen) closePanel();
+                  else {
+                    /* Opening from the dock: focus moves into the panel. */
+                    panelFocusPending.current = true;
+                    openCategory(c.id);
+                  }
                 }}
               >
                 <svg
@@ -1210,6 +1426,7 @@ export function StudioApproved({
           </div>
         </div>
       ) : null}
+      {chooserOpen ? renderChooser(true) : null}
     </div>
   );
 }
@@ -1220,26 +1437,7 @@ export function StudioApproved({
  * photograph, and is labelled as such by being part of the studio scene.
  */
 function CityBackdrop({ glow }: { glow: string }) {
-  const buildings = [
-    [0, 46, 90],
-    [52, 34, 130],
-    [92, 58, 78],
-    [156, 40, 150],
-    [202, 66, 104],
-    [274, 38, 168],
-    [318, 54, 92],
-    [378, 44, 138],
-    [428, 70, 84],
-    [504, 40, 156],
-    [550, 58, 108],
-    [614, 36, 176],
-    [656, 62, 96],
-    [724, 44, 142],
-    [774, 56, 88],
-    [836, 40, 160],
-    [882, 64, 102],
-    [952, 48, 128],
-  ] as const;
+  const buildings = CITY_BUILDINGS;
   return (
     <svg
       className="studio-city"

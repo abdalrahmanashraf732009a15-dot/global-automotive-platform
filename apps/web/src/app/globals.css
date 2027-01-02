@@ -12310,3 +12310,19 @@ nav li a {
 .cat-years select {
   min-height: 44px;
 }
+
+/* ---- Studio batch 10: change-car overlay + canvas focus ---- */
+/* The change-car chooser overlays the live studio instead of replacing
+   it, so the displayed car (and its viewer) survives cancelling and a
+   failed load of the next car. Above the studio's own z-index 50. */
+.studio-chooser-overlay {
+  z-index: 60;
+}
+/* The orbit surface is keyboard-focusable: its ring must read on the
+   dark stage and on light environment backdrops alike, so it is drawn
+   inside the stage edge with a light halo behind the accent outline. */
+.studio-viewer .studio-stage:focus-visible {
+  outline: 3px solid var(--gap-accent);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px rgb(255 255 255 / 55%);
+}

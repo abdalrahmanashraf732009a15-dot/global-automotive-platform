@@ -126,6 +126,38 @@ function variantOf(opt: StudioOption): number {
   return opt.variant ?? 0;
 }
 
+/** Glass opacity a tint option actually renders (0.25 clear .. 0.97). */
+export function glassOpacityForTint(opt: StudioOption): number {
+  return 0.25 + (opt.value ?? 0) * 0.8;
+}
+
+/** The dark sidewall shade a tyre option actually renders. */
+export function tyreColourForOption(opt: StudioOption): string {
+  return shade(opt.color ?? '#ffffff', 0.06 + variantOf(opt) * 0.016);
+}
+
+/**
+ * CSS background for an option's swatch: the colour the stage will
+ * really draw, not the catalogue's raw parameter. Tyre options store
+ * a bright tint seed that renders as a near-black sidewall shade,
+ * lighting options render their preset's sun colour, tint options
+ * render dark glass at their opacity, and environment options render
+ * their backdrop gradient — a swatch promising bright red tyres or a
+ * white lamp the stage never draws is a dead promise in miniature.
+ */
+export function optionSwatchBackground(catId: string, opt: StudioOption): string | undefined {
+  if (catId === 'tyres') return tyreColourForOption(opt);
+  if (catId === 'lighting') {
+    return LIGHTING_PRESETS[variantOf(opt) % LIGHTING_PRESETS.length].sunColor;
+  }
+  if (catId === 'tint') return `rgba(16, 22, 31, ${glassOpacityForTint(opt).toFixed(2)})`;
+  if (catId === 'environment') {
+    const env = ENV_PRESETS[variantOf(opt) % ENV_PRESETS.length];
+    return `linear-gradient(180deg, ${env.sky[0]}, ${env.sky[1]})`;
+  }
+  return opt.color;
+}
+
 /** Darken a hex colour toward black by `keep` (0..1 of the original). */
 export function shade(hex: string, keep: number): string {
   const n = Number.parseInt(hex.replace('#', ''), 16);
@@ -155,10 +187,10 @@ export function stageFromDesign(design: StudioDesignState): StageParams {
     rimRough: wheelVariant >= 12 ? 0.65 : 0.28,
     /* Tyre options are sidewall shades/finishes: the catalogue colour is
        kept as a dark tint so a tyre never turns bright red. */
-    tyreColor: shade(tyres.color ?? '#ffffff', 0.06 + variantOf(tyres) * 0.016),
+    tyreColor: tyreColourForOption(tyres),
     tyreRough: 0.45 + (variantOf(tyres) % 5) * 0.11,
     /* tint value 0..0.9 → glass opacity 0.25 (clear) .. 0.97 (limo). */
-    glassOpacity: 0.25 + (tint.value ?? 0) * 0.8,
+    glassOpacity: glassOpacityForTint(tint),
     lightsColor: lights.color ?? '#ffe9a8',
     lightsIntensity: 0.5 + variantOf(lights) * 0.22,
     interiorColor: design.customColors.interior ?? interior.color ?? '#1c2a3b',

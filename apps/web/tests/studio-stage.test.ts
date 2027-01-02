@@ -3,8 +3,12 @@ import { test } from 'node:test';
 import { emptyDesign } from '../src/lib/3d/studio-design-state.ts';
 import {
   ENV_PRESETS,
+  LIGHTING_PRESETS,
+  glassOpacityForTint,
   materialGroup,
+  optionSwatchBackground,
   stageFromDesign,
+  tyreColourForOption,
   unavailableCategories,
 } from '../src/lib/3d/studio-stage.ts';
 import { STUDIO_CATEGORIES } from '../src/lib/3d/studio-approved-catalog.ts';
@@ -99,4 +103,49 @@ test('categories without separate geometry are honestly unavailable', () => {
   assert.ok(!unavailableCategories('mazda-3-hatchback').has('grille'));
   assert.ok(unavailableCategories('coupe').has('grille'));
   assert.ok(unavailableCategories('suv').has('interior'));
+});
+
+test('paint names promising a finish carry that finish; other shades carry none', () => {
+  const paint = STUDIO_CATEGORIES.find((c) => c.id === 'paint');
+  assert.ok(paint);
+  const byId = new Map(paint.options.map((o) => [o.id, o.finish]));
+  assert.equal(byId.get('paint-4'), 'metallic'); // Metallic Blue
+  assert.equal(byId.get('paint-6'), 'pearl'); // Pearl White
+  assert.equal(byId.get('paint-11'), 'gloss'); // Gloss Black
+  assert.equal(byId.get('paint-12'), 'matte'); // Matte Black
+  assert.equal(byId.get('paint-28'), 'matte'); // Matte Blue
+  assert.equal(byId.get('paint-42'), 'pearl'); // Pearl Black
+  assert.equal(byId.get('paint-1'), undefined); // VISION Blue: no finish promised
+  assert.equal(byId.get('paint-13'), undefined); // Sport Red
+});
+
+test('option swatches show the colour the stage actually draws', () => {
+  const cat = (id: string) => {
+    const found = STUDIO_CATEGORIES.find((c) => c.id === id);
+    assert.ok(found, id);
+    return found;
+  };
+  /* Tyre catalogue seeds are bright (white/yellow/blue/red); the
+     sidewall renders a near-black shade of the seed. */
+  for (const opt of cat('tyres').options) {
+    assert.equal(optionSwatchBackground('tyres', opt), tyreColourForOption(opt));
+    assert.notEqual(optionSwatchBackground('tyres', opt), opt.color);
+  }
+  const design = emptyDesign();
+  design.selections.tyres = 'tyre-4';
+  assert.equal(stageFromDesign(design).tyreColor, tyreColourForOption(cat('tyres').options[3]));
+  /* Lighting swatch is the preset sun colour, tint swatch carries the
+     rendered opacity, environment swatch is the backdrop gradient. */
+  assert.equal(
+    optionSwatchBackground('lighting', cat('lighting').options[2]),
+    LIGHTING_PRESETS[2].sunColor,
+  );
+  assert.equal(optionSwatchBackground('tint', cat('tint').options[0]), 'rgba(16, 22, 31, 0.25)');
+  assert.match(
+    optionSwatchBackground('environment', cat('environment').options[7]) ?? '',
+    /linear-gradient/,
+  );
+  /* Tint names state actual glass opacity: first 25%, last 97%. */
+  assert.equal(Math.round(glassOpacityForTint(cat('tint').options[0]) * 100), 25);
+  assert.equal(Math.round(glassOpacityForTint(cat('tint').options[11]) * 100), 97);
 });

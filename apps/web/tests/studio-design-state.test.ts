@@ -18,6 +18,7 @@ import {
   MAX_SNAPSHOT_PIXELS,
   isSnapshotDataUrlWithinCap,
   isSnapshotSizeWithinCap,
+  nextDockIndex,
   nextTrapIndex,
   planSavedDesigns,
   snapshotPixelRatio,
@@ -157,4 +158,27 @@ test('deleting a saved design removes one content match from a fresh list', () =
   assert.deepEqual(removeSavedDesign([entry, { ...entry }], entry), [{ ...entry }]);
   /* Missing entry changes nothing. */
   assert.deepEqual(removeSavedDesign([newer], entry), [newer]);
+});
+
+test('a design token decoding to non-object JSON is an invalid link, not defaults', () => {
+  for (const raw of ['123', '"x"', '[]', 'null', 'true']) {
+    const token = btoa(encodeURIComponent(raw));
+    assert.equal(decodeDesign(token), null, raw);
+  }
+  /* An object token still opens (legacy bare selections included). */
+  const ok = btoa(encodeURIComponent(JSON.stringify({ paint: 'paint-2' })));
+  assert.equal(decodeDesign(ok)?.selections.paint, 'paint-2');
+});
+
+test('dock roving index: RTL-aware arrows, Home/End, wrap, foreign keys ignored', () => {
+  assert.equal(nextDockIndex(0, 16, 'ArrowRight', false), 1);
+  assert.equal(nextDockIndex(0, 16, 'ArrowLeft', false), 15);
+  /* RTL row runs right-to-left: ArrowLeft is visually next. */
+  assert.equal(nextDockIndex(0, 16, 'ArrowLeft', true), 1);
+  assert.equal(nextDockIndex(0, 16, 'ArrowRight', true), 15);
+  assert.equal(nextDockIndex(7, 16, 'Home', true), 0);
+  assert.equal(nextDockIndex(7, 16, 'End', false), 15);
+  assert.equal(nextDockIndex(7, 16, 'Tab', false), null);
+  assert.equal(nextDockIndex(7, 16, 'Enter', true), null);
+  assert.equal(nextDockIndex(0, 0, 'ArrowRight', false), null);
 });

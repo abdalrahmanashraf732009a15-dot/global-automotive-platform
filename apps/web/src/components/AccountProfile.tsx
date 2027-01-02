@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { announceSessionLost, onSessionLost } from './session-state';
 
 export type AccountProfileLabels = Record<string, string>;
 
@@ -66,11 +67,29 @@ export function AccountProfile({
     [locale],
   );
 
+  /* Personal data must not outlive the session: sign-out (or a 401
+     anywhere on the page) drops the loaded profile and every field. */
+  const clear = useCallback(() => {
+    setProfile(null);
+    setDisplayName('');
+    setHandle('');
+    setBio('');
+    setCountryCode('');
+    setUnits('metric');
+    setLocaleCode(locale);
+    setIsPublic(false);
+    setNotice(null);
+    setError(null);
+    setState('signed-out');
+  }, [locale]);
+
+  useEffect(() => onSessionLost(clear), [clear]);
+
   const load = useCallback(async () => {
     setState('loading');
     try {
       const res = await fetch('/api/account/profile', { cache: 'no-store' });
-      if (res.status === 401) return setState('signed-out');
+      if (res.status === 401) return clear();
       if (res.status === 403) return setState('forbidden');
       if (!res.ok) return setState('error');
       apply((await res.json()) as Profile);
@@ -78,7 +97,7 @@ export function AccountProfile({
     } catch {
       setState('error');
     }
-  }, [apply]);
+  }, [apply, clear]);
 
   useEffect(() => {
     void load();
@@ -103,6 +122,13 @@ export function AccountProfile({
           localeCode,
         }),
       });
+      if (res.status === 401) {
+        /* The session died under the form: clear everything personal and
+           tell the rest of the page, instead of showing a save error
+           over data that is no longer this visitor's to see. */
+        announceSessionLost();
+        return;
+      }
       const data = (await res.json().catch(() => ({}))) as Profile & { code?: string };
       if (!res.ok) {
         setError(

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { safeNext } from '@/lib/auth-next';
 
@@ -36,10 +36,25 @@ export function SignUpCard({
     confirm?: string;
     agree?: string;
   }>({});
+  const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmRef = useRef<HTMLInputElement>(null);
   const agreeRef = useRef<HTMLInputElement>(null);
+  /* Until React has hydrated, a native submit would reload the page and
+     wipe what was typed (and a GET form could put credentials in the
+     URL). Keep submit disabled until the handler is attached — the
+     LoginForm pattern — and adopt anything typed or autofilled before
+     hydration instead of resetting it. */
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    if (nameRef.current?.value) setFullName(nameRef.current.value);
+    if (emailRef.current?.value) setEmail(emailRef.current.value);
+    if (passwordRef.current?.value) setPassword(passwordRef.current.value);
+    if (confirmRef.current?.value) setConfirm(confirmRef.current.value);
+    if (agreeRef.current?.checked) setAgree(true);
+    setHydrated(true);
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -107,7 +122,13 @@ export function SignUpCard({
 
   return (
     <>
-      <form className="auth-form" onSubmit={submit} noValidate>
+      <form
+        className="auth-form"
+        method="post"
+        onSubmit={submit}
+        data-hydrated={hydrated ? 'true' : 'false'}
+        noValidate
+      >
         {error ? (
           <p className="auth-error" role="alert">
             {error}
@@ -116,6 +137,7 @@ export function SignUpCard({
         <label className="auth-lab">
           <span>{t('fullName')}</span>
           <input
+            ref={nameRef}
             type="text"
             autoComplete="name"
             maxLength={80}
@@ -214,7 +236,7 @@ export function SignUpCard({
             {fieldErrors.agree}
           </span>
         ) : null}
-        <button type="submit" className="btn primary" disabled={busy}>
+        <button type="submit" className="btn primary" disabled={busy || !hydrated}>
           {busy ? t('creating') : t('createAccount')}
         </button>
       </form>

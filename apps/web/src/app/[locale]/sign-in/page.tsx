@@ -66,7 +66,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
       <section className="auth-card" aria-labelledby="signin-title">
         <h2 id="signin-title">{t('cardTitle')}</h2>
-        <p className="auth-sub">{t('cardSub')}</p>
+        {/* While registration is closed the subtitle must not promise a
+            sign-up page that only refuses: it states the closed rule. */}
+        <p className="auth-sub">{publicRegistrationOpen() ? t('cardSub') : t('cardSubClosed')}</p>
         <SignInCard locale={locale} registrationOpen={publicRegistrationOpen()} />
         <p className="auth-legal">
           <Link href={`/${locale}/terms`}>{f('terms')}</Link>

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { safeNext } from '@/lib/auth-next';
 
@@ -26,6 +26,17 @@ export function SignInCard({
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
+  /* Until React has hydrated, a native submit would reload the page and
+     wipe what was typed (and a GET form could put credentials in the
+     URL). Keep submit disabled until the handler is attached — the
+     LoginForm pattern — and adopt anything typed or autofilled before
+     hydration instead of resetting it. */
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    if (emailRef.current?.value) setEmail(emailRef.current.value);
+    if (passwordRef.current?.value) setPassword(passwordRef.current.value);
+    setHydrated(true);
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -61,7 +72,14 @@ export function SignInCard({
 
   return (
     <>
-      <form className="auth-form" onSubmit={submit} aria-describedby="signin-note" noValidate>
+      <form
+        className="auth-form"
+        method="post"
+        onSubmit={submit}
+        aria-describedby="signin-note"
+        data-hydrated={hydrated ? 'true' : 'false'}
+        noValidate
+      >
         {error ? (
           <p className="auth-error" role="alert">
             {error}
@@ -109,7 +127,7 @@ export function SignInCard({
             </span>
           ) : null}
         </label>
-        <button type="submit" className="btn primary" disabled={busy}>
+        <button type="submit" className="btn primary" disabled={busy || !hydrated}>
           {busy ? t('signingIn') : t('submit')}
         </button>
       </form>

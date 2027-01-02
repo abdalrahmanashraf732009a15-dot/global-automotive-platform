@@ -8,6 +8,7 @@ import {
   type PenaltyLevel,
   type PenaltyStatus,
 } from '@/lib/penalties';
+import { onSessionLost } from './session-state';
 
 type State =
   | { kind: 'loading' }
@@ -73,6 +74,10 @@ export function MyPenalties({ locale, labels }: { locale: string; labels: MyPena
     void load();
   }, [load]);
 
+  /* Penalties are personal: sign-out or a lost session anywhere on the
+     page drops the loaded list instead of leaving it on screen. */
+  useEffect(() => onSessionLost(() => setState({ kind: 'signed-out' })), []);
+
   const fmt = (iso: string) => new Date(iso).toLocaleString(locale);
 
   return (
@@ -86,7 +91,7 @@ export function MyPenalties({ locale, labels }: { locale: string; labels: MyPena
       ) : state.kind === 'signed-out' ? (
         <p>
           {labels.signInPrompt}{' '}
-          <Link className="btn ghost" href={`/${locale}/sign-in`}>
+          <Link className="btn ghost" href={`/${locale}/sign-in?next=/${locale}/account`}>
             {labels.signIn}
           </Link>
         </p>

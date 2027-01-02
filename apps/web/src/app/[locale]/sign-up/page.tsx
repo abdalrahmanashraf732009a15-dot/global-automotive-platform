@@ -21,7 +21,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.signUp' });
-  return { title: t('title'), description: t('lead'), robots: { index: false, follow: false } };
+  return {
+    title: t('title'),
+    description: publicRegistrationOpen() ? t('lead') : t('leadClosed'),
+    robots: { index: false, follow: false },
+  };
 }
 
 /** Sign up (design page 21), as a page of its own — never stacked with
@@ -53,8 +57,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </aside>
 
       <section className="auth-card" aria-labelledby="signup-title">
-        <h2 id="signup-title">{t('cardTitle')}</h2>
-        <p className="auth-sub">{t('cardSub')}</p>
+        {/* While registration is closed the heading states that up front
+            instead of promising an account the card then refuses. */}
+        <h2 id="signup-title">{publicRegistrationOpen() ? t('cardTitle') : t('closedTitle')}</h2>
+        <p className="auth-sub">{publicRegistrationOpen() ? t('cardSub') : t('cardSubClosed')}</p>
 
         <SignUpCard locale={locale} registrationOpen={publicRegistrationOpen()} />
 

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { foldSearchText } from '@/lib/search-fold';
+import { COMMUNITY_DRAFT_KEY, onSessionLost, onSignedOut } from './session-state';
 
 export type CommunityLabels = Record<string, string | undefined>;
 
@@ -35,7 +36,7 @@ type ApiComment = {
   viewer_mine?: boolean;
 };
 
-const DRAFT_KEY = 'vision.community.draft.v1';
+const DRAFT_KEY = COMMUNITY_DRAFT_KEY;
 const MAX_CHARS = 2000;
 const MAX_IMAGE = 10 * 1024 * 1024;
 const WRITE_HEADERS = {
@@ -111,9 +112,20 @@ export function CommunityFeed({
   const [loadingMore, setLoadingMore] = useState(false);
   const [alt, setAlt] = useState('');
   const [altOpen, setAltOpen] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [authNeeded, setAuthNeeded] = useState(false);
+  /* Errors, notices and the sign-in prompt are scoped to where the
+     action happened (a post id, or null for the composer) and rendered
+     beside that action — a like/comment/report failure used to surface
+     only at the composer, far from the button that was pressed. */
+  type ScopedMessage = { postId: string | null; message: string };
+  const [error, setErrorState] = useState<ScopedMessage | null>(null);
+  const [notice, setNoticeState] = useState<ScopedMessage | null>(null);
+  const [authNeeded, setAuthNeededState] = useState<{ postId: string | null } | null>(null);
+  const setError = (message: string | null, postId: string | null = null) =>
+    setErrorState(message ? { postId, message } : null);
+  const setNotice = (message: string | null, postId: string | null = null) =>
+    setNoticeState(message ? { postId, message } : null);
+  const setAuthNeeded = (needed: boolean, postId: string | null = null) =>
+    setAuthNeededState(needed ? { postId } : null);
   const [dragging, setDragging] = useState(false);
   const [sort, setSort] = useState<'new' | 'top'>('new');
   const [filter, setFilter] = useState<'all' | 'photos' | 'text'>('all');
@@ -136,6 +148,9 @@ export function CommunityFeed({
   const [viewerPostId, setViewerPostId] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const viewerCardRef = useRef<HTMLDivElement>(null);
+  const viewerCloseRef = useRef<HTMLButtonElement>(null);
+  const viewerTriggerRef = useRef<HTMLElement | null>(null);
   /* Sequence guards: only the latest feed request / photo read may write
      state. A slow earlier response must not overwrite the sort the visitor
      last chose, append its page to the new list, or resurrect a photo the
@@ -286,6 +301,43 @@ export function CommunityFeed({
     setDraftState(null);
   }
 
+  /* Sign-out deletes the draft (text, alt, picked photo, comment and
+     report drafts) instead of restoring it for the next visitor; the
+     stored copy is removed by announceSignedOut as well. A lost session
+     drops this session's viewer state (mine/liked/saved/reported). */
+  useEffect(
+    () =>
+      onSignedOut(() => {
+        fileSeq.current++;
+        try {
+          localStorage.removeItem(DRAFT_KEY);
+        } catch {
+          /* announceSignedOut already tried; nothing else to do */
+        }
+        setText('');
+        setAlt('');
+        setAltOpen(false);
+        setImage(null);
+        setImageFile(null);
+        setUploaded(null);
+        setDraftState(null);
+        setCommentTexts({});
+        setReportReason('');
+        setReportOpen(null);
+      }),
+    [],
+  );
+  useEffect(
+    () =>
+      onSessionLost(() => {
+        setMyPostIds(new Set());
+        setLikedIds(new Set());
+        setSavedIds(new Set());
+        setReportedIds(new Set());
+      }),
+    [],
+  );
+
   function acceptFile(file: File | undefined) {
     if (!file || !photoPreviewOffered) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > MAX_IMAGE) {
@@ -319,12 +371,12 @@ export function CommunityFeed({
 
   /** A write the API refused: 401 means sign in first, anything else is an
    *  honest failure. Returns true when the caller should stop. */
-  function writeFailed(status: number): boolean {
+  function writeFailed(status: number, postId: string | null = null): boolean {
     if (status === 401) {
-      setAuthNeeded(true);
+      setAuthNeeded(true, postId);
       setError(null);
     } else {
-      setError(L.communityActionError ?? null);
+      setError(L.communityActionError ?? null, postId);
     }
     setNotice(null);
     return true;
@@ -455,7 +507,7 @@ export function CommunityFeed({
                 body: '{}',
               });
       if (!res.ok) {
-        writeFailed(res.status);
+        writeFailed(res.status, post.id);
         return;
       }
       setAuthNeeded(false);
@@ -494,7 +546,7 @@ export function CommunityFeed({
         );
       }
     } catch {
-      setError(L.communityActionError ?? null);
+      setError(L.communityActionError ?? null, post.id);
     } finally {
       setBusyId(null);
     }
@@ -516,8 +568,8 @@ export function CommunityFeed({
         headers: { 'X-Requested-With': 'XMLHttpRequest' },
       });
       if (!res.ok) {
-        if (res.status === 401) setAuthNeeded(true);
-        setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null);
+        if (res.status === 401) setAuthNeeded(true, post.id);
+        setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null, post.id);
         return;
       }
       setPosts((prev) =>
@@ -525,9 +577,9 @@ export function CommunityFeed({
           p.id === post.id ? { ...p, image_url: null, image_alt: null } : p,
         ),
       );
-      if (L.communityPhotoDeleted) setNotice(L.communityPhotoDeleted);
+      if (L.communityPhotoDeleted) setNotice(L.communityPhotoDeleted, post.id);
     } catch {
-      setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null);
+      setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null, post.id);
     } finally {
       setBusyId(null);
     }
@@ -580,7 +632,7 @@ export function CommunityFeed({
         body: JSON.stringify({ body }),
       });
       if (!res.ok) {
-        writeFailed(res.status);
+        writeFailed(res.status, post.id);
         return;
       }
       const row = (await res.json()) as ApiComment;
@@ -589,7 +641,7 @@ export function CommunityFeed({
          showed it as live until refresh, when the published-only read
          made it vanish. Show the held notice instead, like held posts. */
       if (row.status === 'held' || row.heldForReview) {
-        if (L.communityHeldForReview) setNotice(L.communityHeldForReview);
+        if (L.communityHeldForReview) setNotice(L.communityHeldForReview, post.id);
       } else {
         setComments((prev) => ({
           ...prev,
@@ -603,7 +655,7 @@ export function CommunityFeed({
       }
       setCommentTexts((prev) => ({ ...prev, [post.id]: '' }));
     } catch {
-      setError(L.communityActionError ?? null);
+      setError(L.communityActionError ?? null, post.id);
     } finally {
       setBusyId(null);
     }
@@ -621,7 +673,7 @@ export function CommunityFeed({
         body: JSON.stringify({ reason }),
       });
       if (!res.ok) {
-        writeFailed(res.status);
+        writeFailed(res.status, post.id);
         return;
       }
       setAuthNeeded(false);
@@ -631,9 +683,9 @@ export function CommunityFeed({
       );
       setReportOpen(null);
       setReportReason('');
-      if (L.communityReported) setNotice(L.communityReported);
+      if (L.communityReported) setNotice(L.communityReported, post.id);
     } catch {
-      setError(L.communityActionError ?? null);
+      setError(L.communityActionError ?? null, post.id);
     } finally {
       setBusyId(null);
     }
@@ -651,9 +703,9 @@ export function CommunityFeed({
       if (error instanceof Error && error.name === 'AbortError') return;
       try {
         await navigator.clipboard.writeText(url);
-        setNotice(L.communityCopied ?? null);
+        setNotice(L.communityCopied ?? null, post.id);
       } catch {
-        setNotice(url);
+        setNotice(url, post.id);
       }
     }
   }
@@ -683,10 +735,24 @@ export function CommunityFeed({
   const viewerIndex = photoPosts.findIndex((p) => p.id === viewerPostId);
   const viewerPost = viewerEnabled && viewerIndex >= 0 ? photoPosts[viewerIndex] : null;
 
+  const openViewer = (id: string, trigger: HTMLElement) => {
+    viewerTriggerRef.current = trigger;
+    setViewerPostId(id);
+  };
+  const closeViewer = useCallback(() => {
+    setViewerPostId(null);
+    /* Restore focus to the photo that opened the viewer. */
+    const trigger = viewerTriggerRef.current;
+    viewerTriggerRef.current = null;
+    if (trigger && document.contains(trigger)) {
+      requestAnimationFrame(() => trigger.focus());
+    }
+  }, []);
+
   useEffect(() => {
     if (!viewerPost) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setViewerPostId(null);
+      if (e.key === 'Escape') closeViewer();
       /* In RTL the previous button sits on the right: arrows follow the
          visual direction, not a fixed LTR mapping. */
       const prevKey = locale === 'ar' ? 'ArrowRight' : 'ArrowLeft';
@@ -697,28 +763,63 @@ export function CommunityFeed({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [viewerPost, viewerIndex, photoPosts, locale]);
+  }, [viewerPost, viewerIndex, photoPosts, locale, closeViewer]);
+
+  useEffect(() => {
+    if (viewerPost && document.activeElement === document.body) {
+      viewerCloseRef.current?.focus();
+    }
+  }, [viewerPost, viewerIndex]);
+
+  /* Rendered beside the action that produced them: scope null is the
+     composer, a post id is that post's action row. */
+  const scopedError = (scope: string | null) =>
+    error && error.postId === scope ? (
+      <p className="cm-error" role="alert">
+        {error.message}
+      </p>
+    ) : null;
+  const scopedNotice = (scope: string | null) =>
+    notice && notice.postId === scope ? (
+      <p className="cm-notice" role="status">
+        {notice.message}
+      </p>
+    ) : null;
+  const authPrompt = (scope: string | null) =>
+    authNeeded && authNeeded.postId === scope ? (
+      <p className="cm-local-note" role="alert">
+        {L.communityLoginRequired ? <>{L.communityLoginRequired} </> : null}
+        <a
+          href={`/${locale}/sign-in?next=${encodeURIComponent(
+            scope
+              ? `/${locale}/community/${scope}`
+              : postId
+                ? `/${locale}/community/${postId}`
+                : `/${locale}/community`,
+          )}`}
+        >
+          {L.authLogin}
+        </a>
+        {registrationOpen && L.authNoAccount && L.authCreateAccount ? (
+          <>
+            {' · '}
+            {L.authNoAccount} <a href={`/${locale}/sign-up`}>{L.authCreateAccount}</a>
+          </>
+        ) : null}
+      </p>
+    ) : null;
+  /* A scoped message whose post is filtered out of view still shows,
+     at the top, instead of vanishing. */
+  const orphanScope = (scope: string | null | undefined) =>
+    scope != null && !visible.some((post) => post.id === scope) ? scope : undefined;
 
   const firstLoad = posts === null;
 
   return (
     <div className="cm-approved">
-      {authNeeded ? (
-        <p className="cm-local-note" role="alert">
-          {L.communityLoginRequired ? <>{L.communityLoginRequired} </> : null}
-          <a
-            href={`/${locale}/sign-in?next=${encodeURIComponent(postId ? `/${locale}/community/${postId}` : `/${locale}/community`)}`}
-          >
-            {L.authLogin}
-          </a>
-          {registrationOpen && L.authNoAccount && L.authCreateAccount ? (
-            <>
-              {' · '}
-              {L.authNoAccount} <a href={`/${locale}/sign-up`}>{L.authCreateAccount}</a>
-            </>
-          ) : null}
-        </p>
-      ) : null}
+      {orphanScope(authNeeded?.postId) ? authPrompt(authNeeded?.postId ?? null) : null}
+      {orphanScope(error?.postId) ? scopedError(error?.postId ?? null) : null}
+      {orphanScope(notice?.postId) ? scopedNotice(notice?.postId ?? null) : null}
 
       {postId ? null : (
         <>
@@ -898,16 +999,9 @@ export function CommunityFeed({
               </div>
             ) : null}
 
-            {error ? (
-              <p className="cm-error" role="alert">
-                {error}
-              </p>
-            ) : null}
-            {notice ? (
-              <p className="cm-notice" role="status">
-                {notice}
-              </p>
-            ) : null}
+            {scopedError(null)}
+            {scopedNotice(null)}
+            {authPrompt(null)}
 
             {/* Design 09's visibility row, read-only: every post is
                 public today, so the composer states that instead of
@@ -1022,15 +1116,12 @@ export function CommunityFeed({
           </section>
         </>
       )}
-      {postId && error ? (
-        <p className="cm-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-      {postId && notice ? (
-        <p className="cm-notice" role="status">
-          {notice}
-        </p>
+      {postId ? (
+        <>
+          {scopedError(null)}
+          {scopedNotice(null)}
+          {authPrompt(null)}
+        </>
       ) : null}
 
       <div className="cm-feed-approved" aria-busy={loading}>
@@ -1209,7 +1300,7 @@ export function CommunityFeed({
                             type="button"
                             className="cm-post-photo-btn"
                             aria-label={L.communityOpenPhoto}
-                            onClick={() => setViewerPostId(post.id)}
+                            onClick={(e) => openViewer(post.id, e.currentTarget)}
                           >
                             <img
                               src={photoDisplayUrl(post.image_url)}
@@ -1293,6 +1384,10 @@ export function CommunityFeed({
                       </button>
                     ) : null}
                   </div>
+
+                  {scopedError(post.id)}
+                  {scopedNotice(post.id)}
+                  {authPrompt(post.id)}
 
                   {openComments === post.id ? (
                     <div className="cm-comments">
@@ -1414,9 +1509,28 @@ export function CommunityFeed({
           role="dialog"
           aria-modal="true"
           aria-label={L.communityOpenPhoto}
-          onClick={() => setViewerPostId(null)}
+          onClick={closeViewer}
+          onKeyDown={(e) => {
+            /* Focus trap: Tab cycles within the viewer's controls. */
+            if (e.key !== 'Tab' || !viewerCardRef.current) return;
+            const focusable = [
+              ...viewerCardRef.current.querySelectorAll<HTMLElement>(
+                'button:not([disabled]), [href], input:not([disabled])',
+              ),
+            ];
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }}
         >
-          <div className="cm-viewer-card" onClick={(e) => e.stopPropagation()}>
+          <div className="cm-viewer-card" ref={viewerCardRef} onClick={(e) => e.stopPropagation()}>
             <div>
               {viewerPost.author_name ? (
                 <p className="cm-author" dir="auto">
@@ -1447,8 +1561,9 @@ export function CommunityFeed({
               <button
                 type="button"
                 className="btn primary"
+                ref={viewerCloseRef}
                 autoFocus
-                onClick={() => setViewerPostId(null)}
+                onClick={closeViewer}
               >
                 {L.communityViewerClose}
               </button>

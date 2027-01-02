@@ -9,6 +9,7 @@ import {
   type CompareTrayEntry,
 } from '@/lib/car-actions';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { announceSessionLost, onSessionLost } from './session-state';
 
 export type GarageLabels = Record<string, string>;
 
@@ -140,11 +141,29 @@ export function GarageBoard({
   const initialSelectionDone = useRef(false);
   const exactCandidate = useRef<Candidate | null>(null);
 
+  /* The garage is personal data: sign-out or a lost session drops the
+     loaded overview and any half-written add/edit fields. */
+  const clearPersonal = useCallback(() => {
+    setData(null);
+    setChosen(null);
+    setCandidates([]);
+    setNickname('');
+    setColorName('');
+    setNotes('');
+    setIsPublic(false);
+    setEditing(null);
+    setNotice(null);
+    setError(null);
+    setState('signed-out');
+  }, []);
+
+  useEffect(() => onSessionLost(clearPersonal), [clearPersonal]);
+
   const load = useCallback(async () => {
     setState('loading');
     try {
       const res = await fetch('/api/garage', { cache: 'no-store' });
-      if (res.status === 401) return setState('signed-out');
+      if (res.status === 401) return clearPersonal();
       if (res.status === 403) return setState('forbidden');
       if (!res.ok) return setState('error');
       setData((await res.json()) as Overview);
@@ -152,7 +171,7 @@ export function GarageBoard({
     } catch {
       setState('error');
     }
-  }, []);
+  }, [clearPersonal]);
 
   useEffect(() => {
     void load();
@@ -252,6 +271,10 @@ export function GarageBoard({
           isPublic,
         }),
       });
+      if (res.status === 401) {
+        announceSessionLost();
+        return;
+      }
       if (!res.ok) throw new Error('add');
       setChosen(null);
       setQuery('');
@@ -283,6 +306,10 @@ export function GarageBoard({
           isPublic: form.get('isPublic') === 'on',
         }),
       });
+      if (res.status === 401) {
+        announceSessionLost();
+        return;
+      }
       if (!res.ok) throw new Error('save');
       setEditing(null);
       await load();
@@ -303,6 +330,10 @@ export function GarageBoard({
         method: 'DELETE',
         headers: WRITE_HEADERS,
       });
+      if (res.status === 401) {
+        announceSessionLost();
+        return;
+      }
       if (!res.ok) throw new Error('remove');
       setNotice(L.removed);
       await load();

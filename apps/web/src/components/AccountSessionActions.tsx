@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { announceSessionLost, announceSignedOut } from './session-state';
 
 type State = 'loading' | 'signed-out' | 'signed-in' | 'error';
 
@@ -35,21 +36,43 @@ export function AccountSessionActions({
   const [state, setState] = useState<State>('loading');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const stateRef = useRef<State>('loading');
+  stateRef.current = state;
 
-  const probe = useCallback(async () => {
-    setState('loading');
+  const probe = useCallback(async (quiet = false) => {
+    if (!quiet) setState('loading');
     try {
       const res = await fetch('/api/moderation/me/penalties');
-      if (res.status === 401) return setState('signed-out');
+      if (res.status === 401) {
+        /* A session that was signed in and no longer is: tell the rest
+           of the page so profile/penalties clear their personal data.
+           A first probe that simply finds nobody signed in announces
+           nothing (and keeps any community draft). */
+        if (stateRef.current === 'signed-in') announceSessionLost();
+        return setState('signed-out');
+      }
       if (!res.ok && res.status !== 403) return setState('error');
       setState('signed-in');
     } catch {
-      setState('error');
+      if (!quiet) setState('error');
     }
   }, []);
 
   useEffect(() => {
     void probe();
+  }, [probe]);
+
+  /* Returning to the tab (or a bfcache restore) re-checks the session,
+     so a sign-out in another tab or an expiry does not leave personal
+     data on screen here. */
+  useEffect(() => {
+    const recheck = () => void probe(true);
+    window.addEventListener('focus', recheck);
+    window.addEventListener('pageshow', recheck);
+    return () => {
+      window.removeEventListener('focus', recheck);
+      window.removeEventListener('pageshow', recheck);
+    };
   }, [probe]);
 
   async function signOut() {
@@ -62,6 +85,9 @@ export function AccountSessionActions({
       });
       if (!res.ok) throw new Error('logout');
       setState('signed-out');
+      /* Clear personal state everywhere on the page (profile, penalties)
+         and delete the community draft; refresh alone remounts nothing. */
+      announceSignedOut();
       router.refresh();
     } catch {
       setError(labels.signOutFailed);
@@ -90,7 +116,7 @@ export function AccountSessionActions({
   if (state === 'signed-out') {
     return (
       <p>
-        <Link className="btn primary" href={`/${locale}/sign-in`}>
+        <Link className="btn primary" href={`/${locale}/sign-in?next=/${locale}/account`}>
           {labels.signIn}
         </Link>
         {registrationOpen ? (

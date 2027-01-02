@@ -734,20 +734,6 @@ export default async function Car({ params }: P) {
   /* Rows carry their fact key beside the label: the icon is chosen by the
      key, not by the localized label, which never matched an icon name and
      drew the trim glyph on every row. */
-  const factGrid = (rows: [string, string, string?][], withIcons: boolean) => (
-    <dl className={`car-facts${withIcons ? ' car-facts-icons' : ''}`}>
-      {rows.map(([label, value, icon]) => (
-        <div key={label}>
-          {withIcons && icon ? <FactIcon name={icon} /> : null}
-          <dt>{label}</dt>
-          <dd>
-            <bdi>{value}</bdi>
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-
   // This page is the one the layout shift was measured on: its heading and body
   // copy are the largest text on it, so both faces have to be in hand before the
   // first layout or the swap moves the whole body down. The preload lives here
@@ -877,44 +863,6 @@ export default async function Car({ params }: P) {
           </div>
           <p className="car-rail-line">{t('studioGenericNote')}</p>
 
-          <h2 className="car-rail-title">{t('quickInfo')}</h2>
-          {factGrid(
-            [
-              [t('year'), car.year == null ? '—' : String(car.year), 'year'],
-              [t('trim'), car.trim ?? '—', 'trim'],
-              [t('body'), stated(spec('body', car.body)), 'body'],
-              [t('fuel'), stated(spec('fuel', car.fuel)), 'fuel'],
-              [
-                t('power'),
-                car.powerHp == null ? t('unknown') : `${car.powerHp} ${ui('unitHp')}`,
-                'trim',
-              ],
-            ] as [string, string, string][],
-            true,
-          )}
-          {siblingsAvailable ? (
-            <>
-              <h2 className="car-rail-title">{t('trims')}</h2>
-              <ul className="car-trims">
-                {trimRows.map((r) => (
-                  <li key={r.id}>
-                    {r.id === car.id ? (
-                      <span aria-current="true">
-                        <bdi>{r.trim ?? '—'}</bdi>
-                      </span>
-                    ) : (
-                      <Link href={`/${locale}/cars/${r.id}`}>
-                        <bdi>{r.trim ?? '—'}</bdi>
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <a className="car-differences-link" href="#car-differences">
-                {t('differences')}
-              </a>
-            </>
-          ) : null}
           <div className="car-actions">
             {/* The garage is a branch-review surface: while its flag is open
                 this leads to the garage search that saves the car to the
@@ -1134,6 +1082,29 @@ export default async function Car({ params }: P) {
           aria-labelledby="car-differences-title"
         >
           <h2 id="car-differences-title">{t('differences')}</h2>
+          {siblingsAvailable ? (
+            <>
+              <h2 className="car-rail-title">{t('trims')}</h2>
+              <ul className="car-trims">
+                {trimRows.map((r) => (
+                  <li key={r.id}>
+                    {r.id === car.id ? (
+                      <span aria-current="true">
+                        <bdi>{r.trim ?? '—'}</bdi>
+                      </span>
+                    ) : (
+                      <Link href={`/${locale}/cars/${r.id}`}>
+                        <bdi>{r.trim ?? '—'}</bdi>
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <a className="car-differences-link" href="#car-differences">
+                {t('differences')}
+              </a>
+            </>
+          ) : null}
           {differences.length ? (
             <div className="car-diff-wrap">
               <table className="car-diff">

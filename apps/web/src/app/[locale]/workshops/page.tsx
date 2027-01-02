@@ -38,8 +38,15 @@ export async function generateMetadata({
  *
  * The page is kept out of the index until it has a record to show.
  */
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
+  const serviceParam = (await searchParams).service;
   if (!FEATURES.WORKSHOPS) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('pages.workshops');
@@ -55,7 +62,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <h1>{t('title')}</h1>
       <p className="lead">{t('lead')}</p>
 
-      <WorkshopsBrowser workshops={WORKSHOPS} />
+      <WorkshopsBrowser
+        workshops={WORKSHOPS}
+        initialService={typeof serviceParam === 'string' ? serviceParam : undefined}
+      />
     </PageShell>
   );
 }

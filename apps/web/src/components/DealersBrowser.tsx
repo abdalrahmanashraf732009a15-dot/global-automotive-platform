@@ -63,6 +63,14 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
     });
   }, [dealers, city, brand, kind, query]);
 
+  const reset = () => {
+    setCity('');
+    setBrand('');
+    setKind('all');
+    setQuery('');
+    setPage(1);
+  };
+
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const visible = results.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
@@ -278,8 +286,23 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
             </ul>
           ) : (
             <div className="ws-empty">
-              <StateBlock kind="empty" title={t('state.title')} body={t('state.body')} />
-              <p className="sect-note">{t('stateNote')}</p>
+              {approvedDealers(dealers).length ? (
+                <StateBlock
+                  kind="search"
+                  title={t('noMatch.title')}
+                  body={t('noMatch.body')}
+                  actions={
+                    <button type="button" className="btn ghost" onClick={reset}>
+                      {t('reset')}
+                    </button>
+                  }
+                />
+              ) : (
+                <>
+                  <StateBlock kind="empty" title={t('state.title')} body={t('state.body')} />
+                  <p className="sect-note">{t('stateNote')}</p>
+                </>
+              )}
             </div>
           )}
 

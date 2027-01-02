@@ -75,7 +75,7 @@ export function StateBlock({
   kind?: StateKind;
   tone?: 'info' | 'error' | 'warning';
   title: string;
-  body: string;
+  body?: string;
   hint?: string;
   actions?: ReactNode;
   headingLevel?: 1 | 2;
@@ -107,7 +107,7 @@ export function StateBlock({
         </svg>
       </span>
       <Heading className="state-title">{title}</Heading>
-      <p className="state-body">{body}</p>
+      {body ? <p className="state-body">{body}</p> : null}
       {actions ? <div className="state-actions">{actions}</div> : null}
       {hint ? <p className="state-hint">{hint}</p> : null}
     </div>

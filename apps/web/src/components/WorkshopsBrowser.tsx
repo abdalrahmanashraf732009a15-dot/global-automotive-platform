@@ -29,7 +29,13 @@ function pageWindow(current: number, pages: number): number[] {
   return [...wanted].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
 }
 
-export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
+export function WorkshopsBrowser({
+  workshops,
+  initialService,
+}: {
+  workshops: Workshop[];
+  initialService?: string;
+}) {
   const t = useTranslations('pages.workshops');
   const locale = useLocale();
   /* A country's name is a message, not a column: the rows carry the ISO code the
@@ -42,7 +48,11 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
   const [city, setCity] = useState('');
   const [brand, setBrand] = useState('');
   const [query, setQuery] = useState('');
-  const [services, setServices] = useState<ServiceKey[]>([]);
+  const [services, setServices] = useState<ServiceKey[]>(
+    initialService && (PRESENT_SERVICES as readonly string[]).includes(initialService)
+      ? [initialService as ServiceKey]
+      : [],
+  );
   const [page, setPage] = useState(1);
   const [mapNote, setMapNote] = useState(false);
 
@@ -263,8 +273,25 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
             </ul>
           ) : (
             <div className="ws-empty">
-              <StateBlock kind="empty" title={t('state.title')} body={t('state.body')} />
-              <p className="sect-note">{t('stateNote')}</p>
+              {workshops.length ? (
+                /* A filter with no match is not an empty directory: saying
+                   «no workshops published» over 158 published rows is false. */
+                <StateBlock
+                  kind="search"
+                  title={t('noMatch.title')}
+                  body={t('noMatch.body')}
+                  actions={
+                    <button type="button" className="btn ghost" onClick={reset}>
+                      {t('reset')}
+                    </button>
+                  }
+                />
+              ) : (
+                <>
+                  <StateBlock kind="empty" title={t('state.title')} body={t('state.body')} />
+                  <p className="sect-note">{t('stateNote')}</p>
+                </>
+              )}
             </div>
           )}
 

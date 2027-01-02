@@ -177,27 +177,15 @@ export default async function PartsPage({
      the catalogue page, the pager keeps the filters it pages through. */
   const href = (patch: Parameters<typeof partsHref>[2] = {}) => partsHref(locale, filters, patch);
 
-  if (loaded.state === 'unavailable') {
-    return (
-      <PageShell>
-        <h1>{t('title')}</h1>
-        <p>{t('lead')}</p>
-        <StateBlock
-          kind="unavailable"
-          title={loaded.timedOut ? states('timeoutTitle') : states('unavailableTitle')}
-          body={loaded.timedOut ? states('timeoutBody') : states('unavailableBody')}
-          hint={states('unavailableHint')}
-          actions={
-            <Link className="btn primary" href={href()}>
-              {states('retry')}
-            </Link>
-          }
-        />
-      </PageShell>
-    );
-  }
-
-  const { parts, brands, categories } = loaded;
+  /* A catalogue outage must not take the market search down with it: the
+     offers/types above were fetched independently, so only the catalogue
+     section below shows the unavailable state. */
+  const parts =
+    loaded.state === 'unavailable'
+      ? { items: [], total: 0, take: PAGE_SIZE, skip: 0 }
+      : loaded.parts;
+  const brands = loaded.state === 'unavailable' ? [] : loaded.brands;
+  const categories = loaded.state === 'unavailable' ? [] : loaded.categories;
 
   /* A generic description is translated; a trade designation is printed exactly as the
      maker wrote it. See lib/part-labels.ts. */
@@ -304,6 +292,22 @@ export default async function PartsPage({
             </select>
           </label>
           <button type="submit">{market('search')}</button>
+          {searching ? (
+            <Link
+              className="btn ghost"
+              href={href({
+                q: '',
+                type: '',
+                carBrand: '',
+                carModel: '',
+                year: '',
+                city: '',
+                condition: '',
+              })}
+            >
+              {market('clearOfferSearch')}
+            </Link>
+          ) : null}
         </form>
         {partTypes === null ? <p role="status">{market('typesUnavailable')}</p> : null}
         {searching ? (
@@ -403,7 +407,6 @@ export default async function PartsPage({
             <StateBlock
               kind="search"
               title={market('noOffers')}
-              body=""
               actions={
                 <Link
                   className="btn ghost"
@@ -426,112 +429,134 @@ export default async function PartsPage({
       </section>
 
       <h2>{market('catalogueTitle')}</h2>
-
-      <nav aria-label={t('filters')}>
-        <p>{t('brand')}</p>
-        <ul>
-          <li>
-            <Link href={href({ brand: '' })} aria-current={brand ? undefined : 'page'}>
-              {t('allBrands')}
+      {loaded.state === 'unavailable' ? (
+        <StateBlock
+          kind="unavailable"
+          title={loaded.timedOut ? states('timeoutTitle') : states('unavailableTitle')}
+          body={loaded.timedOut ? states('timeoutBody') : states('unavailableBody')}
+          hint={states('unavailableHint')}
+          actions={
+            <Link className="btn primary" href={href()}>
+              {states('retry')}
             </Link>
-          </li>
-          {brands.map((option) => (
-            <li key={option.slug}>
-              <Link
-                href={href({ brand: option.slug })}
-                aria-current={brand === option.slug ? 'page' : undefined}
-              >
-                {option.name} ({option.parts})
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p>{t('category')}</p>
-        <ul>
-          <li>
-            <Link href={href({ category: '' })} aria-current={category ? undefined : 'page'}>
-              {t('allCategories')}
-            </Link>
-          </li>
-          {categories.map((option) => {
-            const key = categoryNameKey(option.code);
-            const label = key && t.has(key as never) ? t(key as never) : option.name;
-            /* The API accepts a lowercase code only (`list-parts.dto.ts` matches
+          }
+        />
+      ) : (
+        <>
+          <nav aria-label={t('filters')}>
+            <p>{t('brand')}</p>
+            <ul>
+              <li>
+                <Link href={href({ brand: '' })} aria-current={brand ? undefined : 'page'}>
+                  {t('allBrands')}
+                </Link>
+              </li>
+              {brands.map((option) => (
+                <li key={option.slug}>
+                  <Link
+                    href={href({ brand: option.slug })}
+                    aria-current={brand === option.slug ? 'page' : undefined}
+                  >
+                    {option.name} ({option.parts})
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p>{t('category')}</p>
+            <ul>
+              <li>
+                <Link href={href({ category: '' })} aria-current={category ? undefined : 'page'}>
+                  {t('allCategories')}
+                </Link>
+              </li>
+              {categories.map((option) => {
+                const key = categoryNameKey(option.code);
+                const label = key && t.has(key as never) ? t(key as never) : option.name;
+                /* The API accepts a lowercase code only (`list-parts.dto.ts` matches
                /^[a-z0-9-]+$/), and part of the catalogue stores its codes uppercase
                (SHOCK_ABSORBER, LIGHT_BULB). A link for one of those would be refused
                or return nothing, so it is drawn as a count with the reason instead of
                as a link that cannot keep its promise. */
-            const addressable =
-              option.code.trim() === option.code.trim().toLowerCase() ? option.code : null;
-            return (
-              <li key={option.code}>
-                {addressable ? (
-                  <Link
-                    href={href({ category: addressable })}
-                    aria-current={category === addressable ? 'page' : undefined}
-                  >
-                    {label} ({option.parts})
-                  </Link>
-                ) : (
-                  <span title={t('filterUnavailable')}>
-                    {label} ({option.parts})
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+                const addressable =
+                  option.code.trim() === option.code.trim().toLowerCase() ? option.code : null;
+                return (
+                  <li key={option.code}>
+                    {addressable ? (
+                      <Link
+                        href={href({ category: addressable })}
+                        aria-current={category === addressable ? 'page' : undefined}
+                      >
+                        {label} ({option.parts})
+                      </Link>
+                    ) : (
+                      <span title={t('filterUnavailable')}>
+                        {label} ({option.parts})
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-      {parts.items.length === 0 ? (
-        <StateBlock
-          kind="empty"
-          title={t('emptyTitle')}
-          body={brand || category ? t('emptyFiltered') : t('emptyCatalogue')}
-        />
-      ) : (
-        <>
-          <p>
-            {t('showing', {
-              from: from.toLocaleString('en-US'),
-              to: to.toLocaleString('en-US'),
-              total: total.toLocaleString('en-US'),
-            })}
-          </p>
-          {pages > 1 ? (
-            <Pager
-              page={effectivePage}
-              pages={pages}
-              hrefFor={(next) => href({ page: next })}
-              t={t}
+          {parts.items.length === 0 ? (
+            <StateBlock
+              kind="empty"
+              title={t('emptyTitle')}
+              body={brand || category ? t('emptyFiltered') : t('emptyCatalogue')}
+              actions={
+                brand || category ? (
+                  <Link className="btn ghost" href={href({ brand: '', category: '' })}>
+                    {t('allBrands')} · {t('allCategories')}
+                  </Link>
+                ) : undefined
+              }
             />
-          ) : null}
-          <ul>
-            {parts.items.map((part) => {
-              const catKey = categoryNameKey(part.categoryCode);
-              return (
-                <li key={part.id}>
-                  <Link href={`/${locale}/parts/${part.slug}`}>{partName(part.name)}</Link>
-                  <p>
-                    {part.brandName} ·{' '}
-                    {catKey && t.has(catKey as never) ? t(catKey as never) : part.categoryName} ·{' '}
-                    {part.sku}
-                  </p>
-                  {part.verificationStatus !== 'verified' ? (
-                    <PartStatusBadge label={t('notVerified')} />
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-          {pages > 1 ? (
-            <Pager
-              page={effectivePage}
-              pages={pages}
-              hrefFor={(next) => href({ page: next })}
-              t={t}
-            />
-          ) : null}
+          ) : (
+            <>
+              <p>
+                {t('showing', {
+                  from: from.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US'),
+                  to: to.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US'),
+                  total: total.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US'),
+                })}
+              </p>
+              {pages > 1 ? (
+                <Pager
+                  page={effectivePage}
+                  pages={pages}
+                  hrefFor={(next) => href({ page: next })}
+                  t={t}
+                />
+              ) : null}
+              <ul>
+                {parts.items.map((part) => {
+                  const catKey = categoryNameKey(part.categoryCode);
+                  return (
+                    <li key={part.id}>
+                      <Link href={`/${locale}/parts/${part.slug}`}>{partName(part.name)}</Link>
+                      <p>
+                        {part.brandName} ·{' '}
+                        {catKey && t.has(catKey as never) ? t(catKey as never) : part.categoryName}{' '}
+                        · {part.sku}
+                      </p>
+                      {part.verificationStatus !== 'verified' ? (
+                        <PartStatusBadge label={t('notVerified')} />
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+              {pages > 1 ? (
+                <Pager
+                  page={effectivePage}
+                  pages={pages}
+                  hrefFor={(next) => href({ page: next })}
+                  t={t}
+                />
+              ) : null}
+            </>
+          )}
         </>
       )}
     </PageShell>

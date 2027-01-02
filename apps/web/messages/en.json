@@ -1839,8 +1839,8 @@
       "searchPlaceholder": "Search by workshop name, service, or keyword…",
       "searchButton": "Search",
       "countLabel": "workshops listed",
-      "viewOnMap": "View on map",
-      "mapNote": "The map appears once the first verified workshop is listed.",
+      "viewOnMap": "Directions links",
+      "mapNote": "The workshops on this page have no recorded coordinates, so there are no directions links for them.",
       "railTitle": "Filter services",
       "reset": "Reset filters",
       "groupServices": "Service categories",
@@ -1904,7 +1904,11 @@
       "copyAddress": "Copy address",
       "copied": "Copied",
       "related": "Related workshops",
-      "notStated": "Not stated by the source"
+      "notStated": "Not stated by the source",
+      "noMatch": {
+        "title": "No workshops match these filters",
+        "body": "Workshops are published in the directory, but none match your current search. Try loosening or clearing the filters."
+      }
     },
     "dealers": {
       "title": "Dealers and showrooms",
@@ -1932,8 +1936,8 @@
       "searchPlaceholder": "Search by dealership name, brand, or location…",
       "searchButton": "Search",
       "countLabel": "dealerships listed",
-      "viewOnMap": "View on map",
-      "mapNote": "The map appears once a dealership with published coordinates is listed.",
+      "viewOnMap": "Directions links",
+      "mapNote": "The dealers on this page have no recorded coordinates, so there are no directions links for them.",
       "railTitle": "Filter dealerships",
       "reset": "Reset filters",
       "groupKind": "Dealership category",
@@ -1984,6 +1988,10 @@
             "foot": "Only the dealer's own listings and enquiries, nothing else."
           }
         ]
+      },
+      "noMatch": {
+        "title": "No dealers match these filters",
+        "body": "Dealers are published in the directory, but none match your current search. Try loosening or clearing the filters."
       }
     },
     "garage": {
@@ -2751,7 +2759,7 @@
     "memberSince": "Member since {year}",
     "breadcrumb": "Breadcrumb",
     "currencyEgp": "EGP",
-    "searchLead": "Search by part number, market name (spark plugs, brake pads…) or car. Order: exact number, compatibility trust, completeness, proximity, freshness, price. No in-site payment — contact the dealer directly.",
+    "searchLead": "Search by part number, market name (spark plugs, brake pads…) or car. Order: exact number, compatibility trust, completeness, city match when you set one, freshness, price. No in-site payment — contact the dealer directly.",
     "sellCta": "Sell a part",
     "q": "Part number or name",
     "qPlaceholder": "e.g. spark plugs or ILZKR7B-11",
@@ -2850,7 +2858,7 @@
     "submitted": "Received. The offer is now in review and will not show to visitors before approval.",
     "savedDraft": "Saved as draft.",
     "sellAnother": "Sell another part",
-    "submitError": "Something went wrong. Check you are signed in and that required fields and the 3 photos are complete.",
+    "submitError": "The offer was not sent. Try again, and if it keeps failing, try later.",
     "loginFirst": "Sign in first to sell.",
     "dealerPage": "Dealer page",
     "dealerOffers": "Published offers",
@@ -2910,7 +2918,8 @@
         "alreadyReported": "You already reported this offer and your report is still open with us.",
         "offerGone": "This offer is no longer published (expired, sold or suspended), so it needs no report.",
         "generic": "The report was not sent. Try again in a moment."
-      }
+      },
+      "ownOffer": "This is your own offer, so you cannot report it."
     },
     "unreviewedFitmentsNote": "Unreviewed fitment claims are recorded for this part and are not shown as confirmed compatibility until reviewed with a documented source.",
     "unreviewedFitmentsShort": "plus unreviewed fitment claims",

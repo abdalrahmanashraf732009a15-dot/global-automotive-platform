@@ -52,6 +52,7 @@ export default async function PartOfferPage({
     return (
       <PageShell>
         <StateBlock
+          headingLevel={1}
           kind="unavailable"
           title={states('unavailableTitle')}
           body={states('unavailableBody')}
@@ -90,7 +91,7 @@ export default async function PartOfferPage({
   return (
     <PageShell>
       <article className="market-offer">
-        <nav aria-label={t('breadcrumb')}>
+        <nav className="crumbs" aria-label={t('breadcrumb')}>
           <Link href={`/${locale}`}>{nav('home')}</Link>{' '}
           {<span aria-hidden="true">{locale === 'ar' ? '‹' : '›'}</span>}{' '}
           <Link href={`/${locale}/parts`}>{t('searchTitle')}</Link>
@@ -282,11 +283,11 @@ export default async function PartOfferPage({
             </div>
           ) : null}
           {Object.entries(guided)
-            .filter(([key, value]) => guidedLabels.has(key) && String(value ?? '').trim())
+            .filter(([, value]) => String(value ?? '').trim())
             .map(([key, value]) => (
               <div key={key}>
                 <dt>
-                  {guidedLabels.get(key)} ({t('trustDealerClaim')})
+                  {guidedLabels.get(key) ?? key} ({t('trustDealerClaim')})
                 </dt>
                 <dd>
                   <bdi>{value}</bdi>

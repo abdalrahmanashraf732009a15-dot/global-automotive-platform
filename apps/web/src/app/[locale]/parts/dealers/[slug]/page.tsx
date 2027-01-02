@@ -50,6 +50,7 @@ export default async function PartDealerPage({
     return (
       <PageShell>
         <StateBlock
+          headingLevel={1}
           kind="unavailable"
           title={states('unavailableTitle')}
           body={states('unavailableBody')}
@@ -76,7 +77,7 @@ export default async function PartDealerPage({
 
   return (
     <PageShell>
-      <nav aria-label={t('breadcrumb')}>
+      <nav className="crumbs" aria-label={t('breadcrumb')}>
         <Link href={`/${locale}`}>{nav('home')}</Link>{' '}
         {<span aria-hidden="true">{locale === 'ar' ? '‹' : '›'}</span>}{' '}
         <Link href={`/${locale}/parts`}>{t('searchTitle')}</Link>{' '}
@@ -132,7 +133,7 @@ export default async function PartDealerPage({
         {t('dealerOffers')} ({page.offerCount})
       </h2>
       {page.offers.length === 0 ? (
-        <StateBlock kind="empty" title={t('noDealerOffers')} body="" />
+        <StateBlock kind="empty" title={t('noDealerOffers')} />
       ) : (
         <ul className="market-offer-list">
           {page.offers.map((offer, i) => (

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { StateBlock } from '@/components/StateBlock';
 import workshops from '@/data/workshops.json';
 import { FEATURES } from '@/lib/features';
 
@@ -67,14 +68,25 @@ export default async function Services({ params }: { params: Promise<{ locale: s
       <h1>{t('title' as never)}</h1>
       <p className="lead">{t('lead' as never)}</p>
       <h2>{t('categoriesTitle' as never)}</h2>
-      <ul className="partrow">
-        {categories.map((c) => (
-          <li key={c.key}>
-            <span>{c.label}</span>
-            <span> ({c.count.toLocaleString('en-US')})</span>
-          </li>
-        ))}
-      </ul>
+      {categories.length ? (
+        <ul className="partrow">
+          {categories.map((c) => (
+            <li key={c.key}>
+              {FEATURES.WORKSHOPS ? (
+                <Link href={`/${locale}/workshops?service=${encodeURIComponent(c.key)}`}>
+                  {c.label} ({c.count.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US')})
+                </Link>
+              ) : (
+                <span>
+                  {c.label} ({c.count.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US')})
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <StateBlock kind="empty" title={state.title} />
+      )}
       <div style={{ marginTop: 'var(--gap-space-6)' }}>
         <p>
           {FEATURES.WORKSHOPS ? (

@@ -187,6 +187,10 @@ export function WorkshopsBrowser({
           w.name,
           w.nameAr ?? '',
           w.brand,
+          /* The operator is stated on the card's detail page («Toyota
+             Egypt», «GB Ghabbour Auto»): searching it must find the
+             workshops it runs, not only the brand they carry. */
+          w.operator ?? '',
           ...placeSearchTerms(w.city),
           w.district ?? '',
           w.street ?? '',

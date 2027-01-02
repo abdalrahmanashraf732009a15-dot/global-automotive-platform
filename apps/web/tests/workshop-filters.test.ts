@@ -201,3 +201,45 @@ test('the filter form works without JavaScript and the card prefers the Arabic n
   assert.match(browser, /rel="prev"/);
   assert.match(browser, /rel="next"/);
 });
+
+test('city and brand accept Arabic, any case, and همزة/ة/ى spellings', () => {
+  const valid = {
+    services: VALID.services,
+    cities: ['Cairo', 'Giza', 'Alexandria', 'Tanta', 'Gharbia', 'Qena'],
+    brands: ['Toyota', 'Hyundai', 'MG'],
+  };
+  for (const written of ['Cairo', 'cairo', 'CAIRO', 'القاهرة', 'القاهره']) {
+    const parsed = parseWorkshopFilters({ city: written }, valid);
+    assert.equal(parsed.filters.city, 'Cairo', written);
+    assert.deepEqual(parsed.invalid, [], written);
+  }
+  assert.equal(parseWorkshopFilters({ city: 'الجيزه' }, valid).filters.city, 'Giza');
+  assert.equal(parseWorkshopFilters({ city: 'الاسكندرية' }, valid).filters.city, 'Alexandria');
+  /* A locator spelling lands on the canonical value the filter groups by. */
+  assert.equal(parseWorkshopFilters({ city: 'Qene' }, valid).filters.city, 'Qena');
+  assert.equal(parseWorkshopFilters({ city: 'قنا' }, valid).filters.city, 'Qena');
+  /* City and governorate stay distinct: طنطا is not الغربية. */
+  assert.equal(parseWorkshopFilters({ city: 'طنطا' }, valid).filters.city, 'Tanta');
+  assert.equal(parseWorkshopFilters({ city: 'الغربية' }, valid).filters.city, 'Gharbia');
+
+  for (const written of ['Toyota', 'toyota', 'TOYOTA', 'تويوتا']) {
+    const parsed = parseWorkshopFilters({ brand: written }, valid);
+    assert.equal(parsed.filters.brand, 'Toyota', written);
+    assert.deepEqual(parsed.invalid, [], written);
+  }
+  assert.equal(parseWorkshopFilters({ brand: 'هيونداي' }, valid).filters.brand, 'Hyundai');
+  assert.equal(parseWorkshopFilters({ brand: 'mg' }, valid).filters.brand, 'MG');
+  assert.equal(parseWorkshopFilters({ brand: 'ام جي' }, valid).filters.brand, 'MG');
+  /* Still unknown values are still reported by name, never healed. */
+  const unknown = parseWorkshopFilters({ city: 'أتلانتس', brand: 'نوكيا' }, valid);
+  assert.deepEqual(unknown.invalid, [
+    { field: 'city', value: 'أتلانتس' },
+    { field: 'brand', value: 'نوكيا' },
+  ]);
+});
+
+test('a service key typed by hand parses regardless of case or separator', () => {
+  const parsed = parseWorkshopFilters({ service: ['AC_COOLING', 'ac-cooling'] }, VALID);
+  assert.deepEqual(parsed.filters.services, ['ac_cooling']);
+  assert.deepEqual(parsed.invalid, []);
+});

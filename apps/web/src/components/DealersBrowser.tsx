@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import { foldSearchText } from '@/lib/search-fold';
+import { telHref } from '@/lib/phone';
 import {
   approvedDealers,
   DEALER_KINDS,
@@ -264,9 +265,13 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
                       ) : null}
                       {d.phone ? (
                         <p className="ws-card-slot">
-                          <a href={`tel:${d.phone}`} dir="ltr">
-                            {d.phone}
-                          </a>
+                          {telHref(d.phone) ? (
+                            <a href={telHref(d.phone) as string} dir="ltr">
+                              {d.phone}
+                            </a>
+                          ) : (
+                            <span dir="ltr">{d.phone}</span>
+                          )}
                         </p>
                       ) : null}
                       <div className="ws-card-actions">

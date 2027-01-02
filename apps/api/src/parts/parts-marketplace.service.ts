@@ -35,6 +35,7 @@ import {
   partTypeByCode,
   type OfferStatus,
 } from './parts-marketplace.domain';
+import { cityMatchNames, citySuggestionNames, normalizedTextSql } from './city-aliases';
 
 /**
  * Dealer offers over shared part definitions. Buyer reads only ever see
@@ -207,6 +208,14 @@ export class PartsMarketplaceService implements OnModuleInit {
       .slice(0, 120)
       .replace(/[\\%_]/g, '\\$&');
     const like = needle ? `%${needle}%` : '%';
+    /* Cities suggest across languages and spellings: «القاه» and `Cai`
+       both suggest the stored `Cairo` and «القاهرة», and «الاسكندريه»
+       the stored «الإسكندرية» — the stored value is returned as written,
+       never rewritten to the spelling the buyer typed, and a city never
+       suggests its governorate (طنطا does not suggest الغربية). */
+    const cityLikes = citySuggestionNames((q ?? '').trim().slice(0, 120)).map(
+      (name) => `%${name.replace(/[\\%_]/g, '\\$&')}%`,
+    );
     const [manufacturers, marketNames, cities] = await Promise.all([
       this.db.query<{ v: string }>(
         `SELECT DISTINCT d.manufacturer AS v FROM part_definitions d
@@ -227,9 +236,10 @@ export class PartsMarketplaceService implements OnModuleInit {
       this.db.query<{ v: string }>(
         `SELECT DISTINCT o.city AS v FROM part_offers o
           JOIN sellers s ON s.id=o.seller_id
-          WHERE o.city ILIKE $1 AND o.status='published' AND o.expires_at > now()
+          WHERE ${normalizedTextSql('o.city', { city: true })} LIKE ANY($1::text[])
+            AND o.status='published' AND o.expires_at > now()
             AND s.status='approved' AND ${noActiveSellerPenalty('s.user_id')} ORDER BY 1 LIMIT 20`,
-        [like],
+        [cityLikes.length ? cityLikes : ['%']],
       ),
     ]);
     return {
@@ -269,8 +279,15 @@ export class PartsMarketplaceService implements OnModuleInit {
     const textTerms = expanded.terms;
     for (const term of textTerms) {
       const p = push(like(term));
+      /* The term arrives folded (normalizeText: همزة/ة/ى unified, case
+         dropped), so the column is folded the same way in SQL before
+         comparing — otherwise «مراية» (term «مرايه») never matched a
+         part stored as «مراية», and only pre-folded spellings were
+         findable. Both sides folded, LIKE needs no case folding. */
       where.push(
-        `(d.market_name ILIKE ${p} OR d.manufacturer ILIKE ${p} OR d.part_model ILIKE ${p})`,
+        `(${normalizedTextSql('d.market_name')} LIKE ${p}
+          OR ${normalizedTextSql('d.manufacturer')} LIKE ${p}
+          OR ${normalizedTextSql('d.part_model')} LIKE ${p})`,
       );
     }
     // Car filters are satisfied only by a reviewed fitment (reviewed/oem,
@@ -397,7 +414,11 @@ export class PartsMarketplaceService implements OnModuleInit {
          beside it already ride as type and free-text conditions. */
       where.push(exactExpr);
     }
-    const cityParam = dto.city ? push(dto.city) : null;
+    /* Proximity is by place, not by spelling: asking for «القاهرة»
+       ranks offers stored as `Cairo`/`القاهره` first and vice versa,
+       while طنطا offers do not rank as الغربية ones — city and
+       governorate are different stored values and stay different. */
+    const cityParam = dto.city ? push(cityMatchNames(dto.city)) : null;
     const rows = await this.db.query(
       `SELECT * FROM (
          SELECT o.id, o.condition, o.quantity, o.price_amount, o.currency_code, o.city,
@@ -424,7 +445,7 @@ export class PartsMarketplaceService implements OnModuleInit {
         ORDER BY exact_number_match DESC,
                  (CASE WHEN trust_rank = 1 THEN 0 ELSE trust_rank END) DESC,
                  completeness DESC,
-                 ${cityParam ? `(lower(city) = lower(${cityParam})) DESC,` : ''}
+                 ${cityParam ? `(${normalizedTextSql('city', { city: true })} = ANY(${cityParam}::text[])) DESC,` : ''}
                  COALESCE(last_confirmed_at, published_at) DESC,
                  price_amount ASC, id ASC
         LIMIT ${push(take)} OFFSET ${push(skip)}`,

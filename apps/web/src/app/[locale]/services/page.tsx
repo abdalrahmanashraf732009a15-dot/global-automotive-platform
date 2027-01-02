@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
-import workshops from '@/data/workshops.json';
+import { serviceWorkshopCounts } from '@/lib/workshops';
 import { FEATURES } from '@/lib/features';
 
 /**
@@ -44,24 +44,20 @@ export default async function Services({ params }: { params: Promise<{ locale: s
     locale,
     namespace: 'pages.workshops' as never,
   });
-  /* The categories this page lists are the ones the workshop records actually carry,
-     counted from the same file the directory reads. The page used to print an
-     approved-looking list that no data stood behind: a category with no workshop is a
-     service the site cannot offer, and saying otherwise is a promise nobody keeps. */
-  /* The categories/counts are workshop-directory data: with the workshops
-     surface closed they must not leak here or link to a 404. */
-  const supported = new Map<string, number>();
-  for (const workshop of (FEATURES.WORKSHOPS ? workshops : []) as {
-    services?: Record<string, boolean>;
-  }[]) {
-    for (const [key, on] of Object.entries(workshop.services ?? {})) {
-      if (on) supported.set(key, (supported.get(key) ?? 0) + 1);
-    }
-  }
+  /* The categories this page lists are the ones the published workshops
+     actually carry, counted from the same WORKSHOPS/PRESENT_SERVICES the
+     directory filters by. Recounting the raw collection file here included
+     rows the directory never publishes and keys outside the taxonomy, so a
+     count could promise workshops the linked directory does not show; a
+     category with no published workshop is a service the site cannot offer,
+     and saying otherwise is a promise nobody keeps. (The surface-closed
+     case already answered 404 above, so no count leaks past it.) */
   const services = workshopLabels.raw('service' as never) as Record<string, string>;
-  const categories = [...supported.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .map(([key, count]) => ({ key, label: services[key] ?? key, count }));
+  const categories = serviceWorkshopCounts().map(({ key, count }) => ({
+    key,
+    label: services[key] ?? key,
+    count,
+  }));
   /* Only the body is rendered: the title belonged to the state block this page no
      longer draws. The key stays in both message files, unused, so a later reader
      sees what the page used to say rather than a silently missing string. */

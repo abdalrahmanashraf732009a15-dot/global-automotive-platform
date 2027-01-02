@@ -1,5 +1,6 @@
 import raw from '@/data/workshops.json';
 import { canonicalCity } from './workshop-place';
+import { assignWorkshopIds, workshopIdAliases } from './workshop-slug';
 
 export { canonicalCity, phoneHref, placeLabel, placeSearchTerms } from './workshop-place';
 
@@ -73,23 +74,12 @@ type RawRow = {
   extra?: { slug?: string; dealer_services?: Record<string, boolean> } | null;
 };
 
-/** A stable, readable detail-page slug from the row's own stated identity. */
-function slugOf(row: RawRow, i: number): string {
-  const base = [row.brand, row.name_en ?? row.name_ar, row.city]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return base || `ws-${i}`;
-}
-
-function toWorkshop(row: RawRow, i: number): Workshop {
+function toWorkshop(row: RawRow, id: string): Workshop {
   const services = Object.entries(row.services ?? {})
     .filter(([, on]) => on)
     .map(([k]) => k as ServiceKey);
   return {
-    id: row.extra?.slug ?? slugOf(row, i),
+    id,
     name: row.name_en ?? row.name_ar ?? '',
     nameAr: row.name_ar,
     brand: row.brand ?? '',
@@ -115,20 +105,42 @@ function toWorkshop(row: RawRow, i: number): Workshop {
   };
 }
 
-export const WORKSHOPS: Workshop[] = (() => {
-  const seen = new Map<string, number>();
-  return (raw as unknown as RawRow[])
-    .map(toWorkshop)
-    .filter((w) => w.name && w.sourceUrl)
-    .map((w) => {
-      const n = (seen.get(w.id) ?? 0) + 1;
-      seen.set(w.id, n);
-      return n === 1 ? w : { ...w, id: `${w.id}-${n}` };
-    });
-})();
+/* Ids come from the rows' stated identity (Arabic names keep their
+   letters, the city is canonicalised, collisions take a hashed
+   discriminator — see workshop-slug.ts), assigned over the published
+   rows only, exactly the set the directory draws. */
+const PUBLISHED_ROWS: { row: RawRow; position: number }[] = (raw as unknown as RawRow[])
+  .map((row, position) => ({ row, position }))
+  .filter(({ row }) => (row.name_en ?? row.name_ar) && row.source_url);
+
+const WORKSHOP_IDS = assignWorkshopIds(PUBLISHED_ROWS.map(({ row }) => row));
+
+export const WORKSHOPS: Workshop[] = PUBLISHED_ROWS.map(({ row }, i) =>
+  toWorkshop(row, WORKSHOP_IDS[i]),
+);
+
+/** Ids minted by the previous slug, mapped to the current id of the same
+    workshop, so links shared before the Arabic-aware slug still resolve. */
+export const WORKSHOP_ID_ALIASES: ReadonlyMap<string, string> = workshopIdAliases(
+  PUBLISHED_ROWS.map(({ row }) => row),
+  WORKSHOP_IDS,
+  PUBLISHED_ROWS.map(({ position }) => position),
+);
 
 export function workshopById(id: string): Workshop | null {
-  return WORKSHOPS.find((w) => w.id === id) ?? null;
+  /* An Arabic slug may arrive percent-encoded from a copied link. */
+  let wanted = id;
+  if (wanted.includes('%')) {
+    try {
+      wanted = decodeURIComponent(wanted);
+    } catch {
+      /* A malformed escape is simply an id nothing owns. */
+    }
+  }
+  const current = WORKSHOPS.find((w) => w.id === wanted);
+  if (current) return current;
+  const aliased = WORKSHOP_ID_ALIASES.get(wanted);
+  return aliased ? (WORKSHOPS.find((w) => w.id === aliased) ?? null) : null;
 }
 
 /** Other workshops of the same brand first, then the same city; never itself. */
@@ -154,6 +166,21 @@ export const SERVICE_CATEGORIES: ServiceKey[] = [
 export const PRESENT_SERVICES: ServiceKey[] = SERVICE_CATEGORIES.filter((s) =>
   WORKSHOPS.some((w) => w.services.includes(s)),
 );
+
+/**
+ * How many published workshops carry each present category, counted from
+ * the same WORKSHOPS/PRESENT_SERVICES the directory filters by — the
+ * services page used to recount the raw collection file, which included
+ * rows the directory never publishes and category keys outside the
+ * taxonomy, so its counts could promise workshops the directory does not
+ * show.
+ */
+export function serviceWorkshopCounts(): { key: ServiceKey; count: number }[] {
+  return PRESENT_SERVICES.map((key) => ({
+    key,
+    count: WORKSHOPS.filter((w) => w.services.includes(key)).length,
+  })).sort((a, b) => b.count - a.count);
+}
 
 export const BRANDS: string[] = [...new Set(WORKSHOPS.map((w) => w.brand))].sort();
 

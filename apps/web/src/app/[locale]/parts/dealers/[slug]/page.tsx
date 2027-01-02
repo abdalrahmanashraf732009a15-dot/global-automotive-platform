@@ -8,7 +8,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { getPartDealer } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
-import { whatsappNumber } from '@/lib/phone';
+import { telHref, whatsappHref } from '@/lib/phone';
 import { formatValidDate, validDate } from '@/lib/offer-date';
 
 export async function generateMetadata({
@@ -101,16 +101,20 @@ export default async function PartDealerPage({
             <>
               {' · '}
               {t('contactPhone')}:{' '}
-              <a dir="ltr" href={`tel:${s(d.phone)}`}>
-                {s(d.phone)}
-              </a>
+              {telHref(s(d.phone)) ? (
+                <a dir="ltr" href={telHref(s(d.phone)) as string}>
+                  {s(d.phone)}
+                </a>
+              ) : (
+                <span dir="ltr">{s(d.phone)}</span>
+              )}
             </>
           ) : null}
-          {s(d.whatsapp) ? (
+          {whatsappHref(s(d.whatsapp)) ? (
             <>
               {' · '}
               {t('contactWhatsapp')}:{' '}
-              <a dir="ltr" href={`https://wa.me/${whatsappNumber(String(d.whatsapp))}`}>
+              <a dir="ltr" href={whatsappHref(s(d.whatsapp)) as string}>
                 {s(d.whatsapp)}
               </a>
             </>

@@ -1,3 +1,5 @@
+import { foldSearchText } from './search-fold';
+import { canonicalCity, placeSearchTerms } from './workshop-place';
 import type { ServiceKey } from './workshops';
 
 /**
@@ -132,6 +134,48 @@ export function canonicalWorkshopPageQuery(
   return params.toString();
 }
 
+/* The brands' Arabic names, for a filter value written the way the
+   Arabic page reads. Keyed by the stored English brand, like the place
+   table; a brand with no entry here still matches its stored spelling. */
+const BRAND_NAMES_AR: Record<string, string> = {
+  Toyota: 'تويوتا',
+  Hyundai: 'هيونداي',
+  Kia: 'كيا',
+  MG: 'إم جي',
+  Mitsubishi: 'ميتسوبيشي',
+  BMW: 'بي إم دبليو',
+  Chevrolet: 'شيفروليه',
+  Renault: 'رينو',
+  Nissan: 'نيسان',
+};
+
+/**
+ * The directory value a written filter value means, or null when it means
+ * none of them. A shared link is written by a person as often as by the
+ * page: `city=القاهرة`, `city=cairo`, `city=القاهره`, `brand=toyota` and
+ * `brand=تويوتا` all name values the directory offers, so they parse to
+ * the stored spelling instead of being reported unknown and matching
+ * nothing. Matching folds case and the Arabic letter variants
+ * (همزة/ة/ى) the search fold already unifies, and a city also matches
+ * through `canonicalCity`, so a locator spelling (`city=Qene`,
+ * `city=قنا`) lands on the canonical value the filter groups by. City
+ * and governorate stay distinct values throughout: طنطا never resolves
+ * to الغربية. An exact stored spelling always wins over a folded one.
+ */
+function resolveFilterValue(
+  written: string,
+  valid: readonly string[],
+  formsOf: (value: string) => string[],
+): string | null {
+  if (valid.includes(written)) return written;
+  const folded = foldSearchText(written);
+  if (!folded) return null;
+  for (const value of valid) {
+    if (formsOf(value).some((form) => foldSearchText(form) === folded)) return value;
+  }
+  return null;
+}
+
 /**
  * Parse the query string against the values the directory can actually
  * offer: the full service taxonomy (a category with no rows yet still
@@ -149,17 +193,32 @@ export function parseWorkshopFilters(
 
   const services: ServiceKey[] = [];
   for (const value of valuesOf(params.service)) {
-    if ((valid.services as readonly string[]).includes(value)) {
-      if (!services.includes(value as ServiceKey)) services.push(value as ServiceKey);
+    /* A category key typed by hand (`AC_COOLING`, `ac-cooling`) is the
+       same category: case and the separator are not part of its name. */
+    const key = value.toLowerCase().replace(/[\s-]+/g, '_');
+    if ((valid.services as readonly string[]).includes(key)) {
+      if (!services.includes(key as ServiceKey)) services.push(key as ServiceKey);
     } else if (!invalid.some((entry) => entry.field === 'service' && entry.value === value)) {
       invalid.push({ field: 'service', value });
     }
   }
 
-  const city = firstOf(params.city);
-  if (city && !valid.cities.includes(city)) invalid.push({ field: 'city', value: city });
-  const brand = firstOf(params.brand);
-  if (brand && !valid.brands.includes(brand)) invalid.push({ field: 'brand', value: brand });
+  const writtenCity = firstOf(params.city);
+  const city = writtenCity
+    ? (resolveFilterValue(writtenCity, valid.cities, (value) => placeSearchTerms(value)) ??
+      resolveFilterValue(canonicalCity(writtenCity) ?? writtenCity, valid.cities, (value) =>
+        placeSearchTerms(value),
+      ) ??
+      '')
+    : '';
+  if (writtenCity && !city) invalid.push({ field: 'city', value: writtenCity });
+  const writtenBrand = firstOf(params.brand);
+  const brand = writtenBrand
+    ? (resolveFilterValue(writtenBrand, valid.brands, (value) =>
+        BRAND_NAMES_AR[value] ? [value, BRAND_NAMES_AR[value]] : [value],
+      ) ?? '')
+    : '';
+  if (writtenBrand && !brand) invalid.push({ field: 'brand', value: writtenBrand });
 
   return {
     filters: {

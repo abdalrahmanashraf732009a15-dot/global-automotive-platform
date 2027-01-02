@@ -10,7 +10,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { getPartOffer, listPartTypes } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
-import { whatsappNumber } from '@/lib/phone';
+import { telHref, whatsappHref } from '@/lib/phone';
 import { formatValidDate, validDate } from '@/lib/offer-date';
 
 export async function generateMetadata({
@@ -69,6 +69,16 @@ export default async function PartOfferPage({
   if (!detail) notFound();
   const o = detail.offer;
   const s = (v: unknown) => (v === null || v === undefined || v === '' ? null : String(v));
+  /* Dealer-typed contact text becomes a link only when its shape is a
+     diallable number: an unshaped phone stays plain text, an unshaped
+     WhatsApp value draws no line at all (see lib/phone). */
+  const contactPhone = s(o.contact_phone) ?? s(o.dealer_phone);
+  const contactPhoneHref = telHref(contactPhone);
+  const contactWhatsapp = s(o.contact_whatsapp) ?? s(o.dealer_whatsapp);
+  const contactWhatsappHref = whatsappHref(
+    contactWhatsapp,
+    `${s(o.market_name) ?? ''} ${s(o.manufacturer) ?? ''} ${s(o.manufacturer_number) ?? s(o.oem_number) ?? ''}`.trim(),
+  );
   const trustLabel = (level: unknown) =>
     level === 'oem'
       ? t('trustOem')
@@ -360,22 +370,21 @@ export default async function PartOfferPage({
             )}
             {s(o.dealer_city) ? ` · ${s(o.dealer_city)}` : ''}
           </p>
-          {s(o.contact_phone) || s(o.dealer_phone) ? (
+          {contactPhone ? (
             <p>
-              <a dir="ltr" href={`tel:${s(o.contact_phone) ?? s(o.dealer_phone)}`}>
-                {s(o.contact_phone) ?? s(o.dealer_phone)}
-              </a>
+              {contactPhoneHref ? (
+                <a dir="ltr" href={contactPhoneHref}>
+                  {contactPhone}
+                </a>
+              ) : (
+                <span dir="ltr">{contactPhone}</span>
+              )}
             </p>
           ) : null}
-          {s(o.contact_whatsapp) || s(o.dealer_whatsapp) ? (
+          {contactWhatsappHref ? (
             <p>
-              <a
-                href={`https://wa.me/${whatsappNumber(String(o.contact_whatsapp ?? o.dealer_whatsapp))}?text=${encodeURIComponent(
-                  `${s(o.market_name) ?? ''} ${s(o.manufacturer) ?? ''} ${s(o.manufacturer_number) ?? s(o.oem_number) ?? ''}`.trim(),
-                )}`}
-              >
-                {t('dealerWhatsapp')}:{' '}
-                <span dir="ltr">{s(o.contact_whatsapp) ?? s(o.dealer_whatsapp)}</span>
+              <a href={contactWhatsappHref}>
+                {t('dealerWhatsapp')}: <span dir="ltr">{contactWhatsapp}</span>
               </a>
             </p>
           ) : null}

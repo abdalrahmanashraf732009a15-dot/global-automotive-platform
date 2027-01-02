@@ -937,8 +937,55 @@ describe('public parts reads', () => {
       expect(call.sql).toContain('expires_at > now()');
       expect(call.sql).toContain("status='approved'");
       expect(call.sql).toContain('FROM user_penalties up');
-      expect(call.params).toEqual(['%x\\%\\_\\\\%']);
     }
+    /* Manufacturer/market-name needles stay escaped LIKE patterns; the
+       city needle is folded (punctuation dropped) and matched against
+       the folded stored city, so its wildcards never reach SQL either. */
+    expect(calls[0].params).toEqual(['%x\\%\\_\\\\%']);
+    expect(calls[1].params).toEqual(['%x\\%\\_\\\\%']);
+    expect(calls[2].params).toEqual([['%x%']]);
+    expect(calls[2].sql).toContain('LIKE ANY($1::text[])');
+  });
+
+  it('city suggestions expand across Arabic/English spellings of one place', async () => {
+    const { db, calls } = fakeDb([() => [], () => [], () => [{ v: 'Cairo' }]]);
+    const out = await new PartsMarketplaceService(db).suggestions('القاه');
+    /* The stored value comes back as written, never rewritten. */
+    expect(out.cities).toEqual(['Cairo']);
+    const patterns = calls[2].params[0] as string[];
+    expect(patterns).toContain('%cairo%');
+    expect(patterns.some((pattern) => pattern.includes('قاهر'))).toBe(true);
+  });
+
+  it('free-text search folds the column the way it folds the term', async () => {
+    const { db, calls } = fakeDb([() => []]);
+    await new PartsMarketplaceService(db).search({ q: 'مراية إكسسوارات' });
+    /* Terms ride folded («مرايه», «اكسسوارات»); the columns are folded
+       in SQL with the same letter map, so a part stored «مراية» or
+       «إكسسوارات» matches instead of only pre-folded spellings. */
+    expect(calls[0].params).toContain('%مرايه%');
+    expect(calls[0].params).toContain('%اكسسوارات%');
+    expect(calls[0].sql).toContain(
+      "translate(lower(coalesce(d.market_name, '')), 'أإآٱةىؤئ', 'ااااهيوي')",
+    );
+    expect(calls[0].sql).toContain('coalesce(d.manufacturer');
+    expect(calls[0].sql).toContain('coalesce(d.part_model');
+    expect(calls[0].sql).not.toContain('d.market_name ILIKE');
+  });
+
+  it('proximity ranks the same place in either language, city not governorate', async () => {
+    const { db, calls } = fakeDb([() => []]);
+    await new PartsMarketplaceService(db).search({ city: 'القاهرة' });
+    const names = calls[0].params.find((param) => Array.isArray(param)) as string[];
+    expect(names).toContain('cairo');
+    expect(calls[0].sql).toContain('= ANY($');
+    expect(calls[0].sql).not.toContain('lower(city) = lower(');
+
+    const second = fakeDb([() => []]);
+    await new PartsMarketplaceService(second.db).search({ city: 'طنطا' });
+    const tanta = second.calls[0].params.find((param) => Array.isArray(param)) as string[];
+    expect(tanta).toContain('tanta');
+    expect(tanta).not.toContain('gharbia');
   });
 
   it('offer detail selects public columns, never review or spam internals', async () => {

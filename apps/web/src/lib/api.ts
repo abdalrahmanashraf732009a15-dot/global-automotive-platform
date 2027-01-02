@@ -496,7 +496,9 @@ export interface PartOfferDetail {
 
 export async function getPartOffer(id: string): Promise<PartOfferDetail | null> {
   const r = await apiGet(`/part-offers/${encodeURIComponent(id)}`, 0);
-  if (r.status === 404) return null;
+  /* A malformed id is 400 from the UUID pipe: that offer cannot exist,
+     so it is a 404 page, not an unavailable-with-retry dead end. */
+  if (r.status === 404 || r.status === 400) return null;
   if (!r.ok) throw new Error(`API /part-offers/${id} ${r.status}`);
   return r.json();
 }

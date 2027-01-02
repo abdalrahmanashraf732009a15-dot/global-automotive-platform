@@ -188,6 +188,10 @@ export function WorkshopsBrowser({
           w.district ?? '',
           w.street ?? '',
           ...w.servicesStated,
+          /* The placeholder promises searching by service: the known
+             categories' translated names belong in the haystack, not
+             only the raw English the rows stated. */
+          ...w.services.map((service) => t(`service.${service}`)),
         ];
         const folded = foldSearchText(hay.join(' '));
         /* Every word, any order («القاهرة تويوتا» finds the Toyota
@@ -196,7 +200,7 @@ export function WorkshopsBrowser({
       }
       return true;
     });
-  }, [workshops, city, brand, query, services, invalid]);
+  }, [workshops, city, brand, query, services, invalid, t]);
 
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const current = Math.min(page, pages);

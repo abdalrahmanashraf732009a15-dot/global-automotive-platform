@@ -659,7 +659,7 @@ export default function StudioViewer({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (sun.shadow as any).map = null;
     if (quality === 'auto') R.current.autoCheckUntil = performance.now() + 3000;
-  }, [level, quality, glEpoch]);
+  }, [level, quality, glEpoch, rendererReady]);
 
   // ---------- model load (model or effective LOD change) ----------
   useEffect(() => {
@@ -883,7 +883,16 @@ export default function StudioViewer({
         window.__studio.inFlight = R.current.inFlight;
       }
       setBusy(false);
-    })().catch((e) => console.error('studio load failed', e));
+    })().catch((e) => {
+      console.error('studio load failed', e);
+      /* A failure after the GLB arrived (bounds/materials/fit) is still
+         a failed load: show the retry state instead of «loading»
+         forever with busy stuck on. */
+      if (!cancelled) {
+        setLoadError(true);
+        setBusy(false);
+      }
+    });
     return () => {
       cancelled = true;
     };

@@ -11,6 +11,7 @@ import { getPartOffer, listPartTypes } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
 import { whatsappNumber } from '@/lib/phone';
+import { formatValidDate, validDate } from '@/lib/offer-date';
 
 export async function generateMetadata({
   params,
@@ -136,30 +137,20 @@ export default async function PartOfferPage({
             ? ` · ${t('deliveryNote')} (${t('trustDealerClaim')}): ${s(o.delivery_note)}`
             : ''}
         </p>
-        {s(o.expires_at) ? (
+        {validDate(o.expires_at) ? (
           <p>
-            {t('expires', {
-              date: new Date(String(o.expires_at)).toLocaleDateString(
-                locale === 'ar' ? 'ar-EG' : 'en-GB',
-              ),
-            })}
+            {t('expires', { date: formatValidDate(o.expires_at, locale) ?? '' })}
             {' · '}
             {t('daysLeft', {
               days: Math.max(
                 0,
-                Math.ceil((new Date(String(o.expires_at)).getTime() - Date.now()) / 86400000),
+                Math.ceil(((validDate(o.expires_at)?.getTime() ?? 0) - Date.now()) / 86400000),
               ),
             })}
           </p>
         ) : null}
-        {s(o.last_confirmed_at) ? (
-          <p>
-            {t('lastConfirmed', {
-              date: new Date(String(o.last_confirmed_at)).toLocaleDateString(
-                locale === 'ar' ? 'ar-EG' : 'en-GB',
-              ),
-            })}
-          </p>
+        {formatValidDate(o.last_confirmed_at, locale) ? (
+          <p>{t('lastConfirmed', { date: formatValidDate(o.last_confirmed_at, locale) ?? '' })}</p>
         ) : null}
 
         {detail.photos.length ? (
@@ -450,11 +441,9 @@ export default async function PartOfferPage({
                         : ''}{' '}
                     · {formatPriceAmount(other.price_amount, locale)}{' '}
                     {s(other.currency_code) === 'EGP' ? t('currencyEgp') : s(other.currency_code)} ·{' '}
-                    {s(other.expires_at)
+                    {formatValidDate(other.expires_at, locale)
                       ? `${t('expires', {
-                          date: new Date(String(other.expires_at)).toLocaleDateString(
-                            locale === 'ar' ? 'ar-EG' : 'en-GB',
-                          ),
+                          date: formatValidDate(other.expires_at, locale) ?? '',
                         })} · `
                       : ''}
                     {t('completeness', { score: Number(other.completeness ?? 0) })} ·{' '}

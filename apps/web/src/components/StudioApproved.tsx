@@ -490,6 +490,15 @@ export function StudioApproved({
     };
     window.addEventListener('gap:snapshot:result', onResult);
     window.dispatchEvent(new CustomEvent('gap:snapshot'));
+    /* The viewer chunk may not be listening yet (or may never answer):
+       without a timeout the in-flight flag stayed set and every later
+       click was swallowed for the rest of the page's life. */
+    window.setTimeout(() => {
+      if (!snapshotInFlight.current) return;
+      snapshotInFlight.current = false;
+      window.removeEventListener('gap:snapshot:result', onResult);
+      setNotice(L.studioSnapshotFailed);
+    }, 5000);
   }
 
   /* «Dimensions & info» is the model-info section of this panel, not the

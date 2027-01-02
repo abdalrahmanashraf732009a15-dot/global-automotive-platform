@@ -9,6 +9,7 @@ import { getPartDealer } from '@/lib/api';
 import { photoDisplayUrl } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
 import { whatsappNumber } from '@/lib/phone';
+import { formatValidDate, validDate } from '@/lib/offer-date';
 
 export async function generateMetadata({
   params,
@@ -115,8 +116,8 @@ export default async function PartDealerPage({
             </>
           ) : null}
         </p>
-        {s(d.created_at) ? (
-          <p>{t('memberSince', { year: String(new Date(String(d.created_at)).getFullYear()) })}</p>
+        {validDate(d.created_at) ? (
+          <p>{t('memberSince', { year: String(validDate(d.created_at)?.getFullYear()) })}</p>
         ) : null}
         {s(d.description) ? (
           <p>
@@ -166,11 +167,9 @@ export default async function PartDealerPage({
                     ? ` · ${t('new')}`
                     : ''}{' '}
                 ·{' '}
-                {s(offer.expires_at)
+                {formatValidDate(offer.expires_at, locale)
                   ? `${t('expires', {
-                      date: new Date(String(offer.expires_at)).toLocaleDateString(
-                        locale === 'ar' ? 'ar-EG' : 'en-GB',
-                      ),
+                      date: formatValidDate(offer.expires_at, locale) ?? '',
                     })} · `
                   : ''}
                 {t('completeness', { score: Number(offer.completeness ?? 0) })} ·{' '}

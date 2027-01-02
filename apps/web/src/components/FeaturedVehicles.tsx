@@ -23,6 +23,11 @@ import { VehiclePhoto } from './VehiclePhoto';
 export type FeaturedItem = {
   id: string;
   name: string;
+  /* Make and model as the record states them, apart: splitting `name` on
+     its first space breaks a multi-word marque ("Land Rover Defender"
+     became make "Land", model "Rover Defender"). */
+  make: string;
+  model: string;
   photo: VehiclePhotoInfo | null;
   body: string | null;
   powerHp: number | null;
@@ -161,8 +166,8 @@ export function FeaturedVehicles({
                     displayed={displayed}
                     photo={v.photo}
                     alt={v.photo?.alt || v.name}
-                    make={v.name.split(' ')[0]}
-                    model={v.name.split(' ').slice(1).join(' ')}
+                    make={v.make}
+                    model={v.model}
                     missingLabel={labels.noImage}
                   />
                 </Link>

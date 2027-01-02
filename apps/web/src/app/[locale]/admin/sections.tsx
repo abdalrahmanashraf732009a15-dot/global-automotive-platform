@@ -49,16 +49,47 @@ interface ReviewRow {
   licence: Licence | null;
 }
 
-function LicenceCell({ licence }: { licence: Licence | null }) {
-  if (!licence) return <span className="admin-hint">—</span>;
+async function LicenceCell({ licence, locale }: { licence: Licence | null; locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'admin' as never });
+  if (!licence)
+    return (
+      <span className="admin-hint">
+        <span aria-hidden="true">—</span>
+        <span className="sr-only">{t('errors.noLicence' as never)}</span>
+      </span>
+    );
   return (
     <>
       <span dir="ltr">{licence.type}</span>{' '}
-      <span className="gap-badge" data-tone={licence.approved ? 'verified' : 'warning'}>
+      <span
+        className="gap-badge"
+        data-tone={licence.approved ? 'verified' : 'warning'}
+        aria-hidden="true"
+      >
         {licence.approved ? '✓' : '!'}
+      </span>
+      <span className="sr-only">
+        {licence.approved ? t('statuses.verified' as never) : t('statuses.unverified' as never)}
       </span>
     </>
   );
+}
+
+/** The current filters/page as one query string, for an action form to carry
+ *  back (`return_search` in actions.ts); outcome keys are not filters. */
+function returnSearch(search: Search): string {
+  const q = new URLSearchParams();
+  for (const [key, value] of Object.entries(search)) {
+    if (
+      ['ok', 'error', 'approved', 'requested', 'failed', 'codes', 'skipped', 'duplicates'].includes(
+        key,
+      )
+    )
+      continue;
+    if (typeof value === 'string') q.set(key, value);
+    else if (Array.isArray(value)) for (const item of value) q.append(key, item);
+  }
+  return q.toString();
 }
 
 function Pager({
@@ -66,18 +97,36 @@ function Pager({
   total,
   tab,
   label,
+  search,
+  prevLabel,
+  nextLabel,
 }: {
   page: number;
   total: number;
   tab: Tab;
   label: string;
+  search: Search;
+  prevLabel: string;
+  nextLabel: string;
 }) {
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   if (pages <= 1) return null;
+  /* The whole current search travels, only `page` replaced: paging must not
+     silently drop the filters the reviewer is looking through. */
+  const href = (target: number): string => {
+    const q = new URLSearchParams();
+    for (const [key, value] of Object.entries(search)) {
+      if (typeof value === 'string') q.set(key, value);
+      else if (Array.isArray(value)) for (const item of value) q.append(key, item);
+    }
+    q.set('tab', tab);
+    q.set('page', String(target));
+    return `?${q.toString()}`;
+  };
   return (
     <nav className="admin-pager" aria-label={label}>
       {page > 1 ? (
-        <a className="gap-link" href={`?tab=${tab}&page=${page - 1}`} rel="prev">
+        <a className="gap-link" href={href(page - 1)} rel="prev" aria-label={prevLabel}>
           ‹
         </a>
       ) : null}
@@ -85,7 +134,7 @@ function Pager({
         {page} / {pages}
       </span>
       {page < pages ? (
-        <a className="gap-link" href={`?tab=${tab}&page=${page + 1}`} rel="next">
+        <a className="gap-link" href={href(page + 1)} rel="next" aria-label={nextLabel}>
           ›
         </a>
       ) : null}
@@ -198,12 +247,13 @@ export async function ReviewSection({ locale, search }: { locale: string; search
                   </span>
                 </td>
                 <td>
-                  <LicenceCell licence={row.licence} />
+                  <LicenceCell licence={row.licence} locale={locale} />
                 </td>
                 <td>{row.updated_at.slice(0, 10)}</td>
                 <td>
                   <form action={reviewAction} className="admin-row-form">
                     <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="return_search" value={returnSearch(search)} />
                     <input type="hidden" name="table" value={table} />
                     <input type="hidden" name="id" value={row.id} />
                     <label className="sr-only" htmlFor={`reason-${row.id}`}>
@@ -255,6 +305,9 @@ export async function ReviewSection({ locale, search }: { locale: string; search
       )}
       <Pager
         label={t('common.pager' as never)}
+        prevLabel={t('common.prev' as never)}
+        nextLabel={t('common.next' as never)}
+        search={search}
         page={page}
         total={queue?.total ?? 0}
         tab="review"
@@ -272,10 +325,34 @@ export async function BulkSection({ locale, search }: { locale: string; search: 
     ? ((await summaryRes.json()) as { tables: { table: string; pending: number }[] })
     : null;
   const table = one(search, 'table') || summary?.tables[0]?.table || 'asset_licenses';
-  const approved = one(search, 'approved');
-  const requested = one(search, 'requested');
-  const refused = one(search, 'failed');
-  const codes = one(search, 'codes');
+  /* The result travels in the query, so it is only shown when it could be a
+     real batch answer: `ok=bulk`, whole counts inside the 500-row limit, and
+     approved + refused no more than requested. A hand-written URL cannot
+     print invented approval figures above the form. */
+  const count = (value: string, max: number): number | null => {
+    const n = Number(value);
+    return value !== '' && Number.isInteger(n) && n >= 0 && n <= max ? n : null;
+  };
+  const approved = count(one(search, 'approved'), 500);
+  const requested = count(one(search, 'requested'), 500);
+  const refused = count(one(search, 'failed'), 500);
+  const skipped = count(one(search, 'skipped'), 100_000);
+  const duplicates = count(one(search, 'duplicates'), 100_000);
+  const codes = one(search, 'codes')
+    .split(',')
+    .filter((code) => /^[A-Z0-9_]{1,64}$/.test(code))
+    .slice(0, 5)
+    .join(',');
+  const bulkResult =
+    one(search, 'ok') === 'bulk' &&
+    approved !== null &&
+    requested !== null &&
+    requested > 0 &&
+    approved <= requested &&
+    (refused === null || approved + refused <= requested) &&
+    (skipped === null || duplicates === null || duplicates <= skipped)
+      ? { approved, requested, refused, skipped, duplicates }
+      : null;
 
   return (
     <>
@@ -284,6 +361,7 @@ export async function BulkSection({ locale, search }: { locale: string; search: 
       <p className="admin-lede">{t('bulk.limit' as never)}</p>
       <form action={bulkApproveAction} className="admin-form">
         <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="return_search" value={returnSearch(search)} />
         <label>
           {t('bulk.table' as never)}{' '}
           <select name="table" defaultValue={table}>
@@ -321,11 +399,25 @@ export async function BulkSection({ locale, search }: { locale: string; search: 
           {t('bulk.submit' as never)}
         </button>
       </form>
-      {approved ? (
+      {bulkResult ? (
         <p className="gap-alert" data-tone="info" role="status">
-          {t('bulk.approved' as never)}: {approved} / {requested}
-          {refused && refused !== '0' ? ` · ${t('bulk.failed' as never)}: ${refused}` : ''}
+          {t('bulk.approved' as never)}: {bulkResult.approved} / {bulkResult.requested}
+          {bulkResult.refused ? ` · ${t('bulk.failed' as never)}: ${bulkResult.refused}` : ''}
+          {bulkResult.skipped
+            ? ` · ${t('bulk.skipped' as never)}: ${bulkResult.skipped}${
+                bulkResult.duplicates
+                  ? ` (${t('bulk.duplicates' as never)}: ${bulkResult.duplicates})`
+                  : ''
+              }`
+            : ''}
           {codes ? ` · ${codes}` : ''}
+        </p>
+      ) : skipped && ['NO_IDS', 'SAVE_FAILED', 'INVALID_TARGET'].includes(one(search, 'error')) ? (
+        /* A refused batch still accounts for the tokens that never left
+           the form, so the paste is never silently shorter than it looked. */
+        <p className="gap-alert" data-tone="info" role="status">
+          {t('bulk.skipped' as never)}: {skipped}
+          {duplicates ? ` (${t('bulk.duplicates' as never)}: ${duplicates})` : ''}
         </p>
       ) : null}
     </>
@@ -504,6 +596,9 @@ export async function AuditSection({ locale, search }: { locale: string; search:
       )}
       <Pager
         label={t('common.pager' as never)}
+        prevLabel={t('common.prev' as never)}
+        nextLabel={t('common.next' as never)}
+        search={search}
         page={page}
         total={trail?.total ?? actions?.total ?? 0}
         tab="audit"
@@ -596,6 +691,7 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
                 <td>
                   <form action={companyStatusAction} className="admin-row-form">
                     <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="return_search" value={returnSearch(search)} />
                     <input type="hidden" name="id" value={row.id} />
                     <input
                       type="hidden"
@@ -616,6 +712,9 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
       )}
       <Pager
         label={t('common.pager' as never)}
+        prevLabel={t('common.prev' as never)}
+        nextLabel={t('common.next' as never)}
+        search={search}
         page={page}
         total={data?.total ?? 0}
         tab="manufacturers"
@@ -698,7 +797,7 @@ export async function ImagesSection({ locale, search }: { locale: string; search
                   </td>
                   <td dir="ltr">{row.width && row.height ? `${row.width}×${row.height}` : '—'}</td>
                   <td>
-                    <LicenceCell licence={row.licence} />
+                    <LicenceCell licence={row.licence} locale={locale} />
                   </td>
                   <td>
                     <span className="gap-badge" data-tone={shown ? 'verified' : 'neutral'}>
@@ -708,6 +807,7 @@ export async function ImagesSection({ locale, search }: { locale: string; search
                   <td>
                     <form action={imageDisplayAction} className="admin-row-form">
                       <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="return_search" value={returnSearch(search)} />
                       <input type="hidden" name="id" value={row.id} />
                       <input
                         type="hidden"
@@ -741,7 +841,15 @@ export async function ImagesSection({ locale, search }: { locale: string; search
           </tbody>
         </table>
       )}
-      <Pager label={t('common.pager' as never)} page={page} total={data?.total ?? 0} tab="images" />
+      <Pager
+        label={t('common.pager' as never)}
+        prevLabel={t('common.prev' as never)}
+        nextLabel={t('common.next' as never)}
+        search={search}
+        page={page}
+        total={data?.total ?? 0}
+        tab="images"
+      />
     </>
   );
 }
@@ -830,12 +938,13 @@ export async function Models3dSection({ locale, search }: { locale: string; sear
                   </td>
                   <td dir="ltr">{row.poly_count ?? '—'}</td>
                   <td>
-                    <LicenceCell licence={row.licence} />
+                    <LicenceCell licence={row.licence} locale={locale} />
                   </td>
                   <td>{row.assets}</td>
                   <td>
                     <form action={modelStatusAction} className="admin-row-form">
                       <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="return_search" value={returnSearch(search)} />
                       <input type="hidden" name="id" value={row.id} />
                       <input
                         type="hidden"
@@ -855,7 +964,15 @@ export async function Models3dSection({ locale, search }: { locale: string; sear
           </tbody>
         </table>
       )}
-      <Pager label={t('common.pager' as never)} page={page} total={data?.total ?? 0} tab="3d" />
+      <Pager
+        label={t('common.pager' as never)}
+        prevLabel={t('common.prev' as never)}
+        nextLabel={t('common.next' as never)}
+        search={search}
+        page={page}
+        total={data?.total ?? 0}
+        tab="3d"
+      />
     </>
   );
 }

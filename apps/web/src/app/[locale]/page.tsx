@@ -10,6 +10,7 @@ import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
 import { SearchAutocomplete, type SearchSuggestion } from '@/components/SearchAutocomplete';
 import { FEATURES } from '@/lib/features';
+import { valuesOf } from '@/lib/catalogue-filters';
 import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
 import { StateBlock } from '@/components/StateBlock';
 
@@ -139,69 +140,69 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const states = await getTranslations('states');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
-  /* The display state comes from the database, one read per request (order 027).
-     The hero frame is the owner's own render, displayed since his decision of
-     2026-12-14; the band keeps its stage and its copy either way. */
-  const display = await displayState();
+  /* The page's four reads are independent, so they run together and fail
+     apart: the display state (order 027; it already fails closed to no
+     picture), the catalogue list, the catalogue-wide facets, and the part
+     types. One failing must not blank or mislabel the others — in
+     particular a facets failure only dashes the hero counts, it does not
+     raise the catalogue-unavailable banner over a live catalogue. */
+  const [displayAnswer, vehiclesAnswer, facetsAnswer, partTypesAnswer] = await Promise.allSettled([
+    displayState(),
+    getAllVehicles(),
+    listCatalogueFacets(),
+    listPartTypes(),
+  ]);
+  const display: DisplayState = displayAnswer.status === 'fulfilled' ? displayAnswer.value : {};
   const heroShown = isDisplayed(display, ASSET_HOME_HERO) || isDisplayed(display, 'img-home-hero');
 
-  /* The catalogue is the API's, read once for this request: the hero's counts,
-     the brand row, the body and market selects and the featured band all read the
-     same list, so none of them can disagree with the catalogue a visitor opens
-     next. A row the API does not return is not on this page. */
-  let vehicles: VehicleSummary[] = [];
-  let catalogueUnavailable = false;
-  try {
-    vehicles = await getAllVehicles();
-  } catch {
-    catalogueUnavailable = true;
-  }
+  /* The catalogue is the API's, read once for this request: the brand row and
+     the featured band read the same list, so neither can disagree with the
+     catalogue a visitor opens next. A row the API does not return is not on
+     this page, and only this read failing is "catalogue unavailable". */
+  const vehicles: VehicleSummary[] =
+    vehiclesAnswer.status === 'fulfilled' ? vehiclesAnswer.value : [];
+  const catalogueUnavailable = vehiclesAnswer.status === 'rejected';
   /* The band's two counts are catalogue-wide, from the facets the API computes over
      every vehicle. Counting this page's list would print the fetch's own ceiling once
      the catalogue passed it, and the band would stop moving while the catalogue grew.
      Models and brands are distinct values, and the label says models: a configuration
-     is not a car. */
-  let heroCars: number | null = null;
-  let heroBrands: number | null = null;
-  let searchSuggestions: SearchSuggestion[] = [];
-  try {
-    const facets = await listCatalogueFacets();
-    heroCars = facets.models.length;
-    heroBrands = facets.makes.length;
-    /* Make/model suggestions are not serialized into this page any more:
-       every make and model (plus a datalist copy of each) travelled in the
-       home HTML for a list most visitors never open. The combobox fetches
-       the header search's cached /api/search/suggestions on first focus;
-       only the parts group below, which that endpoint does not carry,
-       still travels inline. */
-  } catch {
-    catalogueUnavailable = true;
-    heroCars = null;
-    heroBrands = null;
-  }
+     is not a car. No facets, no counts: the band prints its dash. */
+  const facets = facetsAnswer.status === 'fulfilled' ? facetsAnswer.value : null;
+  const heroCars: number | null = facets ? facets.models.length : null;
+  const heroBrands: number | null = facets ? facets.makes.length : null;
+  /* Make/model suggestions are not serialized into this page any more:
+     every make and model (plus a datalist copy of each) travelled in the
+     home HTML for a list most visitors never open. The combobox fetches
+     the header search's cached /api/search/suggestions on first focus;
+     only the parts group below, which that endpoint does not carry,
+     still travels inline. */
   /* Design 11 parts group: real part types with their market names and
-     synonyms, from the same types endpoint the market itself uses. */
-  try {
-    const partTypes = await listPartTypes();
-    searchSuggestions = [
-      ...searchSuggestions,
-      ...partTypes.map((type) => {
-        const name = locale === 'ar' ? type.nameAr : type.nameEn;
-        return {
-          value: name,
-          label: name,
-          keywords: (type.synonyms ?? []).join(' '),
-          group: 'part' as const,
-          href: `/${locale}/parts?q=${encodeURIComponent(name)}`,
-        };
-      }),
-    ];
-  } catch {
-    /* no parts group without the types list; car search still works */
-  }
+     synonyms, from the same types endpoint the market itself uses. No types
+     list, no parts group; car search still works. */
+  const searchSuggestions: SearchSuggestion[] =
+    partTypesAnswer.status === 'fulfilled'
+      ? partTypesAnswer.value.map((type) => {
+          const name = locale === 'ar' ? type.nameAr : type.nameEn;
+          return {
+            value: name,
+            label: name,
+            keywords: (type.synonyms ?? []).join(' '),
+            group: 'part' as const,
+            href: `/${locale}/parts?q=${encodeURIComponent(name)}`,
+          };
+        })
+      : [];
 
   const brands = topMarques(vehicles, 8);
-  const bodies = [...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))] as string[];
+  /* Body options come from the facets when they answered — catalogue-wide,
+     not just this fetch's rows — and from the list itself when they did
+     not. Either way they pass through the catalogue page's own reading of
+     its `body` field (`valuesOf`: trimmed, at most the API's 32 characters,
+     no case-only duplicates), so every option offered here is a value that
+     filter will actually apply instead of silently dropping. */
+  const bodies = facets
+    ? valuesOf(facets.bodies)
+    : valuesOf(vehicles.map((v) => v.bodyStyle).filter((v): v is string => Boolean(v)));
   /* Display label only: the submitted/filter value stays the record's
      own body string, but «sedan»/«suv» are not Arabic page words. */
   const bodyLabel = (b: string) =>
@@ -212,6 +213,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const featured: FeaturedItem[] = pickFeatured(vehicles, 4).map((car) => ({
     id: car.id,
     name: `${car.make} ${car.model}`,
+    make: car.make,
+    model: car.model,
     body: car.bodyStyle ?? null,
     photo: photoOf(car, display),
     powerHp: car.powerHp ?? null,
@@ -499,22 +502,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           vector mark from Wikimedia Commons, drawn in one ink; a marque with no
           clean vector falls back to its name set as a wordmark. The licence table
           records every file (owner decision, 2026-12-10). */}
-      <section className="brandrow" aria-labelledby="brands-title">
-        <div className="wrap">
-          <h2 id="brands-title">{ui('brandsTitle')}</h2>
-          <p className="brandrow-lead">{ui('brandsLead')}</p>
-          <ul>
-            {brands.map((b) => (
-              <li key={b}>
-                <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
-                  <BrandLogo make={b} />
-                  <span className="brand-name">{b}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {brands.length > 0 ? (
+        <section className="brandrow" aria-labelledby="brands-title">
+          <div className="wrap">
+            <h2 id="brands-title">{ui('brandsTitle')}</h2>
+            <p className="brandrow-lead">{ui('brandsLead')}</p>
+            <ul>
+              {brands.map((b) => (
+                <li key={b}>
+                  <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
+                    <BrandLogo make={b} />
+                    <span className="brand-name">{b}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {/* Featured vehicles: the frame's band under the brands */}
       {featured.length > 0 ? (

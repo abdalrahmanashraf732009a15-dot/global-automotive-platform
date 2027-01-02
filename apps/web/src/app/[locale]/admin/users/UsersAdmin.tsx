@@ -1,7 +1,8 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
+import { onSessionLost } from '@/components/session-state';
 
 interface UserRow {
   id: string;
@@ -31,6 +32,7 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
 export function UsersAdmin() {
   const t = useTranslations('admin.users' as never);
   const tc = useTranslations('admin.common' as never);
+  const ts = useTranslations('states' as never);
   const [search, setSearch] = useState('');
   const [role, setRole] = useState('');
   const [page, setPage] = useState(1);
@@ -38,32 +40,82 @@ export function UsersAdmin() {
   const [error, setError] = useState<'load' | 'forbidden' | null>(null);
   const [detail, setDetail] = useState<UserDetail | null>(null);
   const [detailError, setDetailError] = useState<string | null>(null);
+  /* A detail that never opened has no modal to report in: its error stands
+     above the table instead of being set where nobody can see it. */
+  const [openError, setOpenError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /* Search-as-you-type fires a load per keystroke; only the newest answer
+     may land, or a slow earlier one overwrites the current filter's rows. */
+  const loadSeq = useRef(0);
+  const detailSeq = useRef(0);
+
+  /* User rows are personal: sign-out or a lost session (here or in
+     another tab) clears the table and any open detail and lands on the
+     forbidden state. Bumping both sequence guards keeps an in-flight
+     load/detail from resurrecting them; search/role/page stay untouched
+     so the load effect does not refire and flash the table. */
+  useEffect(
+    () =>
+      onSessionLost(() => {
+        loadSeq.current++;
+        detailSeq.current++;
+        setData(null);
+        setDetail(null);
+        setDetailError(null);
+        setOpenError(null);
+        setBusy(false);
+        setError('forbidden');
+      }),
+    [],
+  );
 
   const load = useCallback(async () => {
+    const seq = ++loadSeq.current;
     setError(null);
     const q = new URLSearchParams({ page: String(page), pageSize: '25' });
     if (search) q.set('search', search);
     if (role) q.set('role', role);
-    const res = await api(`users?${q}`);
-    if (res.status === 403) return setError('forbidden');
-    if (!res.ok) return setError('load');
-    setData(await res.json());
+    try {
+      const res = await api(`users?${q}`);
+      if (seq !== loadSeq.current) return;
+      if (res.status === 401 || res.status === 403) return setError('forbidden');
+      if (!res.ok) return setError('load');
+      const body = (await res.json()) as { total: number; items: UserRow[] };
+      if (seq !== loadSeq.current) return;
+      setData(body);
+    } catch {
+      if (seq === loadSeq.current) setError('load');
+    }
   }, [page, search, role]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  const openDetail = async (id: string) => {
+  const openDetail = async (id: string, insideModal = false) => {
+    const seq = ++detailSeq.current;
     setDetailError(null);
-    const res = await api(`users/${id}`);
-    if (!res.ok) return setDetailError(t('errors.load' as never));
-    setDetail(await res.json());
+    setOpenError(null);
+    try {
+      const res = await api(`users/${id}`);
+      if (seq !== detailSeq.current) return;
+      if (res.status === 401 || res.status === 403) return setError('forbidden');
+      if (!res.ok)
+        return insideModal
+          ? setDetailError(t('errors.load' as never))
+          : setOpenError(t('errors.load' as never));
+      const body = (await res.json()) as UserDetail;
+      if (seq !== detailSeq.current) return;
+      setDetail(body);
+    } catch {
+      if (seq !== detailSeq.current) return;
+      if (insideModal) setDetailError(t('errors.load' as never));
+      else setOpenError(t('errors.load' as never));
+    }
   };
 
   const toggleRole = (code: string) => {
-    if (!detail) return;
+    if (!detail || busy) return;
     const has = detail.roles.includes(code);
     setDetail({
       ...detail,
@@ -72,7 +124,7 @@ export function UsersAdmin() {
   };
 
   const saveRoles = async () => {
-    if (!detail || detail.roles.length === 0) return;
+    if (!detail || busy || detail.roles.length === 0) return;
     setBusy(true);
     setDetailError(null);
     try {
@@ -93,31 +145,44 @@ export function UsersAdmin() {
       }
       await load();
       setDetail(null);
+    } catch {
+      setDetailError(t('errors.save' as never));
     } finally {
       setBusy(false);
     }
   };
 
   const revokeSessions = async () => {
-    if (!detail) return;
+    if (!detail || busy) return;
     setBusy(true);
     setDetailError(null);
     try {
       const res = await api(`users/${detail.id}/sessions/revoke`, { method: 'POST' });
       if (!res.ok) return setDetailError(t('errors.save' as never));
-      await openDetail(detail.id);
+      await openDetail(detail.id, true);
       await load();
+    } catch {
+      setDetailError(t('errors.save' as never));
     } finally {
       setBusy(false);
     }
   };
 
   if (error === 'forbidden') return <Alert tone="error">{t('errors.forbidden' as never)}</Alert>;
-  if (error === 'load') return <Alert tone="error">{t('errors.load' as never)}</Alert>;
+  if (error === 'load')
+    return (
+      <Alert tone="error">
+        {t('errors.load' as never)}{' '}
+        <Button variant="secondary" onClick={() => void load()}>
+          {ts('retry' as never)}
+        </Button>
+      </Alert>
+    );
   if (!data) return <Skeleton lines={5} label={t('loading' as never)} />;
 
   return (
     <>
+      {openError ? <Alert tone="error">{openError}</Alert> : null}
       <div className="admin-toolbar">
         <TextField
           label={t('search' as never)}
@@ -200,7 +265,9 @@ export function UsersAdmin() {
         closeLabel={tc('close' as never)}
         open={!!detail}
         title={detail?.email ?? ''}
-        onClose={() => setDetail(null)}
+        onClose={() => {
+          if (!busy) setDetail(null);
+        }}
       >
         {detail ? (
           <div>
@@ -216,6 +283,7 @@ export function UsersAdmin() {
                   <input
                     type="checkbox"
                     checked={detail.roles.includes(r)}
+                    disabled={busy}
                     onChange={() => toggleRole(r)}
                   />{' '}
                   {r}

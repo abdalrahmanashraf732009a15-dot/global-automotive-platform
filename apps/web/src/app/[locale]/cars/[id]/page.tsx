@@ -506,14 +506,29 @@ export default async function Car({ params }: P) {
   /* Trim siblings are catalogue records for the same make, model, year and
      body: the rail links to each record and the differences table below
      compares only their documented summary fields. A sibling from another
-     year or body is a different configuration family, never a trim here. */
-  const siblingAnswer = await queryVehicles({ model: car.modelSlug, take: 100 });
-  const siblings = siblingAnswer.items
-    .filter(
-      (r) =>
-        r.makeSlug === car.makeSlug && r.year === car.year && (r.bodyStyle ?? null) === car.body,
-    )
-    .slice(0, 12);
+     year or body is a different configuration family, never a trim here.
+     The siblings and the similar row are independent reads, so they run
+     together and fail apart: either one failing hides its own section
+     instead of taking the car's own page down with it. */
+  const [siblingAnswer, similarAnswer] = await Promise.allSettled([
+    queryVehicles({ model: car.modelSlug, take: 100 }),
+    /* No stated body, no similar row: asking without the body filter
+       answered with the catalogue's first cars under a "similar" heading
+       they had not earned. The section below already hides on an empty
+       list, which is also where a failed read lands. */
+    car.body ? queryVehicles({ body: car.body.toLowerCase(), take: 4 }) : Promise.resolve(null),
+  ]);
+  const siblingsAvailable = siblingAnswer.status === 'fulfilled';
+  const siblings = siblingsAvailable
+    ? siblingAnswer.value.items
+        .filter(
+          (r) =>
+            r.makeSlug === car.makeSlug &&
+            r.year === car.year &&
+            (r.bodyStyle ?? null) === car.body,
+        )
+        .slice(0, 12)
+    : [];
   const trimRows = siblings.length
     ? siblings
     : [
@@ -568,7 +583,7 @@ export default async function Car({ params }: P) {
     [t('wheelbase'), (r) => diffValue(r.wheelbaseMm, ` ${t('unitMm')}`)],
   ];
   const differences =
-    siblingAnswer.total > 100
+    !siblingsAvailable || siblingAnswer.value.total > 100
       ? []
       : diffFields
           .map(([label, read]) => [label, trimRows.map(read)] as [string, string[]])
@@ -597,19 +612,10 @@ export default async function Car({ params }: P) {
      query rather than by pulling the whole catalogue into every car page: the
      build prerenders one page per car, and paging the catalogue from each of them
      spent the API's rate limit on work the filter does in one call. */
-  /* No stated body, no similar row: asking without the body filter answered
-     with the catalogue's first cars under a "similar" heading they had not
-     earned. The section below already hides on an empty list. */
-  const similar = car.body
-    ? (
-        await queryVehicles({
-          body: car.body.toLowerCase(),
-          take: 4,
-        })
-      ).items
-        .filter((r) => r.id !== car.id)
-        .slice(0, 3)
-    : [];
+  const similar =
+    similarAnswer.status === 'fulfilled' && similarAnswer.value
+      ? similarAnswer.value.items.filter((r) => r.id !== car.id).slice(0, 3)
+      : [];
 
   const ld = {
     '@context': 'https://schema.org',
@@ -725,7 +731,7 @@ export default async function Car({ params }: P) {
         <a href="#car-details">{t('details')}</a>
         <a href="#car-features">{t('features')}</a>
         <a href="#car-dimensions">{t('dimensions')}</a>
-        <a href="#car-differences">{t('differences')}</a>
+        {siblingsAvailable ? <a href="#car-differences">{t('differences')}</a> : null}
         {/* The similar section is drawn only when the catalogue holds a
             similar car; its nav link follows the same rule, or it points at
             an anchor that is not on the page. */}
@@ -784,25 +790,29 @@ export default async function Car({ params }: P) {
             ] as [string, string, string][],
             true,
           )}
-          <h2 className="car-rail-title">{t('trims')}</h2>
-          <ul className="car-trims">
-            {trimRows.map((r) => (
-              <li key={r.id}>
-                {r.id === car.id ? (
-                  <span aria-current="true">
-                    <bdi>{r.trim ?? '—'}</bdi>
-                  </span>
-                ) : (
-                  <Link href={`/${locale}/cars/${r.id}`}>
-                    <bdi>{r.trim ?? '—'}</bdi>
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-          <a className="car-differences-link" href="#car-differences">
-            {t('differences')}
-          </a>
+          {siblingsAvailable ? (
+            <>
+              <h2 className="car-rail-title">{t('trims')}</h2>
+              <ul className="car-trims">
+                {trimRows.map((r) => (
+                  <li key={r.id}>
+                    {r.id === car.id ? (
+                      <span aria-current="true">
+                        <bdi>{r.trim ?? '—'}</bdi>
+                      </span>
+                    ) : (
+                      <Link href={`/${locale}/cars/${r.id}`}>
+                        <bdi>{r.trim ?? '—'}</bdi>
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <a className="car-differences-link" href="#car-differences">
+                {t('differences')}
+              </a>
+            </>
+          ) : null}
           <div className="car-actions">
             {/* The garage is a branch-review surface: while its flag is open
                 this leads to the garage search that saves the car to the
@@ -937,39 +947,45 @@ export default async function Car({ params }: P) {
         {dimensionFacts.length ? factGrid(dimensionFacts, false) : null}
       </section>
 
-      <section className="car-section" id="car-differences" aria-labelledby="car-differences-title">
-        <h2 id="car-differences-title">{t('differences')}</h2>
-        {differences.length ? (
-          <div className="car-diff-wrap">
-            <table className="car-diff">
-              <thead>
-                <tr>
-                  <th scope="col">{t('field')}</th>
-                  {trimRows.map((r) => (
-                    <th key={r.id} scope="col">
-                      <bdi>{r.trim ?? '—'}</bdi>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {differences.map(([label, values]) => (
-                  <tr key={label}>
-                    <th scope="row">{label}</th>
-                    {values.map((value, index) => (
-                      <td key={trimRows[index].id}>
-                        <bdi>{value}</bdi>
-                      </td>
+      {siblingsAvailable ? (
+        <section
+          className="car-section"
+          id="car-differences"
+          aria-labelledby="car-differences-title"
+        >
+          <h2 id="car-differences-title">{t('differences')}</h2>
+          {differences.length ? (
+            <div className="car-diff-wrap">
+              <table className="car-diff">
+                <thead>
+                  <tr>
+                    <th scope="col">{t('field')}</th>
+                    {trimRows.map((r) => (
+                      <th key={r.id} scope="col">
+                        <bdi>{r.trim ?? '—'}</bdi>
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p className="car-none">{t('noDifferences')}</p>
-        )}
-      </section>
+                </thead>
+                <tbody>
+                  {differences.map(([label, values]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {values.map((value, index) => (
+                        <td key={trimRows[index].id}>
+                          <bdi>{value}</bdi>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="car-none">{t('noDifferences')}</p>
+          )}
+        </section>
+      ) : null}
 
       {/* No "latest changes" section: no record carries a change history, so
           the section was permanently empty on every car. It returns only

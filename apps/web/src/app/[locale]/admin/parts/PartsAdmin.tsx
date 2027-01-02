@@ -1,8 +1,9 @@
 'use client';
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
+import { onSessionLost } from '@/components/session-state';
 
 /**
  * واجهة إدارة قطع — the parts admin queue.
@@ -145,11 +146,16 @@ export function PartsAdmin({
   const [stricterOnly, setStricterOnly] = useState(false);
   const [offers, setOffers] = useState<QueueOffer[] | null>(null);
   const [dealers, setDealers] = useState<Dealer[] | null>(null);
+  /* The dealers queue fails on its own: its error stands where the dealers
+     would, instead of an empty list claiming no dealer is waiting. */
+  const [dealersError, setDealersError] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<'load' | 'forbidden' | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  /* `audit: null` is a failed audit read, kept apart from an empty log. */
   const [details, setDetails] = useState<
-    Record<string, { detail: OfferDetail; audit: AuditRow[] }>
+    Record<string, { detail: OfferDetail; audit: AuditRow[] | null }>
   >({});
   const [detailError, setDetailError] = useState<string | null>(null);
   const [action, setAction] = useState<{ offer: QueueOffer; kind: ReviewAction } | null>(null);
@@ -164,6 +170,43 @@ export function PartsAdmin({
   const [busy, setBusy] = useState(false);
   const [busyPhoto, setBusyPhoto] = useState<string | null>(null);
   const [busyDealer, setBusyDealer] = useState<string | null>(null);
+  /* Filter changes fire a load each; only the newest answer may land. */
+  const loadSeq = useRef(0);
+  const detailSeq = useRef(0);
+
+  /* Queue/dealer rows name people: sign-out or a lost session (here or
+     in another tab) clears both queues, any open detail/action, and
+     lands on the forbidden state. Bumping both sequence guards keeps an
+     in-flight load/detail from resurrecting them; status/trust stay
+     untouched so the load effect does not refire and flash the queue. */
+  useEffect(
+    () =>
+      onSessionLost(() => {
+        loadSeq.current++;
+        detailSeq.current++;
+        setOffers(null);
+        setDealers(null);
+        setDealersError(false);
+        setLoading(false);
+        setNotice(null);
+        setOpenId(null);
+        setDetails({});
+        setDetailError(null);
+        setAction(null);
+        setReason('');
+        setOemChecked(false);
+        setExternalPhotosChecked(false);
+        setFitmentSelection({});
+        setSelectionOfferId(null);
+        setActionError(null);
+        setBusy(false);
+        setBusyPhoto(null);
+        setBusyDealer(null);
+        setSearch('');
+        setError('forbidden');
+      }),
+    [],
+  );
 
   const typeName = useCallback(
     (code: string) => {
@@ -175,20 +218,39 @@ export function PartsAdmin({
   );
 
   const load = useCallback(async () => {
+    const seq = ++loadSeq.current;
     setError(null);
+    setLoading(true);
     const q = new URLSearchParams({ status });
     if (trust) q.set('trust', trust);
     try {
-      const [queueRes, dealersRes] = await Promise.all([
+      /* Settled apart: a dealers failure must not blank the offers queue,
+         and an offers failure must not be read as an empty dealers list. */
+      const [queue, dealersAnswer] = await Promise.allSettled([
         api(`part-offers/review-queue?${q}`),
         api('part-offers/dealers/queue'),
       ]);
-      if (queueRes.status === 403 || dealersRes.status === 403) return setError('forbidden');
-      if (!queueRes.ok) return setError('load');
-      setOffers((await queueRes.json()) as QueueOffer[]);
-      setDealers(dealersRes.ok ? ((await dealersRes.json()) as Dealer[]) : []);
+      if (seq !== loadSeq.current) return;
+      const denied = (answer: PromiseSettledResult<Response>) =>
+        answer.status === 'fulfilled' &&
+        (answer.value.status === 401 || answer.value.status === 403);
+      if (denied(queue) || denied(dealersAnswer)) return setError('forbidden');
+      if (queue.status === 'rejected' || !queue.value.ok) return setError('load');
+      const offersBody = (await queue.value.json()) as QueueOffer[];
+      if (seq !== loadSeq.current) return;
+      setOffers(offersBody);
+      if (dealersAnswer.status === 'fulfilled' && dealersAnswer.value.ok) {
+        const dealersBody = (await dealersAnswer.value.json()) as Dealer[];
+        if (seq !== loadSeq.current) return;
+        setDealers(dealersBody);
+        setDealersError(false);
+      } else {
+        setDealersError(true);
+      }
     } catch {
-      setError('load');
+      if (seq === loadSeq.current) setError('load');
+    } finally {
+      if (seq === loadSeq.current) setLoading(false);
     }
   }, [status, trust]);
 
@@ -207,27 +269,39 @@ export function PartsAdmin({
     });
   }, [offers, search, stricterOnly]);
 
-  async function toggleDetail(offer: QueueOffer) {
-    if (openId === offer.id) return setOpenId(null);
+  async function toggleDetail(offer: QueueOffer, force = false) {
+    if (openId === offer.id && !force) return setOpenId(null);
+    const seq = ++detailSeq.current;
     setOpenId(offer.id);
     setDetailError(null);
-    if (details[offer.id]) return;
+    if (details[offer.id] && !force) return;
     try {
-      const [detailRes, auditRes] = await Promise.all([
+      /* Settled apart: a failed audit read is its own error with a retry,
+         never an empty log claiming no decision was recorded. */
+      const [detailAnswer, auditAnswer] = await Promise.allSettled([
         api(`part-offers/${offer.id}/detail`),
         api(`part-offers/${offer.id}/audit`),
       ]);
-      if (!detailRes.ok) throw new Error('detail');
-      const detail = (await detailRes.json()) as OfferDetail;
-      const audit = auditRes.ok ? ((await auditRes.json()) as AuditRow[]) : [];
+      if (seq !== detailSeq.current) return;
+      const denied = (answer: PromiseSettledResult<Response>) =>
+        answer.status === 'fulfilled' &&
+        (answer.value.status === 401 || answer.value.status === 403);
+      if (denied(detailAnswer) || denied(auditAnswer)) return setError('forbidden');
+      if (detailAnswer.status === 'rejected' || !detailAnswer.value.ok) throw new Error('detail');
+      const detail = (await detailAnswer.value.json()) as OfferDetail;
+      let audit: AuditRow[] | null = null;
+      if (auditAnswer.status === 'fulfilled' && auditAnswer.value.ok) {
+        audit = (await auditAnswer.value.json().catch(() => null)) as AuditRow[] | null;
+      }
+      if (seq !== detailSeq.current) return;
       setDetails((prev) => ({ ...prev, [offer.id]: { detail, audit } }));
     } catch {
-      setDetailError(t('errors.detail' as never));
+      if (seq === detailSeq.current) setDetailError(t('errors.detail' as never));
     }
   }
 
   async function applyReview() {
-    if (!action) return;
+    if (!action || busy) return;
     if (action.kind !== 'approve' && reason.trim().length < 3) {
       setActionError(t('errors.reason' as never));
       return;
@@ -419,6 +493,11 @@ export function PartsAdmin({
           {t('stricterOnly' as never)}
         </label>
       </div>
+      {loading ? (
+        <p role="status" aria-live="polite">
+          {t('loading' as never)}
+        </p>
+      ) : null}
       <p>{t('count' as never, { count: visible.length } as never)}</p>
       {visible.length === 0 ? (
         <p>{t('empty' as never)}</p>
@@ -731,7 +810,17 @@ export function PartsAdmin({
                               ))}
                             </ul>
                             <h3>{t('audit' as never)}</h3>
-                            {entry.audit.length === 0 ? (
+                            {entry.audit === null ? (
+                              <Alert tone="error">
+                                {t('errors.detail' as never)}{' '}
+                                <Button
+                                  variant="secondary"
+                                  onClick={() => void toggleDetail(o, true)}
+                                >
+                                  {t('retry' as never)}
+                                </Button>
+                              </Alert>
+                            ) : entry.audit.length === 0 ? (
                               <p>{t('auditEmpty' as never)}</p>
                             ) : (
                               <ul>
@@ -760,8 +849,18 @@ export function PartsAdmin({
       )}
 
       <h2>{t('dealersTitle' as never)}</h2>
+      {dealersError ? (
+        <Alert tone="error">
+          {tc('loadError' as never)}{' '}
+          <Button variant="secondary" onClick={() => void load()}>
+            {t('retry' as never)}
+          </Button>
+        </Alert>
+      ) : null}
       {!dealers || dealers.length === 0 ? (
-        <p>{t('dealersEmpty' as never)}</p>
+        dealersError ? null : (
+          <p>{t('dealersEmpty' as never)}</p>
+        )
       ) : (
         <table className="admin-table">
           <thead>
@@ -849,7 +948,9 @@ export function PartsAdmin({
         closeLabel={tc('close' as never)}
         open={!!action}
         title={action ? t(`action.${action.kind}` as never) : ''}
-        onClose={() => setAction(null)}
+        onClose={() => {
+          if (!busy) setAction(null);
+        }}
       >
         {action ? (
           <div>

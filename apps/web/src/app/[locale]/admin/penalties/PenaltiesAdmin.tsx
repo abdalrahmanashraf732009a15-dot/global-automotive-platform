@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
 import {
@@ -14,6 +14,7 @@ import {
   type PenaltyLevel,
   type PenaltyStatusFilter,
 } from '@/lib/penalties';
+import { onSessionLost } from '@/components/session-state';
 
 const PAGE_SIZE = 25;
 
@@ -61,9 +62,41 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
   const [revokeReason, setRevokeReason] = useState('');
   const [revokeError, setRevokeError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /* Bumped on session loss so an in-flight load cannot resurrect the
+     cleared penalty rows. */
+  const sessionGen = useRef(0);
+
+  /* Penalty rows and the half-written issue/revoke forms are personal:
+     sign-out or a lost session (here or in another tab) clears them and
+     lands on the forbidden state. The applied filter stays untouched —
+     changing it would retrigger the load effect and flash the form. */
+  useEffect(
+    () =>
+      onSessionLost(() => {
+        sessionGen.current++;
+        setData(null);
+        setNotice(null);
+        setFilterUserId('');
+        setFilterError(null);
+        setUserId('');
+        setReason('');
+        setDurationDays('');
+        setIssueError(null);
+        setIssuing(false);
+        setRevoking(null);
+        setRevokeReason('');
+        setRevokeError(null);
+        setBusy(false);
+        setError('forbidden');
+      }),
+    [],
+  );
 
   const load = useCallback(
-    async (over: { status?: PenaltyStatusFilter; page?: number; userId?: string } = {}) => {
+    async (
+      over: { status?: PenaltyStatusFilter; page?: number; userId?: string } = {},
+    ): Promise<{ total: number; items: AdminPenalty[] } | null> => {
+      const gen = sessionGen.current;
       setError(null);
       try {
         const q = new URLSearchParams({
@@ -74,11 +107,22 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
         const uid = over.userId ?? appliedUserId;
         if (uid) q.set('userId', uid);
         const res = await api(`moderation/penalties?${q}`);
-        if (res.status === 401 || res.status === 403) return setError('forbidden');
-        if (!res.ok) return setError('load');
-        setData((await res.json()) as { total: number; items: AdminPenalty[] });
+        if (gen !== sessionGen.current) return null;
+        if (res.status === 401 || res.status === 403) {
+          setError('forbidden');
+          return null;
+        }
+        if (!res.ok) {
+          setError('load');
+          return null;
+        }
+        const body = (await res.json()) as { total: number; items: AdminPenalty[] };
+        if (gen !== sessionGen.current) return null;
+        setData(body);
+        return body;
       } catch {
-        setError('load');
+        if (gen === sessionGen.current) setError('load');
+        return null;
       }
     },
     [page, status, appliedUserId],
@@ -100,6 +144,7 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
   };
 
   const issue = async () => {
+    if (issuing) return;
     const built = buildCreatePenaltyPayload({ userId, level, reason, durationDays });
     if (!built.ok) {
       const key =
@@ -152,7 +197,7 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
   };
 
   const revoke = async () => {
-    if (!revoking) return;
+    if (!revoking || busy) return;
     if (!isValidRevokeReason(revokeReason)) {
       setRevokeError(t('errors.invalidRevokeReason' as never));
       return;
@@ -173,7 +218,13 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
       setRevoking(null);
       setRevokeReason('');
       setNotice(t('revoked' as never));
-      await load();
+      /* Revoking the last row of a later page leaves that page empty; step
+         back one page instead of stranding the reviewer on a blank list. */
+      const fresh = await load();
+      if (fresh && fresh.items.length === 0 && page > 1) {
+        setPage(page - 1);
+        await load({ page: page - 1 });
+      }
     } catch {
       setRevokeError(t('errors.save' as never));
     } finally {
@@ -280,7 +331,19 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
       ) : !data ? (
         <Skeleton lines={5} label={t('loading' as never)} />
       ) : data.items.length === 0 ? (
-        <p>{t('empty' as never)}</p>
+        <>
+          <p>{t('empty' as never)}</p>
+          {page > 1 ? (
+            <div className="admin-pager">
+              <Button variant="secondary" onClick={() => setPage(page - 1)}>
+                {t('prev' as never)}
+              </Button>
+              <span>
+                {page} / {Math.max(1, Math.ceil(data.total / PAGE_SIZE))}
+              </span>
+            </div>
+          ) : null}
+        </>
       ) : (
         <>
           <table className="admin-table" tabIndex={0}>
@@ -366,7 +429,9 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
         closeLabel={tc('close' as never)}
         open={!!revoking}
         title={t('revokeTitle' as never)}
-        onClose={() => setRevoking(null)}
+        onClose={() => {
+          if (!busy) setRevoking(null);
+        }}
       >
         {revoking ? (
           <div>
@@ -389,7 +454,13 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
               >
                 {t('confirm' as never)}
               </Button>
-              <Button variant="secondary" onClick={() => setRevoking(null)}>
+              <Button
+                variant="secondary"
+                disabled={busy}
+                onClick={() => {
+                  if (!busy) setRevoking(null);
+                }}
+              >
                 {t('cancel' as never)}
               </Button>
             </div>

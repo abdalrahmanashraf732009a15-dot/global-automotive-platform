@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
 import { photoDisplayUrl } from '@/lib/photo-url';
+import { onSessionLost } from '@/components/session-state';
 
 interface Item {
   type: 'post' | 'comment';
@@ -101,6 +102,31 @@ export function ModerationAdmin() {
      filter/page the moderator just chose. */
   const loadSeq = useRef(0);
   const reportsSeq = useRef(0);
+
+  /* Queue rows name people and carry their content: sign-out or a lost
+     session (here or in another tab) clears both queues, any open
+     detail/action, and lands on the forbidden state. Bumping both
+     sequence guards keeps an in-flight load from resurrecting them. */
+  useEffect(
+    () =>
+      onSessionLost(() => {
+        loadSeq.current++;
+        reportsSeq.current++;
+        setData(null);
+        setReports(null);
+        setReportsTotal(0);
+        setReportsError(true);
+        setDetail(null);
+        setReportDetail(null);
+        setAction(null);
+        setReason('');
+        setActionError(null);
+        setCopiedReportId(null);
+        setBusy(false);
+        setError('forbidden');
+      }),
+    [],
+  );
   const load = useCallback(async () => {
     const seq = ++loadSeq.current;
     setError(null);

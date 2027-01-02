@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { PartTypeOption } from '@/lib/api';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
@@ -88,6 +88,29 @@ export function SellPartForm({
      submitted twice from this form. */
   const submittingRef = useRef(false);
   const submittedRef = useRef(false);
+  /* The offer endpoints require a session, but the form used to render for
+     anyone: a visitor filled three steps and only then met a generic
+     failure that retrying could never fix (public registration is closed).
+     Probe the same endpoint MyPartOffers reads before showing the form;
+     a session that ends mid-fill keeps the typed data on screen and says
+     so, with the sign-in link, instead of unmounting the form. */
+  const [session, setSession] = useState<'checking' | 'signed-out' | 'ready' | 'error'>('checking');
+  const [sessionExpired, setSessionExpired] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch('/api/part-offers/my-offers');
+        if (cancelled) return;
+        setSession(res.status === 401 ? 'signed-out' : res.ok ? 'ready' : 'error');
+      } catch {
+        if (!cancelled) setSession('error');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   /** حذف صورة: an uploaded file is deleted from the server (owner-checked by
    *  the API) and its row cleared; an external URL is only cleared here. */
@@ -137,6 +160,7 @@ export function SellPartForm({
       fitments.some((f) => f.yearFrom && f.yearTo && Number(f.yearFrom) > Number(f.yearTo))
     ) {
       setApiError(t('offerErrors.yearRange'));
+      setState('error');
       setStep(0);
       return false;
     }
@@ -149,8 +173,20 @@ export function SellPartForm({
     );
     for (const control of controls) {
       if (!control.checkValidity()) {
-        control.focus();
-        control.reportValidity();
+        /* The invalid field may sit on a hidden step (draft saved from the
+           photos step, review submit): a browser bubble on a hidden
+           control never shows, so return to its step first and only then
+           focus and report. */
+        if (step !== target) {
+          setStep(target);
+          requestAnimationFrame(() => {
+            control.focus();
+            control.reportValidity();
+          });
+        } else {
+          control.focus();
+          control.reportValidity();
+        }
         return false;
       }
     }
@@ -172,6 +208,8 @@ export function SellPartForm({
       return;
     }
     setPhotoError(null);
+    setApiError(null);
+    if (state === 'error') setState('idle');
     if (step === 1 && formRef.current) {
       const data = new FormData(formRef.current);
       const snapshot: Record<string, string> = {};
@@ -291,6 +329,7 @@ export function SellPartForm({
           description: get('dealerDescription') || undefined,
         }),
       });
+      if (dealer.status === 401) throw new Error('session-expired');
       if (!dealer.ok) throw new Error('dealer');
       const offer = await fetch('/api/part-offers/offer', {
         method: 'POST',
@@ -344,6 +383,7 @@ export function SellPartForm({
           saveAsDraft,
         }),
       });
+      if (offer.status === 401) throw new Error('session-expired');
       if (!offer.ok) {
         /* The API names the refusal (validation, duplicate, incomplete
            details); swallowing it into a sign-in message misleads. */
@@ -361,11 +401,16 @@ export function SellPartForm({
       submittedRef.current = true;
       setState(saveAsDraft ? 'draft' : 'review');
     } catch (error) {
-      setApiError(
-        error instanceof Error && error.message !== 'dealer' && error.message !== 'offer'
-          ? error.message
-          : null,
-      );
+      if (error instanceof Error && error.message === 'session-expired') {
+        setSessionExpired(true);
+        setApiError(t('sellSessionExpired'));
+      } else {
+        setApiError(
+          error instanceof Error && error.message !== 'dealer' && error.message !== 'offer'
+            ? error.message
+            : null,
+        );
+      }
       setState('error');
     }
   }
@@ -376,6 +421,28 @@ export function SellPartForm({
     return (
       <p role="alert" aria-live="assertive">
         {t('typesUnavailable')}
+      </p>
+    );
+  }
+
+  if (session !== 'ready') {
+    return session === 'checking' ? (
+      <p role="status" aria-busy="true">
+        {t('myOffersLoading')}
+      </p>
+    ) : session === 'signed-out' ? (
+      <p>
+        {t('sellSignIn')}{' '}
+        <a className="btn primary" href={`/${locale}/sign-in?next=/${locale}/parts/sell`}>
+          {t('signIn')}
+        </a>
+      </p>
+    ) : (
+      <p role="alert">
+        {t('myOffersLoadError')}{' '}
+        <a className="btn ghost" href={`/${locale}/parts/sell`}>
+          {t('retry')}
+        </a>
       </p>
     );
   }
@@ -910,7 +977,14 @@ export function SellPartForm({
           {photoError}
         </p>
       ) : null}
-      {state === 'error' ? <p role="alert">{apiError ?? t('submitError')}</p> : null}
+      {state === 'error' ? (
+        <p role="alert">
+          {apiError ?? t('submitError')}{' '}
+          {sessionExpired ? (
+            <a href={`/${locale}/sign-in?next=/${locale}/parts/sell`}>{t('signIn')}</a>
+          ) : null}
+        </p>
+      ) : null}
     </form>
   );
 }

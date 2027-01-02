@@ -1,4 +1,7 @@
 import raw from '@/data/workshops.json';
+import { canonicalCity } from './workshop-place';
+
+export { canonicalCity, phoneHref } from './workshop-place';
 
 /**
  * The workshop directory's records, mapped from the collected official locator
@@ -92,7 +95,7 @@ function toWorkshop(row: RawRow, i: number): Workshop {
     brand: row.brand ?? '',
     operator: row.operator,
     countryCode: row.country_code ?? '',
-    city: row.city,
+    city: canonicalCity(row.city),
     district: row.district,
     street: row.street,
     phone: row.phone,

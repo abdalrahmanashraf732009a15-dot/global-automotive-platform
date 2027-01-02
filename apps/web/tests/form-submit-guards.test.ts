@@ -49,10 +49,7 @@ test('compare picker announces a capped catalogue instead of omitting silently',
   assert.match(api, /export const LIST_ALL_VEHICLES_CAP = 1000;/);
   assert.match(catalog, /capped: total > items\.length/);
   assert.match(page, /catalogue\.capped \? \(/);
-  assert.match(
-    page,
-    /t\('pickerCapped', \{ shown: vehicles\.length, total: catalogue\.total \}\)/,
-  );
+  assert.match(page, /t\('pickerCapped', \{ shown: vehicles\.length, total: catalogue\.total \}\)/);
 });
 
 test('workshops filters live in the address and unknown values surface', () => {
@@ -62,4 +59,33 @@ test('workshops filters live in the address and unknown values surface', () => {
   assert.match(browser, /addEventListener\('popstate'/);
   assert.match(browser, /if \(invalid\.length\) return \[\];/);
   assert.match(browser, /role="alert"/);
+});
+
+test('sell-a-part probes the session before collecting a doomed form', () => {
+  const form = read('../src/components/SellPartForm.tsx');
+  assert.match(form, /fetch\('\/api\/part-offers\/my-offers'\)/);
+  assert.match(form, /res\.status === 401 \? 'signed-out'/);
+  assert.match(form, /sign-in\?next=\/\$\{locale\}\/parts\/sell/);
+  /* A session ending mid-fill keeps the typed data and names itself. */
+  assert.match(form, /dealer\.status === 401\) throw new Error\('session-expired'\)/);
+  assert.match(form, /sellSessionExpired/);
+});
+
+test('sell-a-part year errors are visible and return to their step', () => {
+  const form = read('../src/components/SellPartForm.tsx');
+  assert.match(form, /setApiError\(t\('offerErrors\.yearRange'\)\);\s+setState\('error'\);/);
+  assert.match(form, /if \(step !== target\) \{\s+setStep\(target\);/);
+});
+
+test('the car filter discloses that unreviewed fitment cannot match it', () => {
+  const page = read('../src/app/[locale]/parts/page.tsx');
+  assert.match(page, /carFilterTrustNote/);
+  assert.match(page, /noOffersCarFilter/);
+});
+
+test('services closes with the workshops surface, footer link included', () => {
+  const page = read('../src/app/[locale]/services/page.tsx');
+  const footer = read('../src/components/SiteFooter.tsx');
+  assert.match(page, /if \(!FEATURES\.WORKSHOPS\) notFound\(\);/);
+  assert.match(footer, /FEATURES\.WORKSHOPS \? \([\s\S]*?\/services/);
 });

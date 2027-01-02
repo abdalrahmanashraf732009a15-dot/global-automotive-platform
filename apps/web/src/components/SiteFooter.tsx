@@ -79,11 +79,13 @@ export async function SiteFooter({ locale }: { locale: string }) {
                 {v('footerAbout')}
               </Link>
             </li>
-            <li>
-              <Link prefetch={false} href={`/${locale}/services`}>
-                {v('footerServices')}
-              </Link>
-            </li>
+            {FEATURES.WORKSHOPS ? (
+              <li>
+                <Link prefetch={false} href={`/${locale}/services`}>
+                  {v('footerServices')}
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link prefetch={false} href={`/${locale}/faq`}>
                 {v('footerFaq')}

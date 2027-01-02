@@ -11,6 +11,7 @@ import {
   PRESENT_SERVICES,
   SERVICE_CATEGORIES,
   citiesOf,
+  phoneHref,
   type Workshop,
 } from '@/lib/workshops';
 import {
@@ -418,9 +419,13 @@ export function WorkshopsBrowser({
                       ) : null}
                       {w.phone ? (
                         <p className="ws-card-slot">
-                          <a href={`tel:${w.phone}`} dir="ltr">
-                            {w.phone}
-                          </a>
+                          {phoneHref(w.phone) ? (
+                            <a href={phoneHref(w.phone) as string} dir="ltr">
+                              {w.phone}
+                            </a>
+                          ) : (
+                            <span dir="ltr">{w.phone}</span>
+                          )}
                         </p>
                       ) : null}
                       <div className="ws-card-actions">

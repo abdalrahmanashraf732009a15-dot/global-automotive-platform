@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import workshops from '@/data/workshops.json';
@@ -29,6 +30,10 @@ export async function generateMetadata({
 
 export default async function Services({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  /* The categories are workshop-directory data: with that surface closed
+     this page has nothing honest to list, so it answers like the directory
+     itself (404) instead of an indexable shell promising services. */
+  if (!FEATURES.WORKSHOPS) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pages.services' as never });
   /* The labels live in the workshops namespace, which is where the directory reads

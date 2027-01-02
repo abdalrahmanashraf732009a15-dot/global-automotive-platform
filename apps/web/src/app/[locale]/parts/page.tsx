@@ -310,6 +310,7 @@ export default async function PartsPage({
             {market('carModel')}
             <input name="carModel" defaultValue={carModel} />
           </label>
+          {carBrand || carModel || year ? <p role="note">{market('carFilterTrustNote')}</p> : null}
           <label>
             {market('year')}
             <input name="year" type="number" min={1950} max={2100} step={1} defaultValue={year} />
@@ -437,7 +438,7 @@ export default async function PartsPage({
           ) : (
             <StateBlock
               kind="search"
-              title={market('noOffers')}
+              title={market(carBrand || carModel || year ? 'noOffersCarFilter' : 'noOffers')}
               actions={
                 <Link
                   className="btn ghost"

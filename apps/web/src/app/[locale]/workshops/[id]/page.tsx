@@ -6,7 +6,7 @@ import PageShell from '@/components/PageShell';
 import { CopyTextButton } from '@/components/CopyTextButton';
 import { ShareButton } from '@/components/ShareButton';
 import { FEATURES } from '@/lib/features';
-import { WORKSHOPS, relatedWorkshops, workshopById } from '@/lib/workshops';
+import { WORKSHOPS, phoneHref, relatedWorkshops, workshopById } from '@/lib/workshops';
 
 /**
  * Workshop detail (approved design 06).
@@ -74,9 +74,13 @@ export default async function Page({
     {
       label: t('phone'),
       value: workshop.phone ? (
-        <a href={`tel:${workshop.phone}`} dir="ltr">
-          {workshop.phone}
-        </a>
+        phoneHref(workshop.phone) ? (
+          <a href={phoneHref(workshop.phone) as string} dir="ltr">
+            {workshop.phone}
+          </a>
+        ) : (
+          <span dir="ltr">{workshop.phone}</span>
+        )
       ) : (
         t('notStated')
       ),
@@ -196,8 +200,8 @@ export default async function Page({
             ))}
           </dl>
           <div className="ws-detail-actions">
-            {workshop.phone ? (
-              <a className="btn primary" href={`tel:${workshop.phone}`}>
+            {phoneHref(workshop.phone) ? (
+              <a className="btn primary" href={phoneHref(workshop.phone) as string}>
                 {t('phone')}
               </a>
             ) : null}
@@ -252,9 +256,13 @@ export default async function Page({
                     ) : null}
                     {w.phone ? (
                       <p>
-                        <a dir="ltr" href={`tel:${w.phone}`}>
-                          {w.phone}
-                        </a>
+                        {phoneHref(w.phone) ? (
+                          <a dir="ltr" href={phoneHref(w.phone) as string}>
+                            {w.phone}
+                          </a>
+                        ) : (
+                          <span dir="ltr">{w.phone}</span>
+                        )}
                       </p>
                     ) : null}
                     <div className="ws-card-actions">

@@ -112,6 +112,29 @@ export function GarageBoard({
     setBusyKeys(new Set(busyKeysRef.current));
   };
   const isBusy = (key: string) => busyKeys.has(key);
+  /* Writes register their AbortController under their busy key, like
+     the community feed: losing/switching the session and unmounting
+     cancel them all, AbortError exits silently, and a stale finally
+     cannot clear the next session's busy key (identity guard). */
+  const writeControllers = useRef(new Map<string, AbortController>());
+  const beginWrite = (key: string): AbortController => {
+    const controller = new AbortController();
+    writeControllers.current.set(key, controller);
+    return controller;
+  };
+  const endWrite = (key: string, controller: AbortController): boolean => {
+    if (writeControllers.current.get(key) !== controller) return false;
+    writeControllers.current.delete(key);
+    return true;
+  };
+  const isAbort = (error: unknown) => error instanceof Error && error.name === 'AbortError';
+  useEffect(
+    () => () => {
+      for (const controller of writeControllers.current.values()) controller.abort();
+      writeControllers.current.clear();
+    },
+    [],
+  );
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -165,6 +188,8 @@ export function GarageBoard({
      loaded overview and any half-written add/edit fields. */
   const clearPersonal = useCallback(() => {
     sessionGen.current++;
+    for (const controller of writeControllers.current.values()) controller.abort();
+    writeControllers.current.clear();
     searchSeq.current++;
     exactCandidate.current = null;
     busyKeysRef.current.clear();
@@ -303,6 +328,7 @@ export function GarageBoard({
       return;
     }
     if (!beginBusy('add')) return;
+    const controller = beginWrite('add');
     const gen = sessionGen.current;
     setNotice(null);
     setError(null);
@@ -317,6 +343,7 @@ export function GarageBoard({
           notes: notes.trim() || null,
           isPublic,
         }),
+        signal: controller.signal,
       });
       if (gen !== sessionGen.current) return;
       if (res.status === 401) {
@@ -332,15 +359,16 @@ export function GarageBoard({
       setIsPublic(false);
       setNotice(L.added);
       await load(true);
-    } catch {
-      if (gen === sessionGen.current) setError(L.addError);
+    } catch (error) {
+      if (!isAbort(error) && gen === sessionGen.current) setError(L.addError);
     } finally {
-      endBusy('add');
+      if (endWrite('add', controller)) endBusy('add');
     }
   }
 
   async function saveEdit(v: Vehicle, form: FormData) {
     if (!beginBusy(`edit:${v.id}`)) return;
+    const controller = beginWrite(`edit:${v.id}`);
     const gen = sessionGen.current;
     setNotice(null);
     setError(null);
@@ -354,6 +382,7 @@ export function GarageBoard({
           notes: String(form.get('notes') ?? '').trim() || null,
           isPublic: form.get('isPublic') === 'on',
         }),
+        signal: controller.signal,
       });
       if (gen !== sessionGen.current) return;
       if (res.status === 401) {
@@ -363,16 +392,17 @@ export function GarageBoard({
       if (!res.ok) throw new Error('save');
       setEditing(null);
       await load(true);
-    } catch {
-      if (gen === sessionGen.current) setError(L.saveError);
+    } catch (error) {
+      if (!isAbort(error) && gen === sessionGen.current) setError(L.saveError);
     } finally {
-      endBusy(`edit:${v.id}`);
+      if (endWrite(`edit:${v.id}`, controller)) endBusy(`edit:${v.id}`);
     }
   }
 
   async function remove(v: Vehicle) {
     if (!window.confirm(L.removeConfirm)) return;
     if (!beginBusy(`remove:${v.id}`)) return;
+    const controller = beginWrite(`remove:${v.id}`);
     const gen = sessionGen.current;
     setNotice(null);
     setError(null);
@@ -380,6 +410,7 @@ export function GarageBoard({
       const res = await fetch(`/api/garage/vehicles/${v.id}`, {
         method: 'DELETE',
         headers: WRITE_HEADERS,
+        signal: controller.signal,
       });
       if (gen !== sessionGen.current) return;
       if (res.status === 401) {
@@ -389,10 +420,10 @@ export function GarageBoard({
       if (!res.ok) throw new Error('remove');
       setNotice(L.removed);
       await load(true);
-    } catch {
-      if (gen === sessionGen.current) setError(L.saveError);
+    } catch (error) {
+      if (!isAbort(error) && gen === sessionGen.current) setError(L.saveError);
     } finally {
-      endBusy(`remove:${v.id}`);
+      if (endWrite(`remove:${v.id}`, controller)) endBusy(`remove:${v.id}`);
     }
   }
 

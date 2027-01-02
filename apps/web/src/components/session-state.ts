@@ -21,7 +21,12 @@
  * localStorage: the draft belongs to the account that wrote it and must
  * not be restored for whoever uses this browser next. A merely expired
  * session (401 on a write) keeps the draft, so signing back in can still
- * publish it.
+ * publish it. The stored draft is owner-bound (v2: {v, ownerId, text,
+ * alt, savedAt} under the same key; a v1 draft with no owner is deleted
+ * unread), and the feed only restores it after proving the session
+ * belongs to that owner — so a session switch no longer has to delete
+ * it blind: proof of a different owner deletes it, proof of the same
+ * owner restores it, and no proof leaves it sealed and undisplayed.
  */
 export const COMMUNITY_DRAFT_KEY = 'vision.community.draft.v1';
 
@@ -100,18 +105,10 @@ function dispatchLocal(type: SignalType): void {
 /** Act on a signal that arrived from another tab, at most once. */
 function receiveRemote(signal: Signal): void {
   if (!rememberNonce(signal.nonce)) return;
-  if (signal.type === 'session-changed') {
-    /* Another tab signed in — possibly as someone else. The stored
-       community draft belonged to whoever wrote it under the old
-       session, so it does not survive the switch. (The announcing tab
-       itself keeps it: signing back in after an expiry there can still
-       publish the draft it wrote.) */
-    try {
-      window.localStorage.removeItem(COMMUNITY_DRAFT_KEY);
-    } catch {
-      /* storage unavailable: nothing persisted to clear */
-    }
-  }
+  /* A session switch does not delete the stored community draft here:
+     it is owner-bound, and the feed re-proves the session before
+     restoring it — a different proven owner deletes it there, the same
+     owner gets it back, and until proof it stays sealed. */
   dispatchLocal(signal.type);
 }
 

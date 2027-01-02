@@ -128,7 +128,15 @@ export async function apiWithAuth(path: string, init: RequestInit = {}): Promise
   };
   try {
     let res = await call();
-    if (res.status === 401 && (await refreshSession())) res = await call();
+    /* A caller that already hung up (its signal aborted) must not be
+       retried under a refreshed session: the write it asked for is
+       cancelled, and re-issuing it after the refresh would land a
+       mutation nobody is waiting for under whoever holds the session
+       now. The signal is never passed to the refresh itself — rotating
+       the session is not the caller's to cancel mid-flight. */
+    if (res.status === 401 && !init.signal?.aborted && (await refreshSession())) {
+      if (!init.signal?.aborted) res = await call();
+    }
     return res;
   } catch {
     return Response.json({ message: 'API unavailable' }, { status: 502 });

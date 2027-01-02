@@ -56,6 +56,17 @@ export function AccountProfile({
      flight then belongs to the old session and must not resurrect the
      personal fields after the clear. */
   const sessionGen = useRef(0);
+  /* The save in flight, if any: losing/switching the session and
+     unmounting cancel it (AbortError exits silently), and its
+     presence is the re-entry guard state alone cannot give. */
+  const saveController = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      saveController.current?.abort();
+      saveController.current = null;
+    },
+    [],
+  );
 
   const apply = useCallback(
     (p: Profile) => {
@@ -75,6 +86,8 @@ export function AccountProfile({
      anywhere on the page) drops the loaded profile and every field. */
   const clear = useCallback(() => {
     sessionGen.current++;
+    saveController.current?.abort();
+    saveController.current = null;
     setBusy(false);
     setProfile(null);
     setDisplayName('');
@@ -115,6 +128,9 @@ export function AccountProfile({
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    if (saveController.current) return;
+    const controller = new AbortController();
+    saveController.current = controller;
     const gen = sessionGen.current;
     setBusy(true);
     setNotice(null);
@@ -132,6 +148,7 @@ export function AccountProfile({
           isPublic,
           localeCode,
         }),
+        signal: controller.signal,
       });
       if (gen !== sessionGen.current) return;
       if (res.status === 401) {
@@ -155,10 +172,14 @@ export function AccountProfile({
       }
       apply(data);
       setNotice(L.profileSaved);
-    } catch {
-      if (gen === sessionGen.current) setError(L.profileSaveError);
+    } catch (error) {
+      if (!(error instanceof Error && error.name === 'AbortError') && gen === sessionGen.current)
+        setError(L.profileSaveError);
     } finally {
-      if (gen === sessionGen.current) setBusy(false);
+      if (saveController.current === controller) {
+        saveController.current = null;
+        if (gen === sessionGen.current) setBusy(false);
+      }
     }
   }
 

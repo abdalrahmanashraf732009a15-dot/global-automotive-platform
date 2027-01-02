@@ -19,6 +19,7 @@ async function proxy(req: Request) {
     res = await apiWithAuth('/users/me/profile', {
       method: req.method,
       body: req.method === 'GET' ? undefined : await req.text(),
+      signal: req.signal,
     });
   } catch {
     return NextResponse.json({ code: 'API_UNREACHABLE' }, { status: 502 });

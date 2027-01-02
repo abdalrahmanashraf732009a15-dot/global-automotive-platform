@@ -8,6 +8,7 @@ import {
   onSessionChanged,
   onSessionLost,
   onSignedOut,
+  withSessionLock,
 } from './session-state';
 
 export type CommunityLabels = Record<string, string | undefined>;
@@ -209,6 +210,46 @@ export function CommunityFeed({
   useEffect(() => {
     latestText.current = text;
   }, [text]);
+  const latestAlt = useRef('');
+  useEffect(() => {
+    latestAlt.current = alt;
+  }, [alt]);
+  /* The account this session is proven to belong to (GET /api/account/me),
+     or null while unproven. The stored draft is owner-bound: it is only
+     restored for its proven owner, only written under a proven owner,
+     and stays sealed (undisplayed) on 401/network failure. Typing with
+     no proven owner lives in memory only, never in localStorage. */
+  const provenOwnerRef = useRef<string | null>(null);
+  const signedOutRef = useRef(false);
+  const proofRef = useRef<{ gen: number; controller: AbortController } | null>(null);
+  /* Every community write (publish/like/save/delete/delete-photo/
+     comment/report) registers its AbortController under its busy key:
+     losing or switching the session — and unmounting — cancels them
+     all, so a write issued for the old account cannot land under the
+     new one. AbortError is a silent exit, never a failure notice. */
+  const writeControllers = useRef(new Map<string, AbortController>());
+  const beginWrite = (key: string): AbortController => {
+    const controller = new AbortController();
+    writeControllers.current.set(key, controller);
+    return controller;
+  };
+  /* Identity-guarded: a write aborted by a session loss must not clear
+     the busy/publishing state of the next session's write on the same
+     key when its finally eventually runs. */
+  const endWrite = (key: string, controller: AbortController): boolean => {
+    if (writeControllers.current.get(key) !== controller) return false;
+    writeControllers.current.delete(key);
+    return true;
+  };
+  const abortWrites = () => {
+    for (const controller of writeControllers.current.values()) controller.abort();
+    writeControllers.current.clear();
+  };
+  const isAbort = (error: unknown) => error instanceof Error && error.name === 'AbortError';
+  /* Ref re-entry guards: state alone lets a double press through before
+     the re-render lands (publishing / loading-more). */
+  const publishingRef = useRef(false);
+  const loadingMoreRef = useRef(false);
 
   // The photo picker is offered only while upload is open on this
   // deployment (branch review; hard-closed in production until durable
@@ -268,7 +309,8 @@ export function CommunityFeed({
   );
 
   async function loadMore() {
-    if (loadingMore || !hasMore) return;
+    if (loadingMoreRef.current || loadingMore || !hasMore) return;
+    loadingMoreRef.current = true;
     /* Capture, do not advance: a sort change starts a load that advances
        the sequence and thereby invalidates this page request. */
     const seq = feedSeq.current;
@@ -292,6 +334,7 @@ export function CommunityFeed({
     } catch {
       if (seq === feedSeq.current) setLoadError(true);
     } finally {
+      loadingMoreRef.current = false;
       setLoadingMore(false);
     }
   }
@@ -300,45 +343,78 @@ export function CommunityFeed({
     void load(sort);
   }, [load, sort]);
 
-  useEffect(() => {
+  /* --- Owner-bound draft -------------------------------------------------
+     Stored shape v2: {v:2, ownerId, text, alt, savedAt}. A v1 draft (no
+     owner) is deleted unread — it cannot be attributed to anyone, so
+     restoring it could show one account's words to another. Nothing is
+     restored or displayed before the session is proven to belong to the
+     draft's owner; a 401 or a network failure leaves it sealed. */
+  type StoredDraft = { ownerId: string; text: string; alt: string };
+  function readStoredDraft(): StoredDraft | null {
+    let raw: string | null;
     try {
-      const draft = localStorage.getItem(DRAFT_KEY);
-      if (draft) {
-        const d = JSON.parse(draft) as { text?: string; alt?: string };
-        if (d.text) setText(d.text);
-        if (d.alt) {
-          setAlt(d.alt);
-          restoredAlt.current = true;
-        }
-        if (d.text || d.alt) setDraftState('restored');
-      }
+      raw = localStorage.getItem(DRAFT_KEY);
     } catch {
       setDraftState('failed');
+      return null;
     }
-  }, []);
+    if (!raw) return null;
+    try {
+      const d = JSON.parse(raw) as {
+        v?: unknown;
+        ownerId?: unknown;
+        text?: unknown;
+        alt?: unknown;
+      };
+      if (d.v !== 2 || typeof d.ownerId !== 'string' || !d.ownerId)
+        throw new Error('unowned draft');
+      return {
+        ownerId: d.ownerId,
+        text: typeof d.text === 'string' ? d.text : '',
+        alt: typeof d.alt === 'string' ? d.alt : '',
+      };
+    } catch {
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        /* storage unavailable: nothing persisted to clear */
+      }
+      return null;
+    }
+  }
 
-  function saveDraft(nextText: string, nextAlt: string) {
+  function persistDraft(ownerId: string, nextText: string, nextAlt: string) {
     try {
       if (!nextText && !nextAlt) {
         localStorage.removeItem(DRAFT_KEY);
         setDraftState(null);
         return;
       }
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({ text: nextText, alt: nextAlt }));
+      localStorage.setItem(
+        DRAFT_KEY,
+        JSON.stringify({ v: 2, ownerId, text: nextText, alt: nextAlt, savedAt: Date.now() }),
+      );
       setDraftState('saved');
     } catch {
       setDraftState('failed');
     }
   }
 
-  function deleteDraft() {
-    fileSeq.current++;
-    try {
-      localStorage.removeItem(DRAFT_KEY);
-    } catch {
-      setDraftState('failed');
+  function saveDraft(nextText: string, nextAlt: string) {
+    /* No proven owner: memory only. Persisting now would bind these
+       words to whoever proves the session later. */
+    const ownerId = provenOwnerRef.current;
+    if (!ownerId) {
+      setDraftState(null);
       return;
     }
+    persistDraft(ownerId, nextText, nextAlt);
+  }
+
+  function clearComposerDisplay() {
+    fileSeq.current++;
+    latestText.current = '';
+    latestAlt.current = '';
     setText('');
     setAlt('');
     setAltOpen(false);
@@ -348,45 +424,163 @@ export function CommunityFeed({
     setDraftState(null);
   }
 
-  /* Sign-out deletes the draft (text, alt, picked photo, comment and
-     report drafts) instead of restoring it for the next visitor; the
-     stored copy is removed by announceSignedOut as well. A lost session
-     drops this session's viewer state (mine/liked/saved/reported). */
+  function deleteDraft() {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      setDraftState('failed');
+      return;
+    }
+    clearComposerDisplay();
+  }
+
+  /* Prove who the session belongs to, then — and only then — restore a
+     matching stored draft. A different proven owner deletes the stored
+     draft at once; no proof (401/network) leaves it sealed. Words typed
+     while unproven are this session's own: once proof lands they are
+     persisted under the proven owner instead of being overwritten by
+     the stored draft. A 401 first tries one session renewal under the
+     shared lock (the refresh cookie only travels to /api/auth/*, so an
+     expired access token alone must not seal a live session's draft);
+     proof itself never announces a lost session. */
+  async function proveOwner() {
+    if (signedOutRef.current) return;
+    const gen = sessionGen.current;
+    if (proofRef.current?.gen === gen) return;
+    proofRef.current?.controller.abort();
+    const controller = new AbortController();
+    proofRef.current = { gen, controller };
+    const me = () => fetch('/api/account/me', { cache: 'no-store', signal: controller.signal });
+    try {
+      let res = await me();
+      if (res.status === 401 && !controller.signal.aborted) {
+        const renewed = await withSessionLock(async () => {
+          /* No abort signal on the renewal itself: cancelling it after
+             the server rotated the refresh token but before its cookie
+             landed would leave the browser presenting a rotated-out
+             token next time, which revokes the session family. An
+             aborted proof simply discards the outcome. */
+          const refresh = await fetch('/api/auth/refresh', {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            cache: 'no-store',
+          }).catch(() => null);
+          await refresh?.text().catch(() => '');
+          return Boolean(refresh?.ok);
+        }).catch(() => false);
+        if (renewed && !controller.signal.aborted) res = await me();
+      }
+      if (gen !== sessionGen.current || controller.signal.aborted) return;
+      if (!res.ok) {
+        provenOwnerRef.current = null;
+        return;
+      }
+      const data = (await res.json().catch(() => null)) as { id?: unknown } | null;
+      if (gen !== sessionGen.current || controller.signal.aborted) return;
+      if (!data || typeof data.id !== 'string' || !data.id) {
+        provenOwnerRef.current = null;
+        return;
+      }
+      const ownerId = data.id;
+      provenOwnerRef.current = ownerId;
+      setAuthNeeded(false);
+      let stored = readStoredDraft();
+      if (stored && stored.ownerId !== ownerId) {
+        try {
+          localStorage.removeItem(DRAFT_KEY);
+        } catch {
+          /* storage unavailable: nothing persisted to clear */
+        }
+        stored = null;
+      }
+      if (latestText.current || latestAlt.current) {
+        persistDraft(ownerId, latestText.current, latestAlt.current);
+      } else if (stored && (stored.text || stored.alt)) {
+        latestText.current = stored.text;
+        latestAlt.current = stored.alt;
+        setText(stored.text);
+        setAlt(stored.alt);
+        restoredAlt.current = Boolean(stored.alt);
+        setDraftState('restored');
+      }
+    } catch {
+      /* AbortError and network failure alike: sealed, undisplayed,
+         and silent — the next session event re-proves. */
+      if (gen === sessionGen.current && !controller.signal.aborted) provenOwnerRef.current = null;
+    } finally {
+      if (proofRef.current?.controller === controller) proofRef.current = null;
+    }
+  }
+
   useEffect(() => {
-    /* A sign-in in another tab may be a different account: the composer
-       and its drafts clear exactly as on explicit sign-out. */
-    const clearComposer = () => {
-      fileSeq.current++;
+    /* Delete a v1/unowned draft unread, keep a v2 draft sealed until
+       proof, and prove the session before any restore. */
+    readStoredDraft();
+    void proveOwner();
+    return () => {
+      proofRef.current?.controller.abort();
+      abortWrites();
+    };
+    // Mount-only: proveOwner/readStoredDraft work through refs.
+  }, []);
+
+  /* Sign-out deletes the draft (stored copy included, as before) instead
+     of restoring it for the next visitor. A session switch clears the
+     composer and its comment/report drafts, but keeps the stored draft
+     sealed until re-proof: same owner restores it, a different proven
+     owner deletes it. A lost session seals whatever was displayed under
+     the proven owner (the stored copy survives for its owner's return)
+     and re-proves before anything is restored again; words typed with
+     no proven owner are memory-only and stay where they are. */
+  useEffect(() => {
+    const clearSessionDrafts = () => {
+      clearComposerDisplay();
+      setCommentTexts({});
+      setReportReason('');
+      setReportOpen(null);
+    };
+    const offOut = onSignedOut(() => {
+      signedOutRef.current = true;
+      provenOwnerRef.current = null;
+      proofRef.current?.controller.abort();
       try {
         localStorage.removeItem(DRAFT_KEY);
       } catch {
         /* announceSignedOut already tried; nothing else to do */
       }
-      setText('');
-      setAlt('');
-      setAltOpen(false);
-      setImage(null);
-      setImageFile(null);
-      setUploaded(null);
-      setDraftState(null);
-      setCommentTexts({});
-      setReportReason('');
-      setReportOpen(null);
-    };
-    const offOut = onSignedOut(clearComposer);
-    const offChanged = onSessionChanged(clearComposer);
+      clearSessionDrafts();
+    });
+    const offChanged = onSessionChanged(() => {
+      signedOutRef.current = false;
+      provenOwnerRef.current = null;
+      clearSessionDrafts();
+      void proveOwner();
+    });
     return () => {
       offOut();
       offChanged();
     };
+    // Mount-only subscriptions; handlers work through refs and setState.
   }, []);
   useEffect(
     () =>
       onSessionLost(() => {
-        /* Invalidate in-flight responses first, then strip the viewer
-           fields off the rows already on screen (posts and comments)
-           as well as the side Sets that tracked this session's acts. */
+        /* Invalidate in-flight responses and cancel in-flight writes
+           first: nothing issued for the old session may land under the
+           next one. Busy/publishing reset here, not in the writes'
+           finally blocks, which are identity-guarded against clearing
+           the next session's state. */
         sessionGen.current++;
+        abortWrites();
+        busyKeysRef.current.clear();
+        setBusyKeys(new Set());
+        publishingRef.current = false;
+        setPublishing(false);
+        if (provenOwnerRef.current) clearComposerDisplay();
+        provenOwnerRef.current = null;
+        /* Then strip the viewer fields off the rows already on screen
+           (posts and comments) as well as the side Sets that tracked
+           this session's acts, and re-prove before any draft restore. */
         setMyPostIds(new Set());
         setLikedIds(new Set());
         setSavedIds(new Set());
@@ -397,7 +591,9 @@ export function CommunityFeed({
             Object.entries(prev).map(([postId, rows]) => [postId, rows.map(stripCommentViewer)]),
           ),
         );
+        void proveOwner();
       }),
+    // Mount-only subscription; the handler works through refs and setState.
     [],
   );
 
@@ -439,8 +635,9 @@ export function CommunityFeed({
       /* The session is gone, not just this write: announce it so the
          viewer state here and every other surface on the page (and in
          other tabs) clears, instead of only showing a sign-in prompt
-         over the old viewer's marks. The draft is kept (this is an
-         expiry, not an explicit sign-out). */
+         over the old viewer's marks. The stored draft is kept sealed
+         (this is an expiry, not an explicit sign-out) and restored
+         only when the same owner is proven again. */
       announceSessionLost();
       setAuthNeeded(true, postId);
       setError(null);
@@ -453,7 +650,9 @@ export function CommunityFeed({
 
   async function publish() {
     const body = text.trim();
-    if (!body || publishing) return;
+    if (!body || publishingRef.current) return;
+    publishingRef.current = true;
+    const controller = beginWrite('publish');
     const gen = sessionGen.current;
     setPublishing(true);
     setError(null);
@@ -478,9 +677,12 @@ export function CommunityFeed({
           method: 'POST',
           headers: { 'X-Requested-With': 'XMLHttpRequest' },
           body: form,
+          signal: controller.signal,
         });
         if (!up.ok) {
-          writeFailed(up.status);
+          /* A stale 401 from the previous session must not announce
+             this session lost or prompt over the next account. */
+          if (gen === sessionGen.current) writeFailed(up.status);
           return;
         }
         imageUrl = ((await up.json()) as { url?: string }).url;
@@ -500,9 +702,10 @@ export function CommunityFeed({
           body,
           ...(imageUrl ? { imageUrl, imageAlt: alt.trim() || undefined } : {}),
         }),
+        signal: controller.signal,
       });
       if (!res.ok) {
-        writeFailed(res.status);
+        if (gen === sessionGen.current) writeFailed(res.status);
         return;
       }
       const row = (await res.json()) as Partial<ApiPost> & {
@@ -543,16 +746,28 @@ export function CommunityFeed({
       if (row.status === 'held' || row.heldForReview) {
         if (L.communityHeldForReview) setNotice(L.communityHeldForReview);
       } else if (L.communityPublishedServer) setNotice(L.communityPublishedServer);
-      try {
-        localStorage.removeItem(DRAFT_KEY);
+      /* Only the proven owner's stored draft is spent by publishing;
+         a sealed draft whose owner was never proven here is not ours
+         to delete. */
+      if (provenOwnerRef.current) {
+        try {
+          localStorage.removeItem(DRAFT_KEY);
+          setDraftState(null);
+        } catch {
+          setDraftState('failed');
+        }
+      } else {
         setDraftState(null);
-      } catch {
-        setDraftState('failed');
       }
-    } catch {
-      setError(L.communityActionError ?? null);
+    } catch (error) {
+      /* Cancelled by a session loss/switch or unmount: silent exit,
+         no failure notice and no session-lost announcement. */
+      if (!isAbort(error) && gen === sessionGen.current) setError(L.communityActionError ?? null);
     } finally {
-      setPublishing(false);
+      if (endWrite('publish', controller)) {
+        publishingRef.current = false;
+        setPublishing(false);
+      }
     }
   }
 
@@ -566,6 +781,7 @@ export function CommunityFeed({
     const undo =
       viewerEnabled && ((action === 'like' && wasLiked) || (action === 'save' && wasSaved));
     if (!beginBusy(post.id, action)) return;
+    const controller = beginWrite(`${post.id}:${action}`);
     setError(null);
     try {
       const res =
@@ -573,19 +789,22 @@ export function CommunityFeed({
           ? await fetch(`/api/community/posts/${post.id}`, {
               method: 'DELETE',
               headers: { 'X-Requested-With': 'XMLHttpRequest' },
+              signal: controller.signal,
             })
           : undo
             ? await fetch(`/api/community/posts/${post.id}/${action}`, {
                 method: 'DELETE',
                 headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                signal: controller.signal,
               })
             : await fetch(`/api/community/posts/${post.id}/${action}`, {
                 method: 'POST',
                 headers: WRITE_HEADERS,
                 body: '{}',
+                signal: controller.signal,
               });
       if (!res.ok) {
-        writeFailed(res.status, post.id);
+        if (gen === sessionGen.current) writeFailed(res.status, post.id);
         return;
       }
       if (gen === sessionGen.current) setAuthNeeded(false);
@@ -631,10 +850,11 @@ export function CommunityFeed({
           ),
         );
       }
-    } catch {
-      setError(L.communityActionError ?? null, post.id);
+    } catch (error) {
+      if (!isAbort(error) && gen === sessionGen.current)
+        setError(L.communityActionError ?? null, post.id);
     } finally {
-      endBusy(post.id, action);
+      if (endWrite(`${post.id}:${action}`, controller)) endBusy(post.id, action);
     }
   }
 
@@ -647,12 +867,14 @@ export function CommunityFeed({
     if (!ref || !L.communityDeletePhoto) return;
     if (L.communityDeletePhotoConfirm && !window.confirm(L.communityDeletePhotoConfirm)) return;
     if (!beginBusy(post.id, 'delete-photo')) return;
+    const controller = beginWrite(`${post.id}:delete-photo`);
     setError(null);
     setNotice(null);
     try {
       const res = await fetch(ref.proxyUrl, {
         method: 'DELETE',
         headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        signal: controller.signal,
       });
       if (!res.ok) {
         if (gen !== sessionGen.current) return;
@@ -670,11 +892,11 @@ export function CommunityFeed({
       );
       if (gen === sessionGen.current && L.communityPhotoDeleted)
         setNotice(L.communityPhotoDeleted, post.id);
-    } catch {
-      if (gen === sessionGen.current)
+    } catch (error) {
+      if (!isAbort(error) && gen === sessionGen.current)
         setError(L.communityPhotoDeleteError ?? L.communityActionError ?? null, post.id);
     } finally {
-      endBusy(post.id, 'delete-photo');
+      if (endWrite(`${post.id}:delete-photo`, controller)) endBusy(post.id, 'delete-photo');
     }
   }
 
@@ -727,6 +949,7 @@ export function CommunityFeed({
   async function submitComment(post: ApiPost) {
     const body = (commentTexts[post.id] ?? '').trim();
     if (!body || !beginBusy(post.id, 'comment')) return;
+    const controller = beginWrite(`${post.id}:comment`);
     const gen = sessionGen.current;
     setError(null);
     try {
@@ -734,9 +957,10 @@ export function CommunityFeed({
         method: 'POST',
         headers: WRITE_HEADERS,
         body: JSON.stringify({ body }),
+        signal: controller.signal,
       });
       if (!res.ok) {
-        writeFailed(res.status, post.id);
+        if (gen === sessionGen.current) writeFailed(res.status, post.id);
         return;
       }
       const row = (await res.json()) as ApiComment;
@@ -764,16 +988,18 @@ export function CommunityFeed({
       /* Only the account that wrote it loses its comment text; a late
          success must not erase what the next account is typing. */
       if (viewerCurrent) setCommentTexts((prev) => ({ ...prev, [post.id]: '' }));
-    } catch {
-      if (gen === sessionGen.current) setError(L.communityActionError ?? null, post.id);
+    } catch (error) {
+      if (!isAbort(error) && gen === sessionGen.current)
+        setError(L.communityActionError ?? null, post.id);
     } finally {
-      endBusy(post.id, 'comment');
+      if (endWrite(`${post.id}:comment`, controller)) endBusy(post.id, 'comment');
     }
   }
 
   async function submitReport(post: ApiPost) {
     const reason = reportReason.trim();
     if (!reason || !beginBusy(post.id, 'report')) return;
+    const controller = beginWrite(`${post.id}:report`);
     const gen = sessionGen.current;
     setError(null);
     try {
@@ -781,9 +1007,10 @@ export function CommunityFeed({
         method: 'POST',
         headers: WRITE_HEADERS,
         body: JSON.stringify({ reason }),
+        signal: controller.signal,
       });
       if (!res.ok) {
-        writeFailed(res.status, post.id);
+        if (gen === sessionGen.current) writeFailed(res.status, post.id);
         return;
       }
       if (gen === sessionGen.current) {
@@ -796,10 +1023,11 @@ export function CommunityFeed({
         setReportReason('');
         if (L.communityReported) setNotice(L.communityReported, post.id);
       }
-    } catch {
-      if (gen === sessionGen.current) setError(L.communityActionError ?? null, post.id);
+    } catch (error) {
+      if (!isAbort(error) && gen === sessionGen.current)
+        setError(L.communityActionError ?? null, post.id);
     } finally {
-      endBusy(post.id, 'report');
+      if (endWrite(`${post.id}:report`, controller)) endBusy(post.id, 'report');
     }
   }
 

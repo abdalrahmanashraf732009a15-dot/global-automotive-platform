@@ -196,6 +196,32 @@ describe('CommunityService', () => {
     });
   });
 
+  it('refuses whitespace-only post, comment and report before any query', async () => {
+    const before = calls.length;
+    await expect(svc.create('u1', '   \n\t ')).rejects.toMatchObject({
+      response: { code: 'EMPTY_BODY' },
+    });
+    await expect(svc.comment('u1', 'p1', '  ')).rejects.toMatchObject({
+      response: { code: 'EMPTY_BODY' },
+    });
+    await expect(svc.report('u2', 'p1', ' \t')).rejects.toMatchObject({
+      response: { code: 'EMPTY_REASON' },
+    });
+    expect(calls.length).toBe(before);
+  });
+
+  it('stores post, alt, comment and report reason trimmed', async () => {
+    await svc.create('u1', '  بوست  ', undefined, '  صورة  ');
+    expect(calls.at(-1)?.[1]).toEqual(['u1', 'بوست', null, 'صورة', 'published', 0, '[]']);
+    /* An alt that is only spaces is no alt, not a blank string. */
+    await svc.create('u1', 'بوست', undefined, '   ');
+    expect((calls.at(-1)?.[1] as unknown[])[3]).toBeNull();
+    await svc.comment('u1', 'p1', '  تعليق  ');
+    expect((calls.at(-1)?.[1] as unknown[]).slice(0, 3)).toEqual(['p1', 'u1', 'تعليق']);
+    await svc.report('u2', 'p1', '  سبام  ');
+    expect(calls.at(-1)?.[1]).toEqual(['p1', 'u2', 'سبام']);
+  });
+
   it('subscribes newsletter lowercased without revealing stored state', async () => {
     const out = (await svc.subscribe('A@B.COM', 'ar')) as { status: string };
     expect(calls.at(-1)?.[1]).toEqual(['a@b.com', 'ar']);

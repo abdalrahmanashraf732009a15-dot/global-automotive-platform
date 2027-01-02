@@ -123,6 +123,12 @@ export class CommunityService {
   }
 
   async create(userId: string, body: string, imageUrl?: string, imageAlt?: string) {
+    /* The DTO's MinLength(1) counts spaces: a whitespace-only post is
+       an empty post, and padding around real text (or an alt that is
+       only spaces) is not content worth storing or assessing. */
+    const text = body.trim();
+    if (!text) throw new BadRequestException({ code: 'EMPTY_BODY', message: 'Post body is empty' });
+    const alt = imageAlt?.trim() || null;
     /* A new post may not attach one of our uploaded community photos while
        upload is closed (production, until durable storage is proven): that
        would adopt temporary local disk through the back door. Text posts
@@ -153,7 +159,7 @@ export class CommunityService {
     // pre-moderation (`held` is invisible to the feed until released).
     return this.withAuthorLock(userId, async () => {
       const gate = await this.moderation.gate(userId, 'post');
-      const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
+      const spam = await this.moderation.assessCommunity(userId, text, gate.warned);
       /* An external image link is unverified content from another host: like
        external part photos it is checked before display, so the post is
        held for moderation instead of publishing on a clean text alone. */
@@ -168,9 +174,9 @@ export class CommunityService {
        RETURNING id, body, image_url, image_alt, status, created_at`,
         [
           userId,
-          body,
+          text,
           uploaded ? canonicalUploadedPhotoUrl(uploaded) : (imageUrl ?? null),
-          imageAlt ?? null,
+          alt,
           status,
           spam.score,
           JSON.stringify(reasons),
@@ -212,16 +218,19 @@ export class CommunityService {
   }
 
   async comment(userId: string, postId: string, body: string) {
+    const text = body.trim();
+    if (!text)
+      throw new BadRequestException({ code: 'EMPTY_BODY', message: 'Comment body is empty' });
     await this.mustPost(postId);
     return this.withAuthorLock(userId, async () => {
       const gate = await this.moderation.gate(userId, 'comment');
-      const spam = await this.moderation.assessCommunity(userId, body, gate.warned);
+      const spam = await this.moderation.assessCommunity(userId, text, gate.warned);
       const status = spam.held ? 'held' : 'published';
       const rows = await this.db.query(
         `INSERT INTO comments (post_id, user_id, body, status, spam_score, spam_reasons, held_at)
        VALUES ($1,$2,$3,$4,$5,$6, CASE WHEN $4::varchar = 'held' THEN now() END)
        RETURNING id, body, status, created_at`,
-        [postId, userId, body, status, spam.score, JSON.stringify(spam.reasons)],
+        [postId, userId, text, status, spam.score, JSON.stringify(spam.reasons)],
       );
       return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
     });
@@ -279,6 +288,9 @@ export class CommunityService {
   }
 
   async report(userId: string, postId: string, reason: string) {
+    const text = reason.trim();
+    if (!text)
+      throw new BadRequestException({ code: 'EMPTY_REASON', message: 'Report reason is empty' });
     await this.moderation.gate(userId, 'report');
     const post = await this.mustPost(postId);
     if (post.user_id === userId)
@@ -295,7 +307,7 @@ export class CommunityService {
              WHERE post_id = $1 AND reporter_id = $2 AND status = 'open'
           )
          RETURNING id, status`,
-        [postId, userId, reason],
+        [postId, userId, text],
       );
       if (!rows[0])
         throw new ConflictException({

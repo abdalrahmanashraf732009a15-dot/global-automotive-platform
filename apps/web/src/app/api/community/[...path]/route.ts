@@ -110,15 +110,22 @@ async function proxy(req: Request, path: string[]) {
   if (address) headers['X-Forwarded-For'] = address;
 
   const isMultipart = (req.headers.get('content-type') ?? '').includes('multipart/form-data');
-  const body =
-    req.method === 'GET' || req.method === 'DELETE'
-      ? undefined
-      : isMultipart
-        ? await req.formData()
-        : await req.text();
   let res: Response;
   try {
-    res = await apiWithAuth(`${apiPath}${query}`, { method: req.method, headers, body });
+    /* Body read inside the try: a caller that hung up mid-upload
+       aborts it, and that is a dead request, not a server error. */
+    const body =
+      req.method === 'GET' || req.method === 'DELETE'
+        ? undefined
+        : isMultipart
+          ? await req.formData()
+          : await req.text();
+    res = await apiWithAuth(`${apiPath}${query}`, {
+      method: req.method,
+      headers,
+      body,
+      signal: req.signal,
+    });
   } catch {
     return NextResponse.json({ code: 'API_UNREACHABLE' }, { status: 502 });
   }

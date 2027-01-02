@@ -18,6 +18,7 @@ export async function garageProxy(req: Request, apiPath: string) {
     res = await apiWithAuth(apiPath, {
       method: req.method,
       body: req.method === 'GET' || req.method === 'DELETE' ? undefined : await req.text(),
+      signal: req.signal,
     });
   } catch {
     return NextResponse.json({ code: 'API_UNREACHABLE' }, { status: 502 });

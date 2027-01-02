@@ -206,8 +206,14 @@ export function WorkshopsBrowser({
 
   return (
     <>
+      {/* Named fields and a GET action, so the filter row still filters
+          with no JavaScript: the server parses the same query string the
+          browser writes. With JS the submit is intercepted as before. */}
       <form
+        id="ws-filter-form"
         className="ws-filters"
+        method="get"
+        action={`/${locale}/workshops`}
         onSubmit={(e) => {
           e.preventDefault();
           if (page !== 1) apply({ ...filters, page: 1 });
@@ -216,6 +222,7 @@ export function WorkshopsBrowser({
         <label className="ws-field">
           <span>{t('city')}</span>
           <select
+            name="city"
             value={city}
             onChange={(e) =>
               /* Choosing a city answers an unknown one in the address:
@@ -240,6 +247,7 @@ export function WorkshopsBrowser({
         <label className="ws-field ws-field-sm">
           <span>{t('brand')}</span>
           <select
+            name="brand"
             value={brand}
             onChange={(e) =>
               apply(
@@ -263,12 +271,16 @@ export function WorkshopsBrowser({
           <span className="sr-only">{t('search')}</span>
           <input
             type="search"
+            name="q"
             value={query}
             maxLength={WORKSHOP_QUERY_MAX}
             onChange={(e) => apply({ ...filters, query: e.target.value, page: 1 }, 'replace')}
             placeholder={t('searchPlaceholder')}
           />
         </label>
+        {hiddenServices.map((s) => (
+          <input key={s} type="hidden" name="service" value={s} />
+        ))}
         <button className="btn primary ws-go" type="submit">
           {t('searchButton')}
         </button>
@@ -294,9 +306,16 @@ export function WorkshopsBrowser({
           {hiddenServices.map((s) => (
             <span key={s}>{t('serviceNoWorkshops', { value: t(`service.${s}`) })} </span>
           ))}
-          <button type="button" className="ws-reset" onClick={reset}>
+          <a
+            className="ws-reset"
+            href={`/${locale}/workshops`}
+            onClick={(e) => {
+              e.preventDefault();
+              reset();
+            }}
+          >
             {t('reset')}
-          </button>
+          </a>
         </p>
       ) : null}
       {mapNote ? (
@@ -322,9 +341,16 @@ export function WorkshopsBrowser({
         <aside className="ws-rail" aria-label={t('railTitle')}>
           <div className="ws-rail-head">
             <h2>{t('railTitle')}</h2>
-            <button type="button" className="ws-reset" onClick={reset}>
+            <a
+              className="ws-reset"
+              href={`/${locale}/workshops`}
+              onClick={(e) => {
+                e.preventDefault();
+                reset();
+              }}
+            >
               {t('reset')}
-            </button>
+            </a>
           </div>
           <div className="ws-group" role="group" aria-labelledby="wsg-services">
             <h3 id="wsg-services">{t('groupServices')}</h3>
@@ -332,6 +358,9 @@ export function WorkshopsBrowser({
               <label key={s} className="ws-check">
                 <input
                   type="checkbox"
+                  form="ws-filter-form"
+                  name="service"
+                  value={s}
                   checked={services.includes(s)}
                   onChange={() =>
                     apply({
@@ -362,7 +391,7 @@ export function WorkshopsBrowser({
                           <span>{w.brand}</span>
                         </p>
                       ) : null}
-                      <h3 dir="auto">{w.name}</h3>
+                      <h3 dir="auto">{locale === 'ar' && w.nameAr ? w.nameAr : w.name}</h3>
                       <p className="ws-card-place" dir="auto">
                         {[w.district, w.city, w.countryCode ? countryName(w.countryCode) : '']
                           .filter(Boolean)
@@ -418,9 +447,16 @@ export function WorkshopsBrowser({
                   title={t('noMatch.title')}
                   body={t('noMatch.body')}
                   actions={
-                    <button type="button" className="btn ghost" onClick={reset}>
+                    <a
+                      className="btn ghost"
+                      href={`/${locale}/workshops`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        reset();
+                      }}
+                    >
                       {t('reset')}
-                    </button>
+                    </a>
                   }
                 />
               ) : (
@@ -434,37 +470,58 @@ export function WorkshopsBrowser({
 
           {pages > 1 ? (
             <nav className="ws-pager" aria-label={t('pagerLabel')}>
-              <button
-                type="button"
-                className="btn ghost"
-                disabled={current === 1}
-                onClick={() => apply({ ...filters, page: current - 1 })}
-              >
-                {t('previous')}
-              </button>
+              {current === 1 ? (
+                <span className="btn ghost" aria-disabled="true">
+                  {t('previous')}
+                </span>
+              ) : (
+                <a
+                  className="btn ghost"
+                  rel="prev"
+                  href={`/${locale}/workshops?${workshopFiltersQuery({ ...filters, page: current - 1 }, invalid)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    apply({ ...filters, page: current - 1 });
+                  }}
+                >
+                  {t('previous')}
+                </a>
+              )}
               <ol>
                 {pageWindow(current, pages).map((n, i, all) => (
                   <li key={n}>
                     {i > 0 && n - all[i - 1] > 1 ? <span className="ws-gap">…</span> : null}
-                    <button
-                      type="button"
+                    <a
                       className={n === current ? 'ws-page ws-page-on' : 'ws-page'}
                       aria-current={n === current ? 'page' : undefined}
-                      onClick={() => apply({ ...filters, page: n })}
+                      href={`/${locale}/workshops${n > 1 || workshopFiltersQuery({ ...filters, page: n }, invalid) ? `?${workshopFiltersQuery({ ...filters, page: n }, invalid)}` : ''}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        apply({ ...filters, page: n });
+                      }}
                     >
                       {n}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ol>
-              <button
-                type="button"
-                className="btn ghost"
-                disabled={current === pages}
-                onClick={() => apply({ ...filters, page: current + 1 })}
-              >
-                {t('next')}
-              </button>
+              {current === pages ? (
+                <span className="btn ghost" aria-disabled="true">
+                  {t('next')}
+                </span>
+              ) : (
+                <a
+                  className="btn ghost"
+                  rel="next"
+                  href={`/${locale}/workshops?${workshopFiltersQuery({ ...filters, page: current + 1 }, invalid)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    apply({ ...filters, page: current + 1 });
+                  }}
+                >
+                  {t('next')}
+                </a>
+              )}
             </nav>
           ) : null}
         </div>

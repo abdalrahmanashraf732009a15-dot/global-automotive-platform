@@ -62,7 +62,7 @@ test('values the API would refuse are dropped, numbers read whole', () => {
 
 test('the page wires the parsed state, not the raw query', () => {
   const page = readFileSync(new URL('../src/app/[locale]/parts/page.tsx', import.meta.url), 'utf8');
-  assert.ok(page.includes('parsePartsFilters(await searchParams)'));
+  assert.ok(page.includes('parsePartsFilters(raw)'));
   assert.ok(page.includes('hrefFor={(next) => href({ page: next })}'), 'pager keeps filters');
   assert.ok(!page.includes('Number.parseInt(pageParam'), 'no sliced-prefix page parsing');
 });
@@ -73,4 +73,24 @@ test('offer search pages independently and resets on a search change', () => {
   assert.ok(partsHref('ar', filters, { offerPage: 4 }).includes('offerPage=4'));
   assert.ok(partsHref('ar', filters, { offerPage: 4 }).includes('page=2'));
   assert.ok(!partsHref('ar', filters, { city: 'القاهرة' }).includes('offerPage='));
+});
+
+test('both pagers have one canonical spelling in the address', async () => {
+  const { canonicalPartsPageQuery, normalizePartsPage } =
+    await import('../src/lib/parts-filters.ts');
+  assert.equal(canonicalPartsPageQuery({}), null);
+  assert.equal(canonicalPartsPageQuery({ page: '2', offerPage: '3' }), null);
+  assert.equal(canonicalPartsPageQuery({ page: '1' }), '');
+  assert.equal(canonicalPartsPageQuery({ page: '002', q: 'x' }), 'q=x&page=2');
+  assert.equal(canonicalPartsPageQuery({ offerPage: '-3', brand: 'ngk' }), 'brand=ngk');
+  assert.equal(canonicalPartsPageQuery({ page: '2x' }), '');
+  assert.equal(canonicalPartsPageQuery({ page: ['2', '3'] }), 'page=2');
+  assert.equal(canonicalPartsPageQuery({ page: '999999' }), 'page=10000');
+  /* Unknown parameters ride over untouched. */
+  assert.equal(canonicalPartsPageQuery({ utm: 'a', page: '01' }), 'utm=a');
+  /* A digit run past the ceiling clamps, never overflows to page one. */
+  assert.equal(normalizePartsPage('9'.repeat(400)), 10_000);
+  assert.equal(parsePartsFilters({ page: '9'.repeat(400) }).page, 10_000);
+  const page = readFileSync(new URL('../src/app/[locale]/parts/page.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('canonicalPartsPageQuery(raw)'), 'page redirects to canonical spelling');
 });

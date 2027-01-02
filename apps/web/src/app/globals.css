@@ -7670,11 +7670,15 @@ body:has(.car-provenance) .site-foot {
   color: var(--gap-navy-800);
 }
 .ws-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
   color: var(--gap-accent-text);
   font: 600 var(--gap-text-xs) var(--w-font-body);
+  text-decoration: none;
   cursor: pointer;
 }
 .ws-group {
@@ -7818,6 +7822,10 @@ body:has(.car-provenance) .site-foot {
   list-style: none;
 }
 .ws-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   min-width: 44px;
   min-height: 44px;
   border: 1px solid var(--gap-line);

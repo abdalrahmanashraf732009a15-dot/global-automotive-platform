@@ -62,18 +62,61 @@ function text(value: string | string[] | undefined, max: number): string {
   return first(value).trim().slice(0, max);
 }
 
+/** A page parameter read whole, like the workshops directory's: only a
+ *  plain run of digits is a page, leading zeros read as the number they
+ *  pad, and a digit run past the ceiling clamps instead of overflowing
+ *  to a non-finite number that would silently mean page one. */
+export function normalizePartsPage(raw: string | string[] | undefined): number {
+  const value = first(raw).trim();
+  if (!/^\d+$/.test(value)) return 1;
+  const digits = value.replace(/^0+/, '');
+  if (!digits) return 1;
+  if (digits.length > String(MAX_PARTS_PAGE).length) return MAX_PARTS_PAGE;
+  return Math.min(Math.max(1, Number(digits)), MAX_PARTS_PAGE);
+}
+
+/**
+ * The query string with its `page` and `offerPage` parameters spelled
+ * canonically, or null when they already are: absent for a first page,
+ * otherwise the plain decimal number, no leading zeros, sign, fraction or
+ * repeats, capped at MAX_PARTS_PAGE. Only those two entries are touched —
+ * every filter and unknown parameter rides over as it arrived — so
+ * normalizing the address never changes the result set it describes. The
+ * page redirects to this spelling, the same recovery the workshops
+ * directory makes, instead of leaving an address (`page=1`, `page=002`,
+ * `offerPage=-3`) that disagrees with the page actually shown. A
+ * well-formed page past the last one is left alone: the page recovers the
+ * last page for it and the address keeps what the visitor asked for.
+ */
+export function canonicalPartsPageQuery(
+  input: Record<string, string | string[] | undefined>,
+): string | null {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(input)) {
+    if (value === undefined) continue;
+    for (const entry of Array.isArray(value) ? value : [value]) params.append(key, entry);
+  }
+  let changed = false;
+  for (const key of ['page', 'offerPage'] as const) {
+    const entries = params.getAll(key);
+    if (!entries.length) continue;
+    const page = normalizePartsPage(entries);
+    if (entries.length === 1 && page > 1 && entries[0] === String(page)) continue;
+    changed = true;
+    params.delete(key);
+    if (page > 1) params.set(key, String(page));
+  }
+  return changed ? params.toString() : null;
+}
+
 export function parsePartsFilters(raw: Raw): PartsFilters {
-  const pageValue = first(raw.page).trim();
-  const page = /^\d+$/.test(pageValue) ? Number(pageValue) : Number.NaN;
-  const offerPageValue = first(raw.offerPage).trim();
-  const offerPage = /^\d+$/.test(offerPageValue) ? Number(offerPageValue) : Number.NaN;
   const yearValue = first(raw.year).trim();
   const yearNumber = /^\d+$/.test(yearValue) ? Number(yearValue) : Number.NaN;
   const condition = first(raw.condition).trim();
   return {
     brand: slug(raw.brand, 64),
     category: slug(raw.category, 60),
-    page: Number.isFinite(page) && page >= 1 ? Math.min(page, MAX_PARTS_PAGE) : 1,
+    page: normalizePartsPage(raw.page),
     q: text(raw.q, 200),
     type: text(raw.type, 60),
     carBrand: text(raw.carBrand, 120),
@@ -85,8 +128,7 @@ export function parsePartsFilters(raw: Raw): PartsFilters {
         : '',
     city: text(raw.city, 120),
     condition: condition === 'new' || condition === 'used' ? condition : '',
-    offerPage:
-      Number.isFinite(offerPage) && offerPage >= 1 ? Math.min(offerPage, MAX_PARTS_PAGE) : 1,
+    offerPage: normalizePartsPage(raw.offerPage),
   };
 }
 

@@ -6,6 +6,7 @@
  * Run: node --test --experimental-strip-types apps/web/tests/workshop-filters.test.ts
  */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   EMPTY_WORKSHOP_FILTERS,
@@ -182,4 +183,21 @@ test('the serializer only ever writes a canonical page and bounded query', () =>
   const long = workshopFiltersQuery({ ...base, query: 'x'.repeat(500) });
   assert.equal(new URLSearchParams(long).get('q')?.length, 200);
   assert.equal(parseWorkshopSearch(`?${long}`, VALID).filters.query.length, 200);
+});
+
+test('the filter form works without JavaScript and the card prefers the Arabic name', () => {
+  const browser = readFileSync(
+    new URL('../src/components/WorkshopsBrowser.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(browser, /method="get"/);
+  assert.match(browser, /name="city"/);
+  assert.match(browser, /name="brand"/);
+  assert.match(browser, /name="q"/);
+  assert.match(browser, /form="ws-filter-form"/);
+  assert.match(browser, /name="service"/);
+  assert.match(browser, /locale === 'ar' && w\.nameAr \? w\.nameAr : w\.name/);
+  /* Pager and reset are real links, intercepted only when JS runs. */
+  assert.match(browser, /rel="prev"/);
+  assert.match(browser, /rel="next"/);
 });

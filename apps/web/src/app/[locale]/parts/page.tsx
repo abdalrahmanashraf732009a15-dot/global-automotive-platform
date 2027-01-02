@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
@@ -7,7 +8,12 @@ import { StateBlock } from '@/components/StateBlock';
 import { loadParts } from '@/lib/parts-catalogue';
 import { categoryNameKey, genericNameKey } from '@/lib/part-labels';
 import { listPartTypes, searchPartOffers } from '@/lib/api';
-import { hasOfferSearch, parsePartsFilters, partsHref } from '@/lib/parts-filters';
+import {
+  canonicalPartsPageQuery,
+  hasOfferSearch,
+  parsePartsFilters,
+  partsHref,
+} from '@/lib/parts-filters';
 import { formatPriceAmount } from '@/lib/money';
 import { SearchAutocomplete } from '@/components/SearchAutocomplete';
 
@@ -125,9 +131,18 @@ export default async function PartsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
+  const raw = await searchParams;
+  /* One canonical spelling for both pagers, decided by the same helper
+     the parser reads with: `page=1`, `page=002`, `offerPage=-3` and a
+     page past the ceiling redirect to the address the shown pages
+     actually live at, with every filter carried over untouched. */
+  const canonical = canonicalPartsPageQuery(raw);
+  if (canonical !== null) {
+    redirect(`/${locale}/parts${canonical ? `?${canonical}` : ''}`);
+  }
   /* One parsed state for both sections: invalid values are dropped here,
      never forwarded to the API to fail the whole page. */
-  const filters = parsePartsFilters(await searchParams);
+  const filters = parsePartsFilters(raw);
   const { brand, category, page, q, type, carBrand, carModel, year, city, condition, offerPage } =
     filters;
   const market = await getTranslations({ locale, namespace: 'partsMarket' });

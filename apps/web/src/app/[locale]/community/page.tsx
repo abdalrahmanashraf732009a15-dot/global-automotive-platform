@@ -57,9 +57,15 @@ export default async function Community({ params }: { params: Promise<{ locale: 
       </p>
       <PageHero
         title={
-          <>
-            VISION <span className="accent">{t('title')}</span>
-          </>
+          locale === 'ar' ? (
+            <>
+              <span className="accent">{t('title')}</span> VISION
+            </>
+          ) : (
+            <>
+              VISION <span className="accent">{t('title')}</span>
+            </>
+          )
         }
         lead={t('lead')}
       />

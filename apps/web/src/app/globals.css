@@ -16187,3 +16187,78 @@ details > summary {
 .hero-copy h1 {
   font-size: clamp(19px, 5.9vw, 44px);
 }
+
+/* ---- Header at 320px: brand + search + language + menu measured
+   35px too wide in Arabic (23px in English), pushing the tools off
+   the inline end. Tighter bar padding and tool gaps close it while
+   every target stays 44px; the menu keeps its visible word. ---- */
+@media (max-width: 400px) {
+  .top .wrap {
+    padding-inline: 12px;
+  }
+  .top .inner {
+    gap: 6px;
+  }
+  .top-tools {
+    gap: 3px;
+  }
+  .mmenu summary {
+    gap: 5px;
+    padding: 0 8px;
+  }
+}
+
+/* ---- Batch 12 visual match: touch targets and title direction.
+   Parts market chips measured 32px (ar) / 20px (en), workshop and
+   compare checkboxes sat in labels shorter than 44px, and breadcrumb
+   links were 24px; the label/row is the target, so it grows, not
+   the glyph. The car title is a Latin make/model/year and reads
+   left-to-right as approved, aligned to the page's inline start. ---- */
+.vv-chip {
+  min-height: 44px;
+}
+.ws-check,
+.cmp-toggle {
+  min-height: 44px;
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+[dir='rtl'] .car-head h1 {
+  direction: ltr;
+  text-align: right;
+}
+
+/* ---- Demo preview mode: the sample is labelled wherever it shows. ---- */
+.vv-demo-banner {
+  border: 2px dashed var(--gap-accent);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-accent-soft);
+  color: var(--gap-fg);
+  padding: 14px 18px;
+  margin: 0 0 18px;
+  font-weight: 600;
+}
+.vv-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink, #fff);
+  font-size: var(--gap-text-sm);
+  font-weight: 800;
+}
+
+/* Static cards at 320px: a long unbroken string (tracker address)
+   forced the card 32px past the viewport. */
+.vv-static-layout > *,
+.vv-static-main > * {
+  min-width: 0;
+}
+.vv-static-card {
+  overflow-wrap: anywhere;
+}

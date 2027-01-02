@@ -18,11 +18,16 @@ export function NavLinks({
   items: { href: string; label: string; exact?: boolean }[];
 }) {
   const pathname = usePathname() ?? '';
-  const isActive = (item: { href: string; exact?: boolean }) => {
+  const matches = (item: { href: string; exact?: boolean }) => {
     if (item.href.includes('#')) return false;
     if (item.exact) return pathname === item.href;
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   };
+  /* One active item only: /cars/compare sits under /cars, so the
+     longest matching href wins and the catalogue does not light up
+     beside Compare. */
+  const activeHref = items.filter(matches).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const isActive = (item: { href: string; exact?: boolean }) => item.href === activeHref;
   return (
     <nav className="links" aria-label={brandLabel}>
       {items.map((item) => (

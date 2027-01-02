@@ -59,7 +59,7 @@ export const ENV_PRESETS: readonly EnvPreset[] = [
   { sky: ['#7fb8d8', '#cfe8f2'], glow: '#ffffff', envIntensity: 0.95, sun: 1.05, city: false }, // coast
   { sky: ['#a8c0b8', '#d8e4d8'], glow: '#ffffff', envIntensity: 0.85, sun: 0.95, city: false }, // mountains
   { sky: ['#5a6b84', '#aebdd2'], glow: '#dfe9f7', envIntensity: 0.9, sun: 1.0, city: false }, // race track
-  { sky: ['#14161c', '#262b36'], glow: '#c9a227', envIntensity: 0.75, sun: 0.85, city: false }, // luxury garage
+  { sky: ['#14161c', '#262b36'], glow: '#7fc0ff', envIntensity: 0.75, sun: 0.85, city: false }, // luxury garage
   { sky: ['#050914', '#16294a'], glow: '#3d6bd8', envIntensity: 0.65, sun: 0.7, city: true }, // city night (design default)
   { sky: ['#3a2a4a', '#e08a5a'], glow: '#ffb08a', envIntensity: 0.8, sun: 0.9, city: true }, // sunset
   { sky: ['#c8d8ea', '#eef4fa'], glow: '#ffffff', envIntensity: 1.05, sun: 1.0, city: false }, // snow

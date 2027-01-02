@@ -25,8 +25,9 @@ import { basename, extname, join } from 'node:path';
  * Nothing here invents a picture: a car with no file gets null, and the caller
  * renders the placeholder at the slot's own size with the name and chips intact.
  *
- * Dimensions come from the file's own JPEG header, so the slot reserves the real
- * box before the image loads. The renders in this batch are not all one size.
+ * Dimensions come from the file's own header (JPEG or WebP — the owner's
+ * batches arrive as 2048x1152 WebP), so the slot reserves the real box
+ * before the image loads. The renders in this batch are not all one size.
  */
 
 export type CarPhotoInfo = {
@@ -116,18 +117,21 @@ export function photoFile(image: string | null | undefined): string | null {
   const idx = index();
   const direct = idx.exact.get(file);
   if (direct) return direct;
-  /* The key already carries the suffix, so it named one file and that file is not
-     there. Another file with the same stem is a different car. */
-  if (KEY_HAS_SUFFIX.test(file)) return null;
+  const stem = basename(file, extname(file));
+  if (KEY_HAS_SUFFIX.test(file)) {
+    /* The key already carries the suffix, so it named one file. The same
+       stem in another format (the owner's WebP batch against a .jpg key)
+       is that same file; any other stem is a different car. Only an
+       unambiguous single match resolves. */
+    const sameStem = [...idx.exact.keys()].filter((f) => basename(f, extname(f)) === stem);
+    return sameStem.length === 1 ? sameStem[0] : null;
+  }
   const held = idx.byStem.get(stemOf(file));
   if (held) return held;
   /* A file whose suffix is not eight hex characters still belongs to the stem,
-     but only when it is the one file that can be meant. */
-  const stem = stemOf(file);
-  const ext = extname(file).toLowerCase();
-  const loose = [...idx.exact.keys()].filter(
-    (f) => f.startsWith(`${stem}-`) && extname(f).toLowerCase() === ext,
-  );
+     but only when it is the one file that can be meant. Format may differ:
+     a .webp owner file answers a .jpg key when it is the only candidate. */
+  const loose = [...idx.exact.keys()].filter((f) => f.startsWith(`${stemOf(file)}-`));
   return loose.length === 1 ? loose[0] : null;
 }
 
@@ -135,22 +139,63 @@ export function photoFile(image: string | null | undefined): string | null {
    several slots, and the size of a committed file never changes. */
 const SIZES = new Map<string, { width: number; height: number } | null>();
 
-/** Read a JPEG's pixel size from its own header; null when it cannot be read. */
-function jpegSize(path: string): { width: number; height: number } | null {
+/** Read a picture's pixel size from its own header; null when unreadable. */
+function imageSize(path: string): { width: number; height: number } | null {
   const held = SIZES.get(path);
   if (held !== undefined) return held;
-  const read = readJpegSize(path);
+  const read = readImageSize(path);
   SIZES.set(path, read);
   return read;
 }
 
-function readJpegSize(path: string): { width: number; height: number } | null {
+function readImageSize(path: string): { width: number; height: number } | null {
   let buf: Buffer;
   try {
     buf = readFileSync(path);
   } catch {
     return null;
   }
+  return webpSize(buf) ?? jpegSize(buf);
+}
+
+/**
+ * WebP dimensions from the RIFF header: VP8X (canvas size, stored minus
+ * one), VP8L (14-bit packed size) and lossy VP8 (frame header scale bits
+ * masked off). The owner's batches are 2048x1152 WebP; without this the
+ * slot reserved the 840x630 fallback box for every one of them.
+ */
+export function webpSize(buf: Buffer): { width: number; height: number } | null {
+  if (
+    buf.length < 30 ||
+    buf.toString('ascii', 0, 4) !== 'RIFF' ||
+    buf.toString('ascii', 8, 12) !== 'WEBP'
+  ) {
+    return null;
+  }
+  const chunk = buf.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') {
+    return {
+      width: 1 + buf.readUIntLE(24, 3),
+      height: 1 + buf.readUIntLE(27, 3),
+    };
+  }
+  if (chunk === 'VP8L') {
+    if (buf[20] !== 0x2f) return null;
+    const bits = buf.readUInt32LE(21);
+    return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+  }
+  if (chunk === 'VP8 ') {
+    /* Frame tag (3) + start code 9d 01 2a (3), then 14-bit dimensions. */
+    if (buf[23] !== 0x9d || buf[24] !== 0x01 || buf[25] !== 0x2a) return null;
+    return {
+      width: buf.readUInt16LE(26) & 0x3fff,
+      height: buf.readUInt16LE(28) & 0x3fff,
+    };
+  }
+  return null;
+}
+
+function jpegSize(buf: Buffer): { width: number; height: number } | null {
   if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
   let i = 2;
   while (i + 9 < buf.length) {
@@ -190,23 +235,37 @@ export function carPhoto(
      1,280-1,700 px and 100-200 kB. The derivative is written by
      tools/images/make-derivatives.py; the source stays in the repository
      untouched. */
-  const served = jpegSize(join(DIR, '840', file));
-  const wider = jpegSize(join(DIR, '1680', file));
+  const served = imageSize(join(DIR, '840', file));
+  const wider = imageSize(join(DIR, '1680', file));
+  if (!served) {
+    /* No derivative written yet (a fresh owner WebP batch linked before
+       make-derivatives ran): serve the original itself rather than a
+       /cars/840/ path that 404s. Its real size reserves the slot. */
+    const original = imageSize(join(DIR, file));
+    if (!original) return null;
+    return {
+      src: `/cars/${file}`,
+      srcSet: `/cars/${file} ${original.width}w`,
+      width: original.width,
+      height: original.height,
+      alt: '',
+    };
+  }
   /* Every descriptor is the width the file itself has, and the intrinsic sizes
      belong to the file `src` serves. The 1680 step is not 1680 px for every
      picture (the owner's originals are 1,280 wide, and a derivative never
      upscales), so a fixed `1680w` told the browser a width the file does not
      have, and width/height described the original while the browser drew the
      840 file. A step that is not wider than the one before it is not offered. */
-  const steps = [`/cars/840/${file} ${served?.width ?? 840}w`];
-  if (served && wider && wider.width > served.width) {
+  const steps = [`/cars/840/${file} ${served.width}w`];
+  if (wider && wider.width > served.width) {
     steps.push(`/cars/1680/${file} ${wider.width}w`);
   }
   return {
     src: `/cars/840/${file}`,
     srcSet: steps.join(', '),
-    width: served?.width ?? 840,
-    height: served?.height ?? 630,
+    width: served.width,
+    height: served.height,
     alt: '',
   };
 }

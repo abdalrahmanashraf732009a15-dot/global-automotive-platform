@@ -117,6 +117,12 @@ export default async function Studio({
     'studioInfoToggle',
     'studioSaveListTooLarge',
     'studioBuildSaveFailed',
+    'studioTools',
+    'studioDockPrev',
+    'studioDockNext',
+    'studioCabinViews',
+    'studioUnavailableBadge',
+    'studioChooserMeta',
   ] as const;
   const labels = Object.fromEntries(keys.map((k) => [k, v(k)]));
   /* {limit} templates travel raw: the client replaces the placeholder with

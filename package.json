@@ -72,7 +72,8 @@
     "models:batch": "node scripts/models/run-batch.mjs",
     "test:generations": "node --test packages/db/scripts/lib/generation.test.mjs",
     "validate:generations": "node scripts/dataset/validate-generations.mjs",
-    "test:importer-kind": "pnpm --filter @gap/db test:importer-kind"
+    "test:importer-kind": "pnpm --filter @gap/db test:importer-kind",
+    "import:owner-images": "pnpm --filter @gap/db exec tsx ../../scripts/images/import-owner-images.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

@@ -235,10 +235,18 @@ export function StudioApproved({
      to the chooser (the old setModel(null)) threw the displayed car
      away before its replacement was even chosen. */
   const [chooserOpen, setChooserOpen] = useState(false);
+  /* Secondary tools (undo/redo/reset/summary/info/viewer/change-car)
+     live in one menu so the top bar stays the approved dark neon strip:
+     exit, wordmark, model name, tools. */
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsButtonRef = useRef<HTMLButtonElement>(null);
+  const dockTrackRef = useRef<HTMLElement>(null);
   const chooserRef = useRef<HTMLDivElement>(null);
   /* Roving tabindex for the dock: one Tab stop, arrows move within. */
   const [dockIndex, setDockIndex] = useState(0);
-  const panelFocusPending = useRef(false);
+  /* Explicit focus target for the panel: the selected option's id, or
+     null for the panel's first focusable element. */
+  const panelFocusPending = useRef<string | null | false>(false);
   const modelInfoRef = useRef<HTMLHeadingElement>(null);
   const summaryDialogRef = useRef<HTMLDivElement>(null);
   const compareDialogRef = useRef<HTMLDivElement>(null);
@@ -289,25 +297,43 @@ export function StudioApproved({
      (closePanel above), so keyboard users are never dropped to the
      page body or left tabbing through a panel they cannot see. */
   useEffect(() => {
-    if (!panelOpen || !panelFocusPending.current) return;
+    if (!panelOpen || panelFocusPending.current === false) return;
+    const target = panelFocusPending.current;
     panelFocusPending.current = false;
     requestAnimationFrame(() => {
       const panel = document.getElementById('studio-panel');
+      const chosenOption = target
+        ? panel?.querySelector<HTMLElement>(`[data-option="${target}"]`)
+        : null;
       const first = Array.from(
         panel?.querySelectorAll<HTMLElement>(DIALOG_FOCUSABLE_SELECTOR) ?? [],
       ).find((el) => el.getClientRects().length > 0);
-      first?.focus({ preventScroll: true });
+      (chosenOption ?? first)?.focus({ preventScroll: true });
     });
   }, [panelOpen, activeCat]);
 
   useEffect(() => {
-    if (summaryOpen || compareOpen || !panelOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closePanel();
+      if (e.key !== 'Escape') return;
+      /* One Escape, one layer: the tools menu first, then a typed search
+         query (clearing it must not also close the panel under it), then
+         the panel — and never the panel behind a modal dialog. */
+      if (toolsOpen) {
+        setToolsOpen(false);
+        toolsButtonRef.current?.focus({ preventScroll: true });
+        return;
+      }
+      if (summaryOpen || compareOpen || chooserOpen || !panelOpen) return;
+      const active = document.activeElement;
+      if (query && active instanceof HTMLInputElement && active.type === 'search') {
+        setQuery('');
+        return;
+      }
+      closePanel();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [summaryOpen, compareOpen, panelOpen, activeCat]);
+  }, [toolsOpen, summaryOpen, compareOpen, chooserOpen, panelOpen, activeCat, query]);
 
   /* Escape, focus trap and focus restoration for the two modal dialogs
      live in useStudioDialog above. */
@@ -414,8 +440,11 @@ export function StudioApproved({
   }
 
   async function share() {
+    /* The link names the car on screen, never a requested car that is
+       still loading or failed to load. */
+    if (!displayedKey) return;
     const token = encodeDesign(design);
-    const url = `${window.location.origin}/${locale}/studio?car=${model ?? 'coupe'}&d=${token}`;
+    const url = `${window.location.origin}/${locale}/studio?car=${displayedKey}&d=${token}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: 'VISION 3D Studio', url });
@@ -447,7 +476,7 @@ export function StudioApproved({
         setNotice(L.studioSaveListTooLarge ?? L.studioSaveFailed);
         return;
       }
-      const entry: SavedDesign = { model, savedAt: Date.now(), design };
+      const entry: SavedDesign = { model: displayedKey, savedAt: Date.now(), design };
       const plan = planSavedDesigns(parseSavedDesigns(raw), entry);
       if (!plan.ok) {
         /* At the count/size cap: refuse and say which cap stopped the
@@ -478,7 +507,7 @@ export function StudioApproved({
     setNotice(L.studioSavedLoaded);
   }
 
-  function deleteSaved(entry: SavedDesign) {
+  function deleteSaved(entry: SavedDesign, index: number) {
     try {
       /* Re-read like save() does: this tab's list may predate another
          tab's saves/deletes, and writing it back wholesale would drop
@@ -492,21 +521,29 @@ export function StudioApproved({
       const list = removeSavedDesign(parseSavedDesigns(raw), entry);
       localStorage.setItem(SAVE_KEY, JSON.stringify(list));
       setSaved(list);
-      /* The pressed delete button unmounts with its row; keep focus
-         inside the dialog instead of dropping it to the page body. */
+      /* The pressed delete button unmounts with its row; focus moves to
+         the next saved design's delete button (or the previous one when
+         the last row went, or the dialog close when none remain) instead
+         of dropping to the page body. */
       requestAnimationFrame(() => {
         const dialog = summaryDialogRef.current;
-        const next = dialog?.querySelector<HTMLElement>('[data-delete-saved], .studio-panel-close');
-        next?.focus();
+        const deletes = Array.from(
+          dialog?.querySelectorAll<HTMLElement>('[data-delete-saved]') ?? [],
+        );
+        const target =
+          deletes[Math.min(index, deletes.length - 1)] ??
+          dialog?.querySelector<HTMLElement>('.studio-panel-close');
+        target?.focus();
       });
     } catch {
       setNotice(L.studioSaveFailed);
     }
   }
 
-  const favouriteToken = `${model ?? 'coupe'}:${encodeDesign(design)}`;
+  const favouriteToken = displayedKey ? `${displayedKey}:${encodeDesign(design)}` : '';
   const isFavourite = favourite === favouriteToken;
   function toggleFavourite() {
+    if (!displayedKey) return;
     try {
       if (isFavourite) {
         localStorage.removeItem(FAVOURITE_KEY);
@@ -751,10 +788,21 @@ export function StudioApproved({
                 setChooserOpen(false);
               }}
             >
-              <span className="home-studio-badge">3D</span>
-              <CarArt model={m.id} chosen={chosen} customColors={customColors} />
+              <span className="home-studio-badge studio-chooser-badge">
+                <bdi>3D</bdi>
+              </span>
+              <span className="studio-chooser-art" aria-hidden="true">
+                <span className="studio-chooser-v" />
+                <CarArt model={m.id} chosen={chosen} customColors={customColors} />
+                <span className="studio-chooser-ring" />
+              </span>
               <b>{m.name}</b>
               <span>{L.studioReady}</span>
+              <span className="studio-chooser-meta">{L.studioChooserMeta}</span>
+              <span className="studio-chooser-credit" dir="ltr">
+                {MODEL_CREDIT[m.id as StudioModelKey].author} ·{' '}
+                {MODEL_CREDIT[m.id as StudioModelKey].licence}
+              </span>
             </button>
           ))}
         </div>
@@ -795,7 +843,12 @@ export function StudioApproved({
       <button type="button" className="studio-action" onClick={() => setSummaryOpen(true)}>
         {L.studioViewDetails}
       </button>
-      <button type="button" className="studio-action is-primary" onClick={save}>
+      <button
+        type="button"
+        className="studio-action is-primary"
+        disabled={!displayedKey}
+        onClick={save}
+      >
         {L.studioSave}
       </button>
       <button type="button" className="studio-action" onClick={() => setCompareOpen(true)}>
@@ -805,6 +858,7 @@ export function StudioApproved({
         type="button"
         className="studio-action"
         aria-pressed={isFavourite}
+        disabled={!displayedKey}
         onClick={toggleFavourite}
       >
         {isFavourite ? '♥ ' : '♡ '}
@@ -818,7 +872,12 @@ export function StudioApproved({
       >
         {L.studioDownload}
       </button>
-      <button type="button" className="studio-action" onClick={() => void share()}>
+      <button
+        type="button"
+        className="studio-action"
+        disabled={!displayedKey}
+        onClick={() => void share()}
+      >
         {L.studioShare}
       </button>
     </>
@@ -838,60 +897,111 @@ export function StudioApproved({
               still loading it says so instead of naming a car that is
               not on screen (or that failed to load). */}
           <b>{displayedKey ? modelName(displayedKey) : viewerLabels.loading}</b>
-          <button type="button" className="studio-linklike" onClick={() => setChooserOpen(true)}>
-            {L.studioChangeCar}
-          </button>
         </div>
         <div className="studio-approved-tools">
-          {viewer ? null : (
-            <>
-              <button
-                type="button"
-                className="studio-bar-btn"
-                disabled={!past.length}
-                onClick={undo}
-              >
-                {L.studioUndo}
-              </button>
-              <button
-                type="button"
-                className="studio-bar-btn"
-                disabled={!future.length}
-                onClick={redo}
-              >
-                {L.studioRedo}
-              </button>
-              <button type="button" className="studio-bar-btn" onClick={() => apply(emptyDesign())}>
-                {L.studioReset}
-              </button>
-              <button type="button" className="studio-bar-btn" onClick={() => setSummaryOpen(true)}>
-                {L.studioSummary}
-                {changedCount ? <span dir="ltr"> ({changedCount})</span> : null}
-              </button>
-              <button
-                type="button"
-                className="studio-bar-btn studio-info-btn"
-                aria-expanded={infoOpen}
-                onClick={() => setInfoOpen((o) => !o)}
-              >
-                {L.studioInfoToggle}
-              </button>
-            </>
-          )}
           <button
+            ref={toolsButtonRef}
             type="button"
             className="studio-bar-btn"
-            onClick={() => {
-              const next = !viewer;
-              setViewer(next);
-              const url = next
-                ? `/${locale}/studio?car=${model ?? 'coupe'}&viewer=1&d=${encodeDesign(design)}`
-                : `/${locale}/studio?car=${model ?? 'coupe'}&d=${encodeDesign(design)}`;
-              window.history.replaceState(null, '', url);
-            }}
+            aria-expanded={toolsOpen}
+            aria-haspopup="menu"
+            onClick={() => setToolsOpen((o) => !o)}
           >
-            {viewer ? L.studioBackToDesign : L.studioViewer3d}
+            {L.studioTools ?? L.studioSummary} ▾
           </button>
+          {toolsOpen ? (
+            <div className="studio-tools-menu" role="menu">
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setToolsOpen(false);
+                  /* Explicit focus target: the dialog captures the tools
+                     button as its opener, so closing returns there instead
+                     of to the unmounted menu item. */
+                  toolsButtonRef.current?.focus({ preventScroll: true });
+                  setChooserOpen(true);
+                }}
+              >
+                {L.studioChangeCar}
+              </button>
+              {viewer ? null : (
+                <>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    disabled={!past.length}
+                    onClick={() => {
+                      undo();
+                      setToolsOpen(false);
+                    }}
+                  >
+                    {L.studioUndo}
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    disabled={!future.length}
+                    onClick={() => {
+                      redo();
+                      setToolsOpen(false);
+                    }}
+                  >
+                    {L.studioRedo}
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      apply(emptyDesign());
+                      setToolsOpen(false);
+                    }}
+                  >
+                    {L.studioReset}
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setToolsOpen(false);
+                      toolsButtonRef.current?.focus({ preventScroll: true });
+                      setSummaryOpen(true);
+                    }}
+                  >
+                    {L.studioSummary}
+                    {changedCount ? <span dir="ltr"> ({changedCount})</span> : null}
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    aria-expanded={infoOpen}
+                    onClick={() => {
+                      setToolsOpen(false);
+                      openModelInfo();
+                    }}
+                  >
+                    {L.studioInfoToggle}
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setToolsOpen(false);
+                  const next = !viewer;
+                  setViewer(next);
+                  const carKey = displayedKey ?? model ?? 'coupe';
+                  const url = next
+                    ? `/${locale}/studio?car=${carKey}&viewer=1&d=${encodeDesign(design)}`
+                    : `/${locale}/studio?car=${carKey}&d=${encodeDesign(design)}`;
+                  window.history.replaceState(null, '', url);
+                }}
+              >
+                {viewer ? L.studioBackToDesign : L.studioViewer3d}
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
 
@@ -908,6 +1018,7 @@ export function StudioApproved({
         }}
       >
         {stage.env.city ? <CityBackdrop glow={stage.env.glow} /> : null}
+        <HallBackdrop />
         {viewer ? (
           <div data-studio-viewer="1" className="studio-approved-viewer">
             <StudioViewer
@@ -936,14 +1047,22 @@ export function StudioApproved({
         )}
         <span className="home-studio-badge studio-stage-badge">3D</span>
         {!viewer ? <span className="studio-drag-hint">{L.studioDrag360}</span> : null}
+        {/* Small licence overlay on the scene itself, always visible for
+            the displayed model, instead of a full-width bar under it. */}
+        {displayedKey && credit ? (
+          <p className="studio-credit-overlay" data-model-credit={displayedKey}>
+            <span dir="ltr">
+              {modelName(displayedKey)} · {credit.author} ·{' '}
+              <a href={credit.url} rel="license noopener noreferrer" target="_blank">
+                {credit.licence}
+              </a>
+            </span>
+            {displayedKey === 'mazda-3-hatchback' ? (
+              <span className="sr-only">{L.studioMazdaCredit}</span>
+            ) : null}
+          </p>
+        ) : null}
       </div>
-      {displayedKey === 'mazda-3-hatchback' && credit ? (
-        <p className="studio-model-credit" data-model-credit="mazda-3-hatchback">
-          <a href={credit.url} rel="license noopener noreferrer" target="_blank">
-            {L.studioMazdaCredit}
-          </a>
-        </p>
-      ) : null}
 
       {!viewer ? (
         <aside
@@ -998,6 +1117,20 @@ export function StudioApproved({
               {L.studioRearView}
             </button>
           </div>
+          <h3>{L.studioCabinViews ?? catTitle(STUDIO_CATEGORIES[12])}</h3>
+          <div className="studio-views studio-cabin-views">
+            {(['interior_driver', 'interior_dashboard', 'interior_seats'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                disabled={glUnavailable || unavailable.has('interior')}
+                title={unavailable.has('interior') ? viewerLabels.noInterior : undefined}
+                onClick={() => camera(code)}
+              >
+                {viewerLabels.presetCodes[code] ?? code}
+              </button>
+            ))}
+          </div>
           <ul className="studio-sections">
             <li>
               <button type="button" onClick={() => openCategory('paint')}>
@@ -1020,48 +1153,64 @@ export function StudioApproved({
               </button>
             </li>
             <li>
-              <button type="button" onClick={openModelInfo}>
+              <button
+                type="button"
+                aria-expanded={infoOpen}
+                onClick={() => (infoOpen ? setInfoOpen(false) : openModelInfo())}
+              >
                 {L.studioDimensions}
               </button>
             </li>
           </ul>
           <p className="studio-info-note">{L.studioEngineSoundNote}</p>
-          <div className="studio-actions">{actions}</div>
-          <h3 ref={modelInfoRef} tabIndex={-1}>
-            {L.studioModelInfo}
-          </h3>
-          <dl className="studio-quick">
-            <div>
-              <dt>{L.studioTriangles}</dt>
-              <dd dir="ltr">{modelStats ? modelStats.triangles.toLocaleString('en-US') : '…'}</dd>
-            </div>
-            <div>
-              <dt>{L.studioFileSize}</dt>
-              <dd dir="ltr">
-                {modelStats ? `${(modelStats.bytes / 1_000_000).toFixed(2)} MB` : '…'}
-              </dd>
-            </div>
-            <div>
-              <dt>{L.studioLicence}</dt>
-              <dd dir="ltr">
-                {credit ? (
-                  <>
-                    {credit.author} ·{' '}
-                    <a href={credit.url} rel="license noopener noreferrer" target="_blank">
-                      {credit.licence}
-                    </a>
-                  </>
-                ) : (
-                  '…'
-                )}
-              </dd>
-            </div>
-          </dl>
+          {/* Model facts stay behind the info button: the right panel is
+              the transparent overlay from the approved shot, not a spec
+              sheet competing with the car. */}
+          {infoOpen ? (
+            <>
+              <h3 ref={modelInfoRef} tabIndex={-1}>
+                {L.studioModelInfo}
+              </h3>
+              <dl className="studio-quick">
+                <div>
+                  <dt>{L.studioTriangles}</dt>
+                  <dd dir="ltr">
+                    {modelStats ? modelStats.triangles.toLocaleString('en-US') : '…'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{L.studioFileSize}</dt>
+                  <dd dir="ltr">
+                    {modelStats ? `${(modelStats.bytes / 1_000_000).toFixed(2)} MB` : '…'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{L.studioLicence}</dt>
+                  <dd dir="ltr">
+                    {credit ? (
+                      <>
+                        {credit.author} ·{' '}
+                        <a href={credit.url} rel="license noopener noreferrer" target="_blank">
+                          {credit.licence}
+                        </a>
+                      </>
+                    ) : (
+                      '…'
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </>
+          ) : null}
         </aside>
       ) : null}
 
       {!viewer && panelOpen && cat ? (
-        <aside id="studio-panel" className="studio-panel" aria-label={catTitle(cat)}>
+        <aside
+          id="studio-panel"
+          className={`studio-panel${cat.id === 'paint' ? ' is-paint' : ''}`}
+          aria-label={catTitle(cat)}
+        >
           <div className="studio-panel-head">
             <div>
               <h2>{catTitle(cat)}</h2>
@@ -1120,25 +1269,6 @@ export function StudioApproved({
             <p className="studio-unavailable">{L.studioUnavailableBody}</p>
           ) : (
             <>
-              {cat.id === 'paint' ? (
-                <div className="studio-finish" role="group" aria-label={L.studioFinish}>
-                  <span>{L.studioFinish}</span>
-                  <div className="studio-finish-row">
-                    {PAINT_FINISHES.map((f) => (
-                      <button
-                        key={f.id}
-                        type="button"
-                        disabled={glUnavailable}
-                        aria-pressed={design.finish === f.id}
-                        className={design.finish === f.id ? 'is-on' : undefined}
-                        onClick={() => pickFinish(f.id)}
-                      >
-                        {finishLabel(f.id)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
               <label className="studio-panel-search">
                 <span className="sr-only">{L.studioSearchOptions}</span>
                 <input
@@ -1158,6 +1288,7 @@ export function StudioApproved({
                       <button
                         key={o.id}
                         type="button"
+                        data-option={o.id}
                         disabled={glUnavailable}
                         aria-pressed={selected}
                         className={selected ? 'studio-option is-on' : 'studio-option'}
@@ -1193,81 +1324,132 @@ export function StudioApproved({
                   />
                 </label>
               ) : null}
+              {cat.id === 'paint' ? (
+                <div className="studio-finish" role="group" aria-label={L.studioFinish}>
+                  <span>{L.studioFinish}</span>
+                  <div className="studio-finish-row">
+                    {PAINT_FINISHES.map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        disabled={glUnavailable}
+                        aria-pressed={design.finish === f.id}
+                        className={design.finish === f.id ? 'is-on' : undefined}
+                        onClick={() => pickFinish(f.id)}
+                      >
+                        {finishLabel(f.id)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </>
           )}
         </aside>
       ) : null}
 
       {viewer ? null : (
-        <nav className="studio-dock" aria-label={L.studioCategoriesLabel}>
-          {STUDIO_CATEGORIES.map((c, index) => {
-            const on = activeCat === c.id && panelOpen;
-            const isChanged =
-              changed.includes(c) || (Boolean(customColors[c.id]) && !unavailable.has(c.id));
-            const off = unavailable.has(c.id);
-            return (
-              <button
-                key={c.id}
-                type="button"
-                data-cat={c.id}
-                disabled={glUnavailable}
-                /* Disclosure, not a toggle button: aria-expanded says
+        <div className="studio-dock-frame">
+          <button
+            type="button"
+            className="studio-dock-arrow"
+            aria-label={L.studioDockPrev ?? L.studioCategoriesLabel}
+            onClick={() =>
+              dockTrackRef.current?.scrollBy({ left: ar ? 320 : -320, behavior: 'smooth' })
+            }
+          >
+            {ar ? '›' : '‹'}
+          </button>
+          <nav ref={dockTrackRef} className="studio-dock" aria-label={L.studioCategoriesLabel}>
+            {STUDIO_CATEGORIES.map((c, index) => {
+              const on = activeCat === c.id && panelOpen;
+              const isChanged =
+                changed.includes(c) || (Boolean(customColors[c.id]) && !unavailable.has(c.id));
+              const off = unavailable.has(c.id);
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  data-cat={c.id}
+                  disabled={glUnavailable}
+                  /* Disclosure, not a toggle button: aria-expanded says
                    the state; aria-pressed on top of it contradicted it.
                    aria-controls only while the panel exists in the DOM. */
-                aria-expanded={on}
-                aria-controls={panelOpen ? 'studio-panel' : undefined}
-                tabIndex={index === dockIndex ? 0 : -1}
-                onFocus={() => setDockIndex(index)}
-                onKeyDown={(e) => {
-                  const next = nextDockIndex(index, STUDIO_CATEGORIES.length, e.key, ar);
-                  if (next === null) return;
-                  e.preventDefault();
-                  setDockIndex(next);
-                  document
-                    .querySelector<HTMLElement>(`[data-cat="${STUDIO_CATEGORIES[next].id}"]`)
-                    ?.focus();
-                }}
-                aria-label={
-                  off
-                    ? `${catTitle(c)} — ${L.studioUnavailableTitle}`
-                    : isChanged
-                      ? `${catTitle(c)} — ${L.studioCategoryChanged}`
-                      : catTitle(c)
-                }
-                className={`studio-dock-item${on ? ' is-on' : ''}${off ? ' is-off' : ''}`}
-                onClick={() => {
-                  if (activeCat === c.id && panelOpen) closePanel();
-                  else {
-                    /* Opening from the dock: focus moves into the panel. */
-                    panelFocusPending.current = true;
-                    openCategory(c.id);
+                  aria-expanded={on}
+                  aria-controls={panelOpen ? 'studio-panel' : undefined}
+                  tabIndex={index === dockIndex ? 0 : -1}
+                  onFocus={() => setDockIndex(index)}
+                  onKeyDown={(e) => {
+                    const next = nextDockIndex(index, STUDIO_CATEGORIES.length, e.key, ar);
+                    if (next === null) return;
+                    e.preventDefault();
+                    setDockIndex(next);
+                    document
+                      .querySelector<HTMLElement>(`[data-cat="${STUDIO_CATEGORIES[next].id}"]`)
+                      ?.focus();
+                  }}
+                  aria-label={
+                    off
+                      ? `${catTitle(c)} — ${L.studioUnavailableTitle}`
+                      : isChanged
+                        ? `${catTitle(c)} — ${L.studioCategoryChanged}`
+                        : catTitle(c)
                   }
-                }}
-              >
-                <svg
-                  className="ico"
-                  viewBox="0 0 24 24"
-                  width={22}
-                  height={22}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.6}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
+                  className={`studio-dock-item${on ? ' is-on' : ''}${off ? ' is-off' : ''}`}
+                  onClick={() => {
+                    if (activeCat === c.id && panelOpen) closePanel();
+                    else {
+                      /* Opening from the dock: focus moves to the selected
+                       option in the panel (explicit target). */
+                      panelFocusPending.current = selections[c.id] ?? null;
+                      openCategory(c.id);
+                    }
+                  }}
                 >
-                  <path d={c.icon} />
-                </svg>
-                <span>
-                  {catTitle(c)}
-                  {isChanged ? <span className="studio-dock-changed" aria-hidden="true" /> : null}
-                </span>
-              </button>
-            );
-          })}
-        </nav>
+                  <svg
+                    className="ico"
+                    viewBox="0 0 24 24"
+                    width={22}
+                    height={22}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.6}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d={c.icon} />
+                  </svg>
+                  <span>
+                    {catTitle(c)}
+                    {isChanged ? <span className="studio-dock-changed" aria-hidden="true" /> : null}
+                  </span>
+                  {off ? (
+                    <span className="studio-dock-off-badge">
+                      {L.studioUnavailableBadge ?? L.studioNotAvailable}
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
+          </nav>
+          <button
+            type="button"
+            className="studio-dock-arrow"
+            aria-label={L.studioDockNext ?? L.studioCategoriesLabel}
+            onClick={() =>
+              dockTrackRef.current?.scrollBy({ left: ar ? -320 : 320, behavior: 'smooth' })
+            }
+          >
+            {ar ? '‹' : '›'}
+          </button>
+        </div>
       )}
+
+      {/* Actions in the bottom bar under the dock, like the approved
+          shot, not buried in the right panel. */}
+      {viewer ? null : <div className="studio-action-bar">{actions}</div>}
 
       {compareOpen ? (
         <div
@@ -1361,6 +1543,7 @@ export function StudioApproved({
                       type="button"
                       className="studio-linklike"
                       onClick={() => {
+                        panelFocusPending.current = selections.paint ?? null;
                         openCategory('paint');
                         setSummaryOpen(false);
                       }}
@@ -1383,6 +1566,7 @@ export function StudioApproved({
                       type="button"
                       className="studio-linklike"
                       onClick={() => {
+                        panelFocusPending.current = selections[c.id] ?? null;
                         openCategory(c.id);
                         setSummaryOpen(false);
                       }}
@@ -1415,7 +1599,7 @@ export function StudioApproved({
                       type="button"
                       className="studio-linklike"
                       data-delete-saved="1"
-                      onClick={() => deleteSaved(entry)}
+                      onClick={() => deleteSaved(entry, i)}
                     >
                       {L.studioDeleteDesign}
                     </button>
@@ -1427,6 +1611,46 @@ export function StudioApproved({
         </div>
       ) : null}
       {chooserOpen ? renderChooser(true) : null}
+    </div>
+  );
+}
+
+/**
+ * Night-hall dressing over the backdrop, drawn in code (CSS/SVG only, no
+ * photograph): a light arch overhead, glass columns at the sides, a
+ * glowing V on the back wall and the fake floor reflection under the
+ * turntable ring the viewer draws in three.js.
+ */
+function HallBackdrop() {
+  return (
+    <div className="studio-hall" aria-hidden="true">
+      <svg
+        className="studio-hall-arch"
+        viewBox="0 0 1000 220"
+        width={1000}
+        height={220}
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path
+          d="M-40 210 C 220 30, 780 30, 1040 210"
+          fill="none"
+          stroke="#7fc0ff"
+          strokeWidth="3"
+          opacity="0.75"
+        />
+        <path
+          d="M-40 226 C 220 52, 780 52, 1040 226"
+          fill="none"
+          stroke="#2f7bff"
+          strokeWidth="10"
+          opacity="0.22"
+        />
+      </svg>
+      <span className="studio-hall-v" />
+      <span className="studio-hall-column is-start" />
+      <span className="studio-hall-column is-end" />
+      <span className="studio-hall-reflection" />
     </div>
   );
 }

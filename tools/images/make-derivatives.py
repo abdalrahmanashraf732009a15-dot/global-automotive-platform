@@ -8,14 +8,15 @@ the transfer - not discovery - was what kept them at 2.9-3.3 s against a
 2,500 ms budget.
 
 The owner's rule forbids converting pictures to AVIF/WebP, so next/image with
-a modern format is out; the source format stays JPEG. The originals stay in the
+a modern format is out; every derivative keeps its source format (JPEG stays
+JPEG, the owner's WebP batches stay WebP). The originals stay in the
 repository untouched; these derivatives are written beside them under `840/`
 and the resolvers point at them. Nothing is re-encoded on the way out at
 request time.
 
 Usage: python3 tools/images/make-840.py   (needs Pillow)
 Writes:
-  apps/web/public/cars/{840,1680}/<name>.jpg       (max width 840 and 1680)
+  apps/web/public/cars/{840,1680}/<name>.{jpg,webp} (max width 840 and 1680)
   apps/web/public/images/vehicles/ai/{840,1680}/<name>.jpg
   apps/web/public/models/stage-hero-840.webp       (840x630, same format)
 """
@@ -34,7 +35,8 @@ JPEG_QUALITY = {840: 78, 1680: 72}
 WEBP_QUALITY = 80
 
 ROOT = Path(__file__).resolve().parents[2] / "apps" / "web" / "public"
-JPEG_DIRS = [ROOT / "cars", ROOT / "images" / "vehicles" / "ai"]
+PHOTO_DIRS = [ROOT / "cars", ROOT / "images" / "vehicles" / "ai"]
+PHOTO_SUFFIXES = {".jpg", ".jpeg", ".webp"}
 
 
 def shrink(src: Path, dst: Path, quality: int, width: int) -> tuple[int, int]:
@@ -47,7 +49,7 @@ def shrink(src: Path, dst: Path, quality: int, width: int) -> tuple[int, int]:
         # nothing. Same format, same pixels, fewer bytes.
         width = im.width
     height = round(im.height * width / im.width)
-    out = im.convert("RGB") if im.format == "JPEG" else im
+    out = im.convert("RGB") if im.format in {"JPEG", "WEBP"} else im
     out = out.resize((width, height), Image.LANCZOS)
     dst.parent.mkdir(parents=True, exist_ok=True)
     if dst.suffix == ".webp":
@@ -58,13 +60,14 @@ def shrink(src: Path, dst: Path, quality: int, width: int) -> tuple[int, int]:
 
 
 def main() -> None:
-    for directory in JPEG_DIRS:
+    for directory in PHOTO_DIRS:
         for src in sorted(directory.iterdir()):
-            if src.is_dir() or src.suffix.lower() not in {".jpg", ".jpeg"}:
+            if src.is_dir() or src.suffix.lower() not in PHOTO_SUFFIXES:
                 continue
             for width in WIDTHS:
                 dst = directory / str(width) / src.name
-                size = shrink(src, dst, JPEG_QUALITY[width], width)
+                quality = WEBP_QUALITY if src.suffix.lower() == ".webp" else JPEG_QUALITY[width]
+                size = shrink(src, dst, quality, width)
                 print(f"{dst.relative_to(ROOT)} {size} {dst.stat().st_size // 1024} kB")
     hero = ROOT / "models" / "stage-hero.webp"
     if hero.exists():

@@ -504,6 +504,33 @@ export default function StudioViewer({
       sun.shadow.camera.bottom = -5;
       sun.shadow.bias = -0.0005;
       scene.add(sun);
+      if (stageRef.current) {
+        /* Night-hall rim light: two blue edge lights from behind the car
+           so the silhouette separates from the dark backdrop the way the
+           approved studio shot does. Design stage only; the plain viewer
+           keeps its neutral light. */
+        for (const x of [-5, 5]) {
+          const rim = new THREE.DirectionalLight('#3d8bff', 2.6);
+          rim.position.set(x, 2.2, -4.5);
+          scene.add(rim);
+        }
+        const under = new THREE.PointLight('#2f7bff', 12, 9, 1.8);
+        under.position.set(0, 0.25, 2.6);
+        scene.add(under);
+        /* Neon floor ring around the turntable disc. */
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(3.28, 3.42, 96),
+          new THREE.MeshBasicMaterial({
+            color: '#4da3ff',
+            transparent: true,
+            opacity: 0.9,
+            side: THREE.DoubleSide,
+          }),
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.012;
+        scene.add(ring);
+      }
       // ground: dark disc + a shadow-catcher plane just above it
       const floor = new THREE.Mesh(
         new THREE.CircleGeometry(stageRef.current ? 3.4 : 7, 48),

@@ -521,24 +521,24 @@
       "spoiler": {
         "title": "Spoiler",
         "options": {
-          "spoiler-1": "No spoiler",
-          "spoiler-2": "Lip spoiler 1",
-          "spoiler-3": "Sport spoiler 2",
-          "spoiler-4": "Carbon spoiler 3",
-          "spoiler-5": "Adjustable spoiler 4",
-          "spoiler-6": "Lip spoiler 5",
-          "spoiler-7": "Sport spoiler 6",
-          "spoiler-8": "Carbon spoiler 7",
-          "spoiler-9": "Adjustable spoiler 8",
-          "spoiler-10": "Lip spoiler 9",
-          "spoiler-11": "Sport spoiler 10",
-          "spoiler-12": "Carbon spoiler 11",
-          "spoiler-13": "Adjustable spoiler 12",
-          "spoiler-14": "Lip spoiler 13",
-          "spoiler-15": "Sport spoiler 14",
-          "spoiler-16": "Carbon spoiler 15",
-          "spoiler-17": "Adjustable spoiler 16",
-          "spoiler-18": "Lip spoiler 17"
+          "spoiler-1": "Spoiler option 1 — not available on this model",
+          "spoiler-2": "Spoiler option 2 — not available on this model",
+          "spoiler-3": "Spoiler option 3 — not available on this model",
+          "spoiler-4": "Spoiler option 4 — not available on this model",
+          "spoiler-5": "Spoiler option 5 — not available on this model",
+          "spoiler-6": "Spoiler option 6 — not available on this model",
+          "spoiler-7": "Spoiler option 7 — not available on this model",
+          "spoiler-8": "Spoiler option 8 — not available on this model",
+          "spoiler-9": "Spoiler option 9 — not available on this model",
+          "spoiler-10": "Spoiler option 10 — not available on this model",
+          "spoiler-11": "Spoiler option 11 — not available on this model",
+          "spoiler-12": "Spoiler option 12 — not available on this model",
+          "spoiler-13": "Spoiler option 13 — not available on this model",
+          "spoiler-14": "Spoiler option 14 — not available on this model",
+          "spoiler-15": "Spoiler option 15 — not available on this model",
+          "spoiler-16": "Spoiler option 16 — not available on this model",
+          "spoiler-17": "Spoiler option 17 — not available on this model",
+          "spoiler-18": "Spoiler option 18 — not available on this model"
         }
       },
       "splitters": {
@@ -620,33 +620,33 @@
       "mirrors": {
         "title": "Mirrors",
         "options": {
-          "mirror-1": "Body colour mirrors 1",
-          "mirror-2": "Black mirrors 2",
-          "mirror-3": "Carbon mirrors 3",
-          "mirror-4": "Chrome mirrors 4",
-          "mirror-5": "Sport small mirrors 5",
-          "mirror-6": "Camera mirrors 6",
-          "mirror-7": "Body colour mirrors 7",
-          "mirror-8": "Black mirrors 8",
-          "mirror-9": "Carbon mirrors 9",
-          "mirror-10": "Chrome mirrors 10",
-          "mirror-11": "Sport small mirrors 11",
-          "mirror-12": "Camera mirrors 12"
+          "mirror-1": "Mirrors option 1 — not available on this model",
+          "mirror-2": "Mirrors option 2 — not available on this model",
+          "mirror-3": "Mirrors option 3 — not available on this model",
+          "mirror-4": "Mirrors option 4 — not available on this model",
+          "mirror-5": "Mirrors option 5 — not available on this model",
+          "mirror-6": "Mirrors option 6 — not available on this model",
+          "mirror-7": "Mirrors option 7 — not available on this model",
+          "mirror-8": "Mirrors option 8 — not available on this model",
+          "mirror-9": "Mirrors option 9 — not available on this model",
+          "mirror-10": "Mirrors option 10 — not available on this model",
+          "mirror-11": "Mirrors option 11 — not available on this model",
+          "mirror-12": "Mirrors option 12 — not available on this model"
         }
       },
       "roof": {
         "title": "Roof",
         "options": {
-          "roof-1": "Body colour roof 1",
-          "roof-2": "Black panoramic roof 2",
-          "roof-3": "Sunroof roof 3",
-          "roof-4": "Roof rails roof 4",
-          "roof-5": "Carbon roof 5",
-          "roof-6": "Body colour roof 6",
-          "roof-7": "Black panoramic roof 7",
-          "roof-8": "Sunroof roof 8",
-          "roof-9": "Roof rails roof 9",
-          "roof-10": "Carbon roof 10"
+          "roof-1": "Roof option 1 — not available on this model",
+          "roof-2": "Roof option 2 — not available on this model",
+          "roof-3": "Roof option 3 — not available on this model",
+          "roof-4": "Roof option 4 — not available on this model",
+          "roof-5": "Roof option 5 — not available on this model",
+          "roof-6": "Roof option 6 — not available on this model",
+          "roof-7": "Roof option 7 — not available on this model",
+          "roof-8": "Roof option 8 — not available on this model",
+          "roof-9": "Roof option 9 — not available on this model",
+          "roof-10": "Roof option 10 — not available on this model"
         }
       },
       "exhaust": {
@@ -696,22 +696,22 @@
       "seats": {
         "title": "Seats",
         "options": {
-          "seats-1": "Sport seats 1",
-          "seats-2": "Comfort seats 2",
-          "seats-3": "Perforated leather seats 3",
-          "seats-4": "Fabric seats 4",
-          "seats-5": "Sport seats 5",
-          "seats-6": "Comfort seats 6",
-          "seats-7": "Perforated leather seats 7",
-          "seats-8": "Fabric seats 8",
-          "seats-9": "Sport seats 9",
-          "seats-10": "Comfort seats 10",
-          "seats-11": "Perforated leather seats 11",
-          "seats-12": "Fabric seats 12",
-          "seats-13": "Sport seats 13",
-          "seats-14": "Comfort seats 14",
-          "seats-15": "Perforated leather seats 15",
-          "seats-16": "Fabric seats 16"
+          "seats-1": "Seats option 1 — not available on this model",
+          "seats-2": "Seats option 2 — not available on this model",
+          "seats-3": "Seats option 3 — not available on this model",
+          "seats-4": "Seats option 4 — not available on this model",
+          "seats-5": "Seats option 5 — not available on this model",
+          "seats-6": "Seats option 6 — not available on this model",
+          "seats-7": "Seats option 7 — not available on this model",
+          "seats-8": "Seats option 8 — not available on this model",
+          "seats-9": "Seats option 9 — not available on this model",
+          "seats-10": "Seats option 10 — not available on this model",
+          "seats-11": "Seats option 11 — not available on this model",
+          "seats-12": "Seats option 12 — not available on this model",
+          "seats-13": "Seats option 13 — not available on this model",
+          "seats-14": "Seats option 14 — not available on this model",
+          "seats-15": "Seats option 15 — not available on this model",
+          "seats-16": "Seats option 16 — not available on this model"
         }
       },
       "environment": {
@@ -3391,7 +3391,13 @@
     "visualGarageTabsLabel": "Garage sections",
     "visualAccountSectionsLabel": "Account sections",
     "visualAdminKpiLabel": "Admin indicators",
-    "visualErrorHome": "Back to home"
+    "visualErrorHome": "Back to home",
+    "studioTools": "Studio tools",
+    "studioDockPrev": "Previous categories",
+    "studioDockNext": "Next categories",
+    "studioCabinViews": "Cabin cameras",
+    "studioUnavailableBadge": "Unavailable",
+    "studioChooserMeta": "16 modification categories · CC-BY-4.0 licence"
   },
   "penalties": {
     "title": "My penalties",

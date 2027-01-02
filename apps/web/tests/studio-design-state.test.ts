@@ -27,7 +27,7 @@ import {
 test('share token round-trips selections and per-category custom colours', () => {
   const design = emptyDesign();
   design.selections.paint = 'paint-13';
-  design.customColors = { paint: '#112233', interior: '#445566', seats: '#778899' };
+  design.customColors = { paint: '#112233', interior: '#445566' };
   assert.deepEqual(decodeDesign(encodeDesign(design)), design);
 });
 
@@ -181,4 +181,22 @@ test('dock roving index: RTL-aware arrows, Home/End, wrap, foreign keys ignored'
   assert.equal(nextDockIndex(7, 16, 'Tab', false), null);
   assert.equal(nextDockIndex(7, 16, 'Enter', true), null);
   assert.equal(nextDockIndex(0, 0, 'ArrowRight', false), null);
+});
+
+test('unavailable categories normalise to defaults in sanitize', () => {
+  const design = sanitizeDesign({
+    selections: {
+      spoiler: 'spoiler-4',
+      mirrors: 'mirror-6',
+      roof: 'roof-2',
+      seats: 'seats-3',
+      paint: 'paint-13',
+    },
+    customColors: { seats: '#778899' },
+  });
+  for (const id of ['spoiler', 'mirrors', 'roof', 'seats']) {
+    assert.equal(design.selections[id], STUDIO_DEFAULTS[id], id);
+  }
+  assert.equal(design.selections.paint, 'paint-13');
+  assert.deepEqual(design.customColors, {});
 });

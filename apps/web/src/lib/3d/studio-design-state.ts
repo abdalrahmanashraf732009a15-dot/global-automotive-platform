@@ -2,7 +2,18 @@ import { STUDIO_CATEGORIES, STUDIO_DEFAULTS } from './studio-approved-catalog';
 import { MAX_PARSED_SAVED_DESIGNS, MAX_SAVED_RAW_CHARS } from './studio-limits';
 
 /** Categories that accept a visitor-picked colour on top of their options. */
-export const CUSTOM_COLOUR_CATEGORIES = ['paint', 'interior', 'seats'] as const;
+export const CUSTOM_COLOUR_CATEGORIES = ['paint', 'interior'] as const;
+
+/**
+ * Categories no shipped model has separate geometry/material for
+ * (spoiler, mirrors, roof, seats — see unavailableCategories in
+ * studio-stage). Their option names are neutral and marked unavailable,
+ * and a design arriving from a share link or the saved list is
+ * normalised back to the defaults for them: a stored «carbon spoiler»
+ * selection must not count, list or share as a modification the stage
+ * cannot draw.
+ */
+export const UNAVAILABLE_CATEGORIES = ['spoiler', 'mirrors', 'roof', 'seats'] as const;
 
 export interface StudioDesignState {
   selections: Record<string, string>;
@@ -37,6 +48,7 @@ export function sanitizeDesign(raw: unknown): StudioDesignState {
       ? (record.selections as Record<string, unknown>)
       : record;
   for (const cat of STUDIO_CATEGORIES) {
+    if ((UNAVAILABLE_CATEGORIES as readonly string[]).includes(cat.id)) continue;
     const id = selections[cat.id];
     if (typeof id === 'string' && cat.options.some((o) => o.id === id)) {
       design.selections[cat.id] = id;

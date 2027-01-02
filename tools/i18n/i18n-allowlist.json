@@ -154,6 +154,18 @@
       "rule": "string-arabic",
       "text": "جنوب سيناء",
       "reason": "A multi-word Arabic place name keying the workshop place table, paired in the same entry with its English canonical filter value; the table is bilingual data the search haystack reads, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
+    },
+    {
+      "file": "apps/web/src/lib/workshop-filters.ts",
+      "rule": "string-arabic",
+      "text": "إم جي",
+      "reason": "A multi-word Arabic brand name keying the workshop brand table, paired in the same entry with its stored English brand; the table is bilingual matching data for a filter value written in Arabic, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
+    },
+    {
+      "file": "apps/web/src/lib/workshop-filters.ts",
+      "rule": "string-arabic",
+      "text": "بي إم دبليو",
+      "reason": "A multi-word Arabic brand name keying the workshop brand table, paired in the same entry with its stored English brand; the table is bilingual matching data for a filter value written in Arabic, not one-language prose, and a multi-word key cannot be a bare identifier like the single-word names beside it."
     }
   ]
 }

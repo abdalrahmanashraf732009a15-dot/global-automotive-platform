@@ -135,19 +135,28 @@ export function canonicalWorkshopPageQuery(
 }
 
 /* The brands' Arabic names, for a filter value written the way the
-   Arabic page reads. Keyed by the stored English brand, like the place
-   table; a brand with no entry here still matches its stored spelling. */
-const BRAND_NAMES_AR: Record<string, string> = {
-  Toyota: 'تويوتا',
-  Hyundai: 'هيونداي',
-  Kia: 'كيا',
-  MG: 'إم جي',
-  Mitsubishi: 'ميتسوبيشي',
-  BMW: 'بي إم دبليو',
-  Chevrolet: 'شيفروليه',
-  Renault: 'رينو',
-  Nissan: 'نيسان',
+   Arabic page reads. Keyed by the Arabic name to the stored English
+   brand, like the place table; a brand with no entry here still
+   matches its stored spelling. */
+const BRAND_BY_ARABIC_NAME: Record<string, string> = {
+  تويوتا: 'Toyota',
+  هيونداي: 'Hyundai',
+  كيا: 'Kia',
+  'إم جي': 'MG',
+  ميتسوبيشي: 'Mitsubishi',
+  'بي إم دبليو': 'BMW',
+  شيفروليه: 'Chevrolet',
+  رينو: 'Renault',
+  نيسان: 'Nissan',
 };
+
+/** Every spelling a stored brand answers to: itself and its Arabic name. */
+function brandSearchTerms(brand: string): string[] {
+  const arabic = Object.entries(BRAND_BY_ARABIC_NAME)
+    .filter(([, stored]) => stored === brand)
+    .map(([name]) => name);
+  return [brand, ...arabic];
+}
 
 /**
  * The directory value a written filter value means, or null when it means
@@ -214,9 +223,7 @@ export function parseWorkshopFilters(
   if (writtenCity && !city) invalid.push({ field: 'city', value: writtenCity });
   const writtenBrand = firstOf(params.brand);
   const brand = writtenBrand
-    ? (resolveFilterValue(writtenBrand, valid.brands, (value) =>
-        BRAND_NAMES_AR[value] ? [value, BRAND_NAMES_AR[value]] : [value],
-      ) ?? '')
+    ? (resolveFilterValue(writtenBrand, valid.brands, brandSearchTerms) ?? '')
     : '';
   if (writtenBrand && !brand) invalid.push({ field: 'brand', value: writtenBrand });
 

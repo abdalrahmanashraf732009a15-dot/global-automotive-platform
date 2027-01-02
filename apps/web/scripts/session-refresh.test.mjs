@@ -45,7 +45,10 @@ test('community writes and garage busy are generation/action scoped', () => {
   const garage = readFileSync(join(webRoot, 'src', 'components', 'GarageBoard.tsx'), 'utf8');
   /* A late publish success must not clear the next account's composer. */
   assert.match(feed, /if \(gen !== sessionGen\.current\) return;\s+if \(!imageUrl\)/);
-  assert.match(feed, /if \(!viewerCurrent\) return;\s+setText\(''\);/);
+  assert.match(
+    feed,
+    /if \(!viewerCurrent\) return;[\s\S]{0,400}?postAttemptRef\.current = null;\s+setText\(''\);/,
+  );
   /* Reopening comments refetches in the background. */
   assert.match(feed, /fetchComments\(post, Boolean\(comments\[post\.id\]\)\)/);
   assert.match(feed, /background = false/);
@@ -64,7 +67,10 @@ test('community draft is owner-bound v2 and restored only after proof', () => {
   assert.match(me, /\{ id: data\.id \}/);
   assert.doesNotMatch(me, /data\.(email|roles|localeCode)/);
   /* v2 shape written only under a proven owner; v1 deleted unread. */
-  assert.match(feed, /\{ v: 2, ownerId, text: nextText, alt: nextAlt, savedAt: Date\.now\(\) \}/);
+  assert.match(
+    feed,
+    /v: 2,\s+ownerId,\s+text: nextText,\s+alt: nextAlt,\s+savedAt: Date\.now\(\),/,
+  );
   assert.match(feed, /d\.v !== 2 \|\| typeof d\.ownerId !== 'string'/);
   assert.match(feed, /const ownerId = provenOwnerRef\.current;\s+if \(!ownerId\)/);
   /* Restore happens in proof, for the matching owner only; a different
@@ -96,7 +102,7 @@ test('community/garage/profile writes cancel with the session, stale 401s stay s
   /* Session loss cancels every community write and resets busy. */
   assert.match(
     feed,
-    /sessionGen\.current\+\+;\s+abortWrites\(\);\s+busyKeysRef\.current\.clear\(\)/,
+    /sessionGen\.current\+\+;\s+commentAttemptsRef\.current\.clear\(\);\s+abortWrites\(\);\s+busyKeysRef\.current\.clear\(\)/,
   );
   assert.match(feed, /publishingRef\.current = false;\s+setPublishing\(false\)/);
   /* Generation check before every writeFailed (publish upload, publish,

@@ -1648,6 +1648,40 @@
         }
       ]
     },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "lead": "Short, honest answers about what VISION shows today, where its data comes from, and what is not open yet.",
+      "sections": [
+        {
+          "h": "What is VISION?",
+          "p": "VISION brings together a car catalogue with specifications, a comparison between cars and trims, spare-parts and workshop sections, a community section, and a 3D visual modification studio. Each section states its own state on its page; a section that is not open yet says so instead of pretending to work."
+        },
+        {
+          "h": "Where do the specifications come from?",
+          "p": "Values are recorded from sources, and where a source is recorded the record shows it. A value we have not recorded is shown as not recorded; it is never guessed, copied from another trim, or shown as zero."
+        },
+        {
+          "h": "Why are some values or pictures missing?",
+          "p": "Because they have not been recorded or approved for that car yet. The page says so explicitly, and a picture from a different car is never borrowed to fill the space."
+        },
+        {
+          "h": "How do I compare cars or trims?",
+          "p": "Open the comparison page and pick the cars, or open a car page and choose a trim to see only that trim's specifications. The differences view lists only the items that actually differ between the trims."
+        },
+        {
+          "h": "What does the 3D studio show?",
+          "p": "It is a visual space for trying modification options on a car model. A real model appears only when its licence and source are approved for that asset, so some cars may not have a model in the studio yet."
+        },
+        {
+          "h": "Do I need an account to browse?",
+          "p": "No. The public pages can be browsed without an account. Features that need an account, such as saving cars or posting, open only when their opening conditions are met, and their pages state the current state."
+        },
+        {
+          "h": "How do I report a data error?",
+          "p": "Use the contact page and include the page address and the source document that shows the correct value. Corrections are made from the source, never from a guess."
+        }
+      ]
+    },
     "services": {
       "title": "Automotive Services",
       "lead": "Maintenance and setup workshops.",
@@ -2330,7 +2364,10 @@
     "spec_body_subtype_crossover": "crossover",
     "share": "Share",
     "shareCopied": "Link copied",
-    "searchNoSuggestions": "No matching suggestions — press search for a free search"
+    "searchNoSuggestions": "No matching suggestions — press search for a free search",
+    "searchLoading": "Loading suggestions…",
+    "searchClose": "Close search",
+    "searchUnavailable": "Suggestions are unavailable right now — you can still search freely."
   },
   "compare": {
     "title": "Compare Vehicles",
@@ -2954,6 +2991,7 @@
     "footerCommunity": "Community",
     "footerStudio": "3D Studio",
     "footerAbout": "About Us",
+    "footerFaq": "FAQ",
     "footerServices": "Automotive Services",
     "footerContactLink": "Contact Us",
     "footerCookies": "Cookie Policy",

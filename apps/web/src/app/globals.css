@@ -12088,3 +12088,95 @@ body:has(.studio-approved) {
     height: 34%;
   }
 }
+
+/* ---- Batch 1 (master command, stages 1-2): header instant search panel,
+   and 44px touch targets where the 360px measurement found 36-40px ones
+   (footer links, suggestion rows, clear/remove buttons). ---- */
+.header-search-panel {
+  position: fixed;
+  z-index: 70;
+  top: calc(var(--gap-header-h, 72px) + 8px);
+  inset-inline: 12px;
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 12px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-lg);
+  color: var(--gap-fg);
+}
+.header-search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header-search-field {
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+.header-search-field .search-autocomplete > input {
+  min-height: 48px;
+  padding-inline: 14px 48px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+}
+.header-search-submit {
+  min-height: 48px;
+  flex: none;
+}
+.header-search-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gap-fg-dim);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.header-search-close:hover {
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+}
+.header-search-status {
+  margin: 10px 4px 2px;
+  color: var(--gap-fg-dim);
+  font-size: 13px;
+}
+.site-foot-col a,
+.site-foot-legal a,
+.site-foot-langs a {
+  min-height: 44px;
+}
+.site-foot-brand {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.search-suggestions button {
+  min-height: 44px;
+}
+.search-suggestions button.search-suggestion-remove {
+  width: 44px;
+  min-height: 44px;
+}
+.search-clear-input {
+  width: 44px;
+  height: 44px;
+  inset-inline-end: 2px;
+}
+@media (max-width: 560px) {
+  .header-search-panel {
+    inset-inline: 8px;
+    padding: 10px;
+  }
+  .header-search-submit {
+    padding-inline: 14px;
+  }
+}

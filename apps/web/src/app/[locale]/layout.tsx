@@ -18,6 +18,7 @@ import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { SessionRefresh } from '@/components/SessionRefresh';
 import { SiteFooter } from '@/components/SiteFooter';
 import { BottomNav } from '@/components/BottomNav';
+import { HeaderSearch } from '@/components/HeaderSearch';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -107,6 +108,21 @@ type Messages = {
     langLabel: string;
   };
   states: { offline: string; backOnline: string; dismiss: string; retry: string };
+  ui: {
+    searchPlaceholder: string;
+    searchSubmit: string;
+    searchMake: string;
+    searchModel: string;
+    recentSearches: string;
+    clearRecentSearches: string;
+    clearSearchInput: string;
+    removeRecentSearch: string;
+    searchKeyboardHints: string;
+    searchNoSuggestions: string;
+    searchLoading: string;
+    searchClose: string;
+    searchUnavailable: string;
+  };
   vision: {
     navParts: string;
     navCompare: string;
@@ -238,38 +254,29 @@ export default async function LocaleLayout({
                   <Link prefetch={false} className="btn ghost top-btn" href={`/${locale}/sign-in`}>
                     {w.nav.login}
                   </Link>
-                  <Link
-                    prefetch={false}
-                    className="top-icon"
-                    href={`/${locale}/search`}
-                    aria-label={w.nav.search}
-                  >
-                    <svg
-                      className="ico"
-                      viewBox="0 0 24 24"
-                      width={18}
-                      height={18}
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <circle
-                        cx="11"
-                        cy="11"
-                        r="7"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                      />
-                      <path
-                        d="m16.2 16.2 4.3 4.3"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </Link>
                 </span>
+                {/* Instant search, outside .top-account so it stays reachable
+                    on phones where the account pair is shed. Without
+                    JavaScript the trigger is still a link to /search. */}
+                <HeaderSearch
+                  locale={locale}
+                  labels={{
+                    search: w.nav.search,
+                    placeholder: m.ui.searchPlaceholder,
+                    submit: m.ui.searchSubmit,
+                    close: m.ui.searchClose,
+                    loading: m.ui.searchLoading,
+                    unavailable: m.ui.searchUnavailable,
+                    make: m.ui.searchMake,
+                    model: m.ui.searchModel,
+                    recent: m.ui.recentSearches,
+                    clear: m.ui.clearRecentSearches,
+                    clearInput: m.ui.clearSearchInput,
+                    removeRecent: m.ui.removeRecentSearch,
+                    hints: m.ui.searchKeyboardHints,
+                    noSuggestions: m.ui.searchNoSuggestions,
+                  }}
+                />
                 {/* The accessible name must contain the visible text, or WCAG 2.5.3
                     (label in name) fails and axe reports label-content-name-mismatch. */}
                 <LanguageSwitch locale={locale} other={other} otherDir={otherDir}>

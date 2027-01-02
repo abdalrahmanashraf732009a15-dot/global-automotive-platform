@@ -163,7 +163,7 @@ export function playwrightFailures(report) {
             .map((l) => l.trim())
             .find((l) => l.startsWith('Error') || l.startsWith('expect'));
           const received = message
-            ?.match(/Received:[\s\S]{0,40}?(\[[\s\S]{0,500}?\])/)?.[1]
+            ?.match(/(?:target-size|target-offset) @ [^"\]]{1,160}/)?.[0]
             ?.replace(/\s+/g, ' ');
           const axeIds = message
             ? [...new Set([...message.matchAll(/"id":\s*"([a-z0-9-]+)"/g)].map((m) => m[1]))]

@@ -7,6 +7,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -22,7 +23,14 @@ import { IsBoolean, IsOptional, IsString, IsUUID, MaxLength, ValidateIf } from '
 import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ApiErrors } from '../common/error-response';
 import { requireSurfaceOpen } from '../config/surface-flags';
-import { GarageOverview, GarageService, GarageVehicle } from './garage.service';
+import {
+  GarageFavorite,
+  GarageOverview,
+  GaragePage,
+  GarageSavedPost,
+  GarageService,
+  GarageVehicle,
+} from './garage.service';
 
 class GarageVehicleResponse {
   @ApiProperty({ format: 'uuid' }) id!: string;
@@ -97,6 +105,14 @@ class AddGarageVehicleDto {
   @IsOptional()
   @IsBoolean()
   isPublic?: boolean;
+
+  /* Idempotency: a client-generated UUID that becomes the garage row
+     id. Same owner + same content replays the existing car; a
+     different owner/content under the same id is a 409. */
+  @ApiPropertyOptional({ format: 'uuid' })
+  @IsOptional()
+  @IsUUID()
+  clientId?: string;
 }
 
 class UpdateGarageVehicleDto {
@@ -131,6 +147,43 @@ class DeletedResponse {
   @ApiProperty() deleted!: boolean;
 }
 
+class GarageFavoriteResponse {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ enum: ['generation', 'product', 'build'] }) kind!: string;
+  @ApiProperty({ type: String, nullable: true, format: 'uuid' }) generationId!: string | null;
+  @ApiProperty({ type: String, nullable: true, format: 'uuid' }) productId!: string | null;
+  @ApiProperty({ type: String, nullable: true, format: 'uuid' }) savedBuildId!: string | null;
+  @ApiProperty({ type: String, nullable: true }) label!: string | null;
+  @ApiProperty() createdAt!: string;
+}
+
+class GarageFavoritesResponse {
+  @ApiProperty({ type: [GarageFavoriteResponse] }) items!: GarageFavoriteResponse[];
+  @ApiProperty() total!: number;
+  @ApiProperty() limit!: number;
+  @ApiProperty() offset!: number;
+  @ApiProperty() hasMore!: boolean;
+}
+
+class GarageSavedPostResponse {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ type: String, nullable: true }) body!: string | null;
+  @ApiProperty({ type: String, nullable: true }) imageUrl!: string | null;
+  @ApiProperty({ type: String, nullable: true }) imageAlt!: string | null;
+  @ApiProperty() createdAt!: string;
+  @ApiProperty() savedAt!: string;
+  @ApiProperty() likeCount!: number;
+  @ApiProperty() commentCount!: number;
+}
+
+class GarageSavedPostsResponse {
+  @ApiProperty({ type: [GarageSavedPostResponse] }) items!: GarageSavedPostResponse[];
+  @ApiProperty() total!: number;
+  @ApiProperty() limit!: number;
+  @ApiProperty() offset!: number;
+  @ApiProperty() hasMore!: boolean;
+}
+
 /**
  * My Garage. Behind the garage surface flag: an expanded-launch surface,
  * closed by default and opened only explicitly (see
@@ -153,7 +206,7 @@ export class GarageController {
 
   @Post('vehicles')
   @ApiCreatedResponse({ type: GarageVehicleResponse })
-  @ApiErrors(400, 401, 403, 404)
+  @ApiErrors(400, 401, 403, 404, 409)
   add(@Req() req: AuthedRequest, @Body() dto: AddGarageVehicleDto): Promise<GarageVehicle> {
     requireSurfaceOpen('garage');
     return this.garage.add(req.user.sub, dto);
@@ -173,12 +226,58 @@ export class GarageController {
 
   @Delete('vehicles/:id')
   @ApiOkResponse({ type: DeletedResponse })
-  @ApiErrors(400, 401, 403, 404)
+  @ApiErrors(400, 401, 403)
   remove(
     @Req() req: AuthedRequest,
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<{ deleted: boolean }> {
     requireSurfaceOpen('garage');
     return this.garage.remove(req.user.sub, id);
+  }
+
+  @Get('favorites')
+  @ApiOkResponse({ type: GarageFavoritesResponse })
+  @ApiErrors(401, 403)
+  favorites(
+    @Req() req: AuthedRequest,
+    @Query('limit') limit?: string,
+    @Query('offset') offset?: string,
+  ): Promise<GaragePage<GarageFavorite>> {
+    requireSurfaceOpen('garage');
+    return this.garage.favorites(req.user.sub, Number(limit ?? 30), Number(offset ?? 0));
+  }
+
+  @Delete('favorites/:id')
+  @ApiOkResponse({ type: DeletedResponse })
+  @ApiErrors(400, 401, 403)
+  removeFavorite(
+    @Req() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<{ deleted: boolean }> {
+    requireSurfaceOpen('garage');
+    return this.garage.removeFavorite(req.user.sub, id);
+  }
+
+  @Get('saved-posts')
+  @ApiOkResponse({ type: GarageSavedPostsResponse })
+  @ApiErrors(401, 403)
+  savedPosts(
+    @Req() req: AuthedRequest,
+    @Query('limit') limit?: string,
+    @Query('offset') offset?: string,
+  ): Promise<GaragePage<GarageSavedPost>> {
+    requireSurfaceOpen('garage');
+    return this.garage.savedPosts(req.user.sub, Number(limit ?? 30), Number(offset ?? 0));
+  }
+
+  @Delete('saved-posts/:id')
+  @ApiOkResponse({ type: DeletedResponse })
+  @ApiErrors(400, 401, 403)
+  removeSavedPost(
+    @Req() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<{ deleted: boolean }> {
+    requireSurfaceOpen('garage');
+    return this.garage.removeSavedPost(req.user.sub, id);
   }
 }

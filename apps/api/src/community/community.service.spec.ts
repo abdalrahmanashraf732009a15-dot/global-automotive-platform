@@ -4,10 +4,16 @@ import { CommunityService } from './community.service';
 describe('CommunityService', () => {
   const calls: unknown[][] = [];
   let penaltyRows: unknown[] = [];
+  let existingPostRows: unknown[] = [];
+  let existingCommentRows: unknown[] = [];
+  let openReportRows: unknown[] = [];
   const db = {
     query: jest.fn(async (sql: string, params: unknown[] = []) => {
       calls.push([sql, params]);
       if (sql.includes('FROM user_penalties')) return penaltyRows;
+      if (sql.includes('FROM community_posts WHERE id = $1')) return existingPostRows;
+      if (sql.includes('FROM comments WHERE id = $1')) return existingCommentRows;
+      if (sql.includes('SELECT id, status, reason FROM community_reports')) return openReportRows;
       if (sql.includes('UNION ALL')) return [];
       if (sql.includes('INSERT INTO community_posts'))
         return [{ id: 'p9', body: params[1], status: params[4] }];
@@ -40,6 +46,7 @@ describe('CommunityService', () => {
       'held',
       0,
       '["external_image_review"]',
+      null,
     ]);
   });
   it('holds a many-links post for pre-moderation instead of publishing it', async () => {
@@ -212,7 +219,7 @@ describe('CommunityService', () => {
 
   it('stores post, alt, comment and report reason trimmed', async () => {
     await svc.create('u1', '  بوست  ', undefined, '  صورة  ');
-    expect(calls.at(-1)?.[1]).toEqual(['u1', 'بوست', null, 'صورة', 'published', 0, '[]']);
+    expect(calls.at(-1)?.[1]).toEqual(['u1', 'بوست', null, 'صورة', 'published', 0, '[]', null]);
     /* An alt that is only spaces is no alt, not a blank string. */
     await svc.create('u1', 'بوست', undefined, '   ');
     expect((calls.at(-1)?.[1] as unknown[])[3]).toBeNull();
@@ -306,6 +313,140 @@ describe('CommunityService', () => {
       expect(calls.some(([sql]) => (sql as string).includes('DELETE FROM community_saves'))).toBe(
         true,
       );
+    });
+  });
+
+  describe('idempotent creates and deletes', () => {
+    const postRow = {
+      id: 'c1',
+      user_id: 'u1',
+      body: 'بوست',
+      image_url: null,
+      image_alt: null,
+      status: 'published',
+      created_at: '2027-01-02T00:00:00Z',
+      spam_reasons: [],
+    };
+    afterEach(() => {
+      existingPostRows = [];
+      existingCommentRows = [];
+      openReportRows = [];
+      penaltyRows = [];
+    });
+
+    it('replays a post create with the same clientId/content before gate and spam', async () => {
+      existingPostRows = [postRow];
+      /* Even suspended: the retry of accepted content is not re-gated. */
+      penaltyRows = [
+        {
+          id: 'pen-1',
+          level: 'suspend',
+          reason: 'spam',
+          starts_at: '2026-12-01T00:00:00Z',
+          expires_at: '2999-01-01T00:00:00Z',
+          revoked_at: null,
+        },
+      ];
+      const before = calls.length;
+      await expect(svc.create('u1', '  بوست  ', undefined, undefined, 'c1')).resolves.toMatchObject(
+        {
+          id: 'c1',
+          status: 'published',
+          heldForReview: false,
+          spamReasons: [],
+        },
+      );
+      const made = calls.slice(before).map(([sql]) => sql as string);
+      expect(made.some((sql) => sql.includes('INSERT INTO community_posts'))).toBe(false);
+      expect(made.some((sql) => sql.includes('FROM user_penalties'))).toBe(false);
+    });
+
+    it('conflicts (409) when the clientId belongs to other content or another owner', async () => {
+      existingPostRows = [postRow];
+      await expect(svc.create('u1', 'بوست تاني', undefined, undefined, 'c1')).rejects.toMatchObject(
+        {
+          response: { code: 'CLIENT_ID_CONFLICT' },
+          status: 409,
+        },
+      );
+      await expect(svc.create('u2', 'بوست', undefined, undefined, 'c1')).rejects.toMatchObject({
+        response: { code: 'CLIENT_ID_CONFLICT' },
+      });
+      existingPostRows = [{ ...postRow, status: 'deleted' }];
+      await expect(svc.create('u1', 'بوست', undefined, undefined, 'c1')).rejects.toMatchObject({
+        response: { code: 'CLIENT_ID_CONFLICT' },
+      });
+    });
+
+    it('inserts a new post under its clientId', async () => {
+      await svc.create('u1', 'جديد', undefined, undefined, 'c9');
+      const insert = calls.at(-1) as [string, unknown[]];
+      expect(insert[0]).toContain('COALESCE($8::uuid, gen_random_uuid())');
+      expect(insert[1].at(-1)).toBe('c9');
+    });
+
+    it('replays a comment create and conflicts on different content', async () => {
+      existingCommentRows = [
+        {
+          id: 'k1',
+          post_id: 'p1',
+          user_id: 'u1',
+          body: 'تعليق',
+          status: 'published',
+          created_at: '2027-01-02T00:00:00Z',
+          spam_reasons: [],
+        },
+      ];
+      await expect(svc.comment('u1', 'p1', 'تعليق', 'k1')).resolves.toMatchObject({ id: 'k1' });
+      await expect(svc.comment('u1', 'p1', 'غيره', 'k1')).rejects.toMatchObject({
+        response: { code: 'CLIENT_ID_CONFLICT' },
+        status: 409,
+      });
+      await expect(svc.comment('u1', 'p2', 'تعليق', 'k1')).rejects.toMatchObject({
+        response: { code: 'CLIENT_ID_CONFLICT' },
+      });
+    });
+
+    it('deletes a post idempotently, owner-scoped in the update itself', async () => {
+      await expect(svc.remove('u1', 'p1')).resolves.toEqual({ deleted: true });
+      await expect(svc.remove('u1', 'p1')).resolves.toEqual({ deleted: true });
+      await expect(svc.remove('u2', 'p1')).resolves.toEqual({ deleted: true });
+      const updates = calls.filter(([sql]) =>
+        (sql as string).includes("UPDATE community_posts SET status='deleted'"),
+      );
+      expect(updates).toHaveLength(3);
+      expect(updates[0][0] as string).toContain('user_id=$2');
+    });
+
+    it('returns the open report for a same-reason retry, conflicts on a different reason', async () => {
+      openReportRows = [{ id: 'r1', status: 'open', reason: 'سبام' }];
+      const before = calls.length;
+      await expect(svc.report('u2', 'p1', '  سبام ')).resolves.toEqual({
+        id: 'r1',
+        status: 'open',
+      });
+      expect(
+        calls
+          .slice(before)
+          .some(([sql]) => (sql as string).includes('INSERT INTO community_reports')),
+      ).toBe(false);
+      await expect(svc.report('u2', 'p1', 'إساءة')).rejects.toMatchObject({
+        response: { code: 'REPORT_EXISTS' },
+        status: 409,
+      });
+    });
+
+    it('unlikes/unsaves without mustPost, so a gone post cannot block withdrawal', async () => {
+      const before = calls.length;
+      await expect(svc.unlike('u2', 'gone')).resolves.toEqual({ liked: false, likeCount: 3 });
+      await expect(svc.unsave('u2', 'gone')).resolves.toEqual({ saved: false });
+      const made = calls.slice(before).map(([sql]) => sql as string);
+      expect(made.some((sql) => sql.includes('SELECT id, user_id'))).toBe(false);
+    });
+
+    it('orders comments by created_at then id', async () => {
+      await svc.comments('p1');
+      expect(calls.at(-1)?.[0] as string).toContain('ORDER BY created_at, id');
     });
   });
 });

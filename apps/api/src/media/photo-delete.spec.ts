@@ -70,10 +70,27 @@ describe('deleteOwnedPhoto', () => {
     }
   });
 
-  it('missing file is a 404, not a silent success', async () => {
+  it('missing file is an idempotent success and still detaches references', async () => {
+    const detach = jest.fn(async () => 1);
     await expect(
-      deleteOwnedPhoto(store, 'parts', 'user-1', 'nope-000.jpg', { sub: 'user-1' }),
-    ).rejects.toThrow('Photo not found');
+      deleteOwnedPhoto(store, 'parts', 'user-1', 'nope-000.jpg', { sub: 'user-1' }, detach),
+    ).resolves.toEqual({ deleted: true, key: 'parts/user-1/nope-000.jpg', detached: 1 });
+    expect(detach).toHaveBeenCalledTimes(1);
+  });
+
+  it('deleting the same photo twice succeeds both times', async () => {
+    await expect(
+      deleteOwnedPhoto(store, 'community', 'user-1', 'def-456.png', { sub: 'user-1' }),
+    ).resolves.toMatchObject({ deleted: true });
+    await expect(
+      deleteOwnedPhoto(store, 'community', 'user-1', 'def-456.png', { sub: 'user-1' }),
+    ).resolves.toMatchObject({ deleted: true });
+  });
+
+  it('a stranger is refused even when the file is already gone', async () => {
+    await expect(
+      deleteOwnedPhoto(store, 'parts', 'user-1', 'nope-000.jpg', { sub: 'user-2' }),
+    ).rejects.toThrow('Only the uploader');
   });
 
   it('traversal / non-image keys are refused before touching disk', async () => {

@@ -16,6 +16,7 @@ import {
   IsIn,
   IsOptional,
   IsString,
+  IsUUID,
   Matches,
   MaxLength,
   MinLength,
@@ -45,9 +46,14 @@ class CreatePostDto {
   @MaxLength(1000)
   imageUrl?: string;
   @IsOptional() @IsString() @MaxLength(300) imageAlt?: string;
+  /* Idempotency: a client-generated UUID that becomes the post id.
+     Same owner + same content replays the existing post; a different
+     owner/content under the same id is a 409. Absent = as before. */
+  @IsOptional() @IsUUID() clientId?: string;
 }
 class CommentDto {
   @IsString() @MinLength(1) @MaxLength(1000) body!: string;
+  @IsOptional() @IsUUID() clientId?: string;
 }
 class ReportDto {
   @IsString() @MinLength(1) @MaxLength(200) reason!: string;
@@ -87,7 +93,7 @@ export class CommunityController {
   @UseGuards(JwtAuthGuard)
   @ApiCreatedResponse({ type: CreatedPost })
   create(@Req() req: AuthedRequest, @Body() dto: CreatePostDto) {
-    return this.community.create(req.user.sub, dto.body, dto.imageUrl, dto.imageAlt);
+    return this.community.create(req.user.sub, dto.body, dto.imageUrl, dto.imageAlt, dto.clientId);
   }
   @Post('posts/:id/like')
   @UseGuards(JwtAuthGuard)
@@ -109,7 +115,7 @@ export class CommunityController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: CommentDto,
   ) {
-    return this.community.comment(req.user.sub, id, dto.body);
+    return this.community.comment(req.user.sub, id, dto.body, dto.clientId);
   }
   @Post('posts/:id/save')
   @UseGuards(JwtAuthGuard)

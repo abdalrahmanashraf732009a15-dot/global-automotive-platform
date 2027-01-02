@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import type { StorageDriver } from './storage';
 
 /**
@@ -43,14 +43,16 @@ export async function deleteOwnedPhoto(
     });
   }
   const key = `${kind}/${owner}/${name}`;
-  if (!(await store.exists(key))) {
-    throw new NotFoundException({ code: 'PHOTO_NOT_FOUND', message: 'Photo not found' });
-  }
+  /* Idempotent: a file that is already gone is the desired end state,
+     not a 404 — a lost response can simply be retried. References are
+     still detached on the retry, so a page never keeps pointing at a
+     photo whose file a previous attempt already removed. Ownership
+     above is checked exactly as before, missing file or not. */
   // The URL upload returned (what rows store) and the web-proxy spelling of
   // the same file, so either reference is detached.
   const base = kind === 'parts' ? `/part-offers/photos/${key}` : `/community/photos/${key}`;
   const urls = [base, `/api${base}`, `/api/v1${base}`];
   const detached = detach ? await detach(urls, admin) : 0;
-  await store.delete(key);
+  if (await store.exists(key)) await store.delete(key);
   return { deleted: true, key, detached };
 }

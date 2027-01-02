@@ -10,6 +10,7 @@ import {
 } from '@/lib/car-actions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { announceSessionLost, onSessionLost } from './session-state';
+import { attemptFor, contentFingerprint, type ClientAttempt } from '@/lib/client-attempt';
 
 export type GarageLabels = Record<string, string>;
 
@@ -50,8 +51,32 @@ type Candidate = {
   year: number | null;
 };
 
+type Favorite = {
+  id: string;
+  kind: 'generation' | 'product' | 'build';
+  label: string | null;
+  createdAt: string;
+};
+
+type SavedPost = {
+  id: string;
+  body: string | null;
+  imageUrl: string | null;
+  createdAt: string;
+  savedAt: string;
+};
+
+type SavedList<T> = {
+  items: T[];
+  total: number;
+  hasMore: boolean;
+  loading: boolean;
+  error: boolean;
+  loaded: boolean;
+};
+
 type State = 'loading' | 'signed-out' | 'forbidden' | 'error' | 'ready';
-type Tab = 'all' | 'cars' | 'builds';
+type Tab = 'all' | 'cars' | 'builds' | 'saved';
 
 const WRITE_HEADERS = {
   'Content-Type': 'application/json',
@@ -135,6 +160,19 @@ export function GarageBoard({
     },
     [],
   );
+  /* Idempotent add: one clientId per content fingerprint; a retry
+     reuses it, any field edit renews it, success clears it. */
+  const addAttemptRef = useRef<ClientAttempt | null>(null);
+  const emptyList = <T,>(): SavedList<T> => ({
+    items: [],
+    total: 0,
+    hasMore: false,
+    loading: false,
+    error: false,
+    loaded: false,
+  });
+  const [favorites, setFavorites] = useState<SavedList<Favorite>>(emptyList);
+  const [savedPosts, setSavedPosts] = useState<SavedList<SavedPost>>(emptyList);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -197,6 +235,23 @@ export function GarageBoard({
     setSearching(false);
     setSearched(false);
     setSearchError(false);
+    addAttemptRef.current = null;
+    setFavorites({
+      items: [],
+      total: 0,
+      hasMore: false,
+      loading: false,
+      error: false,
+      loaded: false,
+    });
+    setSavedPosts({
+      items: [],
+      total: 0,
+      hasMore: false,
+      loading: false,
+      error: false,
+      loaded: false,
+    });
     setData(null);
     setChosen(null);
     setCandidates([]);
@@ -242,6 +297,101 @@ export function GarageBoard({
   useEffect(() => {
     void load();
   }, [load]);
+
+  /* Favorites + saved posts (the saved tab): paginated, owner-scoped
+     lists from the garage API, loaded lazily on first opening the tab
+     and appended page by page. Removal is idempotent on the API, so a
+     retry after a lost response is safe. No add-to-favorites button
+     exists anywhere yet (reviewer decision) — this tab only shows
+     and removes what is already there. */
+  const SAVED_PAGE = 30;
+  async function loadSavedPage<T extends { id: string }>(
+    kind: 'favorites' | 'saved-posts',
+    setList: React.Dispatch<React.SetStateAction<SavedList<T>>>,
+    offset: number,
+  ) {
+    const gen = sessionGen.current;
+    setList((prev) => ({ ...prev, loading: true, error: false }));
+    try {
+      const res = await fetch(`/api/garage/${kind}?limit=${SAVED_PAGE}&offset=${offset}`, {
+        cache: 'no-store',
+      });
+      if (gen !== sessionGen.current) return;
+      if (res.status === 401) return announceSessionLost();
+      if (!res.ok) throw new Error(kind);
+      const body = (await res.json()) as { items?: T[]; total?: number; hasMore?: boolean };
+      if (gen !== sessionGen.current) return;
+      const items = body.items ?? [];
+      setList((prev) => {
+        const seen = new Set(prev.items.map((item) => item.id));
+        return {
+          items: offset === 0 ? items : [...prev.items, ...items.filter((i) => !seen.has(i.id))],
+          total: body.total ?? items.length,
+          hasMore: Boolean(body.hasMore),
+          loading: false,
+          error: false,
+          loaded: true,
+        };
+      });
+    } catch {
+      if (gen === sessionGen.current)
+        setList((prev) => ({ ...prev, loading: false, error: true, loaded: true }));
+    }
+  }
+  const loadFavorites = (offset: number) => loadSavedPage('favorites', setFavorites, offset);
+  const loadSavedPosts = (offset: number) => loadSavedPage('saved-posts', setSavedPosts, offset);
+
+  useEffect(() => {
+    if (tab !== 'saved' || state !== 'ready') return;
+    if (!favorites.loaded && !favorites.loading) void loadFavorites(0);
+    if (!savedPosts.loaded && !savedPosts.loading) void loadSavedPosts(0);
+    // loadFavorites/loadSavedPosts read refs and setState only.
+  }, [tab, state, favorites.loaded, favorites.loading, savedPosts.loaded, savedPosts.loading]);
+
+  async function removeSaved<T extends { id: string }>(
+    kind: 'favorites' | 'saved-posts',
+    item: T,
+    setList: React.Dispatch<React.SetStateAction<SavedList<T>>>,
+    countKey: 'favorites' | 'communitySaves',
+  ) {
+    const key = `remove-${kind}:${item.id}`;
+    if (!beginBusy(key)) return;
+    const controller = beginWrite(key);
+    const gen = sessionGen.current;
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch(`/api/garage/${kind}/${item.id}`, {
+        method: 'DELETE',
+        headers: WRITE_HEADERS,
+        signal: controller.signal,
+      });
+      if (gen !== sessionGen.current) return;
+      if (res.status === 401) {
+        announceSessionLost();
+        return;
+      }
+      if (!res.ok) throw new Error('remove-saved');
+      setList((prev) => ({
+        ...prev,
+        items: prev.items.filter((i) => i.id !== item.id),
+        total: Math.max(0, prev.total - 1),
+      }));
+      setData((prev) =>
+        prev
+          ? {
+              ...prev,
+              counts: { ...prev.counts, [countKey]: Math.max(0, prev.counts[countKey] - 1) },
+            }
+          : prev,
+      );
+      setNotice(L.savedRemoved);
+    } catch (error) {
+      if (!isAbort(error) && gen === sessionGen.current) setError(L.saveError);
+    } finally {
+      if (endWrite(key, controller)) endBusy(key);
+    }
+  }
 
   useEffect(() => {
     const q = query.trim();
@@ -332,12 +482,26 @@ export function GarageBoard({
     const gen = sessionGen.current;
     setNotice(null);
     setError(null);
+    /* One clientId for this exact content: a retry replays the car
+       already added instead of duplicating it. */
+    const attempt = attemptFor(
+      addAttemptRef.current,
+      contentFingerprint([
+        chosen.id,
+        nickname.trim() || null,
+        colorName.trim() || null,
+        notes.trim() || null,
+        isPublic,
+      ]),
+    );
+    addAttemptRef.current = attempt;
     try {
       const res = await fetch('/api/garage/vehicles', {
         method: 'POST',
         headers: WRITE_HEADERS,
         body: JSON.stringify({
           vehicleConfigurationId: chosen.id,
+          clientId: attempt.clientId,
           nickname: nickname.trim() || null,
           colorName: colorName.trim() || null,
           notes: notes.trim() || null,
@@ -351,6 +515,9 @@ export function GarageBoard({
         return;
       }
       if (!res.ok) throw new Error('add');
+      /* Success spends the attempt: adding the same car again is a
+         second car with a fresh clientId, not a replay. */
+      addAttemptRef.current = null;
       setChosen(null);
       setQuery('');
       setNickname('');
@@ -481,6 +648,7 @@ export function GarageBoard({
     ['all', L.tabAll],
     ['cars', L.tabCars],
     ['builds', L.tabBuilds],
+    ['saved', L.tabSaved],
   ];
   const visibility = (v: string) =>
     v === 'public'
@@ -528,7 +696,7 @@ export function GarageBoard({
         </p>
       ) : null}
 
-      {tab !== 'builds' ? (
+      {tab === 'all' || tab === 'cars' ? (
         data.vehicles.length === 0 ? (
           <div className="gpanel">
             <h2>{L.emptyTitle}</h2>
@@ -640,7 +808,7 @@ export function GarageBoard({
         )
       ) : null}
 
-      {tab !== 'cars' ? (
+      {tab === 'all' || tab === 'builds' ? (
         <section className="gpanel" aria-labelledby="garage-builds-title">
           <h2 id="garage-builds-title">{L.buildsTitle}</h2>
           {data.builds.length === 0 ? (
@@ -669,9 +837,119 @@ export function GarageBoard({
         </section>
       ) : null}
 
+      {tab === 'saved' ? (
+        <>
+          <section className="gpanel" aria-labelledby="garage-favorites-title">
+            <h2 id="garage-favorites-title">{L.favoritesTitle}</h2>
+            {favorites.loading && favorites.items.length === 0 ? (
+              <p role="status" aria-busy="true">
+                {L.loading}
+              </p>
+            ) : favorites.error && favorites.items.length === 0 ? (
+              <p role="alert">
+                {L.loadError}{' '}
+                <button type="button" className="btn ghost" onClick={() => void loadFavorites(0)}>
+                  {L.retry}
+                </button>
+              </p>
+            ) : favorites.items.length === 0 ? (
+              <p>{L.favoritesEmpty}</p>
+            ) : (
+              <>
+                <ul className="garage-builds">
+                  {favorites.items.map((f) => (
+                    <li key={f.id}>
+                      <b dir="auto">{f.label || L.favoriteUnnamed}</b>{' '}
+                      <time dateTime={f.createdAt}>
+                        {new Date(f.createdAt).toLocaleDateString(
+                          locale === 'ar' ? 'ar-EG' : 'en-GB',
+                        )}
+                      </time>{' '}
+                      <button
+                        type="button"
+                        className="btn ghost"
+                        disabled={isBusy(`remove-favorites:${f.id}`)}
+                        onClick={() => void removeSaved('favorites', f, setFavorites, 'favorites')}
+                      >
+                        {L.removeFavorite}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {favorites.hasMore ? (
+                  <button
+                    type="button"
+                    className="btn ghost"
+                    disabled={favorites.loading}
+                    onClick={() => void loadFavorites(favorites.items.length)}
+                  >
+                    {L.loadMore}
+                  </button>
+                ) : null}
+              </>
+            )}
+          </section>
+
+          <section className="gpanel" aria-labelledby="garage-saved-posts-title">
+            <h2 id="garage-saved-posts-title">{L.savedPostsTitle}</h2>
+            {savedPosts.loading && savedPosts.items.length === 0 ? (
+              <p role="status" aria-busy="true">
+                {L.loading}
+              </p>
+            ) : savedPosts.error && savedPosts.items.length === 0 ? (
+              <p role="alert">
+                {L.loadError}{' '}
+                <button type="button" className="btn ghost" onClick={() => void loadSavedPosts(0)}>
+                  {L.retry}
+                </button>
+              </p>
+            ) : savedPosts.items.length === 0 ? (
+              <p>{L.savedPostsEmpty}</p>
+            ) : (
+              <>
+                <ul className="garage-builds">
+                  {savedPosts.items.map((post) => (
+                    <li key={post.id}>
+                      <Link dir="auto" href={`/${locale}/community/${post.id}`}>
+                        <b>{post.body?.trim() || L.savedPhotoPost}</b>
+                      </Link>{' '}
+                      <time dateTime={post.savedAt}>
+                        {new Date(post.savedAt).toLocaleDateString(
+                          locale === 'ar' ? 'ar-EG' : 'en-GB',
+                        )}
+                      </time>{' '}
+                      <button
+                        type="button"
+                        className="btn ghost"
+                        disabled={isBusy(`remove-saved-posts:${post.id}`)}
+                        onClick={() =>
+                          void removeSaved('saved-posts', post, setSavedPosts, 'communitySaves')
+                        }
+                      >
+                        {L.removeSavedPost}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {savedPosts.hasMore ? (
+                  <button
+                    type="button"
+                    className="btn ghost"
+                    disabled={savedPosts.loading}
+                    onClick={() => void loadSavedPosts(savedPosts.items.length)}
+                  >
+                    {L.loadMore}
+                  </button>
+                ) : null}
+              </>
+            )}
+          </section>
+        </>
+      ) : null}
+
       {/* Design 10: the tray is always present in the garage, with
           empty add-slots at zero selection like at 1-3 cars. */}
-      {data ? (
+      {data && tab !== 'saved' ? (
         <section className="garage-compare-tray" aria-labelledby="garage-compare-title">
           <div>
             <h2 id="garage-compare-title">
@@ -760,106 +1038,126 @@ export function GarageBoard({
         </section>
       ) : null}
 
-      <section className="gpanel" aria-labelledby="garage-add-title">
-        <h2 id="garage-add-title">{L.addTitle}</h2>
-        <form className="garage-add" onSubmit={add}>
-          <label className="auth-lab">
-            <span>{L.searchLabel}</span>
-            <input
-              type="search"
-              value={query}
-              placeholder={L.searchPlaceholder}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setChosen(null);
-              }}
-            />
-            <small>{L.searchHint}</small>
-          </label>
-          {searching ? (
-            <p role="status" aria-busy="true">
-              {L.searching}
-            </p>
-          ) : searchError ? (
-            <p role="alert">{L.searchError}</p>
-          ) : searched && candidates.length === 0 ? (
-            <p>{L.noResults}</p>
-          ) : candidates.length ? (
-            <ul className="garage-candidates">
-              {candidates.map((c) => (
-                <li key={c.id}>
-                  <button
-                    type="button"
-                    aria-pressed={chosen?.id === c.id}
-                    className={chosen?.id === c.id ? 'garage-candidate on' : 'garage-candidate'}
-                    onClick={() => setChosen(c)}
-                  >
-                    <span dir="auto">{carName(c)}</span>
-                  </button>
+      {tab !== 'saved' ? (
+        <section className="gpanel" aria-labelledby="garage-add-title">
+          <h2 id="garage-add-title">{L.addTitle}</h2>
+          <form className="garage-add" onSubmit={add}>
+            <label className="auth-lab">
+              <span>{L.searchLabel}</span>
+              <input
+                type="search"
+                value={query}
+                placeholder={L.searchPlaceholder}
+                onChange={(e) => {
+                  addAttemptRef.current = null;
+                  setQuery(e.target.value);
+                  setChosen(null);
+                }}
+              />
+              <small>{L.searchHint}</small>
+            </label>
+            {searching ? (
+              <p role="status" aria-busy="true">
+                {L.searching}
+              </p>
+            ) : searchError ? (
+              <p role="alert">{L.searchError}</p>
+            ) : searched && candidates.length === 0 ? (
+              <p>{L.noResults}</p>
+            ) : candidates.length ? (
+              <ul className="garage-candidates">
+                {candidates.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      aria-pressed={chosen?.id === c.id}
+                      className={chosen?.id === c.id ? 'garage-candidate on' : 'garage-candidate'}
+                      onClick={() => {
+                        addAttemptRef.current = null;
+                        setChosen(c);
+                      }}
+                    >
+                      <span dir="auto">{carName(c)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <div className="profile-grid">
+              <label className="auth-lab">
+                <span>{L.nickname}</span>
+                <input
+                  maxLength={80}
+                  value={nickname}
+                  onChange={(e) => {
+                    addAttemptRef.current = null;
+                    setNickname(e.target.value);
+                  }}
+                />
+              </label>
+              <label className="auth-lab">
+                <span>{L.colorName}</span>
+                <input
+                  maxLength={60}
+                  value={colorName}
+                  onChange={(e) => {
+                    addAttemptRef.current = null;
+                    setColorName(e.target.value);
+                  }}
+                />
+              </label>
+              <label className="auth-lab profile-wide">
+                <span>{L.notes}</span>
+                <textarea
+                  maxLength={2000}
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => {
+                    addAttemptRef.current = null;
+                    setNotes(e.target.value);
+                  }}
+                />
+              </label>
+            </div>
+            <label className="auth-remember">
+              <input
+                type="checkbox"
+                checked={isPublic}
+                onChange={(e) => {
+                  addAttemptRef.current = null;
+                  setIsPublic(e.target.checked);
+                }}
+              />
+              <span>{L.isPublic}</span>
+            </label>
+            <button type="submit" className="btn primary" disabled={isBusy('add') || !chosen}>
+              {isBusy('add') ? L.adding : L.addButton}
+            </button>
+            {!chosen ? <p className="garage-hint">{L.chooseCar}</p> : null}
+          </form>
+        </section>
+      ) : null}
+
+      {tab !== 'saved' ? (
+        <section className="gpanel" aria-labelledby="garage-activity-title">
+          <h2 id="garage-activity-title">{L.activityTitle}</h2>
+          {data.activity.length === 0 ? (
+            <p>{L.activityEmpty}</p>
+          ) : (
+            <ul className="garage-activity">
+              {data.activity.map((a, i) => (
+                <li key={`${a.at}-${i}`}>
+                  <span>{a.kind === 'vehicle' ? L.activityVehicle : L.activityBuild}</span>{' '}
+                  <b dir="auto">{a.label}</b>{' '}
+                  <time dateTime={a.at}>
+                    {new Date(a.at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
+                  </time>
                 </li>
               ))}
             </ul>
-          ) : null}
-          <div className="profile-grid">
-            <label className="auth-lab">
-              <span>{L.nickname}</span>
-              <input
-                maxLength={80}
-                value={nickname}
-                onChange={(e) => setNickname(e.target.value)}
-              />
-            </label>
-            <label className="auth-lab">
-              <span>{L.colorName}</span>
-              <input
-                maxLength={60}
-                value={colorName}
-                onChange={(e) => setColorName(e.target.value)}
-              />
-            </label>
-            <label className="auth-lab profile-wide">
-              <span>{L.notes}</span>
-              <textarea
-                maxLength={2000}
-                rows={2}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              />
-            </label>
-          </div>
-          <label className="auth-remember">
-            <input
-              type="checkbox"
-              checked={isPublic}
-              onChange={(e) => setIsPublic(e.target.checked)}
-            />
-            <span>{L.isPublic}</span>
-          </label>
-          <button type="submit" className="btn primary" disabled={isBusy('add') || !chosen}>
-            {isBusy('add') ? L.adding : L.addButton}
-          </button>
-          {!chosen ? <p className="garage-hint">{L.chooseCar}</p> : null}
-        </form>
-      </section>
-
-      <section className="gpanel" aria-labelledby="garage-activity-title">
-        <h2 id="garage-activity-title">{L.activityTitle}</h2>
-        {data.activity.length === 0 ? (
-          <p>{L.activityEmpty}</p>
-        ) : (
-          <ul className="garage-activity">
-            {data.activity.map((a, i) => (
-              <li key={`${a.at}-${i}`}>
-                <span>{a.kind === 'vehicle' ? L.activityVehicle : L.activityBuild}</span>{' '}
-                <b dir="auto">{a.label}</b>{' '}
-                <time dateTime={a.at}>
-                  {new Date(a.at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}
-                </time>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          )}
+        </section>
+      ) : null}
     </div>
   );
 }

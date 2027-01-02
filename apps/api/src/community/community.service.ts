@@ -122,18 +122,137 @@ export class CommunityService {
     return rows[0];
   }
 
-  async create(userId: string, body: string, imageUrl?: string, imageAlt?: string) {
+  /* Idempotent create (clientId): the client-generated UUID becomes the
+     row id, so a retry after a lost response replays instead of
+     duplicating. Same owner + same content returns the existing row
+     before the moderation gate/spam assessment (a retry must not be
+     refused or re-held for content already accepted); the same id with
+     a different owner or content is a 409. No clientId keeps the exact
+     behaviour there always was. */
+  private clientIdConflict(): ConflictException {
+    return new ConflictException({
+      code: 'CLIENT_ID_CONFLICT',
+      message: 'clientId already belongs to different content',
+    });
+  }
+
+  private spamReasonsOf(value: unknown): string[] {
+    if (Array.isArray(value)) return value.map(String);
+    if (typeof value === 'string') {
+      try {
+        const parsed: unknown = JSON.parse(value);
+        return Array.isArray(parsed) ? parsed.map(String) : [];
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  }
+
+  private async existingPost(
+    clientId: string,
+    userId: string,
+    text: string,
+    imageUrl: string | null,
+    alt: string | null,
+  ) {
+    const rows = await this.db.query<{
+      id: string;
+      user_id: string;
+      body: string | null;
+      image_url: string | null;
+      image_alt: string | null;
+      status: string;
+      created_at: string;
+      spam_reasons: unknown;
+    }>(
+      `SELECT id, user_id, body, image_url, image_alt, status, created_at, spam_reasons
+         FROM community_posts WHERE id = $1`,
+      [clientId],
+    );
+    const row = rows[0];
+    if (!row) return null;
+    /* A deleted/removed post spent its id: replaying its creation
+       cannot resurrect it, and returning the corpse as a success
+       would put a dead post back on the client's screen. */
+    if (
+      row.user_id !== userId ||
+      row.body !== text ||
+      row.image_url !== imageUrl ||
+      row.image_alt !== alt ||
+      row.status === 'deleted' ||
+      row.status === 'removed'
+    )
+      throw this.clientIdConflict();
+    return {
+      id: row.id,
+      body: row.body,
+      image_url: row.image_url,
+      image_alt: row.image_alt,
+      status: row.status,
+      created_at: row.created_at,
+      heldForReview: row.status === 'held',
+      spamReasons: this.spamReasonsOf(row.spam_reasons),
+    };
+  }
+
+  private async existingComment(clientId: string, userId: string, postId: string, text: string) {
+    const rows = await this.db.query<{
+      id: string;
+      post_id: string;
+      user_id: string;
+      body: string;
+      status: string;
+      created_at: string;
+      spam_reasons: unknown;
+    }>(
+      `SELECT id, post_id, user_id, body, status, created_at, spam_reasons
+         FROM comments WHERE id = $1`,
+      [clientId],
+    );
+    const row = rows[0];
+    if (!row) return null;
+    if (
+      row.user_id !== userId ||
+      row.post_id !== postId ||
+      row.body !== text ||
+      row.status === 'deleted' ||
+      row.status === 'removed'
+    )
+      throw this.clientIdConflict();
+    return {
+      id: row.id,
+      body: row.body,
+      status: row.status,
+      created_at: row.created_at,
+      heldForReview: row.status === 'held',
+      spamReasons: this.spamReasonsOf(row.spam_reasons),
+    };
+  }
+
+  async create(
+    userId: string,
+    body: string,
+    imageUrl?: string,
+    imageAlt?: string,
+    clientId?: string,
+  ) {
     /* The DTO's MinLength(1) counts spaces: a whitespace-only post is
        an empty post, and padding around real text (or an alt that is
        only spaces) is not content worth storing or assessing. */
     const text = body.trim();
-    if (!text) throw new BadRequestException({ code: 'EMPTY_BODY', message: 'Post body is empty' });
     const alt = imageAlt?.trim() || null;
+    const uploaded = uploadedPhotoRef(imageUrl);
+    const storedImageUrl = uploaded ? canonicalUploadedPhotoUrl(uploaded) : (imageUrl ?? null);
+    if (clientId) {
+      const replay = await this.existingPost(clientId, userId, text, storedImageUrl, alt);
+      if (replay) return replay;
+    }
+    if (!text) throw new BadRequestException({ code: 'EMPTY_BODY', message: 'Post body is empty' });
     /* A new post may not attach one of our uploaded community photos while
        upload is closed (production, until durable storage is proven): that
        would adopt temporary local disk through the back door. Text posts
        and already-published photos are unaffected. */
-    const uploaded = uploadedPhotoRef(imageUrl);
     if (uploaded) {
       /* Either uploaded kind is temporary local disk: a part photo cannot
          bypass the community lock by changing the surface it attaches to. */
@@ -158,6 +277,12 @@ export class CommunityService {
     // Suspend/ban refuse; warn or a spam verdict holds the post for
     // pre-moderation (`held` is invisible to the feed until released).
     return this.withAuthorLock(userId, async () => {
+      /* Re-check under the author lock: a parallel first attempt may
+         have committed between the pre-check and here. */
+      if (clientId) {
+        const replay = await this.existingPost(clientId, userId, text, storedImageUrl, alt);
+        if (replay) return replay;
+      }
       const gate = await this.moderation.gate(userId, 'post');
       const spam = await this.moderation.assessCommunity(userId, text, gate.warned);
       /* An external image link is unverified content from another host: like
@@ -167,22 +292,33 @@ export class CommunityService {
       const held = spam.held || externalImage;
       const reasons = externalImage ? [...spam.reasons, 'external_image_review'] : spam.reasons;
       const status = held ? 'held' : 'published';
-      const rows = await this.db.query(
-        `INSERT INTO community_posts
-         (user_id, post_type, body, image_url, image_alt, status, spam_score, spam_reasons, held_at)
-       VALUES ($1,'photo',$2,$3,$4,$5,$6,$7, CASE WHEN $5::varchar = 'held' THEN now() END)
-       RETURNING id, body, image_url, image_alt, status, created_at`,
-        [
-          userId,
-          text,
-          uploaded ? canonicalUploadedPhotoUrl(uploaded) : (imageUrl ?? null),
-          alt,
-          status,
-          spam.score,
-          JSON.stringify(reasons),
-        ],
-      );
-      return { ...rows[0], heldForReview: held, spamReasons: reasons };
+      try {
+        const rows = await this.db.query(
+          `INSERT INTO community_posts
+           (id, user_id, post_type, body, image_url, image_alt, status, spam_score, spam_reasons, held_at)
+         VALUES (COALESCE($8::uuid, gen_random_uuid()), $1,'photo',$2,$3,$4,$5,$6,$7, CASE WHEN $5::varchar = 'held' THEN now() END)
+         RETURNING id, body, image_url, image_alt, status, created_at`,
+          [
+            userId,
+            text,
+            storedImageUrl,
+            alt,
+            status,
+            spam.score,
+            JSON.stringify(reasons),
+            clientId ?? null,
+          ],
+        );
+        return { ...rows[0], heldForReview: held, spamReasons: reasons };
+      } catch (err) {
+        /* Another author won the same clientId between check and
+           insert: replay-or-conflict against the committed row. */
+        if (clientId && (err as { code?: string }).code === '23505') {
+          const replay = await this.existingPost(clientId, userId, text, storedImageUrl, alt);
+          if (replay) return replay;
+        }
+        throw err;
+      }
     });
   }
 
@@ -217,22 +353,49 @@ export class CommunityService {
     return { liked: true, likeCount: rows[0].n };
   }
 
-  async comment(userId: string, postId: string, body: string) {
+  async comment(userId: string, postId: string, body: string, clientId?: string) {
     const text = body.trim();
+    /* Replay before mustPost/gate/spam, like post creation: the post
+       may have been deleted since the comment landed, and a retry of
+       accepted content is still that same comment. */
+    if (clientId) {
+      const replay = await this.existingComment(clientId, userId, postId, text);
+      if (replay) return replay;
+    }
     if (!text)
       throw new BadRequestException({ code: 'EMPTY_BODY', message: 'Comment body is empty' });
     await this.mustPost(postId);
     return this.withAuthorLock(userId, async () => {
+      if (clientId) {
+        const replay = await this.existingComment(clientId, userId, postId, text);
+        if (replay) return replay;
+      }
       const gate = await this.moderation.gate(userId, 'comment');
       const spam = await this.moderation.assessCommunity(userId, text, gate.warned);
       const status = spam.held ? 'held' : 'published';
-      const rows = await this.db.query(
-        `INSERT INTO comments (post_id, user_id, body, status, spam_score, spam_reasons, held_at)
-       VALUES ($1,$2,$3,$4,$5,$6, CASE WHEN $4::varchar = 'held' THEN now() END)
-       RETURNING id, body, status, created_at`,
-        [postId, userId, text, status, spam.score, JSON.stringify(spam.reasons)],
-      );
-      return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
+      try {
+        const rows = await this.db.query(
+          `INSERT INTO comments (id, post_id, user_id, body, status, spam_score, spam_reasons, held_at)
+         VALUES (COALESCE($7::uuid, gen_random_uuid()), $1,$2,$3,$4,$5,$6, CASE WHEN $4::varchar = 'held' THEN now() END)
+         RETURNING id, body, status, created_at`,
+          [
+            postId,
+            userId,
+            text,
+            status,
+            spam.score,
+            JSON.stringify(spam.reasons),
+            clientId ?? null,
+          ],
+        );
+        return { ...rows[0], heldForReview: spam.held, spamReasons: spam.reasons };
+      } catch (err) {
+        if (clientId && (err as { code?: string }).code === '23505') {
+          const replay = await this.existingComment(clientId, userId, postId, text);
+          if (replay) return replay;
+        }
+        throw err;
+      }
     });
   }
 
@@ -240,7 +403,7 @@ export class CommunityService {
     await this.mustPost(postId, viewerId, true);
     if (!surfaceOpen('communityViewer')) {
       return this.db.query(
-        `SELECT id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at`,
+        `SELECT id, body, created_at FROM comments WHERE post_id=$1 AND status='published' ORDER BY created_at, id`,
         [postId],
       );
     }
@@ -251,14 +414,16 @@ export class CommunityService {
               ($2::uuid IS NOT NULL AND c.user_id = $2) AS viewer_mine
          FROM comments c
          LEFT JOIN user_profiles pr ON pr.user_id = c.user_id
-        WHERE c.post_id=$1 AND c.status='published' ORDER BY c.created_at`,
+        WHERE c.post_id=$1 AND c.status='published' ORDER BY c.created_at, c.id`,
       [postId, viewerId ?? null],
     );
   }
 
-  /** Undo a like (community-viewer surface; the controller gates it). */
+  /** Undo a like (community-viewer surface; the controller gates it).
+   *  No mustPost: withdrawing your own mark stays possible (and
+   *  idempotent) after the post is hidden/deleted — the row deleted
+   *  is scoped to the caller either way. */
   async unlike(userId: string, postId: string) {
-    await this.mustPost(postId);
     await this.db.query('DELETE FROM likes WHERE user_id=$1 AND post_id=$2', [userId, postId]);
     const rows = await this.db.query<{ n: number }>(
       `SELECT count(*)::int AS n FROM likes WHERE post_id=$1`,
@@ -267,9 +432,9 @@ export class CommunityService {
     return { liked: false, likeCount: rows[0].n };
   }
 
-  /** Undo a save (community-viewer surface; the controller gates it). */
+  /** Undo a save (community-viewer surface; the controller gates it).
+   *  No mustPost, for the same reason as unlike. */
   async unsave(userId: string, postId: string) {
-    await this.mustPost(postId);
     await this.db.query('DELETE FROM community_saves WHERE user_id=$1 AND post_id=$2', [
       userId,
       postId,
@@ -291,6 +456,29 @@ export class CommunityService {
     const text = reason.trim();
     if (!text)
       throw new BadRequestException({ code: 'EMPTY_REASON', message: 'Report reason is empty' });
+    /* Idempotent retry: an open report by this reporter with the same
+       reason is the same report — return it before gate/mustPost, so
+       a lost response (or a since-removed post) does not turn the
+       retry into a refusal. A different reason on an open report is
+       still the conflict it always was. */
+    const openReport = async () => {
+      const rows = await this.db.query<{ id: string; status: string; reason: string }>(
+        `SELECT id, status, reason FROM community_reports
+          WHERE post_id = $1 AND reporter_id = $2 AND status = 'open'`,
+        [postId, userId],
+      );
+      return rows[0] ?? null;
+    };
+    const reportExists = () =>
+      new ConflictException({
+        code: 'REPORT_EXISTS',
+        message: 'You already have an open report on this post',
+      });
+    const existing = await openReport();
+    if (existing) {
+      if (existing.reason === text) return { id: existing.id, status: existing.status };
+      throw reportExists();
+    }
     await this.moderation.gate(userId, 'report');
     const post = await this.mustPost(postId);
     if (post.user_id === userId)
@@ -309,25 +497,23 @@ export class CommunityService {
          RETURNING id, status`,
         [postId, userId, text],
       );
-      if (!rows[0])
-        throw new ConflictException({
-          code: 'REPORT_EXISTS',
-          message: 'You already have an open report on this post',
-        });
-      return rows[0];
+      if (rows[0]) return rows[0];
     } catch (err) {
-      if ((err as { code?: string }).code === '23505')
-        throw new ConflictException({
-          code: 'REPORT_EXISTS',
-          message: 'You already have an open report on this post',
-        });
-      throw err;
+      if ((err as { code?: string }).code !== '23505') throw err;
     }
+    /* A parallel report won the insert: same reason replays it, a
+       different one conflicts. */
+    const winner = await openReport();
+    if (winner && winner.reason === text) return { id: winner.id, status: winner.status };
+    throw reportExists();
   }
 
   async remove(userId: string, postId: string) {
-    const post = await this.mustPost(postId, userId, true);
-    if (post.user_id !== userId) throw new NotFoundException('post not found');
+    /* Idempotent delete, scoped to the owner in the UPDATE itself: a
+       repeat, an already-removed own post, another user's post and a
+       post that never existed all answer the same {deleted: true}
+       and only the caller's own live post changes state — ids stay
+       unprobeable and a lost response can simply be retried. */
     await this.db.query(
       `UPDATE community_posts SET status='deleted', updated_at=now() WHERE id=$1 AND user_id=$2 AND status NOT IN ('deleted', 'removed')`,
       [postId, userId],

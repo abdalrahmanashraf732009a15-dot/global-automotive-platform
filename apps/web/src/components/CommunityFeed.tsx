@@ -3,6 +3,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { photoDisplayUrl, uploadedPhotoRef } from '@/lib/photo-url';
 import { foldSearchText } from '@/lib/search-fold';
 import {
+  attemptFor,
+  contentFingerprint,
+  isClientId,
+  type ClientAttempt,
+} from '@/lib/client-attempt';
+import {
   COMMUNITY_DRAFT_KEY,
   announceSessionLost,
   onSessionChanged,
@@ -250,6 +256,12 @@ export function CommunityFeed({
      the re-render lands (publishing / loading-more). */
   const publishingRef = useRef(false);
   const loadingMoreRef = useRef(false);
+  /* Idempotent create: one clientId per content fingerprint for the
+     composer (persisted in the v2 draft, so a reload mid-publish
+     retries the same attempt) and one per post for comments. Any
+     edit renews it; success clears it. */
+  const postAttemptRef = useRef<ClientAttempt | null>(null);
+  const commentAttemptsRef = useRef(new Map<string, ClientAttempt>());
 
   // The photo picker is offered only while upload is open on this
   // deployment (branch review; hard-closed in production until durable
@@ -344,12 +356,14 @@ export function CommunityFeed({
   }, [load, sort]);
 
   /* --- Owner-bound draft -------------------------------------------------
-     Stored shape v2: {v:2, ownerId, text, alt, savedAt}. A v1 draft (no
+     Stored shape v2: {v:2, ownerId, text, alt, savedAt, clientId?,
+     clientFingerprint?} — the publish attempt rides in the draft so a
+     reload after a lost response retries the same clientId. A v1 draft (no
      owner) is deleted unread — it cannot be attributed to anyone, so
      restoring it could show one account's words to another. Nothing is
      restored or displayed before the session is proven to belong to the
      draft's owner; a 401 or a network failure leaves it sealed. */
-  type StoredDraft = { ownerId: string; text: string; alt: string };
+  type StoredDraft = { ownerId: string; text: string; alt: string; attempt: ClientAttempt | null };
   function readStoredDraft(): StoredDraft | null {
     let raw: string | null;
     try {
@@ -365,6 +379,8 @@ export function CommunityFeed({
         ownerId?: unknown;
         text?: unknown;
         alt?: unknown;
+        clientId?: unknown;
+        clientFingerprint?: unknown;
       };
       if (d.v !== 2 || typeof d.ownerId !== 'string' || !d.ownerId)
         throw new Error('unowned draft');
@@ -372,6 +388,10 @@ export function CommunityFeed({
         ownerId: d.ownerId,
         text: typeof d.text === 'string' ? d.text : '',
         alt: typeof d.alt === 'string' ? d.alt : '',
+        attempt:
+          isClientId(d.clientId) && typeof d.clientFingerprint === 'string'
+            ? { clientId: d.clientId, fingerprint: d.clientFingerprint }
+            : null,
       };
     } catch {
       try {
@@ -390,9 +410,19 @@ export function CommunityFeed({
         setDraftState(null);
         return;
       }
+      const attempt = postAttemptRef.current;
       localStorage.setItem(
         DRAFT_KEY,
-        JSON.stringify({ v: 2, ownerId, text: nextText, alt: nextAlt, savedAt: Date.now() }),
+        JSON.stringify({
+          v: 2,
+          ownerId,
+          text: nextText,
+          alt: nextAlt,
+          savedAt: Date.now(),
+          ...(attempt
+            ? { clientId: attempt.clientId, clientFingerprint: attempt.fingerprint }
+            : {}),
+        }),
       );
       setDraftState('saved');
     } catch {
@@ -401,6 +431,11 @@ export function CommunityFeed({
   }
 
   function saveDraft(nextText: string, nextAlt: string) {
+    /* Every saveDraft call is a composer edit (text, alt, photo
+       removed/replaced): the content changed, so the publish attempt
+       renews — the next publish mints a fresh clientId instead of
+       replaying/conflicting with the previous content's. */
+    postAttemptRef.current = null;
     /* No proven owner: memory only. Persisting now would bind these
        words to whoever proves the session later. */
     const ownerId = provenOwnerRef.current;
@@ -412,6 +447,8 @@ export function CommunityFeed({
   }
 
   function clearComposerDisplay() {
+    postAttemptRef.current = null;
+    commentAttemptsRef.current.clear();
     fileSeq.current++;
     latestText.current = '';
     latestAlt.current = '';
@@ -496,6 +533,7 @@ export function CommunityFeed({
       if (latestText.current || latestAlt.current) {
         persistDraft(ownerId, latestText.current, latestAlt.current);
       } else if (stored && (stored.text || stored.alt)) {
+        postAttemptRef.current = stored.attempt;
         latestText.current = stored.text;
         latestAlt.current = stored.alt;
         setText(stored.text);
@@ -571,6 +609,7 @@ export function CommunityFeed({
            finally blocks, which are identity-guarded against clearing
            the next session's state. */
         sessionGen.current++;
+        commentAttemptsRef.current.clear();
         abortWrites();
         busyKeysRef.current.clear();
         setBusyKeys(new Set());
@@ -695,11 +734,22 @@ export function CommunityFeed({
         }
         setUploaded({ file: imageFile, url: imageUrl });
       }
+      /* One clientId for this exact content: a retry after a lost
+         response replays the created post instead of duplicating it.
+         Persisted in the draft first, so even a reload mid-publish
+         retries the same attempt. */
+      const attempt = attemptFor(
+        postAttemptRef.current,
+        contentFingerprint([body, imageUrl ?? null, imageUrl ? alt.trim() || null : null]),
+      );
+      postAttemptRef.current = attempt;
+      if (provenOwnerRef.current) persistDraft(provenOwnerRef.current, text, alt);
       const res = await fetch('/api/community/posts', {
         method: 'POST',
         headers: WRITE_HEADERS,
         body: JSON.stringify({
           body,
+          clientId: attempt.clientId,
           ...(imageUrl ? { imageUrl, imageAlt: alt.trim() || undefined } : {}),
         }),
         signal: controller.signal,
@@ -714,7 +764,12 @@ export function CommunityFeed({
       };
       const viewerCurrent = gen === sessionGen.current;
       if (viewerCurrent) setAuthNeeded(false);
-      if (row.id && row.status !== 'held' && !row.heldForReview) {
+      if (
+        row.id &&
+        row.status !== 'held' &&
+        !row.heldForReview &&
+        (!row.status || row.status === 'published')
+      ) {
         if (viewerCurrent) setMyPostIds((prev) => new Set(prev).add(row.id as string));
         const created: ApiPost = {
           id: row.id,
@@ -737,6 +792,9 @@ export function CommunityFeed({
          composer, draft or notice state the next account is using. The
          created row above already joined the public list, stripped. */
       if (!viewerCurrent) return;
+      /* Success spends the attempt: the same words posted again are a
+         new post with a fresh clientId, not a replay of this one. */
+      postAttemptRef.current = null;
       setText('');
       setImage(null);
       setImageFile(null);
@@ -745,7 +803,8 @@ export function CommunityFeed({
       setAltOpen(false);
       if (row.status === 'held' || row.heldForReview) {
         if (L.communityHeldForReview) setNotice(L.communityHeldForReview);
-      } else if (L.communityPublishedServer) setNotice(L.communityPublishedServer);
+      } else if ((!row.status || row.status === 'published') && L.communityPublishedServer)
+        setNotice(L.communityPublishedServer);
       /* Only the proven owner's stored draft is spent by publishing;
          a sealed draft whose owner was never proven here is not ours
          to delete. */
@@ -952,11 +1011,17 @@ export function CommunityFeed({
     const controller = beginWrite(`${post.id}:comment`);
     const gen = sessionGen.current;
     setError(null);
+    /* Same idempotent-create attempt as the composer, per post. */
+    const attempt = attemptFor(
+      commentAttemptsRef.current.get(post.id) ?? null,
+      contentFingerprint([post.id, body]),
+    );
+    commentAttemptsRef.current.set(post.id, attempt);
     try {
       const res = await fetch(`/api/community/posts/${post.id}/comments`, {
         method: 'POST',
         headers: WRITE_HEADERS,
-        body: JSON.stringify({ body }),
+        body: JSON.stringify({ body, clientId: attempt.clientId }),
         signal: controller.signal,
       });
       if (!res.ok) {
@@ -969,21 +1034,32 @@ export function CommunityFeed({
       /* A held comment is not published: appending it (and counting it)
          showed it as live until refresh, when the published-only read
          made it vanish. Show the held notice instead, like held posts. */
+      if (viewerCurrent) commentAttemptsRef.current.delete(post.id);
       if (row.status === 'held' || row.heldForReview) {
         if (viewerCurrent && L.communityHeldForReview) setNotice(L.communityHeldForReview, post.id);
+      } else if (!row.status || row.status === 'published') {
+        /* A replayed comment may already be listed (its first response
+           arrived, a later refresh showed it): never append or count
+           the same row twice. */
+        const alreadyListed = (comments[post.id] ?? []).some((c) => c.id === row.id);
+        if (!alreadyListed) {
+          setComments((prev) => ({
+            ...prev,
+            [post.id]: [
+              ...(prev[post.id] ?? []),
+              gen === sessionGen.current ? row : stripCommentViewer(row),
+            ],
+          }));
+          setPosts((prev) =>
+            (prev ?? []).map((p) =>
+              p.id === post.id ? { ...p, comment_count: p.comment_count + 1 } : p,
+            ),
+          );
+        }
       } else {
-        setComments((prev) => ({
-          ...prev,
-          [post.id]: [
-            ...(prev[post.id] ?? []),
-            gen === sessionGen.current ? row : stripCommentViewer(row),
-          ],
-        }));
-        setPosts((prev) =>
-          (prev ?? []).map((p) =>
-            p.id === post.id ? { ...p, comment_count: p.comment_count + 1 } : p,
-          ),
-        );
+        /* Hidden/removed by moderation since it landed: refresh the
+           list instead of showing it as live. */
+        void fetchComments(post, true);
       }
       /* Only the account that wrote it loses its comment text; a late
          success must not erase what the next account is typing. */
@@ -1815,9 +1891,11 @@ export function CommunityFeed({
                           value={commentTexts[post.id] ?? ''}
                           maxLength={1000}
                           placeholder={L.communityCommentPlaceholder}
-                          onChange={(e) =>
-                            setCommentTexts((prev) => ({ ...prev, [post.id]: e.target.value }))
-                          }
+                          onChange={(e) => {
+                            /* Editing renews the comment's clientId. */
+                            commentAttemptsRef.current.delete(post.id);
+                            setCommentTexts((prev) => ({ ...prev, [post.id]: e.target.value }));
+                          }}
                         />
                         <button
                           type="submit"

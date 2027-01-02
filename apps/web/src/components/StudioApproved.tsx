@@ -123,6 +123,8 @@ export function StudioApproved({
   const [saved, setSaved] = useState<SavedDesign[]>([]);
   const [favourite, setFavourite] = useState<string | null>(null);
   const [modelStats, setModelStats] = useState<{ triangles: number; bytes: number } | null>(null);
+  const [glUnavailable, setGlUnavailable] = useState(false);
+  const modelInfoRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -169,6 +171,10 @@ export function StudioApproved({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [summaryOpen, compareOpen]);
+
+  useEffect(() => {
+    setModelStats(null);
+  }, [model]);
 
   const cat = STUDIO_CATEGORIES.find((c) => c.id === activeCat) ?? null;
   const chosen = useMemo(() => {
@@ -305,6 +311,21 @@ export function StudioApproved({
     }
   }
 
+  /* A replacement-wheel GLB failed: previous wheels stayed on the car, so
+     revert the wheels selection to that design, keeping rim colour/finish
+     (24 options = 3 designs x colour/finish blocks of 3). */
+  function onWheelDesignFailed(previous: 'original' | 'aero' | 'spoke') {
+    const wheelsCat = STUDIO_CATEGORIES.find((c) => c.id === 'wheels');
+    const current = wheelsCat?.options.find((o) => o.id === selections.wheels);
+    if (!wheelsCat || !current) return;
+    const block = Math.floor((current.variant ?? 0) / 3) * 3;
+    const designIndex = ['original', 'aero', 'spoke'].indexOf(previous);
+    const target = wheelsCat.options[block + designIndex];
+    if (target && target.id !== selections.wheels) {
+      setDesign({ ...design, selections: { ...selections, wheels: target.id } });
+    }
+  }
+
   function camera(code: string) {
     window.dispatchEvent(new CustomEvent('gap:set-design', { detail: { camera: code } }));
   }
@@ -353,6 +374,17 @@ export function StudioApproved({
     };
     window.addEventListener('gap:snapshot:result', onResult);
     window.dispatchEvent(new CustomEvent('gap:snapshot'));
+  }
+
+  /* «Dimensions & info» is the model-info section of this panel, not the
+     Environment category: bring that section into view and focus it. No
+     catalogue dimensions are claimed for the model. */
+  function openModelInfo() {
+    setInfoOpen(true);
+    requestAnimationFrame(() => {
+      modelInfoRef.current?.scrollIntoView({ block: 'start' });
+      modelInfoRef.current?.focus({ preventScroll: true });
+    });
   }
 
   function openCategory(id: string) {
@@ -442,7 +474,7 @@ export function StudioApproved({
         {isFavourite ? '♥ ' : '♡ '}
         {isFavourite ? L.studioFavourited : L.studioFavourite}
       </button>
-      <button type="button" className="studio-action" onClick={download}>
+      <button type="button" className="studio-action" disabled={glUnavailable} onClick={download}>
         {L.studioDownload}
       </button>
       <button type="button" className="studio-action" onClick={() => void share()}>
@@ -502,16 +534,20 @@ export function StudioApproved({
               </button>
             </>
           )}
-          <Link
+          <button
+            type="button"
             className="studio-bar-btn"
-            href={
-              viewer
-                ? `/${locale}/studio?car=${model ?? 'coupe'}&d=${encodeDesign(design)}`
-                : `/${locale}/studio?car=${model ?? 'coupe'}&viewer=1&d=${encodeDesign(design)}`
-            }
+            onClick={() => {
+              const next = !viewer;
+              setViewer(next);
+              const url = next
+                ? `/${locale}/studio?car=${model ?? 'coupe'}&viewer=1&d=${encodeDesign(design)}`
+                : `/${locale}/studio?car=${model ?? 'coupe'}&d=${encodeDesign(design)}`;
+              window.history.replaceState(null, '', url);
+            }}
           >
             {viewer ? L.studioBackToDesign : L.studioViewer3d}
-          </Link>
+          </button>
         </div>
       </div>
 
@@ -523,18 +559,22 @@ export function StudioApproved({
 
       <div
         className={`studio-approved-stage${!viewer && panelOpen ? ' is-panel-open' : ''}`}
-        style={
-          viewer
-            ? undefined
-            : {
-                background: `linear-gradient(180deg, ${stage.env.sky[0]} 0%, ${stage.env.sky[1]} 78%)`,
-              }
-        }
+        style={{
+          background: `linear-gradient(180deg, ${stage.env.sky[0]} 0%, ${stage.env.sky[1]} 78%)`,
+        }}
       >
-        {!viewer && stage.env.city ? <CityBackdrop glow={stage.env.glow} /> : null}
+        {stage.env.city ? <CityBackdrop glow={stage.env.glow} /> : null}
         {viewer ? (
           <div data-studio-viewer="1" className="studio-approved-viewer">
-            <StudioViewer key={modelKey} labels={viewerLabels} initialModel={modelKey} />
+            <StudioViewer
+              key={modelKey}
+              labels={viewerLabels}
+              initialModel={modelKey}
+              stage={stage}
+              onModelStats={setModelStats}
+              onGlStateChange={setGlUnavailable}
+              onWheelDesignFailed={onWheelDesignFailed}
+            />
           </div>
         ) : (
           <div data-studio-viewer="1" className="studio-approved-viewer studio-design-viewer">
@@ -545,6 +585,8 @@ export function StudioApproved({
               initialModel={modelKey}
               stage={stage}
               onModelStats={setModelStats}
+              onGlStateChange={setGlUnavailable}
+              onWheelDesignFailed={onWheelDesignFailed}
             />
           </div>
         )}
@@ -595,16 +637,20 @@ export function StudioApproved({
           </dl>
           <h3>{L.studioView360}</h3>
           <div className="studio-views">
-            <button type="button" onClick={() => camera('360')}>
+            <button type="button" disabled={glUnavailable} onClick={() => camera('360')}>
               360°
             </button>
-            <button type="button" onClick={() => camera('exterior_front_quarter')}>
+            <button
+              type="button"
+              disabled={glUnavailable}
+              onClick={() => camera('exterior_front_quarter')}
+            >
               {L.studioFrontView}
             </button>
-            <button type="button" onClick={() => camera('exterior_side')}>
+            <button type="button" disabled={glUnavailable} onClick={() => camera('exterior_side')}>
               {L.studioSideView}
             </button>
-            <button type="button" onClick={() => camera('exterior_rear')}>
+            <button type="button" disabled={glUnavailable} onClick={() => camera('exterior_rear')}>
               {L.studioRearView}
             </button>
           </div>
@@ -630,14 +676,16 @@ export function StudioApproved({
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => openCategory('environment')}>
+              <button type="button" onClick={openModelInfo}>
                 {L.studioDimensions}
               </button>
             </li>
           </ul>
           <p className="studio-info-note">{L.studioEngineSoundNote}</p>
           <div className="studio-actions">{actions}</div>
-          <h3>{L.studioModelInfo}</h3>
+          <h3 ref={modelInfoRef} tabIndex={-1}>
+            {L.studioModelInfo}
+          </h3>
           <dl className="studio-quick">
             <div>
               <dt>{L.studioTriangles}</dt>
@@ -684,7 +732,10 @@ export function StudioApproved({
               <button
                 type="button"
                 className="studio-linklike"
-                disabled={selections[cat.id] === cat.options[0].id && !customColors[cat.id]}
+                disabled={
+                  glUnavailable ||
+                  (selections[cat.id] === cat.options[0].id && !customColors[cat.id])
+                }
                 onClick={() => pick(cat.id, cat.options[0].id)}
               >
                 {L.studioResetSection}
@@ -711,6 +762,7 @@ export function StudioApproved({
                       <button
                         key={f.id}
                         type="button"
+                        disabled={glUnavailable}
                         aria-pressed={design.finish === f.id}
                         className={design.finish === f.id ? 'is-on' : undefined}
                         onClick={() => pickFinish(f.id)}
@@ -725,6 +777,7 @@ export function StudioApproved({
                 <span className="sr-only">{L.studioSearchOptions}</span>
                 <input
                   type="search"
+                  disabled={glUnavailable}
                   placeholder={L.studioSearchOptions}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -739,6 +792,7 @@ export function StudioApproved({
                       <button
                         key={o.id}
                         type="button"
+                        disabled={glUnavailable}
                         aria-pressed={selected}
                         className={selected ? 'studio-option is-on' : 'studio-option'}
                         onClick={() => pick(cat.id, o.id)}
@@ -766,6 +820,7 @@ export function StudioApproved({
                   </span>
                   <input
                     type="color"
+                    disabled={glUnavailable}
                     aria-label={`${L.studioCustomColor} — ${catTitle(cat)}`}
                     value={customColors[cat.id] ?? chosen[cat.id].color ?? paint}
                     onChange={(e) => pickCustomColour(cat.id, e.target.value)}
@@ -787,6 +842,7 @@ export function StudioApproved({
               <button
                 key={c.id}
                 type="button"
+                disabled={glUnavailable}
                 aria-pressed={on}
                 aria-expanded={on}
                 aria-controls="studio-panel"

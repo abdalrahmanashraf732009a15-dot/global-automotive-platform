@@ -26,15 +26,18 @@ export default function StudioOptionGrid({
   value,
   onChange,
   hint,
+  disabled = false,
 }: {
   legend: string;
   options: readonly OptionGridItem[];
   value: string | null;
   onChange: (id: string) => void;
   hint?: string;
+  /** No renderer (WebGL unavailable): choices would change nothing visible. */
+  disabled?: boolean;
 }) {
   return (
-    <fieldset className="studio-build-group">
+    <fieldset className="studio-build-group" disabled={disabled}>
       <legend className="studio-build-legend">{legend}</legend>
       {hint ? <p className="studio-build-hint">{hint}</p> : null}
       <div className="studio-build-options" role="radiogroup" aria-label={legend}>
@@ -44,6 +47,7 @@ export default function StudioOptionGrid({
             <button
               key={option.id}
               type="button"
+              disabled={disabled}
               role="radio"
               aria-checked={checked}
               className="studio-build-option"

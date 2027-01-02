@@ -146,12 +146,20 @@ export default function StudioConfigurator({
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(0);
   const [compareOn, setCompareOn] = useState(false);
+  const [glUnavailable, setGlUnavailable] = useState(false);
+  const designRef = useRef(design);
+  designRef.current = design;
   /* The design the renderer last reported. While a compare is on, the stage shows the
      factory car, so the panel keeps the visitor's design and shows the difference. */
   const reported = useRef<StudioDesign | null>(null);
 
   useEffect(() => {
-    setDesign(readDesign());
+    const initial = readDesign();
+    setDesign(initial);
+    designRef.current = initial;
+    /* The design link (?d=) must reach the viewer, not only the panel. If
+       the viewer chunk has not mounted yet, gap:viewer-ready re-pushes. */
+    window.dispatchEvent(new CustomEvent('gap:set-design', { detail: initial }));
     setSaved(readSaved().length);
   }, []);
 
@@ -178,13 +186,18 @@ export default function StudioConfigurator({
         setRenderError(detail?.error ?? 'render-failed');
       }
     };
+    const onViewerReady = () => {
+      window.dispatchEvent(new CustomEvent('gap:set-design', { detail: designRef.current }));
+    };
     window.addEventListener('gap:design-changed', onChanged);
     window.addEventListener('gap:capabilities', onCapabilities);
     window.addEventListener('gap:snapshot:result', onSnapshot);
+    window.addEventListener('gap:viewer-ready', onViewerReady);
     return () => {
       window.removeEventListener('gap:design-changed', onChanged);
       window.removeEventListener('gap:capabilities', onCapabilities);
       window.removeEventListener('gap:snapshot:result', onSnapshot);
+      window.removeEventListener('gap:viewer-ready', onViewerReady);
     };
   }, []);
 
@@ -202,8 +215,15 @@ export default function StudioConfigurator({
 
   /* The link is the design, so it is written as the visitor changes the car: a reload,
      a Back or a copy of the address bar all reopen the same build. */
+  const wroteDesignUrl = useRef(false);
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (!wroteDesignUrl.current) {
+      /* First run is the factory default before the link is read; writing it
+         would replace the shared design in the address bar. */
+      wroteDesignUrl.current = true;
+      return;
+    }
     const url = `${window.location.pathname}?${designQuery(design)}`;
     window.history.replaceState(null, '', url);
   }, [design]);
@@ -283,11 +303,17 @@ export default function StudioConfigurator({
 
       <div className="studio-build-body">
         <div className="studio-build-stage" data-studio-build-stage="1">
-          <StudioViewer labels={viewerLabels} chrome={false} />
+          <StudioViewer labels={viewerLabels} chrome={false} onGlStateChange={setGlUnavailable} />
+          {glUnavailable ? (
+            <p className="studio-build-hint" role="status" data-webgl-unavailable="1">
+              {labels.webglUnavailable}
+            </p>
+          ) : null}
           <div className="studio-build-view">
             <button
               type="button"
               className="studio-build-action"
+              disabled={glUnavailable}
               aria-pressed={!inside}
               onClick={() => apply({ camera: '360' })}
               data-view="outside"
@@ -298,7 +324,7 @@ export default function StudioConfigurator({
               type="button"
               className="studio-build-action"
               aria-pressed={inside}
-              disabled={!interiorAvailable}
+              disabled={glUnavailable || !interiorAvailable}
               aria-describedby={interiorAvailable ? undefined : 'studio-build-no-interior'}
               onClick={() => apply({ camera: 'interior_driver' })}
               data-view="inside"
@@ -315,6 +341,7 @@ export default function StudioConfigurator({
 
         <div className="studio-build-panels">
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.model}
             value={design.model}
             options={(['coupe', 'suv', 'test_sport_001', 'test_suv_001'] as StudioModelId[]).map(
@@ -324,6 +351,7 @@ export default function StudioConfigurator({
           />
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.body}
             value={BODY_PAINTS[design.paint]?.key ?? null}
             options={BODY_PAINTS.map((paint) => ({
@@ -338,6 +366,7 @@ export default function StudioConfigurator({
           />
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.wheels}
             value={design.wheels}
             options={WHEEL_OPTIONS.map((wheel) => ({
@@ -348,6 +377,7 @@ export default function StudioConfigurator({
           />
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.lighting}
             value={design.env}
             options={LIGHTING_OPTIONS.map((option) => ({
@@ -361,6 +391,7 @@ export default function StudioConfigurator({
             <legend className="studio-build-legend">{labels.exposureLabel}</legend>
             <input
               className="studio-build-range"
+              disabled={glUnavailable}
               type="range"
               min={EXPOSURE_MIN}
               max={EXPOSURE_MAX}
@@ -376,6 +407,7 @@ export default function StudioConfigurator({
           </fieldset>
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.interior}
             value={design.interiorColour ?? 'shipped'}
             hint={interiorAvailable ? undefined : labels.insideUnavailable}
@@ -391,6 +423,7 @@ export default function StudioConfigurator({
           />
 
           <StudioOptionGrid
+            disabled={glUnavailable}
             legend={labels.groups.camera}
             value={design.camera}
             options={(

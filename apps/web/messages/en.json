@@ -255,6 +255,8 @@
     "measuring": "Measuring for 20 seconds… keep the page open.",
     "canvasHint": "Drag to orbit. Keyboard: focus the viewer and use the arrow keys.",
     "loadFailed": "The 3D model could not be loaded. Check your connection and try again.",
+    "retry": "Try again",
+    "wheelLoadFailed": "The selected wheels could not be loaded, so the previous wheels stayed on the car.",
     "envFailed": "The studio lighting could not be loaded, so the car is shown with basic lighting.",
     "paints": {
       "red": "Gloss red",
@@ -264,7 +266,7 @@
       "silver": "Silver metallic",
       "matte": "Matte black"
     },
-    "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
+    "webglUnavailable": "The 3D preview is not available on this device or browser, so the viewing controls are disabled.",
     "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically.",
     "placeholder": "PLACEHOLDER",
     "placeholderNote": "The stage image and the 3D assets are illustrative: a generated studio image and a generic licensed test model, not a catalogue vehicle.",

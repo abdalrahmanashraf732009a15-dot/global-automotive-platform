@@ -44,6 +44,8 @@ export default async function StudioBuildPage({ params }: { params: Promise<{ lo
     testSuv: t('testSuv'),
     loading: t('loading'),
     loadFailed: t('loadFailed'),
+    retry: t('retry'),
+    wheelLoadFailed: t('wheelLoadFailed'),
     envFailed: t('envFailed'),
     noInterior: t('presets.noInterior'),
     stats: t('stats'),

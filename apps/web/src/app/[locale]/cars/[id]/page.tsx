@@ -538,10 +538,10 @@ export default async function Car({ params }: P) {
     [t('doors'), (r) => diffValue(r.doors)],
     [t('topSpeed'), (r) => diffValue(r.topSpeedKmh, ` ${ui('unitKm')}`)],
     [ui('specZeroToHundred'), (r) => diffValue(r.acceleration0To100, ` ${ui('unitSeconds')}`)],
-    [t('length'), (r) => diffValue(r.lengthMm, ' mm')],
-    [t('widthBody'), (r) => diffValue(r.widthBodyMm, ' mm')],
-    [t('height'), (r) => diffValue(r.heightMm, ' mm')],
-    [t('wheelbase'), (r) => diffValue(r.wheelbaseMm, ' mm')],
+    [t('length'), (r) => diffValue(r.lengthMm, ` ${t('unitMm')}`)],
+    [t('widthBody'), (r) => diffValue(r.widthBodyMm, ` ${t('unitMm')}`)],
+    [t('height'), (r) => diffValue(r.heightMm, ` ${t('unitMm')}`)],
+    [t('wheelbase'), (r) => diffValue(r.wheelbaseMm, ` ${t('unitMm')}`)],
   ];
   const differences =
     siblingAnswer.total > 100
@@ -846,7 +846,7 @@ export default async function Car({ params }: P) {
                 <span className="car-blueprint-line" aria-hidden="true">
                   <span style={{ width: `${Math.round((value / blueprintMax) * 100)}%` }} />
                 </span>
-                <b dir="ltr">{value} mm</b>
+                <b dir="ltr">{`${value} ${t('unitMm')}`}</b>
               </div>
             ))}
           </div>

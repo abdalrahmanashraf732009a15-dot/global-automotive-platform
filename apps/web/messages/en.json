@@ -202,7 +202,8 @@
     "galleryLabel": "Car images",
     "noDifferences": "No documented differences between the trims shown.",
     "field": "Field",
-    "featuresNone": "No documented features for this record yet."
+    "featuresNone": "No documented features for this record yet.",
+    "unitMm": "mm"
   },
   "footer": {
     "note": "VISION is a car platform: a catalogue and a visual modification studio, with sources shown where we have them.",

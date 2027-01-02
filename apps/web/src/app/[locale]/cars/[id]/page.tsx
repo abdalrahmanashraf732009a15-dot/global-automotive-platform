@@ -8,7 +8,6 @@ import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { FEATURES } from '@/lib/features';
 import { GarageGate } from '@/components/SurfaceGate';
-import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { garageAddHref } from '@/lib/garage-link';
@@ -122,6 +121,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
    catalogue does not carry stays null and the page says so, never a zero. */
 type View = {
   id: string;
+  makeSlug: string;
+  modelSlug: string;
   make: string;
   model: string;
   year: number | null;
@@ -185,6 +186,8 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
   const str = (value: unknown) => (typeof value === 'string' && value.trim() !== '' ? value : null);
   return {
     id: v.id,
+    makeSlug: v.makeSlug,
+    modelSlug: v.modelSlug,
     make: v.make,
     model: v.model,
     year: v.year ?? null,
@@ -425,6 +428,11 @@ export default async function Car({ params }: P) {
           : null,
       ],
       [t('octane'), octane()],
+    ] as [string, string | null][]
+  ).filter(([, value]) => value) as [string, string][];
+
+  const features = (
+    [
       [
         t('parkingSensors'),
         equipment(
@@ -477,6 +485,82 @@ export default async function Car({ params }: P) {
       ],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
+
+  /* Trim siblings are catalogue records for the same make, model, year and
+     body: the rail links to each record and the differences table below
+     compares only their documented summary fields. A sibling from another
+     year or body is a different configuration family, never a trim here. */
+  const siblingAnswer = await queryVehicles({ model: car.modelSlug, take: 100 });
+  const siblings = siblingAnswer.items
+    .filter(
+      (r) =>
+        r.makeSlug === car.makeSlug && r.year === car.year && (r.bodyStyle ?? null) === car.body,
+    )
+    .slice(0, 12);
+  const trimRows = siblings.length
+    ? siblings
+    : [
+        {
+          id: car.id,
+          trim: car.trim,
+          engineName: car.engineName,
+          displacementCc: car.displacementCc,
+          cylinders: car.cylinders,
+          fuelType: car.fuel,
+          powerHp: car.powerHp,
+          torqueNm: car.torqueNm,
+          transmissionType: car.transmission,
+          transmissionGears: car.gears,
+          drivetrainName: car.drivetrain,
+          seats: car.seats,
+          doors: car.doors,
+          topSpeedKmh: car.topSpeed,
+          acceleration0To100: car.zeroTo100,
+          lengthMm: car.dims.lengthMm,
+          widthBodyMm: car.dims.widthBodyMm,
+          heightMm: car.dims.heightMm,
+          wheelbaseMm: car.dims.wheelbaseMm,
+        },
+      ];
+  const diffValue = (value: string | number | null | undefined, unit = '') =>
+    value == null || value === '' ? t('unknown') : `${value}${unit}`;
+  const diffFields: [string, (r: (typeof trimRows)[number]) => string][] = [
+    [t('engine'), (r) => diffValue(r.engineName)],
+    [t('displacement'), (r) => diffValue(r.displacementCc)],
+    [t('cylinders'), (r) => diffValue(r.cylinders)],
+    [t('fuel'), (r) => diffValue(spec('fuel', r.fuelType))],
+    [t('power'), (r) => diffValue(r.powerHp, ` ${ui('unitHp')}`)],
+    [t('torque'), (r) => diffValue(r.torqueNm, ' Nm')],
+    [t('transmission'), (r) => diffValue(spec('transmission', r.transmissionType))],
+    [t('gears'), (r) => diffValue(r.transmissionGears)],
+    [t('drivetrain'), (r) => diffValue(spec('drive', r.drivetrainName))],
+    [t('seats'), (r) => diffValue(r.seats)],
+    [t('doors'), (r) => diffValue(r.doors)],
+    [t('topSpeed'), (r) => diffValue(r.topSpeedKmh, ` ${ui('unitKm')}`)],
+    [ui('specZeroToHundred'), (r) => diffValue(r.acceleration0To100, ` ${ui('unitSeconds')}`)],
+    [t('length'), (r) => diffValue(r.lengthMm, ' mm')],
+    [t('widthBody'), (r) => diffValue(r.widthBodyMm, ' mm')],
+    [t('height'), (r) => diffValue(r.heightMm, ' mm')],
+    [t('wheelbase'), (r) => diffValue(r.wheelbaseMm, ' mm')],
+  ];
+  const differences =
+    siblingAnswer.total > 100
+      ? []
+      : diffFields
+          .map(([label, read]) => [label, trimRows.map(read)] as [string, string[]])
+          .filter(
+            ([, values]) =>
+              new Set(values).size > 1 && values.some((value) => value !== t('unknown')),
+          );
+  const blueprint = (
+    [
+      [t('length'), car.dims.lengthMm],
+      [t('wheelbase'), car.dims.wheelbaseMm],
+      [t('widthBody'), car.dims.widthBodyMm],
+      [t('height'), car.dims.heightMm],
+    ] as [string, number | null][]
+  ).filter(([, value]) => value != null) as [string, number][];
+  const blueprintMax = Math.max(1, ...blueprint.map(([, value]) => value));
 
   /* Similar vehicles come from the catalogue the buyer just browsed: same body
      style, never the car being read. Asked of the API as a filtered, four-row
@@ -591,8 +675,45 @@ export default async function Car({ params }: P) {
           .join(' · ')}
       </p>
 
+      <nav className="car-sectionbar" aria-label={t('sectionNav')}>
+        <span className="car-sectionbar-thumb" aria-hidden="true">
+          <VehiclePhoto
+            assetId={ASSET_CARS}
+            displayed={isDisplayed(display, ASSET_CARS)}
+            photo={car.photo}
+            alt=""
+            make={car.make}
+            model={car.model}
+            missingLabel={t('galleryMissing')}
+          />
+        </span>
+        <b>
+          <bdi>
+            {car.make} {car.model}
+          </bdi>
+        </b>
+        <a href="#car-details">{t('details')}</a>
+        <a href="#car-features">{t('features')}</a>
+        <a href="#car-dimensions">{t('dimensions')}</a>
+        <a href="#car-differences">{t('differences')}</a>
+        <a href="#car-similar">{t('similar')}</a>
+      </nav>
+
       <div className="car-body">
-        <figure className="car-gallery">
+        <figure className="car-gallery" aria-label={t('galleryLabel')}>
+          <div className="car-gallery-thumbs" aria-hidden="true">
+            <span className="car-gallery-thumb" data-current="true">
+              <VehiclePhoto
+                assetId={ASSET_CARS}
+                displayed={isDisplayed(display, ASSET_CARS)}
+                photo={car.photo}
+                alt=""
+                make={car.make}
+                model={car.model}
+                missingLabel={t('galleryMissing')}
+              />
+            </span>
+          </div>
           <div className="car-gallery-main">
             <VehiclePhoto
               assetId={ASSET_CARS}
@@ -615,6 +736,40 @@ export default async function Car({ params }: P) {
         </figure>
 
         <aside className="car-rail" aria-label={t('railLabel')}>
+          <h2 className="car-rail-title">{t('quickInfo')}</h2>
+          {factGrid(
+            [
+              ['year', t('year'), car.year == null ? '—' : String(car.year)],
+              ['trim', t('trim'), car.trim ?? '—'],
+              ['body', t('body'), stated(spec('body', car.body))],
+              ['fuel', t('fuel'), stated(spec('fuel', car.fuel))],
+              [
+                'trim',
+                t('power'),
+                car.powerHp == null ? t('unknown') : `${car.powerHp} ${ui('unitHp')}`,
+              ],
+            ] as [string, string, string][],
+            true,
+          )}
+          <h2 className="car-rail-title">{t('trims')}</h2>
+          <ul className="car-trims">
+            {trimRows.map((r) => (
+              <li key={r.id}>
+                {r.id === car.id ? (
+                  <span aria-current="true">
+                    <bdi>{r.trim ?? '—'}</bdi>
+                  </span>
+                ) : (
+                  <Link href={`/${locale}/cars/${r.id}`}>
+                    <bdi>{r.trim ?? '—'}</bdi>
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+          <a className="car-differences-link" href="#car-differences">
+            {t('differences')}
+          </a>
           <div className="car-actions">
             {/* The garage is a branch-review surface: while its flag is open
                 this leads to the garage search that saves the car to the
@@ -662,28 +817,86 @@ export default async function Car({ params }: P) {
         </ul>
       ) : null}
 
-      <CarTabs
-        labels={{
-          overview: t('overview'),
-          specs: t('performance'),
-          sources: t('dimensions'),
-        }}
-        overview={
-          <>
-            {facts.length
-              ? factGrid(
-                  facts.map(([icon, l, v]) => [l, v as string, icon] as [string, string, string]),
-                  true,
-                )
-              : null}
-          </>
-        }
-        specs={perf.length ? factGrid(perf, false) : <p className="car-none">{t('noFacts')}</p>}
-        sources={dims.length ? factGrid(dims, false) : <p className="car-none">{t('noFacts')}</p>}
-      />
+      <section className="car-section" id="car-details" aria-labelledby="car-details-title">
+        <h2 id="car-details-title">{t('details')}</h2>
+        {factGrid(
+          facts.map(([icon, l, v]) => [l, v as string, icon] as [string, string, string]),
+          true,
+        )}
+        <h3>{t('performance')}</h3>
+        {perf.length ? factGrid(perf, false) : <p className="car-none">{t('noFacts')}</p>}
+      </section>
+
+      <section className="car-section" id="car-features" aria-labelledby="car-features-title">
+        <h2 id="car-features-title">{t('features')}</h2>
+        {features.length ? (
+          factGrid(features, false)
+        ) : (
+          <p className="car-none">{t('featuresNone')}</p>
+        )}
+      </section>
+
+      <section className="car-section" id="car-dimensions" aria-labelledby="car-dimensions-title">
+        <h2 id="car-dimensions-title">{t('dimensions')}</h2>
+        {blueprint.length ? (
+          <div className="car-blueprint">
+            {blueprint.map(([label, value]) => (
+              <div key={label} className="car-blueprint-row">
+                <span>{label}</span>
+                <span className="car-blueprint-line" aria-hidden="true">
+                  <span style={{ width: `${Math.round((value / blueprintMax) * 100)}%` }} />
+                </span>
+                <b dir="ltr">{value} mm</b>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="car-none">{t('dimensionsUnavailable')}</p>
+        )}
+        {dims.length ? factGrid(dims, false) : null}
+      </section>
+
+      <section className="car-section" id="car-differences" aria-labelledby="car-differences-title">
+        <h2 id="car-differences-title">{t('differences')}</h2>
+        {differences.length ? (
+          <div className="car-diff-wrap">
+            <table className="car-diff">
+              <thead>
+                <tr>
+                  <th scope="col">{t('field')}</th>
+                  {trimRows.map((r) => (
+                    <th key={r.id} scope="col">
+                      <bdi>{r.trim ?? '—'}</bdi>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {differences.map(([label, values]) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
+                    {values.map((value, index) => (
+                      <td key={trimRows[index].id}>
+                        <bdi>{value}</bdi>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="car-none">{t('noDifferences')}</p>
+        )}
+      </section>
+
+      <section className="car-section" aria-labelledby="car-latest-title">
+        <h2 id="car-latest-title">{t('latestChanges')}</h2>
+        <p className="car-none">{t('latestChangesNone')}</p>
+      </section>
 
       {similar.length ? (
-        <section className="car-similar" aria-labelledby="similar-title">
+        <section className="car-similar" id="car-similar" aria-labelledby="similar-title">
           <h2 id="similar-title">{t('similar')}</h2>
           <ul className="car-sim">
             {similar.map((x) => (

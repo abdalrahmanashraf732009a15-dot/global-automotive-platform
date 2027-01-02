@@ -189,7 +189,20 @@
     "qualifierDriverOnly": "مقعد السائق فقط",
     "qualifierFrontSeats": "المقاعد الأمامية",
     "qualifierFrontAndRearSeats": "المقاعد الأمامية والخلفية",
-    "octaneConverted": "محول إلى ⁦RON⁩"
+    "octaneConverted": "محول إلى ⁦RON⁩",
+    "quickInfo": "معلومات سريعة",
+    "trims": "الفئات",
+    "differences": "الاختلافات بين الفئات",
+    "details": "تفاصيل السيارة",
+    "features": "التجهيزات",
+    "latestChanges": "آخر التغييرات",
+    "latestChangesNone": "لا توجد تغييرات مسجّلة لهذا السجل بعد.",
+    "dimensionsUnavailable": "الأبعاد غير منشورة من المصدر لهذا السجل.",
+    "sectionNav": "أقسام صفحة السيارة",
+    "galleryLabel": "صور السيارة",
+    "noDifferences": "لا توجد اختلافات موثّقة بين الفئات المعروضة.",
+    "field": "البند",
+    "featuresNone": "لا توجد تجهيزات موثّقة لهذا السجل بعد."
   },
   "footer": {
     "note": "⁦VISION⁩ منصة سيارات: كتالوج واستوديو تعديل مرئي، والمصادر معروضة حيث تتوفر لدينا.",

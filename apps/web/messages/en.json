@@ -189,7 +189,20 @@
     "qualifierDriverOnly": "Driver seat only",
     "qualifierFrontSeats": "Front seats",
     "qualifierFrontAndRearSeats": "Front and rear seats",
-    "octaneConverted": "converted to RON"
+    "octaneConverted": "converted to RON",
+    "quickInfo": "Quick information",
+    "trims": "Trims",
+    "differences": "Differences between trims",
+    "details": "Car details",
+    "features": "Features",
+    "latestChanges": "Latest changes",
+    "latestChangesNone": "No changes are recorded for this record yet.",
+    "dimensionsUnavailable": "Dimensions are not published by the source for this record.",
+    "sectionNav": "Car page sections",
+    "galleryLabel": "Car images",
+    "noDifferences": "No documented differences between the trims shown.",
+    "field": "Field",
+    "featuresNone": "No documented features for this record yet."
   },
   "footer": {
     "note": "VISION is a car platform: a catalogue and a visual modification studio, with sources shown where we have them.",

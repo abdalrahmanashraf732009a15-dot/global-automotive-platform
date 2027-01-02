@@ -302,7 +302,7 @@ export function ModerationAdmin() {
                         locale === 'ar' ? 'ar-EG' : 'en-GB',
                       )}
                     </td>
-                    <td>
+                    <td className="admin-row-actions">
                       <Button
                         variant="secondary"
                         aria-label={`${t('details' as never)}: ${i.title ?? i.body?.slice(0, 60) ?? i.id}`}

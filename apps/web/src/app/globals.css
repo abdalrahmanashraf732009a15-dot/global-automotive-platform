@@ -3042,6 +3042,13 @@ svg {
   color: var(--gap-fg-dim);
   border-bottom-color: var(--gap-line-2);
 }
+/* Row action targets keep clear space between them (axe target-offset). */
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+  align-items: center;
+}
 .admin-cell-wrap {
   max-width: 34ch;
   overflow-wrap: anywhere;

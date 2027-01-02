@@ -301,7 +301,7 @@ export function OfferReportsAdmin() {
                     )}
                   </td>
                   <td>{date(r.created_at)}</td>
-                  <td>
+                  <td className="admin-row-actions">
                     {r.status === 'open' ? (
                       (['resolved', 'dismissed'] as const).map((next) => (
                         <Button key={next} variant="secondary" onClick={() => openAction(r, next)}>

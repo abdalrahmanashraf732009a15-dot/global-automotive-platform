@@ -148,7 +148,7 @@ test('a mixed value keeps both scripts exactly', () => {
 });
 
 test('an unknown value prints the record value, as it did before the words moved', () => {
-  assert.deepEqual(specLabel('body', 'targa', 'ar'), { text: 'targa', ltr: true });
+  assert.deepEqual(specLabel('body', 'speedster', 'ar'), { text: 'speedster', ltr: true });
   assert.equal(specLabel('body', '', 'ar'), null);
   assert.equal(specLabel('body', null, 'ar'), null);
 });
@@ -172,7 +172,7 @@ test('an unknown value still shows on the card and the page: Latin, Arabic and m
   /* The regression this guards: returning a key for an unapproved value would have resolved
      to null and dropped the value from the card, where it used to print. */
   const cases: Array<['body' | 'fuel' | 'drive', string, boolean]> = [
-    ['body', 'targa', true],
+    ['body', 'speedster', true],
     ['body', 'بيك أب', false],
     ['body', 'SUV Coupé', true],
     ['fuel', 'hydrogen', true],
@@ -242,5 +242,36 @@ test('missing-value sentinels print nothing, so callers state the localised miss
     assert.equal(specLabel('body', raw, 'ar'), null, raw);
     assert.equal(specLabel('fuel', raw, 'en'), null, raw);
   }
-  assert.deepEqual(unlabelled('body', ['unknown', 'targa']), ['targa']);
+  assert.deepEqual(unlabelled('body', ['unknown', 'speedster']), ['speedster']);
+});
+
+test('live facet body values outside the canonical set resolve to Arabic, never raw', () => {
+  /* Batch 11: catalogue body tiles printed «bus»/«minivan» raw in Arabic. */
+  const cases: Array<[string, string, string]> = [
+    ['bus', 'حافلة', 'bus'],
+    ['minibus', 'حافلة صغيرة', 'minibus'],
+    ['minivan', 'ميني فان', 'minivan'],
+    ['mini van', 'ميني فان', 'minivan'],
+    ['microvan', 'ميكرو فان', 'microvan'],
+    ['crossover', 'كروس أوفر', 'crossover'],
+    ['saloon', 'سيدان', 'sedan'],
+    ['cabriolet', 'مكشوفة', 'convertible'],
+    ['station wagon (estate)', 'ستيشن', 'estate'],
+    ['pick-up', 'بيك أب', 'pickup'],
+    ['targa', 'تارجا', 'targa'],
+    ['fastback', 'فاست باك', 'fastback'],
+    ['limousine', 'ليموزين', 'limousine'],
+  ];
+  for (const [value, arabic, english] of cases) {
+    assert.equal(ar(specLabel('body', value, 'ar')), arabic, value);
+    assert.equal(en(specLabel('body', value, 'en')), english, value);
+  }
+  assert.deepEqual(specLabel('body', 'SUV (Sport Utility Vehicle)', 'ar'), {
+    text: 'SUV',
+    ltr: true,
+  });
+  assert.deepEqual(
+    unlabelled('body', [...cases.map(([value]) => value), 'suv (sport utility vehicle)']),
+    [],
+  );
 });

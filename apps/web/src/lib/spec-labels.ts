@@ -76,6 +76,31 @@ const BODY: Record<string, Keyed> = {
   truck: { key: 'spec_body_truck' },
   micro_kei: { key: 'spec_body_micro_kei' },
   other_documented: { key: 'spec_other_documented' },
+  /* Live facet values outside the canonical 0064 set (batch 11): the
+     catalogue tiles printed these raw («bus», «minivan») in Arabic. Every
+     spelling the record carries maps to an approved label; the URL value
+     itself never changes. */
+  bus: { key: 'spec_body_bus' },
+  minibus: { key: 'spec_body_minibus' },
+  coach: { key: 'spec_body_bus' },
+  minivan: { key: 'spec_body_minivan' },
+  'mini van': { key: 'spec_body_minivan' },
+  mini_van: { key: 'spec_body_minivan' },
+  microvan: { key: 'spec_body_microvan' },
+  crossover: { key: 'spec_body_subtype_crossover' },
+  cuv: { key: 'spec_body_subtype_crossover' },
+  saloon: { key: 'spec_body_sedan' },
+  cabriolet: { key: 'spec_body_convertible' },
+  'station wagon': { key: 'spec_body_wagon' },
+  'station wagon (estate)': { key: 'spec_body_wagon' },
+  'pickup truck': { key: 'spec_body_pickup' },
+  'pick-up': { key: 'spec_body_pickup' },
+  micro: { key: 'spec_body_micro_kei' },
+  kei: { key: 'spec_body_micro_kei' },
+  'micro/kei': { key: 'spec_body_micro_kei' },
+  targa: { key: 'spec_body_targa' },
+  fastback: { key: 'spec_body_fastback' },
+  limousine: { key: 'spec_body_limousine' },
 };
 
 /* SUV has no key and no translation: the ruling is Latin capitals, isolated. */
@@ -197,7 +222,11 @@ export function specLabel(
     return raw.trim() === '' ? null : { text: raw, ltr: true };
   }
 
-  if (kind === 'body' && key === 'suv') return SUV;
+  if (
+    kind === 'body' &&
+    (key === 'suv' || key === 'sport utility vehicle' || key === 'suv (sport utility vehicle)')
+  )
+    return SUV;
 
   const table =
     kind === 'body'
@@ -227,7 +256,12 @@ export function unlabelled(kind: SpecKind, values: Iterable<string | null | unde
     kind === 'body'
       ? /* 'suv' is approved too, and it is not in BODY because it has no key: the SUV label
          is fixed text, so the report would otherwise call an approved value unlabelled. */
-        new Set([...Object.keys(BODY), 'suv'])
+        new Set([
+          ...Object.keys(BODY),
+          'suv',
+          'sport utility vehicle',
+          'suv (sport utility vehicle)',
+        ])
       : kind === 'fuel'
         ? new Set(Object.keys(FUEL))
         : kind === 'drive'

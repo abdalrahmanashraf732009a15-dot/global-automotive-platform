@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { apiWithAuth } from '@/lib/server-auth';
 import type { Tab } from './tabs';
@@ -142,6 +143,53 @@ function Pager({
   );
 }
 
+/**
+ * Two-step confirmation for a sensitive write, without client JavaScript:
+ * the first click only opens this disclosure (a native <details>), which
+ * states the consequence and holds the real form. That form's submit stays
+ * blocked until the reviewer ticks the required confirmation checkbox, and
+ * actions.ts re-checks the tick server-side — so Enter in a reason field
+ * or a stray click on the row can never approve, publish or bulk-approve
+ * anything. Closing the disclosure cancels; nothing has been sent.
+ */
+function ConfirmGate({
+  label,
+  title,
+  body,
+  children,
+}: {
+  label: string;
+  title?: string;
+  body?: string;
+  children: ReactNode;
+}) {
+  return (
+    <details>
+      <summary className="gap-btn" data-variant="secondary">
+        {label}
+      </summary>
+      <div>
+        {title ? (
+          <p>
+            <strong>{title}</strong>
+          </p>
+        ) : null}
+        {body ? <p className="admin-hint">{body}</p> : null}
+        {children}
+      </div>
+    </details>
+  );
+}
+
+/** The deliberate tick the server requires (`confirmed=1`) before executing. */
+function ConfirmTick({ label }: { label: string }) {
+  return (
+    <label className="admin-confirm-tick">
+      <input type="checkbox" name="confirmed" value="1" required /> {label}
+    </label>
+  );
+}
+
 // ---------------------------------------------------------------- review
 
 export async function ReviewSection({ locale, search }: { locale: string; search: Search }) {
@@ -251,52 +299,57 @@ export async function ReviewSection({ locale, search }: { locale: string; search
                 </td>
                 <td>{row.updated_at.slice(0, 10)}</td>
                 <td>
-                  <form action={reviewAction} className="admin-row-form">
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="return_search" value={returnSearch(search)} />
-                    <input type="hidden" name="table" value={table} />
-                    <input type="hidden" name="id" value={row.id} />
-                    <label className="sr-only" htmlFor={`reason-${row.id}`}>
-                      {t('review.reason' as never)}
-                    </label>
-                    <input
-                      className="gap-input"
-                      id={`reason-${row.id}`}
-                      name="reason"
-                      required
-                      minLength={3}
-                      maxLength={500}
-                      placeholder={t('review.reasonHint' as never)}
-                    />
-                    {spec?.kind === 'verification' ? (
-                      <>
-                        <label className="sr-only" htmlFor={`confidence-${row.id}`}>
-                          {t('review.confidence' as never)}
+                  {/* Approve and reject are separate gated forms: neither
+                      fires from the row click, and Enter in a reason field
+                      cannot submit past the unticked confirmation. */}
+                  {(['approve', 'reject'] as const).map((action) => (
+                    <ConfirmGate
+                      key={action}
+                      label={t(`review.${action}` as never)}
+                      title={t(`review.${action}Title` as never)}
+                      body={t('common.reasonHint' as never)}
+                    >
+                      <form action={reviewAction} className="admin-row-form">
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="return_search" value={returnSearch(search)} />
+                        <input type="hidden" name="table" value={table} />
+                        <input type="hidden" name="id" value={row.id} />
+                        <input type="hidden" name="action" value={action} />
+                        <label className="sr-only" htmlFor={`reason-${action}-${row.id}`}>
+                          {t('review.reason' as never)}
                         </label>
                         <input
-                          className="gap-input admin-input-narrow"
-                          id={`confidence-${row.id}`}
-                          name="confidence"
-                          type="number"
-                          min={90}
-                          max={100}
-                          defaultValue={100}
+                          className="gap-input"
+                          id={`reason-${action}-${row.id}`}
+                          name="reason"
+                          required
+                          minLength={3}
+                          maxLength={500}
+                          placeholder={t('review.reasonHint' as never)}
                         />
-                      </>
-                    ) : null}
-                    <button className="gap-btn" name="action" value="approve" type="submit">
-                      {t('review.approve' as never)}
-                    </button>
-                    <button
-                      className="gap-btn"
-                      data-variant="secondary"
-                      name="action"
-                      value="reject"
-                      type="submit"
-                    >
-                      {t('review.reject' as never)}
-                    </button>
-                  </form>
+                        {action === 'approve' && spec?.kind === 'verification' ? (
+                          <>
+                            <label className="sr-only" htmlFor={`confidence-${row.id}`}>
+                              {t('review.confidence' as never)}
+                            </label>
+                            <input
+                              className="gap-input admin-input-narrow"
+                              id={`confidence-${row.id}`}
+                              name="confidence"
+                              type="number"
+                              min={90}
+                              max={100}
+                              defaultValue={100}
+                            />
+                          </>
+                        ) : null}
+                        <ConfirmTick label={t('common.confirm' as never)} />
+                        <button className="gap-btn" type="submit">
+                          {t(`review.${action}` as never)}
+                        </button>
+                      </form>
+                    </ConfirmGate>
+                  ))}
                 </td>
               </tr>
             ))}
@@ -395,9 +448,21 @@ export async function BulkSection({ locale, search }: { locale: string; search: 
           <input className="gap-input" name="reason" required minLength={3} maxLength={500} />
         </label>
         <p className="admin-hint">{t('bulk.reasonHint' as never)}</p>
-        <button className="gap-btn" type="submit">
-          {t('bulk.submit' as never)}
-        </button>
+        {/* Bulk approve is the widest write in the console: the submit
+            itself sits behind the confirmation disclosure + tick, so a
+            pasted list and Enter in the reason field approve nothing. */}
+        <ConfirmGate
+          label={t('bulk.submit' as never)}
+          title={t('bulk.title' as never)}
+          body={`${t('bulk.lede' as never)} ${t('bulk.limit' as never)}`}
+        >
+          <div className="admin-actions">
+            <ConfirmTick label={t('common.confirm' as never)} />
+            <button className="gap-btn" type="submit">
+              {t('bulk.submit' as never)}
+            </button>
+          </div>
+        </ConfirmGate>
       </form>
       {bulkResult ? (
         <p className="gap-alert" data-tone="info" role="status">
@@ -689,21 +754,32 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
                   </span>
                 </td>
                 <td>
-                  <form action={companyStatusAction} className="admin-row-form">
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="return_search" value={returnSearch(search)} />
-                    <input type="hidden" name="id" value={row.id} />
-                    <input
-                      type="hidden"
-                      name="is_active"
-                      value={row.is_active ? 'false' : 'true'}
-                    />
-                    <button className="gap-btn" data-variant="secondary" type="submit">
-                      {row.is_active
+                  <ConfirmGate
+                    label={
+                      row.is_active
                         ? t('manufacturers.deactivate' as never)
-                        : t('manufacturers.activate' as never)}
-                    </button>
-                  </form>
+                        : t('manufacturers.activate' as never)
+                    }
+                    title={t('manufacturers.confirmTitle' as never)}
+                    body={t('manufacturers.confirmBody' as never)}
+                  >
+                    <form action={companyStatusAction} className="admin-row-form">
+                      <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="return_search" value={returnSearch(search)} />
+                      <input type="hidden" name="id" value={row.id} />
+                      <input
+                        type="hidden"
+                        name="is_active"
+                        value={row.is_active ? 'false' : 'true'}
+                      />
+                      <ConfirmTick label={t('common.confirm' as never)} />
+                      <button className="gap-btn" type="submit">
+                        {row.is_active
+                          ? t('manufacturers.deactivate' as never)
+                          : t('manufacturers.activate' as never)}
+                      </button>
+                    </form>
+                  </ConfirmGate>
                 </td>
               </tr>
             ))}
@@ -805,35 +881,42 @@ export async function ImagesSection({ locale, search }: { locale: string; search
                     </span>
                   </td>
                   <td>
-                    <form action={imageDisplayAction} className="admin-row-form">
-                      <input type="hidden" name="locale" value={locale} />
-                      <input type="hidden" name="return_search" value={returnSearch(search)} />
-                      <input type="hidden" name="id" value={row.id} />
-                      <input
-                        type="hidden"
-                        name="display_status"
-                        value={shown ? 'not_displayed' : 'displayed'}
-                      />
-                      {shown ? null : (
-                        <>
-                          <label className="sr-only" htmlFor={`display-reason-${row.id}`}>
-                            {t('images.reason' as never)}
-                          </label>
-                          <input
-                            className="gap-input"
-                            id={`display-reason-${row.id}`}
-                            name="reason"
-                            required
-                            minLength={3}
-                            maxLength={500}
-                            placeholder={t('images.reasonHint' as never)}
-                          />
-                        </>
-                      )}
-                      <button className="gap-btn" data-variant="secondary" type="submit">
-                        {shown ? t('images.hide' as never) : t('images.show' as never)}
-                      </button>
-                    </form>
+                    <ConfirmGate
+                      label={shown ? t('images.hide' as never) : t('images.show' as never)}
+                      title={t('images.confirmTitle' as never)}
+                      body={t('images.confirmBody' as never)}
+                    >
+                      <form action={imageDisplayAction} className="admin-row-form">
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="return_search" value={returnSearch(search)} />
+                        <input type="hidden" name="id" value={row.id} />
+                        <input
+                          type="hidden"
+                          name="display_status"
+                          value={shown ? 'not_displayed' : 'displayed'}
+                        />
+                        {shown ? null : (
+                          <>
+                            <label className="sr-only" htmlFor={`display-reason-${row.id}`}>
+                              {t('images.reason' as never)}
+                            </label>
+                            <input
+                              className="gap-input"
+                              id={`display-reason-${row.id}`}
+                              name="reason"
+                              required
+                              minLength={3}
+                              maxLength={500}
+                              placeholder={t('images.reasonHint' as never)}
+                            />
+                          </>
+                        )}
+                        <ConfirmTick label={t('common.confirm' as never)} />
+                        <button className="gap-btn" type="submit">
+                          {shown ? t('images.hide' as never) : t('images.show' as never)}
+                        </button>
+                      </form>
+                    </ConfirmGate>
                   </td>
                 </tr>
               );
@@ -942,21 +1025,30 @@ export async function Models3dSection({ locale, search }: { locale: string; sear
                   </td>
                   <td>{row.assets}</td>
                   <td>
-                    <form action={modelStatusAction} className="admin-row-form">
-                      <input type="hidden" name="locale" value={locale} />
-                      <input type="hidden" name="return_search" value={returnSearch(search)} />
-                      <input type="hidden" name="id" value={row.id} />
-                      <input
-                        type="hidden"
-                        name="status"
-                        value={published ? 'archived' : 'published'}
-                      />
-                      <button className="gap-btn" data-variant="secondary" type="submit">
-                        {published
-                          ? t('models3d.archive' as never)
-                          : t('models3d.publish' as never)}
-                      </button>
-                    </form>
+                    <ConfirmGate
+                      label={
+                        published ? t('models3d.archive' as never) : t('models3d.publish' as never)
+                      }
+                      title={t('models3d.confirmTitle' as never)}
+                      body={t('models3d.confirmBody' as never)}
+                    >
+                      <form action={modelStatusAction} className="admin-row-form">
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="return_search" value={returnSearch(search)} />
+                        <input type="hidden" name="id" value={row.id} />
+                        <input
+                          type="hidden"
+                          name="status"
+                          value={published ? 'archived' : 'published'}
+                        />
+                        <ConfirmTick label={t('common.confirm' as never)} />
+                        <button className="gap-btn" type="submit">
+                          {published
+                            ? t('models3d.archive' as never)
+                            : t('models3d.publish' as never)}
+                        </button>
+                      </form>
+                    </ConfirmGate>
                   </td>
                 </tr>
               );

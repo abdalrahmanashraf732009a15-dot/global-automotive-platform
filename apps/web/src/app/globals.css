@@ -9211,6 +9211,13 @@ h3 {
 }
 /* A gap-btn is sometimes an anchor: inline boxes ignore min-height, which
    left moderation row links under the 24px target-size floor. */
+.admin-confirm-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
 a.gap-btn {
   display: inline-flex;
   align-items: center;

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
 import { onSessionLost } from '@/components/session-state';
+import { sameRoleSet } from '@/lib/admin-users';
 
 interface UserRow {
   id: string;
@@ -44,6 +45,20 @@ export function UsersAdmin() {
      above the table instead of being set where nobody can see it. */
   const [openError, setOpenError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /* The roles the server last reported for the open detail: saving is only
+     offered when the ticked set differs from this, so an unchanged save
+     can never masquerade as a deliberate grant. */
+  const [savedRoles, setSavedRoles] = useState<string[]>([]);
+  /* Sensitive writes (granting roles, revoking every session) never fire
+     from the first click: the click only arms this snapshot, and the
+     confirm step inside the same modal executes exactly the snapshot —
+     what the admin read is what is sent, even if the detail behind it
+     were to change. Cancelling sends nothing. */
+  const [pending, setPending] = useState<
+    | { kind: 'roles'; id: string; email: string; roles: string[] }
+    | { kind: 'revoke'; id: string; email: string; sessions: number }
+    | null
+  >(null);
   /* Search-as-you-type fires a load per keystroke; only the newest answer
      may land, or a slow earlier one overwrites the current filter's rows. */
   const loadSeq = useRef(0);
@@ -61,6 +76,8 @@ export function UsersAdmin() {
         detailSeq.current++;
         setData(null);
         setDetail(null);
+        setSavedRoles([]);
+        setPending(null);
         setDetailError(null);
         setOpenError(null);
         setBusy(false);
@@ -107,6 +124,8 @@ export function UsersAdmin() {
       const body = (await res.json()) as UserDetail;
       if (seq !== detailSeq.current) return;
       setDetail(body);
+      setSavedRoles(body.roles);
+      setPending(null);
     } catch {
       if (seq !== detailSeq.current) return;
       if (insideModal) setDetailError(t('errors.load' as never));
@@ -124,13 +143,16 @@ export function UsersAdmin() {
   };
 
   const saveRoles = async () => {
-    if (!detail || busy || detail.roles.length === 0) return;
+    /* Fail closed: only the armed confirmation snapshot may execute, and
+       only a non-empty set that differs from the server's. */
+    if (!pending || pending.kind !== 'roles' || busy) return;
+    if (pending.roles.length === 0 || sameRoleSet(pending.roles, savedRoles)) return;
     setBusy(true);
     setDetailError(null);
     try {
-      const res = await api(`users/${detail.id}/roles`, {
+      const res = await api(`users/${pending.id}/roles`, {
         method: 'PATCH',
-        body: JSON.stringify({ roles: detail.roles }),
+        body: JSON.stringify({ roles: pending.roles }),
       });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { code?: string };
@@ -144,6 +166,7 @@ export function UsersAdmin() {
         return;
       }
       await load();
+      setPending(null);
       setDetail(null);
     } catch {
       setDetailError(t('errors.save' as never));
@@ -153,13 +176,14 @@ export function UsersAdmin() {
   };
 
   const revokeSessions = async () => {
-    if (!detail || busy) return;
+    if (!pending || pending.kind !== 'revoke' || busy) return;
     setBusy(true);
     setDetailError(null);
     try {
-      const res = await api(`users/${detail.id}/sessions/revoke`, { method: 'POST' });
+      const res = await api(`users/${pending.id}/sessions/revoke`, { method: 'POST' });
       if (!res.ok) return setDetailError(t('errors.save' as never));
-      await openDetail(detail.id, true);
+      setPending(null);
+      await openDetail(pending.id, true);
       await load();
     } catch {
       setDetailError(t('errors.save' as never));
@@ -266,38 +290,102 @@ export function UsersAdmin() {
         open={!!detail}
         title={detail?.email ?? ''}
         onClose={() => {
-          if (!busy) setDetail(null);
+          if (!busy) {
+            setPending(null);
+            setDetail(null);
+          }
         }}
       >
         {detail ? (
           <div>
             {detailError ? <Alert tone="error">{detailError}</Alert> : null}
-            <p>
-              {t('colStatus' as never)}: {detail.status} · {t('activeSessions' as never)}:{' '}
-              {detail.active_sessions}
-            </p>
-            <fieldset>
-              <legend>{t('colRoles' as never)}</legend>
-              {ALL_ROLES.map((r) => (
-                <label key={r} style={{ display: 'block' }}>
-                  <input
-                    type="checkbox"
-                    checked={detail.roles.includes(r)}
+            {pending ? (
+              /* Confirmation step: the exact account and outcome, read
+                 before anything is sent. Cancel returns to the detail
+                 with nothing executed. */
+              <div role="alertdialog" aria-label={tc('confirm' as never)}>
+                <p dir="ltr">{pending.email}</p>
+                {pending.kind === 'roles' ? (
+                  <p>
+                    {t('colRoles' as never)}:{' '}
+                    {pending.roles.map((r) => (
+                      <Badge key={r} tone={r === 'admin' ? 'warning' : 'neutral'}>
+                        {r}
+                      </Badge>
+                    ))}
+                  </p>
+                ) : (
+                  <p>
+                    {t('activeSessions' as never)}: {pending.sessions}
+                  </p>
+                )}
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <Button
+                    onClick={() => void (pending.kind === 'roles' ? saveRoles() : revokeSessions())}
                     disabled={busy}
-                    onChange={() => toggleRole(r)}
-                  />{' '}
-                  {r}
-                </label>
-              ))}
-            </fieldset>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <Button onClick={() => void saveRoles()} disabled={busy || detail.roles.length === 0}>
-                {t('saveRoles' as never)}
-              </Button>
-              <Button variant="secondary" onClick={() => void revokeSessions()} disabled={busy}>
-                {t('revokeSessions' as never)}
-              </Button>
-            </div>
+                  >
+                    {pending.kind === 'roles'
+                      ? t('saveRoles' as never)
+                      : t('revokeSessions' as never)}
+                  </Button>
+                  <Button variant="secondary" onClick={() => setPending(null)} disabled={busy}>
+                    {tc('cancel' as never)}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p>
+                  {t('colStatus' as never)}: {detail.status} · {t('activeSessions' as never)}:{' '}
+                  {detail.active_sessions}
+                </p>
+                <fieldset>
+                  <legend>{t('colRoles' as never)}</legend>
+                  {ALL_ROLES.map((r) => (
+                    <label key={r} style={{ display: 'block' }}>
+                      <input
+                        type="checkbox"
+                        checked={detail.roles.includes(r)}
+                        disabled={busy}
+                        onChange={() => toggleRole(r)}
+                      />{' '}
+                      {r}
+                    </label>
+                  ))}
+                </fieldset>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <Button
+                    onClick={() =>
+                      setPending({
+                        kind: 'roles',
+                        id: detail.id,
+                        email: detail.email,
+                        roles: [...detail.roles],
+                      })
+                    }
+                    disabled={
+                      busy || detail.roles.length === 0 || sameRoleSet(detail.roles, savedRoles)
+                    }
+                  >
+                    {t('saveRoles' as never)}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    onClick={() =>
+                      setPending({
+                        kind: 'revoke',
+                        id: detail.id,
+                        email: detail.email,
+                        sessions: detail.active_sessions,
+                      })
+                    }
+                    disabled={busy}
+                  >
+                    {t('revokeSessions' as never)}
+                  </Button>
+                </div>
+              </>
+            )}
           </div>
         ) : null}
       </Modal>

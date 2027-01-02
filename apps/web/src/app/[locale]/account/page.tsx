@@ -46,10 +46,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const state = t.raw('state') as { title: string; body: string };
   const profileOpen = surfaceOpen('account');
   const garageOpen = surfaceOpen('garage');
-  /* Only sections that exist on this page get an anchor; preferences and
-     privacy have no section yet, so their rail items stay plain text
-     instead of links to nowhere. */
-  const sectionHrefs: (string | null)[] = ['#account-profile', '#account-session', null, null];
+  /* Every rail item anchors to a section that exists on this page:
+     profile/preferences/privacy live in the profile card (AccountProfile
+     keeps those ids present in every state, exactly once each), session
+     in its own card. While the account surface is closed the profile
+     card shows the closed reason instead of the form, so only the
+     session item stays a link and the rest are plain text, never dead
+     links. Order matches the `groups` items in messages. */
+  const sectionHrefs: string[] = [
+    '#account-profile',
+    '#account-session',
+    '#account-preferences',
+    '#account-privacy',
+  ];
   const profileLabels = Object.fromEntries(
     [
       'profileLoading',

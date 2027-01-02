@@ -8,9 +8,11 @@ import {
   buildCreatePenaltyPayload,
   isUuid,
   isValidRevokeReason,
+  penaltyEffectiveDays,
   penaltyErrorKey,
   penaltyStatus,
   type AdminPenalty,
+  type CreatePenaltyPayload,
   type PenaltyLevel,
   type PenaltyStatusFilter,
 } from '@/lib/penalties';
@@ -56,6 +58,11 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
   const [durationDays, setDurationDays] = useState('');
   const [issueError, setIssueError] = useState<string | null>(null);
   const [issuing, setIssuing] = useState(false);
+  /* Issuing — above all a permanent ban — never fires from the form's
+     first click: a valid form only arms this snapshot, and the
+     confirmation modal executes exactly it. An invalid form arms
+     nothing (fail closed), and cancelling sends nothing. */
+  const [pendingIssue, setPendingIssue] = useState<CreatePenaltyPayload | null>(null);
 
   // Revoke modal
   const [revoking, setRevoking] = useState<AdminPenalty | null>(null);
@@ -83,6 +90,7 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
         setDurationDays('');
         setIssueError(null);
         setIssuing(false);
+        setPendingIssue(null);
         setRevoking(null);
         setRevokeReason('');
         setRevokeError(null);
@@ -143,7 +151,8 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
     setAppliedUserId(value);
   };
 
-  const issue = async () => {
+  /* First click: validate and arm the confirmation snapshot only. */
+  const armIssue = () => {
     if (issuing) return;
     const built = buildCreatePenaltyPayload({ userId, level, reason, durationDays });
     if (!built.ok) {
@@ -156,8 +165,18 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
               ? 'errors.invalidReason'
               : 'errors.invalidDuration';
       setIssueError(t(key as never));
+      setPendingIssue(null);
       return;
     }
+    setIssueError(null);
+    setPendingIssue(built.payload);
+  };
+
+  /* Second, deliberate click in the confirmation modal: execute the
+     snapshot exactly as read there, never the (possibly edited) form. */
+  const issue = async () => {
+    if (!pendingIssue || issuing) return;
+    const built = { ok: true as const, payload: pendingIssue };
     setIssuing(true);
     setIssueError(null);
     setNotice(null);
@@ -172,6 +191,7 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
         return;
       }
       const created = (await res.json().catch(() => ({}))) as AdminPenalty;
+      setPendingIssue(null);
       setNotice(
         created.suggestedLevel && created.suggestedLevel !== built.payload.level
           ? t(
@@ -285,7 +305,7 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
         />
         <p className="admin-hint">{t('durationHint' as never)}</p>
         <div className="admin-actions">
-          <Button onClick={() => void issue()} disabled={issuing}>
+          <Button onClick={armIssue} disabled={issuing}>
             {issuing ? t('issuing' as never) : t('issue' as never)}
           </Button>
         </div>
@@ -424,6 +444,49 @@ export function PenaltiesAdmin({ initialUserId = '' }: { initialUserId?: string 
           </div>
         </>
       )}
+
+      <Modal
+        closeLabel={tc('close' as never)}
+        open={!!pendingIssue}
+        title={t('issueTitle' as never)}
+        onClose={() => {
+          if (!issuing) setPendingIssue(null);
+        }}
+      >
+        {pendingIssue ? (
+          <div>
+            {issueError ? <Alert tone="error">{issueError}</Alert> : null}
+            <p>
+              <Badge tone={pendingIssue.level === 'warn' ? 'warning' : 'neutral'}>
+                {t(`level.${pendingIssue.level}` as never)}
+              </Badge>{' '}
+              <span dir="ltr">{pendingIssue.userId}</span>
+            </p>
+            <p>{pendingIssue.reason}</p>
+            <p>
+              {t('durationDays' as never)}:{' '}
+              {penaltyEffectiveDays(pendingIssue) === null
+                ? t('permanent' as never)
+                : penaltyEffectiveDays(pendingIssue)}
+            </p>
+            <p className="admin-hint">{t(`levelEffect.${pendingIssue.level}` as never)}</p>
+            <div className="admin-actions">
+              <Button onClick={() => void issue()} disabled={issuing}>
+                {issuing ? t('issuing' as never) : t('confirm' as never)}
+              </Button>
+              <Button
+                variant="secondary"
+                disabled={issuing}
+                onClick={() => {
+                  if (!issuing) setPendingIssue(null);
+                }}
+              >
+                {t('cancel' as never)}
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
 
       <Modal
         closeLabel={tc('close' as never)}

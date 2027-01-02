@@ -57,6 +57,20 @@ function idOf(form: FormData): string | null {
   return UUID.test(id) ? id : null;
 }
 
+/**
+ * Every sensitive write here (review approve/reject, bulk approve,
+ * manufacturer on/off, image display, 3D publish/archive) is a two-step
+ * form in sections.tsx: the first click only opens the confirmation
+ * disclosure, and the submit inside it carries a required `confirmed`
+ * checkbox the reviewer must tick. The server re-checks that exact value
+ * and refuses anything else — a bare or accidental post (Enter in a reason
+ * field, a replayed form without the tick) executes nothing. Fail closed:
+ * only the literal `1` confirms.
+ */
+function confirmed(form: FormData): boolean {
+  return text(form, 'confirmed') === '1';
+}
+
 /** The filter/page keys a tab may return to; outcome keys never travel back. */
 const RETURN_KEYS = ['table', 'status', 'q', 'page', 'view', 'reviewer', 'display'] as const;
 const RETURN_TOKEN = /^[a-z0-9_-]{1,64}$/i;
@@ -133,6 +147,7 @@ export async function reviewAction(form: FormData): Promise<void> {
   const table = tableOf(form);
   const id = idOf(form);
   if (!table || !id) redirect(back(locale, 'review', { error: 'INVALID_TARGET' }, ret));
+  if (!confirmed(form)) redirect(back(locale, 'review', { error: 'VALIDATION_FAILED' }, ret));
   const action = text(form, 'action');
   if (action !== 'approve' && action !== 'reject')
     redirect(back(locale, 'review', { error: 'VALIDATION_FAILED' }, ret));
@@ -156,6 +171,7 @@ export async function bulkApproveAction(form: FormData): Promise<void> {
   const table = tableOf(form);
   if (!table || table === 'compatibility_records')
     redirect(back(locale, 'bulk', { error: 'INVALID_TARGET' }, ret));
+  if (!confirmed(form)) redirect(back(locale, 'bulk', { error: 'VALIDATION_FAILED' }, ret));
   const reason = text(form, 'reason').trim();
   /* Every pasted token is accounted for: a token that is not a UUID and a
      repeat of one already listed are counted as skipped, never silently
@@ -237,6 +253,8 @@ export async function companyStatusAction(form: FormData): Promise<void> {
   const ret = await returnParams(form, locale);
   const id = idOf(form);
   if (!id) redirect(back(locale, 'manufacturers', { error: 'INVALID_TARGET' }, ret));
+  if (!confirmed(form))
+    redirect(back(locale, 'manufacturers', { error: 'VALIDATION_FAILED' }, ret));
   const isActive = text(form, 'is_active');
   if (isActive !== 'true' && isActive !== 'false')
     redirect(back(locale, 'manufacturers', { error: 'VALIDATION_FAILED' }, ret));
@@ -251,6 +269,7 @@ export async function imageDisplayAction(form: FormData): Promise<void> {
   const ret = await returnParams(form, locale);
   const id = idOf(form);
   if (!id) redirect(back(locale, 'images', { error: 'INVALID_TARGET' }, ret));
+  if (!confirmed(form)) redirect(back(locale, 'images', { error: 'VALIDATION_FAILED' }, ret));
   const displayStatus = text(form, 'display_status');
   if (displayStatus !== 'displayed' && displayStatus !== 'not_displayed')
     redirect(back(locale, 'images', { error: 'VALIDATION_FAILED' }, ret));
@@ -267,6 +286,7 @@ export async function modelStatusAction(form: FormData): Promise<void> {
   const ret = await returnParams(form, locale);
   const id = idOf(form);
   if (!id) redirect(back(locale, '3d', { error: 'INVALID_TARGET' }, ret));
+  if (!confirmed(form)) redirect(back(locale, '3d', { error: 'VALIDATION_FAILED' }, ret));
   const status = text(form, 'status');
   if (!MODEL_STATUSES.has(status))
     redirect(back(locale, '3d', { error: 'VALIDATION_FAILED' }, ret));

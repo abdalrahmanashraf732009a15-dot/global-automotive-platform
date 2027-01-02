@@ -110,6 +110,16 @@ export function buildCreatePenaltyPayload(
   return { ok: true, payload };
 }
 
+/**
+ * How long an issue payload will actually run, for the confirmation step:
+ * the typed duration, else the level default — `null` only for a ban with
+ * no duration, which is permanent and must read that way before it is
+ * confirmed, never after.
+ */
+export function penaltyEffectiveDays(payload: CreatePenaltyPayload): number | null {
+  return payload.durationDays ?? PENALTY_DEFAULT_DAYS[payload.level];
+}
+
 /** A revoke reason follows RevokePenaltyDto: 3–500 characters. */
 export const isValidRevokeReason = (reason: string): boolean => {
   const r = reason.trim();

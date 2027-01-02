@@ -162,34 +162,60 @@ export function AccountProfile({
     }
   }
 
+  /* The rail links to #account-preferences / #account-privacy whenever
+     the account surface is open, so those anchors must exist in every
+     state — in the ready form they sit on the real sections below, and
+     until then they land here, on the card that explains the state,
+     instead of being dead links. Exactly one of each id is rendered. */
+  const sectionAnchors = (
+    <>
+      <span id="account-preferences" />
+      <span id="account-privacy" />
+    </>
+  );
+
   if (state === 'loading') {
     return (
-      <p role="status" aria-busy="true">
-        {L.profileLoading}
-      </p>
+      <>
+        {sectionAnchors}
+        <p role="status" aria-busy="true">
+          {L.profileLoading}
+        </p>
+      </>
     );
   }
   if (state === 'signed-out') {
     return (
-      <p>
-        {L.profileSignInPrompt}{' '}
-        <Link className="btn primary" href={`/${locale}/sign-in?next=/${locale}/account`}>
-          {L.signIn}
-        </Link>
-      </p>
+      <>
+        {sectionAnchors}
+        <p>
+          {L.profileSignInPrompt}{' '}
+          <Link className="btn primary" href={`/${locale}/sign-in?next=/${locale}/account`}>
+            {L.signIn}
+          </Link>
+        </p>
+      </>
     );
   }
   if (state === 'forbidden') {
-    return <p role="alert">{L.profileForbidden}</p>;
+    return (
+      <>
+        {sectionAnchors}
+        <p role="alert">{L.profileForbidden}</p>
+      </>
+    );
   }
   if (state === 'error' || !profile) {
     return (
-      <p role="alert">
-        {L.profileLoadError}{' '}
-        <button type="button" className="btn ghost" onClick={() => void load()}>
-          {L.retry}
-        </button>
-      </p>
+      <>
+        {sectionAnchors}
+        <p role="alert">
+          {L.profileLoadError}{' '}
+          <button type="button" className="btn ghost" onClick={() => void load()}>
+            {L.retry}
+          </button>
+        </p>
+      </>
     );
   }
 
@@ -208,7 +234,10 @@ export function AccountProfile({
         ) : null}
       </dl>
 
-      <div className="profile-grid" id="account-profile">
+      {/* No id here: the account page's card body already owns
+          #account-profile in every state; a second one made the rail
+          link land on whichever duplicate came first. */}
+      <div className="profile-grid">
         <label className="auth-lab">
           <span>{L.displayName}</span>
           <input

@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
-import { filterVehicles, getAllVehicles } from '@/lib/catalog';
+import { filterVehicles, getAllVehiclesResult } from '@/lib/catalog';
 import { carPhoto } from '@/lib/car-photos';
 import { FEATURES } from '@/lib/features';
 import { MARKET } from '@/lib/market';
@@ -95,7 +95,11 @@ export default async function Page({
   const ui = await getTranslations('ui');
 
   const display = await displayState();
-  const vehicles = await getAllVehicles();
+  /* The list walk stops at its cap: when it does, every count and row below
+     is counted from the first slice, and the page says so with the real
+     numbers instead of presenting the slice as the whole catalogue. */
+  const catalogue = await getAllVehiclesResult();
+  const vehicles = catalogue.items;
   const cars: CarRow[] = vehicles.map((c) => ({
     id: c.id,
     make: c.make,
@@ -157,6 +161,11 @@ export default async function Page({
           are shown, labelled as what is available today, and the page says the
           coverage grows in steps. Egypt and the Gulf are not listed until their
           records exist. */}
+      {catalogue.capped ? (
+        <p className="sect-note" role="status">
+          {t('catalogueCapped', { shown: vehicles.length, total: catalogue.total })}
+        </p>
+      ) : null}
       {markets.length > 0 ? (
         <p className="markets-scope">
           <b>{t('availableNow')}:</b> <span dir="ltr">{markets.join(' · ')}</span>

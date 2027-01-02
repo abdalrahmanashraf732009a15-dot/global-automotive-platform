@@ -260,7 +260,10 @@ test('the page sends a thin picker and the board fetches only missing details', 
     new URL('../src/app/[locale]/cars/compare/page.tsx', import.meta.url),
     'utf8',
   );
-  assert.ok(page.includes('picker={picker}'), 'thin picker crosses to the browser');
+  assert.ok(
+    page.includes('picker={boardPicker}'),
+    'thin picker (plus any beyond-cap requested rows) crosses to the browser',
+  );
   assert.ok(page.includes('initialItems={initialItems}'), 'address cars arrive rendered');
   assert.ok(page.includes('hasInitialIds={ids !== undefined}'), 'dead ?ids= still counts');
   assert.ok(!page.includes('items={items}'), 'the whole catalogue no longer crosses');
@@ -308,4 +311,27 @@ test('search suggestions retry after failure and the search page loads them lazi
   );
   assert.ok(search.includes('lazySuggestionsUrl="/api/search/suggestions"'), 'lazy like home');
   assert.ok(search.includes('suggestions={[]}'), 'no inline makes/models');
+});
+
+test('a shared ?ids= car past the picker cap is seeded, not silently dropped', () => {
+  const page = readFileSync(
+    new URL('../src/app/[locale]/cars/compare/page.tsx', import.meta.url),
+    'utf8',
+  );
+  /* The requested ids are looked up by id through the details server
+     function, never filtered against the capped picker first. */
+  assert.ok(page.includes('const requestedIds = parseCompareIds(ids);'), 'unfiltered request');
+  assert.ok(
+    !/parseCompareIds\(\s*ids,\s*picker/.test(page),
+    'requested ids are not filtered by the picker slice',
+  );
+  assert.ok(page.includes('loadCompareDetails(requestedIds'), 'details fetched by id');
+  /* A car past the cap gets a picker row from its fetched details (the board
+     only seeds ids its picker knows), and the board receives those rows. */
+  assert.ok(page.includes('extraPicker.push(row)'), 'beyond-cap picker row built');
+  assert.ok(page.includes('picker={boardPicker}'), 'board receives the extra rows');
+  assert.ok(
+    page.includes('initialPicked = answer.items.map((item) => item.id)'),
+    'only cars the catalogue carries are seeded',
+  );
 });

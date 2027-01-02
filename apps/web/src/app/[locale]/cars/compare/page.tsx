@@ -6,7 +6,7 @@ import { CompareBoard } from '@/components/CompareBoard';
 import { displayState } from '@/lib/image-display-db';
 import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
 import PageShell from '@/components/PageShell';
-import { parseCompareIds } from '@/lib/car-actions';
+import { compareHref, parseCompareIds } from '@/lib/car-actions';
 import { loadCompareDetails } from '@/lib/compare-item';
 import { surfaceOpen } from '@/lib/surface-flags';
 import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
@@ -16,6 +16,11 @@ export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
 export const dynamic = 'force-dynamic';
+
+/* The id shape the compare-details endpoint accepts (its own UUID check):
+   a requested id of any other shape can never load, so it is never seeded
+   as a retry slot when the details read fails. */
+const REQUESTED_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function generateMetadata({
   params,
@@ -94,24 +99,72 @@ export default async function Compare({
 
   /* The cars the address asked for (`?ids=`, at most four) arrive with their
      details already rendered, fetched in parallel through the same server
-     function the details endpoint uses. A failure here does not empty the
-     board: the board asks the endpoint itself and shows its own loading and
-     retry state on that slot. The presence of `?ids=` — even when every id
-     is dead — is the visitor's selection, so the board must not seed over
-     it from the stored tray. */
-  const initialPicked = parseCompareIds(
-    ids,
-    picker.map((item) => item.id),
-  );
-  const initialItems = catalogueUnavailable
-    ? []
-    : await loadCompareDetails(initialPicked, {
+     function the details endpoint uses. The requested ids are NOT filtered
+     against the picker first: the picker holds only the first slice of the
+     catalogue (the list walk's cap), so filtering by it silently dropped a
+     shared link's car whenever it sat past the cap. Instead every requested
+     id is looked up by id; one the catalogue no longer carries comes back
+     named missing and is not seeded, and one past the cap gets its picker
+     row built from the details just fetched, because the board only seeds
+     ids its picker knows. A failure here does not empty the board: the
+     board asks the endpoint itself and shows its own loading and retry
+     state on that slot — for a car past the cap that needs a placeholder
+     picker row (its id, the one fact the address itself carries) or the
+     board's picker filter would drop the slot before it could retry. The
+     presence of `?ids=` — even when every id is dead — is the visitor's
+     selection, so the board must not seed over it from the stored tray. */
+  const requestedIds = parseCompareIds(ids);
+  const pickerIds = new Set(picker.map((item) => item.id));
+  let initialPicked: string[] = [];
+  let initialItems: Awaited<ReturnType<typeof loadCompareDetails>>['items'] = [];
+  const extraPicker: typeof picker = [];
+  if (!catalogueUnavailable && requestedIds.length > 0) {
+    try {
+      const answer = await loadCompareDetails(requestedIds, {
         locale: locale === 'ar' ? 'ar' : 'en',
         display,
         translate: (key) => ui(key as Parameters<typeof ui>[0]),
-      })
-        .then((answer) => answer.items)
-        .catch(() => []);
+      });
+      initialItems = answer.items;
+      initialPicked = answer.items.map((item) => item.id);
+      for (const item of answer.items) {
+        if (pickerIds.has(item.id)) continue;
+        const row: (typeof picker)[number] = {
+          id: item.id,
+          year: item.year ?? null,
+          make: item.make,
+          model: item.model,
+          trim: item.trim ?? null,
+        };
+        /* Same rule as the picker's own rows: body/engine ride along only
+           when the plain label would read identically to another row's.
+           The details' body is already the approved localized label. */
+        const key = [row.year ?? '', row.make, row.model, row.trim ?? ''].join('|');
+        const duplicates =
+          (pickerCounts.get(key) ?? 0) +
+          extraPicker.filter(
+            (extra) =>
+              [extra.year ?? '', extra.make, extra.model, extra.trim ?? ''].join('|') === key,
+          ).length;
+        if (duplicates > 0) {
+          if (item.bodyStyle) row.bodyStyle = item.bodyStyle;
+          if (item.engineName) row.engineName = item.engineName;
+        }
+        extraPicker.push(row);
+      }
+    } catch {
+      /* Upstream failure is not a missing car: seed every requested id the
+         details endpoint could still answer for (the UUID shape it
+         accepts; anything else is certainly dead) and let the board fetch
+         and retry those slots itself. */
+      initialPicked = requestedIds.filter((id) => pickerIds.has(id) || REQUESTED_ID.test(id));
+      for (const id of initialPicked) {
+        if (!pickerIds.has(id))
+          extraPicker.push({ id, year: null, make: id, model: '', trim: null });
+      }
+    }
+  }
+  const boardPicker = extraPicker.length > 0 ? [...picker, ...extraPicker] : picker;
 
   /* "Popular comparisons": pairs the catalogue really carries, taken in catalogue
      order from makes that have more than one model. No pair is invented, and a
@@ -159,7 +212,7 @@ export default async function Compare({
           body={states('unavailableBody')}
           hint={states('unavailableHint')}
           actions={
-            <Link className="btn primary" href={`/${locale}/cars/compare`}>
+            <Link className="btn primary" href={compareHref(locale, requestedIds)}>
               {states('retry')}
             </Link>
           }
@@ -167,7 +220,7 @@ export default async function Compare({
       ) : (
         <CompareBoard
           locale={locale}
-          picker={picker}
+          picker={boardPicker}
           initialItems={initialItems}
           initialPicked={initialPicked}
           hasInitialIds={ids !== undefined}

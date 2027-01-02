@@ -19,3 +19,33 @@ test('authenticated API network failure becomes 502, not a page crash', () => {
   assert.match(auth, /status: 502/);
   assert.match(auth, /catch \{\s*return false;\s*\}/);
 });
+
+test('the list cap is stated or narrowed away, never silent', () => {
+  const home = read('../src/app/[locale]/page.tsx');
+  const markets = read('../src/app/[locale]/markets/page.tsx');
+  const car = read('../src/app/[locale]/cars/[id]/page.tsx');
+  /* Home and markets count/choose from the walked list, so they read the
+     capped result and state the real numbers when it is capped. */
+  assert.match(home, /getAllVehiclesResult\(\)/);
+  assert.match(
+    home,
+    /ui\('catalogueCapped', \{ shown: vehicles\.length, total: catalogueTotal \}\)/,
+  );
+  assert.match(markets, /getAllVehiclesResult\(\)/);
+  assert.match(
+    markets,
+    /t\('catalogueCapped', \{ shown: vehicles\.length, total: catalogue\.total \}\)/,
+  );
+  /* Markets stays a 404 while closed, before any catalogue read. */
+  assert.ok(
+    markets.indexOf('if (!FEATURES.MARKETS) notFound();') <
+      markets.indexOf('getAllVehiclesResult()'),
+    'markets 404 precedes the catalogue read',
+  );
+  /* The car page only prerenders a slice, so it asks for that slice instead
+     of walking the capped list and discarding the rest. */
+  assert.match(car, /queryVehicles\(\{ take: PRERENDERED_CARS \}\)/);
+  assert.doesNotMatch(car, /getAllVehicles/);
+  assert.doesNotMatch(home, /getAllVehicles\(\)/);
+  assert.doesNotMatch(markets, /getAllVehicles\(\)/);
+});

@@ -351,7 +351,15 @@ export function CompareBoard({
         ...new Set(
           (Array.isArray(stored) ? stored : [])
             .map((entry) => (entry && typeof entry === 'object' ? entry.id : null))
-            .filter((id): id is string => typeof id === 'string' && pickerById.has(id)),
+            /* A tray car past the picker cap is still the visitor's pick:
+               seed it by id and let the details fetch name it, instead of
+               silently dropping it on a bare compare visit. */
+            .filter(
+              (id): id is string =>
+                typeof id === 'string' &&
+                (pickerById.has(id) ||
+                  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)),
+            ),
         ),
       ].slice(0, MAX_CARS);
     } catch {
@@ -388,29 +396,28 @@ export function CompareBoard({
          not loaded that car's details yet: rewriting the tray without it
          erased the photos on the way back. */
       const storedPhotos = new Map<string, string>();
+      const storedEntries = new Map<string, { id: string; label?: string; photo?: string }>();
       try {
         const stored = JSON.parse(window.sessionStorage.getItem('vision:compare-tray') ?? '[]');
         if (Array.isArray(stored)) {
           for (const entry of stored) {
-            if (entry && typeof entry.id === 'string' && typeof entry.photo === 'string') {
-              storedPhotos.set(entry.id, entry.photo);
+            if (entry && typeof entry.id === 'string') {
+              storedEntries.set(entry.id, entry);
+              if (typeof entry.photo === 'string') storedPhotos.set(entry.id, entry.photo);
             }
           }
         }
       } catch {
         /* a tray we cannot read carries no photos to keep */
       }
-      const entries = picked
-        .map((id) => pickerById.get(id))
-        .filter(Boolean)
-        .map((item) => {
-          const photo = details[item!.id]?.photo?.src ?? storedPhotos.get(item!.id);
-          return {
-            id: item!.id,
-            label: [item!.year, item!.make, item!.model, item!.trim].filter(Boolean).join(' '),
-            ...(photo ? { photo } : {}),
-          };
-        });
+      const entries = picked.map((id) => {
+        const item = pickerById.get(id) ?? details[id];
+        const photo = details[id]?.photo?.src ?? storedPhotos.get(id);
+        const label = item
+          ? [item.year, item.make, item.model, item.trim].filter(Boolean).join(' ')
+          : storedEntries.get(id)?.label;
+        return { id, ...(label ? { label } : {}), ...(photo ? { photo } : {}) };
+      });
       window.sessionStorage.setItem('vision:compare-tray', JSON.stringify(entries));
     } catch {
       /* storage unavailable: the board still works for this page */

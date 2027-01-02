@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
+import { getAllVehiclesResult, type VehicleSummary } from '@/lib/catalog';
 import { listCatalogueFacets, listPartTypes } from '@/lib/api';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
@@ -148,7 +148,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
      raise the catalogue-unavailable banner over a live catalogue. */
   const [displayAnswer, vehiclesAnswer, facetsAnswer, partTypesAnswer] = await Promise.allSettled([
     displayState(),
-    getAllVehicles(),
+    getAllVehiclesResult(),
     listCatalogueFacets(),
     listPartTypes(),
   ]);
@@ -160,8 +160,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
      catalogue a visitor opens next. A row the API does not return is not on
      this page, and only this read failing is "catalogue unavailable". */
   const vehicles: VehicleSummary[] =
-    vehiclesAnswer.status === 'fulfilled' ? vehiclesAnswer.value : [];
+    vehiclesAnswer.status === 'fulfilled' ? vehiclesAnswer.value.items : [];
   const catalogueUnavailable = vehiclesAnswer.status === 'rejected';
+  /* The list walk stops at its cap, so past it the brand row and the featured
+     band are chosen from the first slice only. That is stated with the real
+     numbers below instead of letting the slice pass for the whole catalogue;
+     the hero counts are facets over every vehicle and are not capped. */
+  const catalogueCapped = vehiclesAnswer.status === 'fulfilled' && vehiclesAnswer.value.capped;
+  const catalogueTotal =
+    vehiclesAnswer.status === 'fulfilled' ? vehiclesAnswer.value.total : vehicles.length;
   /* The band's two counts are catalogue-wide, from the facets the API computes over
      every vehicle. Counting this page's list would print the fetch's own ceiling once
      the catalogue passed it, and the band would stop moving while the catalogue grew.
@@ -495,6 +502,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             }
           />
+        </section>
+      ) : null}
+
+      {catalogueCapped ? (
+        <section className="wrap">
+          <p className="sect-note" role="status">
+            {ui('catalogueCapped', { shown: vehicles.length, total: catalogueTotal })}
+          </p>
         </section>
       ) : null}
 

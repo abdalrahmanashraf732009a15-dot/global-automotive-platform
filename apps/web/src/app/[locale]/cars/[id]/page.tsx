@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { preload } from 'react-dom';
-import { getAllVehicles, getVehicleById, queryVehicles, type VehicleDetail } from '@/lib/catalog';
+import { getVehicleById, queryVehicles, type VehicleDetail } from '@/lib/catalog';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { FEATURES } from '@/lib/features';
@@ -85,7 +85,10 @@ const PRERENDERED_CARS = 12;
 export async function generateStaticParams() {
   let fromApi: string[] = [];
   try {
-    fromApi = (await getAllVehicles()).map((v) => v.id);
+    /* Only the prerendered slice is asked for: walking the whole catalogue
+       to keep twelve ids spent the list walk (and its cap) on rows this
+       function throws away. */
+    fromApi = (await queryVehicles({ take: PRERENDERED_CARS })).items.map((v) => v.id);
   } catch {
     fromApi = [];
   }

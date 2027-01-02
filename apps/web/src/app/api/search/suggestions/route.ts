@@ -15,10 +15,19 @@ import { listCatalogueFacets } from '@/lib/api';
 export async function GET() {
   try {
     const facets = await listCatalogueFacets();
+    const modelCountByMake = new Map<string, number>();
+    for (const model of facets.models ?? [])
+      if (typeof model?.makeSlug === 'string')
+        modelCountByMake.set(model.makeSlug, (modelCountByMake.get(model.makeSlug) ?? 0) + 1);
     const suggestions = [
       ...(facets.makes ?? [])
         .filter((make) => typeof make?.name === 'string' && make.name.trim())
-        .map((make) => ({ value: make.name, label: make.name, group: 'make' as const })),
+        .map((make) => ({
+          value: make.name,
+          label: make.name,
+          group: 'make' as const,
+          modelCount: modelCountByMake.get(make.slug) ?? 0,
+        })),
       ...(facets.models ?? [])
         .filter(
           (model) =>
@@ -31,6 +40,7 @@ export async function GET() {
           value: `${model.makeName} ${model.name}`,
           label: `${model.makeName} ${model.name}`,
           group: 'model' as const,
+          detail: model.makeName,
         })),
     ];
     return Response.json(

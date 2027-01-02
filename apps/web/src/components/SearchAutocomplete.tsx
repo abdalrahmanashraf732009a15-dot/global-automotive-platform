@@ -13,6 +13,11 @@ export interface SearchSuggestion {
      market with that market name instead of submitting the car form. */
   href?: string;
   keywords?: string;
+  /* One real sub-line under the name (the make a model belongs to, how many
+     models a make carries, the part group): never a price, never invented. */
+  detail?: string;
+  /* Lazy endpoint rows carry the count; the host's template words it. */
+  modelCount?: number;
 }
 
 /**
@@ -39,6 +44,9 @@ export function SearchAutocomplete({
   removeRecentLabel = '',
   keyboardHintsLabel = '',
   noSuggestionsLabel = '',
+  viewAllLabel = '',
+  viewAllHref = '',
+  makeDetailTemplate = '',
 }: {
   id: string;
   name?: string;
@@ -64,6 +72,9 @@ export function SearchAutocomplete({
   removeRecentLabel?: string;
   keyboardHintsLabel?: string;
   noSuggestionsLabel?: string;
+  viewAllLabel?: string;
+  viewAllHref?: string;
+  makeDetailTemplate?: string;
 }) {
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   /* Recent searches are scoped: a parts query («بوجيهات») must not surface
@@ -97,15 +108,23 @@ export function SearchAutocomplete({
         const body = (await res.json()) as { suggestions?: unknown };
         const rows = Array.isArray(body.suggestions) ? body.suggestions : [];
         setLazySuggestions(
-          rows.filter(
-            (row): row is SearchSuggestion =>
-              !!row &&
-              typeof row === 'object' &&
-              typeof (row as SearchSuggestion).value === 'string' &&
-              typeof (row as SearchSuggestion).label === 'string' &&
-              ((row as SearchSuggestion).group === 'make' ||
-                (row as SearchSuggestion).group === 'model'),
-          ),
+          rows
+            .filter(
+              (row): row is SearchSuggestion =>
+                !!row &&
+                typeof row === 'object' &&
+                typeof (row as SearchSuggestion).value === 'string' &&
+                typeof (row as SearchSuggestion).label === 'string' &&
+                ((row as SearchSuggestion).group === 'make' ||
+                  (row as SearchSuggestion).group === 'model'),
+            )
+            .map((row) => ({
+              value: row.value,
+              label: row.label,
+              group: row.group,
+              ...(typeof row.detail === 'string' ? { detail: row.detail } : {}),
+              ...(typeof row.modelCount === 'number' ? { modelCount: row.modelCount } : {}),
+            })),
         );
         setLazyState('loaded');
       })
@@ -203,7 +222,7 @@ export function SearchAutocomplete({
   const matches = useMemo(() => {
     const needle = foldSearchText(value);
     if (!needle)
-      return recent.map((entry) => ({
+      return recent.map((entry): SearchSuggestion => ({
         value: entry.value,
         label: entry.value,
         group: 'recent' as const,
@@ -242,7 +261,7 @@ export function SearchAutocomplete({
         return words.every((word) => haystack.includes(word));
       })
       .slice(0, 3)
-      .map((entry) => ({
+      .map((entry): SearchSuggestion => ({
         value: entry.value,
         label: entry.value,
         group: 'recent' as const,
@@ -394,25 +413,59 @@ export function SearchAutocomplete({
                         : recentLabel
                 }
               >
-                <span className="search-suggestion-heading" aria-hidden="true">
-                  {group === 'make'
-                    ? makeLabel
-                    : group === 'model'
-                      ? modelLabel
-                      : group === 'part'
-                        ? partLabel
-                        : recentLabel}
+                <span className="search-suggestion-heading">
+                  <span className="search-suggestion-heading-label" aria-hidden="true">
+                    <svg
+                      className="ico"
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      focusable="false"
+                    >
+                      {group === 'recent' ? (
+                        <path d="M4 12a8 8 0 1 1 2.3 5.6M4 12V7m0 5h5M12 8v4l3 2" />
+                      ) : group === 'part' ? (
+                        <path d="M12 3l2.2 4.6L19 9l-3.5 3.4.8 4.9L12 15l-4.3 2.3.8-4.9L5 9l4.8-1.4z" />
+                      ) : group === 'make' ? (
+                        <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" />
+                      ) : (
+                        <path d="M3 15l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5M4 15h16v4H4zM7 19v2M17 19v2" />
+                      )}
+                    </svg>
+                    {group === 'make'
+                      ? makeLabel
+                      : group === 'model'
+                        ? modelLabel
+                        : group === 'part'
+                          ? partLabel
+                          : recentLabel}
+                  </span>
+                  {group === 'recent' ? (
+                    <button
+                      type="button"
+                      className="search-suggestion-clear"
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={clearRecent}
+                    >
+                      {clearLabel}
+                    </button>
+                  ) : viewAllLabel && viewAllHref ? (
+                    <a
+                      className="search-suggestion-viewall"
+                      href={viewAllHref}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => window.location.assign(viewAllHref)}
+                    >
+                      {viewAllLabel}
+                      <span aria-hidden="true"> ‹</span>
+                    </a>
+                  ) : null}
                 </span>
-                {group === 'recent' ? (
-                  <button
-                    type="button"
-                    className="search-suggestion-clear"
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={clearRecent}
-                  >
-                    {clearLabel}
-                  </button>
-                ) : null}
                 {rows.map(({ suggestion, index }) => (
                   <span key={`${group}-${suggestion.value}`} className="search-suggestion-row">
                     <button
@@ -426,7 +479,44 @@ export function SearchAutocomplete({
                       onMouseEnter={() => setActive(index)}
                       onClick={() => choose(suggestion)}
                     >
-                      <span dir="auto">{suggestion.label}</span>
+                      <span className="search-suggestion-icon" aria-hidden="true">
+                        <svg
+                          className="ico"
+                          viewBox="0 0 24 24"
+                          width="16"
+                          height="16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          focusable="false"
+                        >
+                          {group === 'recent' ? (
+                            <path d="M4 12a8 8 0 1 1 2.3 5.6M4 12V7m0 5h5M12 8v4l3 2" />
+                          ) : group === 'part' ? (
+                            <circle cx="12" cy="12" r="3.2" />
+                          ) : (
+                            <path d="M3 15l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5M4 15h16v4H4zM7 19v2M17 19v2" />
+                          )}
+                          {group === 'part' ? (
+                            <path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" />
+                          ) : null}
+                        </svg>
+                      </span>
+                      <span className="search-suggestion-text">
+                        <span dir="auto">{suggestion.label}</span>
+                        {suggestion.detail ||
+                        (suggestion.modelCount != null && makeDetailTemplate) ? (
+                          <small dir="auto">
+                            {suggestion.detail ??
+                              makeDetailTemplate.replace('{count}', String(suggestion.modelCount))}
+                          </small>
+                        ) : null}
+                      </span>
+                      <span className="search-suggestion-chevron" aria-hidden="true">
+                        ‹
+                      </span>
                     </button>
                     {group === 'recent' && removeRecentLabel ? (
                       <button

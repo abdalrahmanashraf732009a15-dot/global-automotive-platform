@@ -82,7 +82,19 @@ export interface VehicleDetail extends VehicleSummary {
   }[];
   dimensions: Record<string, number | null> | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
-  media: unknown[];
+  /* Published, displayed, licence-approved gallery rows for this trim.
+     storageKey is the file key carPhoto resolves under the same display
+     gate as the primary image; a row whose file is not on disk resolves to
+     no picture rather than another car's. */
+  media: {
+    id: string;
+    viewType: string;
+    angle: string | null;
+    colorName: string | null;
+    altText: string | null;
+    storageKey?: string | null;
+    isPrimary: boolean;
+  }[];
 }
 const base = apiBase;
 

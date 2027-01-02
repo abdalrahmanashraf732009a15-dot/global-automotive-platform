@@ -122,6 +122,8 @@ type Messages = {
     searchLoading: string;
     searchClose: string;
     searchUnavailable: string;
+    searchViewAll: string;
+    searchMakeModels: string;
   };
   vision: {
     navParts: string;
@@ -277,6 +279,8 @@ export default async function LocaleLayout({
                     removeRecent: m.ui.removeRecentSearch,
                     hints: m.ui.searchKeyboardHints,
                     noSuggestions: m.ui.searchNoSuggestions,
+                    viewAll: m.ui.searchViewAll,
+                    makeModels: m.ui.searchMakeModels,
                   }}
                 />
                 {/* The accessible name must contain the visible text, or WCAG 2.5.3

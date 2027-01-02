@@ -90,6 +90,16 @@ test('the two four-wheel values keep different keys, and the same Arabic', () =>
   assert.equal(en(specLabel('drive', '4wd', 'en')), 'four-wheel drive');
 });
 
+test('gasoline and the closed gearbox values print their approved Arabic label', () => {
+  assert.equal(ar(specLabel('fuel', 'gasoline', 'ar')), 'بنزين');
+  assert.equal(ar(specLabel('fuel', 'Gasoline', 'ar')), 'بنزين');
+  assert.equal(ar(specLabel('transmission', 'manual', 'ar')), 'يدوي');
+  assert.equal(ar(specLabel('transmission', 'automatic', 'ar')), 'أوتوماتيك');
+  assert.equal(en(specLabel('transmission', 'manual', 'en')), 'manual');
+  assert.deepEqual(unlabelled('fuel', ['gasoline', 'petrol']), []);
+  assert.deepEqual(unlabelled('transmission', ['manual', 'automatic']), []);
+});
+
 test('the gearbox is printed exactly as the record states it', () => {
   const raw = '7 gears, automatic transmission DSG';
   const label = specLabel('transmission', raw, 'ar');

@@ -27,6 +27,8 @@ export interface HeaderSearchLabels {
   removeRecent: string;
   hints: string;
   noSuggestions: string;
+  viewAll: string;
+  makeModels: string;
 }
 
 /**
@@ -72,15 +74,23 @@ export function HeaderSearch({ locale, labels }: { locale: string; labels: Heade
           const body = (await res.json()) as { suggestions?: unknown };
           const rows = Array.isArray(body.suggestions) ? body.suggestions : [];
           setSuggestions(
-            rows.filter(
-              (row): row is SearchSuggestion =>
-                !!row &&
-                typeof row === 'object' &&
-                typeof (row as SearchSuggestion).value === 'string' &&
-                typeof (row as SearchSuggestion).label === 'string' &&
-                ((row as SearchSuggestion).group === 'make' ||
-                  (row as SearchSuggestion).group === 'model'),
-            ),
+            rows
+              .filter(
+                (row): row is SearchSuggestion =>
+                  !!row &&
+                  typeof row === 'object' &&
+                  typeof (row as SearchSuggestion).value === 'string' &&
+                  typeof (row as SearchSuggestion).label === 'string' &&
+                  ((row as SearchSuggestion).group === 'make' ||
+                    (row as SearchSuggestion).group === 'model'),
+              )
+              .map((row) => ({
+                value: row.value,
+                label: row.label,
+                group: row.group,
+                ...(typeof row.detail === 'string' ? { detail: row.detail } : {}),
+                ...(typeof row.modelCount === 'number' ? { modelCount: row.modelCount } : {}),
+              })),
           );
         })
         .catch((error: unknown) => {
@@ -194,6 +204,9 @@ export function HeaderSearch({ locale, labels }: { locale: string; labels: Heade
                 /* No false "no suggestions" while the list is still loading
                    or could not load: those states get their own line below. */
                 noSuggestionsLabel={suggestions && !failed ? labels.noSuggestions : ''}
+                viewAllLabel={labels.viewAll}
+                viewAllHref={`/${locale}/cars`}
+                makeDetailTemplate={labels.makeModels}
               />
             </label>
             <button className="btn primary header-search-submit" type="submit">

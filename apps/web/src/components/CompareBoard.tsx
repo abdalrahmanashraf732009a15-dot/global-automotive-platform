@@ -113,6 +113,13 @@ type Labels = {
   fields: { label: string; key: CompareKey }[];
   view: string;
   unavailable: string;
+  summary: string;
+  summaryBody: string;
+  summaryOne: string;
+  addSearch: string;
+  addNoMatch: string;
+  sharePrintNote: string;
+  viewCatalogue: string;
 };
 
 const MAX_CARS = MAX_COMPARE_CARS;
@@ -153,6 +160,77 @@ export type PopularPair = {
  *  "Highlight differences" marks the rows where the chosen cars disagree, and a
  *  numeric row carries the "best" mark on its highest value. A value the catalogue
  *  does not carry is printed as the unavailable text, never as a zero. */
+/** One empty slot: a search over the picker rows the board already holds,
+ *  so adding the fourth car is typing its name, not scrolling a catalogue-
+ *  long select. Choosing a row is the only action; no match says so. */
+function AddSlot({
+  slot,
+  rest,
+  pickerLabels,
+  labels,
+  showHint,
+  locale,
+  onAdd,
+}: {
+  slot: number;
+  rest: ComparePickerItem[];
+  pickerLabels: Map<string, string>;
+  labels: Labels;
+  showHint: boolean;
+  locale: string;
+  onAdd: (id: string) => void;
+}) {
+  const [query, setQuery] = useState('');
+  const needle = query.trim().toLowerCase();
+  const matches = needle
+    ? rest
+        .filter((item) => (pickerLabels.get(item.id) ?? '').toLowerCase().includes(needle))
+        .slice(0, 8)
+    : [];
+  return (
+    <li className="cmp-add">
+      <span className="cmp-add-mark" aria-hidden="true">
+        +
+      </span>
+      <b>{labels.add}</b>
+      {showHint ? <small>{labels.addHint}</small> : null}
+      {rest.length ? (
+        <>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={labels.addSearch}
+            aria-label={`${labels.add} ${slot + 1}: ${labels.addSearch}`}
+            dir="auto"
+          />
+          {needle ? (
+            matches.length ? (
+              <ul className="cmp-add-results">
+                {matches.map((item) => (
+                  <li key={item.id}>
+                    <button type="button" onClick={() => onAdd(item.id)}>
+                      <bdi>{pickerLabels.get(item.id)}</bdi>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="cmp-add-nomatch" role="status">
+                {labels.addNoMatch}
+              </p>
+            )
+          ) : null}
+        </>
+      ) : (
+        <Link className="btn ghost" href={`/${locale}/cars`}>
+          {labels.viewCatalogue}
+        </Link>
+      )}
+    </li>
+  );
+}
+
 export function CompareBoard({
   locale,
   picker,
@@ -562,6 +640,7 @@ export function CompareBoard({
           />
           <span>{labels.highlight}</span>
           <svg
+            className="ico"
             className="cmp-help"
             viewBox="0 0 16 16"
             width="16"
@@ -619,6 +698,11 @@ export function CompareBoard({
           </button>
         </div>
       </div>
+      {picked.length === 0 ? (
+        <p className="cmp-share-note" role="status">
+          {labels.sharePrintNote}
+        </p>
+      ) : null}
 
       {picked.length === 0 ? <p className="cmp-start">{labels.upTo}</p> : null}
 
@@ -679,6 +763,7 @@ export function CompareBoard({
               {c.bodyStyle ? (
                 <p className="vc-strip">
                   <svg
+                    className="ico"
                     className="vc-strip-icon"
                     viewBox="0 0 16 16"
                     width="16"
@@ -729,38 +814,18 @@ export function CompareBoard({
           );
         })}
 
-        {Array.from({ length: Math.min(3, Math.max(0, MAX_CARS - picked.length)) }).map(
-          (_, slot) => (
-            <li className="cmp-add" key={`slot-${slot}`}>
-              <span className="cmp-add-mark" aria-hidden="true">
-                +
-              </span>
-              <b>{labels.add}</b>
-              {picked.length > 0 ? <small>{labels.addHint}</small> : null}
-              {rest.length ? (
-                <select
-                  aria-label={`${labels.add} ${slot + 1}`}
-                  value=""
-                  onChange={(e) => {
-                    add(e.target.value);
-                    e.target.value = '';
-                  }}
-                >
-                  <option value="">{labels.add}</option>
-                  {rest.map((v) => (
-                    <option key={v.id} value={v.id}>
-                      {pickerLabels.get(v.id)}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <Link className="btn ghost" href={`/${locale}/cars`}>
-                  {labels.view}
-                </Link>
-              )}
-            </li>
-          ),
-        )}
+        {Array.from({ length: Math.max(0, MAX_CARS - picked.length) }).map((_, slot) => (
+          <AddSlot
+            key={`slot-${slot}`}
+            slot={slot}
+            rest={rest}
+            pickerLabels={pickerLabels}
+            labels={labels}
+            showHint={picked.length > 0}
+            locale={locale}
+            onAdd={add}
+          />
+        ))}
       </ul>
 
       {picked.length < 2 ? <p className="cmp-needtwo">{labels.needTwo}</p> : null}
@@ -835,6 +900,7 @@ export function CompareBoard({
                   <tr className="cmp-section">
                     <td colSpan={cars.length + 1}>
                       <svg
+                        className="ico"
                         className="cmp-section-icon"
                         viewBox="0 0 16 16"
                         width="16"
@@ -922,6 +988,46 @@ export function CompareBoard({
           </table>
         </div>
       )}
+
+      {picked.length > 0 ? (
+        <section className="cmp-summary" aria-labelledby="cmp-summary-title">
+          <span className="cmp-summary-icon" aria-hidden="true">
+            <svg
+              className="ico"
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              focusable="false"
+            >
+              <path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4l.7 4H9.3z" />
+            </svg>
+          </span>
+          <div>
+            <h2 id="cmp-summary-title">{labels.summary}</h2>
+            <p>
+              {(picked.length === 1 ? labels.summaryOne : labels.summaryBody)
+                .replace('{count}', String(picked.length))
+                .replace(
+                  '{names}',
+                  picked
+                    .map((id) => {
+                      const item = details[id] ?? pickerById.get(id);
+                      return item ? `${item.make} ${item.model}`.trim() : id;
+                    })
+                    .join(' · '),
+                )}
+            </p>
+          </div>
+          <Link className="btn cmp-summary-cta" href={`/${locale}/cars`}>
+            {labels.viewCatalogue}
+          </Link>
+        </section>
+      ) : null}
     </div>
   );
 }

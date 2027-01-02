@@ -56,6 +56,29 @@ export function VehicleCard({
   const bodyLtr = body?.ltr === true;
   return (
     <li className="vehcard">
+      {/* The heart is a real destination — the garage's saved/favorites tab —
+          never a decorative toggle with nothing behind it. */}
+      <Link
+        className="vc-heart"
+        href={`/${locale}/garage?tab=saved`}
+        aria-label={`${t('favorites')}: ${carName}`}
+      >
+        <svg
+          className="ico"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.7 12 20 12 20z" />
+        </svg>
+      </Link>
       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
         <VehiclePhoto
           assetId={ASSET_CARS}
@@ -72,6 +95,7 @@ export function VehicleCard({
       {bodyText ? (
         <p className="vc-strip">
           <svg
+            className="ico"
             className="vc-strip-icon"
             viewBox="0 0 16 16"
             width="16"
@@ -114,22 +138,26 @@ export function VehicleCard({
             150" and "8.4 s 0-100" came out as "s 0-100 8.4". A <bdi dir="ltr">
             keeps each chip in one left-to-right run and leaves the chip order to
             the page's own direction. */}
+        {/* Only figures the record carries: a row of dashes made every
+            undocumented card taller without saying anything. */}
         <ul className="vc-chips">
-          <li>
-            <bdi dir="ltr">{v.powerHp == null ? '—' : `${v.powerHp} ${ui('unitHp')}`}</bdi>
-          </li>
-          <li>
-            <bdi dir="ltr">
-              {v.zeroToHundred == null
-                ? '—'
-                : `${v.zeroToHundred} ${ui('unitSeconds')} ${ui('zeroToHundred')}`}
-            </bdi>
-          </li>
-          <li>
-            <bdi dir="ltr">
-              {v.displacementCc == null ? '—' : `${v.displacementCc} ${ui('unitCc')}`}
-            </bdi>
-          </li>
+          {v.powerHp != null ? (
+            <li>
+              <bdi dir="ltr">{`${v.powerHp} ${ui('unitHp')}`}</bdi>
+            </li>
+          ) : null}
+          {v.zeroToHundred != null ? (
+            <li>
+              <bdi dir="ltr">
+                {`${v.zeroToHundred} ${ui('unitSeconds')} ${ui('zeroToHundred')}`}
+              </bdi>
+            </li>
+          ) : null}
+          {v.displacementCc != null ? (
+            <li>
+              <bdi dir="ltr">{`${v.displacementCc} ${ui('unitCc')}`}</bdi>
+            </li>
+          ) : null}
           {fuel?.text ? (
             <li>
               <bdi>{fuel.ltr ? `\u2066${fuel.text}\u2069` : fuel.text}</bdi>

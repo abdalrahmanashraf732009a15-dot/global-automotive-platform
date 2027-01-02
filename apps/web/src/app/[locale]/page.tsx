@@ -194,6 +194,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             keywords: (type.synonyms ?? []).join(' '),
             group: 'part' as const,
             href: `/${locale}/parts?q=${encodeURIComponent(name)}`,
+            detail: ui('searchPart'),
           };
         })
       : [];
@@ -331,6 +332,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   removeRecentLabel={ui('removeRecentSearch')}
                   keyboardHintsLabel={ui('searchKeyboardHints')}
                   noSuggestionsLabel={ui('searchNoSuggestions')}
+                  viewAllLabel={ui('searchViewAll')}
+                  viewAllHref={`/${locale}/cars`}
+                  makeDetailTemplate={ui('searchMakeModels')}
                   partLabel={ui('searchPart')}
                 />
               </label>

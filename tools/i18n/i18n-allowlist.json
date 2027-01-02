@@ -56,6 +56,12 @@
       "reason": "The stage car's accessible name is the same VISION 3D brand lockup, identical in both locales."
     },
     {
+      "file": "apps/web/src/app/[locale]/cars/[id]/page.tsx",
+      "rule": "jsx-text",
+      "text": "3D",
+      "reason": "The 3D mark on the car page studio banner. The same token in both locales, a technology mark, not prose."
+    },
+    {
       "file": "apps/web/src/components/SiteFooter.tsx",
       "rule": "string-arabic",
       "text": "العربية",

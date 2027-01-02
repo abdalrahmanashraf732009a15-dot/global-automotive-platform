@@ -16,7 +16,7 @@
     "stage": "معاينة المرحلة 03 قيد التنفيذ. غير معتمدة."
   },
   "cars": {
-    "title": "استكشف السيارات",
+    "title": "كتالوج السيارات",
     "count": "⁦{count}⁩ تهيئة",
     "countZero": "لا تهيئات",
     "countOne": "تهيئة واحدة",
@@ -36,7 +36,7 @@
     "cats": {
       "all": "الكل",
       "sports": "سوبركارز",
-      "suv": "دفع رباعي",
+      "suv": "⁦SUV⁩",
       "electric": "كهربائية",
       "luxury": "فاخرة",
       "sporty": "رياضية",
@@ -59,7 +59,17 @@
     "compareNow": "قارن دلوقتي",
     "compareNeedTwo": "اختر سيارتين على الأقل لبدء المقارنة",
     "compareFull": "قارن حتى 4 سيارات",
-    "compareAddCar": "أضف سيارة"
+    "compareAddCar": "أضف سيارة",
+    "leadStats": "⁦{models}⁩ موديل و⁦{configs}⁩ تهيئة ببيانات موثقة بالمصادر حيث تكون مسجّلة.",
+    "statModels": "⁦{count}⁩ موديل",
+    "statConfigs": "⁦{count}⁩ تهيئة",
+    "statMakes": "⁦{count}⁩ ماركة",
+    "statResults": "⁦{count}⁩ نتيجة",
+    "browseMake": "تصفح حسب الماركة",
+    "browseBody": "تصفح حسب الفئة",
+    "makeModels": "⁦{count}⁩ موديل",
+    "favorites": "المفضلة في المرآب",
+    "quickSearch": "بحث سريع"
   },
   "search": {
     "title": "بحث متقدم",
@@ -130,7 +140,7 @@
     "illustrative": "الصور توضيحية بغرض العرض، وليست صورًا رسمية من المصنّع.",
     "crumbLabel": "مسار التنقل",
     "crumbHome": "الرئيسية",
-    "crumbCars": "استكشف السيارات",
+    "crumbCars": "كتالوج السيارات",
     "by": "من ⁦{make}⁩",
     "make": "الماركة",
     "model": "الطراز",
@@ -204,7 +214,21 @@
     "noDifferences": "لا توجد اختلافات موثّقة بين الفئات المعروضة.",
     "field": "البند",
     "featuresNone": "لا توجد تجهيزات موثّقة لهذا السجل بعد.",
-    "unitMm": "مم"
+    "unitMm": "مم",
+    "backResults": "العودة إلى النتائج",
+    "specsFull": "المواصفات الكاملة",
+    "specsFullNote": "جميع بيانات ⁦{car}⁩ منظمة حسب الفئة",
+    "enginePerformance": "المحرك والأداء",
+    "transmissionDrive": "ناقل الحركة والدفع",
+    "dimensionsWeight": "الأبعاد والأوزان",
+    "identityBody": "الهوية والهيكل",
+    "energy": "الطاقة والاستهلاك",
+    "studioBannerTitle": "استوديو ⁦VISION⁩ ثلاثي الأبعاد",
+    "studioBannerBody": "شاهد هيكلًا عامًا قريبًا من فئة السيارة وعدّل الألوان والتفاصيل في الاستوديو.",
+    "studioBannerCta": "افتح الاستوديو",
+    "galleryPhoto": "عرض الصورة ⁦{count}⁩",
+    "galleryCount": "⁦{count}⁩ صورة",
+    "similarView": "عرض التفاصيل"
   },
   "footer": {
     "note": "⁦VISION⁩ منصة سيارات: كتالوج واستوديو تعديل مرئي، والمصادر معروضة حيث تتوفر لدينا.",
@@ -2433,13 +2457,17 @@
     "share": "مشاركة",
     "shareCopied": "اتنسخ الرابط",
     "searchNoSuggestions": "لا توجد اقتراحات مطابقة — اضغط بحث للبحث الحر",
+    "spec_transmission_manual": "يدوي",
+    "spec_transmission_automatic": "أوتوماتيك",
+    "searchMakeModels": "⁦{count}⁩ موديل",
+    "searchViewAll": "عرض الكل",
     "searchLoading": "جارٍ تحميل الاقتراحات…",
     "searchClose": "إغلاق البحث",
     "searchUnavailable": "الاقتراحات غير متاحة الآن — يمكنك البحث الحر رغم ذلك.",
     "catalogueCapped": "صف العلامات والعربيات المميزة اللي تحت مختارين من أول ⁦{shown}⁩ عربية من ⁦{total}⁩ عربية في الكتالوج."
   },
   "compare": {
-    "title": "قارن السيارات",
+    "title": "مقارنة السيارات",
     "pick": "اختر السيارات",
     "selected": "⁦{count}⁩ سيارات مختارة",
     "highlight": "إبراز الفروقات",
@@ -2461,7 +2489,7 @@
     "detailsRetry": "إعادة المحاولة",
     "popular": "مقارنات مقترحة",
     "share": "مشاركة المقارنة",
-    "print": "تصدير المقارنة (⁦PDF⁩)",
+    "print": "طباعة / حفظ ⁦PDF⁩",
     "copied": "تم نسخ الرابط",
     "best": "الأفضل",
     "actions": "إجراءات",
@@ -2474,7 +2502,14 @@
     "highlightHint": "حدّد الصفوف التي تختلف فيها السيارات المختارة",
     "byMaker": "من ⁦{make}⁩،",
     "crumbHome": "الرئيسية",
-    "pickerCapped": "قائمة الاختيار بتعرض أول ⁦{shown}⁩ عربية من ⁦{total}⁩ عربية في الكتالوج."
+    "pickerCapped": "قائمة الاختيار بتعرض أول ⁦{shown}⁩ عربية من ⁦{total}⁩ عربية في الكتالوج.",
+    "summary": "الخلاصة",
+    "summaryBody": "⁦{count}⁩ سيارات في المقارنة: ⁦{names}⁩ — اختر الأنسب لاحتياجاتك بناءً على الأرقام أعلاه.",
+    "summaryOne": "سيارة واحدة في المقارنة: ⁦{names}⁩ — أضف سيارة تانية عشان تقارن الأرقام.",
+    "addSearch": "ابحث عن سيارة لإضافتها…",
+    "addNoMatch": "لا توجد سيارة تطابق هذا البحث.",
+    "sharePrintNote": "اختر سيارة على الأقل عشان تقدر تشارك المقارنة أو تطبعها.",
+    "viewCatalogue": "تصفح الكتالوج"
   },
   "studioDemo": {
     "example": "بيانات مثال",

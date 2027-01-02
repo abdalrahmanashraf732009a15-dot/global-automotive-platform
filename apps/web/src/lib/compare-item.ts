@@ -44,6 +44,7 @@ export function toCompareItem(
     electrification: specText('electrification', item.electrification),
     bodySubtype: specText('bodySubtype', item.bodySubtype),
     drivetrain: specText('drive', item.drivetrain),
+    transmission: specText('transmission', item.transmission),
     photo: item.photo ?? vehiclePhoto(item, display),
   };
   return Object.fromEntries(

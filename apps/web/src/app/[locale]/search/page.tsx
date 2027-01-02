@@ -374,6 +374,9 @@ export default async function Search({
             removeRecentLabel={ui('removeRecentSearch')}
             keyboardHintsLabel={ui('searchKeyboardHints')}
             noSuggestionsLabel={ui('searchNoSuggestions')}
+            viewAllLabel={ui('searchViewAll')}
+            viewAllHref={`/${locale}/cars`}
+            makeDetailTemplate={ui('searchMakeModels')}
           />
         </label>
         <label className="secbar-field">

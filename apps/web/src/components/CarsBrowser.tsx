@@ -269,6 +269,47 @@ export function CarsBrowser({
         ]
       : makeModels;
 
+  /* Brand strip and body tiles, from the facets the page already loaded:
+     makes ranked by how many of their models the catalogue carries, body
+     values the filter itself can answer. Text tiles only — no invented
+     logos and no category photograph of a car that is not that category. */
+  const modelCountByMake = new Map<string, number>();
+  for (const model of facets.models)
+    modelCountByMake.set(model.makeSlug, (modelCountByMake.get(model.makeSlug) ?? 0) + 1);
+  const stripMakes = [...makes]
+    .sort(
+      (a, b) =>
+        (modelCountByMake.get(b.slug) ?? 0) - (modelCountByMake.get(a.slug) ?? 0) ||
+        a.name.localeCompare(b.name),
+    )
+    .slice(0, 9);
+  const bodyTiles = (facets.bodies.length ? facets.bodies : [...BODY_CHIP_KEYS]).slice(0, 6);
+  /* Quick chips name cars the catalogue really carries: the reference's
+     examples when they exist here, otherwise the first models of the
+     widest makes. SUV/electric are the category filter's own values. */
+  const quickModels = (() => {
+    const wanted = ['BMW M4', 'Tesla Model 3', 'Toyota Land Cruiser'];
+    const found = wanted
+      .map((name) =>
+        facets.models.find(
+          (model) => `${model.makeName} ${model.name}`.toLowerCase() === name.toLowerCase(),
+        ),
+      )
+      .filter(Boolean) as typeof facets.models;
+    if (found.length >= 2) return found.slice(0, 3);
+    const seen = new Set<string>();
+    const picked: typeof facets.models = [];
+    for (const make of stripMakes) {
+      const model = facets.models.find((m) => m.makeSlug === make.slug);
+      if (model && !seen.has(model.makeSlug)) {
+        seen.add(model.makeSlug);
+        picked.push(model);
+      }
+      if (picked.length >= 3) break;
+    }
+    return picked;
+  })();
+
   return (
     <>
       <div className="cat-top">
@@ -299,13 +340,19 @@ export function CarsBrowser({
                   value: make.name,
                   label: make.name,
                   group: 'make' as const,
+                  detail: t('makeModels', {
+                    count: facets.models.filter((model) => model.makeSlug === make.slug).length,
+                  }),
                 })),
                 ...facets.models.map((model) => ({
                   value: `${model.makeName} ${model.name}`,
                   label: `${model.makeName} ${model.name}`,
                   group: 'model' as const,
+                  detail: model.makeName,
                 })),
               ]}
+              viewAllLabel={ui('searchViewAll')}
+              viewAllHref={`/${locale}/cars`}
               makeLabel={ui('searchMake')}
               modelLabel={ui('searchModel')}
               recentLabel={ui('recentSearches')}
@@ -345,6 +392,105 @@ export function CarsBrowser({
           </label>
         </div>
       </div>
+
+      <nav className="cat-quick" aria-label={t('quickSearch')}>
+        {quickModels.map((model) => (
+          <Link
+            key={`${model.makeSlug}:${model.slug}`}
+            href={catalogueHref(
+              locale,
+              withFilter(filters, { q: `${model.makeName} ${model.name}`, make: '', model: '' }),
+            )}
+          >
+            <bdi>
+              {model.makeName} {model.name}
+            </bdi>
+          </Link>
+        ))}
+        <Link
+          href={catalogueHref(locale, withFilter(filters, { category: 'suv' }))}
+          aria-current={filters.category === 'suv' ? 'page' : undefined}
+        >
+          <bdi>{t('cats.suv')}</bdi>
+        </Link>
+        <Link
+          href={catalogueHref(locale, withFilter(filters, { category: 'electric' }))}
+          aria-current={filters.category === 'electric' ? 'page' : undefined}
+        >
+          {t('cats.electric')}
+        </Link>
+      </nav>
+
+      {stripMakes.length ? (
+        <section className="cat-strip" aria-labelledby="cat-strip-makes">
+          <div className="cat-strip-head">
+            <h2 id="cat-strip-makes">{t('browseMake')}</h2>
+            <Link href={`/${locale}/cars#cat-filters`}>{ui('searchViewAll')}</Link>
+          </div>
+          <ul className="cat-brand-tiles">
+            {stripMakes.map((make) => (
+              <li key={make.slug}>
+                <Link
+                  href={catalogueHref(
+                    locale,
+                    withFilter(filters, {
+                      make: filters.make === make.slug ? '' : make.slug,
+                      model: '',
+                    }),
+                  )}
+                  aria-current={filters.make === make.slug ? 'true' : undefined}
+                  className={filters.make === make.slug ? 'on' : undefined}
+                >
+                  <b dir="auto">{make.name}</b>
+                  <small>{t('makeModels', { count: modelCountByMake.get(make.slug) ?? 0 })}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {bodyTiles.length ? (
+        <section className="cat-strip" aria-labelledby="cat-strip-bodies">
+          <div className="cat-strip-head">
+            <h2 id="cat-strip-bodies">{t('browseBody')}</h2>
+            <Link href={`/${locale}/cars#cat-filters`}>{ui('searchViewAll')}</Link>
+          </div>
+          <ul className="cat-body-tiles">
+            {bodyTiles.map((body) => (
+              <li key={body}>
+                <Link
+                  href={catalogueHref(
+                    locale,
+                    withFilter(filters, { bodyLike: toggle(filters.bodyLike, body) }),
+                  )}
+                  aria-current={chosen(filters.bodyLike, body) ? 'true' : undefined}
+                  className={chosen(filters.bodyLike, body) ? 'on' : undefined}
+                >
+                  <svg
+                    className="ico"
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 15l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5M4 15h16v4H4zM7 19v2M17 19v2" />
+                  </svg>
+                  <b>
+                    <bdi>{specText('body', body)}</bdi>
+                  </b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <div className={`cat${filtersOpen ? ' filters-open' : ''}`}>
         <button
@@ -543,7 +689,9 @@ export function CarsBrowser({
                       )}
                     >
                       <span className="cat-box" aria-hidden="true" />
-                      <span dir="ltr">{gear}</span>
+                      <span>
+                        <bdi>{specText('transmission', gear)}</bdi>
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -725,7 +873,7 @@ export function CarsBrowser({
                   key: `body-${v}`,
                   label: (BODY_CHIP_KEYS as readonly string[]).includes(v.toLowerCase())
                     ? bodyChipText(bodyChipLabel(v.toLowerCase() as BodyChipKey, ui))
-                    : v,
+                    : specText('body', v),
                   patch: { bodyLike: toggle(filters.bodyLike, v) },
                 })),
                 ...filters.fuelAny.map((v) => ({
@@ -735,7 +883,7 @@ export function CarsBrowser({
                 })),
                 ...filters.transmissionAny.map((v) => ({
                   key: `trans-${v}`,
-                  label: v,
+                  label: specText('transmission', v),
                   patch: { transmissionAny: toggle(filters.transmissionAny, v) },
                 })),
                 ...filters.drivetrainAny.map((v) => ({

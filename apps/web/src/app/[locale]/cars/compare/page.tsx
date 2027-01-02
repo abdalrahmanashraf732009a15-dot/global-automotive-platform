@@ -195,8 +195,30 @@ export default async function Compare({
         <span aria-hidden="true">/</span>
         <span>{t('title')}</span>
       </nav>
-      <h1>{t('title')}</h1>
-      <p className="page-lede">{t('lede')}</p>
+      <section className="cmp-hero">
+        <span className="cmp-hero-icon" aria-hidden="true">
+          <svg
+            className="ico"
+            viewBox="0 0 24 24"
+            width="30"
+            height="30"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            focusable="false"
+          >
+            <path d="M12 3v18M6 7l-3 6a3.5 3.5 0 0 0 6 0L6 7zM18 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6zM5 21h14M12 3H6m6 0h6" />
+          </svg>
+        </span>
+        <div>
+          <h1>{t('title')}</h1>
+          <p className="page-lede">
+            {t('upTo')} — {t('lede')}
+          </p>
+        </div>
+      </section>
       {catalogue.capped ? (
         /* The picker holds only the first slice of the catalogue (the
            list walk's cap): say how much of it is here instead of letting
@@ -262,6 +284,13 @@ export default async function Compare({
             },
             view: ui('viewDetails'),
             unavailable: ui('valueUnavailable'),
+            summary: t('summary'),
+            summaryBody: t.raw('summaryBody') as string,
+            summaryOne: t.raw('summaryOne') as string,
+            addSearch: t('addSearch'),
+            addNoMatch: t('addNoMatch'),
+            sharePrintNote: t('sharePrintNote'),
+            viewCatalogue: t('viewCatalogue'),
             fields: [
               { label: t2('engine'), key: 'engineName' },
               { label: t2('power'), key: 'powerHp' },

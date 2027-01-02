@@ -11,6 +11,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { facetsFromApi, type Facets } from '@/lib/facets';
 import {
   apiQueryFor,
+  hasActiveFilters,
   catalogueRetryHref,
   CATALOGUE_PAGE_SIZE,
   EMPTY_CATALOGUE_FILTERS,
@@ -123,15 +124,74 @@ export default async function Cars({
     unavailable = true;
     timedOut = error instanceof ApiTimeoutError;
   }
+  /* The title band's figures are the catalogue's own: models and makes from
+     the facets, configurations from the unfiltered total. Under a filter the
+     total is the result count, so the chip says results instead of dressing
+     a filtered number up as the whole catalogue. */
+  const filtered = hasActiveFilters(filters) || (make.asked && !make.resolved);
+  const statChips = unavailable
+    ? []
+    : ([
+        facets.models.length
+          ? { key: 'models', label: t('statModels', { count: facets.models.length }) }
+          : null,
+        {
+          key: 'configs',
+          label: filtered ? t('statResults', { count: total }) : t('statConfigs', { count: total }),
+        },
+        facets.makes.length
+          ? { key: 'makes', label: t('statMakes', { count: facets.makes.length }) }
+          : null,
+      ].filter(Boolean) as { key: string; label: string }[]);
   return (
     <PageShell>
-      <nav className="crumb" aria-label={t('title')}>
-        <Link href={`/${locale}`}>{t('crumbHome')}</Link>
-        <span aria-hidden="true">/</span>
-        <span>{t('title')}</span>
-      </nav>
-      <h1>{t('title')}</h1>
-      <p className="lead">{t('lead')}</p>
+      <section className="cat-hero">
+        <nav className="crumb" aria-label={t('title')}>
+          <Link href={`/${locale}`}>{t('crumbHome')}</Link>
+          <span aria-hidden="true">/</span>
+          <span>{t('title')}</span>
+        </nav>
+        <div className="cat-hero-row">
+          <div className="cat-hero-copy">
+            <h1>{t('title')}</h1>
+            <p className="lead">
+              {!unavailable && !filtered && facets.models.length
+                ? t('leadStats', { models: facets.models.length, configs: total })
+                : t('lead')}
+            </p>
+          </div>
+          {statChips.length ? (
+            <ul className="cat-stat-chips">
+              {statChips.map((chip) => (
+                <li key={chip.key}>
+                  <svg
+                    className="ico"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    {chip.key === 'makes' ? (
+                      <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4" />
+                    ) : chip.key === 'configs' ? (
+                      <path d="M4 7h16M4 12h16M4 17h10" />
+                    ) : (
+                      <path d="M3 15l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5M4 15h16v4H4zM7 19v2M17 19v2" />
+                    )}
+                  </svg>
+                  <bdi>{chip.label}</bdi>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </section>
       {unavailable ? (
         <StateBlock
           kind="unavailable"

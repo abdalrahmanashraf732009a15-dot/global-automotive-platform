@@ -9,6 +9,8 @@ import PageShell from '@/components/PageShell';
 import { FEATURES } from '@/lib/features';
 import { GarageGate } from '@/components/SurfaceGate';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
+import { CarGallery, type GalleryPhoto } from '@/components/CarGallery';
+import { ShareButton } from '@/components/ShareButton';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { garageAddHref } from '@/lib/garage-link';
 import { carPhoto } from '@/lib/car-photos';
@@ -136,6 +138,7 @@ type View = {
      the page actually draws. */
   body: string | null;
   fuel: string | null;
+  electrification: string | null;
   drivetrain: string | null;
   transmission: string | null;
   seats: number | null;
@@ -174,6 +177,10 @@ type View = {
   };
   specs: Record<string, unknown>;
   photo: ReturnType<typeof vehiclePhoto>;
+  /* Every approved gallery picture the record carries: media[] rows resolved
+     through the same file/display gate as the primary, deduplicated by file.
+     Empty when none resolve; the page then falls back to the single photo. */
+  photos: GalleryPhoto[];
   alt: string;
   /* The record's own verification status, read for the source badge: the badge
      prints only on a live record (lib/source-badge), so a retired one is told
@@ -214,6 +221,7 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     trim: clean(v.trim),
     body: clean(v.bodyStyle),
     fuel: clean(v.fuelType),
+    electrification: clean(v.electrification),
     drivetrain: clean(v.drivetrainName),
     transmission: clean(v.transmissionType),
     /* Seats, doors and top speed are the record's own figures (0041): null when
@@ -260,6 +268,20 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
        answer with a file they can name exactly, so a car never borrows another
        car's picture. */
     photo: vehiclePhoto(v, display) ?? carPhoto(v.imageKey ?? null, display),
+    photos: (() => {
+      const seen = new Set<string>();
+      const out: GalleryPhoto[] = [];
+      for (const row of v.media ?? []) {
+        const resolved = row.storageKey ? carPhoto(row.storageKey, display) : null;
+        if (!resolved || seen.has(resolved.src)) continue;
+        seen.add(resolved.src);
+        out.push({
+          photo: resolved,
+          alt: row.altText?.trim() ? row.altText : '',
+        });
+      }
+      return out;
+    })(),
     alt: carTitle({ year: v.year, make: v.make, model: v.model }),
     status: v.verificationStatus ?? null,
     /* The API cites each source with its own URL and retrieval date, so the list
@@ -363,31 +385,6 @@ export default async function Car({ params }: P) {
     ['year', t('year'), car.year == null ? '—' : String(car.year)],
     ['trim', t('trim'), car.trim ?? '—'],
   ] as [string, string, string][];
-
-  const perf = (
-    [
-      [t('engine'), car.engineName],
-      [t('engineLayout'), car.engineLayout],
-      [t('aspiration'), spec('aspiration', car.aspiration)],
-      [t('power'), car.powerHp == null ? null : `${car.powerHp} ${ui('unitHp')}`],
-      [t('powerKw'), car.powerKw == null ? null : String(car.powerKw)],
-      [t('maxRpm'), car.maxRpm == null ? null : String(car.maxRpm)],
-      [t('emissions'), car.emissions],
-      [t('torque'), car.torqueNm == null ? null : `${car.torqueNm} Nm`],
-      [t('displacement'), car.displacementCc == null ? null : String(car.displacementCc)],
-      [t('cylinders'), car.cylinders == null ? null : String(car.cylinders)],
-      [
-        ui('specZeroToHundred'),
-        car.zeroTo100 == null ? null : `${car.zeroTo100} ${ui('unitSeconds')}`,
-      ],
-      [t('topSpeed'), car.topSpeed == null ? null : `${car.topSpeed} ${ui('unitKm')}`],
-      [t('fuel'), spec('fuel', car.fuel)],
-      [t('drivetrain'), spec('drive', car.drivetrain)],
-      [t('transmission'), spec('transmission', car.transmission)],
-      [t('transmissionName'), car.transmissionName],
-      [t('gears'), car.gears == null ? null : String(car.gears)],
-    ] as [string, string | null][]
-  ).filter(([, value]) => value) as [string, string][];
 
   const dims = (
     [
@@ -505,6 +502,109 @@ export default async function Car({ params }: P) {
       ],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
+
+  /* The approved page groups the full specifications into category cards
+     (engine, transmission, dimensions, identity, equipment, energy) in a
+     three-column grid. Every row below is a figure already read above —
+     the grouping only decides which card it sits in, and a category with
+     no documented row is not drawn. */
+  const rowsOf = (pairs: [string, string | null][]) =>
+    pairs.filter(([, value]) => value) as [string, string][];
+  const specCards: { key: string; title: string; icon: string; rows: [string, string][] }[] = [
+    {
+      key: 'engine',
+      title: t('enginePerformance'),
+      icon: 'gearbox',
+      rows: rowsOf([
+        [t('engine'), car.engineName],
+        [t('engineLayout'), car.engineLayout],
+        [t('aspiration'), spec('aspiration', car.aspiration)],
+        [t('power'), car.powerHp == null ? null : `${car.powerHp} ${ui('unitHp')}`],
+        [t('powerKw'), car.powerKw == null ? null : String(car.powerKw)],
+        [t('torque'), car.torqueNm == null ? null : `${car.torqueNm} Nm`],
+        [t('displacement'), car.displacementCc == null ? null : String(car.displacementCc)],
+        [t('cylinders'), car.cylinders == null ? null : String(car.cylinders)],
+        [
+          ui('specZeroToHundred'),
+          car.zeroTo100 == null ? null : `${car.zeroTo100} ${ui('unitSeconds')}`,
+        ],
+        [t('topSpeed'), car.topSpeed == null ? null : `${car.topSpeed} ${ui('unitKm')}`],
+        [t('maxRpm'), car.maxRpm == null ? null : String(car.maxRpm)],
+        [t('emissions'), car.emissions],
+      ]),
+    },
+    {
+      key: 'drive',
+      title: t('transmissionDrive'),
+      icon: 'drive',
+      rows: rowsOf([
+        [t('transmission'), spec('transmission', car.transmission)],
+        [t('gears'), car.gears == null ? null : String(car.gears)],
+        [t('transmissionName'), car.transmissionName],
+        [t('drivetrain'), spec('drive', car.drivetrain)],
+        [t('fuel'), spec('fuel', car.fuel)],
+        [t('electrification'), spec('electrification', car.electrification)],
+      ]),
+    },
+    {
+      key: 'identity',
+      title: t('identityBody'),
+      icon: 'body',
+      rows: facts.map(([, label, value]) => [label, value] as [string, string]),
+    },
+    {
+      key: 'features',
+      title: t('features'),
+      icon: 'seats',
+      rows: features,
+    },
+    {
+      key: 'energy',
+      title: t('energy'),
+      icon: 'fuel',
+      rows: dims.filter(([label]) =>
+        [
+          t('consumption'),
+          t('electricRange'),
+          t('batteryGross'),
+          t('batteryUsable'),
+          t('hydrogenTank'),
+          t('hydrogenRange'),
+          t('octane'),
+          t('fuelTank'),
+        ].includes(label),
+      ),
+    },
+  ].filter((card) => card.rows.length > 0);
+
+  /* The four stat figures under the title, each with its icon, from the
+     record only: a figure the record does not carry is simply absent. */
+  const headStats = [
+    car.displacementCc != null
+      ? {
+          icon: 'fuel',
+          value: `${(car.displacementCc / 1000).toFixed(1)}L`,
+          label: t('engine'),
+        }
+      : spec('fuel', car.fuel)
+        ? { icon: 'fuel', value: spec('fuel', car.fuel) as string, label: t('fuel') }
+        : null,
+    car.powerHp != null
+      ? { icon: 'gearbox', value: `${car.powerHp} ${ui('unitHp')}`, label: t('power') }
+      : null,
+    car.gears != null
+      ? { icon: 'trim', value: String(car.gears), label: t('gears') }
+      : spec('transmission', car.transmission)
+        ? {
+            icon: 'trim',
+            value: spec('transmission', car.transmission) as string,
+            label: t('transmission'),
+          }
+        : null,
+    spec('drive', car.drivetrain)
+      ? { icon: 'drive', value: spec('drive', car.drivetrain) as string, label: t('drivetrain') }
+      : null,
+  ].filter(Boolean) as { icon: string; value: string; label: string }[];
 
   /* Trim siblings are catalogue records for the same make, model, year and
      body: the rail links to each record and the differences table below
@@ -678,106 +778,105 @@ export default async function Car({ params }: P) {
         }}
       />
 
-      <nav className="car-crumbs" aria-label={t('crumbLabel')}>
-        <Link href={`/${locale}`}>{t('crumbHome')}</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={`/${locale}/cars`}>{t('crumbCars')}</Link>
-        <span aria-hidden="true">/</span>
-        <bdi>{car.make}</bdi>
-        <span aria-hidden="true">/</span>
-        <bdi>
-          {car.model}
-          {car.year ? ` (${car.year})` : ''}
-        </bdi>
-      </nav>
-
-      <div className="car-head">
-        <h1>
+      <div className="car-toprow">
+        <Link className="car-back" href={`/${locale}/cars`}>
+          <span aria-hidden="true">‹</span> {t('backResults')}
+        </Link>
+        <nav className="car-crumbs" aria-label={t('crumbLabel')}>
+          <Link href={`/${locale}`}>{t('crumbHome')}</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/${locale}/cars`}>{t('crumbCars')}</Link>
+          <span aria-hidden="true">/</span>
+          <bdi>{car.make}</bdi>
+          <span aria-hidden="true">/</span>
           <bdi>
-            {car.make} {car.model}
+            {car.model}
+            {car.year ? ` (${car.year})` : ''}
           </bdi>
-          {car.year ? (
-            <>
-              {' '}
-              <span className="car-year" dir="ltr">
-                {car.year}
-              </span>
-            </>
-          ) : null}
-        </h1>
-        {bodyPill ? <span className="car-pill">{bodyPill}</span> : null}
-        {badge ? <span className="source-badge">{t(badge)}</span> : null}
+        </nav>
       </div>
-      <p className="car-sub">
-        {[t('by', { make: car.make }), spec('body', car.body), spec('fuel', car.fuel)]
-          .filter(Boolean)
-          .join(' · ')}
-      </p>
-
-      <nav className="car-sectionbar" aria-label={t('sectionNav')}>
-        <span className="car-sectionbar-thumb" aria-hidden="true">
-          <VehiclePhoto
-            assetId={ASSET_CARS}
-            displayed={isDisplayed(display, ASSET_CARS)}
-            photo={car.photo}
-            alt=""
-            make={car.make}
-            model={car.model}
-            missingLabel={t('galleryMissing')}
-          />
-        </span>
-        <b>
-          <bdi>
-            {car.make} {car.model}
-          </bdi>
-        </b>
-        <a href="#car-details">{t('details')}</a>
-        <a href="#car-features">{t('features')}</a>
-        <a href="#car-dimensions">{t('dimensions')}</a>
-        {siblingsAvailable ? <a href="#car-differences">{t('differences')}</a> : null}
-        {/* The similar section is drawn only when the catalogue holds a
-            similar car; its nav link follows the same rule, or it points at
-            an anchor that is not on the page. */}
-        {similar.length ? <a href="#car-similar">{t('similar')}</a> : null}
-      </nav>
 
       <div className="car-body">
-        <figure className="car-gallery" aria-label={t('galleryLabel')}>
-          <div className="car-gallery-thumbs" aria-hidden="true">
-            <span className="car-gallery-thumb" data-current="true">
-              <VehiclePhoto
-                assetId={ASSET_CARS}
-                displayed={isDisplayed(display, ASSET_CARS)}
-                photo={car.photo}
-                alt=""
-                make={car.make}
-                model={car.model}
-                missingLabel={t('galleryMissing')}
-              />
-            </span>
-          </div>
-          <div className="car-gallery-main">
-            <VehiclePhoto
-              assetId={ASSET_CARS}
-              displayed={isDisplayed(display, ASSET_CARS)}
-              photo={car.photo}
-              alt={car.alt}
-              make={car.make}
-              model={car.model}
-              missingLabel={t('galleryMissing')}
-              priority
-              /* The banner is 1fr of the page container beside a 401 px rail: about
-                 880 px at the widest layout, the full width on a phone. Stated so the
-                 browser picks the 840 or the 1680 file for the box it is drawn in. */
-              sizes="(min-width: 1200px) 880px, 100vw"
-            />
-          </div>
-          {car.photo ? (
-            <figcaption className="car-gallery-note">{t('illustrative')}</figcaption>
-          ) : null}
-        </figure>
+        <CarGallery
+          photos={
+            car.photos.length ? car.photos : car.photo ? [{ photo: car.photo, alt: car.alt }] : []
+          }
+          displayed={isDisplayed(display, ASSET_CARS)}
+          make={car.make}
+          model={car.model}
+          missingLabel={t('galleryMissing')}
+          fallbackAlt={car.alt}
+          galleryLabel={t('galleryLabel')}
+          photoLabelTemplate={t.raw('galleryPhoto') as string}
+          countLabel={t('galleryCount', { count: car.photos.length })}
+          illustrativeNote={car.photo || car.photos.length ? t('illustrative') : null}
+        />
 
         <aside className="car-rail" aria-label={t('railLabel')}>
+          <div className="car-badges">
+            <span className="car-pill car-pill-make">
+              <bdi>{car.make}</bdi>
+            </span>
+            {car.year ? (
+              <span className="car-pill" dir="ltr">
+                {car.year}
+              </span>
+            ) : null}
+            {bodyPill ? <span className="car-pill">{bodyPill}</span> : null}
+            {badge ? <span className="car-pill car-pill-source">✓ {t(badge)}</span> : null}
+          </div>
+          <div className="car-head">
+            <h1>
+              <bdi>
+                {car.make} {car.model}
+              </bdi>
+              {car.year ? (
+                <>
+                  {' '}
+                  <span className="car-year" dir="ltr">
+                    ({car.year})
+                  </span>
+                </>
+              ) : null}
+            </h1>
+          </div>
+          <p className="car-sub">
+            {[t('by', { make: car.make }), car.trim, spec('body', car.body), spec('fuel', car.fuel)]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+
+          {headStats.length ? (
+            <ul className="car-head-stats">
+              {headStats.map((stat) => (
+                <li key={stat.label}>
+                  <FactIcon name={stat.icon} />
+                  <b>
+                    <bdi>{stat.value}</bdi>
+                  </b>
+                  <span>{stat.label}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <div className="car-head-actions">
+            <Link className="btn ghost" href={compareHref(locale, [car.id])}>
+              {ui('carActionsCompare')}
+            </Link>
+            <Link
+              className="btn primary"
+              href={`/${locale}/studio?car=${studioModelForBody(car.body)}`}
+            >
+              {t('customize')}
+            </Link>
+            <ShareButton
+              title={car.alt}
+              labels={{ share: ui('share'), shareCopied: ui('shareCopied') }}
+            />
+          </div>
+          <p className="car-rail-line">{t('studioGenericNote')}</p>
+
           <h2 className="car-rail-title">{t('quickInfo')}</h2>
           {factGrid(
             [
@@ -819,35 +918,44 @@ export default async function Car({ params }: P) {
           <div className="car-actions">
             {/* The garage is a branch-review surface: while its flag is open
                 this leads to the garage search that saves the car to the
-                account (a garage row keys on a catalogue configuration, so
-                the add itself happens there); while closed it is shown
-                disabled with the reason, never a button that leads nowhere.
-                Compare and customize are real either way. */}
-            {/* Per-request state, not baked into this ISR page: a preview
-                build's open garage must not leak into production HTML. */}
+                account; while closed it is shown disabled with the reason,
+                never a button that leads nowhere. */}
             <GarageGate
               href={garageAddHref(locale, car)}
               label={t('addGarage')}
               openNote={t('garageOpenNote')}
               closedNote={t('garageNote')}
             />
-            <Link className="btn ghost" href={compareHref(locale, [car.id])}>
-              {t('compare')}
-            </Link>
-            <Link
-              className="btn cyan"
-              href={`/${locale}/studio?car=${studioModelForBody(car.body)}`}
-            >
-              {t('customize')}
-            </Link>
-            <p className="car-rail-line">{t('studioGenericNote')}</p>
           </div>
-
           <p className="car-rail-line">
             {FEATURES.DEALERS ? <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link> : null}
           </p>
         </aside>
       </div>
+
+      <nav className="car-sectionbar" aria-label={t('sectionNav')}>
+        <span className="car-sectionbar-thumb" aria-hidden="true">
+          <VehiclePhoto
+            assetId={ASSET_CARS}
+            displayed={isDisplayed(display, ASSET_CARS)}
+            photo={car.photo}
+            alt=""
+            make={car.make}
+            model={car.model}
+            missingLabel={t('galleryMissing')}
+          />
+        </span>
+        <b>
+          <bdi>
+            {car.make} {car.model}
+          </bdi>
+        </b>
+        <a href="#car-details">{t('details')}</a>
+        <a href="#car-features">{t('features')}</a>
+        <a href="#car-dimensions">{t('dimensions')}</a>
+        {siblingsAvailable ? <a href="#car-differences">{t('differences')}</a> : null}
+        {similar.length ? <a href="#car-similar">{t('similar')}</a> : null}
+      </nav>
 
       {tiles.length ? (
         <ul className="car-tiles" data-count={tiles.length}>
@@ -864,22 +972,92 @@ export default async function Car({ params }: P) {
       ) : null}
 
       <section className="car-section" id="car-details" aria-labelledby="car-details-title">
-        <h2 id="car-details-title">{t('details')}</h2>
-        {factGrid(
-          facts.map(([icon, l, v]) => [l, v as string, icon] as [string, string, string]),
-          true,
-        )}
-        <h3>{t('performance')}</h3>
-        {perf.length ? factGrid(perf, false) : <p className="car-none">{t('noFacts')}</p>}
-      </section>
-
-      <section className="car-section" id="car-features" aria-labelledby="car-features-title">
-        <h2 id="car-features-title">{t('features')}</h2>
-        {features.length ? (
-          factGrid(features, false)
+        <div className="car-section-head">
+          <h2 id="car-details-title">{t('specsFull')}</h2>
+          <p>{t('specsFullNote', { car: car.alt })}</p>
+        </div>
+        {specCards.length ? (
+          <div className="car-spec-grid">
+            {specCards.map((card) => (
+              <article
+                key={card.key}
+                className="car-spec-card"
+                id={card.key === 'features' ? 'car-features' : undefined}
+                aria-labelledby={`car-spec-${card.key}`}
+              >
+                <h3 id={`car-spec-${card.key}`}>
+                  <span className="car-spec-icon" aria-hidden="true">
+                    <FactIcon name={card.icon} />
+                  </span>
+                  {card.title}
+                </h3>
+                <dl className="car-spec-rows">
+                  {card.rows.map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>
+                        <bdi>{value}</bdi>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+            {/* Dimensions & weight sits in the same grid; its figures are the
+                blueprint's own plus the remaining documented dimension rows. */}
+            <article className="car-spec-card" aria-labelledby="car-spec-dimensions">
+              <h3 id="car-spec-dimensions">
+                <span className="car-spec-icon" aria-hidden="true">
+                  <FactIcon name="trim" />
+                </span>
+                {t('dimensionsWeight')}
+              </h3>
+              <dl className="car-spec-rows">
+                {blueprint.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>
+                      {value != null ? (
+                        <bdi dir="ltr">{`${value} ${t('unitMm')}`}</bdi>
+                      ) : (
+                        t('unknown')
+                      )}
+                    </dd>
+                  </div>
+                ))}
+                {dimensionFacts
+                  .filter(
+                    ([label]) =>
+                      ![
+                        t('consumption'),
+                        t('electricRange'),
+                        t('batteryGross'),
+                        t('batteryUsable'),
+                        t('hydrogenTank'),
+                        t('hydrogenRange'),
+                        t('octane'),
+                        t('fuelTank'),
+                      ].includes(label),
+                  )
+                  .map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>
+                        <bdi>{value}</bdi>
+                      </dd>
+                    </div>
+                  ))}
+              </dl>
+            </article>
+          </div>
         ) : (
-          <p className="car-none">{t('featuresNone')}</p>
+          <p className="car-none">{t('noFacts')}</p>
         )}
+        {!features.length ? (
+          <p className="car-none" id="car-features">
+            {t('featuresNone')}
+          </p>
+        ) : null}
       </section>
 
       <section className="car-section" id="car-dimensions" aria-labelledby="car-dimensions-title">
@@ -947,7 +1125,6 @@ export default async function Car({ params }: P) {
         ) : (
           <p className="car-none">{t('dimensionsUnavailable')}</p>
         )}
-        {dimensionFacts.length ? factGrid(dimensionFacts, false) : null}
       </section>
 
       {siblingsAvailable ? (
@@ -993,6 +1170,23 @@ export default async function Car({ params }: P) {
       {/* No "latest changes" section: no record carries a change history, so
           the section was permanently empty on every car. It returns only
           with a real data source behind it. */}
+      <section className="car-studio-banner" aria-labelledby="car-studio-banner-title">
+        <span className="car-studio-banner-mark" aria-hidden="true">
+          3D
+        </span>
+        <div>
+          <h2 id="car-studio-banner-title">{t('studioBannerTitle')}</h2>
+          <p>{t('studioBannerBody')}</p>
+          <p className="car-studio-banner-note">{t('studioGenericNote')}</p>
+        </div>
+        <Link
+          className="btn car-studio-banner-cta"
+          href={`/${locale}/studio?car=${studioModelForBody(car.body)}`}
+        >
+          {t('studioBannerCta')}
+        </Link>
+      </section>
+
       {similar.length ? (
         <section className="car-similar" id="car-similar" aria-labelledby="similar-title">
           <h2 id="similar-title">{t('similar')}</h2>
@@ -1028,6 +1222,7 @@ export default async function Car({ params }: P) {
                         .filter(Boolean)
                         .join(' · ')}
                     </span>
+                    <span className="car-sim-view">{t('similarView')}</span>
                   </span>
                 </Link>
               </li>

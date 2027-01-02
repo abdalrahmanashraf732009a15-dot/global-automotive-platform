@@ -273,6 +273,7 @@ export default async function PartsPage({
                   label: name,
                   keywords: [...(x.synonyms ?? []), x.nameAr, x.nameEn].join(' '),
                   group: 'part' as const,
+                  detail: ui('searchPart'),
                 };
               })}
               makeLabel={ui('searchMake')}
@@ -283,6 +284,9 @@ export default async function PartsPage({
               removeRecentLabel={ui('removeRecentSearch')}
               keyboardHintsLabel={ui('searchKeyboardHints')}
               noSuggestionsLabel={ui('searchNoSuggestions')}
+              viewAllLabel={ui('searchViewAll')}
+              viewAllHref={`/${locale}/parts`}
+              makeDetailTemplate={ui('searchMakeModels')}
               partLabel={ui('searchPart')}
             />
           </label>

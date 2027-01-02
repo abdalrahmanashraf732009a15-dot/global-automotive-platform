@@ -22,11 +22,13 @@
  *    isolated. It is returned as fixed text, and that message key is left alone.
  *  - a value outside the table has no key and no fixed text: the caller prints the
  *    record's own value, and `unlabelled()` still reports it.
- *  - the gearbox is not translated at all. `transmission` is free text in the record
- *    ("7 gears, automatic transmission DSG"), so the page prints that text exactly,
- *    inside an LTR isolation: no translation, no shortening, no inference. Turning it
- *    into a label means reading `transmission_type`, which is a separate task with
- *    real data.
+ *  - the gearbox free text is not translated. `transmission` can be a stated
+ *    description ("7 gears, automatic transmission DSG"), so the page prints
+ *    that text exactly, inside an LTR isolation: no translation, no shortening,
+ *    no inference. The two closed values the facets actually carry — "manual"
+ *    and "automatic" — are not descriptions, they are enum words, and they
+ *    print their approved label like every other enum here; anything longer
+ *    stays the record's own text.
  */
 
 export type SpecKind =
@@ -81,9 +83,14 @@ const SUV: SpecLabel = { text: 'SUV', ltr: true };
 
 const FUEL: Record<string, Keyed> = {
   petrol: { key: 'spec_fuel_petrol' },
+  /* The facets carry both spellings of the same fuel ("gasoline" in the
+     filter rail, "petrol" on the cards): one approved word for both. */
+  gasoline: { key: 'spec_fuel_petrol' },
   diesel: { key: 'spec_fuel_diesel' },
   hybrid: { key: 'spec_fuel_hybrid' },
   plug_in_hybrid: { key: 'spec_fuel_plug_in_hybrid' },
+  'plug-in hybrid': { key: 'spec_fuel_plug_in_hybrid' },
+  'plug in hybrid': { key: 'spec_fuel_plug_in_hybrid' },
   electric: { key: 'spec_fuel_electric' },
   hydrogen_fuel_cell: { key: 'spec_fuel_hydrogen_fuel_cell' },
 };
@@ -145,6 +152,11 @@ const BODY_SUBTYPE: Record<string, Keyed> = {
   crossover: { key: 'spec_body_subtype_crossover' },
 };
 
+const TRANSMISSION: Record<string, Keyed> = {
+  manual: { key: 'spec_transmission_manual' },
+  automatic: { key: 'spec_transmission_automatic' },
+};
+
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');
 
 /* Dataset sentinels for "no value recorded" are not values. Printing one
@@ -174,11 +186,14 @@ export function specLabel(
   const key = normalise(raw);
   if (MISSING_SENTINELS.has(key)) return null;
 
-  /* Free text from the record: printed exactly as stored, and always isolated. trim()
-     is used only to notice an empty value; the text itself is not trimmed, and the
-     isolation does not depend on the value looking Latin — the caller draws it inside
-     a bdi in every case. */
+  /* The closed gearbox values print their approved label; free text from the
+     record is printed exactly as stored, and always isolated. trim() is used
+     only to notice an empty value; the text itself is not trimmed, and the
+     isolation does not depend on the value looking Latin — the caller draws it
+     inside a bdi in every case. */
   if (kind === 'transmission') {
+    const closed = TRANSMISSION[key];
+    if (closed) return { key: closed.key, ltr: false };
     return raw.trim() === '' ? null : { text: raw, ltr: true };
   }
 
@@ -225,8 +240,24 @@ export function unlabelled(kind: SpecKind, values: Iterable<string | null | unde
                 ? new Set(Object.keys(ELECTRIFICATION))
                 : kind === 'bodySubtype'
                   ? new Set(Object.keys(BODY_SUBTYPE))
-                  : new Set<string>();
-  if (kind === 'transmission') return [];
+                  : kind === 'transmission'
+                    ? new Set(Object.keys(TRANSMISSION))
+                    : new Set<string>();
+  /* Free-text gearboxes are the record's own words, not unlabelled enums:
+     only a value that looks like a closed enum word and has no label is
+     reported, never a stated description. */
+  if (kind === 'transmission')
+    return [
+      ...new Set(
+        [...values].filter(
+          (v): v is string =>
+            !!v &&
+            /^[a-z][a-z_-]*$/.test(normalise(v)) &&
+            !known.has(normalise(v)) &&
+            !MISSING_SENTINELS.has(normalise(v)),
+        ),
+      ),
+    ];
   return [
     ...new Set(
       [...values].filter(

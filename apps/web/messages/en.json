@@ -16,7 +16,7 @@
     "stage": "Stage 03 preview in progress. Not approved."
   },
   "cars": {
-    "title": "Explore Cars",
+    "title": "Car Catalogue",
     "count": "{count} configurations",
     "countZero": "0 configurations",
     "countOne": "1 configuration",
@@ -59,7 +59,17 @@
     "compareNow": "Compare now",
     "compareNeedTwo": "Choose at least two cars to start comparing",
     "compareFull": "Compare up to 4 cars",
-    "compareAddCar": "Add a car"
+    "compareAddCar": "Add a car",
+    "leadStats": "{models} models and {configs} configurations, with source-backed data where recorded.",
+    "statModels": "{count} models",
+    "statConfigs": "{count} configurations",
+    "statMakes": "{count} makes",
+    "statResults": "{count} results",
+    "browseMake": "Browse by make",
+    "browseBody": "Browse by body type",
+    "makeModels": "{count} models",
+    "favorites": "Garage favorites",
+    "quickSearch": "Quick search"
   },
   "search": {
     "title": "Advanced search",
@@ -130,7 +140,7 @@
     "illustrative": "Images are illustrative renders, not official manufacturer photography.",
     "crumbLabel": "Breadcrumb",
     "crumbHome": "Home",
-    "crumbCars": "Explore Cars",
+    "crumbCars": "Car Catalogue",
     "by": "by {make}",
     "make": "Make",
     "model": "Model",
@@ -204,7 +214,21 @@
     "noDifferences": "No documented differences between the trims shown.",
     "field": "Field",
     "featuresNone": "No documented features for this record yet.",
-    "unitMm": "mm"
+    "unitMm": "mm",
+    "backResults": "Back to results",
+    "specsFull": "Full specifications",
+    "specsFullNote": "All {car} data, organised by category",
+    "enginePerformance": "Engine & performance",
+    "transmissionDrive": "Transmission & drive",
+    "dimensionsWeight": "Dimensions & weight",
+    "identityBody": "Identity & body",
+    "energy": "Energy & consumption",
+    "studioBannerTitle": "VISION 3D Studio",
+    "studioBannerBody": "See a generic body close to this car's class and adjust colours and details in the studio.",
+    "studioBannerCta": "Open the studio",
+    "galleryPhoto": "Show photo {count}",
+    "galleryCount": "{count} photos",
+    "similarView": "View details"
   },
   "footer": {
     "note": "VISION is a car platform: a catalogue and a visual modification studio, with sources shown where we have them.",
@@ -2440,13 +2464,17 @@
     "share": "Share",
     "shareCopied": "Link copied",
     "searchNoSuggestions": "No matching suggestions — press search for a free search",
+    "spec_transmission_manual": "manual",
+    "spec_transmission_automatic": "automatic",
+    "searchMakeModels": "{count} models",
+    "searchViewAll": "View all",
     "searchLoading": "Loading suggestions…",
     "searchClose": "Close search",
     "searchUnavailable": "Suggestions are unavailable right now — you can still search freely.",
     "catalogueCapped": "The brand row and featured cars below are chosen from the first {shown} of {total} cars in the catalogue."
   },
   "compare": {
-    "title": "Compare Vehicles",
+    "title": "Compare Cars",
     "pick": "Pick the cars",
     "selected": "{count} selected",
     "highlight": "Highlight Differences",
@@ -2468,7 +2496,7 @@
     "detailsRetry": "Retry",
     "popular": "Suggested comparisons",
     "share": "Share Comparison",
-    "print": "Export Comparison (PDF)",
+    "print": "Print / save PDF",
     "copied": "Link copied",
     "best": "Best",
     "actions": "Actions",
@@ -2481,7 +2509,14 @@
     "highlightHint": "Mark the rows where the selected vehicles differ",
     "byMaker": "By {make},",
     "crumbHome": "Home",
-    "pickerCapped": "The picker shows the first {shown} of {total} cars in the catalogue."
+    "pickerCapped": "The picker shows the first {shown} of {total} cars in the catalogue.",
+    "summary": "Summary",
+    "summaryBody": "{count} cars compared: {names} — pick the one that fits your needs from the figures above.",
+    "summaryOne": "One car in the comparison: {names} — add another to compare the figures.",
+    "addSearch": "Search for a car to add…",
+    "addNoMatch": "No car matches that search.",
+    "sharePrintNote": "Pick at least one car to share or print the comparison.",
+    "viewCatalogue": "Browse the catalogue"
   },
   "studioDemo": {
     "example": "Example data",

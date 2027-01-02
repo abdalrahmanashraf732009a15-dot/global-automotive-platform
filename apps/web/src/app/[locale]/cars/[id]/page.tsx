@@ -183,7 +183,24 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
   const engine = (v.engine ?? {}) as Record<string, unknown>;
   const dims = (v.dimensions ?? {}) as Record<string, unknown>;
   const num = (value: unknown) => (typeof value === 'number' ? value : null);
-  const str = (value: unknown) => (typeof value === 'string' && value.trim() !== '' ? value : null);
+  /* Dataset sentinels ("unknown", "not_recorded", ...) are not values: they
+     resolve to null so the page states «غير مسجّل» / "Not recorded" instead
+     of printing the raw sentinel word. */
+  const SENTINELS = new Set([
+    'unknown',
+    'not_recorded',
+    'not_stated',
+    'not_specified',
+    'n/a',
+    'null',
+  ]);
+  const str = (value: unknown) =>
+    typeof value === 'string' &&
+    value.trim() !== '' &&
+    !SENTINELS.has(value.trim().toLowerCase().replace(/\s+/g, '_'))
+      ? value
+      : null;
+  const clean = (value: string | null | undefined) => str(value);
   return {
     id: v.id,
     makeSlug: v.makeSlug,
@@ -191,11 +208,11 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     make: v.make,
     model: v.model,
     year: v.year ?? null,
-    trim: v.trim,
-    body: v.bodyStyle,
-    fuel: v.fuelType ?? null,
-    drivetrain: v.drivetrainName ?? null,
-    transmission: v.transmissionType ?? null,
+    trim: clean(v.trim),
+    body: clean(v.bodyStyle),
+    fuel: clean(v.fuelType),
+    drivetrain: clean(v.drivetrainName),
+    transmission: clean(v.transmissionType),
     /* Seats, doors and top speed are the record's own figures (0041): null when
        the record states none, and the page says so per field rather than
        dropping the row. */
@@ -211,15 +228,15 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     zeroTo100: v.acceleration0To100 ?? null,
     topSpeed: v.topSpeedKmh ?? null,
     weightKg: num(dims.curbWeightKg),
-    segment: v.segment ?? null,
-    engineName: v.engineName ?? str(engine.name),
+    segment: clean(v.segment),
+    engineName: clean(v.engineName) ?? str(engine.name),
     engineLayout: str(engine.layout),
     aspiration: str(engine.aspiration),
     powerKw: v.powerKw ?? num(engine.powerKw),
     maxRpm: num(engine.maxRpm),
     emissions: str(engine.emissionsStandard),
     gears: v.transmission?.gears ?? v.transmissionGears ?? null,
-    transmissionName: v.transmission?.name ?? null,
+    transmissionName: clean(v.transmission?.name),
     cargoL: num(dims.cargoVolumeL),
     fuelTankL: num(dims.fuelTankL),
     dims: {
@@ -523,7 +540,14 @@ export default async function Car({ params }: P) {
         },
       ];
   const diffValue = (value: string | number | null | undefined, unit = '') =>
-    value == null || value === '' ? t('unknown') : `${value}${unit}`;
+    value == null ||
+    value === '' ||
+    (typeof value === 'string' &&
+      ['unknown', 'not_recorded', 'not_stated', 'not_specified', 'n/a', 'null'].includes(
+        value.trim().toLowerCase().replace(/\s+/g, '_'),
+      ))
+      ? t('unknown')
+      : `${value}${unit}`;
   const diffFields: [string, (r: (typeof trimRows)[number]) => string][] = [
     [t('engine'), (r) => diffValue(r.engineName)],
     [t('displacement'), (r) => diffValue(r.displacementCc)],
@@ -552,15 +576,16 @@ export default async function Car({ params }: P) {
             ([, values]) =>
               new Set(values).size > 1 && values.some((value) => value !== t('unknown')),
           );
-  const blueprint = (
-    [
-      [t('length'), car.dims.lengthMm],
-      [t('wheelbase'), car.dims.wheelbaseMm],
-      [t('widthBody'), car.dims.widthBodyMm],
-      [t('height'), car.dims.heightMm],
-    ] as [string, number | null][]
-  ).filter(([, value]) => value != null) as [string, number][];
-  const blueprintMax = Math.max(1, ...blueprint.map(([, value]) => value));
+  /* All four blueprint figures are always stated: the documented value, or
+     «غير مسجّل» when the record has none. Nothing is invented to fill a line. */
+  const blueprint = [
+    [t('length'), car.dims.lengthMm],
+    [t('wheelbase'), car.dims.wheelbaseMm],
+    [t('widthBody'), car.dims.widthBodyMm],
+    [t('height'), car.dims.heightMm],
+  ] as [string, number | null][];
+  const blueprintMax = Math.max(1, ...blueprint.map(([, value]) => value ?? 0));
+  const hasBlueprint = blueprint.some(([, value]) => value != null);
   /* The blueprint already states length, wheelbase, width and height. The fact
      grid below it carries the remaining dimension-adjacent figures only, so the
      same documented number is not printed twice in one section. */
@@ -843,18 +868,66 @@ export default async function Car({ params }: P) {
 
       <section className="car-section" id="car-dimensions" aria-labelledby="car-dimensions-title">
         <h2 id="car-dimensions-title">{t('dimensions')}</h2>
-        {blueprint.length ? (
-          <div className="car-blueprint">
-            {blueprint.map(([label, value]) => (
-              <div key={label} className="car-blueprint-row">
-                <span>{label}</span>
-                <span className="car-blueprint-line" aria-hidden="true">
-                  <span style={{ width: `${Math.round((value / blueprintMax) * 100)}%` }} />
-                </span>
-                <b dir="ltr">{`${value} ${t('unitMm')}`}</b>
-              </div>
-            ))}
-          </div>
+        {hasBlueprint ? (
+          <figure className="car-blueprint">
+            {/* Generic transparent blueprint outline with the interior visible,
+                as approved: an illustrative drawing, never a photograph or a
+                claim about this exact car's shape. Measurement lines carry the
+                documented figures beside it; a missing figure reads
+                «غير مسجّل» rather than an invented number. */}
+            <svg
+              className="car-blueprint-car"
+              viewBox="0 0 640 250"
+              width="640"
+              height="250"
+              role="img"
+              aria-label={t('blueprintNote')}
+            >
+              <path
+                className="bp-body"
+                d="M40 178 C38 158 52 146 92 140 L168 132 C206 96 248 74 310 72 L392 72 C446 74 486 104 522 130 L578 140 C604 145 614 156 612 178 L606 196 L540 196 A44 44 0 0 0 452 196 L212 196 A44 44 0 0 0 124 196 L48 196 Z"
+              />
+              <path
+                className="bp-glass"
+                d="M196 128 C228 98 262 84 308 82 L322 82 L322 128 Z M336 82 L390 82 C430 84 462 104 492 128 L336 128 Z"
+              />
+              <g className="bp-interior">
+                <path d="M238 128 L238 104 Q238 96 248 96 L262 96 Q272 96 272 106 L272 128 M232 128 L286 128" />
+                <path d="M392 128 L392 104 Q392 96 402 96 L416 96 Q426 96 426 106 L426 128 M386 128 L440 128" />
+                <circle cx="300" cy="116" r="13" />
+                <path d="M300 116 L322 128 M150 150 L520 150" />
+              </g>
+              <g className="bp-wheel">
+                <circle cx="168" cy="196" r="34" />
+                <circle cx="168" cy="196" r="15" />
+                <circle cx="496" cy="196" r="34" />
+                <circle cx="496" cy="196" r="15" />
+              </g>
+              <g className="bp-measure">
+                <path d="M40 238 L612 238 M40 232 L40 244 M612 232 L612 244" />
+                <path d="M168 218 L496 218 M168 212 L168 224 M496 212 L496 224" />
+                <path d="M628 72 L628 230 M622 72 L634 72 M622 230 L634 230" />
+              </g>
+            </svg>
+            <figcaption className="car-blueprint-rows">
+              {blueprint.map(([label, value]) => (
+                <div key={label} className="car-blueprint-row">
+                  <span>{label}</span>
+                  <span className="car-blueprint-line" aria-hidden="true">
+                    {value != null ? (
+                      <span style={{ width: `${Math.round((value / blueprintMax) * 100)}%` }} />
+                    ) : null}
+                  </span>
+                  {value != null ? (
+                    <b dir="ltr">{`${value} ${t('unitMm')}`}</b>
+                  ) : (
+                    <b>{t('unknown')}</b>
+                  )}
+                </div>
+              ))}
+              <p className="car-blueprint-note">{t('blueprintNote')}</p>
+            </figcaption>
+          </figure>
         ) : (
           <p className="car-none">{t('dimensionsUnavailable')}</p>
         )}

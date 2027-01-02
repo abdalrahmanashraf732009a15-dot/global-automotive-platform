@@ -7401,6 +7401,45 @@ body:has(.marketgrid) .sec {
   border-radius: var(--gap-radius-lg);
   background: color-mix(in srgb, var(--gap-accent-soft) 55%, transparent);
 }
+/* Compact transparent blueprint: generic outline, interior visible through
+   the body, measurement lines under/around it. Short by design. */
+.car-blueprint-car {
+  width: 100%;
+  max-height: 240px;
+}
+.car-blueprint-car .bp-body {
+  fill: color-mix(in srgb, var(--gap-accent) 14%, transparent);
+  stroke: var(--gap-accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.car-blueprint-car .bp-glass {
+  fill: color-mix(in srgb, var(--gap-accent) 8%, transparent);
+  stroke: var(--gap-accent);
+  stroke-width: 1.6;
+}
+.car-blueprint-car .bp-interior,
+.car-blueprint-car .bp-wheel {
+  fill: none;
+  stroke: color-mix(in srgb, var(--gap-navy-800) 65%, transparent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.car-blueprint-car .bp-measure {
+  fill: none;
+  stroke: var(--gap-accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+.car-blueprint-rows {
+  display: grid;
+  gap: 10px;
+}
+.car-blueprint-note {
+  margin: 0;
+  font-size: var(--gap-text-xs, 12px);
+  color: var(--gap-fg-dim);
+}
 .car-blueprint-row {
   display: grid;
   grid-template-columns: minmax(110px, 180px) minmax(0, 1fr) auto;

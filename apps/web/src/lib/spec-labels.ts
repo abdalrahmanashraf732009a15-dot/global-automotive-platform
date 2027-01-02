@@ -147,6 +147,22 @@ const BODY_SUBTYPE: Record<string, Keyed> = {
 
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');
 
+/* Dataset sentinels for "no value recorded" are not values. Printing one
+   verbatim showed visitors the raw word "unknown" (e.g. for the gearbox);
+   returning null lets each caller state its own localised missing state
+   («غير مسجّل» / "Not recorded") instead, without inventing a value. */
+const MISSING_SENTINELS = new Set([
+  'unknown',
+  'not_recorded',
+  'not recorded',
+  'not_stated',
+  'not stated',
+  'not_specified',
+  'not specified',
+  'n/a',
+  'null',
+]);
+
 export function specLabel(
   kind: SpecKind,
   raw: string | null | undefined,
@@ -156,6 +172,7 @@ export function specLabel(
 ): SpecLabel | null {
   if (raw == null || raw.trim() === '') return null;
   const key = normalise(raw);
+  if (MISSING_SENTINELS.has(key)) return null;
 
   /* Free text from the record: printed exactly as stored, and always isolated. trim()
      is used only to notice an empty value; the text itself is not trimmed, and the
@@ -210,7 +227,13 @@ export function unlabelled(kind: SpecKind, values: Iterable<string | null | unde
                   ? new Set(Object.keys(BODY_SUBTYPE))
                   : new Set<string>();
   if (kind === 'transmission') return [];
-  return [...new Set([...values].filter((v): v is string => !!v && !known.has(normalise(v))))];
+  return [
+    ...new Set(
+      [...values].filter(
+        (v): v is string => !!v && !known.has(normalise(v)) && !MISSING_SENTINELS.has(normalise(v)),
+      ),
+    ),
+  ];
 }
 
 /**

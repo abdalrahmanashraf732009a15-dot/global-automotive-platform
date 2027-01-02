@@ -224,3 +224,13 @@ test('electrification, body subtype and other_documented resolve, never raw', ()
   assert.deepEqual(unlabelled('electrification', ['mild_hybrid', 'none']), []);
   assert.deepEqual(unlabelled('bodySubtype', ['crossover']), []);
 });
+
+test('missing-value sentinels print nothing, so callers state the localised missing state', () => {
+  for (const raw of ['unknown', 'Unknown', ' UNKNOWN ', 'not_recorded', 'not_stated', 'n/a']) {
+    assert.equal(specLabel('transmission', raw, 'ar'), null, raw);
+    assert.equal(specLabel('transmission', raw, 'en'), null, raw);
+    assert.equal(specLabel('body', raw, 'ar'), null, raw);
+    assert.equal(specLabel('fuel', raw, 'en'), null, raw);
+  }
+  assert.deepEqual(unlabelled('body', ['unknown', 'targa']), ['targa']);
+});

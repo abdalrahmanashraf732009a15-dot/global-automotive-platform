@@ -79,7 +79,7 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
   return (
     <>
       <form
-        className="ws-filters"
+        className="ws-filters dl-filters"
         onSubmit={(e) => {
           e.preventDefault();
           setPage(1);
@@ -237,6 +237,9 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
               {visible.map((d) => (
                 <li key={d.id}>
                   <article className="ws-card">
+                    <div className="ws-card-media dl-card-media" aria-hidden="true">
+                      <span>{d.sourceName}</span>
+                    </div>
                     <div className="ws-card-body">
                       <p className="ws-card-badge">
                         {d.brand ? <span>{d.brand}</span> : null}

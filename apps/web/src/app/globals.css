@@ -17264,3 +17264,14 @@ body:has(.ws-filters) .vv-tab { min-width: 320px; min-height: 59px; justify-cont
   body:has(.ws-filters) .vv-hero h1 { font-size: 30px; }
   body:has(.ws-filters) .vv-hero-lead { font-size: 16px; }
 }
+
+/* Order38 batch20 dealers (demo preview): approved workshops/dealers
+   division — hero 54, centred tabs 320x59, filters rail 370x580,
+   results 987, 3-up cards 315, media slot 130, pill actions 40. */
+body:has(.dl-filters) .vv-demo-banner { margin: 0 0 14px; padding: 10px 16px; border-radius: 12px; font-size: 15px; }
+.dl-card-media { display: grid; place-items: center; background: linear-gradient(180deg,#dde4f1,#eaf3ff); color: #001745; font-size: 14px; font-weight: 700; }
+body:has(.dl-filters) .ws-card { overflow: hidden; }
+body:has(.dl-filters) .ws-card-badge { display: flex; gap: 8px; }
+@media (min-width: 1440px) {
+  body:has(.dl-filters) .vv-demo-banner { width: 1378px; margin-inline: -49px; }
+}

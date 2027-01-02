@@ -96,6 +96,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </nav>
 
       <PageHero title={t('title')} lead={t('lead')} />
+      <div className="vv-tabs" role="tablist" aria-label={t('title')}>
+        <span className="vv-tab is-on" role="tab" aria-selected="true">
+          {v('visualDealersTab')}
+          {demo ? ` · ${v('demoBadge')}` : ''}
+        </span>
+        <Link className="vv-tab" role="tab" aria-selected="false" href={`/${locale}/workshops`}>
+          {v('visualWorkshopsTab')}
+        </Link>
+      </div>
       {demo ? (
         <p className="vv-demo-banner" role="note">
           <strong>{v('demoBannerTitle')}</strong> — {v('demoBannerBody')}{' '}

@@ -168,18 +168,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     const facets = await listCatalogueFacets();
     heroCars = facets.models.length;
     heroBrands = facets.makes.length;
-    searchSuggestions = [
-      ...facets.makes.map((make) => ({
-        value: make.name,
-        label: make.name,
-        group: 'make' as const,
-      })),
-      ...facets.models.map((model) => ({
-        value: `${model.makeName} ${model.name}`,
-        label: `${model.makeName} ${model.name}`,
-        group: 'model' as const,
-      })),
-    ];
+    /* Make/model suggestions are not serialized into this page any more:
+       every make and model (plus a datalist copy of each) travelled in the
+       home HTML for a list most visitors never open. The combobox fetches
+       the header search's cached /api/search/suggestions on first focus;
+       only the parts group below, which that endpoint does not carry,
+       still travels inline. */
   } catch {
     catalogueUnavailable = true;
     heroCars = null;
@@ -316,6 +310,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   maxLength={64}
                   dir="auto"
                   suggestions={searchSuggestions}
+                  lazySuggestionsUrl="/api/search/suggestions"
                   makeLabel={ui('searchMake')}
                   modelLabel={ui('searchModel')}
                   recentLabel={ui('recentSearches')}

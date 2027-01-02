@@ -726,7 +726,10 @@ export default async function Car({ params }: P) {
         <a href="#car-features">{t('features')}</a>
         <a href="#car-dimensions">{t('dimensions')}</a>
         <a href="#car-differences">{t('differences')}</a>
-        <a href="#car-similar">{t('similar')}</a>
+        {/* The similar section is drawn only when the catalogue holds a
+            similar car; its nav link follows the same rule, or it points at
+            an anchor that is not on the page. */}
+        {similar.length ? <a href="#car-similar">{t('similar')}</a> : null}
       </nav>
 
       <div className="car-body">
@@ -968,11 +971,9 @@ export default async function Car({ params }: P) {
         )}
       </section>
 
-      <section className="car-section" aria-labelledby="car-latest-title">
-        <h2 id="car-latest-title">{t('latestChanges')}</h2>
-        <p className="car-none">{t('latestChangesNone')}</p>
-      </section>
-
+      {/* No "latest changes" section: no record carries a change history, so
+          the section was permanently empty on every car. It returns only
+          with a real data source behind it. */}
       {similar.length ? (
         <section className="car-similar" id="car-similar" aria-labelledby="similar-title">
           <h2 id="similar-title">{t('similar')}</h2>

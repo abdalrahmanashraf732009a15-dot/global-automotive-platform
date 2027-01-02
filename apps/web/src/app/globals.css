@@ -12246,3 +12246,52 @@ nav li a {
 .hero-search .hs-field select {
   min-height: 44px;
 }
+
+/* Batch 4 (master command): touch targets whose own selectors outrank the
+   batch-2 44px floor. The generic rules are `button:not([class*='studio'])`
+   (0,1,1), `select` (0,0,1) and a short list of link classes, so a two-class
+   rule like `.hero .btn` (0,2,0) or `.cat-years select` (0,1,1), and
+   button-styled links the generic list never named (.vehcard-cta, .vc-cta,
+   .gap-tab, the car section bar), still rendered 24-42px. Each selector below
+   matches or beats the rule it corrects and sits after it. Studio controls
+   keep their own sizing, as in batch 2. */
+.top-account .top-btn,
+.top .top-tools .top-btn[aria-disabled='true'],
+.top-tools .btn.primary.top-btn,
+.top .top-tools .btn.primary.top-btn,
+.hero .btn,
+.vehcard-cta,
+.vc-cta,
+.tabs .tab,
+.cartabs .tab,
+.admin-sidebar a,
+.gap-tab,
+.mappanel-head a,
+.cat-check2 a,
+.cat-check2 label,
+.cat-radio,
+.car-sectionbar a,
+.car-differences-link {
+  min-height: 44px;
+}
+.vehcard-cta,
+.vc-cta,
+.car-sectionbar a,
+.car-differences-link {
+  display: inline-flex;
+  align-items: center;
+}
+.vehcard-cta {
+  justify-content: center;
+}
+.car-trims a,
+.car-trims span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.admin-toolbar select,
+.admin-block select,
+.cat-years select {
+  min-height: 44px;
+}

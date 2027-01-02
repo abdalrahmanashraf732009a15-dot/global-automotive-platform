@@ -70,9 +70,16 @@ export default async function Compare({
     catalogueUnavailable = true;
     return [];
   });
+  /* The board is a client component, so every row below is serialized into
+     the page: the whole catalogue crosses to the browser in this prop. Null
+     fields and the card-only image/illustrative/widthMm are stripped here —
+     the board reads an absent field exactly as it read a null one — which
+     roughly halves the per-row payload while the picker can still offer
+     every car. Fetching a picked car's figures on demand would remove the
+     rest, but needs a compare-details endpoint and its own failure states. */
   const items = vehicles.map((v) => {
     const item = toCatalogueItem(v, display);
-    return {
+    const localized = {
       ...item,
       bodyStyle: specText('body', item.bodyStyle),
       segment: specText('segment', item.segment),
@@ -82,12 +89,21 @@ export default async function Compare({
       drivetrain: specText('drive', item.drivetrain),
       photo: item.photo ?? vehiclePhoto(item, display),
     };
+    return Object.fromEntries(
+      Object.entries(localized).filter(
+        ([key, value]) =>
+          value != null && key !== 'image' && key !== 'illustrative' && key !== 'widthMm',
+      ),
+    ) as typeof localized;
   });
 
   /* "Popular comparisons": pairs the catalogue really carries, taken in catalogue
      order from makes that have more than one model. No pair is invented, and a
      make with a single model contributes nothing. */
-  const popular: { a: (typeof items)[number]; b: (typeof items)[number] }[] = [];
+  const popular: {
+    a: { id: string; make: string; model: string };
+    b: { id: string; make: string; model: string };
+  }[] = [];
   const seenMake = new Set<string>();
   for (const a of items) {
     if (popular.length >= 4) break;
@@ -96,7 +112,11 @@ export default async function Compare({
     const b = items.find((i) => i.make === key && i.model !== a.model && i.id !== a.id);
     if (!b) continue;
     seenMake.add(key);
-    popular.push({ a, b });
+    /* Names and ids only: the full rows already travel in `items`. */
+    popular.push({
+      a: { id: a.id, make: a.make, model: a.model },
+      b: { id: b.id, make: b.make, model: b.model },
+    });
   }
 
   return (

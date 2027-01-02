@@ -114,6 +114,23 @@ type Labels = {
 
 const MAX_CARS = MAX_COMPARE_CARS;
 
+/** One catalogue row as the board needs it. The page strips every null field
+ *  (and the card-only image/illustrative/widthMm) before the row crosses to
+ *  the browser: the whole catalogue travels in this prop, so a key repeated
+ *  with a null value on thousands of rows is payload for nothing. An absent
+ *  field and a null field mean the same here — the record does not state it —
+ *  and every read below already treats both as unstated. */
+export type CompareItem = { id: string; make: string; model: string } & Partial<
+  Omit<CatalogueItem, 'id' | 'make' | 'model' | 'image' | 'illustrative' | 'widthMm'>
+>;
+
+/** A popular pair is only a chip that picks two cars by id; the full rows are
+ *  already in `items`, so the pair carries names and ids, not second copies. */
+export type PopularPair = {
+  a: { id: string; make: string; model: string };
+  b: { id: string; make: string; model: string };
+};
+
 /** Compare board, laid out like the reference screen: a card per chosen car with an
  *  empty slot to add one, then one table under it.
  *
@@ -130,14 +147,14 @@ export function CompareBoard({
   garageOpen = false,
 }: {
   locale: string;
-  items: CatalogueItem[];
+  items: CompareItem[];
   labels: Labels;
   /** Cars the address asked for (`?ids=`), already checked against the
    *  catalogue by the page: the car page's compare button lands here. */
   initialPicked?: string[];
   /** Pairs the catalogue really carries, drawn by the page. An empty list draws no
    *  "popular comparisons" strip rather than an invented pair. */
-  popular?: { a: CatalogueItem; b: CatalogueItem }[];
+  popular?: PopularPair[];
   /** Whether the record allows the studio renders (order 027). The page decides it
    *  from the database and hands the board the decision, never the record. */
   rendersDisplayed?: boolean;
@@ -208,7 +225,7 @@ export function CompareBoard({
   const [shareUrl, setShareUrl] = useState<string | null>(null);
 
   const cars = useMemo(
-    () => picked.map((id) => items.find((i) => i.id === id)).filter(Boolean) as CatalogueItem[],
+    () => picked.map((id) => items.find((i) => i.id === id)).filter(Boolean) as CompareItem[],
     [picked, items],
   );
   const rest = items.filter((i) => !picked.includes(i.id));
@@ -366,7 +383,7 @@ export function CompareBoard({
                 assetId={ASSET_VEHICLE_RENDERS}
                 displayed={rendersDisplayed}
                 photo={c.photo}
-                alt={`${c.year} ${c.make} ${c.model}`}
+                alt={[c.year, c.make, c.model].filter(Boolean).join(' ')}
                 make={c.make}
                 model={c.model}
                 missingLabel={labels.unavailable}

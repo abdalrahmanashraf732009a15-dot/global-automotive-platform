@@ -29,6 +29,7 @@ export function SearchAutocomplete({
   maxLength,
   dir,
   suggestions,
+  lazySuggestionsUrl,
   makeLabel,
   modelLabel,
   recentLabel,
@@ -46,6 +47,14 @@ export function SearchAutocomplete({
   maxLength?: number;
   dir?: 'auto' | 'ltr' | 'rtl';
   suggestions: SearchSuggestion[];
+  /* Make/model suggestions fetched once on first focus instead of travelling
+     in the page: the home page used to serialize every make and model (and a
+     datalist copy) into its HTML for a list most visitors never open. The
+     endpoint is the header search's own /api/search/suggestions. Inline
+     `suggestions` still carry the groups the endpoint does not know (parts).
+     Without JavaScript the form remains a plain free-text search; the
+     datalist fallback then holds only the inline groups. */
+  lazySuggestionsUrl?: string;
   makeLabel: string;
   modelLabel: string;
   recentLabel: string;
@@ -70,6 +79,41 @@ export function SearchAutocomplete({
      query over unfiltered results. */
   useEffect(() => setValue(defaultValue), [defaultValue]);
   const [open, setOpen] = useState(false);
+  const [lazySuggestions, setLazySuggestions] = useState<SearchSuggestion[]>([]);
+  const [lazyState, setLazyState] = useState<'idle' | 'loading' | 'loaded' | 'failed'>('idle');
+  const lazyAbortRef = useRef<AbortController | null>(null);
+  useEffect(() => () => lazyAbortRef.current?.abort(), []);
+  function loadLazySuggestions() {
+    if (!lazySuggestionsUrl || lazyState !== 'idle') return;
+    setLazyState('loading');
+    const controller = new AbortController();
+    lazyAbortRef.current = controller;
+    fetch(lazySuggestionsUrl, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        const body = (await res.json()) as { suggestions?: unknown };
+        const rows = Array.isArray(body.suggestions) ? body.suggestions : [];
+        setLazySuggestions(
+          rows.filter(
+            (row): row is SearchSuggestion =>
+              !!row &&
+              typeof row === 'object' &&
+              typeof (row as SearchSuggestion).value === 'string' &&
+              typeof (row as SearchSuggestion).label === 'string' &&
+              ((row as SearchSuggestion).group === 'make' ||
+                (row as SearchSuggestion).group === 'model'),
+          ),
+        );
+        setLazyState('loaded');
+      })
+      .catch((error: unknown) => {
+        /* A failed load invents nothing: inline groups and free text keep
+           working, and no "no suggestions" claim is made for a list that
+           never arrived. */
+        if (error instanceof Error && error.name === 'AbortError') return;
+        setLazyState('failed');
+      });
+  }
   const [active, setActive] = useState(-1);
   const [hydrated, setHydrated] = useState(false);
   /* Design 11 recent searches: local only, the visitor's own past queries,
@@ -160,7 +204,7 @@ export function SearchAutocomplete({
         href: entry.href,
       }));
     const words = needle.split(' ').filter(Boolean);
-    const ranked = suggestions
+    const ranked = [...lazySuggestions, ...suggestions]
       .map((suggestion, index) => {
         const haystack = foldSearchText(
           `${suggestion.value} ${suggestion.label} ${suggestion.keywords ?? ''}`,
@@ -199,13 +243,20 @@ export function SearchAutocomplete({
         href: entry.href,
       }));
     return [...recentMatches, ...makes, ...models, ...parts];
-  }, [suggestions, value, recent]);
+  }, [lazySuggestions, suggestions, value, recent]);
 
   const visible = open && matches.length > 0;
   /* Typing with no match used to close the list silently, leaving the
      visitor unsure whether search worked at all (design 11). */
   const showNoSuggestions =
-    open && hydrated && value.trim().length > 0 && !matches.length && !!noSuggestionsLabel;
+    open &&
+    hydrated &&
+    value.trim().length > 0 &&
+    !matches.length &&
+    !!noSuggestionsLabel &&
+    /* Not while the lazy list is still on its way, and not if it failed:
+       "no suggestions" would be a claim about a list we have not seen. */
+    (!lazySuggestionsUrl || lazyState === 'loaded');
 
   function choose(suggestion: SearchSuggestion) {
     remember(suggestion.value, suggestion.href);
@@ -246,8 +297,12 @@ export function SearchAutocomplete({
           setValue(event.target.value);
           setOpen(true);
           setActive(-1);
+          loadLazySuggestions();
         }}
-        onFocus={() => setOpen(true)}
+        onFocus={() => {
+          setOpen(true);
+          loadLazySuggestions();
+        }}
         onBlur={(event) => {
           /* Tabbing to the clear/recent-remove buttons inside the
              component must not close the list before they can be used. */

@@ -38,7 +38,10 @@ test('the browser counts only approved rows, whatever it is handed', () => {
 
 test('the page hands the browser approved rows only', () => {
   const page = read('../src/app/[locale]/dealers/page.tsx');
-  assert.match(page, /<DealersBrowser dealers=\{APPROVED_DEALERS\} \/>/);
+  assert.match(page, /: APPROVED_DEALERS/);
+  /* Demo rows are constructed in demo mode only, never from the
+     collected records. */
+  assert.match(page, /demoPreviewEnabled/);
   assert.doesNotMatch(page, /dealers=\{DEALERS\}/);
 });
 

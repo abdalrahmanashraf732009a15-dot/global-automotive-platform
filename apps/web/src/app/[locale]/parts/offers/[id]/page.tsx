@@ -12,6 +12,7 @@ import { photoDisplayUrl } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
 import { telHref, whatsappHref } from '@/lib/phone';
 import { formatValidDate, validDate } from '@/lib/offer-date';
+import { demoOfferById, demoPreviewEnabled } from '@/lib/demo-preview';
 
 export async function generateMetadata({
   params,
@@ -46,6 +47,31 @@ export default async function PartOfferPage({
   const states = await getTranslations({ locale, namespace: 'states' });
   const nav = await getTranslations({ locale, namespace: 'nav' });
   const ui = await getTranslations({ locale, namespace: 'ui' });
+  const demoOffer = demoPreviewEnabled() ? demoOfferById(id) : null;
+  if (demoOffer) {
+    const v = await getTranslations({ locale, namespace: 'vision' });
+    const typeName = v(`demoPartTypes.${demoOffer.typeCode}` as never);
+    return (
+      <PageShell>
+        <p className="vv-demo-banner" role="note">
+          <strong>{v('demoBannerTitle')}</strong> — {v('demoBannerBody')}
+        </p>
+        <span className="vv-demo-badge">{v('demoBadge')}</span>
+        <h1>{v('demoOfferName', { type: typeName, n: demoOffer.variant })}</h1>
+        <p>
+          {v('demoManufacturer')} · {demoOffer.carBrand} {demoOffer.carModel} {demoOffer.yearFrom}–
+          {demoOffer.yearTo} · {v(demoOffer.cityKey as never)} · {t('quantity')}:{' '}
+          {demoOffer.quantity} · {demoOffer.condition === 'used' ? t('used') : t('new')}
+        </p>
+        <p>
+          <Link href={`/${locale}/parts/dealers/demo-dealer-${demoOffer.dealerIndex}`}>
+            {v('demoDealerName', { n: demoOffer.dealerIndex })}
+          </Link>{' '}
+          · <Link href={`/${locale}/parts?type=${demoOffer.typeCode}`}>{typeName}</Link>
+        </p>
+      </PageShell>
+    );
+  }
   let detail;
   try {
     detail = await getPartOffer(id);

@@ -64,7 +64,8 @@ test('the flags are the order: store/dealers off, workshops/contact on unless ki
 
 test('the dealer page is locked behind its flag rather than deleted', () => {
   const page = read(join(SRC, 'app/[locale]/dealers/page.tsx'));
-  assert.match(page, /if \(!FEATURES\.DEALERS\) \{/);
+  assert.match(page, /if \(!FEATURES\.DEALERS && !demo\) \{/);
+  assert.match(page, /demoPreviewEnabled/);
   assert.match(page, /LockedSurface/);
   assert.doesNotMatch(page, /notFound\(\)/);
   // The page itself still exists, with the components and the records behind it.
@@ -74,7 +75,7 @@ test('the dealer page is locked behind its flag rather than deleted', () => {
 
 test('the market browser is locked, because the site publishes one market', () => {
   const page = read(join(SRC, 'app/[locale]/markets/page.tsx'));
-  assert.match(page, /if \(!FEATURES\.MARKETS\) \{/);
+  assert.match(page, /if \(!FEATURES\.MARKETS && !demoPreviewEnabled\(\)\) \{/);
   assert.match(page, /LockedSurface/);
   assert.doesNotMatch(page, /notFound\(\)/);
 });

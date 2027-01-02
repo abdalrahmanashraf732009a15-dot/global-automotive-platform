@@ -17,6 +17,12 @@ import {
 import { formatPriceAmount } from '@/lib/money';
 import { SearchAutocomplete } from '@/components/SearchAutocomplete';
 import { PageHero } from '@/components/ApprovedVisual';
+import {
+  DEMO_CITY_KEYS,
+  DEMO_PART_TYPE_CODES,
+  demoPreviewEnabled,
+  filterDemoOffers,
+} from '@/lib/demo-preview';
 
 /** One page of the list. The API's own ceiling is 24 for this route, and the page asks
  *  for exactly that so the pager's arithmetic matches what came back. */
@@ -149,28 +155,104 @@ export default async function PartsPage({
   const market = await getTranslations({ locale, namespace: 'partsMarket' });
   const v = await getTranslations({ locale, namespace: 'vision' });
   const ui = await getTranslations({ locale, namespace: 'ui' });
-  const searching = hasOfferSearch(filters);
+  const demo = demoPreviewEnabled();
+  const searching = demo || hasOfferSearch(filters);
+  const vOther = await getTranslations({
+    locale: locale === 'ar' ? 'en' : 'ar',
+    namespace: 'vision',
+  });
+  const demoTypeName = (code: string, loc: string) =>
+    loc === locale ? v(`demoPartTypes.${code}` as never) : vOther(`demoPartTypes.${code}` as never);
   const [partTypes, offersLoaded] = await Promise.all([
-    listPartTypes().catch(() => null),
-    searching
-      ? searchPartOffers({
-          q: q || undefined,
-          type: type || undefined,
-          carBrand: carBrand || undefined,
-          carModel: carModel || undefined,
-          year: year ? Number(year) : undefined,
-          city: city || undefined,
-          condition: condition || undefined,
-          take: 24,
-          skip: (offerPage - 1) * 24,
-        }).catch(() => null)
-      : Promise.resolve(null),
+    demo
+      ? Promise.resolve(
+          DEMO_PART_TYPE_CODES.map((code) => ({
+            code,
+            nameAr: demoTypeName(code, 'ar'),
+            nameEn: demoTypeName(code, 'en'),
+            synonyms: [] as string[],
+            guidedFields: [],
+          })),
+        )
+      : listPartTypes().catch(() => null),
+    demo
+      ? Promise.resolve(
+          (() => {
+            const cityNames = Object.fromEntries(DEMO_CITY_KEYS.map((k) => [k, v(k as never)]));
+            const typeNames = Object.fromEntries(
+              DEMO_PART_TYPE_CODES.map((code) => [
+                code,
+                [demoTypeName(code, 'ar'), demoTypeName(code, 'en')],
+              ]),
+            );
+            const matched = filterDemoOffers(
+              {
+                q: q || undefined,
+                type: type || undefined,
+                carBrand: carBrand || undefined,
+                carModel: carModel || undefined,
+                year: year ? Number(year) : undefined,
+                city: city || undefined,
+                condition: condition || undefined,
+              },
+              typeNames,
+              cityNames,
+            );
+            return {
+              total: matched.length,
+              take: 24,
+              skip: (offerPage - 1) * 24,
+              items: matched.slice((offerPage - 1) * 24, offerPage * 24).map((offer) => ({
+                id: offer.id,
+                condition: offer.condition,
+                quantity: offer.quantity,
+                price_amount: '',
+                currency_code: '',
+                city: v(offer.cityKey as never),
+                pickup_available: offer.pickup,
+                delivery_available: offer.delivery,
+                warranty: null,
+                completeness: 100,
+                expires_at: '',
+                part_type_code: offer.typeCode,
+                market_name: v('demoOfferName', {
+                  type: demoTypeName(offer.typeCode, locale),
+                  n: offer.variant,
+                }),
+                manufacturer: v('demoManufacturer'),
+                part_model: `${offer.carBrand} ${offer.carModel} ${offer.yearFrom}–${offer.yearTo}`,
+                manufacturer_number: null,
+                oem_number: null,
+                no_visible_number: true,
+                dealer_slug: `demo-dealer-${offer.dealerIndex}`,
+                dealer_name: v('demoDealerName', { n: offer.dealerIndex }),
+                exact_number_match: false,
+                trustLevel: 'none' as const,
+                photo_count: '0',
+                unreviewed_fitment_count: '0',
+              })),
+            };
+          })(),
+        )
+      : searching
+        ? searchPartOffers({
+            q: q || undefined,
+            type: type || undefined,
+            carBrand: carBrand || undefined,
+            carModel: carModel || undefined,
+            year: year ? Number(year) : undefined,
+            city: city || undefined,
+            condition: condition || undefined,
+            take: 24,
+            skip: (offerPage - 1) * 24,
+          }).catch(() => null)
+        : Promise.resolve(null),
   ]);
   /* An out-of-range page with real results is not «no offers»: recover
      the last page like the catalogue/search pages do. */
   let offers = offersLoaded;
   let effectiveOfferPage = offerPage;
-  if (offers && offers.items.length === 0 && offers.total > 0 && offerPage > 1) {
+  if (!demo && offers && offers.items.length === 0 && offers.total > 0 && offerPage > 1) {
     effectiveOfferPage = Math.max(1, Math.ceil(offers.total / 24));
     offers = await searchPartOffers({
       q: q || undefined,
@@ -245,6 +327,11 @@ export default async function PartsPage({
         }
       />
 
+      {demo ? (
+        <p className="vv-demo-banner" role="note">
+          <strong>{v('demoBannerTitle')}</strong> — {v('demoBannerBody')}
+        </p>
+      ) : null}
       <section className="vv-parts-search" aria-label={market('searchTitle')}>
         <h2>{market('searchTitle')}</h2>
         <p className="vv-search-lead">{market('searchLead')}</p>
@@ -399,7 +486,11 @@ export default async function PartsPage({
             <>
               <div className="vv-results-head">
                 <h2>{v('visualPartsResults')}</h2>
-                <p>{market('offersFound', { count: offers.total })}</p>
+                <p>
+                  {demo
+                    ? v('demoOffersFound', { count: offers.total })
+                    : market('offersFound', { count: offers.total })}
+                </p>
               </div>
               <ul className="vv-card-grid">
                 {offers.items.map((offer) => (
@@ -422,6 +513,7 @@ export default async function PartsPage({
                           <path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" />
                         </svg>
                       </span>
+                      {demo ? <span className="vv-demo-badge">{v('demoBadge')}</span> : null}
                       <h3>
                         <Link href={`/${locale}/parts/offers/${offer.id}`}>
                           {offer.market_name}
@@ -456,20 +548,27 @@ export default async function PartsPage({
                         {expirySegment(offer.expires_at, locale, (date) =>
                           market('expiresOn', { date }),
                         )}
-                        <strong>
-                          {formatPriceAmount(offer.price_amount, locale)}{' '}
-                          {offer.currency_code === 'EGP'
-                            ? market('currencyEgp')
-                            : offer.currency_code}
-                        </strong>{' '}
-                        · {market('completeness', { score: offer.completeness })} ·{' '}
-                        {offer.trustLevel === 'oem'
-                          ? market('trustOem')
-                          : offer.trustLevel === 'reviewed'
-                            ? market('trustReviewed')
-                            : offer.trustLevel === 'dealer_claim'
-                              ? market('trustDealerClaim')
-                              : market('noReviewedFitments')}
+                        {offer.price_amount ? (
+                          <>
+                            <strong>
+                              {formatPriceAmount(offer.price_amount, locale)}{' '}
+                              {offer.currency_code === 'EGP'
+                                ? market('currencyEgp')
+                                : offer.currency_code}
+                            </strong>{' '}
+                            ·{' '}
+                          </>
+                        ) : null}
+                        {market('completeness', { score: offer.completeness })} ·{' '}
+                        {demo
+                          ? v('demoBadge')
+                          : offer.trustLevel === 'oem'
+                            ? market('trustOem')
+                            : offer.trustLevel === 'reviewed'
+                              ? market('trustReviewed')
+                              : offer.trustLevel === 'dealer_claim'
+                                ? market('trustDealerClaim')
+                                : market('noReviewedFitments')}
                         {Number(offer.unreviewed_fitment_count ?? 0) > 0
                           ? ` · ${market('unreviewedFitmentsShort')}`
                           : ''}

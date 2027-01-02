@@ -7,6 +7,12 @@ import { DealerFlow } from '@/components/DealerFlow';
 import { APPROVED_DEALERS } from '@/lib/dealers';
 import { FEATURES } from '@/lib/features';
 import { LockedSurface, PageHero } from '@/components/ApprovedVisual';
+import { DEMO_CITY_KEYS, DEMO_DEALER_COUNT, demoPreviewEnabled } from '@/lib/demo-preview';
+import type { Dealer } from '@/lib/dealers-shared';
+
+/* The demo-preview gate is read per request, so the page cannot be
+   baked at build time with the gate in whatever state the build had. */
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -48,7 +54,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const v = await getTranslations('vision');
   /* Locked by decision, not a generic 404: the approved frame is drawn
      disabled with no dealer data at all until approved dealers publish. */
-  if (!FEATURES.DEALERS) {
+  const demo = demoPreviewEnabled();
+  if (!FEATURES.DEALERS && !demo) {
     return (
       <PageShell>
         <nav className="crumbs" aria-label={t('crumb')}>
@@ -89,8 +96,41 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </nav>
 
       <PageHero title={t('title')} lead={t('lead')} />
+      {demo ? (
+        <p className="vv-demo-banner" role="note">
+          <strong>{v('demoBannerTitle')}</strong> — {v('demoBannerBody')}{' '}
+          <Link href={`/${locale}/parts/my-offers`}>{v('demoDashboardTitle')}</Link>
+        </p>
+      ) : null}
 
-      <DealersBrowser dealers={APPROVED_DEALERS} />
+      <DealersBrowser
+        dealers={
+          demo
+            ? Array.from({ length: DEMO_DEALER_COUNT }, (_, i): Dealer => ({
+                id: `demo-dealer-${i + 1}`,
+                name: v('demoDealerName', { n: i + 1 }),
+                nameAr: null,
+                brand: ['Toyota', 'Hyundai', 'Kia', 'Nissan', 'MG', 'Skoda'][i],
+                group: null,
+                kind: i % 3 === 2 ? 'both' : 'dealer',
+                countryCode: 'EG',
+                city: v(DEMO_CITY_KEYS[i % DEMO_CITY_KEYS.length] as never),
+                district: null,
+                street: null,
+                phone: null,
+                hours: null,
+                services: [],
+                brandsCarried: [],
+                sourceUrl: '',
+                sourceName: v('demoBadge'),
+                verifiedAt: null,
+                /* Sample rows only: constructed here, in demo mode only,
+                   never from the collected dealer records. */
+                approved: true,
+              }))
+            : APPROVED_DEALERS
+        }
+      />
 
       <DealerFlow />
     </PageShell>

@@ -10,6 +10,7 @@ import { photoDisplayUrl } from '@/lib/photo-url';
 import { formatPriceAmount } from '@/lib/money';
 import { telHref, whatsappHref } from '@/lib/phone';
 import { formatValidDate, validDate } from '@/lib/offer-date';
+import { demoDealerOffers, demoPreviewEnabled } from '@/lib/demo-preview';
 
 export async function generateMetadata({
   params,
@@ -44,6 +45,43 @@ export default async function PartDealerPage({
   const nav = await getTranslations({ locale, namespace: 'nav' });
   const states = await getTranslations({ locale, namespace: 'states' });
   const ui = await getTranslations({ locale, namespace: 'ui' });
+  const demoMatch = demoPreviewEnabled() ? /^demo-dealer-([1-6])$/.exec(slug) : null;
+  if (demoMatch) {
+    const v = await getTranslations({ locale, namespace: 'vision' });
+    const dealerIndex = Number(demoMatch[1]);
+    const offers = demoDealerOffers(dealerIndex);
+    return (
+      <PageShell>
+        <p className="vv-demo-banner" role="note">
+          <strong>{v('demoBannerTitle')}</strong> — {v('demoBannerBody')}
+        </p>
+        <span className="vv-demo-badge">{v('demoBadge')}</span>
+        <h1>{v('demoDealerName', { n: dealerIndex })}</h1>
+        <p>{t('offersFound', { count: offers.length })}</p>
+        <ul className="vv-card-grid">
+          {offers.map((offer) => (
+            <li key={offer.id}>
+              <article className="vv-offer-card">
+                <span className="vv-demo-badge">{v('demoBadge')}</span>
+                <h3>
+                  <Link href={`/${locale}/parts/offers/${offer.id}`}>
+                    {v('demoOfferName', {
+                      type: v(`demoPartTypes.${offer.typeCode}` as never),
+                      n: offer.variant,
+                    })}
+                  </Link>
+                </h3>
+                <p>
+                  {offer.carBrand} {offer.carModel} {offer.yearFrom}–{offer.yearTo} ·{' '}
+                  {v(offer.cityKey as never)}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </PageShell>
+    );
+  }
   let page;
   try {
     page = await getPartDealer(slug);

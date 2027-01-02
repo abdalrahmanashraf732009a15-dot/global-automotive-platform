@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { PageHero } from '@/components/ApprovedVisual';
 import { MyPartOffers } from '@/components/MyPartOffers';
+import { DemoDealerDashboard } from '@/components/DemoPreview';
+import { demoPreviewEnabled } from '@/lib/demo-preview';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +28,15 @@ export default async function MyOffersPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'partsMarket' });
+  if (demoPreviewEnabled()) {
+    const v = await getTranslations({ locale, namespace: 'vision' });
+    return (
+      <PageShell>
+        <PageHero title={v('demoDashboardTitle')} lead={v('demoDashboardLead')} />
+        <DemoDealerDashboard locale={locale} />
+      </PageShell>
+    );
+  }
   return (
     <PageShell>
       <PageHero title={t('myOffers')} lead={t('myOffersLead')} />

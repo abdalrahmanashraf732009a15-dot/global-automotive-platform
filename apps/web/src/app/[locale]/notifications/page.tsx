@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { LockIcon, PageHero } from '@/components/ApprovedVisual';
+import { DemoNotifications } from '@/components/DemoPreview';
+import { demoPreviewEnabled } from '@/lib/demo-preview';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,6 +35,14 @@ export default async function NotificationsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const v = await getTranslations('vision');
+  if (demoPreviewEnabled()) {
+    return (
+      <PageShell>
+        <PageHero title={v('visualNotificationsTitle')} lead={v('visualNotificationsLead')} />
+        <DemoNotifications locale={locale} />
+      </PageShell>
+    );
+  }
   const tabs = [
     v('visualNotificationsAll'),
     v('visualNotificationsOffers'),

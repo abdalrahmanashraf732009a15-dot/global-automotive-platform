@@ -11,6 +11,7 @@ import { MARKET } from '@/lib/market';
 import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { LockedSurface, PageHero } from '@/components/ApprovedVisual';
+import { demoPreviewEnabled } from '@/lib/demo-preview';
 
 /* The rows this page prints, built from the API's own records: the same cars the
    grid and the car pages read, so a market here holds the same cars a visitor sees
@@ -90,7 +91,7 @@ export default async function Page({
   const { locale } = await params;
   /* Locked by decision, not a generic 404, and before any catalogue read:
      the approved frame disabled, with no market data at all. */
-  if (!FEATURES.MARKETS) {
+  if (!FEATURES.MARKETS && !demoPreviewEnabled()) {
     setRequestLocale(locale);
     const t = await getTranslations('pages.markets');
     const v = await getTranslations('vision');
@@ -184,6 +185,11 @@ export default async function Page({
       </nav>
 
       <PageHero title={t('title')} lead={t('lead')} />
+      {demoPreviewEnabled() && !FEATURES.MARKETS ? (
+        <p className="vv-demo-banner" role="note">
+          <strong>{(await getTranslations({ locale, namespace: 'vision' }))('demoBannerTitle')}</strong>
+        </p>
+      ) : null}
       {/* The owner's decision of 2026-12-09: only the markets the database holds
           are shown, labelled as what is available today, and the page says the
           coverage grows in steps. Egypt and the Gulf are not listed until their
